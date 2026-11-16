@@ -29,6 +29,7 @@ import collections
 import copy
 import json
 import os
+from datetime import datetime
 
 from .. import config
 from . import paper, rules
@@ -57,6 +58,7 @@ def pool_problems(pool, variants=None, reg=None):
     """Why the pool file is not usable (empty list = fine). Every entry names a registered non-control book, a rule
     that can be checked (coded or in the register) or none, a standing, a from-date."""
     variants = config.VARIANTS if variants is None else variants
+    real = reg is None                                  # the shipped register: also what only it can say
     reg = rules.register_rules() if reg is None else reg
     bad = []
     if pool.get("error"):
@@ -68,6 +70,8 @@ def pool_problems(pool, variants=None, reg=None):
         rid = e.get("rule")
         if rid is not None and rid not in rules.CODED and rid not in reg:
             bad.append(f"entry {i}: rule {rid!r} cannot be checked (not coded, not in the register)")
+        elif rid is not None and rid in reg:
+            bad.extend(f"entry {i}: {x}" for x in rules.rule_problems(reg[rid]))
         if e.get("standing") not in STANDINGS:
             bad.append(f"entry {i}: standing {e.get('standing')!r} not in {STANDINGS}")
         if not isinstance(e.get("from"), str) or len(e["from"]) != 10:
@@ -75,7 +79,63 @@ def pool_problems(pool, variants=None, reg=None):
         to = e.get("to")
         if to is not None and (not isinstance(to, str) or len(to) != 10 or to < str(e.get("from"))):
             bad.append(f"entry {i}: 'to' must be a YYYY-MM-DD date on or after 'from'")
+        if e.get("tier") not in (None, 1, 2):
+            bad.append(f"entry {i}: tier {e.get('tier')!r} must be 1 (main family) or 2 (filler)")
+        if rid is not None and rid not in rules.CODED and rid in reg and not rules.checkable(reg[rid]):
+            bad.append(f"entry {i}: rule {rid!r} has no check a machine can run: it would refuse every trigger")
+        if e.get("ret_per_trade") is not None and not isinstance(e["ret_per_trade"], (int, float)):
+            bad.append(f"entry {i}: ret_per_trade {e['ret_per_trade']!r} must be a number")
+        if rid is not None and (reg.get(rid) or {}).get("withdrawn") and (e.get("to") is None):
+            bad.append(f"entry {i}: rule {rid!r} was withdrawn ({str(reg[rid]['withdrawn'])[:60]} ...)")
+    if real and rules.register_error():
+        bad.append(f"the rule register is unreadable ({rules.register_error()}): rules are read from the last good copy")
+    for pol, rid in (list(GUARDS.items()) + [(p, r) for p, (_b, r) in SHADOW_FILLERS.items() if r]) if real else ():
+        if rid not in rules.CODED and (rid not in reg or not rules.checkable(reg[rid])):   # the shadow accounts' own rules
+            bad.append(f"shadow account conductor_{pol}: rule {rid!r} cannot be checked")
+        elif rid in reg:
+            bad.extend(f"shadow account conductor_{pol}: {x}" for x in rules.rule_problems(reg[rid]))
+            if reg[rid].get("withdrawn"):
+                bad.append(f"shadow account conductor_{pol}: rule {rid!r} was withdrawn")
+    for i, g in enumerate(pool.get("guards") or []):       # 16 Nov (docs/65): live guards, dated and add-only like entries
+        rid = g.get("rule") if isinstance(g, dict) else None
+        if rid is None or (rid not in rules.CODED and rid not in reg):
+            bad.append(f"guard {i}: rule {rid!r} cannot be checked (not coded, not in the register)")
+            continue
+        if rid in reg:
+            bad.extend(f"guard {i}: {x}" for x in rules.rule_problems(reg[rid]))
+            if rid not in rules.CODED and not rules.checkable(reg[rid]):
+                bad.append(f"guard {i}: rule {rid!r} has no check a machine can run: it would refuse every trigger of its tier")
+            if reg[rid].get("withdrawn") and g.get("to") is None:
+                bad.append(f"guard {i}: rule {rid!r} was withdrawn")
+        if g.get("tier") not in (None, 1, 2):
+            bad.append(f"guard {i}: tier {g.get('tier')!r} must be 1 (main family) or 2 (filler)")
+        if not isinstance(g.get("from"), str) or len(g["from"]) != 10:
+            bad.append(f"guard {i}: 'from' must be a YYYY-MM-DD date")
+        to = g.get("to")
+        if to is not None and (not isinstance(to, str) or len(to) != 10 or to < str(g.get("from"))):
+            bad.append(f"guard {i}: 'to' must be a YYYY-MM-DD date on or after 'from'")
     return bad
+
+
+def active_guards(pool, day, asof=None):
+    """16 Nov (docs/65): the pool's LIVE guards on `day`, as [(rule id, tier)]. A guard is one more register rule that
+    every member of that tier must pass, on top of the member's own rule: the way an entry check found by the evening
+    search goes live without touching the books. Rows live in the pool file under "guards", dated and add-only: the
+    row of a rule id with the latest `from` on or before the day is its state, and a `to` date ends it.
+    asof='YYYY-MM-DD' reads them as of that date (an old tape run with tomorrow's pool); asof='all' ignores dates."""
+    asof = asof if asof is not None else os.environ.get("APEX_POOL_ASOF", "")
+    if asof and asof != "all" and len(asof) == 10:
+        day, asof = asof, ""
+    last = {}
+    for g in pool.get("guards") or []:
+        if not isinstance(g, dict) or not g.get("rule"):
+            continue
+        frm = str(g.get("from") or "")
+        if asof != "all" and frm > day:
+            continue
+        if g["rule"] not in last or frm >= str(last[g["rule"]].get("from") or ""):
+            last[g["rule"]] = g
+    return [(rid, tier_of(g)) for rid, g in last.items() if asof == "all" or g.get("to") is None or day <= g["to"]]
 
 
 def active_entries(pool, day, asof=None):
@@ -83,8 +143,11 @@ def active_entries(pool, day, asof=None):
     through its `to` date (inclusive; no `to` = open-ended). When several rows of the same (book, rule) pair are in
     force on the day, the one with the latest `from` is the pair's state (so a promotion, a new return figure or a
     retirement is a NEW dated row, never an edit of an old one, and a replay of an earlier day sees the pool as it
-    stood then). asof='all': every row, latest per pair, in-sample."""
+    stood then). asof='all': every row, latest per pair, in-sample. asof='YYYY-MM-DD' (16 Nov): the pool as it stood
+    on THAT date, whatever the day, so a replay of an old tape can run a later pool (retirements included)."""
     asof = asof if asof is not None else os.environ.get("APEX_POOL_ASOF", "")
+    if asof and asof != "all" and len(asof) == 10:
+        day, asof = asof, ""
     latest = {}
     for i, e in enumerate(pool.get("entries") or []):
         frm = e.get("from") or "9999"
@@ -101,12 +164,99 @@ def active_entries(pool, day, asof=None):
     return out
 
 
+def acct_items(trades, now_s, rr=None):
+    """16 Nov (docs/65): the ACCOUNT's own day so far, as photograph items a pool rule can check. `trades` = the
+    account's closed trades today, oldest first (the engine's cb.trades, or the offline simulator's `taken`).
+    A pool book's photograph describes that book's day; a rule such as "no third entry after two losses" is about the
+    account. The same function serves the engine (Conductor.step) and apex/conductor/account_sim, so they agree."""
+    tr = [t for t in (trades or []) if t.get("pnl_rs") is not None]
+    out = {"acct_n_today": float(len(tr)), "acct_losses_today": float(sum(1 for t in tr if t["pnl_rs"] < 0)),
+           "acct_wins_today": float(sum(1 for t in tr if t["pnl_rs"] > 0)),
+           "acct_ret_today": round(100.0 * sum(float(t["pnl_rs"]) for t in tr) / float(config.START_CAPITAL), 3)}
+    streak = 0
+    for t in reversed(tr):
+        s = 1 if t["pnl_rs"] > 0 else (-1 if t["pnl_rs"] < 0 else 0)
+        if s == 0 or (streak and (s > 0) != (streak > 0)):
+            break
+        streak += s
+    out["acct_streak"] = float(streak)
+    if now_s is not None:                               # minutes with nothing held: since the last exit, or since 09:15
+        d = datetime.fromtimestamp(float(now_s), config.IST)
+        since = d.replace(hour=9, minute=15, second=0, microsecond=0).timestamp()
+        outs = [float(t["t_out"]) for t in tr if t.get("t_out") is not None]
+        out["acct_idle_min"] = round((float(now_s) - max(outs + [since])) / 60.0, 2)
+    if tr:
+        last = tr[-1]
+        out["acct_last_ret"] = float(last.get("ret_pct") or 0.0)
+        if last.get("t_out") is not None and now_s is not None:
+            out["acct_mins_since_exit"] = round((float(now_s) - float(last["t_out"])) / 60.0, 2)
+        if rr is not None and last.get("rr") is not None:
+            out["acct_last_same_side_lost"] = 1.0 if (last.get("rr") == rr and last["pnl_rs"] < 0) else 0.0
+    return out
+
+
+def delta_block(w, t=None):
+    """16 Nov (docs/65): the owner's at-or-in-the-money rule at the account. None = allowed, else the refusal text.
+    w = the trigger photograph (its "delta"); t = the trade or pending entry (its "delta_in"), used when the photograph
+    has no delta. One function for the engine (Conductor.step) and apex/conductor/account_sim."""
+    line = float(getattr(config, "CONDUCTOR_MIN_DELTA", 0.0) or 0.0)
+    if line <= 0:
+        return None
+    d = (w or {}).get("delta")
+    if d is None and t is not None:
+        d = t.get("delta_in")
+    try:
+        d = abs(float(d))
+    except (TypeError, ValueError):
+        return None
+    if d != d:                                          # not a number: unknown, and an unknown delta is never refused
+        return None
+    ds = f"{d:.6f}".rstrip("0").rstrip(".")             # 0.519 or 0.5199 must not print as "0.52 is under 0.52"
+    return None if d >= line - 1e-9 else f"account rule: |delta| {ds} is under {line:.2f} (at or in the money only)"
+
+
+def _rr_of(pe):
+    """CE / PE from a pending entry or a trade (its own field, else the contract key)."""
+    rr = pe.get("rr")
+    if rr:
+        return rr
+    try:
+        return str(pe.get("key")).split("|")[4]
+    except IndexError:
+        return None
+
+
 def priority_key(e, order):
     """Same-tick priority (docs/28 §7): full standing first, higher test-day return per trade, then book order.
     15 Nov (review): a shadow account's own extra books (shadow_members, never a pool.json row) always come last,
     as the engine account lists them, so apex/conductor/account_sim orders a same-tick tie the same way."""
-    return (0 if e.get("standing") == "full" else (2 if e.get("shadow") else 1), -float(e.get("ret_per_trade") or 0.0),
-            order.get(e.get("book"), 10 ** 6), str(e.get("rule") or ""))
+    try:
+        r = float(e.get("ret_per_trade") or 0.0)
+    except (TypeError, ValueError):                     # pool_problems reports it; a sort must never stop the day's start
+        r = 0.0
+    return (tier_of(e), 0 if e.get("standing") == "full" else (2 if e.get("shadow") else 1),
+            -r, order.get(e.get("book"), 10 ** 6), str(e.get("rule") or ""))
+
+
+def benched_member(m):
+    """True for a member the fillers' bench applies to: a tier-2 row, unless the row says "bench": False (the extra
+    books of the older shadow accounts). One function for the engine and the offline twin."""
+    return tier_of(m) == 2 and (m or {}).get("bench", True) is not False
+
+
+def may_take_over(m):
+    """16 Nov (review). Only a main-family member (tier 1) takes the account from a filler: in the engine's take-over
+    and hand-over, and in the offline twin. One function so the two cannot drift."""
+    return tier_of(m) == 1
+
+
+def tier_of(e):
+    """16 Nov (docs/65): 1 = the main family (default), 2 = a filler. A filler trades while the main family is silent;
+    a main-family trigger takes the account over from a filler (Conductor._takeover). Tier 1 wins every same-tick tie."""
+    try:
+        return 2 if int((e or {}).get("tier") or 1) >= 2 else 1
+    except (TypeError, ValueError):
+        return 1
 
 
 class Conductor:
@@ -118,6 +268,8 @@ class Conductor:
         self.order = {n: i for i, n in enumerate(book_order)}
         ents = active_entries(self.pool, day, self.asof)
         self.members = sorted(ents, key=lambda e: priority_key(e, self.order))
+        self.guards = active_guards(self.pool, day, self.asof)   # 16 Nov: live guards, one more rule for a whole tier
+        self._rows, self._in_step = [], False          # 16 Nov (review): the step's log rows, written in one append
         self.reason = "pool empty" if not self.members else "flat: no eligible trigger"
         self.log_dir = log_dir if log_dir is not None else config.PAPER_DIR
         self._reason_t = None
@@ -125,6 +277,29 @@ class Conductor:
         self.recent = collections.deque(maxlen=5)    # 13 Nov: the voice's last events (display only)
 
     # ── log ────────────────────────────────────────────────────────────────
+    def describe(self):
+        """Lines for the day's first log: the live guards, and whether each filler may trade today by its own record."""
+        out = []
+        if self.asof == "all" and any(e.get("to") for e in self.pool.get("entries") or []):
+            # 16 Nov (review): "all" ignores end dates, so rows retired on 16 Nov are back beside their replacements
+            out.append("APEX_POOL_ASOF=all ignores end dates: retired rows are in this pool again, which is no pool that "
+                       "ever traded. To run a later pool on an old tape use APEX_POOL_ASOF=<its date>")
+        if self.guards:
+            out.append("live guards: " + ", ".join(f"{rid} on tier {tier}" for rid, tier in self.guards))
+        if any(tier_of(m) == 2 for m in self.members) and not (_bench_file(BENCH_SEED).get("books")):
+            out.append(f"BENCH RECORD MISSING OR UNREADABLE ({BENCH_SEED}): every filler trades as if it had no record")
+        for m in self.members:
+            if tier_of(m) != 2:
+                continue
+            for expiry in (False, True):
+                try:
+                    ok, why = bench_verdict(m["book"], self.day, expiry)
+                except Exception as e:
+                    ok, why = True, f"{m['book']}: bench record unreadable ({type(e).__name__}); not benched"
+                out.append(f"bench, if today is {'an expiry' if expiry else 'a normal'} day for the option: "
+                           + ("in" if ok else "OUT") + " · " + why)
+        return out
+
     def _log(self, ctx, event, **kw):
         row = {"t": ctx.get("now_s"), "time": ctx["now_dt"].strftime("%H:%M:%S") if ctx.get("now_dt") else None,
                "event": event}
@@ -133,11 +308,21 @@ class Conductor:
         if event != "flat":
             self.recent.append({k: row.get(k) for k in ("time", "event", "book", "key", "why", "reason", "ret_pct")})
         if self.log_dir:
-            try:
-                with open(os.path.join(self.log_dir, f"{self.name}_{self.day}.jsonl"), "a", encoding="utf-8") as fh:
-                    fh.write(json.dumps(row, default=str) + "\n")
-            except OSError:
-                pass
+            self._rows.append(json.dumps(row, default=str))
+            if not self._in_step:                       # a row logged outside a step is written at once
+                self._flush()
+
+    def _flush(self):
+        """Write this step's rows in ONE append. 16 Nov (review): a family trigger makes each of 22 accounts log five
+        rows or more on the step that starts the entry's wait for its print; one file open a row cost 0.9 to 2 s there."""
+        rows, self._rows = self._rows, []
+        if not rows or not self.log_dir:
+            return
+        try:
+            with open(os.path.join(self.log_dir, f"{self.name}_{self.day}.jsonl"), "a", encoding="utf-8") as fh:
+                fh.write("\n".join(rows) + "\n")
+        except OSError:
+            self._rows = (rows + self._rows)[-2000:]    # a locked file: the rows wait for the next step's append
 
     def _standing_reason(self, ctx, text):
         """The dashboard reason while flat; written to the log once a minute or when it changes."""
@@ -150,16 +335,36 @@ class Conductor:
 
     # ── one engine step, after every pool book has run ─────────────────────
     def step(self, cb, books, ctx):
-        """cb = the Conductor's own Book. Returns ("entry", pos) | ("exit", trade) | ("owner", info) | None."""
+        """cb = the Conductor's own Book. Returns ("entry", pos) | ("exit", trade) | ("owner", info) | None.
+        Whatever the step logs is written in one append when it ends (see _flush)."""
+        self._in_step = True
+        try:
+            return self._step(cb, books, ctx)
+        finally:
+            self._in_step = False
+            self._flush()
+
+    def _step(self, cb, books, ctx):
         now = ctx["now_s"]
-        reg = rules.register_rules()
         fired = self._fired(books, now)
+        # the register is read only on a step with a trigger: reading it costs a file stat, and 22 accounts step on
+        # every tick (16 Nov: measured 4 ms a tick when every account read it on every step)
+        reg = rules.register_rules() if fired else None
+        if fired and rules._REG.get("error") and rules._REG["error"] != getattr(self, "_reg_err", None):
+            self._reg_err = rules._REG["error"]         # 16 Nov (second review): the engine process must say so itself
+            self._log(ctx, "register_error", why=f"the rule register could not be read ({self._reg_err}): the last good "
+                                                 f"copy is in force")
+        chosen = None                                  # a main-family trigger already checked and promised the account
         # A. holding: follow the owner book's position; if it closed this step, fall through to C (a trigger on
         #    the very step of the exit is not lost)
         exited = None
         if cb.pos:
             held_by, since = cb.pos.get("src"), cb.pos.get("time_in")
             exited = self._follow(cb, books, ctx)
+            if exited is None and ctx.get("risk_only"):
+                exited = self._risk_exit(cb, books, ctx, held_by)                # 16 Nov (review): no underlying price
+            if exited is None and fired:
+                exited, chosen = self._takeover(cb, books, ctx, fired, reg, held_by)   # 16 Nov (docs/65)
             if exited is None:
                 for m, pe in fired:
                     self._log(ctx, "occupied", book=m["book"], rule=m.get("rule"), key=pe.get("key"), by=held_by, since=since)
@@ -167,6 +372,10 @@ class Conductor:
             fired = [(m, pe) for m, pe in fired if m["book"] != held_by]   # the book that just closed cannot re-fire this step
         # B. an owner's entry is pending its first print
         own = cb.ctl.get("owner")
+        if own and fired and int(own.get("tier") or 1) >= 2:
+            chosen = self._handover(cb, books, ctx, fired, reg, own)       # 16 Nov (review): the main family before a filler's fill
+            if chosen is not None:
+                own = None
         if own:
             res = self._await_fill(cb, books, ctx, own)
             if res is not None or cb.ctl.get("owner"):
@@ -191,17 +400,15 @@ class Conductor:
             return exited
         eligible = []
         for m, pe in fired:                            # self.members is already in priority order
-            msg = None
-            if m.get("rule"):
-                w = pe.get("weather_trig") or {}
-                pattern = rules.entry_pattern(books[m["book"]], ctx, pe.get("why"))
-                msg = rules.check_rule(m["rule"], w, ctx, pattern, reg)
-            if not msg:
-                msg = self.admit(m, pe, cb, books, ctx)  # 13 Nov: None in the live Conductor (shadow policies below)
+            if chosen is not None and m is chosen[0] and pe is chosen[1]:
+                continue                               # checked BEFORE the filler was let go: never asked a second time
+            msg = self._check(m, pe, cb, books, ctx, reg)
             if msg:
                 self._log(ctx, "rule_block", book=m["book"], rule=m.get("rule"), key=pe.get("key"), why=msg)
             else:
                 eligible.append((m, pe))
+        if chosen is not None:                         # the trigger the filler was let go for takes the account
+            eligible.insert(0, chosen)
         if not eligible:
             self._standing_reason(ctx, "flat: trigger blocked by its rule")
             return exited
@@ -209,11 +416,146 @@ class Conductor:
         for m2, pe2 in eligible[1:]:
             self._log(ctx, "lost_priority", book=m2["book"], rule=m2.get("rule"), key=pe2.get("key"), to=m["book"])
         own = {"book": m["book"], "rule": m.get("rule"), "standing": m.get("standing"), "t": pe["t"],
-               "time": pe.get("time"), "key": pe["key"], "why": pe.get("why")}
+               "time": pe.get("time"), "key": pe["key"], "why": pe.get("why"), "tier": tier_of(m)}
         cb.ctl["owner"] = own
         self._log(ctx, "owner", **own)
         self.reason = f"entry pending via {m['book']}: {pe.get('why')}"
         return exited or ("owner", own)
+
+    def _check(self, m, pe, cb, books, ctx, reg):
+        """Every yes/no the account applies to one pool trigger: None = eligible, else the refusal text. The owner's
+        at-or-in-the-money rule, then the member's register rule on the photograph (with the account's own day in it),
+        then the account's policy (admit)."""
+        dl = pe
+        if (pe.get("weather_trig") or {}).get("delta") is None and pe.get("delta_in") is None:
+            # no delta in the photograph (it could not be taken): the option's own delta from the live chain, so the
+            # line is still applied; the offline twin reads the trade's delta at the fill in the same case
+            dl = {"delta_in": ((ctx.get("by_key") or {}).get(pe.get("key")) or {}).get("delta")}
+        msg = delta_block(pe.get("weather_trig"), dl)      # 16 Nov: the owner's at-or-in-the-money rule, every member
+        if not msg and benched_member(m):                  # 16 Nov: a filler trades only while its own record allows
+            msg = self._benched(m["book"], _expiry_of(pe) == self.day)
+        mine = [m["rule"]] if m.get("rule") else []
+        mine += [rid for rid, tier in self.guards if tier == tier_of(m)]     # 16 Nov: the pool's live guards for this tier
+        if not msg and mine:
+            rid = mine[0]
+            try:
+                w = dict(pe.get("weather_trig") or {}, **rules.derived(pe.get("weather_trig")),
+                         **acct_items(cb.trades, ctx["now_s"], _rr_of(pe)))   # + worked-out items + the account's day
+                pattern = rules.entry_pattern(books[m["book"]], ctx, pe.get("why"))
+                for rid in mine:
+                    msg = rules.check_rule(rid, w, ctx, pattern, reg)
+                    if msg:
+                        break
+            except Exception as e:
+                # 16 Nov (second review): a rule that cannot be evaluated (a word where a number was expected, ...)
+                # refuses ITS member and is said so in the log. It must never abort the step: after a take-over's
+                # sale that would leave the account flat with no owner.
+                msg = f"{rid}: the check could not be run ({type(e).__name__}): refused"
+        if not msg:
+            msg = self.admit(m, pe, cb, books, ctx)  # 13 Nov: None in the live Conductor (shadow policies below)
+        return msg
+
+    def _benched(self, book, expiry):
+        """None if the filler may trade today's kind of day, else the bench text. Worked out once a day per kind."""
+        cache = self.__dict__.setdefault("_bench", {})
+        k = (book, bool(expiry))
+        if k not in cache:
+            try:
+                ok, why = bench_verdict(book, self.day, expiry)
+            except Exception as e:                         # a broken record never stops the account: the book stays in
+                ok, why = True, f"{book}: bench record unreadable ({type(e).__name__}); not benched"
+            cache[k] = (ok, why)
+        ok, why = cache[k]
+        return None if ok else why
+
+    def _sale_price(self, ctx, pos):
+        """(price, quote row) at which the account can leave `pos` NOW, or (None, row): the held option's bid when the
+        chain has one, else its last traded price, and only from a quote no older than config.EXIT_QUOTE_STALE_S.
+        16 Nov (review): a take-over happens on a move, usually against the filler's side, and the last print can
+        predate that move; the bid is what an immediate sale gets."""
+        o = (ctx.get("by_key") or {}).get(pos["key"])
+        if not (o is not None and o.get("ltp") and o.get("age") is not None and o["age"] <= config.EXIT_QUOTE_STALE_S):
+            return None, o
+        ltp = float(o["ltp"])
+        try:
+            bid = float(o.get("bid") or 0.0)
+        except (TypeError, ValueError):
+            bid = 0.0
+        # a bid under half the last price is a resting junk order or a torn quote, not what a sale would get
+        return (bid if bid >= 0.5 * ltp else ltp), o
+
+    def _takeover(self, cb, books, ctx, fired, reg, held_by):
+        """16 Nov (owner: "apply more books when the system is idle"; docs/65). The account holds a FILLER's trade
+        (tier 2) and a MAIN-family book fires an eligible trigger: the account sells its filler trade now and the
+        main-family trigger takes the account in this same step. Without this a filler that is holding makes the
+        account miss the main family's trade, and on the recorded sessions that cost more than the fillers earn.
+        Needs a fresh quote on the held option; never in a blackout; never while the filler's own exit is already in
+        flight. Returns (("exit", trade), (member, pending entry)) or (None, None): no take-over, and the caller logs
+        the trigger as occupied. The chosen trigger was checked here, BEFORE the sale, and is not checked again after
+        it (a rule that reads the account's own day could say yes before the sale and no after it). The filler book
+        itself keeps its own position: only the account leaves.
+        Known limit: the sale happens at the trigger, before the main-family entry has filled. If that entry then
+        lapses the account is flat and cannot rejoin the filler's trade."""
+        pos = cb.pos
+        if tier_of(pos) < 2 or (ctx.get("blackout") or {}).get("on") or pos.get("pending") or pos.get("unresolved"):
+            return None, None
+        ok = [(m, pe) for m, pe in fired if may_take_over(m) and m["book"] != held_by
+              and self._check(m, pe, cb, books, ctx, reg) is None]
+        if not ok:
+            return None, None
+        m = ok[0][0]
+        px, o = self._sale_price(ctx, pos)
+        if px is None:
+            self._log(ctx, "takeover_skipped", book=held_by, to=m["book"], key=pos["key"], why="no fresh quote on the held option")
+            return None, None
+        closed = paper.close_trade(cb, ctx, px, f"TAKEOVER by {m['book']}", o)
+        closed["takeover"] = m["book"]
+        self._log(ctx, "takeover", book=held_by, to=m["book"], key=pos["key"], exit=px, pnl_rs=closed["pnl_rs"],
+                  ret_pct=closed["ret_pct"])
+        self._log(ctx, "exit", book=held_by, rule=pos.get("rule"), key=pos["key"], exit=px, reason=closed["reason"],
+                  pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital)
+        self.reason = f"flat after the take-over of {held_by} by {m['book']}"
+        return ("exit", closed), ok[0]
+
+    def _handover(self, cb, books, ctx, fired, reg, own):
+        """16 Nov (review). The account has promised itself to a FILLER whose entry has not filled yet, or fills on
+        this very step, and a MAIN-family book fires an eligible trigger. Nothing has been bought, so nothing is sold:
+        the filler's claim is dropped and the main-family trigger takes the account in this step. Before this the
+        main family's trigger was logged "pending" and lost for good (a trigger is seen only on its own step), and the
+        account sat in the filler's trade while the main family ran its own. Returns (member, pending entry) or None."""
+        if (ctx.get("blackout") or {}).get("on"):
+            return None
+        ok = [(m, pe) for m, pe in fired if may_take_over(m) and m["book"] != own["book"]
+              and self._check(m, pe, cb, books, ctx, reg) is None]
+        if not ok:
+            return None
+        cb.ctl.pop("owner", None)
+        self._log(ctx, "handover", book=own["book"], rule=own.get("rule"), key=own.get("key"), to=ok[0][0]["book"],
+                  why="the filler's trade was not yet the account's: its claim goes to the main family")
+        return ok[0]
+
+    def _risk_exit(self, cb, books, ctx, held_by):
+        """16 Nov (review). The engine has no futures and no index price (engine_main._risk_step, in a blackout). A
+        council book (the main family, and every shadow book built as a strategy class) is stepped there and keeps its
+        premium stop and its clock. An ordinary paper book, such as the live filler lvl_trail_re, is NOT stepped in
+        that state, so a trade copied from it would sit with no stop at all. The account therefore leaves such a trade
+        at the option's own quote as soon as that quote is fresh, whatever the member's tier. A trade copied from a
+        council book is left to that book. Returns ("exit", trade) or None. The source book keeps its own position."""
+        pos = cb.pos
+        src = books.get(held_by)
+        if src is None or src.p.get("council") or pos.get("unresolved"):
+            return None
+        px, o = self._sale_price(ctx, pos)
+        if px is None:
+            return None
+        # the filler is not stepped in this state, so an exit of its own that was already waiting for its print cannot
+        # fill here and must not pin the account for the whole outage (16 Nov, two verifiers)
+        pos.pop("pending", None)
+        closed = paper.close_trade(cb, ctx, px, "NO-UNDERLYING trade of a book that is not stepped: closed", o)
+        self._log(ctx, "exit", book=held_by, rule=pos.get("rule"), key=pos["key"], exit=px, reason=closed["reason"],
+                  pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital)
+        self.reason = f"flat: left {held_by}'s trade, no underlying price"
+        return ("exit", closed)
 
     def admit(self, m, pe, cb, books, ctx):
         """An account-level yes/no on a pool trigger: None admits it, a text refuses it (logged as rule_block). The live
@@ -271,7 +613,8 @@ class Conductor:
         pos.pop("pending", None)
         qty = lots * config.LOT_SIZE
         pos.update({"lots": lots, "qty": qty, "slices": -(-qty // config.FREEZE_QTY),
-                    "src": own["book"], "rule": own.get("rule"), "standing": own.get("standing")})
+                    "src": own["book"], "rule": own.get("rule"), "standing": own.get("standing"),
+                    "tier": int(own.get("tier") or 1)})
         cb.pos = pos
         if pos.get("episode") is not None:
             cb.fired_episodes.add(pos["episode"])
@@ -363,6 +706,153 @@ XS_BOOK, XS_N = "fade3x", 6
 # c20_9t's rent trail sold the same entry at +5.0 %. Four live days in rupees: c20_9t +64.6 %, c20_9y +1.7 %, the
 # Conductor +43.7 %. A lead on four days, against an in-sample priority that ranks c20_9t last: a shadow account.
 FIRST_BOOK = {"rtfirst": "c20_9t"}
+# 16 Nov (docs/65): policy "v1" = the live account as it traded until 16 Nov (the five c20 books, no check at all), kept
+# as a shadow account so every evening shows what the old pool would have done beside the new one. Its pool is the pool
+# file AS IT STOOD on V1_DAY, whatever rows are added later.
+V1_DAY = "2026-11-16"
+# 16 Nov (docs/65): the guard accounts. Seven agents searched about 15,000 yes/no conditions on the photograph for one
+# that marks the main family's losing entries; none can be told from the best of a chance search. The five that looked
+# best run as SHADOW accounts: the live pool, with one more register rule on the main family (tier 1). Each evening
+# shows what each guard would have done; one goes live only on a forward record. policy -> the rule it adds.
+# g5 (R-027, the regime filter's confidence) was withdrawn the same evening, before any test day: its item depends on
+# the second the engine starts, so a replay's verdict is not the live verdict (docs/65 section 2c).
+GUARDS = {"g1": "R-023", "g2": "R-024", "g3": "R-025", "g4": "R-026"}
+# 16 Nov (docs/65): the shadow FILLERS. Owner: "apply more books when the system is idle and check when they are
+# profitable." Each account is the live pool plus one more tier-2 book behind its own register rule: it trades only
+# while the main family is silent, hands the account over to a main-family trigger, and sits on the bench like the
+# live filler. In-sample each of these is better on about as many days as it is worse, so none is live; a filler is
+# promoted by one row in the pool file. policy -> (books, the rule each must pass).
+SHADOW_FILLERS = {"f1": (("spot_dc12_t12",), "R-028"),     # quiet breakout retest, the contract's last two sessions
+                  "f2": (("orbfade",), "R-029"),           # opening-range fade, account idle 30 minutes
+                  "f3": (("t28_fill",), "R-022"),          # the live filler's sister with the normal-day retest, VWAP side
+                  "f4": (("n02_ctl_mr",), "R-030"),        # the 30-second fade, only while range mode is on
+                  "f5": (("p02_top1",), None),             # the forecast's top 1 % edge, every trigger
+                  "f6": (("n02_relax",), "R-031"),         # the relaxation fade, only from 13:30
+                  "f7": (("sq_expand",), None),            # NEW entry: a tight box broken with the day
+                  "f8": (("rev_fbreak",), None)}           # NEW entry: the failed break of the day's extreme, normal days
+# 16 Nov (docs/65): the same pool under another LEADER. policy -> (the live leader's book, the book that replaces it).
+# "ts": ts_c20_9y, the leader with the +60 % take-profit on expiry days as well as the stall exit on normal days. Two
+# agents recommended it as the live leader; it stays a shadow because the take-profit was fitted on the four recorded
+# expiry days, has no forward day, and by construction gives up the largest winners (the owner's promotion standard
+# asks a change to keep two thirds of the top trades). On a normal day this account equals the live one.
+# "alt": the live pool under the OTHER of the two leaders (the stall-exit book st15_c20_9y and the plain-exit book
+# c20_9y), whichever one is live: a year of normal days tested on 14 Nov did not favour the stall exit, the 13 recorded
+# sessions do, so the one that is not live always runs beside the one that is (docs/65 section 2c).
+ALT_LEADER = {"st15_c20_9y": "c20_9y", "c20_9y": "st15_c20_9y"}
+LEADER_SWAP = {"ts": lambda lead: "ts_c20_9y", "alt": lambda lead: ALT_LEADER.get(lead)}
+
+
+# ── 16 Nov (docs/65): the bench ─────────────────────────────────────────────────────────────────────────────────────
+# Owner: "Each book will work ... only when the past data suggests that they are profitable under a particular scenario."
+# A FILLER (tier 2) stays in the account, for a kind of day, only while its own recent record on that kind of day is not
+# negative. The scenarios are the two the data can carry today, an expiry day and a normal day: finer cells (by hour, by
+# trend) were tested on the 13 sessions of 16 Nov and chose worse, because a cell then holds a handful of trades.
+# The record is the filler's OWN trades (every trigger it took on its own paper account, not only those the account
+# copied) INSIDE THE SCENARIO OF ITS OWN RULE (a trade whose trigger photograph the rule would have refused is not part
+# of the record: the question is whether the book pays in the scenario it is admitted in), on its last BENCH_K
+# sessions of today's kind BEFORE today. Under BENCH_N_MIN trades there is no verdict and the
+# book stays in: it was admitted on research, and silence is not evidence against it. Benched = mean result not above
+# zero, or not above zero without its single best trade. The main family (tier 1) is never benched.
+BENCH_K = {False: 8, True: 4}          # sessions read: 8 normal days, 4 expiry days
+BENCH_N_MIN = 5
+BENCH_SEED = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules", "bench_seed.json")
+
+
+def bench_path():
+    """the fillers' live record, written each evening by learning.bench_record (read at call time: the test fence)."""
+    return os.path.join(config.LEARN_DIR, "bench.json")
+
+
+def filler_rules(pool=None):
+    """{book: rule id or None} for every filler: the pool file's tier-2 books (the latest row of each) and the shadow
+    fillers. One place, so the evening record, the seed and the report name the same books."""
+    out = {}
+    for e in (pool if pool is not None else load_pool()).get("entries") or []:
+        if tier_of(e) == 2 and e.get("book"):
+            out[e["book"]] = e.get("rule")
+    for names, rid in SHADOW_FILLERS.values():
+        for b in names:
+            out.setdefault(b, rid)
+    return out
+
+
+def in_scenario(rid, w, reg=None):
+    """1 / 0: does this trigger photograph pass the filler's rule `rid`? None when it cannot be told: no photograph, a
+    rule that reads the account's own state (acct_ items are not in a book's photograph), or a rule that cannot be
+    checked. No rule: every trade is in the scenario."""
+    if not rid:
+        return 1
+    if not w:
+        return None
+    r = (reg if reg is not None else rules.register_rules()).get(rid)
+    if r is None:                                       # the rule cannot be found (an unreadable register): cannot be told
+        return None
+    facs = [c.get("factor") for c in (r.get("allow_all") or [])] + [r.get("factor")] + [
+        c.get("factor") for g in (r.get("block_any") or []) for c in g]
+    if any(str(f).startswith("acct_") for f in facs if f):
+        return None
+    try:
+        return 1 if rules.check_rule(rid, dict(w, **rules.derived(w)), {}, None, reg) is None else 0
+    except Exception:
+        return None
+
+
+_BENCH_FILES = {}                      # path -> (mtime, parsed file): 22 accounts ask on the same trigger second
+
+
+def _bench_file(path):
+    """A bench file parsed once per change of the file ({} when it is missing or unreadable). Every account asks for
+    its fillers' verdicts on the first filler trigger of the day; parsing the seed for each of them cost 10 ms apiece
+    on one step (16 Nov). The live account's start-of-day lines read it first, so trading hours only stat it."""
+    try:
+        st = os.stat(path)
+        mt = (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return {}
+    hit = _BENCH_FILES.get(path)
+    if hit is None or hit[0] != mt:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                doc = json.load(fh)
+        except (OSError, ValueError):
+            doc = {}
+        hit = _BENCH_FILES[path] = (mt, doc if isinstance(doc, dict) else {})
+    return hit[1]
+
+
+def bench_rows(book, seed_path=None, live_path=None):
+    """[(day, expiry_day, ret_pct)] of the book's own trades: the research seed (apex/rules/bench_seed.json), then the
+    live record; for a day present in both, the live record replaces the seed. A row may carry a fourth item, whether
+    the trade was inside the scenario of the book's rule (in_scenario): rows marked 0 are left out."""
+    by_day = {}
+    for p in (seed_path or BENCH_SEED, live_path or bench_path()):
+        rows = (_bench_file(p).get("books") or {}).get(book) or []
+        fresh = {}
+        for r in rows:
+            try:
+                fresh.setdefault(str(r[0]), [])                       # the day is known even when no trade qualifies
+                if len(r) > 3 and r[3] is not None and not r[3]:
+                    continue                                          # outside its rule's scenario: not its record
+                fresh[str(r[0])].append((str(r[0]), bool(r[1]), float(r[2])))
+            except (TypeError, ValueError, IndexError):
+                continue
+        by_day.update(fresh)
+    return [x for d in sorted(by_day) for x in by_day[d]]
+
+
+def bench_verdict(book, day, expiry, rows=None):
+    """(allowed, text) for a filler on `day`, from its own trades on earlier days of the same kind (see BENCH above)."""
+    rows = bench_rows(book) if rows is None else rows
+    expiry = bool(expiry)
+    kind = "expiry" if expiry else "normal"
+    days = sorted({d for d, e, _r in rows if e == expiry and d < day})[-BENCH_K[expiry]:]
+    r = [x for d, e, x in rows if e == expiry and d in days]
+    if len(r) < BENCH_N_MIN:
+        return True, f"{book}: {len(r)} trade(s) on its last {len(days)} {kind} session(s): too few to bench"
+    mean, wo = sum(r) / len(r), sum(r) - max(r)
+    ok = mean > 0 and wo > 0
+    return ok, (f"{book}: last {len(days)} {kind} sessions, {len(r)} trades, mean {mean:+.1f} %, {wo:+.0f} % without its best"
+                + ("" if ok else ": BENCHED on " + kind + " days until its record recovers"))
 
 
 def xs_path():
@@ -406,11 +896,34 @@ def shadow_members(policy, members, order, day, name):
     by the account's own extra books (xswitch's expiry book, EXTRA_POOL). 15 Nov (review): one place, so the engine
     account (AdaptiveConductor) and the offline one (apex/conductor/account_sim.simulate) pool the same books."""
     def row(b, doc):
-        return {"book": b, "rule": None, "standing": "low", "ret_per_trade": 0.0, "from": day, "shadow": True,
-                "note": f"{name}: {doc}"}
+        # 16 Nov (review): a shadow account's own extra books are FILLERS (tier 2). With no tier they read as main
+        # family, took the account over from the live filler, and the engine's list and the twin's sort put them on
+        # different sides of it. As fillers they trade while the account is flat, hand over to the main family, and
+        # come after the pool's own filler in both paths.
+        # "bench": False: these accounts are "the pool plus this book, every trigger"; the bench (a record for a
+        # filler admitted behind a rule) is not part of their definition, and no record is kept for most of them.
+        return {"book": b, "rule": None, "standing": "low", "ret_per_trade": 0.0, "from": day, "shadow": True, "tier": 2,
+                "bench": False, "note": f"{name}: {doc}"}
     ms = list(members)
+    if policy == "v1":
+        return sorted(active_entries(load_pool(), V1_DAY, ""), key=lambda e: priority_key(e, order))
+    if policy == "main":                                # 16 Nov (docs/65): the live pool's main family alone, no fillers
+        return [m for m in ms if tier_of(m) == 1]
+    if policy in LEADER_SWAP:                           # 16 Nov: the live pool with another book in the leader's row
+        old = next((m.get("book") for m in ms if tier_of(m) == 1), None)        # the live leader: the first main-family row
+        new = LEADER_SWAP[policy](old)
+        if old is None or new is None or new == old or new not in order:
+            return ms
+        return [dict(m, book=new, note=f"{name}: {new} in the place of {old} (docs/65)") if m.get("book") == old else m
+                for m in ms if m.get("book") != new]                             # never the same book in two rows
+    if policy in SHADOW_FILLERS:                        # 16 Nov: the live pool, then one more filler behind its rule
+        names, rid = SHADOW_FILLERS[policy]
+        return ms + [dict(row(b, f"shadow filler behind {rid or 'no rule'} (docs/65)"), rule=rid, tier=2, bench=True)
+                     for b in names if b in order and all(m.get("book") != b for m in ms)]
     if policy in FIRST_BOOK:                            # the same pool, one book first (its standing "full" in this
-        hit = [m for m in ms if m.get("book") == FIRST_BOOK[policy] and not m.get("rule")]   # shadow account only)
+        # 16 Nov (review): the book's row whatever its rule. From 17 Nov c20_9t sits behind R-021, and matching only
+        # a row with no rule had turned this account into a copy of the live one. Its own pool rule stays on the row.
+        hit = [m for m in ms if m.get("book") == FIRST_BOOK[policy]]
         if hit:
             first = dict(hit[0], standing="full", note=f"{name}: first on a same-tick tie (docs/64)")
             ms = [first] + [m for m in ms if m is not hit[0]]
@@ -421,7 +934,10 @@ def shadow_members(policy, members, order, day, name):
     for b in EXTRA_POOL.get(policy, ()):                # after the sort: the extra books come last on a same-tick tie
         if b in order and all(m.get("book") != b for m in ms):
             ms.append(row(b, "shadow pool only (docs/57)"))
-    return ms
+    # 16 Nov (docs/65): the live pool now ends with its fillers (tier 2). A shadow account's own extra books are
+    # main-family members (tier 1): they come after the pool's main family and BEFORE the fillers, which is where
+    # priority_key puts them, so the engine's list order and the offline twin's sort agree on a same-tick tie.
+    return [m for m in ms if tier_of(m) == 1] + [m for m in ms if tier_of(m) == 2]
 
 
 class AdaptiveConductor(Conductor):
@@ -432,10 +948,13 @@ class AdaptiveConductor(Conductor):
 
     def __init__(self, day, book_order, policy, name, **kw):
         super().__init__(day, book_order, name=name, **kw)
-        if policy not in ("sidelock", "whipsaw", "prexp", "fade", "fadeonly", "xswitch", "rtfirst"):
+        if policy not in ("sidelock", "whipsaw", "prexp", "fade", "fadeonly", "xswitch", "rtfirst", "v1", "main") + tuple(GUARDS) + tuple(SHADOW_FILLERS) \
+                + tuple(LEADER_SWAP):
             raise ValueError(f"unknown shadow Conductor policy {policy!r}")
         self.policy = policy
         self.members = shadow_members(policy, self.members, self.order, day, name)
+        if policy == "v1":                              # the account as it traded until 16 Nov had no guards
+            self.guards = []
         self.reason = "flat: no eligible trigger" if self.members else "pool empty"
         self.xs_mode = None                             # decided at the day's first expiry trigger
         self._ptr = {}                                  # book -> trades already read (O(new trades) a step)
@@ -459,8 +978,14 @@ class AdaptiveConductor(Conductor):
                 self._tape[sd].append(1 if (t.get("pnl_rs") or 0.0) > 0 else 0)
 
     def admit(self, m, pe, cb, books, ctx):
-        if self.policy in EXTRA_POOL or self.policy in ONLY_POOL or self.policy in FIRST_BOOK:
+        if self.policy in EXTRA_POOL or self.policy in ONLY_POOL or self.policy in FIRST_BOOK or self.policy in ("v1", "main") \
+                or self.policy in SHADOW_FILLERS or self.policy in LEADER_SWAP:   # a filler's own rule is on its pool row
             return None
+        if self.policy in GUARDS:                                   # one more rule on the main family, shadow only
+            if tier_of(m) != 1:
+                return None
+            w = dict(pe.get("weather_trig") or {}, **rules.derived(pe.get("weather_trig")))
+            return rules.check_rule(GUARDS[self.policy], w, ctx, None)
         if self.policy == "xswitch":
             if _expiry_of(pe) != self.day:                          # a normal day: the pool, as live
                 return None if m.get("book") != XS_BOOK else f"expiry switch: {XS_BOOK} trades expiry days only"
@@ -527,4 +1052,9 @@ def offline_admit(policy):
     return {"sidelock": sidelock, "whipsaw": whipsaw, "prexp": lambda trig, m, t, taken, books: None,
             "fade": lambda trig, m, t, taken, books: None,
             "fadeonly": lambda trig, m, t, taken, books: None, "xswitch": xswitch,
-            "rtfirst": lambda trig, m, t, taken, books: None}[policy]
+            "rtfirst": lambda trig, m, t, taken, books: None, "v1": lambda trig, m, t, taken, books: None,
+            "main": lambda trig, m, t, taken, books: None,
+            **{f: (lambda trig, m, t, taken, books: None) for f in tuple(SHADOW_FILLERS) + tuple(LEADER_SWAP)},
+            **{g: (lambda trig, m, t, taken, books, rid=rid: None if tier_of(m) != 1 else rules.check_rule(
+                rid, dict(t.get("weather_trig") or {}, **rules.derived(t.get("weather_trig"))), {}, None))
+               for g, rid in GUARDS.items()}}[policy]

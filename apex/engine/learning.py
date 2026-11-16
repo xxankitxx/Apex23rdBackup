@@ -77,10 +77,12 @@ def _day_ret(trades):
     return 100.0 * sum(math.log(max(1e-4, 1.0 + _r(t) / 100.0)) for t in trades)
 
 
-SHADOW_ACCOUNTS = ("conductor", "conductor_rt", "conductor_fd", "conductor_fo", "conductor_d1", "conductor_sl", "conductor_wp60",
+SHADOW_ACCOUNTS = ("conductor", "conductor_v1", "conductor_m", "conductor_ts", "conductor_alt", "conductor_g1", "conductor_g2", "conductor_g3",
+                   "conductor_g4", "conductor_f7", "conductor_f8", "conductor_f1", "conductor_f2", "conductor_f3", "conductor_f4", "conductor_f5", "conductor_f6",
+                   "conductor_rt", "conductor_fd", "conductor_fo", "conductor_d1", "conductor_sl", "conductor_wp60",
                    "conductor_xs")
 SHADOW_BOOKS = ("fade20", "fade60", "orbfade", "fade60x", "fade3x", "thr_sis", "thr_hw", "st15_c20_9y", "tp_c20_9y", "pgb_c20_9y", "pm_c20_9y",
-                "lw_c20_9y")
+                "lw_c20_9y", "ts_c20_9y", "c20_9y", "lvl_trail_re", "sq_expand", "rev_fbreak")
 SHADOW_FROM = "2026-11-16"     # the first session with every 13 and 14 Nov shadow loaded (docs/59)
 
 
@@ -95,9 +97,13 @@ def shadow_lines(days, since=SHADOW_FROM):
     show = ds[-8:]
     # 15 Nov (review): every day starts with fresh capital, so the total is the SUM of the days' all-in returns (it was
     # compounded across days, which no account here does). A day's own figure still compounds that day's trades.
-    out += ["Each day's figure compounds that day's all-in trades. The total adds the days: capital is fresh every day.", "",
-            "| account / book | days | trades | winners | sum of day % " + " ".join(f"| {d[5:]}" for d in show) + " |",
-            "|---|---|---|---|---" + "|---" * len(show) + "|"]
+    # 16 Nov (docs/65): the last column prices the same trades at the ask going in and the bid coming out. Fills are at
+    # the last traded price, which flatters a book that trades many times a day (n02_ctl_mr: +175 % became +44 %).
+    out += ["Each day's figure compounds that day's all-in trades. The total adds the days: capital is fresh every day. "
+            "The last column is the same total with every trade priced at the ask going in and the bid coming out "
+            "(where both quotes were recorded): read that one for a book that trades many times a day.", "",
+            "| account / book | days | trades | winners | sum of day % " + " ".join(f"| {d[5:]}" for d in show) + " | at the ask and the bid |",
+            "|---|---|---|---|---" + "|---" * len(show) + "|---|"]
     for b in rows:
         per = {d: days.get(b, {}).get(d) or [] for d in ds}
         tr = [t for d in ds for t in per[d]]
@@ -105,7 +111,13 @@ def shadow_lines(days, since=SHADOW_FROM):
         tot = sum(dpc.values())
         cells = " ".join(f"| {dpc[d]:+.1f}" if per[d] else "| ." for d in show)
         name = f"**{b}** (live)" if b == "conductor" else b
-        out.append(f"| {name} | {sum(1 for d in ds if per[d])} | {len(tr)} | {sum(1 for t in tr if _r(t) > 0)} | {tot:+.1f} {cells} |")
+        if any(t.get("net_pct") is not None for t in tr):
+            nett = lambda t: float(t["net_pct"]) if t.get("net_pct") is not None else _r(t)   # noqa: E731
+            net = sum(100.0 * (math.exp(sum(math.log(max(1e-4, 1.0 + nett(t) / 100.0)) for t in per[d])) - 1.0) for d in ds)
+            net = f"{net:+.1f}"
+        else:
+            net = "."
+        out.append(f"| {name} | {sum(1 for d in ds if per[d])} | {len(tr)} | {sum(1 for t in tr if _r(t) > 0)} | {tot:+.1f} {cells} | {net} |")
     return out
 
 
@@ -168,6 +180,121 @@ def xswitch_record(days, path=None, since=SHADOW_FROM):
     if put:
         fsutil.write_text(path, json.dumps(H, indent=1, sort_keys=True))
     return put
+
+
+def _photos(day, books, paper_dir=None):
+    """{book: {(key, time_in): trigger photograph}} for one day, from that day's paper file ({} when it cannot be read)."""
+    try:
+        with open(os.path.join(paper_dir or config.PAPER_DIR, f"{day}.json"), encoding="utf-8") as fh:
+            raw = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for b in books:
+        tr = (raw.get(b) or {}).get("trades") if isinstance(raw.get(b), dict) else None
+        out[b] = {(t.get("key"), t.get("time_in")): t.get("weather_trig") for t in tr or [] if isinstance(t, dict)}
+    return out
+
+
+def bench_record(days, path=None, today=None, paper_dir=None):
+    """16 Nov (docs/65): the fillers' own live record, for the bench (apex/engine/conductor.py). For every filler
+    (the pool's tier-2 books and the shadow fillers) every closed trade in the learning register on a day AFTER the
+    research seed ends, as [day, expiry_day, ret_pct, in_scenario]. in_scenario (1 / 0 / null) says whether the
+    trade's trigger photograph passes the filler's own rule; the bench leaves out the trades marked 0. Today's trades
+    are marked from today's paper file; an earlier day keeps the rows already written for it.
+    Returns (books written, {book: rows})."""
+    from . import conductor as _c
+    path = path or _c.bench_path()
+    fillers = _c.filler_rules()
+    books = sorted(fillers)
+    try:
+        with open(_c.BENCH_SEED, encoding="utf-8") as fh:
+            through = str(json.load(fh).get("through") or "")
+    except (OSError, ValueError):
+        through = ""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            old = json.load(fh).get("books") or {}
+    except (OSError, ValueError):
+        old = {}
+    photos = {}                                           # day -> that day's trigger photographs, read once
+    out = {}
+    for b in books:
+        keep = {}
+        for r in old.get(b) or []:
+            if isinstance(r, list) and len(r) >= 3 and str(r[0]) != today:
+                keep.setdefault(str(r[0]), []).append(r)
+        rows = []
+        for d in sorted(days.get(b, {})):
+            if d <= through:
+                continue
+            if d in keep:
+                rows += keep[d]
+                continue
+            if not days[b][d]:                            # the register keeps a day with no trade as an empty list:
+                continue                                  # nothing to write, and no paper file to read for it
+            if d not in photos:                           # 16 Nov (review): every day written now, not only today:
+                photos[d] = _photos(d, books, paper_dir)  # a day back-filled on a later evening is marked as well
+            for t in days[b][d] or []:
+                try:
+                    w = (photos[d].get(b) or {}).get((t.get("key"), t.get("time_in")))
+                    rows.append([d, _c._expiry_of(t) == d, round(float(_r(t)), 3), _c.in_scenario(fillers[b], w)])
+                except (TypeError, ValueError):
+                    continue
+        out[b] = rows
+    fsutil.write_text(path, json.dumps({"about": "the fillers' own trades after the research seed, live record "
+                                                 "(learning.bench_record): [day, expiry_day, ret_pct, in_scenario]",
+                                        "rules": fillers, "books": out}, separators=(",", ":")))
+    return books, out
+
+
+BRAKE_FROM, BRAKE_N = "2026-11-17", 10
+
+
+def brake_lines(days, since=BRAKE_FROM, n=BRAKE_N):
+    """16 Nov (docs/65 section 2c): the forward brake, report only. The new pool went live on 17 Nov on a check of
+    direction, not on proof. conductor_v1 keeps trading the old pool beside it. After `n` live sessions: if the live
+    account is not ahead of conductor_v1 in sum, or is worse on more days than it is better, the pool goes back to the
+    old one (a dated row in apex/rules/pool.json: this function only counts and says so)."""
+    pct = lambda tr: 100.0 * (math.exp(_day_ret(tr) / 100.0) - 1.0)
+    ds = sorted({d for b in days for d in days.get(b, {}) if d >= since})
+    out = ["", "## The brake: the new pool against the old one, live (docs/65 section 2c)", "",
+           "The pool that trades from 17 Nov went live on a check of direction. It is UNPROVEN until this count and the "
+           "standing standard say otherwise.", ""]
+    if not ds:
+        return out + [f"No session since {since} yet. The verdict comes after {n} live sessions."]
+    rows = [(d, pct(days.get("conductor", {}).get(d) or []), pct(days.get("conductor_v1", {}).get(d) or [])) for d in ds]
+    out += ["| Day | Live account | Old pool (conductor_v1) | Difference |", "|---|---|---|---|"]
+    use = rows[:n]                                        # the sessions the verdict counts: the first n, and only those
+    out += [f"| {d} | {a:+.1f} % | {b:+.1f} % | {a - b:+.1f} |" for d, a, b in use]
+    sa, sb = sum(a for _d, a, _b in use), sum(b for _d, _a, b in use)
+    better, worse = sum(1 for _d, a, b in use if a - b > 0.005), sum(1 for _d, a, b in use if a - b < -0.005)
+    line = (f"After {len(use)} of {n} sessions: live {sa:+.1f} %, old pool {sb:+.1f} %; the live account is better on {better} "
+            f"day(s) and worse on {worse}.")
+    if len(use) < n:
+        return out + ["", line + " No verdict before the tenth session."]
+    back = sa <= sb or worse > better
+    return out + ["", line + (" **The brake applies: the pool goes back to the old one** (add the dated rows to apex/rules/pool.json)."
+                              if back else " The new pool stays. It is still unproven until the standing standard is met.")]
+
+
+def bench_lines(today, books):
+    """the bench as report lines: for each filler and each kind of day, whether it may trade TOMORROW and on what record."""
+    from . import conductor as _c
+    if not books:
+        return []
+    lines = ["", "## The bench: may each filler trade, by its own record (docs/65)", "",
+             "A filler is a book that trades only while the main family is silent. The record is the filler's own trades "
+             "inside the scenario of its rule. Live filler(s): "
+             + (", ".join(sorted({e.get("book") for e in (_c.load_pool().get("entries") or []) if _c.tier_of(e) == 2})) or "none")
+             + "; the others run in shadow accounts (conductor_f1 to f6).", "",
+             "| Filler | Kind of day | Verdict from its own earlier trades |", "|---|---|---|"]
+    nxt = "9999-12-31"                                    # every recorded day counts for tomorrow's verdict
+    for b in books:
+        for expiry in (False, True):
+            ok, why = _c.bench_verdict(b, nxt, expiry)
+            lines.append(f"| {b} | {'expiry' if expiry else 'normal'} | {'in' if ok else '**benched**'}: {why.split(': ', 1)[-1]} |")
+    return lines
 
 
 def sprt_lines(n):
@@ -886,6 +1013,15 @@ def learn(today: str = None):
         lines += _funnel.lines(today, s["champion"])
     except Exception as e:
         lines += ["", f"(opportunity funnel section failed: {e})"]
+    try:                                       # 16 Nov (docs/65): the fillers' record for the bench, and its verdicts
+        bbooks, _rows = bench_record(days, today=today)
+        lines += bench_lines(today, bbooks)
+    except Exception as e:
+        lines += ["", f"(bench section failed: {e})"]
+    try:                                       # 16 Nov (docs/65 section 2c): the forward brake against the old pool
+        lines += brake_lines(days)
+    except Exception as e:
+        lines += ["", f"(brake section failed: {e})"]
     try:
         put = xswitch_record(days)
         if put:

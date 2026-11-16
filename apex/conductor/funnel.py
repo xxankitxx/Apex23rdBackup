@@ -97,11 +97,17 @@ def funnel(rows, day):
     moments = set()
     closed = winners = 0
     own_t, waits = None, []                           # the trigger the account is waiting on; seconds to each release
+    sold_t, unfilled = None, []                       # the last take-over's second; take-overs whose entry never opened
+    hand_t, dropped = None, []                        # the same for a hand-over: the filler's claim dropped, then no entry
     late_fills = []                                   # fills that came from a look after the window (15 Nov rule)
     for r in rows:
         e, t = r.get("event"), r["t"]
         spend(t)
         ev[e] += 1
+        if e == "takeover":
+            sold_t = t
+        if e == "handover":
+            hand_t = t
         if e in TRIGGERS:
             moments.add(round(t, 3))                  # sibling books firing on one step are one moment
             fired[r.get("book")] += 1
@@ -121,7 +127,14 @@ def funnel(rows, day):
                 pass
             own_t = None
             state = "holding a trade"
+        elif e == "handover":                       # 16 Nov: a filler's unfilled claim went to the main family
+            own_t = None
+            state = "flat: no eligible trigger"
         elif e in ("release", "unaffordable"):
+            if own_t is not None and own_t == sold_t:     # the filler's trade was sold for this entry, which never opened
+                unfilled.append({"time": r.get("time"), "book": r.get("book"), "why": str(r.get("why") or e)})
+            if own_t is not None and own_t == hand_t:     # the filler's claim was dropped for it, and it never opened
+                dropped.append({"time": r.get("time"), "book": r.get("book"), "why": str(r.get("why") or e)})
             if e == "release":
                 wait = (t - own_t) if own_t is not None else None
                 kind = lapse_kind(r.get("why"), wait)
@@ -146,7 +159,8 @@ def funnel(rows, day):
     return {"day": day, "seconds": dict(sec), "events": dict(ev), "moments": len(moments), "fired": dict(fired),
             "owned": dict(owned), "took": dict(took), "closed": closed, "winners": int(winners),
             "lapse_why": dict(lapse_why), "lapse_contracts": len(lapse_keys - {None}),
-            "engine_late": lapse_why.get(LAPSE_LATE, 0), "lapse_waits": sorted(waits), "late_fills": sorted(late_fills)}
+            "engine_late": lapse_why.get(LAPSE_LATE, 0), "lapse_waits": sorted(waits), "late_fills": sorted(late_fills),
+            "takeover_unfilled": unfilled, "handover_unfilled": dropped}
 
 
 def lines(day, account="conductor", paper_dir=None):
@@ -172,7 +186,11 @@ def lines(day, account="conductor", paper_dir=None):
             f"| ... filled | {fill} |",
             f"| ... released without a fill | {rel} |",
             f"| Not taken: the account was occupied | {e.get('occupied', 0) + e.get('pending', 0)} |",
-            f"| Not taken: refused by a rule or policy | {e.get('rule_block', 0)} |",
+            f"| Not taken: refused by a rule, the bench or the delta line | {e.get('rule_block', 0)} |",
+            f"| Filler trades handed over to the main family (take-over) | {e.get('takeover', 0)} |",
+            f"| ... sold, and the main family's entry then did not open (account left flat) | {len(f['takeover_unfilled'])} |",
+            f"| Filler entries dropped for the main family before they filled | {e.get('handover', 0)} |",
+            f"| ... dropped, and the main family's entry then did not open (account left flat) | {len(f['handover_unfilled'])} |",
             f"| Not taken: one lot was unaffordable | {e.get('unaffordable', 0)} |",
             f"| Trades closed | {f['closed']}, {f['winners']} in profit |"]
     if rel:
@@ -196,6 +214,16 @@ def lines(day, account="conductor", paper_dir=None):
     if books:
         out += ["", "| Pool book | Times it fired | Times the account chose it | Trades it gave the account |", "|---|---|---|---|"]
         out += [f"| {k} | {f['fired'].get(k, 0)} | {f['owned'].get(k, 0)} | {f['took'].get(k, 0)} |" for k in books]
+    def _blk(why):                                    # the refusal's kind: the bench and the delta line by name
+        why = str(why or "")
+        if "BENCHED" in why:
+            return "the bench"
+        if why.startswith("account rule"):
+            return "the delta line"
+        return why.split(":")[0][:40]
+    why_blk = Counter(_blk(r.get("why")) for r in rows if r.get("event") == "rule_block")
+    if why_blk:
+        out += ["", "Refusals by reason: " + "; ".join(f"{n} x {w}" for w, n in why_blk.most_common(6)) + "."]
     out += ["", "A market move that fired no pool book is not counted here."]
     return out
 

@@ -73,9 +73,14 @@ def test_repo_tree_is_clean():
     assert run_apex.scan_credentials(ROOT) == [], run_apex.scan_credentials(ROOT)
 
 
-@pytest.mark.xfail(reason="owner tracks secrets/ and data/ in git (commit e1ff7a1); .gitignore no longer lists them", strict=False)
 def test_gitignore_check():
-    assert run_apex.gitignore_ok(ROOT)
+    # 16 Nov (owner: "Yes, after close"): secrets/ and data/ are kept in git by the owner's choice, so preflight
+    # reports the state as a NOTE and no longer fails on it. gitignore_ok itself is unchanged (used below).
+    note = run_apex.gitignore_note(ROOT)
+    assert "the owner's choice" in note and "logs/ ignored: yes" in note
+    import inspect
+    src = inspect.getsource(run_apex.cmd_preflight)
+    assert "gitignore_note(ROOT)" in src and "check(\".gitignore" not in src      # a note, not a GO / NO-GO line
     with tempfile.TemporaryDirectory() as d:          # not a git repo: falls back to .gitignore
         with open(os.path.join(d, ".gitignore"), "w") as f:
             f.write("secrets/\n")
@@ -256,7 +261,7 @@ def test_validate_rejects_unknown_and_conflicting_keys():
 def test_registry_values_unchanged():
     """WP-6 must not move a number (D-033): the registry is exactly the baseline one."""
     assert config.TRIGGER == {"m_star": 2.0, "s_star": 0.50, "L_star": 3.0, "d_star": 12.0}
-    assert len(config.VARIANTS) == 124 and config.IV_RISE_CAP == 1.5     # +lw_c20_9y (15 Nov, docs/64) +fade3x +conductor_xs (15 Nov, docs/60) +1 re-entry twin (11 Nov, docs/49) +2 forecast twins of c20_9y, +4 forecast shadows (10 Nov, docs/41); +4 third-batch books (10 Nov, docs/39) +8 second-generation books (9 Nov, docs/37) +conductor (8 Nov) +14 restricted books (7 Nov, docs/31; spot_pb45_r003 off 8 Nov) +c20_9e +c20_9h +c20_9s +c20_9y shadows (3-4 Nov) +ivinterp +novol +trend +2 spot (D-116) +d20 +tvfast (D-118) +fade_switch (D-121) +spot nolock (D-127) +spot first-touch twin (D-131) +pullback book (D-134) +dual shadow (D-137) +4 council-9 books (D-141) +4 buyer-edge books +3 gain-trail books (27 Oct) +4 re-entry/breakeven twins (27 Oct night) +c20_9v (D-148)
+    assert len(config.VARIANTS) == 143 and config.IV_RISE_CAP == 1.5     # +19 on 16 Nov (docs/65) +lw_c20_9y (15 Nov, docs/64) +fade3x +conductor_xs (15 Nov, docs/60) +1 re-entry twin (11 Nov, docs/49) +2 forecast twins of c20_9y, +4 forecast shadows (10 Nov, docs/41); +4 third-batch books (10 Nov, docs/39) +8 second-generation books (9 Nov, docs/37) +conductor (8 Nov) +14 restricted books (7 Nov, docs/31; spot_pb45_r003 off 8 Nov) +c20_9e +c20_9h +c20_9s +c20_9y shadows (3-4 Nov) +ivinterp +novol +trend +2 spot (D-116) +d20 +tvfast (D-118) +fade_switch (D-121) +spot nolock (D-127) +spot first-touch twin (D-131) +pullback book (D-134) +dual shadow (D-137) +4 council-9 books (D-141) +4 buyer-edge books +3 gain-trail books (27 Oct) +4 re-entry/breakeven twins (27 Oct night) +c20_9v (D-148)
     assert config.VARIANTS["m2.0_s0.5_bookexit"]["exit_book"] is True
     assert config.CONTROLS == ("futures_only", "random_entry", "premium_momentum")
 

@@ -395,23 +395,43 @@
   "src": "research"
  },
  "2026-10-19": {
-  "champ": 6.21,
-  "fade": -0.938,
-  "src": "research"
+  "champ": 21.775,
+  "fade": 0.0,
+  "src": "engine replay of 15 Nov (night15q); replaced the research row on 16 Nov, docs/65",
+  "was": {
+   "champ": 6.21,
+   "fade": -0.938,
+   "src": "research"
+  }
  },
  "2026-10-27": {
-  "champ": 42.182,
-  "fade": -13.455,
-  "src": "research"
+  "champ": 532.038,
+  "fade": -11.082,
+  "src": "engine replay of 15 Nov (night15q); replaced the research row on 16 Nov, docs/65",
+  "was": {
+   "champ": 42.182,
+   "fade": -13.455,
+   "src": "research"
+  }
  },
  "2026-11-03": {
-  "champ": -66.768,
-  "fade": -2.037,
-  "src": "research"
+  "champ": -36.254,
+  "fade": -4.478,
+  "src": "engine replay of 15 Nov (night15q); replaced the research row on 16 Nov, docs/65",
+  "was": {
+   "champ": -66.768,
+   "fade": -2.037,
+   "src": "research"
+  }
  },
  "2026-11-09": {
-  "champ": -63.779,
-  "fade": 79.478,
-  "src": "research"
+  "champ": 43.166,
+  "fade": 77.669,
+  "src": "engine replay of 15 Nov (night15q); replaced the research row on 16 Nov, docs/65",
+  "was": {
+   "champ": -63.779,
+   "fade": 79.478,
+   "src": "research"
+  }
  }
 }

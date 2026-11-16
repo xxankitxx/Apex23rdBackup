@@ -89,20 +89,50 @@ CODED = {"R-002": r002, "R-003": r003, "R-004": r004, "R-005": r005}
 # here straight from the photograph: `weather_trig.<factor> <op> <line>`; a missing value blocks the entry, like
 # R-002's unknown trend. An indicator factor "field=value" (search.features) is 1.0 when str(field) == value.
 REGISTER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules", "register.json")
-_REG = {"path": None, "mtime": None, "rules": {}}
+_REG = {"path": None, "mtime": None, "rules": {}, "error": None}
 
 
 def register_rules(path=REGISTER):
     """{id: rule} from the register (re-read when the file changes; the register is add-only)."""
     try:
         mt = os.path.getmtime(path)
-    except OSError:
-        return {}
+    except OSError as e:
+        if _REG["path"] != path:
+            return {}
+        _REG["error"] = f"{type(e).__name__}: {e}"         # the file vanished mid-session: the last good copy stays
+        return _REG["rules"]
+    if _REG["path"] == path and _REG["mtime"] == mt:
+        _REG["error"] = None                               # the file is there and is the one in force: no trouble now
     if _REG["path"] != path or _REG["mtime"] != mt:
-        with open(path, encoding="utf-8") as fh:
-            _REG["rules"] = {r["id"]: r for r in json.load(fh)["rules"]}
+        try:
+            with open(path, encoding="utf-8") as fh:
+                new = {r["id"]: r for r in json.load(fh)["rules"]}
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            # 16 Nov (review): a half-saved, locked or broken register must never raise into the account's step (every
+            # account would lose the trigger, the rule-free leader included). The last good copy stays in force. The
+            # failed read is NOT remembered under the file's time, so the next call tries again: a half-saved file is
+            # usually whole a moment later. The error is kept for the account's log and for config.validate().
+            _REG["error"] = f"{type(e).__name__}: {e}"
+            if _REG["path"] != path:
+                _REG["rules"], _REG["path"], _REG["mtime"] = {}, path, None
+            return _REG["rules"]
+        _REG["rules"], _REG["error"] = new, None
         _REG["path"], _REG["mtime"] = path, mt
     return _REG["rules"]
+
+
+def register_error():
+    """Why the register could not be read the last time it changed (None when it was read)."""
+    register_rules()
+    return _REG.get("error")
+
+
+def checkable(rule):
+    """True when a machine can run the rule: a factor line, or a non-empty allow_all / block_any. A prose-only row
+    answers "not a factor rule" to every trigger, so it must never stand on a pool row or as a guard."""
+    if rule.get("allow_all") or rule.get("block_any"):
+        return True
+    return rule.get("factor") is not None and rule.get("op") in (">=", "<") and rule.get("line") is not None
 
 
 def factor_value(w, factor):
@@ -120,8 +150,105 @@ def factor_value(w, factor):
         return None
 
 
+def derived(w):
+    """16 Nov (owner: "without using option greeks or mathematics before entering"; docs/65). Measurements worked out
+    FROM the photograph, in the option's own units, so a register rule can check them like any other item:
+        need10_pts    index points the option needs for +10 % of premium: 0.10 * premium / |delta|
+        room_ext_pts  points from the index to the day's extreme AHEAD of the trade (the high for a call, the low for a put)
+        room_ext_x    that room in units of need10_pts (0.5 = the day's extreme is half the needed move away)
+        room_lvl_x    the nearer of the day's extreme and the next floor pivot ahead, in units of need10_pts
+    Only what can be worked out is returned. The engine and the offline simulator both add these before a rule runs."""
+    out = {}
+    if not w:
+        return out
+    try:
+        d, prem = float(w["delta"]), float(w["premium"])
+    except (KeyError, TypeError, ValueError):
+        return out
+    if abs(d) < 1e-6 or prem <= 0:
+        return out
+    need = 0.10 * prem / abs(d)
+    out["need10_pts"] = round(need, 3)
+    ext = w.get("dist_hi") if d > 0 else w.get("dist_lo")
+    try:
+        ext = float(ext)
+    except (TypeError, ValueError):
+        return out
+    out["room_ext_pts"] = round(ext, 2)
+    out["room_ext_x"] = round(ext / need, 4)
+    try:
+        piv = float(w.get("piv_next_ahead"))
+        out["room_lvl_x"] = round(min(ext, piv) / need, 4)
+    except (TypeError, ValueError):
+        out["room_lvl_x"] = out["room_ext_x"]
+    return out
+
+
+def _cond(c, w):
+    """One {factor, op, line} check on a photograph: (True | False | None when the item is unknown, value)."""
+    v = factor_value(w, c.get("factor"))
+    if v is None:
+        return None, None
+    try:
+        line = float(c.get("line"))
+    except (TypeError, ValueError):
+        return None, v
+    op = c.get("op")
+    return (v >= line if op == ">=" else (v < line if op == "<" else None)), v
+
+
+def _say(c, v=None):
+    return f"{c.get('factor')}" + (f" = {v:g}" if v is not None else "") + f" {c.get('op')} {float(c.get('line')):g}"
+
+
+def composite(rule, w):
+    """16 Nov (owner: the live account must check the photograph before it buys; docs/65). A register rule made of
+    several yes/no checks, each on ONE photograph item:
+        allow_all  [check, ...]            enter only if EVERY check holds; an unknown item refuses (as R-019 does)
+        block_any  [[check, ...], ...]     refuse if in ANY group EVERY check holds; an unknown item never blocks
+    A veto must not turn a missing measurement into a missed trade, so block_any needs every item of the group known.
+    None = allowed, else the refusal text."""
+    rid = rule.get("id")
+    for c in rule.get("allow_all") or ():
+        ok, v = _cond(c, w)
+        if ok is None:
+            return f"{rid}: {c.get('factor')} unknown at the trigger"
+        if not ok:
+            return f"{rid}: needs {_say(c)}, it is {v:g}"
+    for i, grp in enumerate(rule.get("block_any") or ()):
+        res = [_cond(c, w) for c in grp]
+        if res and all(ok is True for ok, _v in res):
+            return f"{rid}: veto {i + 1} (" + " and ".join(_say(c, v) for c, (_ok, v) in zip(grp, res)) + ")"
+    return None
+
+
+def rule_problems(rule):
+    """Why a register rule cannot be checked as written (empty list = fine). Coded rules and prose-only rows pass."""
+    bad, rid = [], rule.get("id")
+
+    def chk(c, where):
+        if not isinstance(c, dict) or not isinstance(c.get("factor"), str) or c.get("op") not in (">=", "<"):
+            bad.append(f"{rid}: {where}: each check needs a factor and an op of >= or <")
+            return
+        try:
+            float(c.get("line"))
+        except (TypeError, ValueError):
+            bad.append(f"{rid}: {where}: line {c.get('line')!r} is not a number")
+    for c in rule.get("allow_all") or ():
+        chk(c, "allow_all")
+    for i, grp in enumerate(rule.get("block_any") or ()):
+        if not isinstance(grp, (list, tuple)) or not grp:
+            bad.append(f"{rid}: block_any group {i + 1} is empty")
+            continue
+        for c in grp:
+            chk(c, f"block_any group {i + 1}")
+    return bad
+
+
 def generic(rule, w):
     """A factor/op/line rule on a photograph: None = allowed, else the refusal text."""
+    if rule.get("allow_all") is not None or rule.get("block_any") is not None:
+        return composite(rule, w)
     f, op, line = rule.get("factor"), rule.get("op"), rule.get("line")
     if f is None or op not in (">=", "<") or line is None:
         return f"{rule.get('id')}: not a factor rule"

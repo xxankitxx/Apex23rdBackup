@@ -1,5 +1,5 @@
 {
- "about": "The Conductor's pool (docs/28 §7, apex/engine/conductor.py). Book-plus-rule pairs, add-only, every entry dated: an entry is in the pool from its `from` date (a replay of an earlier day runs the pool as it stood then). rule = a register id (apex/rules/register.json; coded R-00x or a factor/op/line rule from a weather card) or null for the book unrestricted. standing: full | low (same-tick priority, then ret_per_trade = the pair's test-day return per trade, then the engine's book order). Owner, 8 Nov 2026: the pool is filled from the 14-day all-item cards and the Conductor runs live on paper from 9 Nov; the official standard scores every pair as it goes.",
+ "about": "The Conductor's pool (docs/28 §7, apex/engine/conductor.py). Book-plus-rule pairs, add-only, every entry dated: an entry is in the pool from its `from` date (a replay of an earlier day runs the pool as it stood then). rule = a register id (apex/rules/register.json; coded R-00x or a factor/op/line rule from a weather card) or null for the book unrestricted. standing: full | low (same-tick priority, then ret_per_trade = the pair's test-day return per trade, then the engine's book order). Owner, 8 Nov 2026: the pool is filled from the 14-day all-item cards and the Conductor runs live on paper from 9 Nov; the official standard scores every pair as it goes.  16 Nov 2026: `tier` (1 = main family, default; 2 = filler). A filler trades while the main family is silent, and a main-family trigger takes the account over from a filler's trade (docs/65).",
  "entries": [
   {
    "book": "c20_9y",
@@ -45,6 +45,116 @@
    "ret_basis": "discovery days (in-sample)",
    "from": "2026-11-09",
    "note": "unrestricted (owner, 9 Nov: c20 family pool); 73% winners, mean +4.4 % per trade on the 14-day card (in-sample)"
+  },
+  {
+   "book": "c20_9y",
+   "rule": null,
+   "standing": "low",
+   "ret_per_trade": 12.088,
+   "ret_basis": "discovery days (in-sample)",
+   "from": "2026-11-16",
+   "to": "2026-11-16",
+   "note": "the last day of the unrestricted five-book pool (owner, 16 Nov: the account must check the photograph and trade in more ways; docs/65). From 17 Nov the rows below."
+  },
+  {
+   "book": "c20_9s",
+   "rule": null,
+   "standing": "low",
+   "ret_per_trade": 11.441,
+   "ret_basis": "discovery days (in-sample)",
+   "from": "2026-11-16",
+   "to": "2026-11-16",
+   "note": "the last day of the unrestricted five-book pool (owner, 16 Nov: the account must check the photograph and trade in more ways; docs/65). From 17 Nov the rows below."
+  },
+  {
+   "book": "c20_9v",
+   "rule": null,
+   "standing": "low",
+   "ret_per_trade": 9.897,
+   "ret_basis": "discovery days (in-sample)",
+   "from": "2026-11-16",
+   "to": "2026-11-16",
+   "note": "the last day of the unrestricted five-book pool (owner, 16 Nov: the account must check the photograph and trade in more ways; docs/65). From 17 Nov the rows below."
+  },
+  {
+   "book": "c20_9x",
+   "rule": null,
+   "standing": "low",
+   "ret_per_trade": 9.605,
+   "ret_basis": "discovery days (in-sample)",
+   "from": "2026-11-16",
+   "to": "2026-11-16",
+   "note": "the last day of the unrestricted five-book pool (owner, 16 Nov: the account must check the photograph and trade in more ways; docs/65). From 17 Nov the rows below."
+  },
+  {
+   "book": "c20_9t",
+   "rule": null,
+   "standing": "low",
+   "ret_per_trade": 4.385,
+   "ret_basis": "discovery days (in-sample)",
+   "from": "2026-11-16",
+   "to": "2026-11-16",
+   "note": "the last day of the unrestricted five-book pool (owner, 16 Nov: the account must check the photograph and trade in more ways; docs/65). From 17 Nov the rows below."
+  },
+  {
+   "book": "st15_c20_9y",
+   "rule": null,
+   "standing": "full",
+   "tier": 1,
+   "ret_per_trade": 8.14,
+   "ret_basis": "13 discovery sessions of 16 Nov (in-sample)",
+   "from": "2026-11-17",
+   "note": "the leader of the main family: c20_9y with the 15-minute stall exit on normal days (docs/57, docs/65). Its exits own the family's shared entries: 16 Nov's one trade ends -3.6 % instead of -14.9 %."
+  },
+  {
+   "book": "c20_9s",
+   "rule": "R-021",
+   "standing": "low",
+   "tier": 1,
+   "ret_per_trade": 11.441,
+   "ret_basis": "discovery days (in-sample)",
+   "from": "2026-11-17",
+   "note": "main family, normal days only (R-021, docs/65)"
+  },
+  {
+   "book": "c20_9v",
+   "rule": "R-021",
+   "standing": "low",
+   "tier": 1,
+   "ret_per_trade": 9.897,
+   "ret_basis": "discovery days (in-sample)",
+   "from": "2026-11-17",
+   "note": "main family, normal days only (R-021, docs/65)"
+  },
+  {
+   "book": "c20_9x",
+   "rule": "R-021",
+   "standing": "low",
+   "tier": 1,
+   "ret_per_trade": 9.605,
+   "ret_basis": "discovery days (in-sample)",
+   "from": "2026-11-17",
+   "note": "main family, normal days only (R-021, docs/65)"
+  },
+  {
+   "book": "c20_9t",
+   "rule": "R-021",
+   "standing": "low",
+   "tier": 1,
+   "ret_per_trade": 4.385,
+   "ret_basis": "discovery days (in-sample)",
+   "from": "2026-11-17",
+   "note": "main family, normal days only (R-021, docs/65)"
+  },
+  {
+   "book": "lvl_trail_re",
+   "rule": "R-022",
+   "standing": "low",
+   "tier": 2,
+   "ret_per_trade": 5.01,
+   "ret_basis": "13 discovery sessions of 16 Nov, VWAP-side trades (in-sample)",
+   "from": "2026-11-17",
+   "note": "tier 2, the idle-time filler: the champion of 28 Oct (spot pullback on normal days, breakout retest on expiry days), only with the futures on the trade's side of VWAP (R-022). A main-family trigger takes the account over from it (docs/65)."
   }
  ]
 }

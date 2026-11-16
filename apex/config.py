@@ -127,6 +127,11 @@ ENTRY_FILL_MAX_S = 3.0
 # this many seconds after the trigger (the limit an exit already waits, EXIT_DEFER_MAX_S). With an engine that keeps
 # up nothing changes: the entry lapses after ENTRY_FILL_MAX_S as before (16 Nov review, paper.try_fill_entry).
 ENTRY_LATE_LOOK_MAX_S = 10.0
+# 16 Nov (docs/65): the owner's standing rule, at the ACCOUNT. The live account buys at the money or in the money only.
+# The c20 books choose such strikes themselves; from 17 Nov the pool also holds books of other families, some of which
+# aim at |delta| 0.46 on normal days, so the account refuses any pool trigger whose option's |delta| at the trigger is
+# known and below this line. Unknown delta: not refused (a missing measurement never costs a trade).
+CONDUCTOR_MIN_DELTA = 0.52
 
 # ── v1 trigger (D-033): four tunables ────────────────────────────────────────
 TRIGGER = {
@@ -520,6 +525,48 @@ VARIANTS["conductor_rt"] = dict(_G, conductor=True, shadow_policy="rtfirst", twi
 # this twin now differs only when the OPTION is quiet: its first print comes later than the 3 s window. Shadow twin,
 # in no pool, registered LAST.
 VARIANTS["lw_c20_9y"] = dict(_G, council="c20_9y", twin=True, entry_wait_exp=10.0)
+# 16 Nov (owner: "more shadows part of the live system", docs/65): the live account now checks the photograph and
+# pools more books (apex/rules/pool.json rows dated 17 Nov on). conductor_v1 = the account as it traded until 16 Nov
+# (the five c20 books, every trigger taken), kept as a shadow so each evening shows old against new. Registered LAST.
+VARIANTS["conductor_v1"] = dict(_G, conductor=True, shadow_policy="v1", twin=True, raw_of="c20_9x")
+# 16 Nov (docs/65): ts_c20_9y = c20_9y with both tested exit changes (expiry days: take profit at +60 %, as tp_c20_9y;
+# normal days: the 15-minute stall exit, as st15_c20_9y). A shadow book: the live account's leader from 17 Nov is
+# st15_c20_9y (apex/rules/pool.json); conductor_ts below is the live pool led by this book instead.
+VARIANTS["ts_c20_9y"] = dict(_G, council="c20_9y_ts", twin=True)
+# conductor_m = the live pool's MAIN family alone (tier 1), no fillers and so no take-over: each evening shows what
+# the fillers added or cost. Shadow account.
+VARIANTS["conductor_m"] = dict(_G, conductor=True, shadow_policy="main", twin=True, raw_of="c20_9x")
+# The guard accounts (apex/engine/conductor.py GUARDS): the live pool with one more photograph rule on the main family.
+# g1 room to the nearest level on normal days (R-023), g2 room to the day's extreme (R-024), g3 no put after VIX fell
+# (R-025), g4 the premium has been quiet (R-026). Shadow only. (g5, R-027, was withdrawn the same evening: its item is
+# not the same live as in a replay, docs/65 section 2c.)
+for _g in ("g1", "g2", "g3", "g4"):
+    VARIANTS["conductor_" + _g] = dict(_G, conductor=True, shadow_policy=_g, twin=True, raw_of="c20_9x")
+# The shadow fillers (apex/engine/conductor.py SHADOW_FILLERS): the live pool plus one more idle-time book behind its
+# own rule. f1 the quiet breakout retest near expiry (spot_dc12_t12, R-028), f2 the opening-range fade when the account
+# has been idle 30 minutes (orbfade, R-029), f3 the live filler's sister book t28_fill on the VWAP side (R-022),
+# f4 the 30-second fade while range mode is on (n02_ctl_mr, R-030), f5 the forecast's top 1 % edge (p02_top1, no rule),
+# f6 the relaxation fade from 13:30 (n02_relax, R-031).
+for _g in ("f1", "f2", "f3", "f4", "f5", "f6"):
+    VARIANTS["conductor_" + _g] = dict(_G, conductor=True, shadow_policy=_g, twin=True, raw_of="c20_9x")
+# conductor_ts = the live pool led by ts_c20_9y (the +60 % take-profit on expiry days) instead of st15_c20_9y. It
+# differs from the live account on expiry days only. Shadow account.
+VARIANTS["conductor_ts"] = dict(_G, conductor=True, shadow_policy="ts", twin=True, raw_of="c20_9x")
+# conductor_alt = the live pool under the other of the two leaders (st15_c20_9y / c20_9y): the stall exit against the
+# plain exits, on every normal day, whichever of them is live. Shadow account.
+VARIANTS["conductor_alt"] = dict(_G, conductor=True, shadow_policy="alt", twin=True, raw_of="c20_9x")
+# 16 Nov (owner: "you have kept me stuck in these pullback-only trades"; docs/65 section 3.3). NEW ENTRY STYLES written
+# and tested by the investigating agents that evening, each ported into apex/engine/council and checked by a second
+# agent (trade for trade equal to the research class on the 12 fast-simulator sessions, no look-ahead, timed). None is
+# good enough in-sample for the live account, so each is a shadow book with its own shadow filler account:
+#   sq_expand   a tight 15-minute box broken in the direction the day has taken (both kinds of day)
+#   rev_fbreak  the failed break of the day's high or low (normal days only)
+# conductor_f7 / f8 = the live pool plus that book as one more filler. twin=True keeps a shadow book out of the "books
+# firing" counts of the photograph. Registered LAST.
+VARIANTS["sq_expand"] = dict(_G, council="sq_expand", twin=True)
+VARIANTS["rev_fbreak"] = dict(_G, council="rev_fbreak", twin=True)
+for _g in ("f7", "f8"):
+    VARIANTS["conductor_" + _g] = dict(_G, conductor=True, shadow_policy=_g, twin=True, raw_of="c20_9x")
 CHAMPION_DEFAULT = "c20_9x"  # 1 Nov (owner): back from c20_9t after its 8-day replay; before: c20_9t (31 Oct, never live), t28_gap (29 Oct 11:40), t28_cheap (29 Oct morning), t28_gap (28 Oct evening), lvl_trail_re (28 Oct), edge_gate_trail and edge_gate_only (27 Oct), spot_dual_lvl (D-142), edge_gate_trail and edge_gate_only (27 Oct), spot_dual_lvl (D-142)
 # D-124 (owner, 20 Oct 16:16: "Apply spot_dc12_t12 thoroughly on my code"): the champion is the owner's choice.
 # learning.load_state applies it ONCE to an existing state (the champion lives in data/learning/state.json,

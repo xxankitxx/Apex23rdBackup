@@ -611,6 +611,18 @@ def gitignore_ok(root=ROOT):
     return {"secrets", "data", "logs"} <= lines
 
 
+def gitignore_note(root=ROOT):
+    """16 Nov (owner: "Yes, after close"): the preflight line about .gitignore, as a NOTE. secrets/ and data/ are kept
+    in git by the owner's standing choice, so the old check (all three folders ignored) failed every morning and
+    turned a clean preflight into NO-GO. The line now reports and never decides."""
+    try:
+        r = subprocess.run(["git", "-C", root, "check-ignore", "-q", "logs/x"], capture_output=True, timeout=10).returncode
+        logs = "yes" if r == 0 else ("no" if r == 1 else "unknown")
+    except Exception:
+        logs = "unknown"
+    return f"secrets/ and data/ are kept in git (the owner's choice); logs/ ignored: {logs}"
+
+
 def cmd_preflight(profile):
     from apex import config
     res = []
@@ -642,7 +654,7 @@ def cmd_preflight(profile):
     check("weekly expiries", len(w) == 2, f"{w[0]} and {w[1]}" if len(w) == 2 else "")
     leaks = scan_credentials(ROOT)
     check("no credential-shaped strings outside secrets/", not leaks, ", ".join(leaks))
-    check(".gitignore excludes secrets/, data/ and logs/", gitignore_ok(ROOT))
+    print(f"  [NOTE] {gitignore_note(ROOT)}")       # 16 Nov: a note, no longer a GO / NO-GO line (gitignore_note)
     check(f"port {config.PORT} free", not port_busy(config.PORT))
     trust = "n/a"
     try:

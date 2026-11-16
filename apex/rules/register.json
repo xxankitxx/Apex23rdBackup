@@ -278,6 +278,280 @@
    "source": "10-agent rule team, 8-9 Nov (found by searching the past; pre-registered, shadow; frozen before the 9 Nov open)",
    "reason": "rule team 9 Nov (data/replay/batch/v3_cards_2026-11-08/team/TEAM_REPORT.md): 10 of 10 such trades lost on the 10 discovery days, 2 of 2 on the held-out days; shares 8 triggers with c20_9y; full-width shuffle test does not beat luck, so it is frozen here as a pre-registered hypothesis and judged on live days only",
    "shadow": true
+  },
+  {
+   "id": "R-021",
+   "name": "c20 siblings: normal days only",
+   "kind": "entry",
+   "family": "BOOK:c20_9s, c20_9v, c20_9x, c20_9t",
+   "block_any": [
+    [
+     {
+      "factor": "expiry_day",
+      "op": ">=",
+      "line": 0.5
+     }
+    ]
+   ],
+   "condition": "no entry on an expiry day (weather_trig.expiry_day true at the trigger second). On an expiry day these four books are c20_9y WITHOUT its IV-rich veto, so in the pool they re-took the trades the leader had refused.",
+   "restricted_book": "c20_9s / c20_9v / c20_9x / c20_9t as pool members from 17 Nov",
+   "free_book": "the same books unrestricted (the pool until 16 Nov)",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov, agent a08 (docs/65); a structural fault of the pool, read from the books' code, then measured",
+   "reason": "13 discovery sessions: on the 4 expiry days the account copied 11 trades from a sibling while c20_9y was flat: 8 losers, 3 winners, sum -109.6 %; without them the account is +125.7 % (3 expiry days better, 0 worse). On normal days the siblings add 7 trades, 5 winners, +41.1 %, so they stay there. In-sample; no sealed session is an expiry day."
+  },
+  {
+   "id": "R-022",
+   "name": "idle-time filler: futures on the trade's side of VWAP",
+   "kind": "entry",
+   "family": "BOOK:lvl_trail_re (the t28 / lvl family)",
+   "allow_all": [
+    {
+     "factor": "vwap_side_with",
+     "op": ">=",
+     "line": 0.5
+    }
+   ],
+   "condition": "enter only if weather_trig.vwap_side_with is true at the trigger second (the futures are above the session VWAP for a call, below it for a put); a missing value blocks the entry.",
+   "restricted_book": "lvl_trail_re as the pool's tier-2 filler from 17 Nov",
+   "free_book": "lvl_trail_re",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov, agent a10 and the main session (docs/65)",
+   "reason": "13 discovery sessions, lvl_trail_re's own trades: on the VWAP side 63 trades, mean +5.0 %, 57 % winners, on all 13 days; on the other side 37 trades, mean +0.7 %, 46 % winners. As the filler behind the main family with take-over: account +1,509.7 % against +935.5 %, better on 12 days, worse on 1; the same result for t28_dur20 and t28_gap in its place, so it does not rest on the choice of variant. Still positive when the filler is bought at the ask and sold at the bid. In-sample; the six sealed sessions decide."
+  },
+  {
+   "id": "R-023",
+   "name": "guard: room to the nearest level, normal days",
+   "kind": "entry",
+   "family": "ACCOUNT: main family",
+   "shadow": true,
+   "block_any": [
+    [
+     {
+      "factor": "expiry_day",
+      "op": "<",
+      "line": 0.5
+     },
+     {
+      "factor": "room_lvl_x",
+      "op": "<",
+      "line": 0.6
+     }
+    ]
+   ],
+   "condition": "on a normal day, no entry when the nearer of the day's extreme ahead and the next floor pivot ahead is closer than 0.6 of the index move the option needs for +10 % (room_lvl_x, worked out by rules.derived from premium, delta, dist_hi / dist_lo, piv_next_ahead). An unknown item never blocks.",
+   "restricted_book": "the live pool's main family (tier 1), as the shadow account named below: conductor_g1",
+   "free_book": "the live account",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen at 17:40 on 16 Nov, before any sealed session had been seen; agent a03",
+   "reason": "13 discovery sessions, c20_9y: blocks 9 of 88 trades on 6 days, 8 losers, 1 winner, sum -74.5 %, shuffle p 0.012; account +49.5 %, better on 5 days, worse on 2. The day's-extreme half keeps its sign on four earlier years of the 1-minute pattern; the pivot half does not. Found among 293 conditions."
+  },
+  {
+   "id": "R-024",
+   "name": "guard: room to the day's extreme, every day",
+   "kind": "entry",
+   "family": "ACCOUNT: main family",
+   "shadow": true,
+   "block_any": [
+    [
+     {
+      "factor": "room_ext_x",
+      "op": "<",
+      "line": 0.5
+     }
+    ]
+   ],
+   "condition": "no entry when the day's own high (for a call) or low (for a put) ahead of the trade is closer than half the index move the option needs for +10 % (room_ext_x). An unknown item never blocks.",
+   "restricted_book": "the live pool's main family (tier 1), as the shadow account named below: conductor_g2",
+   "free_book": "the live account",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen at 17:40 on 16 Nov, before any sealed session had been seen; agent a03",
+   "reason": "13 discovery sessions, c20_9y: blocks 11 of 88 on 4 days, 7 losers, 4 winners, sum -63.2 %, shuffle p 0.001; account +147 %, of which +121 is one day (19 Oct). Ten of the eleven are expiry-day breakouts bought at the day's extreme; no sealed session is an expiry day. Found among 348 conditions.",
+   "caution": "the replay's verdict is not the live verdict: on the c20 family's matched trades of 9 to 13 Nov the live record refuses 8 and the replay refuses 1 of those (docs/65 section 2c). Shadow only, whatever a replay says."
+  },
+  {
+   "id": "R-025",
+   "name": "guard: no put after VIX fell",
+   "kind": "entry",
+   "family": "ACCOUNT: main family",
+   "shadow": true,
+   "block_any": [
+    [
+     {
+      "factor": "delta",
+      "op": "<",
+      "line": 0.0
+     },
+     {
+      "factor": "vix_chg5",
+      "op": "<",
+      "line": -0.0199
+     }
+    ]
+   ],
+   "condition": "no PUT (photograph delta below zero) when India VIX fell 0.02 or more over the last five minutes (vix_chg5 <= -0.02). An unknown item never blocks.",
+   "restricted_book": "the live pool's main family (tier 1), as the shadow account named below: conductor_g3",
+   "free_book": "the live account",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen at 17:40 on 16 Nov, before any sealed session had been seen; agent a06",
+   "reason": "13 discovery sessions, c20_9y: blocks 20 of 88 on 10 days, 16 losers, 4 winners, sum -131.5 %, shuffle p 0.001; account +253.5 %, better on 9 days, worse on 3. But 16 of 2,051 volatility conditions clear the same bar and shuffled data give 17.4: in-sample it cannot be told from the best of a chance search."
+  },
+  {
+   "id": "R-026",
+   "name": "guard: the option's own premium has been quiet",
+   "kind": "entry",
+   "family": "ACCOUNT: main family",
+   "shadow": true,
+   "block_any": [
+    [
+     {
+      "factor": "prem_rv5",
+      "op": "<",
+      "line": 1.3401
+     }
+    ]
+   ],
+   "condition": "no entry when the standard deviation of the premium's 10-second changes over the last five minutes is 1.34 % or less (prem_rv5 <= 1.34). An unknown item never blocks.",
+   "restricted_book": "the live pool's main family (tier 1), as the shadow account named below: conductor_g4",
+   "free_book": "the live account",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen at 17:40 on 16 Nov, before any sealed session had been seen; agent a01",
+   "reason": "13 discovery sessions, c20_9y: blocks 22 of 88 on 8 days, 17 losers, 5 winners, sum -102 %, shuffle p 0.006; account +87.6 %, better on 6 days, worse on 2; it would have refused the 16 Nov loser (1.25). Every blocked trade is on a normal day. From a blind grid of 856 cuts where shuffled data give a median of 5 such vetoes and the real data gave 4."
+  },
+  {
+   "id": "R-027",
+   "name": "guard: the regime filter is unsure, normal days",
+   "kind": "entry",
+   "family": "ACCOUNT: main family",
+   "shadow": true,
+   "block_any": [
+    [
+     {
+      "factor": "expiry_day",
+      "op": "<",
+      "line": 0.5
+     },
+     {
+      "factor": "hmm_p",
+      "op": "<",
+      "line": 0.8
+     }
+    ]
+   ],
+   "condition": "on a normal day, no entry when the hidden-regime filter's confidence in its current state is under 0.8 (hmm_p < 0.8). An unknown item never blocks.",
+   "restricted_book": "the live pool's main family (tier 1), as the shadow account named below: conductor_g5",
+   "free_book": "the live account",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen at 17:40 on 16 Nov, before any sealed session had been seen; agent a02",
+   "reason": "13 discovery sessions, c20_9y: blocks 12 of 88 on 7 days, 9 losers, 3 winners, sum -50.6 %, shuffle p 0.030; account +20.5 %, better on 6 days, worse on 1; it would have refused the 16 Nov loser (0.60). All of the effect is the six losers of 11 to 16 Nov. Found among 1,162 conditions where noise clears the same bar 6.9 times.",
+   "withdrawn": "2026-11-16: withdrawn before any test day (docs/65 section 2c). hmm_p is built from 60-second bars that start when the engine starts, so live and replay give the same verdict on only 67 % of matched trades of 9 to 13 Nov; the account conductor_g5 was removed."
+  },
+  {
+   "id": "R-028",
+   "name": "shadow filler: quiet retest in the contract's last two sessions",
+   "kind": "entry",
+   "family": "BOOK:spot_dc12_t12 (the spot breakout-retest family)",
+   "shadow": true,
+   "allow_all": [
+    {
+     "factor": "rv_ratio",
+     "op": "<",
+     "line": 1.0
+    }
+   ],
+   "block_any": [
+    [
+     {
+      "factor": "expiry_day",
+      "op": "<",
+      "line": 0.5
+     },
+     {
+      "factor": "day_before_expiry",
+      "op": "<",
+      "line": 0.5
+     }
+    ]
+   ],
+   "condition": "enter only when the last minute's realised volatility is below the last fifteen minutes' (rv_ratio < 1: a quiet retest; a missing value refuses), and only on an expiry day or the session before one.",
+   "restricted_book": "spot_dc12_t12 as a second filler (tier 2) of the shadow account conductor_f1",
+   "free_book": "spot_dc12_t12",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen on 16 Nov before any sealed session had been seen; agent a11",
+   "reason": "13 discovery sessions, the book's own trades: quiet retests 142 trades, 46 % winners, +320 %; the others 118 trades, 32 % winners, -49 % (shuffle p 0.003, holds in both halves). In the last two sessions of the contract: 84 trades, 55 % winners. Behind the new pool with take-over: account +88.9 %, better on 5 days, worse on 2; 39 trades, 18 winners. The account gain cannot be told from zero on 13 days, and its recorded fills are 0.5 % better than the ask. Shadow.",
+   "caution": "the replay's verdict is not the live verdict: rv_ratio puts 19 % of matched trades of 9 to 13 Nov on the other side of a cut at its median (docs/65 section 2c). Shadow only, whatever a replay says."
+  },
+  {
+   "id": "R-029",
+   "name": "shadow filler: only when the account has been idle 30 minutes",
+   "kind": "entry",
+   "family": "BOOK:orbfade (the opening-range fade)",
+   "shadow": true,
+   "allow_all": [
+    {
+     "factor": "acct_idle_min",
+     "op": ">=",
+     "line": 30.0
+    }
+   ],
+   "condition": "enter only when the account has held nothing for 30 minutes or more (acct_idle_min: minutes since the account's last exit, or since 09:15 when it has not traded today).",
+   "restricted_book": "orbfade as a second filler (tier 2) of the shadow account conductor_f2",
+   "free_book": "orbfade",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen on 16 Nov before any sealed session had been seen; agent a13",
+   "reason": "13 discovery sessions: 2 trades taken behind the new pool, both winners (+4.2 % on 4 Nov, +45.1 % on 16 Nov), account +50.8 %. Two trades are no evidence; the book trades once a day at most. Two years of history say the opening-range fade pays only for breaks between 10:45 and 11:45, which this book does not trade. Shadow."
+  },
+  {
+   "id": "R-030",
+   "name": "shadow filler: the 30-second fade only while range mode is on",
+   "kind": "entry",
+   "family": "BOOK:n02_ctl_mr (plain mean reversion)",
+   "shadow": true,
+   "allow_all": [
+    {
+     "factor": "range_on",
+     "op": ">=",
+     "line": 0.5
+    }
+   ],
+   "condition": "enter only while the day's range mode is on (range_on: a day leg of 100 points or more with 61.8 % of it given back, off again at a new session extreme; apex/engine/daystate.py). A missing value refuses.",
+   "restricted_book": "n02_ctl_mr as a second filler (tier 2) of the shadow account conductor_f4",
+   "free_book": "n02_ctl_mr",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen on 16 Nov before any sealed session had been seen; agent a14",
+   "reason": "13 discovery sessions: behind the new pool with take-over, account +259 %, better on 7 days, worse on 3, but +212 of it is one day (19 Oct); 224 trades, 127 winners. The book's fills are at the last traded price: bought at the ask and sold at the bid its 980 trades fall from +175 % to +44 %, and to -70 % after charges. 472 earlier sessions do not confirm it (range mode on: -0.27 futures points a trade). The best of 880 scenario cells. Shadow.",
+   "caution": "the replay's verdict is not the live verdict: range_on agrees on 87 % of matched trades of 9 to 13 Nov (docs/65 section 2c). Shadow only, whatever a replay says."
+  },
+  {
+   "id": "R-031",
+   "name": "shadow filler: the relaxation fade only after 13:30",
+   "kind": "entry",
+   "family": "BOOK:n02_relax (transient-impact relaxation)",
+   "shadow": true,
+   "allow_all": [
+    {
+     "factor": "mins_open",
+     "op": ">=",
+     "line": 255.0
+    }
+   ],
+   "condition": "enter only from 13:30 on (mins_open >= 255). A missing value refuses.",
+   "restricted_book": "n02_relax as a second filler (tier 2) of the shadow account conductor_f6",
+   "free_book": "n02_relax",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen on 16 Nov before any sealed session had been seen; agent a14",
+   "reason": "13 discovery sessions: behind the new pool with take-over, account +146.7 %, better on 8 days, worse on 3; 49 trades, 33 winners; two expiry-day afternoons (27 Oct, 9 Nov) carry +147 of it. The book as a whole loses (-37 % on 252 trades, -101 % at the quotes): a losing book rescued by a clock cut. Shadow."
   }
  ]
 }

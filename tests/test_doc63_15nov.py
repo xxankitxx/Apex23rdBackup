@@ -22,7 +22,8 @@ from apex.engine import conductor as cond, learning, paper  # noqa: E402
 def test_rent_trail_first_is_a_shadow_account_with_the_live_pool_reordered():
     names = list(config.VARIANTS)
     v = config.VARIANTS["conductor_rt"]
-    assert names[-2:] == ["conductor_rt", "lw_c20_9y"] and v.get("shadow_policy") == "rtfirst" and v.get("twin") and config.validate() == []
+    k = names.index("conductor_rt")                                          # 16 Nov: later books follow them (docs/65)
+    assert names[k:k + 2] == ["conductor_rt", "lw_c20_9y"] and v.get("shadow_policy") == "rtfirst" and v.get("twin") and config.validate() == []
     live = cond.Conductor("2026-11-16", names, log_dir="")
     rt = cond.AdaptiveConductor("2026-11-16", names, "rtfirst", "conductor_rt", log_dir="")
     pool = [m["book"] for m in live.members]

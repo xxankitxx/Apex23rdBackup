@@ -8,6 +8,9 @@ Conductor's own capital. Triggers while occupied, lost on priority, blocked by a
 Known difference from the engine: an owner's entry that LAPSED (no print within ENTRY_FILL_MAX_S) occupies the
 engine's account for those seconds and leaves no trade behind, so it is invisible here. Everything else agrees to the
 trade (tests/test_conductor.py drives both paths on the same synthetic day).
+16 Nov (docs/65): pool members have a tier (1 = main family, 2 = filler) and a main-family trigger takes the account
+over from a filler. The saved trades do not hold the option's price at that second, so the take-over is priced only
+when the caller gives price_at(held_trade, when) -> price | None; without it such a trigger counts as "occupied".
 
     py -3.13 -m apex.conductor.account_sim OUT_DIR RUN_DIR [RUN_DIR ...] [--pool apex/rules/pool.json] [--asof all|day]
                                            [--vs c20_9x]
@@ -26,9 +29,12 @@ from apex.engine import conductor as cond, rules  # noqa: E402
 
 
 def _trades(books, members, order):
-    """Every pool book's trades on one day as (trigger_t, priority, entry, trade)."""
+    """Every pool book's trades on one day as (trigger_t, priority, entry, trade). Priority is the member's PLACE in
+    the list: the engine walks its members by position (Conductor._fired), so a same-tick tie goes to the earlier
+    member there. 16 Nov (review): sorting by priority_key here put a shadow account's rows in another order than the
+    engine's list (the "first on a tie" account, the extra books). Callers pass members in the engine's order."""
     out = []
-    for m in members:
+    for i, m in enumerate(members):
         b = books.get(m["book"])
         if not b:
             continue
@@ -36,44 +42,125 @@ def _trades(books, members, order):
             if t.get("entry") is None or t.get("exit") is None or t.get("t_in") is None:
                 continue
             trig = t.get("trigger_t") if t.get("trigger_t") is not None else t["t_in"]
-            out.append((float(trig), cond.priority_key(m, order), m, t))
+            out.append((float(trig), i, m, t))
     out.sort(key=lambda x: (x[0], x[1]))
     return out
 
 
-def simulate_day(day, books, members, order, reg=None, admit=None):
+def _exit_in_flight(src, when):
+    """True when the held book's own exit was already requested at `when` and was waiting for its print. The engine
+    does not take the account over in that state (Conductor._takeover); it leaves with the book's own exit. Known only
+    for trades that carry exit_fill_delay_s (the engine's saved trades do)."""
+    try:
+        # the delay is saved rounded to 0.01 s and the engine's steps are 0.1 s apart: without the margin a trigger
+        # on the very step the exit was requested could read as "before it" (16 Nov, the randomized comparison)
+        return float(when) >= float(src["t_out"]) - float(src["exit_fill_delay_s"]) - 0.006
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def simulate_day(day, books, members, order, reg=None, admit=None, price_at=None, bench=None, guards=()):
     """One day of the Conductor from the pool books' saved trades. Returns the day's record.
+    price_at (16 Nov): price_at(held_trade, when) -> the held option's price at epoch second `when`, or None; with it
+    a tier-1 trigger takes the account over from a tier-2 trade, as the engine does.
+    bench (16 Nov): a dict (use {}) switches on the fillers' bench, read from the seed and the live record as the
+    engine reads them; None leaves it off (research on days the record does not cover).
+    guards (16 Nov): the pool's live guards, [(rule id, tier)] as conductor.active_guards gives them: one more rule
+    for every member of that tier, as the engine applies them.
     admit (13 Nov): an account-level yes/no for a shadow Conductor, admit(trig, m, t, taken, books) -> None or a text
     (conductor.offline_admit gives the engine's AdaptiveConductor policies)."""
     reg = rules.register_rules() if reg is None else reg
     cap = float(config.START_CAPITAL)
     held = None                     # (trigger_t, t_out, book)
+    closed_at = None                # (t_out, book) of the trade the account last left at the book's own exit
     taken, log = [], []
-    counts = {"occupied": 0, "lost_priority": 0, "rule_block": 0, "unaffordable": 0, "pending": 0}
+    counts = {"occupied": 0, "lost_priority": 0, "rule_block": 0, "unaffordable": 0, "pending": 0, "takeover": 0,
+              "handover": 0}
     occupied_s = 0.0
+
+    def refusal(trig, m, t, closed=None):
+        """closed: the account's trades already CLOSED at this second (default: all taken so far; at a take-over the
+        held trade is still open and is left out, as the engine's own list of closed trades leaves it out)."""
+        closed = taken if closed is None else closed
+        msg = cond.delta_block(t.get("weather_trig"), t)   # 16 Nov: the owner's at-or-in-the-money rule, as the engine
+        if not msg and cond.benched_member(m) and bench is not None:
+            k = (day, m["book"], cond._expiry_of(t) == day)     # the day is in the key: one dict may serve many days
+            if k not in bench:
+                bench[k] = cond.bench_verdict(m["book"], day, k[2])
+            msg = None if bench[k][0] else bench[k][1]
+        mine = ([m["rule"]] if m.get("rule") else []) + [rid for rid, tier in guards if tier == cond.tier_of(m)]
+        if not msg and mine:
+            ctx = {"now_dt": datetime.fromtimestamp(trig, config.IST), "episode": None}
+            pattern = diary.entry_pattern(m["book"], t.get("ep_type"), t.get("why"))
+            w = dict(t.get("weather_trig") or {}, **rules.derived(t.get("weather_trig")),
+                     **cond.acct_items(closed, trig, cond._rr_of(t)))   # 16 Nov: as the engine
+            for rid in mine:
+                msg = rules.check_rule(rid, w, ctx, pattern, reg)
+                if msg:
+                    break
+        if not msg and admit is not None:
+            msg = admit(trig, m, t, closed, books)
+        return msg
+
     for trig, _prio, m, t in _trades(books, members, order):
+        promised = False                       # this trigger was checked before a filler was let go for it
+        if held is None and closed_at == (trig, m["book"]):
+            # the book whose trade the account left on this second cannot re-fire on it (Conductor._step drops it),
+            # also when an earlier member's trigger on that second was looked at first and refused
+            counts["occupied"] += 1
+            log.append({"t": trig, "event": "occupied", "book": m["book"], "rule": m.get("rule"), "key": t.get("key"),
+                        "by": m["book"]})
+            continue
         if held is not None:
-            h_trig, h_out, h_book = held
+            h_trig, h_out, h_book = held[:3]
             if trig <= h_trig:                 # the same tick as the taken trigger: lost on priority
                 what = "lost_priority"
             elif trig < h_out or (trig == h_out and m["book"] == h_book):
                 what = "occupied"
             else:
+                closed_at = (h_out, h_book)
                 held = None
             if held is not None:
                 if what == "occupied" and trig < (taken[-1]["t_in"] if taken else h_out):
                     what = "pending"
-                counts[what] += 1
-                log.append({"t": trig, "event": what, "book": m["book"], "rule": m.get("rule"), "key": t.get("key"),
-                            "by": h_book})
-                continue
-        msg = None
-        if m.get("rule"):
-            ctx = {"now_dt": datetime.fromtimestamp(trig, config.IST), "episode": None}
-            pattern = diary.entry_pattern(m["book"], t.get("ep_type"), t.get("why"))
-            msg = rules.check_rule(m["rule"], t.get("weather_trig") or {}, ctx, pattern, reg)
-        if not msg and admit is not None:
-            msg = admit(trig, m, t, taken, books)
+                px = None
+                h = taken[-1] if taken else None
+                # 16 Nov: the main family against a filler that has the account, as the engine decides it. The
+                # trigger is checked with the account's CLOSED trades (the filler's is still open or not yet bought).
+                can = (h is not None and what in ("occupied", "pending") and held[3] >= 2 and cond.may_take_over(m)
+                       and refusal(trig, m, t, taken[:-1]) is None)
+                promised = can
+                if can and trig <= float(h["t_in"]):
+                    # Conductor._handover: the filler's entry had not filled, or fills on this very step. Nothing was
+                    # bought, so nothing is sold: the filler's trade is not the account's at all.
+                    taken.pop()
+                    cap = round(cap - h["pnl_rs"], 2)
+                    occupied_s -= float(h["t_out"]) - h_trig
+                    counts["handover"] += 1
+                    log.append({"t": trig, "event": "handover", "book": h_book, "to": m["book"], "key": h.get("key")})
+                    held = None
+                elif can and price_at is not None and not _exit_in_flight(held[4], trig):
+                    px = price_at(h, trig)                     # Conductor._takeover: the filler's trade is sold now
+                if held is None:
+                    pass
+                elif px:
+                    cap = round(cap - h["pnl_rs"], 2)
+                    pnl = round((float(px) - h["entry"]) * h["qty"], 2)
+                    cap = round(cap + pnl, 2)
+                    occupied_s -= float(h["t_out"]) - trig
+                    h.update(exit=float(px), pnl_rs=pnl, ret_pct=round(100.0 * (float(px) / h["entry"] - 1.0), 3), t_out=trig,
+                             reason=f"TAKEOVER by {m['book']}", takeover=m["book"], capital_after=cap)
+                    counts["takeover"] += 1
+                    log.append({"t": trig, "event": "takeover", "book": h_book, "to": m["book"], "key": h.get("key"), "exit": float(px)})
+                    held = None
+                else:
+                    counts[what] += 1
+                    log.append({"t": trig, "event": what, "book": m["book"], "rule": m.get("rule"), "key": t.get("key"),
+                                "by": h_book})
+                    continue
+        # a trigger a filler was let go for is not asked a second time (the engine does not either): a rule on the
+        # account's own day could say yes before the filler's trade was closed and no after it
+        msg = None if (promised and held is None) else refusal(trig, m, t)
         if msg:
             counts["rule_block"] += 1
             log.append({"t": trig, "event": "rule_block", "book": m["book"], "rule": m.get("rule"), "key": t.get("key"), "why": msg})
@@ -87,9 +174,9 @@ def simulate_day(day, books, members, order, reg=None, admit=None):
         qty = lots * config.LOT_SIZE
         pnl = round((float(t["exit"]) - px) * qty, 2)
         cap = round(cap + pnl, 2)
-        held = (trig, float(t["t_out"]), m["book"])
+        held = (trig, float(t["t_out"]), m["book"], cond.tier_of(m), t)
         occupied_s += float(t["t_out"]) - trig
-        taken.append({"src": m["book"], "rule": m.get("rule"), "standing": m.get("standing"), "key": t.get("key"),
+        taken.append({"src": m["book"], "rule": m.get("rule"), "standing": m.get("standing"), "tier": cond.tier_of(m), "key": t.get("key"),
                       "strike": t.get("strike"), "rr": t.get("rr"), "trigger_t": trig, "t_in": t["t_in"], "t_out": t["t_out"],
                       "time_in": t.get("time_in"), "time_out": t.get("time_out"), "entry": px, "exit": float(t["exit"]),
                       "lots": lots, "qty": qty, "pnl_rs": pnl, "ret_pct": t.get("ret_pct"), "reason": t.get("reason"),
@@ -101,7 +188,7 @@ def simulate_day(day, books, members, order, reg=None, admit=None):
             "occupied_min": round(occupied_s / 60.0, 1), "counts": counts, "log": log}
 
 
-def simulate(days_books, pool, asof="", order=None, policy=None):
+def simulate(days_books, pool, asof="", order=None, policy=None, price_at=None, bench=None):
     """{day: record} over several days; the pool as of each day (asof='all': every entry on every day).
     policy: a shadow Conductor's policy (conductor_sl "sidelock", conductor_xs "xswitch", ...): its admit rule AND
     its own pool (the extra or replacement books), so the result is that shadow account's, not the live one's."""
@@ -112,8 +199,13 @@ def simulate(days_books, pool, asof="", order=None, policy=None):
         members = sorted(cond.active_entries(pool, day, asof), key=lambda e: cond.priority_key(e, order_))
         if policy:                             # 15 Nov (review): the shadow account's own pool, as the engine builds it
             members = cond.shadow_members(policy, members, order_, day, f"policy {policy}")
+        # price_at(day, held_trade, when) prices a take-over; bench: a dict switches the fillers' bench on. Without
+        # them a day with a take-over or a benched filler is NOT the engine's day (see simulate_day).
         out[day] = simulate_day(day, books, members, order_,
-                                admit=cond.offline_admit(policy) if policy else None)
+                                admit=cond.offline_admit(policy) if policy else None,
+                                price_at=(lambda held, when, day=day: price_at(day, held, when)) if price_at else None,
+                                bench=bench,
+                                guards=() if policy == "v1" else cond.active_guards(pool, day, asof))
         out[day]["pool_n"] = len(members)
     return out
 
@@ -134,6 +226,12 @@ def report(res, days_books, vs="c20_9x", asof="", pool_entries=()):
              f"compared with `{vs}` alone on the same run. Rupees are gross paper results, all-in, ₹{config.START_CAPITAL:,.0f} a day.", "",
              f"| day | pool | trades | wins | losses | P&L ₹ | day % | occupied min | occupied/pending/lost/blocked/unaffordable | {vs} trades | {vs} P&L ₹ |",
              "|---|---|---|---|---|---|---|---|---|---|---|"]
+    if any(cond.tier_of(e) == 2 for e in pool_entries or ()):
+        # 16 Nov (review): the saved trades do not hold the option's price at a take-over, and the bench is off here
+        lines[2:2] = ["**Not the engine's account on every day.** This pool has a filler. The run's saved trades do not hold "
+                      "the option's price at the second of a take-over, so a main-family trigger during a filler's trade is "
+                      "counted as occupied here, and the fillers' bench is off. On a day with a take-over or a benched "
+                      "filler, read the engine's own account in the run's paper file.", ""]
     tot = {"n": 0, "w": 0, "l": 0, "pnl": 0.0, "vs_n": 0, "vs_pnl": 0.0, "ldays": 0, "vs_ldays": 0}
     for day, r in sorted(res.items()):
         v = _book_day(days_books[day], vs)

@@ -32,7 +32,9 @@ def test_registered_last_as_shadows_and_the_live_pool_is_untouched():
     live = cond.Conductor("2026-11-17", names)
     assert "fade3x" not in [m["book"] for m in live.members]
     xs = cond.AdaptiveConductor("2026-11-17", names, "xswitch", "conductor_xs")
-    assert [m["book"] for m in xs.members][:-1] == [m["book"] for m in live.members] and xs.members[-1]["book"] == "fade3x"
+    assert [m["book"] for m in xs.members if m["book"] != "fade3x"] == [m["book"] for m in live.members]
+    # 16 Nov (docs/65): the account's own book is a filler (tier 2) and comes last, after the pool's own filler
+    assert xs.members[-1]["book"] == "fade3x" and cond.tier_of(xs.members[-1]) == 2
     assert "conductor_xs" in learning.SHADOW_ACCOUNTS and "fade3x" in learning.SHADOW_BOOKS
     assert cond.xs_path().startswith(config.LEARN_DIR)                       # the test fence redirects it
 
@@ -67,7 +69,7 @@ def test_account_admits_one_style_on_expiry_days_and_the_pool_on_normal_days():
     names = NAMES()
     exp_key = {"key": "NIFTY|OPT|2026-11-17|25000|CE"}
     xs = cond.AdaptiveConductor("2026-11-17", names, "xswitch", "conductor_xs")
-    pool_m, fade_m = xs.members[0], xs.members[-1]
+    pool_m, fade_m = xs.members[0], next(m for m in xs.members if m["book"] == "fade3x")
     ctx = {"now_s": 0.0}
     assert "fade mode" in xs.admit(pool_m, exp_key, None, {}, ctx) and xs.admit(fade_m, exp_key, None, {}, ctx) is None
     _hist({d: {"champ": 10.0, "fade": 5.0} for d in days})                   # the mode is fixed for the day once decided
@@ -130,15 +132,16 @@ def test_offline_account_pools_the_shadow_books_like_the_engine():
     books["c20_9y"]["trades"] = [tr(t0, "NIFTY|OPT|2026-11-17|25000|CE", 100.0, 90.0)]
     books["fade3x"]["trades"] = [tr(t0 + 60.0, "NIFTY|OPT|2026-11-17|25000|PE", 100.0, 120.0)]
     pool = cond.load_pool()
-    live = sim.simulate({"2026-11-17": books}, pool)["2026-11-17"]
+    asof = "2026-11-16"                      # 16 Nov: the pool as it stood then (c20_9y in it); the pool file changed on 17 Nov (docs/65)
+    live = sim.simulate({"2026-11-17": books}, pool, asof=asof)["2026-11-17"]
     assert [x["src"] for x in live["trades"]] == ["c20_9y"]
-    xs = sim.simulate({"2026-11-17": books}, pool, policy="xswitch")["2026-11-17"]
+    xs = sim.simulate({"2026-11-17": books}, pool, asof=asof, policy="xswitch")["2026-11-17"]
     assert [x["src"] for x in xs["trades"]] == ["fade3x"] and xs["counts"]["rule_block"] == 1 and xs["pool_n"] == live["pool_n"] + 1
     books["fade20"]["trades"] = [tr(t0, "NIFTY|OPT|2026-11-17|25000|PE", 100.0, 110.0)]    # the same tick as the pool book
-    fd = sim.simulate({"2026-11-17": books}, pool, policy="fade")["2026-11-17"]
+    fd = sim.simulate({"2026-11-17": books}, pool, asof=asof, policy="fade")["2026-11-17"]
     assert fd["trades"][0]["src"] == "c20_9y" and fd["pool_n"] == live["pool_n"] + 3      # the extra books come last
     assert fd["counts"]["lost_priority"] == 1
-    fo = sim.simulate({"2026-11-17": books}, pool, policy="fadeonly")["2026-11-17"]
+    fo = sim.simulate({"2026-11-17": books}, pool, asof=asof, policy="fadeonly")["2026-11-17"]
     assert [x["src"] for x in fo["trades"]] == ["fade20"] and fo["pool_n"] == 2
     eng = cond.AdaptiveConductor("2026-11-17", names, "fade", "conductor_fd")           # the same books, the same order
     off = cond.shadow_members("fade", sorted(cond.active_entries(pool, "2026-11-17", ""),

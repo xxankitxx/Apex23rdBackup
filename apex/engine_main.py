@@ -375,7 +375,13 @@ class Engine:
         if self.conductor is not None:
             log(f"CONDUCTOR pool as of {day}: {len(self.conductor.members)} pair(s)"
                 + (f" (APEX_POOL_ASOF={self.conductor.asof})" if self.conductor.asof else "")
-                + "".join(f" · {m['book']}+{m.get('rule') or 'free'}/{m.get('standing')}" for m in self.conductor.members))
+                + "".join(f" · {m['book']}+{m.get('rule') or 'free'}/{m.get('standing')}"
+                          + ("/filler" if conductor_mod.tier_of(m) == 2 else "") for m in self.conductor.members))
+            try:                                     # 16 Nov (docs/65): live guards, and each filler's bench verdict
+                for line in self.conductor.describe():
+                    log("CONDUCTOR " + line)
+            except Exception as e:                   # a line of the log: never a reason not to start
+                log(f"CONDUCTOR start-of-day description failed: {type(e).__name__}: {e}")
             if not self.conductor.members:           # 15 Nov (review): never silent. An unreadable pool file read as empty
                 why = (self.conductor.pool or {}).get("error")
                 self._pool_warn = ("CONDUCTOR HAS NO POOL: "
@@ -689,7 +695,8 @@ class Engine:
                 self._noprice_t = now_s
                 held = [n for n, b in self.books.items() if b.pos]
                 msg = ("no futures and no index price: no entry and no forward-based exit. Champion-family positions "
-                       "keep their premium stop, hold clock and forced flat on the option's own quote; other books wait") + (
+                       "keep their premium stop, hold clock and forced flat on the option's own quote; an account leaves a "
+                       "filler's trade at the option's own quote; other books wait") + (
                     f"; {len(held)} open position(s) ({', '.join(held[:6])}{' ...' if len(held) > 6 else ''})"
                     if held else "")
                 self.ev("DATA", msg)
