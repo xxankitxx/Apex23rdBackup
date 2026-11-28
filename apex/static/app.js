@@ -725,22 +725,22 @@ function bandTemplate(p, b) {
         <span class="hud-guidance" id="hudguidance">${cv.guidance_detail || ""}</span>
       </div>
       <div class="hud-mid">
-        <span class="hud-subhead">TARGET ODDS NOT CALIBRATED</span>
+        <span class="hud-subhead">${nil(cv.p_20) ? "TARGET ODDS NOT CALIBRATED" : (cv.probability_status === "first_passage_v1" ? "CHANCE BY MARKET SPEED (CHECKED BASE RATE)" : "CHANCE BY MARKET SPEED (GUIDE, NOT CHECKED FOR THIS BOOK)")}</span>
         <div class="hud-triad">
           <div class="triad-chip">
             <span class="lbl">P(≥10%)</span>
-            <b class="val" id="hudp10">Unavailable</b>
-            <div class="triad-bar"><i style="width:0%"></i></div>
+            <b class="val" id="hudp10">${nil(cv.p_10) ? "Unavailable" : fmt(cv.p_10, 0) + "%"}</b>
+            <div class="triad-bar"><i style="width:${nil(cv.p_10) ? 0 : Math.max(0, Math.min(100, cv.p_10))}%"></i></div>
           </div>
           <div class="triad-chip">
             <span class="lbl">P(≥20%)</span>
-            <b class="val" id="hudp20">Unavailable</b>
-            <div class="triad-bar"><i style="width:0%"></i></div>
+            <b class="val" id="hudp20">${nil(cv.p_20) ? "Unavailable" : fmt(cv.p_20, 0) + "%"}</b>
+            <div class="triad-bar"><i style="width:${nil(cv.p_20) ? 0 : Math.max(0, Math.min(100, cv.p_20))}%"></i></div>
           </div>
           <div class="triad-chip">
             <span class="lbl">P(≥30%)</span>
-            <b class="val" id="hudp30">Unavailable</b>
-            <div class="triad-bar"><i style="width:0%"></i></div>
+            <b class="val" id="hudp30">${nil(cv.p_30) ? "Unavailable" : fmt(cv.p_30, 0) + "%"}</b>
+            <div class="triad-bar"><i style="width:${nil(cv.p_30) ? 0 : Math.max(0, Math.min(100, cv.p_30))}%"></i></div>
           </div>
         </div>
       </div>

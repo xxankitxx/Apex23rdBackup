@@ -349,16 +349,36 @@ def compute_trade_conviction(
     # configured policy description generated above.
     if not fill_tgt and not prem_tgt:
         holding_plan = holding_plan.replace(tgt_desc, "Target reachability: see the conditional Greek scenarios; no calibrated peak forecast is available.")
+    # 28 Nov (docs/116): the chance of each target from the market's own speed (apex/engine/reach.py). A first-passage
+    # base rate, checked on 950 pullback trades for the +20 / -10 / 30-min bracket; None whenever its inputs are missing.
+    rc = None
+    try:
+        from .reach import reach as _reach
+        rc = _reach(ctx, opt, opt.get("entry") or px, book)
+    except Exception:
+        rc = None
+    p_out = {"10": None, "20": None, "30": None}
+    prob_status = "uncalibrated"
+    if rc and rc.get("status") != "unavailable":
+        p_out.update({k: rc["p"].get(k) for k in p_out})
+        prob_status = rc["status"]
+        guidance_detail = rc["commentary"]
+        directive = f"{rc.get('cls') or 'MARKET SPEED'}: +20 % IS {rc['p']['20']:.0f} IN 100 BY SPEED ALONE"
+        cls = rc.get("cls") or "NORMAL MARKET"            # by the +20 % chance: 28+ fast, under 18 slow
+        tier = cls.replace(" ", "-")
+        badge = f"{cls}: +20 % IS {rc['p']['20']:.0f} IN 100"
+        badge_class = {"FAST MARKET": "cv-trend", "SLOW MARKET": "cv-risk"}.get(cls, "cv-scalp")
     return {
         "score": round(score, 1),
         "tier": tier,
         "badge": badge,
         "badge_class": badge_class,
-        "p_10": None,
-        "p_20": None,
-        "p_30": None,
+        "p_10": p_out["10"],
+        "p_20": p_out["20"],
+        "p_30": p_out["30"],
         "expected_peak": None,
-        "probability_status": "uncalibrated",
+        "probability_status": prob_status,
+        "reach": rc,
         "heuristic_target_scores": {"10": round(p_10 * 100, 1), "20": round(p_20 * 100, 1), "30": round(p_30 * 100, 1)},
         "premium_plan": plan,
         "execution_policy": {"source": book_name, "premium_stop_pct": prem_stop,

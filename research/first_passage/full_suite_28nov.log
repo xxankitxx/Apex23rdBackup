@@ -1,0 +1,38 @@
+........................................................................ [  7%]
+..................................x.............X....................... [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 30%]
+........................................................................ [ 38%]
+........................................................................ [ 46%]
+........................................................................ [ 53%]
+........................................................................ [ 61%]
+........................................................................ [ 69%]
+........................................................................ [ 76%]
+........................................................................ [ 84%]
+.................................................................x...... [ 92%]
+.............................ssssssss.................x................. [100%]
+============================== warnings summary ===============================
+tests/test_c5_cmt_entry.py::test_extend_facts_never_raises_and_is_fast
+  C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\_pytest\python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_c5_cmt_entry.py::test_extend_facts_never_raises_and_is_fast returned <class 'float'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+tests/test_c5_cmt_entry.py::test_selector_end_to_end
+  C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\_pytest\python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_c5_cmt_entry.py::test_selector_end_to_end returned <class 'list'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+tests/test_c5_cmt_hold.py::test_performance
+  C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\_pytest\python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_c5_cmt_hold.py::test_performance returned <class 'tuple'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+tests/test_fastlab_15nov.py::test_a_short_look_back_is_not_read_across_a_gap
+  D:\ApexOptions\apex\fastlab.py:602: RuntimeWarning: divide by zero encountered in divide
+    u = np.clip((fs - K[j]) / (K[j + 1] - K[j]), 0, 1)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+924 passed, 8 skipped, 3 xfailed, 1 xpassed, 4 warnings in 1084.18s (0:18:04)
