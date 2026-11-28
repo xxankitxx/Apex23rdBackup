@@ -1,0 +1,25 @@
+(a) discovery, c20_9y normal-day pullbacks: hmm_p < 0.8 against the clock (11:00 = minute 105)
+              n  winners    sum  mean
+late  low                            
+False False   9        5  121.8  13.5
+      True    3        1   -9.3  -3.1
+True  False  11        6  184.4  16.8
+      True    9        2  -41.3  -4.6
+   w_atr1_15: n 31; median when hmm_p<0.8: 9.45, otherwise 11.71; rank corr with hmm_p +0.23, with the return +0.42
+   w_rv15_spot: n 32; median when hmm_p<0.8: 9.52, otherwise 10.12; rank corr with hmm_p +0.20, with the return +0.41
+   w_rv5: n 32; median when hmm_p<0.8: 9.81, otherwise 10.21; rank corr with hmm_p +0.07, with the return +0.39
+   w_speed15: n 31; median when hmm_p<0.8: 5.44, otherwise 7.22; rank corr with hmm_p +0.22, with the return +0.42
+   w_range15: n 31; median when hmm_p<0.8: 41.55, otherwise 53.48; rank corr with hmm_p +0.15, with the return +0.24
+   atr1_15 thirds (mean return): [-3.12, 5.43, 21.83] n with a value 31
+
+(b) out of sample, c20_9x pullbacks: the mean 1-minute range of the last 15 minutes at the trigger (futures points)
+   fifth 0.0-0.2: atr   6.4.. 10.5  n  78  winners  38%  mean -0.58 | half 1 +0.86 (40), half 2 -2.09 (38)
+   fifth 0.2-0.4: atr  10.6.. 12.6  n  79  winners  39%  mean +2.40 | half 1 +0.34 (33), half 2 +3.87 (46)
+   fifth 0.4-0.6: atr  12.6.. 14.6  n  78  winners  33%  mean -1.67 | half 1 -1.07 (47), half 2 -2.58 (31)
+   fifth 0.6-0.8: atr  14.6.. 16.8  n  79  winners  41%  mean +0.69 | half 1 +1.46 (49), half 2 -0.57 (30)
+   fifth 0.8-1.0: atr  16.9.. 30.4  n  79  winners  39%  mean +2.38 | half 1 +2.65 (48), half 2 +1.97 (31)
+   atr1_15 < 10.6 (lowest 20 %): n 79 on 63d, winners 0.38, mean -0.58 (kept +0.96), sum -45.5, p 0.197, halves +0.83 vs +0.91, -2.09 vs +1.03
+   atr1_15 < 12.1 (lowest 33 %): n 130 on 86d, winners 0.38, mean +0.21 (kept +0.87), sum +27.0, p 0.336, halves +0.75 vs +0.95, -0.32 vs +0.76
+   atr1_15 < 13.6 (lowest 50 %): n 196 on 111d, winners 0.37, mean -0.01 (kept +1.31), sum -1.4, p 0.188, halves -0.03 vs +1.64, +0.02 vs +0.79
+   replayed hmm_state <= 1 (the two quiet states): n 183 on 107d, winners 0.35, mean -0.41 (kept +1.58), sum -74.8, p 0.104, halves +0.21 vs +1.43, -1.09 vs +1.78
+   rank correlation of the replayed state with atr1_15: +0.56

@@ -1,0 +1,122 @@
+{
+  "adapter_persistence": {
+    "persistent_book_has_floor": true,
+    "second_strategy_position_has_floor": true,
+    "persistent_state": {}
+  },
+  "signal_without_any_heavyweights": [
+    "CE",
+    "AEI 68 (Stage 3 Ignition, coil+bnf+break)"
+  ],
+  "real_context_keys_conviction": {
+    "score": 65.0,
+    "tier": "SUPER-RUNNER",
+    "badge": "SUPER-RUNNER CANDIDATE",
+    "badge_class": "cv-super",
+    "p_10": 78.0,
+    "p_20": 68.0,
+    "p_30": 38.0,
+    "expected_peak": 25.0,
+    "directive": "HOLD FOR RUNNER (+20% to +30%)",
+    "guidance_detail": "Do NOT scalp early at +10%! Setup has institutional headroom & momentum. Wide 70% leash active; 240s stall cushion. Let the runner compound.",
+    "holding_horizon": "10 to 25 minutes (Patience for expansion)",
+    "trail_elasticity": "Wide Leash (70% giveback tolerance \u00b7 240s stall window)",
+    "scratch_rule": "Early cushion arms at +4.5% gain (+0.5% scratch floor) \u00b7 Breakeven arms at +8.0% (+2.0% floor)",
+    "explanation": {
+      "thesis": "Entered Long 25000 CE at \u20b9100.00. Trigger: audit. Initial impulse range: 80.0 pts. Market regime: DIRECTIONAL. Option delta: 0.55.",
+      "headroom": "Next key structural level is 50.0 pts away (0.20% headroom). Nearby resistance/support ceiling overhead \u2014 expect friction and potential stall.",
+      "order_flow": "Order flow depth skew is +0.00 (Even liquidity distribution). Delta momentum is aligned with CE direction.",
+      "holding_plan": "1. INITIAL RISK: Hard stop at -15.0% (\u20b985.00).\n2. EARLY CUSHION: At +4.5% gain (\u20b9104.50), floor locks +0.5% (\u20b9100.50).\n3. PROFIT LOCK: At +8.0% gain (\u20b9108.00), floor ratchets to +2.0% (\u20b9102.00).\n4. Target Strategy: HOLD FOR RUNNER (+20% to +30%). Expected peak: ~25.0%. Horizon: 10 to 25 minutes (Patience for expansion)."
+    }
+  },
+  "actual_book_exit_configs": {
+    "t28_fill": {
+      "fill_stop": 7.0,
+      "fill_tgt": 10.0,
+      "prem_hard_stop": 10.0,
+      "gt_arm_pct": 20.0,
+      "gt_keep": 0.8,
+      "stall_time_s": 120,
+      "runner_keep_pct": null
+    },
+    "t28_fwd": {
+      "fill_stop": null,
+      "fill_tgt": null,
+      "prem_hard_stop": 10.0,
+      "gt_arm_pct": 20.0,
+      "gt_keep": 0.8,
+      "stall_time_s": 120,
+      "runner_keep_pct": null
+    }
+  },
+  "guard_on_expiry": null
+}
+2026-10-21 {'day': '2026-10-21', 'trades': 11, 'wins': 5, 'losses': 6, 'pts': 118.39997863769531, 'day_pnl': 45327.73254394531, 'end_cap': 145327.7325439453}
+2026-10-22 {'day': '2026-10-22', 'trades': 13, 'wins': 9, 'losses': 4, 'pts': 111.00003051757812, 'day_pnl': 72075.27221679688, 'end_cap': 172075.27221679688}
+2026-10-23 {'day': '2026-10-23', 'trades': 13, 'wins': 7, 'losses': 6, 'pts': 59.10002136230469, 'day_pnl': 21638.511505126953, 'end_cap': 121638.51150512695}
+2026-10-26 {'day': '2026-10-26', 'trades': 4, 'wins': 2, 'losses': 2, 'pts': -31.800018310546875, 'day_pnl': -20163.0126953125, 'end_cap': 79836.9873046875}
+2026-10-28 {'day': '2026-10-28', 'trades': 12, 'wins': 5, 'losses': 7, 'pts': 31.399993896484375, 'day_pnl': 11407.496032714844, 'end_cap': 111407.49603271484}
+2026-10-29 {'day': '2026-10-29', 'trades': 2, 'wins': 0, 'losses': 2, 'pts': -42.699981689453125, 'day_pnl': -20829.24087524414, 'end_cap': 79170.75912475586}
+2026-10-30 {'day': '2026-10-30', 'trades': 8, 'wins': 5, 'losses': 3, 'pts': 20.250022888183594, 'day_pnl': 9477.016067504883, 'end_cap': 109477.01606750488}
+2026-11-02 {'day': '2026-11-02', 'trades': 12, 'wins': 8, 'losses': 4, 'pts': 51.50000762939453, 'day_pnl': 37202.75783538818, 'end_cap': 137202.75783538818}
+2026-11-04 {'day': '2026-11-04', 'trades': 13, 'wins': 9, 'losses': 4, 'pts': 58.64996337890625, 'day_pnl': 30341.974411010742, 'end_cap': 130341.97441101074}
+2026-11-05 {'day': '2026-11-05', 'trades': 9, 'wins': 5, 'losses': 4, 'pts': 78.39999389648438, 'day_pnl': 48710.998611450195, 'end_cap': 148710.9986114502}
+2026-11-06 {'day': '2026-11-06', 'trades': 12, 'wins': 6, 'losses': 6, 'pts': 139.5, 'day_pnl': 76251.50039672852, 'end_cap': 176251.50039672852}
+2026-11-11 {'day': '2026-11-11', 'trades': 10, 'wins': 4, 'losses': 6, 'pts': -53.74998474121094, 'day_pnl': -21349.246826171875, 'end_cap': 78650.75317382812}
+2026-11-12 {'day': '2026-11-12', 'trades': 8, 'wins': 2, 'losses': 6, 'pts': -45.80000305175781, 'day_pnl': -20712.251586914062, 'end_cap': 79287.74841308594}
+2026-11-13 {'day': '2026-11-13', 'trades': 7, 'wins': 4, 'losses': 3, 'pts': 80.94999694824219, 'day_pnl': 39747.49702453613, 'end_cap': 139747.49702453613}
+2026-11-16 {'day': '2026-11-16', 'trades': 3, 'wins': 3, 'losses': 0, 'pts': 49.5, 'day_pnl': 51740.000495910645, 'end_cap': 151740.00049591064}
+2026-11-18 {'day': '2026-11-18', 'trades': 0, 'wins': 0, 'losses': 0, 'pts': 0, 'day_pnl': 0.0, 'end_cap': 100000.0}
+2026-11-19 {'day': '2026-11-19', 'trades': 2, 'wins': 2, 'losses': 0, 'pts': 4.95001220703125, 'day_pnl': 3217.5079345703125, 'end_cap': 103217.50793457031}
+2026-11-20 {'day': '2026-11-20', 'trades': 4, 'wins': 3, 'losses': 1, 'pts': -7.75, 'day_pnl': -5749.249801635742, 'end_cap': 94250.75019836426}
+{
+  "normal_expansion": null,
+  "expiry_expansion": "regime: expiry session trades c20 pool only",
+  "main_dd": "regime: quant veto (daily max drawdown circuit breaker: capital 70000 <= -20%)",
+  "same_side_pause": "regime: quant veto (whipsaw pause: consecutive losses, 13 min left)",
+  "after_15_minutes": null,
+  "expiry_guard": null,
+  "normal_guard": "R-032: veto 1 (breadth_dir = 0.2 < 0.35 and fmv300 = -20 < -15)",
+  "live_exit_parameters": {
+    "sl": 0.15,
+    "be": 0.09,
+    "gb": 0.2,
+    "keep": 0.55,
+    "trail": 35.0,
+    "hold": 5400,
+    "dt": 0.52
+  },
+  "expansion_ui_plan": "1. INITIAL RISK: Premium hard stop at -10.0% (\u20b990.00).\n2. EARLY CUSHION: At +4.5% gain (\u20b9104.50), floor locks +0.5% (\u20b9100.50).\n3. PROFIT LOCK: At +8.0% gain (\u20b9108.00), floor ratchets to +2.0% (\u20b9102.00).\n4. Target Strategy: TRAIL TO +20% (DEFEND AT +4.5%). Expected peak: ~16.4%. Horizon: 5 to 15 minutes (Standard trend lifecycle).",
+  "replays": {
+    "baseline": {
+      "trades": 190,
+      "wins": 79,
+      "losses": 111,
+      "gross": 141485.5002975464,
+      "posthoc_50bp": 51437.68522167206,
+      "worst": -61301.51824951172,
+      "green": 9,
+      "red": 8,
+      "flat": 1
+    },
+    "selected": {
+      "trades": 143,
+      "wins": 79,
+      "losses": 64,
+      "gross": 358335.2632904053,
+      "posthoc_50bp": 281909.74207363126,
+      "worst": -21349.246826171875,
+      "green": 12,
+      "red": 5,
+      "flat": 1
+    }
+  },
+  "hashes": {
+    "apex/engine/conductor.py": "df4381f5dd36b7000d8e7cd9aa7179ca4b24867730d702b97682a62d502f41a0",
+    "apex/engine/council/adv_expand.py": "3e8b6016e8a1f3e7a3a9201d4f007d0dd5ab9f8eb3afa154de4f85ba65a7be92",
+    "apex/engine/council/__init__.py": "9e6ea075b502b348df72b94e60070b1d3a4536ede640d6f7fb34c697e06eaa1f",
+    "apex/engine/trade_conviction.py": "f2ba49de6a5f7d57120a75a0e78714e42d06cd8c3b95c7cc519c0ec671c93576",
+    "apex/engine/rules.py": "81b4426886a2ba2700da8302dbdd914c0cf5b79a6b2125ce151dee745f267531",
+    "research/council/run_parallel_grid.py": "bb158b0b904da1f121dac8e94dac8c5b592069ef7eac86271fc5abd51e2e226a"
+  }
+}

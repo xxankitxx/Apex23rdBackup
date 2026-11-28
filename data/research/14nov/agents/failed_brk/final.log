@@ -1,0 +1,31 @@
+found 0 2026-05-07 2 s
+found 25 2026-06-12 32 s
+found 50 2026-07-20 55 s
+found 75 2026-08-24 77 s
+found 100 2026-09-29 95 s
+judged 0 2025-11-14 106 s
+judged 25 2025-12-19 172 s
+judged 50 2026-01-28 205 s
+judged 75 2026-03-05 238 s
+judged 100 2026-04-15 276 s
+window 0 2026-10-19 296 s
+       idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+    fb_book  found normal        90      63     0.70     65.1       1.99    134.8      1.50  1.14     21.0      -27.1         -361.8          -221.3        140.5            222            39.6           31.3
+    fb_book  found expiry        23      54     2.35     31.5       3.01    253.4     11.02  0.83      5.0      -38.0         -251.1          -328.6        -77.5            219            25.1           23.8
+    fb_book judged normal        90      65     0.72     58.5      -2.52   -166.7     -1.85 -1.55     17.0      -39.7          375.8          -105.0       -480.8            286            37.8           36.2
+    fb_book judged expiry        24      55     2.29     32.7       0.09     21.0      0.87  0.10      7.0      -42.0            0.0            21.0         21.0             55            32.7            NaN
+    fb_book window normal        14       6     0.43     33.3     -16.21    -97.3     -6.95 -2.13      2.0      -25.9          272.2           199.1        -73.1             56            37.5           40.0
+    fb_book window expiry         4      12     3.00     33.3      -3.19    -48.2    -12.04 -2.92      0.0      -20.3           95.7            79.9        -15.8             87            40.2           38.8
+fb_or15slow  found normal        90       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -361.8          -361.8          0.0            182            31.3           31.3
+fb_or15slow  found expiry        23      24     1.04     37.5       7.60    216.0      9.39  1.01      5.0      -30.4         -251.1          -229.8         21.3            197            24.9           23.8
+fb_or15slow judged normal        90       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN          375.8           375.8          0.0            246            36.2           36.2
+fb_or15slow judged expiry        24      27     1.12     33.3       3.31     76.8      3.20  0.51      5.0      -40.8            0.0            76.8         76.8             27            33.3            NaN
+fb_or15slow window normal        14       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN          272.2           272.2          0.0             55            40.0           40.0
+fb_or15slow window expiry         4       5     1.25     40.0      -1.79    -15.5     -3.86 -0.95      1.0      -15.2           95.7            98.2          2.5             85            38.8           38.8
+    fb_more  found normal        90     154     1.71     45.5       1.57    232.5      2.58  1.18     36.0      -32.4         -361.8          -154.8        207.0            279            37.6           31.3
+    fb_more  found expiry        23      54     2.35     31.5       3.01    253.4     11.02  0.83      5.0      -38.0         -251.1          -328.6        -77.5            219            25.1           23.8
+    fb_more judged normal        90     164     1.82     43.9      -0.48    -66.2     -0.74 -0.32     33.0      -45.6          375.8          -132.7       -508.5            346            36.4           36.2
+    fb_more judged expiry        24      55     2.29     32.7       0.09     21.0      0.87  0.10      7.0      -42.0            0.0            21.0         21.0             55            32.7            NaN
+    fb_more window normal        14      14     1.00     64.3       7.66    110.5      7.89  0.98      7.0      -33.5          272.2           425.7        153.5             58            44.8           40.0
+    fb_more window expiry         4      12     3.00     33.3      -3.19    -48.2    -12.04 -2.92      0.0      -20.3           95.7            79.9        -15.8             87            40.2           38.8
+337 s

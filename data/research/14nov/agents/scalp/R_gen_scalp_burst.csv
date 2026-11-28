@@ -1,0 +1,7 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+gen_scalp_burst,found,normal,90,389,4.32,51.2,0.65,231.5,2.57,1.84,36.0,34.0,-36.1,55.8,175,-410.4,28.6,513,-129.9,44.1,280.5
+gen_scalp_burst,found,expiry,23,0,,,,,,,,,,,245,-306.8,24.5,245,-306.8,24.5,0.0
+gen_scalp_burst,judged,normal,90,422,4.69,42.2,-0.47,-205.6,-2.28,-1.35,17.0,38.0,-43.4,69.2,243,169.9,31.7,590,-90.2,38.5,-260.1
+gen_scalp_burst,judged,expiry,25,0,,,,,,,,,,,438,-668.9,32.0,438,-668.9,32.0,0.0
+gen_scalp_burst,window,normal,14,47,3.36,29.8,-1.41,-74.6,-5.33,-2.7,2.0,10.0,-19.3,3.9,55,272.2,40.0,85,251.5,40.0,-20.7
+gen_scalp_burst,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0

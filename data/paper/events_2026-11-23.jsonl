@@ -1,0 +1,244 @@
+{"t": "08:09:27", "k": "SYSTEM", "x": "day 2026-11-23 \u00b7 champion conductor \u00b7 gates none \u00b7 capital \u20b9100,000", "mkt_t": 1795401567.7914484}
+{"t": "08:09:48", "k": "GAP", "x": "data back after 20 s (feed not live); entries resume", "mkt_t": 1795401588.0673938}
+{"t": "09:15:00", "k": "GAP", "x": "data gap: feed stale: futures quote 335 s old \u2014 entries paused until 20 s of fresh data", "mkt_t": 1795405500.0076437}
+{"t": "09:15:20", "k": "GAP", "x": "data back after 20 s (feed stale: futures quote 336 s old); entries resume", "mkt_t": 1795405520.4985132}
+{"t": "09:19:05", "k": "SHIFT", "x": "ATM rolled 25950 \u2192 25850: straddle 220.1 \u2192 199.8 (spot settled at the new strike)", "mkt_t": 1795405745.1289444}
+{"t": "09:25:03", "k": "SPIKE", "x": "straddle 25850 +29.1 over theta in 5 min \u2014 PE leg carries it (149.9, delta -0.505\u2192-0.622, gamma 0.00146)", "mkt_t": 1795406103.5755851}
+{"t": "09:25:03", "k": "RAW-ENTRY", "x": "BUY 10 lots NIFTY 25850 PE (2026-11-23) @ 149.90 \u00b7 COUNCIL EXP brk v=-52", "mkt_t": 1795406103.5755851}
+{"t": "09:25:14", "k": "SHIFT", "x": "ATM rolled 25850 \u2192 25750: straddle 229.0 \u2192 210.0 (spot settled at the new strike)", "mkt_t": 1795406114.9795082}
+{"t": "09:26:08", "k": "RAW-EXIT", "x": "PE 25850 10 lots \u00b7 149.90 \u2192 172.05 = +22.15 pts / \u20b9+14,398 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b9114,398", "mkt_t": 1795406168.0192642}
+{"t": "09:27:17", "k": "RAW-ENTRY", "x": "BUY 10 lots NIFTY 25800 PE (2026-11-23) @ 167.50 \u00b7 COUNCIL EXP brk v=-84", "mkt_t": 1795406237.060974}
+{"t": "09:28:55", "k": "SHIFT", "x": "ATM rolled 25750 \u2192 25650: straddle 234.8 \u2192 223.7 (spot settled at the new strike)", "mkt_t": 1795406335.0759292}
+{"t": "09:30:16", "k": "RAW-EXIT", "x": "PE 25800 10 lots \u00b7 167.50 \u2192 167.05 = -0.45 pts / \u20b9-292 \u00b7 COUNCIL BE_LOCK \u00b7 capital \u20b9114,105", "mkt_t": 1795406416.3286214}
+{"t": "09:32:21", "k": "RAW-ENTRY", "x": "BUY 10 lots NIFTY 25750 PE (2026-11-23) @ 171.70 \u00b7 COUNCIL EXP brk v=-21", "mkt_t": 1795406541.1611567}
+{"t": "09:33:18", "k": "SYSTEM", "x": "engine slow: median step 154 ms in the last minute (264 steps); most time in books 34 %, greeks 16 %", "mkt_t": 1795406598.7982104}
+{"t": "09:34:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 8 s", "mkt_t": 1795406658.1128554}
+{"t": "09:34:54", "k": "SHIFT", "x": "ATM rolled 25650 \u2192 25550: straddle 228.9 \u2192 213.7 (spot settled at the new strike)", "mkt_t": 1795406694.612102}
+{"t": "09:35:35", "k": "RAW-EXIT", "x": "PE 25750 10 lots \u00b7 171.70 \u2192 209.90 = +38.20 pts / \u20b9+24,830 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b9138,935", "mkt_t": 1795406735.9613593}
+{"t": "09:38:11", "k": "SHIFT", "x": "ATM rolled 25550 \u2192 25700: straddle 256.0 \u2192 226.2 (spot settled at the new strike)", "mkt_t": 1795406891.0345082}
+{"t": "09:38:18", "k": "SYSTEM", "x": "engine slow: median step 175 ms in the last minute (276 steps); most time in books 28 %, greeks 18 %", "mkt_t": 1795406898.7684379}
+{"t": "09:54:08", "k": "RAW-ENTRY", "x": "BUY 13 lots NIFTY 25600 CE (2026-11-23) @ 160.25 \u00b7 COUNCIL EXP brk v=+27", "mkt_t": 1795407848.018389}
+{"t": "09:54:47", "k": "RAW-EXIT", "x": "CE 25600 13 lots \u00b7 160.25 \u2192 136.85 = -23.40 pts / \u20b9-19,773 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b9119,162", "mkt_t": 1795407887.0870774}
+{"t": "09:59:25", "k": "RAW-ENTRY", "x": "BUY 13 lots NIFTY 25700 PE (2026-11-23) @ 135.80 \u00b7 COUNCIL EXP brk v=-26", "mkt_t": 1795408165.004954}
+{"t": "10:00:05", "k": "SHIFT", "x": "ATM rolled 25700 \u2192 25600: straddle 201.8 \u2192 188.8 (spot settled at the new strike)", "mkt_t": 1795408205.4858325}
+{"t": "10:02:33", "k": "RAW-EXIT", "x": "PE 25700 13 lots \u00b7 135.80 \u2192 129.60 = -6.20 pts / \u20b9-5,239 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b9113,923", "mkt_t": 1795408353.0380595}
+{"t": "10:07:30", "k": "RAW-ENTRY", "x": "BUY 11 lots NIFTY 25700 PE (2026-11-23) @ 156.85 \u00b7 COUNCIL EXP brk v=-28", "mkt_t": 1795408650.0369976}
+{"t": "10:07:30", "k": "ENTRY", "x": "BUY 9 lots NIFTY 25700 PE (2026-11-23) @ 156.85 \u00b7 COUNCIL EXP brk v=-28 \u00b7 via c20_9y", "mkt_t": 1795408650.0369976}
+{"t": "10:09:32", "k": "RAW-EXIT", "x": "PE 25700 11 lots \u00b7 156.85 \u2192 134.05 = -22.80 pts / \u20b9-16,302 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b997,621", "mkt_t": 1795408772.02821}
+{"t": "10:09:32", "k": "EXIT", "x": "PE 25700 9 lots \u00b7 156.85 \u2192 134.05 = -22.80 pts / \u20b9-13,338 \u00b7 COUNCIL FWD_TRAIL \u00b7 via c20_9y \u00b7 capital \u20b986,662", "mkt_t": 1795408772.02821}
+{"t": "10:10:28", "k": "SYSTEM", "x": "restart: regime and price histories restored (19 s old)", "mkt_t": 1795408828.7646253}
+{"t": "10:10:28", "k": "SYSTEM", "x": "day 2026-11-23 \u00b7 champion conductor \u00b7 gates none \u00b7 capital \u20b986,662", "mkt_t": 1795408828.7646253}
+{"t": "10:16:25", "k": "ENTRY", "x": "BUY 12 lots NIFTY 25600 CE (2026-11-23) @ 107.45 \u00b7 COUNCIL AEI 68 (Stage 3 Ignition, coil+bnf+hw+break) \u00b7 via adv_expand", "mkt_t": 1795409185.0245628}
+{"t": "10:17:29", "k": "EXIT", "x": "CE 25600 12 lots \u00b7 107.45 \u2192 92.45 = -15.00 pts / \u20b9-11,700 \u00b7 COUNCIL FWD_TRAIL \u00b7 via adv_expand \u00b7 capital \u20b974,962", "mkt_t": 1795409249.0691147}
+{"t": "10:17:53", "k": "SPIKE", "x": "straddle 25600 +11.3 over theta in 5 min \u2014 CE leg carries it (101.5, delta 0.467\u21920.542, gamma 0.00179)", "mkt_t": 1795409273.4095094}
+{"t": "10:22:06", "k": "RAW-ENTRY", "x": "BUY 11 lots NIFTY 25650 PE (2026-11-23) @ 131.90 \u00b7 COUNCIL EXP brk v=-55", "mkt_t": 1795409526.0314395}
+{"t": "10:24:15", "k": "RAW-EXIT", "x": "PE 25650 11 lots \u00b7 131.90 \u2192 112.70 = -19.20 pts / \u20b9-13,728 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b983,893", "mkt_t": 1795409655.0065815}
+{"t": "10:37:27", "k": "RAW-ENTRY", "x": "BUY 10 lots NIFTY 25650 PE (2026-11-23) @ 124.75 \u00b7 COUNCIL EXP brk v=-20", "mkt_t": 1795410447.2158248}
+{"t": "10:40:18", "k": "SYSTEM", "x": "engine slow: median step 152 ms in the last minute (270 steps); most time in books 30 %, greeks 16 %", "mkt_t": 1795410618.867799}
+{"t": "10:41:45", "k": "RAW-EXIT", "x": "PE 25650 10 lots \u00b7 124.75 \u2192 111.00 = -13.75 pts / \u20b9-8,938 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b974,956", "mkt_t": 1795410705.160481}
+{"t": "10:45:05", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1795410905.620701}
+{"t": "10:45:25", "k": "GAP", "x": "data back after 20 s (feed silent: no quote on any instrument for 3 s); entries resume", "mkt_t": 1795410925.8218334}
+{"t": "10:46:40", "k": "RAW-ENTRY", "x": "BUY 8 lots NIFTY 25650 PE (2026-11-23) @ 128.15 \u00b7 COUNCIL EXP brk v=-25", "mkt_t": 1795411000.2283318}
+{"t": "10:50:16", "k": "SYSTEM", "x": "restart: regime and price histories restored (43 s old)", "mkt_t": 1795411216.1120272}
+{"t": "10:50:16", "k": "SYSTEM", "x": "day 2026-11-23 \u00b7 champion conductor \u00b7 gates none \u00b7 capital \u20b974,962", "mkt_t": 1795411216.1120272}
+{"t": "10:52:18", "k": "SYSTEM", "x": "engine slow: median step 150 ms in the last minute (263 steps); most time in books 40 %, greeks 17 %", "mkt_t": 1795411338.7973406}
+{"t": "10:53:05", "k": "RAW-EXIT", "x": "PE 25650 8 lots \u00b7 128.15 \u2192 131.05 = +2.90 pts / \u20b9+1,508 \u00b7 COUNCIL BE_LOCK \u00b7 capital \u20b976,464", "mkt_t": 1795411385.0349913}
+{"t": "10:53:25", "k": "ENTRY", "x": "BUY 9 lots NIFTY 25650 PE (2026-11-23) @ 126.50 \u00b7 spot 25570.6 came back to the broken 12-min low 25571.8 and held (+1.2 pts) after running 5+ \u00b7 via t28_fwd", "mkt_t": 1795411405.179893}
+{"t": "10:55:58", "k": "EXIT", "x": "PE 25650 9 lots \u00b7 126.50 \u2192 124.40 = -2.10 pts / \u20b9-1,228 \u00b7 TRAIL \u00b7 via t28_fwd \u00b7 capital \u20b973,734", "mkt_t": 1795411558.9149299}
+{"t": "10:56:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 10 s", "mkt_t": 1795411578.7968197}
+{"t": "10:57:18", "k": "SYSTEM", "x": "engine slow: median step 181 ms in the last minute (294 steps); most time in greeks 22 %, books 21 %", "mkt_t": 1795411638.8659785}
+{"t": "11:02:57", "k": "SPIKE", "x": "straddle 25600 +10.4 over theta in 5 min \u2014 PE leg carries it (114.7, delta -0.567\u2192-0.641, gamma 0.00198)", "mkt_t": 1795411977.1601717}
+{"t": "11:03:06", "k": "ENTRY", "x": "BUY 9 lots NIFTY 25600 PE (2026-11-23) @ 113.80 \u00b7 COUNCIL AEI 68 (Stage 3 Ignition, coil+bnf+hw+break) \u00b7 via adv_expand", "mkt_t": 1795411986.0082982}
+{"t": "11:04:02", "k": "SHIFT", "x": "ATM rolled 25600 \u2192 25500: straddle 159.8 \u2192 143.9 (spot settled at the new strike)", "mkt_t": 1795412042.9628232}
+{"t": "11:04:11", "k": "RAW-ENTRY", "x": "BUY 9 lots NIFTY 25600 PE (2026-11-23) @ 119.30 \u00b7 COUNCIL EXP brk v=-20", "mkt_t": 1795412051.6419363}
+{"t": "11:04:18", "k": "SYSTEM", "x": "engine slow: median step 318 ms in the last minute (151 steps); most time in books 35 %, greeks 17 %", "mkt_t": 1795412058.6629536}
+{"t": "11:04:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 29 s", "mkt_t": 1795412058.6629536}
+{"t": "11:05:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 30 s", "mkt_t": 1795412118.6835318}
+{"t": "11:06:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 22 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795412178.6741223}
+{"t": "11:06:48", "k": "RAW-EXIT", "x": "PE 25600 9 lots \u00b7 119.30 \u2192 103.70 = -15.60 pts / \u20b9-9,126 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b967,338", "mkt_t": 1795412208.8269455}
+{"t": "11:06:48", "k": "EXIT", "x": "PE 25600 9 lots \u00b7 113.80 \u2192 103.70 = -10.10 pts / \u20b9-5,908 \u00b7 COUNCIL FWD_TRAIL \u00b7 via adv_expand \u00b7 capital \u20b967,825", "mkt_t": 1795412208.8269455}
+{"t": "11:08:12", "k": "SHIFT", "x": "ATM rolled 25500 \u2192 25600: straddle 155.0 \u2192 147.8 (spot settled at the new strike)", "mkt_t": 1795412292.8707612}
+{"t": "11:08:16", "k": "RAW-ENTRY", "x": "BUY 8 lots NIFTY 25500 CE (2026-11-23) @ 124.30 \u00b7 COUNCIL EXP brk v=+46", "mkt_t": 1795412296.9281037}
+{"t": "11:08:16", "k": "ENTRY", "x": "BUY 8 lots NIFTY 25500 CE (2026-11-23) @ 124.30 \u00b7 COUNCIL EXP brk v=+46 \u00b7 via c20_9y", "mkt_t": 1795412296.9281037}
+{"t": "11:08:16", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 12 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795412296.9281037}
+{"t": "11:09:41", "k": "RAW-EXIT", "x": "CE 25500 8 lots \u00b7 124.30 \u2192 112.20 = -12.10 pts / \u20b9-6,292 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b961,046", "mkt_t": 1795412381.796561}
+{"t": "11:09:41", "k": "EXIT", "x": "CE 25500 8 lots \u00b7 124.30 \u2192 112.20 = -12.10 pts / \u20b9-6,292 \u00b7 COUNCIL FWD_TRAIL \u00b7 via c20_9y \u00b7 capital \u20b961,533", "mkt_t": 1795412381.796561}
+{"t": "11:10:18", "k": "SYSTEM", "x": "engine slow: median step 179 ms in the last minute (237 steps); most time in books 34 %, greeks 15 %", "mkt_t": 1795412418.852491}
+{"t": "11:13:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 21 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795412598.7751465}
+{"t": "11:14:27", "k": "RAW-ENTRY", "x": "BUY 8 lots NIFTY 25550 CE (2026-11-23) @ 107.30 \u00b7 COUNCIL EXP brk v=+26", "mkt_t": 1795412667.9224827}
+{"t": "11:14:27", "k": "ENTRY", "x": "BUY 8 lots NIFTY 25550 CE (2026-11-23) @ 107.30 \u00b7 COUNCIL EXP brk v=+26 \u00b7 via c20_9y", "mkt_t": 1795412667.9224827}
+{"t": "11:14:46", "k": "SPIKE", "x": "straddle 25600 +11.6 over theta in 5 min \u2014 CE leg carries it (74.2, delta 0.437\u21920.494, gamma 0.00209)", "mkt_t": 1795412686.422317}
+{"t": "11:15:18", "k": "SYSTEM", "x": "engine slow: median step 279 ms in the last minute (170 steps); most time in books 34 %, greeks 15 %", "mkt_t": 1795412718.3701253}
+{"t": "11:17:03", "k": "SPIKE", "x": "straddle 25600 +14.5 over theta in 5 min \u2014 CE leg carries it (111.9, delta 0.435\u21920.618, gamma 0.00192)", "mkt_t": 1795412823.7252088}
+{"t": "11:17:54", "k": "RAW-EXIT", "x": "CE 25550 8 lots \u00b7 107.30 \u2192 126.85 = +19.55 pts / \u20b9+10,166 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b971,212", "mkt_t": 1795412874.1742396}
+{"t": "11:17:54", "k": "EXIT", "x": "CE 25550 8 lots \u00b7 107.30 \u2192 126.85 = +19.55 pts / \u20b9+10,166 \u00b7 COUNCIL FWD_TRAIL \u00b7 via c20_9y \u00b7 capital \u20b971,699", "mkt_t": 1795412874.1742396}
+{"t": "11:18:41", "k": "ENTRY", "x": "BUY 7 lots NIFTY 25500 CE (2026-11-23) @ 141.75 \u00b7 spot 25617.5 came back to the broken 12-min high 25615.9 and held (+1.6 pts) after running 5+ \u00b7 via t28_fwd", "mkt_t": 1795412921.6270387}
+{"t": "11:19:45", "k": "EXIT", "x": "CE 25500 7 lots \u00b7 141.75 \u2192 133.25 = -8.50 pts / \u20b9-3,868 \u00b7 TRAIL \u00b7 via t28_fwd \u00b7 capital \u20b967,832", "mkt_t": 1795412985.8431778}
+{"t": "11:20:56", "k": "ENTRY", "x": "BUY 9 lots NIFTY 25650 PE (2026-11-23) @ 109.50 \u00b7 COUNCIL AEI 68 (Stage 3 Ignition, coil+bnf+hw+break) \u00b7 via adv_expand", "mkt_t": 1795413056.0870068}
+{"t": "11:21:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 7 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795413078.808012}
+{"t": "11:22:18", "k": "SYSTEM", "x": "engine slow: median step 175 ms in the last minute (256 steps); most time in books 26 %, greeks 17 %", "mkt_t": 1795413138.810198}
+{"t": "11:22:21", "k": "EXIT", "x": "PE 25650 9 lots \u00b7 109.50 \u2192 100.25 = -9.25 pts / \u20b9-5,411 \u00b7 COUNCIL FWD_TRAIL \u00b7 via adv_expand \u00b7 capital \u20b962,420", "mkt_t": 1795413141.1043959}
+{"t": "11:23:44", "k": "SPIKE", "x": "straddle 25600 +12.1 over theta in 5 min \u2014 PE leg carries it (73.7, delta -0.476\u2192-0.495, gamma 0.00213)", "mkt_t": 1795413224.5434873}
+{"t": "11:24:54", "k": "ENTRY", "x": "BUY 8 lots NIFTY 25550 CE (2026-11-23) @ 112.70 \u00b7 COUNCIL AEI 68 (Stage 3 Ignition, coil+bnf+hw+break) \u00b7 via adv_expand", "mkt_t": 1795413294.0812902}
+{"t": "11:27:18", "k": "SYSTEM", "x": "engine slow: median step 300 ms in the last minute (180 steps); most time in books 24 %, greeks 17 %", "mkt_t": 1795413438.7202275}
+{"t": "11:27:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 16 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795413438.7202275}
+{"t": "11:32:05", "k": "EXIT", "x": "CE 25550 8 lots \u00b7 112.70 \u2192 103.85 = -8.85 pts / \u20b9-4,602 \u00b7 COUNCIL FWD_TRAIL \u00b7 via adv_expand \u00b7 capital \u20b957,818", "mkt_t": 1795413725.2515457}
+{"t": "11:33:04", "k": "ENTRY", "x": "BUY 9 lots NIFTY 25650 PE (2026-11-23) @ 97.20 \u00b7 COUNCIL AEI 80 (Stage 3 Ignition, coil+bnf+hw+break) \u00b7 via adv_expand", "mkt_t": 1795413784.028529}
+{"t": "11:33:18", "k": "SYSTEM", "x": "engine slow: median step 358 ms in the last minute (162 steps); most time in books 23 %, greeks 17 %", "mkt_t": 1795413798.8370113}
+{"t": "11:33:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 16 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795413798.8370113}
+{"t": "11:35:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 30 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795413918.4586358}
+{"t": "11:36:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 17 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795413978.8012698}
+{"t": "11:36:56", "k": "RAW-ENTRY", "x": "BUY 10 lots NIFTY 25650 PE (2026-11-23) @ 103.60 \u00b7 COUNCIL EXP brk v=-24", "mkt_t": 1795414016.4242125}
+{"t": "11:37:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 39 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795414038.1838095}
+{"t": "11:38:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 99 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795414098.2227888}
+{"t": "11:39:18", "k": "SYSTEM", "x": "engine slow: median step 601 ms in the last minute (84 steps); most time in books 43 %, greeks 11 %", "mkt_t": 1795414158.6740713}
+{"t": "11:39:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 159 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795414158.6740713}
+{"t": "11:41:11", "k": "SPIKE", "x": "straddle 25600 +12.5 over theta in 5 min \u2014 PE leg carries it (98.2, delta -0.508\u2192-0.613, gamma 0.00222)", "mkt_t": 1795414271.1931646}
+{"t": "11:41:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 14 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795414278.2888029}
+{"t": "11:42:50", "k": "SPIKE", "x": "straddle 25600 +13.0 over theta in 5 min \u2014 PE leg carries it (95.9, delta -0.523\u2192-0.605, gamma 0.0022)", "mkt_t": 1795414370.0382633}
+{"t": "11:43:33", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1795414413.1762276}
+{"t": "11:43:54", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 4 s); entries resume", "mkt_t": 1795414434.07489}
+{"t": "11:47:18", "k": "SYSTEM", "x": "engine slow: median step 203 ms in the last minute (227 steps); most time in books 26 %, greeks 18 %", "mkt_t": 1795414638.7223961}
+{"t": "11:48:53", "k": "SPIKE", "x": "straddle 25600 +13.3 over theta in 5 min \u2014 PE leg carries it (108.7, delta -0.589\u2192-0.643, gamma 0.0021)", "mkt_t": 1795414733.5336373}
+{"t": "11:49:59", "k": "SHIFT", "x": "ATM rolled 25600 \u2192 25550: straddle 145.9 \u2192 133.1 (spot settled at the new strike)", "mkt_t": 1795414799.1573777}
+{"t": "11:51:56", "k": "RAW-EXIT", "x": "PE 25650 10 lots \u00b7 103.60 \u2192 145.25 = +41.65 pts / \u20b9+27,072 \u00b7 COUNCIL TIME \u00b7 capital \u20b998,284", "mkt_t": 1795414916.1456747}
+{"t": "11:52:19", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1795414939.9528234}
+{"t": "11:52:52", "k": "GAP", "x": "data back after 32 s (feed stale: futures quote 15 s old); entries resume", "mkt_t": 1795414972.1047156}
+{"t": "11:53:07", "k": "RAW-ENTRY", "x": "BUY 12 lots NIFTY 25600 PE (2026-11-23) @ 120.05 \u00b7 COUNCIL EXP brk v=-24", "mkt_t": 1795414987.9452667}
+{"t": "11:53:07", "k": "EXIT", "x": "PE 25650 9 lots \u00b7 97.20 \u2192 159.05 = +61.85 pts / \u20b9+36,182 \u00b7 COUNCIL TIME \u00b7 via adv_expand \u00b7 capital \u20b994,000", "mkt_t": 1795414987.9452667}
+{"t": "11:53:18", "k": "SYSTEM", "x": "engine slow: median step 201 ms in the last minute (186 steps); most time in books 35 %, greeks 15 %", "mkt_t": 1795414998.6435368}
+{"t": "11:55:03", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1795415103.8435252}
+{"t": "11:55:36", "k": "GAP", "x": "data back after 32 s (feed stale: futures quote 15 s old); entries resume", "mkt_t": 1795415136.0423717}
+{"t": "11:58:47", "k": "ENTRY", "x": "BUY 12 lots NIFTY 25600 PE (2026-11-23) @ 120.40 \u00b7 spot 25518.3 came back to the broken 12-min low 25519.7 and held (+1.4 pts) after running 5+ \u00b7 via t28_fill", "mkt_t": 1795415327.5318768}
+{"t": "11:59:18", "k": "SYSTEM", "x": "engine slow: median step 525 ms in the last minute (83 steps); most time in books 44 %, greeks 11 %", "mkt_t": 1795415358.7123046}
+{"t": "11:59:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 53 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795415358.7123046}
+{"t": "12:00:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 14 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795415418.1180954}
+{"t": "12:01:58", "k": "SPIKE", "x": "straddle 25550 +13.9 over theta in 5 min \u2014 PE leg carries it (92.3, delta -0.544\u2192-0.597, gamma 0.00225)", "mkt_t": 1795415518.0775397}
+{"t": "12:04:02", "k": "EXIT", "x": "PE 25600 12 lots \u00b7 120.40 \u2192 122.70 = +2.30 pts / \u20b9+1,794 \u00b7 BOOK at 25500 25500.0 (best 25504.2 could not break it) \u00b7 via t28_fill \u00b7 capital \u20b995,794", "mkt_t": 1795415642.031681}
+{"t": "12:04:18", "k": "SYSTEM", "x": "engine slow: median step 465 ms in the last minute (131 steps); most time in books 28 %, greeks 16 %", "mkt_t": 1795415658.158641}
+{"t": "12:05:57", "k": "ENTRY", "x": "BUY 10 lots NIFTY 25600 PE (2026-11-23) @ 135.45 \u00b7 spot 25500.9 came back to the broken 12-min low 25502.6 and held (+1.7 pts) after running 5+ \u00b7 via t28_fwd", "mkt_t": 1795415757.9259703}
+{"t": "12:06:04", "k": "SPIKE", "x": "straddle 25550 +15.1 over theta in 5 min \u2014 PE leg carries it (101.4, delta -0.595\u2192-0.624, gamma 0.00217)", "mkt_t": 1795415764.395851}
+{"t": "12:06:17", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 55 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795415777.4271731}
+{"t": "12:06:59", "k": "EXIT", "x": "PE 25600 10 lots \u00b7 135.45 \u2192 131.05 = -4.40 pts / \u20b9-2,860 \u00b7 TRAIL \u00b7 via t28_fwd \u00b7 capital \u20b992,934", "mkt_t": 1795415819.154651}
+{"t": "12:07:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 116 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795415838.4709556}
+{"t": "12:07:42", "k": "SHIFT", "x": "ATM rolled 25550 \u2192 25500: straddle 142.0 \u2192 133.8 (spot settled at the new strike)", "mkt_t": 1795415862.8552332}
+{"t": "12:07:52", "k": "RAW-EXIT", "x": "PE 25600 12 lots \u00b7 120.05 \u2192 123.20 = +3.15 pts / \u20b9+2,457 \u00b7 COUNCIL BE_LOCK \u00b7 capital \u20b9100,741", "mkt_t": 1795415872.3384018}
+{"t": "12:08:17", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 27 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795415897.3325975}
+{"t": "12:08:19", "k": "ENTRY", "x": "BUY 13 lots NIFTY 25450 CE (2026-11-23) @ 106.25 \u00b7 COUNCIL EXP brk v=+21 \u00b7 via c20_9t", "mkt_t": 1795415899.0724485}
+{"t": "12:09:02", "k": "RAW-ENTRY", "x": "BUY 14 lots NIFTY 25450 CE (2026-11-23) @ 109.85 \u00b7 COUNCIL EXP brk v=+29", "mkt_t": 1795415942.9142194}
+{"t": "12:09:18", "k": "SYSTEM", "x": "engine slow: median step 386 ms in the last minute (127 steps); most time in books 32 %, greeks 15 %", "mkt_t": 1795415958.8536186}
+{"t": "12:11:04", "k": "EXIT", "x": "CE 25450 13 lots \u00b7 106.25 \u2192 111.00 = +4.75 pts / \u20b9+4,014 \u00b7 COUNCIL RENT_TRAIL \u00b7 via c20_9t \u00b7 capital \u20b996,948", "mkt_t": 1795416064.247069}
+{"t": "12:12:24", "k": "ENTRY", "x": "BUY 17 lots NIFTY 25500 CE (2026-11-23) @ 84.55 \u00b7 COUNCIL EXP brk v=+22 \u00b7 via c20_9t", "mkt_t": 1795416144.4741125}
+{"t": "12:14:18", "k": "SYSTEM", "x": "engine slow: median step 634 ms in the last minute (83 steps); most time in books 31 %, pre-books 15 %", "mkt_t": 1795416258.8757992}
+{"t": "12:14:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 44 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795416258.8757992}
+{"t": "12:18:03", "k": "EXIT", "x": "CE 25500 17 lots \u00b7 84.55 \u2192 72.00 = -12.55 pts / \u20b9-13,868 \u00b7 COUNCIL SL \u00b7 via c20_9t \u00b7 capital \u20b983,080", "mkt_t": 1795416483.1686158}
+{"t": "12:18:14", "k": "RAW-EXIT", "x": "CE 25450 14 lots \u00b7 109.85 \u2192 99.75 = -10.10 pts / \u20b9-9,191 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b991,550", "mkt_t": 1795416494.0102243}
+{"t": "12:18:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 40 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795416498.5708094}
+{"t": "12:20:18", "k": "SYSTEM", "x": "engine slow: median step 474 ms in the last minute (127 steps); most time in books 19 %, greeks 17 %", "mkt_t": 1795416618.5444522}
+{"t": "12:22:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 7 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795416738.6881845}
+{"t": "12:24:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 11 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795416858.836136}
+{"t": "12:25:18", "k": "SYSTEM", "x": "engine slow: median step 380 ms in the last minute (145 steps); most time in books 19 %, greeks 17 %", "mkt_t": 1795416918.5648067}
+{"t": "12:28:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 42 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795417098.2715244}
+{"t": "12:30:18", "k": "SYSTEM", "x": "engine slow: median step 301 ms in the last minute (170 steps); most time in books 20 %, greeks 16 %", "mkt_t": 1795417218.8631637}
+{"t": "12:33:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 30 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795417398.1125133}
+{"t": "12:33:46", "k": "ENTRY", "x": "BUY 17 lots NIFTY 25500 CE (2026-11-23) @ 73.50 \u00b7 COUNCIL AEI 73 (Stage 3 Ignition, coil+bnf+hw+break) \u00b7 via adv_expand", "mkt_t": 1795417426.3253477}
+{"t": "12:36:18", "k": "SYSTEM", "x": "engine slow: median step 567 ms in the last minute (95 steps); most time in books 25 %, pre-books 15 %", "mkt_t": 1795417578.0846598}
+{"t": "12:37:39", "k": "EXIT", "x": "CE 25500 17 lots \u00b7 73.50 \u2192 62.25 = -11.25 pts / \u20b9-12,431 \u00b7 COUNCIL SL \u00b7 via adv_expand \u00b7 capital \u20b970,649", "mkt_t": 1795417659.1556199}
+{"t": "12:37:55", "k": "RAW-ENTRY", "x": "BUY 14 lots NIFTY 25550 PE (2026-11-23) @ 98.90 \u00b7 COUNCIL EXP brk v=-26", "mkt_t": 1795417675.060746}
+{"t": "12:37:55", "k": "ENTRY", "x": "BUY 10 lots NIFTY 25550 PE (2026-11-23) @ 98.90 \u00b7 COUNCIL EXP brk v=-26 \u00b7 via c20_9y", "mkt_t": 1795417675.060746}
+{"t": "12:39:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 112 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795417758.7950525}
+{"t": "12:39:47", "k": "RAW-EXIT", "x": "PE 25550 14 lots \u00b7 98.90 \u2192 84.95 = -13.95 pts / \u20b9-12,694 \u00b7 COUNCIL SL \u00b7 capital \u20b978,856", "mkt_t": 1795417787.5560074}
+{"t": "12:39:47", "k": "EXIT", "x": "PE 25550 10 lots \u00b7 98.90 \u2192 84.95 = -13.95 pts / \u20b9-9,068 \u00b7 COUNCIL SL \u00b7 via c20_9y \u00b7 capital \u20b961,582", "mkt_t": 1795417787.5560074}
+{"t": "12:41:18", "k": "SYSTEM", "x": "engine slow: median step 296 ms in the last minute (188 steps); most time in greeks 18 %, books 18 %", "mkt_t": 1795417878.8507187}
+{"t": "12:41:34", "k": "ENTRY", "x": "BUY 9 lots NIFTY 25550 PE (2026-11-23) @ 97.80 \u00b7 COUNCIL AEI 70 (Stage 3 Ignition, coil+bnf+hw+break) \u00b7 via adv_expand", "mkt_t": 1795417894.4551291}
+{"t": "12:42:31", "k": "RAW-ENTRY", "x": "BUY 12 lots NIFTY 25550 PE (2026-11-23) @ 99.15 \u00b7 COUNCIL EXP brk v=-24", "mkt_t": 1795417951.5980773}
+{"t": "12:43:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 10 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795417998.7501073}
+{"t": "12:44:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 7 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795418058.3601155}
+{"t": "12:44:58", "k": "RAW-EXIT", "x": "PE 25550 12 lots \u00b7 99.15 \u2192 83.80 = -15.35 pts / \u20b9-11,973 \u00b7 COUNCIL SL \u00b7 capital \u20b966,882", "mkt_t": 1795418098.424274}
+{"t": "12:45:00", "k": "EXIT", "x": "PE 25550 9 lots \u00b7 97.80 \u2192 82.50 = -15.30 pts / \u20b9-8,950 \u00b7 COUNCIL FWD_TRAIL \u00b7 via adv_expand \u00b7 capital \u20b952,631", "mkt_t": 1795418100.3613198}
+{"t": "12:45:06", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1795418106.5328946}
+{"t": "12:45:27", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 3 s); entries resume", "mkt_t": 1795418127.4176073}
+{"t": "12:46:23", "k": "ENTRY", "x": "BUY 11 lots NIFTY 25500 CE (2026-11-23) @ 70.60 \u00b7 COUNCIL AEI 70 (Stage 3 Ignition, coil+bnf+hw+break) \u00b7 via adv_expand", "mkt_t": 1795418183.6791744}
+{"t": "12:47:18", "k": "SYSTEM", "x": "engine slow: median step 437 ms in the last minute (130 steps); most time in books 24 %, greeks 16 %", "mkt_t": 1795418238.5065277}
+{"t": "12:47:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 60 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795418238.5065277}
+{"t": "12:47:26", "k": "EXIT", "x": "CE 25500 11 lots \u00b7 70.60 \u2192 60.05 = -10.55 pts / \u20b9-7,543 \u00b7 COUNCIL SL \u00b7 via adv_expand \u00b7 capital \u20b945,088", "mkt_t": 1795418246.1097503}
+{"t": "12:48:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 120 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795418298.7589438}
+{"t": "12:52:31", "k": "ENTRY", "x": "BUY 10 lots NIFTY 25500 PE (2026-11-23) @ 64.15 \u00b7 COUNCIL AEI 67 (Stage 3 Ignition, coil+bnf+hw+break) \u00b7 via adv_expand", "mkt_t": 1795418551.2598426}
+{"t": "12:53:18", "k": "SYSTEM", "x": "engine slow: median step 432 ms in the last minute (132 steps); most time in books 22 %, pre-books 16 %", "mkt_t": 1795418598.7505121}
+{"t": "12:54:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 30 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795418658.284758}
+{"t": "12:55:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 94 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795418718.1161342}
+{"t": "12:55:23", "k": "RAW-ENTRY", "x": "BUY 13 lots NIFTY 25500 PE (2026-11-23) @ 75.25 \u00b7 COUNCIL EXP brk v=-20", "mkt_t": 1795418723.0410445}
+{"t": "12:56:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 150 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795418778.5325317}
+{"t": "12:56:37", "k": "EXIT", "x": "PE 25500 10 lots \u00b7 64.15 \u2192 64.05 = -0.10 pts / \u20b9-65 \u00b7 COUNCIL BE \u00b7 via adv_expand \u00b7 capital \u20b945,023", "mkt_t": 1795418797.1805243}
+{"t": "12:56:43", "k": "RAW-EXIT", "x": "PE 25500 13 lots \u00b7 75.25 \u2192 62.20 = -13.05 pts / \u20b9-11,027 \u00b7 COUNCIL SL \u00b7 capital \u20b955,855", "mkt_t": 1795418803.4873106}
+{"t": "12:58:18", "k": "SYSTEM", "x": "engine slow: median step 550 ms in the last minute (101 steps); most time in books 26 %, pre-books 16 %", "mkt_t": 1795418898.631525}
+{"t": "12:58:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 270 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795418898.631525}
+{"t": "13:00:17", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 11 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795419017.9023902}
+{"t": "13:01:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 29 s \u00b7 last error PermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\paper\\\\2026-11-23.json'", "mkt_t": 1795419078.7550817}
+{"t": "13:08:55", "k": "ENTRY", "x": "BUY 9 lots NIFTY 25500 PE (2026-11-23) @ 74.35 \u00b7 COUNCIL AEI 71 (Stage 3 Ignition, coil+bnf+hw+break) \u00b7 via adv_expand", "mkt_t": 1795419535.0349994}
+{"t": "13:14:52", "k": "SYSTEM", "x": "restart: regime and price histories restored (122 s old)", "mkt_t": 1795419892.654371}
+{"t": "13:14:52", "k": "SYSTEM", "x": "day 2026-11-23 \u00b7 champion conductor \u00b7 gates none \u00b7 capital \u20b945,023", "mkt_t": 1795419892.654371}
+{"t": "13:28:21", "k": "EXIT", "x": "PE 25500 9 lots \u00b7 74.35 \u2192 74.45 = +0.10 pts / \u20b9+58 \u00b7 COUNCIL BE \u00b7 via adv_expand \u00b7 capital \u20b945,082", "mkt_t": 1795420701.1865997}
+{"t": "13:29:13", "k": "RAW-ENTRY", "x": "BUY 9 lots NIFTY 25400 CE (2026-11-23) @ 92.50 \u00b7 COUNCIL EXP brk v=+21", "mkt_t": 1795420753.227124}
+{"t": "13:29:13", "k": "ENTRY", "x": "BUY 7 lots NIFTY 25400 CE (2026-11-23) @ 92.50 \u00b7 COUNCIL EXP brk v=+21 \u00b7 via c20_9y", "mkt_t": 1795420753.227124}
+{"t": "13:34:24", "k": "RAW-EXIT", "x": "CE 25400 9 lots \u00b7 92.50 \u2192 78.45 = -14.05 pts / \u20b9-8,219 \u00b7 COUNCIL SL \u00b7 capital \u20b947,636", "mkt_t": 1795421064.095174}
+{"t": "13:34:24", "k": "EXIT", "x": "CE 25400 7 lots \u00b7 92.50 \u2192 78.45 = -14.05 pts / \u20b9-6,393 \u00b7 COUNCIL SL \u00b7 via c20_9y \u00b7 capital \u20b938,689", "mkt_t": 1795421064.095174}
+{"t": "13:40:08", "k": "ENTRY", "x": "BUY 7 lots NIFTY 25500 PE (2026-11-23) @ 79.75 \u00b7 spot 25446.6 came back to the broken 12-min low 25448.5 and held (+2.0 pts) after running 5+ \u00b7 via t28_fwd", "mkt_t": 1795421408.4163287}
+{"t": "13:42:05", "k": "EXIT", "x": "PE 25500 7 lots \u00b7 79.75 \u2192 81.20 = +1.45 pts / \u20b9+660 \u00b7 TRAIL \u00b7 via t28_fwd \u00b7 capital \u20b939,348", "mkt_t": 1795421525.220836}
+{"t": "13:51:53", "k": "ENTRY", "x": "BUY 7 lots NIFTY 25400 CE (2026-11-23) @ 78.65 \u00b7 spot 25453.2 came back to the broken 12-min high 25452.3 and held (+0.8 pts) after running 5+ \u00b7 via t28_fwd", "mkt_t": 1795422113.760573}
+{"t": "13:52:09", "k": "RAW-ENTRY", "x": "BUY 8 lots NIFTY 25400 CE (2026-11-23) @ 89.65 \u00b7 COUNCIL EXP brk v=+22", "mkt_t": 1795422129.037083}
+{"t": "13:53:33", "k": "EXIT", "x": "CE 25400 7 lots \u00b7 78.65 \u2192 91.25 = +12.60 pts / \u20b9+5,733 \u00b7 LOCK (91.05 fell 10.1 % from best 101.30; armed +18 % at 13:52:58) \u00b7 via t28_fwd \u00b7 capital \u20b945,082", "mkt_t": 1795422213.2651525}
+{"t": "13:55:20", "k": "ENTRY", "x": "BUY 8 lots NIFTY 25400 CE (2026-11-23) @ 83.00 \u00b7 spot 25453.7 came back to the broken 12-min high 25451.9 and held (+1.8 pts) after running 5+ \u00b7 via t28_fill", "mkt_t": 1795422320.2237785}
+{"t": "13:55:39", "k": "RAW-EXIT", "x": "CE 25400 8 lots \u00b7 89.65 \u2192 78.85 = -10.80 pts / \u20b9-5,616 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b942,020", "mkt_t": 1795422339.0206115}
+{"t": "13:58:29", "k": "EXIT", "x": "CE 25400 8 lots \u00b7 83.00 \u2192 87.75 = +4.75 pts / \u20b9+2,470 \u00b7 LOCK (87.75 fell 10.6 % from best 98.10; armed +18 % at 13:57:43) \u00b7 via t28_fill \u00b7 capital \u20b947,552", "mkt_t": 1795422509.1940007}
+{"t": "14:02:27", "k": "ENTRY", "x": "BUY 9 lots NIFTY 25500 PE (2026-11-23) @ 79.50 \u00b7 COUNCIL AEI 77 (Stage 3 Ignition, coil+bnf+hw+break) \u00b7 via adv_expand", "mkt_t": 1795422747.0592954}
+{"t": "14:08:26", "k": "EXIT", "x": "PE 25500 9 lots \u00b7 79.50 \u2192 96.25 = +16.75 pts / \u20b9+9,799 \u00b7 COUNCIL GIVEBACK \u00b7 via adv_expand \u00b7 capital \u20b957,350", "mkt_t": 1795423106.0535178}
+{"t": "14:18:08", "k": "RAW-ENTRY", "x": "BUY 9 lots NIFTY 25400 CE (2026-11-23) @ 68.40 \u00b7 COUNCIL EXP brk v=+20", "mkt_t": 1795423688.2977278}
+{"t": "14:18:08", "k": "ENTRY", "x": "BUY 12 lots NIFTY 25400 CE (2026-11-23) @ 68.40 \u00b7 COUNCIL EXP brk v=+20 \u00b7 via c20_9y", "mkt_t": 1795423688.2977278}
+{"t": "14:19:07", "k": "RAW-EXIT", "x": "CE 25400 9 lots \u00b7 68.40 \u2192 69.25 = +0.85 pts / \u20b9+497 \u00b7 COUNCIL BE_LOCK \u00b7 capital \u20b942,517", "mkt_t": 1795423747.0995274}
+{"t": "14:19:07", "k": "EXIT", "x": "CE 25400 12 lots \u00b7 68.40 \u2192 69.25 = +0.85 pts / \u20b9+663 \u00b7 COUNCIL BE_LOCK \u00b7 via c20_9y \u00b7 capital \u20b958,013", "mkt_t": 1795423747.0995274}
+{"t": "14:21:55", "k": "RAW-ENTRY", "x": "BUY 11 lots NIFTY 25450 CE (2026-11-23) @ 54.55 \u00b7 COUNCIL EXP brk v=+22", "mkt_t": 1795423915.5365622}
+{"t": "14:21:55", "k": "ENTRY", "x": "BUY 16 lots NIFTY 25450 CE (2026-11-23) @ 54.55 \u00b7 COUNCIL EXP brk v=+22 \u00b7 via c20_9s", "mkt_t": 1795423915.5365622}
+{"t": "14:22:52", "k": "RAW-EXIT", "x": "CE 25450 11 lots \u00b7 54.55 \u2192 45.00 = -9.55 pts / \u20b9-6,828 \u00b7 COUNCIL SL \u00b7 capital \u20b935,689", "mkt_t": 1795423972.0822153}
+{"t": "14:22:52", "k": "EXIT", "x": "CE 25450 16 lots \u00b7 54.55 \u2192 45.00 = -9.55 pts / \u20b9-9,932 \u00b7 COUNCIL SL \u00b7 via c20_9s \u00b7 capital \u20b948,081", "mkt_t": 1795423972.0822153}
+{"t": "14:23:23", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1795424003.8585193}
+{"t": "14:23:51", "k": "GAP", "x": "data back after 28 s (feed stale: futures quote 11 s old); entries resume", "mkt_t": 1795424031.7610862}
+{"t": "14:30:18", "k": "SYSTEM", "x": "engine slow: median step 160 ms in the last minute (275 steps); most time in books 18 %, market 17 %", "mkt_t": 1795424418.8171935}
+{"t": "14:31:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 17 s", "mkt_t": 1795424478.7347238}
+{"t": "14:33:08", "k": "ENTRY", "x": "BUY 10 lots NIFTY 25500 PE (2026-11-23) @ 72.50 \u00b7 spot 25447.3 came back to the broken 12-min low 25448.9 and held (+1.6 pts) after running 5+ \u00b7 via t28_fwd", "mkt_t": 1795424588.5975666}
+{"t": "14:33:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 56 s", "mkt_t": 1795424598.7743309}
+{"t": "14:33:53", "k": "EXIT", "x": "PE 25500 10 lots \u00b7 72.50 \u2192 69.05 = -3.45 pts / \u20b9-2,242 \u00b7 TRAIL \u00b7 via t28_fwd \u00b7 capital \u20b945,839", "mkt_t": 1795424633.8428354}
+{"t": "14:34:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 115 s", "mkt_t": 1795424658.4416718}
+{"t": "14:34:36", "k": "ENTRY", "x": "BUY 15 lots NIFTY 25450 PE (2026-11-23) @ 46.35 \u00b7 COUNCIL EXP brk v=-32 \u00b7 via c20_9y", "mkt_t": 1795424676.6747217}
+{"t": "14:36:18", "k": "SYSTEM", "x": "engine slow: median step 528 ms in the last minute (107 steps); most time in books 28 %, pre-books 15 %", "mkt_t": 1795424778.0467765}
+{"t": "14:36:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 236 s", "mkt_t": 1795424778.0467765}
+{"t": "14:36:20", "k": "EXIT", "x": "PE 25450 15 lots \u00b7 46.35 \u2192 36.15 = -10.20 pts / \u20b9-9,945 \u00b7 COUNCIL SL \u00b7 via c20_9y \u00b7 capital \u20b935,894", "mkt_t": 1795424780.7301707}
+{"t": "14:39:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 62 s", "mkt_t": 1795424958.6545653}
+{"t": "14:39:23", "k": "RAW-ENTRY", "x": "BUY 11 lots NIFTY 25450 PE (2026-11-23) @ 48.35 \u00b7 COUNCIL EXP brk v=-24", "mkt_t": 1795424963.2290275}
+{"t": "14:39:23", "k": "ENTRY", "x": "BUY 11 lots NIFTY 25450 PE (2026-11-23) @ 48.35 \u00b7 COUNCIL EXP brk v=-24 \u00b7 via c20_9s", "mkt_t": 1795424963.2290275}
+{"t": "14:40:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 122 s", "mkt_t": 1795425018.2810094}
+{"t": "14:41:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 181 s", "mkt_t": 1795425078.3782527}
+{"t": "14:42:18", "k": "SYSTEM", "x": "engine slow: median step 409 ms in the last minute (140 steps); most time in books 26 %, pre-books 15 %", "mkt_t": 1795425138.8191123}
+{"t": "14:43:18", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 302 s", "mkt_t": 1795425198.376397}
+{"t": "14:43:32", "k": "RAW-EXIT", "x": "PE 25450 11 lots \u00b7 48.35 \u2192 51.20 = +2.85 pts / \u20b9+2,038 \u00b7 COUNCIL BE_LOCK \u00b7 capital \u20b937,727", "mkt_t": 1795425212.1625977}
+{"t": "14:43:32", "k": "EXIT", "x": "PE 25450 11 lots \u00b7 48.35 \u2192 51.20 = +2.85 pts / \u20b9+2,038 \u00b7 COUNCIL BE_LOCK \u00b7 via c20_9s \u00b7 capital \u20b937,932", "mkt_t": 1795425212.1625977}
+{"t": "14:47:18", "k": "SYSTEM", "x": "engine slow: median step 334 ms in the last minute (180 steps); most time in greeks 20 %, books 17 %", "mkt_t": 1795425438.5984566}
+{"t": "14:53:18", "k": "SYSTEM", "x": "engine slow: median step 181 ms in the last minute (261 steps); most time in greeks 19 %, books 16 %", "mkt_t": 1795425798.8163805}
+{"t": "14:54:55", "k": "SHIFT", "x": "ATM rolled 25450 \u2192 25350: straddle 86.4 \u2192 62.6 (spot settled at the new strike)", "mkt_t": 1795425895.668846}
+{"t": "14:58:18", "k": "SYSTEM", "x": "engine slow: median step 167 ms in the last minute (286 steps); most time in greeks 19 %, books 16 %", "mkt_t": 1795426098.839475}
+{"t": "15:05:18", "k": "SYSTEM", "x": "engine slow: median step 151 ms in the last minute (309 steps); most time in greeks 18 %, books 16 %", "mkt_t": 1795426518.6962833}
+{"t": "15:12:18", "k": "SYSTEM", "x": "engine slow: median step 220 ms in the last minute (235 steps); most time in greeks 19 %, books 16 %", "mkt_t": 1795426938.8119755}
+{"t": "15:15:20", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 20 s while the future moved +8", "mkt_t": 1795427120.7244737}
+{"t": "15:15:25", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1795427125.1006308}
+{"t": "15:16:23", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 83 s while the future moved +7", "mkt_t": 1795427183.208801}
+{"t": "15:16:57", "k": "SPIKE", "x": "straddle 25350 +39.2 over theta in 5 min \u2014 CE leg carries it (53.5, delta 0.601\u21920.744, gamma 0.00486)", "mkt_t": 1795427217.3014493}
+{"t": "15:19:42", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1795427382.5008607}
+{"t": "15:20:03", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 3 s); entries resume", "mkt_t": 1795427403.01002}
+{"t": "15:20:09", "k": "SPIKE", "x": "straddle 25350 +41.9 over theta in 5 min \u2014 CE leg carries it (49.5, delta 0.676\u21920.724, gamma 0.00515)", "mkt_t": 1795427409.65177}
+{"t": "15:21:18", "k": "SYSTEM", "x": "engine slow: median step 150 ms in the last minute (300 steps); most time in greeks 19 %, market 14 %", "mkt_t": 1795427478.1324835}
+{"t": "15:26:05", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1795427765.2710922}
+{"t": "15:28:18", "k": "SYSTEM", "x": "engine slow: median step 161 ms in the last minute (282 steps); most time in greeks 20 %, pre-books 16 %", "mkt_t": 1795427898.7455132}
+{"t": "15:34:18", "k": "SYSTEM", "x": "engine slow: median step 161 ms in the last minute (313 steps); most time in greeks 24 %, pre-books 17 %", "mkt_t": 1795428258.5969658}
+{"t": "15:41:00", "k": "LEARN", "x": "2026-11-23: champion next session conductor, gates none, status COLLECTING", "mkt_t": 1795428660.0718486}
+{"t": "15:43:22", "k": "GAP", "x": "data gap: engine paused 142 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1795428802.3198175}
+{"t": "15:43:42", "k": "GAP", "x": "data back after 20 s (engine paused 142 s); entries resume", "mkt_t": 1795428822.6116045}

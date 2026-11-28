@@ -216,6 +216,15 @@ def evaluate(obj, d):
     return out
 
 
+def save_final(obj, lab=LAB):
+    """Use the nightly's verified atomic publisher; retain an immutable archive."""
+    from nightly import archive, _verified_copy, write_json, meta_of
+    archive(lab, obj)
+    _verified_copy(lambda tmp: joblib.dump(obj, tmp, compress=3),
+                   os.path.join(lab, 'brain.joblib'), meta_of(obj).get('hash'))
+    write_json(os.path.join(lab, 'brain.meta.json'), obj['meta'])
+
+
 def main():
     mode = sys.argv[1]
     days = sorted(os.path.basename(p)[:10] for p in glob.glob(os.path.join(COL, '*.joblib')))
@@ -223,8 +232,7 @@ def main():
     print('sessions', len(days), 'origins', sum(len(d['X']) for d in data), flush=True)
     if mode == 'final':
         obj = fit(data)
-        joblib.dump(obj, os.path.join(LAB, 'brain.joblib'), compress=3)
-        json.dump(obj['meta'], open(os.path.join(LAB, 'brain.meta.json'), 'w'), indent=1)
+        save_final(obj)
         print('saved brain.joblib', obj['meta'])
         return
     os.makedirs(os.path.join(LAB, 'brains'), exist_ok=True)

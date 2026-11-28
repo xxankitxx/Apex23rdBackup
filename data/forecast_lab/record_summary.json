@@ -1,0 +1,101 @@
+{
+ "written": "2026-11-27 16:31:41",
+ "rule": "PR-003",
+ "metric": "80 % range score of the futures move at 5 min, per day",
+ "all": {
+  "days": 22,
+  "trained_better": 14,
+  "walk_days": 11,
+  "mean_log_ratio": -0.0234,
+  "best_day": "2026-11-06",
+  "best_day_share": 0.291,
+  "interval90": [
+   -0.0405,
+   -0.0061
+  ]
+ },
+ "strata": {
+  "dte0-1": {
+   "days": 7,
+   "trained_better": 6,
+   "walk_days": 4,
+   "mean_log_ratio": -0.0423,
+   "best_day": "2026-11-02",
+   "best_day_share": 0.406,
+   "interval90": [
+    -0.0694,
+    -0.0166
+   ]
+  },
+  "dte2+": {
+   "days": 15,
+   "trained_better": 8,
+   "walk_days": 7,
+   "mean_log_ratio": -0.0146,
+   "best_day": "2026-11-06",
+   "best_day_share": 0.595,
+   "interval90": [
+    -0.0357,
+    0.0054
+   ]
+  }
+ },
+ "line": "trained better than plain on 14 of 22 days (90 % day-block interval of the log-ratio -0.041 to -0.006; below 0 favours trained)",
+ "last_decision": {
+  "kind": "decision",
+  "day": "2026-11-27",
+  "rule": "PR-003",
+  "live_procedure": "P-candidate",
+  "use_brain": true,
+  "brain_proc": "refit",
+  "fast_off": {
+   "hit": false,
+   "lost": 2,
+   "of": 5,
+   "days": [
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
+   ],
+   "lost_days": [
+    "2026-11-20",
+    "2026-11-27"
+   ],
+   "bases": [
+    "offline",
+    "offline",
+    "offline",
+    "offline",
+    "offline"
+   ],
+   "why": "the live trained layer lost to the plain clock on 2 of the last 5 days on the 5-minute 80 % range score"
+  },
+  "slow_on": null,
+  "switch": {
+   "met": false,
+   "n": 11,
+   "mean_log_ratio": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "horizons_better": 0,
+   "why": "P-incumbent against P-candidate over 11 common forward days: mean log-ratio +0.000, 90 % interval +0.000 to +0.000, better on 0 of 7 horizons"
+  },
+  "actions": [],
+  "proposals": [],
+  "why": "the live trained layer lost to the plain clock on 2 of the last 5 days on the 5-minute 80 % range score",
+  "brain_action": "installed da3d4db20746 (trained through 2026-11-27)",
+  "incumbent": "faa6f3f5b6ca",
+  "candidate": "faa6f3f5b6ca",
+  "next_brain": "da3d4db20746",
+  "held_out": {
+   "ok": true,
+   "why": "weights finite; its 80 % range caught 78 % on the unseen day"
+  },
+  "written": "2026-11-27 16:31:41",
+  "secs": 35.4
+ }
+}

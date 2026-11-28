@@ -1,0 +1,112 @@
+00:21:30 priority unchanged: SetPriorityClass refused
+00:21:30 days to run: 2026-11-12, 2026-11-13, 2026-11-16; steps: lab, label_parity, reprice, straddle_clock; planned end 2026-11-17 01:15:06
+00:21:30 step lab for 2026-11-12
+00:21:30 2026-11-12: already done (the ledger has its decision row); nothing to do. Use --force to redo it.
+00:21:30 step lab for 2026-11-12: ok, 0.4 s
+00:21:30 step label_parity for 2026-11-12
+{"day": "2026-11-12", "live_samples": 7241, "with_outcome": 7157, "compared": 7065, "not_on_tape": 92, "fill_same": 6421, "fill_diff": 644}
+  horizon  30 s: same 6368, different 25 (0.39 %), kinds {'N->A': 2, 'U->N': 15, 'N->U': 8}
+  horizon  60 s: same 6325, different 68 (1.06 %), kinds {'N->A': 7, 'N->T': 4, 'U->N': 35, 'T->N': 1, 'U->T': 2, 'A->N': 3, 'N->U': 16}
+  horizon 180 s: same 6179, different 214 (3.35 %), kinds {'N->T': 14, 'T->N': 11, 'A->N': 8, 'N->A': 16, 'U->N': 70, 'U->T': 29, 'U->A': 19, 'N->U': 47}
+  horizon 300 s: same 6084, different 309 (4.83 %), kinds {'N->T': 16, 'A->N': 12, 'N->A': 18, 'T->N': 11, 'U->N': 65, 'U->A': 55, 'U->T': 51, 'T->A': 1, 'N->U': 80}
+   {'kind': 'fill', 't': 1794455445, 'inst': '25250|CE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'first30', 't': 1794455520, 'inst': '25300|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 30.019508600234985, 'off_t_hit': 30.0}
+   {'kind': 'first60', 't': 1794455760, 'inst': '25350|PE', 'live': 'N', 'offline': 'A', 'live_t_hit': 60.0195996761322, 'off_t_hit': 60.0}
+   {'kind': 'first60', 't': 1794455925, 'inst': '25350|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 60.01349377632141, 'off_t_hit': 60.0}
+   {'kind': 'fill', 't': 1794455940, 'inst': '25400|CE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'fill', 't': 1794455940, 'inst': '25400|PE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'first180', 't': 1794456540, 'inst': '25350|CE', 'live': 'N', 'offline': 'T', 'live_t_hit': 180.0004460811615, 'off_t_hit': 180.0}
+   {'kind': 'first180', 't': 1794458460, 'inst': '25350|PE', 'live': 'N', 'offline': 'T', 'live_t_hit': None, 'off_t_hit': 61.0}
+   {'kind': 'first300', 't': 1794458460, 'inst': '25350|PE', 'live': 'N', 'offline': 'T', 'live_t_hit': None, 'off_t_hit': 61.0}
+   {'kind': 'first300', 't': 1794458505, 'inst': '25350|CE', 'live': 'N', 'offline': 'T', 'live_t_hit': None, 'off_t_hit': 251.0}
+   {'kind': 'first180', 't': 1794458535, 'inst': '25350|CE', 'live': 'T', 'offline': 'N', 'live_t_hit': 175.00791454315186, 'off_t_hit': 214.0}
+   {'kind': 'first300', 't': 1794458670, 'inst': '25350|PE', 'live': 'A', 'offline': 'N', 'live_t_hit': 276.1448929309845, 'off_t_hit': None}
+00:21:35 step label_parity for 2026-11-12: ok, 4.5 s
+00:21:35 step reprice for 2026-11-12
+2026-11-12.npz 0s
+2026-11-12.p2.npz 0s
+2026-11-12.p3.npz 0s
+2026-11-12.p4.npz 0s
+2026-11-12.p5.npz 9s
+2+|900 naive mae 5.06 bias +0.53 | delta mae 0.81 bias +0.53 | calendar mae 0.80 bias +0.55 | trade384 mae 0.68 bias +0.26 | business mae 0.66 bias +0.07 | business_mny mae 0.64 bias +0.05 | business_beta mae 0.64 bias +0.20
+PR-004 NOT PASSED 15-min |bias|: business no worse than calendar on 1 of 1 sessions (100%; needs 67 %); expiry days, 15 min: no expiry-day checks
+IV noise (vol points, 5/15/30 min): {'3+': [0.093, 0.129, 0.169]}
+written data/forecast_lab/reprice_days/2026-11-12.json in 9.4 s
+00:21:46 step reprice for 2026-11-12: ok, 11.4 s
+00:21:47 step straddle_clock for 2026-11-12
+2026-11-12.npz: too few clean minutes
+2026-11-12.p2.npz: too few clean minutes
+2026-11-12.p3.npz: too few clean minutes
+2026-11-12.p4.npz: too few clean minutes
+2026-11-12.p5.npz 3+ factor +3.40 business k 5.615 [1s]
+NOT PASSED: no expiry-day parts
+written data/forecast_lab/straddle_days/2026-11-12.json in 0.9 s
+00:21:50 step straddle_clock for 2026-11-12: ok, 3.6 s
+00:21:50 step lab for 2026-11-13
+00:21:52 2026-11-13: already done (the ledger has its decision row); nothing to do. Use --force to redo it.
+00:21:52 step lab for 2026-11-13: ok, 1.4 s
+00:21:52 step label_parity for 2026-11-13
+{"day": "2026-11-13", "live_samples": 5665, "with_outcome": 5583, "compared": 5537, "not_on_tape": 46, "fill_same": 4723, "fill_diff": 814}
+  horizon  30 s: same 4677, different 39 (0.83 %), kinds {'N->T': 7, 'N->A': 8, 'T->N': 2, 'A->N': 1, 'U->N': 21}
+  horizon  60 s: same 4633, different 83 (1.76 %), kinds {'A->N': 5, 'T->N': 6, 'N->T': 12, 'N->A': 13, 'U->N': 47}
+  horizon 180 s: same 4535, different 181 (3.84 %), kinds {'T->A': 3, 'N->A': 14, 'A->N': 13, 'N->T': 16, 'T->N': 6, 'U->N': 95, 'U->A': 17, 'U->T': 17}
+  horizon 300 s: same 4493, different 223 (4.73 %), kinds {'T->A': 4, 'A->T': 2, 'N->T': 12, 'N->A': 12, 'A->N': 7, 'U->N': 108, 'T->N': 9, 'U->A': 33, 'U->T': 36}
+   {'kind': 'first60', 't': 1794541830, 'inst': '25100|CE', 'live': 'A', 'offline': 'N', 'live_t_hit': 32.02174925804138, 'off_t_hit': 94.0}
+   {'kind': 'first180', 't': 1794541890, 'inst': '25050|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 168.2571096420288, 'off_t_hit': 75.0}
+   {'kind': 'first300', 't': 1794541890, 'inst': '25050|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 168.2571096420288, 'off_t_hit': 75.0}
+   {'kind': 'fill', 't': 1794541905, 'inst': '25050|CE', 'live': 'L', 'offline': 'ok'}
+   {'kind': 'fill', 't': 1794541920, 'inst': '25050|CE', 'live': 'L', 'offline': 'ok'}
+   {'kind': 'fill', 't': 1794541950, 'inst': '25100|CE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'first60', 't': 1794542070, 'inst': '25100|CE', 'live': 'T', 'offline': 'N', 'live_t_hit': 51.95301604270935, 'off_t_hit': 124.0}
+   {'kind': 'first180', 't': 1794542370, 'inst': '25150|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 232.01871538162231, 'off_t_hit': 130.0}
+   {'kind': 'first300', 't': 1794542370, 'inst': '25150|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 232.01871538162231, 'off_t_hit': 130.0}
+   {'kind': 'first180', 't': 1794542370, 'inst': '25100|CE', 'live': 'A', 'offline': 'N', 'live_t_hit': 127.97495341300964, 'off_t_hit': 256.0}
+   {'kind': 'first300', 't': 1794542370, 'inst': '25100|CE', 'live': 'A', 'offline': 'T', 'live_t_hit': 127.97495341300964, 'off_t_hit': 256.0}
+   {'kind': 'first180', 't': 1794542400, 'inst': '25150|PE', 'live': 'N', 'offline': 'T', 'live_t_hit': 202.03724455833435, 'off_t_hit': 100.0}
+00:21:58 step label_parity for 2026-11-13: ok, 6.1 s
+00:21:58 step reprice for 2026-11-13
+2026-11-13.npz 9s
+2+|900 naive mae 7.35 bias +0.55 | delta mae 1.19 bias +0.55 | calendar mae 1.09 bias +0.72 | trade384 mae 0.92 bias +0.35 | business mae 0.86 bias +0.01 | business_mny mae 0.86 bias -0.00 | business_beta mae 0.88 bias +0.01
+PR-004 NOT PASSED 15-min |bias|: business no worse than calendar on 1 of 1 sessions (100%; needs 67 %); expiry days, 15 min: no expiry-day checks
+IV noise (vol points, 5/15/30 min): {'3+': [0.102, 0.137, 0.161]}
+written data/forecast_lab/reprice_days/2026-11-13.json in 9.3 s
+00:22:11 step reprice for 2026-11-13: ok, 13.1 s
+00:22:11 step straddle_clock for 2026-11-13
+2026-11-13.npz 3+ factor +9.03 business k 6.366 [1s]
+NOT PASSED: no expiry-day parts
+written data/forecast_lab/straddle_days/2026-11-13.json in 0.8 s
+00:22:15 step straddle_clock for 2026-11-13: ok, 3.9 s
+00:22:15 step lab for 2026-11-16
+00:22:16 2026-11-16: already done (the ledger has its decision row); nothing to do. Use --force to redo it.
+00:22:16 step lab for 2026-11-16: ok, 0.8 s
+00:22:16 step label_parity for 2026-11-16
+{"day": "2026-11-16", "live_samples": 7809, "with_outcome": 7724, "compared": 7594, "not_on_tape": 130, "fill_same": 6436, "fill_diff": 1158}
+  horizon  30 s: same 6347, different 78 (1.21 %), kinds {'A->N': 10, 'N->A': 22, 'T->N': 11, 'N->T': 25, 'T->U': 1, 'N->U': 9}
+  horizon  60 s: same 6269, different 156 (2.43 %), kinds {'A->N': 29, 'N->A': 44, 'N->T': 40, 'T->N': 29, 'T->U': 5, 'N->U': 7, 'A->U': 2}
+  horizon 180 s: same 6262, different 163 (2.54 %), kinds {'T->A': 14, 'N->A': 32, 'N->T': 41, 'A->N': 20, 'A->T': 4, 'A->U': 8, 'T->U': 9, 'U->T': 1, 'U->A': 2, 'T->N': 32}
+  horizon 300 s: same 6271, different 154 (2.40 %), kinds {'T->A': 30, 'N->T': 25, 'N->A': 26, 'A->T': 14, 'A->U': 10, 'T->U': 10, 'U->T': 2, 'U->A': 2, 'A->N': 20, 'T->N': 15}
+   {'kind': 'first30', 't': 1794801030, 'inst': '25350|PE', 'live': 'A', 'offline': 'N', 'live_t_hit': 10.941176414489746, 'off_t_hit': 67.0}
+   {'kind': 'first60', 't': 1794801030, 'inst': '25350|PE', 'live': 'A', 'offline': 'N', 'live_t_hit': 10.941176414489746, 'off_t_hit': 67.0}
+   {'kind': 'first30', 't': 1794801045, 'inst': '25300|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 14.0}
+   {'kind': 'first60', 't': 1794801045, 'inst': '25300|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 14.0}
+   {'kind': 'first180', 't': 1794801045, 'inst': '25300|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 14.0}
+   {'kind': 'first300', 't': 1794801045, 'inst': '25300|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 14.0}
+   {'kind': 'first30', 't': 1794801045, 'inst': '25250|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 19.0}
+   {'kind': 'first60', 't': 1794801045, 'inst': '25250|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 19.0}
+   {'kind': 'first180', 't': 1794801045, 'inst': '25250|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 19.0}
+   {'kind': 'first300', 't': 1794801045, 'inst': '25250|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 19.0}
+   {'kind': 'first60', 't': 1794801210, 'inst': '25150|CE', 'live': 'N', 'offline': 'T', 'live_t_hit': 60.092408895492554, 'off_t_hit': 60.0}
+   {'kind': 'first60', 't': 1794801225, 'inst': '25200|CE', 'live': 'T', 'offline': 'N', 'live_t_hit': 42.01399087905884, 'off_t_hit': 173.0}
+00:22:24 step label_parity for 2026-11-16: ok, 8.3 s
+00:22:24 step reprice for 2026-11-16
+2026-11-16.npz 9s
+1|900 naive mae 11.20 bias +0.08 | delta mae 2.14 bias +0.08 | calendar mae 1.82 bias +0.31 | trade384 mae 1.94 bias -1.10 | business mae 1.84 bias -0.67 | business_mny mae 1.78 bias -0.60 | business_beta mae 1.94 bias -0.79
+PR-004 NOT PASSED 15-min |bias|: business no worse than calendar on 0 of 1 sessions (0%; needs 67 %); expiry days, 15 min: no expiry-day checks
+IV noise (vol points, 5/15/30 min): {'1-2': [0.221, 0.359, 0.386]}
+written data/forecast_lab/reprice_days/2026-11-16.json in 9.5 s
+00:22:37 step reprice for 2026-11-16: ok, 12.7 s
+00:22:37 step straddle_clock for 2026-11-16
+2026-11-16.npz 1-2 factor +2.19 business k 2.904 [1s]
+NOT PASSED: no expiry-day parts
+written data/forecast_lab/straddle_days/2026-11-16.json in 1.0 s
+00:22:40 step straddle_clock for 2026-11-16: ok, 2.9 s

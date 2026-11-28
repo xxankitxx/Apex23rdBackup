@@ -1,0 +1,15 @@
+ts_mix alone as an all-in account: expiry: 4 days, 93 trades, 34 winners, sum of day % -56.8, days up 1; d1: 3 days, 41 trades, 17 winners, sum of day % +279.7, days up 2; far: 6 days, 63 trades, 25 winners, sum of day % +168.3, days up 5
+    by day: {'10-19': -50.9, '10-21': 81.9, '10-26': 285.2, '10-27': -44.5, '10-29': 12.3, '11-03': -11.0, '11-04': 89.2, '11-06': 52.2, '11-09': 49.7, '11-11': 20.4, '11-12': 5.8, '11-13': -41.3, '11-16': -57.7}
+th_mix alone as an all-in account: expiry: 4 days, 102 trades, 37 winners, sum of day % -73.8, days up 1; d1: 3 days, 44 trades, 17 winners, sum of day % +208.9, days up 1; far: 6 days, 67 trades, 24 winners, sum of day % +60.8, days up 3
+    by day: {'10-19': -40.6, '10-21': 82.6, '10-26': -70.6, '10-27': 32.7, '10-29': -10.8, '11-03': -59.6, '11-04': 21.5, '11-06': 283.1, '11-09': -6.3, '11-11': 1.5, '11-12': -6.0, '11-13': -28.0, '11-16': -3.6}
+
+pool + ts_mix on normal days (no idle gate)    sum   +934.5 diff    -1.0 (w/o best day   -82.5) better 4 worse 5 p 1.00 | acct trades 171 W78 L93 c20 82 | extra 89 (W 35, 9 days, own sum +146)
+        diff by day: 10-21 -24  10-26 +20  10-29 -12  11-04 +82  11-06 -25  11-11 +9  11-12 +10  11-13 -17  11-16 -44
+pool + th_mix on normal days (no idle gate)    sum   +820.7 diff  -114.9 (w/o best day  -354.4) better 3 worse 6 p 0.64 | acct trades 178 W77 L101 c20 80 | extra 98 (W 36, 9 days, own sum +119)
+        diff by day: 10-21 +11  10-26 -315  10-29 -39  11-04 +31  11-06 +240  11-11 -15  11-12 -2  11-13 -2  11-16 -24
+pool + ts_mix on far days (no idle gate)       sum   +983.9 diff   +48.3 (w/o best day   -33.2) better 3 worse 3 p 0.84 | acct trades 141 W70 L71 c20 88 | extra 53 (W 21, 6 days, own sum +124)
+        diff by day: 10-21 -24  10-29 -12  11-04 +82  11-11 +9  11-12 +10  11-13 -17
+pool + ts_mix, idle >= 60, all sessions (sister twin only) sum  +1103.8 diff  +168.3 (w/o best day   +62.4) better 3 worse 2 p 0.25 | acct trades 110 W57 L53 c20 103 | extra 7 (W 3, 5 days, own sum +81)
+        diff by day: 10-26 +56  11-04 -7  11-06 +106  11-11 -6  11-16 +19
+pool + ts_mix + th_mix, idle >= 60, far days only sum   +947.6 diff   +12.0 (w/o best day    -9.2) better 1 worse 2 p 1.00 | acct trades 107 W56 L51 c20 102 | extra 5 (W 2, 3 days, own sum +3)
+        diff by day: 11-04 -4  11-11 -5  11-13 +21

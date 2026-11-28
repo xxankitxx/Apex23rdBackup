@@ -1,0 +1,27 @@
+[1 classes x 12 sessions in 40s]
+1. sq_expand.Strategy equals ideas2.SQ2 on all 12 sessions: True 26 trades
+
+2. sq_expand, the numbers
+sq_expand      trades  26 on 12 days (6 up)  winners  12 ( 46 %)  mean  +7.36  trade-sum  +191.3  day-sum  +216.5  w/o best   +51.3  worst day  -21.8  normal   +40.7 expiry  +175.8 (10 tr)
+    by day: 10-19 +165  10-21 +15  10-26 -3  10-27 +39  10-29 +27  11-03 -18  11-04 +14  11-06 +26  11-09 -10  11-11 -22  11-12 -10  11-13 -7
+  pooled behind the live pool: account +987.3 (live alone +935.5), diff +51.8, better 4 worse 6 same 3, p 0.856; w/o best day +488.1; took 20 of the book's trades (8 winners) on 10 days; account trades 114 (56 W / 58 L)
+    diff by day: 10-19 +162  10-26 -75  10-27 -33  11-03 -12  11-04 +10  11-06 +37  11-09 -13  11-11 -20  11-12 -9  11-13 +4
+  as a tier-2 filler with take-over: account +914.2 (live alone +935.5), diff -21.4, better 3 worse 7 same 3, p 0.826; w/o best day +424.6; took 19 of the book's trades (5 winners, sum +10.3) on 10 days, 8 take-overs; account trades 122 (59 W / 63 L)
+    diff by day: 10-19 +62  10-26 -34  10-27 -42  11-03 -9  11-04 +10  11-06 +36  11-09 -13  11-11 -20  11-12 -9  11-13 -1
+    account without its best day: behind +488.1, tier-2 +424.6 (live alone +403.5)
+    the last five sessions (live alone +10.5): behind -37.4, tier-2 -43.0 (difference to the live account)
+
+3. and 4. box length, with the three ways of pooling (difference to the live account, days better/worse)
+W=300          trades  87 days 12 up  6 win  37 % mean +2.15 day-sum  +125.7 w/o best   +44.8 normal  +119.4 expiry    +6.3 | behind  -354.6 (3/8) | tier-2  -267.7 (3/8, 26 t/o) | tier-2, same side kept  -278.2 (3/8, 6 t/o)
+W=450          trades  69 days 12 up  6 win  42 % mean +3.35 day-sum  +199.6 w/o best  +121.1 normal  +150.1 expiry   +49.4 | behind  -117.6 (4/8) | tier-2   -77.7 (7/5, 22 t/o) | tier-2, same side kept  -236.8 (4/8, 5 t/o)
+W=600          trades  48 days 12 up  9 win  48 % mean +7.43 day-sum  +396.6 w/o best  +229.7 normal  +202.6 expiry  +193.9 | behind   +89.2 (5/7) | tier-2   +46.5 (7/5, 18 t/o) | tier-2, same side kept  -123.2 (4/8, 4 t/o)
+W=900          trades  26 days 12 up  6 win  46 % mean +7.36 day-sum  +216.5 w/o best   +51.3 normal   +40.7 expiry  +175.8 | behind   +51.8 (4/6) | tier-2   -21.4 (3/7, 8 t/o) | tier-2, same side kept   +54.3 (4/6, 1 t/o)
+W=1200         trades  14 days  8 up  3 win  43 % mean +1.76 day-sum   +21.9 w/o best   -32.0 normal   -14.0 expiry   +35.8 | behind    +5.8 (2/4) | tier-2    +2.7 (2/4, 3 t/o) | tier-2, same side kept    +8.5 (2/4, 1 t/o)
+W=600         48 trades, sum  +356.4 | dir: control  +90.4 +/- 124.3, z +2.14, p 0.024 | blind: control  -12.1 +/- 115.9, z +3.18, p 0.002
+W=300         87 trades, sum  +187.4 | dir: control +111.8 +/- 159.7, z +0.47, p 0.314 | blind: control  -41.0 +/- 154.1, z +1.48, p 0.069
+
+5. the default on each half of the 12 sessions (own day-sum; a rule found on one half should hold on the other)
+   19 Oct - 3 Nov (6 sessions) W=900: trades 15, winners  9, day-sum  +225.5, w/o best   +60.3, days up 4/6
+   19 Oct - 3 Nov (6 sessions) W=600: trades 27, winners 14, day-sum  +296.5, w/o best  +129.6, days up 5/6
+   4 Nov - 13 Nov (6 sessions) W=900: trades 11, winners  3, day-sum    -9.0, w/o best   -34.8, days up 2/6
+   4 Nov - 13 Nov (6 sessions) W=600: trades 21, winners  9, day-sum  +100.1, w/o best    +9.4, days up 4/6

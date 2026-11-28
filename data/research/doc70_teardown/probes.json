@@ -1,0 +1,792 @@
+{
+  "actual_floor_parameters": {
+    "R_ARM": 0.08,
+    "R0": 0.25,
+    "K0": 0.45,
+    "STALL_TIME": 120,
+    "STALL_LOCK": 0.55
+  },
+  "normal_floors_entry100": {
+    "0.08": [
+      102.0,
+      "BE_LOCK"
+    ],
+    "0.1": [
+      102.0,
+      "BE_LOCK"
+    ],
+    "0.147": [
+      102.0,
+      "BE_LOCK"
+    ],
+    "0.15": [
+      102.0,
+      "BE_LOCK"
+    ],
+    "0.2": [
+      102.0,
+      "BE_LOCK"
+    ]
+  },
+  "stall_floor_new_peak": {
+    "before": [
+      111.00000000000001,
+      "STALL_LOCK"
+    ],
+    "after": [
+      111.00000000000001,
+      "STALL_LOCK"
+    ]
+  },
+  "fastlab_floor_comparison": {
+    "live_at10pct": [
+      111.00000000000001,
+      "STALL_LOCK"
+    ],
+    "sweet_at10pct": 102.0,
+    "default_at20pct": 100.0,
+    "live_at20pct": [
+      111.00000000000001,
+      "STALL_LOCK"
+    ]
+  },
+  "normal_book_parameters": {
+    "t28_fill": {
+      "council": null,
+      "gt_arm_pct": 20.0,
+      "gt_keep": 0.8,
+      "be_arm_pct": 8.0,
+      "be_floor_pct": 2.0,
+      "fill_tgt": 10.0,
+      "fill_stop": 7.0
+    },
+    "t28_fwd": {
+      "council": null,
+      "gt_arm_pct": 20.0,
+      "gt_keep": 0.8,
+      "be_arm_pct": 8.0,
+      "be_floor_pct": 2.0,
+      "fill_tgt": null,
+      "fill_stop": null
+    }
+  },
+  "production_members": [
+    "c20_9y",
+    "t28_fill",
+    "t28_fwd"
+  ],
+  "shadow_regime_members": [
+    "c20_9y",
+    "t28_fill",
+    "t28_fwd"
+  ],
+  "live_offline_regime_mismatch": {
+    "live_refusal": "regime: normal session trades t28 duo only",
+    "default_simulator_trade_count": 0
+  },
+  "claimed_expiry_dates": {
+    "2026-10-23": "2026-10-27",
+    "2026-10-30": "2026-11-03",
+    "2026-11-06": "2026-11-09",
+    "2026-11-13": "2026-11-17"
+  },
+  "saved_trade_ablation": [
+    {
+      "day": "2026-11-05",
+      "ltp_routing_only": {
+        "n": 13,
+        "pnl_rs": 8879.0,
+        "ret_day_pct": 8.879,
+        "counts": {
+          "occupied": 6,
+          "lost_priority": 0,
+          "rule_block": 2,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "ltp_gates": {
+        "n": 13,
+        "pnl_rs": 8879.0,
+        "ret_day_pct": 8.879,
+        "counts": {
+          "occupied": 6,
+          "lost_priority": 0,
+          "rule_block": 2,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_routing_only": {
+        "n": 13,
+        "pnl_rs": 4215.25,
+        "ret_day_pct": 4.215,
+        "counts": {
+          "occupied": 6,
+          "lost_priority": 0,
+          "rule_block": 2,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_gates": {
+        "n": 13,
+        "pnl_rs": 4215.25,
+        "ret_day_pct": 4.215,
+        "counts": {
+          "occupied": 6,
+          "lost_priority": 0,
+          "rule_block": 2,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-06",
+      "ltp_routing_only": {
+        "n": 20,
+        "pnl_rs": 30485.0,
+        "ret_day_pct": 30.485,
+        "counts": {
+          "occupied": 7,
+          "lost_priority": 0,
+          "rule_block": 1,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "ltp_gates": {
+        "n": 20,
+        "pnl_rs": 30485.0,
+        "ret_day_pct": 30.485,
+        "counts": {
+          "occupied": 7,
+          "lost_priority": 0,
+          "rule_block": 1,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_routing_only": {
+        "n": 20,
+        "pnl_rs": 20354.75,
+        "ret_day_pct": 20.355,
+        "counts": {
+          "occupied": 7,
+          "lost_priority": 0,
+          "rule_block": 1,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_gates": {
+        "n": 20,
+        "pnl_rs": 20354.75,
+        "ret_day_pct": 20.355,
+        "counts": {
+          "occupied": 7,
+          "lost_priority": 0,
+          "rule_block": 1,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-09",
+      "ltp_routing_only": {
+        "n": 12,
+        "pnl_rs": 30543.5,
+        "ret_day_pct": 30.543,
+        "counts": {
+          "occupied": 6,
+          "lost_priority": 0,
+          "rule_block": 4,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "ltp_gates": {
+        "n": 5,
+        "pnl_rs": 21180.25,
+        "ret_day_pct": 21.18,
+        "counts": {
+          "occupied": 2,
+          "lost_priority": 0,
+          "rule_block": 15,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_routing_only": {
+        "n": 12,
+        "pnl_rs": 23338.25,
+        "ret_day_pct": 23.338,
+        "counts": {
+          "occupied": 6,
+          "lost_priority": 0,
+          "rule_block": 4,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_gates": {
+        "n": 5,
+        "pnl_rs": 19022.25,
+        "ret_day_pct": 19.022,
+        "counts": {
+          "occupied": 2,
+          "lost_priority": 0,
+          "rule_block": 15,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-11",
+      "ltp_routing_only": {
+        "n": 11,
+        "pnl_rs": 7426.25,
+        "ret_day_pct": 7.426,
+        "counts": {
+          "occupied": 7,
+          "lost_priority": 0,
+          "rule_block": 0,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "ltp_gates": {
+        "n": 7,
+        "pnl_rs": 471.25,
+        "ret_day_pct": 0.471,
+        "counts": {
+          "occupied": 6,
+          "lost_priority": 0,
+          "rule_block": 5,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_routing_only": {
+        "n": 11,
+        "pnl_rs": 4026.75,
+        "ret_day_pct": 4.027,
+        "counts": {
+          "occupied": 7,
+          "lost_priority": 0,
+          "rule_block": 0,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_gates": {
+        "n": 7,
+        "pnl_rs": -825.5,
+        "ret_day_pct": -0.826,
+        "counts": {
+          "occupied": 6,
+          "lost_priority": 0,
+          "rule_block": 5,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "ltp_routing_only": {
+        "n": 6,
+        "pnl_rs": 15291.25,
+        "ret_day_pct": 15.291,
+        "counts": {
+          "occupied": 4,
+          "lost_priority": 0,
+          "rule_block": 2,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "ltp_gates": {
+        "n": 5,
+        "pnl_rs": 35600.5,
+        "ret_day_pct": 35.6,
+        "counts": {
+          "occupied": 3,
+          "lost_priority": 0,
+          "rule_block": 4,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_routing_only": {
+        "n": 6,
+        "pnl_rs": 14118.0,
+        "ret_day_pct": 14.118,
+        "counts": {
+          "occupied": 4,
+          "lost_priority": 0,
+          "rule_block": 2,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_gates": {
+        "n": 5,
+        "pnl_rs": 34836.75,
+        "ret_day_pct": 34.837,
+        "counts": {
+          "occupied": 3,
+          "lost_priority": 0,
+          "rule_block": 4,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "ltp_routing_only": {
+        "n": 7,
+        "pnl_rs": 22018.75,
+        "ret_day_pct": 22.019,
+        "counts": {
+          "occupied": 3,
+          "lost_priority": 0,
+          "rule_block": 2,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "ltp_gates": {
+        "n": 5,
+        "pnl_rs": 26022.75,
+        "ret_day_pct": 26.023,
+        "counts": {
+          "occupied": 2,
+          "lost_priority": 0,
+          "rule_block": 5,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_routing_only": {
+        "n": 7,
+        "pnl_rs": 21706.75,
+        "ret_day_pct": 21.707,
+        "counts": {
+          "occupied": 3,
+          "lost_priority": 0,
+          "rule_block": 2,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_gates": {
+        "n": 5,
+        "pnl_rs": 26000.0,
+        "ret_day_pct": 26.0,
+        "counts": {
+          "occupied": 2,
+          "lost_priority": 0,
+          "rule_block": 5,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "ltp_routing_only": {
+        "n": 10,
+        "pnl_rs": 87399.0,
+        "ret_day_pct": 87.399,
+        "counts": {
+          "occupied": 4,
+          "lost_priority": 0,
+          "rule_block": 1,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "ltp_gates": {
+        "n": 6,
+        "pnl_rs": 54216.5,
+        "ret_day_pct": 54.217,
+        "counts": {
+          "occupied": 4,
+          "lost_priority": 0,
+          "rule_block": 5,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_routing_only": {
+        "n": 10,
+        "pnl_rs": 83339.75,
+        "ret_day_pct": 83.34,
+        "counts": {
+          "occupied": 4,
+          "lost_priority": 0,
+          "rule_block": 1,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_gates": {
+        "n": 6,
+        "pnl_rs": 50976.25,
+        "ret_day_pct": 50.976,
+        "counts": {
+          "occupied": 4,
+          "lost_priority": 0,
+          "rule_block": 5,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-17",
+      "ltp_routing_only": {
+        "n": 9,
+        "pnl_rs": 351975.0,
+        "ret_day_pct": 351.975,
+        "counts": {
+          "occupied": 9,
+          "lost_priority": 0,
+          "rule_block": 11,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "ltp_gates": {
+        "n": 5,
+        "pnl_rs": 364572.0,
+        "ret_day_pct": 364.572,
+        "counts": {
+          "occupied": 6,
+          "lost_priority": 0,
+          "rule_block": 18,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_routing_only": {
+        "n": 9,
+        "pnl_rs": 346274.5,
+        "ret_day_pct": 346.274,
+        "counts": {
+          "occupied": 9,
+          "lost_priority": 0,
+          "rule_block": 11,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_gates": {
+        "n": 5,
+        "pnl_rs": 376905.75,
+        "ret_day_pct": 376.906,
+        "counts": {
+          "occupied": 6,
+          "lost_priority": 0,
+          "rule_block": 18,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-18",
+      "ltp_routing_only": {
+        "n": 12,
+        "pnl_rs": 9802.0,
+        "ret_day_pct": 9.802,
+        "counts": {
+          "occupied": 5,
+          "lost_priority": 0,
+          "rule_block": 5,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "ltp_gates": {
+        "n": 9,
+        "pnl_rs": 14719.25,
+        "ret_day_pct": 14.719,
+        "counts": {
+          "occupied": 5,
+          "lost_priority": 0,
+          "rule_block": 8,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_routing_only": {
+        "n": 12,
+        "pnl_rs": 9457.5,
+        "ret_day_pct": 9.458,
+        "counts": {
+          "occupied": 5,
+          "lost_priority": 0,
+          "rule_block": 5,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_gates": {
+        "n": 9,
+        "pnl_rs": 15723.5,
+        "ret_day_pct": 15.724,
+        "counts": {
+          "occupied": 5,
+          "lost_priority": 0,
+          "rule_block": 8,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-19",
+      "ltp_routing_only": {
+        "n": 18,
+        "pnl_rs": 14332.5,
+        "ret_day_pct": 14.332,
+        "counts": {
+          "occupied": 6,
+          "lost_priority": 0,
+          "rule_block": 1,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "ltp_gates": {
+        "n": 9,
+        "pnl_rs": 67808.0,
+        "ret_day_pct": 67.808,
+        "counts": {
+          "occupied": 8,
+          "lost_priority": 0,
+          "rule_block": 8,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_routing_only": {
+        "n": 18,
+        "pnl_rs": 11001.25,
+        "ret_day_pct": 11.001,
+        "counts": {
+          "occupied": 6,
+          "lost_priority": 0,
+          "rule_block": 1,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_gates": {
+        "n": 9,
+        "pnl_rs": 61077.25,
+        "ret_day_pct": 61.077,
+        "counts": {
+          "occupied": 8,
+          "lost_priority": 0,
+          "rule_block": 8,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-20",
+      "ltp_routing_only": {
+        "n": 19,
+        "pnl_rs": 48454.25,
+        "ret_day_pct": 48.454,
+        "counts": {
+          "occupied": 5,
+          "lost_priority": 1,
+          "rule_block": 2,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "ltp_gates": {
+        "n": 9,
+        "pnl_rs": 32288.75,
+        "ret_day_pct": 32.289,
+        "counts": {
+          "occupied": 4,
+          "lost_priority": 1,
+          "rule_block": 13,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_routing_only": {
+        "n": 19,
+        "pnl_rs": 42422.25,
+        "ret_day_pct": 42.422,
+        "counts": {
+          "occupied": 5,
+          "lost_priority": 1,
+          "rule_block": 2,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      },
+      "quotes_gates": {
+        "n": 9,
+        "pnl_rs": 29487.25,
+        "ret_day_pct": 29.487,
+        "counts": {
+          "occupied": 4,
+          "lost_priority": 1,
+          "rule_block": 13,
+          "unaffordable": 0,
+          "pending": 0,
+          "takeover": 0,
+          "handover": 0
+        }
+      }
+    }
+  ],
+  "baseline_live_days": [
+    {
+      "day": "2026-11-09",
+      "pnl": 59663.5
+    },
+    {
+      "day": "2026-11-11",
+      "pnl": 7439.25
+    },
+    {
+      "day": "2026-11-12",
+      "pnl": 3675.75
+    },
+    {
+      "day": "2026-11-13",
+      "pnl": -27101.75
+    },
+    {
+      "day": "2026-11-16",
+      "pnl": -14069.25
+    },
+    {
+      "day": "2026-11-17",
+      "pnl": 281297.25
+    },
+    {
+      "day": "2026-11-18",
+      "pnl": -22243.0
+    },
+    {
+      "day": "2026-11-19",
+      "pnl": 15236.0
+    },
+    {
+      "day": "2026-11-20",
+      "pnl": -31547.75
+    }
+  ],
+  "baseline_total_pnl": 272350.0,
+  "reviewed_sha256": {
+    "apex\\config.py": "8d6b53713e4ceab3a2b82e8fa628b945bbf8037470014eedf3a865705bcefa2e",
+    "apex\\engine\\conductor.py": "51cce50b69c854ff87d61ac12ac05bc3f48e3c29d211cfefa2fe4c682494f7d4",
+    "apex\\engine\\council\\c20_9x.py": "19347e3875767656d0bcc50a1211af6b0d3ea554d80a3ffe19203fbc62c7b4c3",
+    "apex\\engine\\council\\c20_8x.py": "ad188521c9fd6903404ccc7b1db5621f0cbff8dd0d2f1cec8dea0272de3f8ad9",
+    "apex\\rules\\pool.json": "b9fd4677d44b644baf740747243f82869e2e6c2ef252089293ffc62123e70026",
+    "apex\\fastlab.py": "12ec23bde28731ece3c01e0581b8a3fb144c70118f477c65e459e48a8c593458",
+    "docs\\70_REGIME_DECOUPLED_MASTER_ENSEMBLE_21NOV.md": "33c075fa36937bdf7fd4f8ef8b70c4af81cd236ebb18ec1664b7a3aec245f04a"
+  }
+}

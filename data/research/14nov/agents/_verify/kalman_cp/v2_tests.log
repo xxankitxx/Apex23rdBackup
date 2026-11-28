@@ -1,0 +1,60 @@
+found done 98s
+judged done 169s
+window done 199s
+null trades needed 279 missed per seed {11: 0, 23: 0, 37: 0, 41: 0, 53: 0}
+ variant  split days_type  sessions  trades  per_day  winners  per_trade  day_sum      t  pooled_gain  pe_share
+    idea  found    normal        90      73     0.81     43.8       4.23    320.3   1.54        247.5      52.1
+    idea  found    expiry        23      20     0.87     25.0       6.96    116.3   0.91          1.6      50.0
+    idea judged    normal        90     126     1.40     39.7       1.40    200.6   0.98         62.4      50.8
+    idea judged    expiry         7       5     0.71      0.0      -8.72    -43.0  -2.08        -43.0      40.0
+    idea window    normal        14      37     2.64     40.5      -1.06    -46.6  -0.70         79.8      56.8
+    idea window    expiry         4      18     4.50     38.9       0.54    -10.6  -0.34         59.3      44.4
+ delay30  found    normal        90      73     0.81     42.5       4.85    383.7   1.59        286.8      52.1
+ delay30  found    expiry        23      18     0.78     38.9      -0.08     11.6   0.11       -105.3      50.0
+ delay30 judged    normal        90     131     1.46     40.5       1.98    251.6   1.30        143.4      50.4
+ delay30 judged    expiry         7       5     0.71      0.0      -6.74    -33.0  -1.98        -33.0      40.0
+ delay30 window    normal        14      41     2.93     39.0      -0.90    -41.5  -0.61        112.2      53.7
+ delay30 window    expiry         4      18     4.50     44.4       6.02    120.1   0.81         34.2      44.4
+delay120  found    normal        90      75     0.83     38.7       3.35    270.6   1.24        206.2      50.7
+delay120  found    expiry        23      18     0.78     38.9       0.18     -0.1  -0.00        120.5      50.0
+delay120 judged    normal        90     143     1.59     44.8       3.03    412.6   2.14        302.3      49.7
+delay120 judged    expiry         7       5     0.71     40.0      -5.13    -26.1  -1.05        -26.1      40.0
+delay120 window    normal        14      43     3.07     39.5      -0.21    -26.3  -0.44         33.7      51.2
+delay120 window    expiry         4      18     4.50     22.2      -7.41   -117.6  -3.31        -61.6      44.4
+    flip  found    normal        90      69     0.77     30.4      -1.84   -130.6  -1.22       -104.3      52.2
+    flip  found    expiry        23      20     0.87     25.0      -5.49   -108.4  -1.47        -67.7      50.0
+    flip judged    normal        90     126     1.40     36.5       0.18     68.3   0.32       -169.3      52.4
+    flip judged    expiry         7       5     0.71     60.0       1.10      4.0   0.19          4.0      60.0
+    flip window    normal        14      39     2.79     35.9       0.60     34.7   0.31         43.3      43.6
+    flip window    expiry         4      18     4.50     22.2      -5.75   -104.3  -2.25        -99.1      55.6
+ null_11  found    normal        90      73     0.81     34.2       1.42     86.9   0.58         12.6      52.1
+ null_11  found    expiry        23      20     0.87     35.0       1.65     47.6   0.33         37.7      50.0
+ null_11 judged    normal        90     126     1.40     39.7       2.69    323.4   1.59         44.5      50.8
+ null_11 judged    expiry         7       5     0.71      0.0     -12.16    -58.1  -1.89        -58.1      40.0
+ null_11 window    normal        14      37     2.64     21.6      -4.20   -146.7  -2.35       -126.4      56.8
+ null_11 window    expiry         4      18     4.50     22.2      -5.57    -96.4  -1.66       -105.6      44.4
+ null_23  found    normal        90      73     0.81     31.5       0.35     15.5   0.09         92.6      52.1
+ null_23  found    expiry        23      20     0.87     25.0     -10.31   -192.3  -2.97       -153.4      50.0
+ null_23 judged    normal        90     126     1.40     27.0      -2.15   -285.4  -2.20       -328.4      50.8
+ null_23 judged    expiry         7       5     0.71     20.0      12.21     61.2   0.51         61.2      40.0
+ null_23 window    normal        14      37     2.64     18.9      -5.77   -200.6  -4.00        -73.1      56.8
+ null_23 window    expiry         4      18     4.50     27.8      -2.29    -56.2  -1.55        -12.9      44.4
+ null_37  found    normal        90      73     0.81     38.4      -1.81    -95.0  -0.57        -53.0      52.1
+ null_37  found    expiry        23      20     0.87     45.0       4.38     72.2   1.02         56.6      50.0
+ null_37 judged    normal        90     126     1.40     34.9       0.26     33.0   0.19         28.9      50.8
+ null_37 judged    expiry         7       5     0.71     40.0      11.64     57.4   1.00         57.4      40.0
+ null_37 window    normal        14      37     2.64     32.4       4.14    171.6   1.21        108.6      56.8
+ null_37 window    expiry         4      18     4.50     38.9       3.19     69.1   0.43        -51.0      44.4
+ null_41  found    normal        90      73     0.81     27.4      -2.12   -171.1  -1.84       -108.4      52.1
+ null_41  found    expiry        23      20     0.87     35.0       7.48    231.0   0.84        128.4      50.0
+ null_41 judged    normal        90     126     1.40     33.3       0.20     31.1   0.16        176.1      50.8
+ null_41 judged    expiry         7       5     0.71     20.0      -2.04    -10.1  -0.41        -10.1      40.0
+ null_41 window    normal        14      37     2.64     37.8      -2.10    -80.7  -1.30        -45.1      56.8
+ null_41 window    expiry         4      18     4.50     50.0       8.11    149.8   1.27        -12.8      44.4
+ null_53  found    normal        90      73     0.81     31.5      -0.75    -72.4  -0.58        -33.9      52.1
+ null_53  found    expiry        23      20     0.87     25.0      -3.05    -66.4  -1.28        -30.0      50.0
+ null_53 judged    normal        90     126     1.40     40.5       0.63     68.8   0.39        -33.7      50.8
+ null_53 judged    expiry         7       5     0.71      0.0      -8.44    -40.8  -1.60        -40.8      40.0
+ null_53 window    normal        14      37     2.64     29.7      -2.18    -58.9  -0.56        -38.1      56.8
+ null_53 window    expiry         4      18     4.50     16.7      -9.84   -154.0 -10.25        -66.1      44.4
+254s

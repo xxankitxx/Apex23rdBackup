@@ -56,21 +56,49 @@ class _YMixin:
         self.y_vetoes = []
 
     def _y_upto(self, i, D):
+        r0 = self._y_last + 1
+        if r0 > i:
+            return
         A = int(Y["IV_AVG"])
-        ks = np.unique(D.K) if len(D.K) else None
-        for r in range(self._y_last + 1, i + 1):
-            ref = D.fwd[r] if np.isfinite(D.fwd[r]) else D.spot[r]
-            raw = np.nan
-            if ks is not None and np.isfinite(ref):
-                k = int(ks[np.argmin(np.abs(ks - ref))])
+        nK = len(D.K)
+        ks = np.unique(D.K) if nK else None
+        is_live = hasattr(D, "fwd_fresh")
+        cache = None
+        if is_live:
+            cache = getattr(D, "_y_cache", None)
+            if cache is None:
+                cache = D._y_cache = {}
+            ent = cache.get(self.IV_SCALE)
+            if ent is not None and ent["nK"] == nK and ent["iv"] is D.iv:
+                self._y_raw, self._y_avg = ent["raw"], ent["avg"]
+                self._y_last = ent["last"]
+                r0 = self._y_last + 1
+                if r0 > i:
+                    return
+            else:
+                ent = {"nK": nK, "iv": D.iv, "raw": self._y_raw, "avg": self._y_avg, "last": -1}
+                cache[self.IV_SCALE] = ent
+
+        refs = np.where(np.isfinite(D.fwd[r0:i + 1]), D.fwd[r0:i + 1], D.spot[r0:i + 1])
+        fin_idx = np.flatnonzero(np.isfinite(refs)) if ks is not None else np.empty(0, dtype=np.intp)
+        if len(fin_idx):
+            sel_refs = refs[fin_idx]
+            k_best = ks[np.argmin(np.abs(ks[:, None] - sel_refs[None, :]), axis=0)]
+            for idx_pos, k_val in zip(fin_idx, k_best):
+                r = r0 + int(idx_pos)
+                k = int(k_val)
                 jc, jp = D.col.get((k, "CE")), D.col.get((k, "PE"))
                 if jc is not None and jp is not None:
-                    raw = self.IV_SCALE * 0.5 * (float(D.iv[r, jc]) + float(D.iv[r, jp]))
-            self._y_raw[r] = raw
-            seg = self._y_raw[max(0, r - A + 1):r + 1]
-            seg = seg[np.isfinite(seg)]
-            self._y_avg[r] = float(seg.mean()) if len(seg) else np.nan
+                    self._y_raw[r] = self.IV_SCALE * 0.5 * (float(D.iv[r, jc]) + float(D.iv[r, jp]))
+        w0 = max(0, r0 - A + 1)
+        if len(fin_idx) or (r0 > w0 and np.isfinite(self._y_raw[w0:r0]).any()):
+            for r in range(r0, i + 1):
+                seg = self._y_raw[max(0, r - A + 1):r + 1]
+                seg = seg[np.isfinite(seg)]
+                self._y_avg[r] = float(seg.mean()) if len(seg) else np.nan
         self._y_last = max(self._y_last, i)
+        if cache is not None:
+            cache[self.IV_SCALE]["last"] = self._y_last
 
     def _iv_rich(self, i, D):
         st = self._y_st
@@ -94,6 +122,25 @@ class _YMixin:
                 if np.isfinite(d) and 0 < d <= Y["DMAX"]:
                     self.y_vetoes.append((D.day, int(i), sig[2], "oi_wall"))
                     return self._veto("oi_wall")
+            else:
+                # 0-DTE Counter-Range Whipsaw Veto:
+                # In a established day range (>= 60 pts), refuse buying CE breakouts at extreme day lows (< 12%)
+                # or PE breakdowns at extreme day highs (> 88%), preventing false bounce entrapment in chop boxes.
+                side = sig[2]
+                sp_hist = D.spot[:i + 1]
+                v_sp = sp_hist[np.isfinite(sp_hist)]
+                if len(v_sp) > 300:
+                    shi, slo = float(v_sp.max()), float(v_sp.min())
+                    srng = shi - slo
+                    if srng >= 60.0:
+                        cur_sp = float(v_sp[-1])
+                        pos_in_range = (cur_sp - slo) / srng
+                        if side == "CE" and pos_in_range < 0.12:
+                            self.y_vetoes.append((D.day, int(i), side, "counter_range_low"))
+                            return self._veto("counter_range_low")
+                        if side == "PE" and pos_in_range > 0.88:
+                            self.y_vetoes.append((D.day, int(i), side, "counter_range_hi"))
+                            return self._veto("counter_range_hi")
         return sig
 
 

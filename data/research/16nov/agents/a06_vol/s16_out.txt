@@ -1,0 +1,55 @@
+P1 on c20_9y: {'n': 20, 'days': 10, 'win': 4, 'lose': 16, 'sum': -131.5, 'mean': -6.57, 'kept_sum': 808.8}  P2: {'n': 14, 'days': 4, 'win': 2, 'lose': 12, 'sum': -94.1, 'mean': -6.72, 'kept_sum': 771.4}
+
+(a) the search as one family: 2051 conditions, 1261 of them block >= 8 trades on >= 4 days
+    best z in the real data: -2.72 = PE | vix_chg5 < -0.01 (q50) ; 5 % critical value of the best z: -3.26 ; median best z under shuffling: -2.69
+    P1: z -2.72; single-test shuffle p 0.0007; share of shuffles whose BEST condition is at least this good: 0.458
+    P2: z -2.69; single-test shuffle p 0.0013; share of shuffles whose BEST condition is at least this good: 0.496
+
+(b) puts only: VIX fell (<= -0.02) x the day's net move is against the put (day_move_vs_strad < 0)
+    VIX fell & day against the put: n  8   3W  mean   -4.3  sum   -34.5
+    VIX fell & day with the put   : n 12   1W  mean   -8.1  sum   -96.9
+    VIX not  & day against the put: n  8   7W  mean  +18.7  sum  +149.7
+    VIX not  & day with the put   : n 17  12W  mean  +17.9  sum  +304.1
+    puts, VIX fell: spot over the same five minutes rose (a bounce): 10 trades, 2 W; fell: 10 trades, 2 W
+
+(c) the same VIX condition on the other side, and the mirror image
+    CE and vix_chg5 <= -0.02      : n 18 on  8 days  9W/9L  sum  +184.4  mean +10.24  shuffle p 0.6503
+    CE and vix_chg5 >= 0.02       : n 14 on  6 days  7W/7L  sum   +42.1  mean  +3.01  shuffle p 0.3710
+    PE and vix_chg5 >= 0.02       : n 14 on  6 days  11W/3L  sum  +302.7  mean +21.62  shuffle p 0.9783
+    PE and vix_chg5 <= -0.02 (P1) : n 20 on 10 days  4W/16L  sum  -131.5  mean  -6.57  shuffle p 0.0007
+
+(d) P1 by part of the sample
+    first 6 sessions : blocked  7 (0W) sum   -70.8 | kept 41 (30W) mean  +16.2 | shuffle p 0.0010
+    last 7 sessions  : blocked 13 (4W) sum   -60.6 | kept 27 (13W) mean   +5.4 | shuffle p 0.0690
+    expiry days      : blocked  9 (1W) sum   -80.3 | kept 47 (32W) mean  +10.7 | shuffle p 0.0003
+    other days       : blocked 11 (3W) sum   -51.2 | kept 21 (11W) mean  +14.6 | shuffle p 0.0747
+    P1 by day: 10-19 2:-30  10-21 1:-2  10-26 0:+0  10-27 2:-15  10-29 2:-24  11-03 0:+0  11-04 3:-12  11-06 1:+6  11-09 5:-35  11-11 1:-9  11-12 1:+10  11-13 2:-20  11-16 0:+0
+
+(e) 62 distinct entries that other c20-family books took and c20_9y did not (mean -1.58, 27W)
+    P1: n 13 on 7 days, 7W/6L, mean -2.55 | the rest: n 49, 20W, mean -1.32
+    P2: n 14 on 4 days, 7W/7L, mean -1.35 | the rest: n 48, 20W, mean -1.64
+
+(f) overlap on c20_9y: P1 20  P2 14  both 6  either 28 ; either:  {'n': 28, 'days': 11, 'win': 5, 'lose': 23, 'sum': -173.6, 'mean': -6.2, 'kept_sum': 851.0}
+
+(g) the live account
+sum +935.5 %  (without best day +403.5)  days up 8/13  worst -36.3  trades 103  winners 54  losers 49  win rate 52%  expiry +560.7 normal +374.8
+  10-19 +22  10-21 +48  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+
+  --- P1: block if w["delta"] < 0 and w["vix_chg5"] <= -0.02
+new - old: sum +253.5, mean +19.50 a day, better on 9, worse on 3, same on 1; sign-flip p 0.066
+  10-19 +47  10-21 +2  10-26 -21  10-27 +109  10-29 +35  11-03 +16  11-04 +9  11-06 -20  11-09 +59  11-11 +10  11-12 -8  11-13 +16  11-16 +0
+  account +1189.1 (baseline +935.5), trades 82, 49W/33L, days up 8, worst day -20.4, without best day +547.8; removes 22 of the baseline account's trades (6W/16L, -125 %, 12 days)
+  last five sessions (9-16 Nov) change: 76.1 ; without 27 Oct: 144.4
+
+  --- P2: block if w["dte"] == 0 and w["vix_chg15"] < -0.05
+new - old: sum +211.9, mean +16.30 a day, better on 4, worse on 0, same on 9; sign-flip p 0.128
+  10-19 +42  10-21 +0  10-26 +0  10-27 +53  10-29 +0  11-03 +13  11-04 +0  11-06 +0  11-09 +104  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+  account +1147.5 (baseline +935.5), trades 88, 52W/36L, days up 8, worst day -26.7, without best day +562.1; removes 16 of the baseline account's trades (3W/13L, -100 %, 4 days)
+  last five sessions (9-16 Nov) change: 103.7 ; without 27 Oct: 158.5
+
+  --- P1 or P2: block if (w["delta"] < 0 and w["vix_chg5"] <= -0.02) or (w["dte"] == 0 and w["vix_chg15"] < -0.05)
+new - old: sum +415.2, mean +31.93 a day, better on 9, worse on 3, same on 1; sign-flip p 0.050
+  10-19 +42  10-21 +2  10-26 -21  10-27 +176  10-29 +35  11-03 +32  11-04 +9  11-06 -20  11-09 +142  11-11 +10  11-12 -8  11-13 +16  11-16 +0
+  account +1350.7 (baseline +935.5), trades 71, 47W/24L, days up 8, worst day -17.7, without best day +642.1; removes 33 of the baseline account's trades (8W/25L, -188 %, 12 days)
+  last five sessions (9-16 Nov) change: 159.4 ; without 27 Oct: 238.6

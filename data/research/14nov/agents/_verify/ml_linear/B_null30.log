@@ -1,0 +1,6 @@
+found 79s
+judged 1386s
+ split  idea_trades  idea_per_trade  idea_day_sum  null_trades  null_pt_mean  null_pt_sd  null_ds_mean  null_ds_sd            rank_pt            rank_ds  z_pt  z_ds
+ found           43            3.94         160.1         43.0          1.35        1.66          52.6        72.6 2/30 seeds >= idea 3/30 seeds >= idea  1.56  1.48
+judged           64            0.59          10.9         60.1         -1.30        1.00         -76.4        58.3 2/30 seeds >= idea 2/30 seeds >= idea  1.90  1.50
+1389s

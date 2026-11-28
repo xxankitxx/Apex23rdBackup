@@ -1,0 +1,20 @@
+  found 0/113 3s
+  found 20/113 31s
+  found 40/113 59s
+  found 60/113 81s
+  found 80/113 103s
+  found 100/113 127s
+done found in 160s
+                 idea split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+    cflip_s15_k25_h55 found normal        90     106     1.18     35.8       0.89    107.7      1.20  0.53       17      -46.3         -361.8          -261.2        100.6            251            31.9           31.3
+    cflip_s15_k25_h55 found expiry        23      26     1.13     30.8       8.66    194.5      8.46  1.31        6      -22.4         -251.1          -213.1         38.0            190            23.7           23.8
+     cflip_s15_k25_h7 found normal        90      40     0.44     42.5       0.23     10.4      0.12  0.11        8      -39.8         -361.8          -331.5         30.3            207            32.4           31.3
+     cflip_s15_k25_h7 found expiry        23      10     0.43     50.0      12.34    125.3      5.45  1.21        3      -15.8         -251.1          -211.8         39.3            184            23.9           23.8
+     cflip_s15_k15_h6 found normal        90     175     1.94     30.3      -0.72   -158.8     -1.76 -0.78       24      -37.4         -361.8          -416.8        -55.0            302            28.5           31.3
+     cflip_s15_k15_h6 found expiry        23      52     2.26     34.6       5.92    324.2     14.10  1.24        8      -44.7         -251.1          -212.4         38.7            205            25.4           23.8
+     cflip_s15_k35_h6 found normal        90      35     0.39     42.9       4.80    168.3      1.87  1.17       11      -29.5         -361.8          -154.7        207.1            203            33.0           31.3
+     cflip_s15_k35_h6 found expiry        23       8     0.35     37.5      10.96     83.9      3.65  0.92        3      -29.2         -251.1          -201.7         49.4            183            24.0           23.8
+    kts_s15_tau50_h20 found normal        90      72     0.80     30.6      -0.02      6.8      0.08  0.04       17      -39.8         -361.8          -308.1         53.7            239            30.5           31.3
+    kts_s15_tau50_h20 found expiry        23      19     0.83     26.3      -2.87    -51.4     -2.23 -0.77        3      -34.0         -251.1          -234.4         16.7            186            23.7           23.8
+union_kts40h20_cflip6 found normal        90     121     1.34     38.8       2.44    327.2      3.64  1.37       27      -49.7         -361.8          -123.6        238.2            270            32.6           31.3
+union_kts40h20_cflip6 found expiry        23      40     1.74     22.5       2.30    113.1      4.92  0.52        5      -35.8         -251.1          -301.7        -50.6            196            23.0           23.8

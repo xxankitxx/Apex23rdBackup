@@ -1,0 +1,41 @@
+1/246 2026-05-07 25s gen={'orb_late': 0, 'xfade': 2, 'fade3_rt60': 0, 'hmm_fadecalm': 0, 'thrust': 1, 'cusum_flip': 0, 'ml_A': 1, 'champion': 0} price=9
+21/246 2026-06-05 230s gen={'orb_late': 0, 'xfade': 34, 'fade3_rt60': 0, 'hmm_fadecalm': 2, 'thrust': 14, 'cusum_flip': 2, 'ml_A': 11, 'champion': 7} price=120
+41/246 2026-07-06 406s gen={'orb_late': 0, 'xfade': 60, 'fade3_rt60': 0, 'hmm_fadecalm': 5, 'thrust': 24, 'cusum_flip': 3, 'ml_A': 19, 'champion': 11} price=211
+61/246 2026-08-03 532s gen={'orb_late': 0, 'xfade': 78, 'fade3_rt60': 1, 'hmm_fadecalm': 6, 'thrust': 31, 'cusum_flip': 4, 'ml_A': 25, 'champion': 14} price=275
+81/246 2026-08-31 659s gen={'orb_late': 0, 'xfade': 98, 'fade3_rt60': 1, 'hmm_fadecalm': 8, 'thrust': 40, 'cusum_flip': 5, 'ml_A': 33, 'champion': 17} price=336
+101/246 2026-09-29 796s gen={'orb_late': 0, 'xfade': 115, 'fade3_rt60': 1, 'hmm_fadecalm': 10, 'thrust': 48, 'cusum_flip': 6, 'ml_A': 40, 'champion': 20} price=409
+121/246 2025-11-25 953s gen={'orb_late': 0, 'xfade': 134, 'fade3_rt60': 1, 'hmm_fadecalm': 12, 'thrust': 56, 'cusum_flip': 7, 'ml_A': 47, 'champion': 23} price=501
+141/246 2025-12-23 1096s gen={'orb_late': 0, 'xfade': 151, 'fade3_rt60': 1, 'hmm_fadecalm': 14, 'thrust': 64, 'cusum_flip': 8, 'ml_A': 54, 'champion': 26} price=581
+161/246 2026-01-22 1246s gen={'orb_late': 0, 'xfade': 169, 'fade3_rt60': 2, 'hmm_fadecalm': 16, 'thrust': 73, 'cusum_flip': 9, 'ml_A': 61, 'champion': 29} price=669
+181/246 2026-02-20 1388s gen={'orb_late': 0, 'xfade': 184, 'fade3_rt60': 2, 'hmm_fadecalm': 18, 'thrust': 81, 'cusum_flip': 10, 'ml_A': 68, 'champion': 32} price=755
+201/246 2026-03-23 1556s gen={'orb_late': 0, 'xfade': 200, 'fade3_rt60': 2, 'hmm_fadecalm': 20, 'thrust': 90, 'cusum_flip': 11, 'ml_A': 75, 'champion': 36} price=865
+221/246 2026-04-24 1687s gen={'orb_late': 0, 'xfade': 213, 'fade3_rt60': 2, 'hmm_fadecalm': 21, 'thrust': 97, 'cusum_flip': 12, 'ml_A': 81, 'champion': 39} price=947
+241/246 2026-11-05 1815s gen={'orb_late': 0, 'xfade': 227, 'fade3_rt60': 2, 'hmm_fadecalm': 23, 'thrust': 103, 'cusum_flip': 13, 'ml_A': 87, 'champion': 42} price=1027
+{
+ "secs": 1859,
+ "days": 246,
+ "gen_secs": {
+  "orb_late": 0.3,
+  "xfade": 231.0,
+  "fade3_rt60": 2.3,
+  "hmm_fadecalm": 23.3,
+  "thrust": 105.7,
+  "cusum_flip": 13.2,
+  "ml_A": 88.5,
+  "champion": 43.2
+ },
+ "price_secs": 1047.9,
+ "signals": {
+  "orb_late": 228,
+  "xfade": 3648,
+  "fade3_rt60": 581,
+  "hmm_fadecalm": 634,
+  "thrust": 228,
+  "cusum_flip": 369,
+  "ml_A": 4317,
+  "champion": 2191
+ },
+ "v2_mismatch": [],
+ "n_drops": 368,
+ "nulls": 3
+}

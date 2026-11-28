@@ -1,0 +1,13 @@
+r2_four_year_proof: finalist rule, written before the four-year results were read (15 Nov 2026 ~00:58).
+
+Disclosure: while looking for the round-1 finalists' folder layout I opened agents/_finalists/verdict.log, which
+contains the run owner's HOLDOUT rows for fA_orblate and fB_fade3x. That was not intended. To keep it from steering
+anything, the finalists are picked by this mechanical rule on the pre-holdout four-year port alone:
+
+  1. For each family (champion excluded; tod_minimal counted through its parts tod_S10fade and tod_S60follow, and
+     itself only if both parts qualify) and each day type, take the CALIBRATED pre-holdout day-clustered t (t_cal).
+  2. A (family, day type) qualifies when t_cal >= 1.0 AND at least half of its quarters are positive (calibrated).
+  3. Rank qualifying families by their best t_cal; finalists = the top 3; each finalist runs on the day types that
+     qualified for it.
+  4. Each finalist goes through arena.evaluate ONCE (found, judged, window). No parameter is changed anywhere.
+If nothing qualifies, there are no finalists and the report says so.

@@ -1,3 +1,5 @@
+> 17 November update: see [doc66](66_DOCUMENT_TASK_COMPLETION_17NOV.md) for the failed candidate verdict and completed operational repairs. Historical pending statements below retain their original context.
+
 # 53. The nightly runner: what runs after the close, in what order, and how it judges the forecaster
 
 Written 12 Nov 2026 (PKG-10). Rule: PR-003 in `research/preregistry.jsonl`. Code: `research/nightly_all.py`,

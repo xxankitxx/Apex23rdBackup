@@ -1,0 +1,4 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+fade60,found,normal,90,62,0.69,30.6,-0.99,-69.4,-0.77,-0.83,16,26,-29.3,40.8,175,-410.4,28.6,220,-438.6,28.6,-28.2
+fade60,judged,normal,90,59,0.66,35.6,1.38,61.4,0.68,0.44,14,21,-21.2,112.2,243,169.9,31.7,281,106.0,32.7,-63.9
+fade60,window,normal,14,9,0.64,44.4,5.89,47.4,3.39,0.96,4,3,-14.0,31.2,55,272.2,40.0,58,315.1,39.7,42.9

@@ -1,0 +1,59 @@
+V1 honour the lead's refusal (all days)                    sum  +1055.8 (d  +120.2) exBest  +523.7 up  8/13 worst  -26.7 tr  95 W 53 L 42 blk  38 better 5 worse 1 p 0.156
+      diff by day: 10-19 +57  10-21 +3  10-26 +0  10-27 +0  10-29 +0  11-03 +44  11-04 +0  11-06 +0  11-09 +28  11-11 -14  11-12 +2  11-13 +0  11-16 +0
+V1 on expiry days only                                     sum  +1064.5 (d  +128.9) exBest  +532.4 up  9/13 worst  -26.7 tr  97 W 54 L 43 blk  24 better 3 worse 0 p 0.253
+      diff by day: 10-19 +57  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 +44  11-04 +0  11-06 +0  11-09 +28  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+V1 on normal days only                                     sum   +926.8 (d    -8.7) exBest  +394.8 up  7/13 worst  -36.3 tr 101 W 53 L 48 blk  14 better 2 worse 1 p 1.000
+      diff by day: 10-19 +0  10-21 +3  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +0  11-11 -14  11-12 +2  11-13 +0  11-16 +0
+sum +1055.8 %  (without best day +523.7)  days up 8/13  worst -26.7  trades 95  winners 53  losers 42  win rate 56%  expiry +689.7 normal +366.1
+  10-19 +78  10-21 +51  10-26 +261  10-27 +532  10-29 +25  11-03 +8  11-04 -27  11-06 +100  11-09 +71  11-11 -5  11-12 -2  11-13 -24  11-16 -14
+  owners: {'c20_9y': 86, 'c20_9t': 8, 'c20_9s': 1}
+
+-- lab.compare, V1 against the live account --
+new - old: sum +120.2, mean +9.25 a day, better on 5, worse on 1, same on 7; sign-flip p 0.156
+  10-19 +57  10-21 +3  10-26 +0  10-27 +0  10-29 +0  11-03 +44  11-04 +0  11-06 +0  11-09 +28  11-11 -14  11-12 +2  11-13 +0  11-16 +0
+
+-- what V1 removes and adds, day by day --
+2026-10-19: +21.8 -> +78.5
+      removed 09:28:51 c20_9s PE -18.6 %  COUNCIL FWD_TRAIL
+      removed 14:33:20 c20_9s CE -16.1 %  COUNCIL SL
+2026-10-21: +48.1 -> +51.1
+      removed 10:39:47 c20_9s CE -3.8 %  COUNCIL FWD_TRAIL
+2026-11-03: -36.3 -> +7.9
+      removed 13:54:06 c20_9s PE -13.9 %  COUNCIL SL
+      removed 14:18:35 c20_9s PE -20.2 %  COUNCIL SL
+      removed 14:24:49 c20_9s PE -15.1 %  COUNCIL SL
+2026-11-09: +43.2 -> +71.3
+      removed 14:30:40 c20_9s PE -16.6 %  COUNCIL SL
+2026-11-11: +9.0 -> -4.8
+      removed 13:20:11 c20_9s PE +23.4 %  COUNCIL FWD_TRAIL
+      removed 14:15:15 c20_9s CE -7.9 %  COUNCIL FWD_TRAIL
+      added   14:17:26 c20_9y CE -3.4 %  COUNCIL FWD_TRAIL
+2026-11-12: -4.0 -> -1.9
+      removed 11:12:40 c20_9v PE +10.7 %  COUNCIL FWD_TRAIL
+      added   11:17:52 c20_9s PE +13.5 %  COUNCIL FWD_TRAIL
+removed: 10 trades on 6 days, winners 2, losers 8, sum -78.1 %
+static shuffle (same number blocked at random inside each day, 20,000 times): {'n': 10, 'win': 2, 'lose': 8, 'sum': -78.1, 'mean': -7.81, 'days': 6, 'p': 0.0149}
+  on the days the vetoes were WRITTEN on (19 Oct - 4 Nov): {'n': 6, 'win': 0, 'lose': 6, 'sum': -87.7, 'mean': -14.61, 'days': 3, 'p': 0.0008}
+  on the days AFTER they were written (6 - 16 Nov):        {'n': 4, 'win': 2, 'lose': 2, 'sum': 9.6, 'mean': 2.39, 'days': 3, 'p': 0.5188}
+account on the days after 4 Nov only: {'2026-11-06': (100.233, 100.233), '2026-11-09': (43.166, 71.266), '2026-11-11': (9.019, -4.804), '2026-11-12': (-3.978, -1.872), '2026-11-13': (-23.501, -23.501), '2026-11-16': (-14.069, -14.069)}
+   sum live +110.9  V1 +127.3
+
+== the best in-sample conditions of the scan, re-scored ON TOP of V1 ==
+clock: 13:30-14:30 | expiry                                sum  +1099.8 (d   +44.1) exBest  +614.2 up  8/13 worst  -26.7 tr  88 W 51 L 37 blk  70 better 2 worse 1 p 0.749
+      on V1's own trades the condition marks 7 (2W/5L, 3 days, sum -34.9), shuffle p 0.0300
+clock: 14:00-14:30 | expiry                                sum  +1125.8 (d   +70.0) exBest  +590.4 up  8/13 worst  -26.7 tr  92 W 53 L 39 blk  48 better 2 worse 0 p 0.503
+      on V1's own trades the condition marks 3 (0W/3L, 2 days, sum -31.2), shuffle p 0.0224
+clock: from 13:30 on | expiry                              sum   +831.0 (d  -224.8) exBest  +570.1 up  7/13 worst  -26.7 tr  86 W 49 L 37 blk  76 better 2 worse 2 p 0.876
+      on V1's own trades the condition marks 9 (4W/5L, 4 days, sum +55.5), shuffle p 0.3772
+all books: no trade on this side closed for 600 s | all da sum  +1229.3 (d  +173.5) exBest  +602.1 up  7/13 worst  -26.7 tr  86 W 50 L 36 blk  68 better 4 worse 1 p 0.190
+      on V1's own trades the condition marks 9 (3W/6L, 5 days, sum -49.9), shuffle p 0.0200
+seq: whipsaw (last two lost, opposite sides, within 60 min sum  +1039.0 (d   -16.8) exBest  +506.9 up  7/13 worst  -23.5 tr  83 W 47 L 36 blk  93 better 2 worse 2 p 0.753
+      on V1's own trades the condition marks 8 (3W/5L, 4 days, sum -39.5), shuffle p 0.1690
+seq: this side already lost today (>=1) | normal           sum  +1103.3 (d   +47.6) exBest  +571.3 up  9/13 worst  -14.1 tr  87 W 52 L 35 blk  76 better 5 worse 0 p 0.063
+      on V1's own trades the condition marks 8 (1W/7L, 5 days, sum -50.6), shuffle p 0.1286
+gap: with the gap and it is not filled | normal            sum  +1124.2 (d   +68.4) exBest  +592.1 up  9/13 worst  -26.7 tr  87 W 53 L 34 blk  74 better 5 worse 0 p 0.059
+      on V1's own trades the condition marks 8 (0W/8L, 5 days, sum -65.7), shuffle p 0.0222
+gap: with a gap of 20+ pts | normal                        sum  +1103.7 (d   +48.0) exBest  +571.7 up  9/13 worst  -26.7 tr  85 W 51 L 34 blk  80 better 5 worse 1 p 0.318
+      on V1's own trades the condition marks 10 (2W/8L, 6 days, sum -54.7), shuffle p 0.0098
+gap: trade WITH the opening gap (gap_pts > 0) | normal     sum  +1035.4 (d   -20.3) exBest  +503.4 up  9/13 worst  -10.1 tr  78 W 48 L 30 blk 109 better 7 worse 2 p 0.960
+      on V1's own trades the condition marks 17 (5W/12L, 9 days, sum -54.7), shuffle p 0.0008

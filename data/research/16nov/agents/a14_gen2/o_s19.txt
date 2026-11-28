@@ -1,0 +1,47 @@
+2026-10-19 no ledger
+2026-10-21 no ledger
+2026-10-26 no ledger
+2026-10-27 scored walk-forward samples 6052
+2026-10-29 scored walk-forward samples 8348
+2026-11-03 scored walk-forward samples 7027
+2026-11-04 scored walk-forward samples 6351
+2026-11-06 scored walk-forward samples 8080
+2026-11-09 scored walk-forward samples 7152
+2026-11-11 scored walk-forward samples 7819
+2026-11-12 scored walk-forward samples 6994
+2026-11-13 scored walk-forward samples 5329
+2026-11-16 scored walk-forward samples 6574
+
+samples 69726 days 10 ; share with a known line 1.0
+
+all days together:
+                              n  days       T       A  mean_edge  realised
+grp                                                                       
+1 below the 95 % line     67443    10  0.3268  0.3857    -0.0762   -0.0588
+2 95-99 %                  1933     9  0.4847  0.4315     0.1120    0.0533
+3 top 1 % (>= 99 % line)    350     9  0.5143  0.4257     0.1877    0.0886
+
+by day, the top 1 % against the rest (realised = share T - share A):
+       day  n_top  top_T  top_A  top_realised  n_rest  rest_realised  top_pred
+2026-10-27     43  0.349  0.628        -0.279    6009         -0.061     0.253
+2026-10-29     57  0.684  0.193         0.491    8291         -0.039     0.187
+2026-11-03    121  0.463  0.479        -0.017    6906         -0.054     0.187
+2026-11-04     14  0.714  0.071         0.643    6337         -0.076     0.206
+2026-11-06     57  0.439  0.509        -0.070    8023         -0.007     0.184
+2026-11-09     37  0.514  0.486         0.027    7115         -0.062     0.149
+2026-11-11      0    NaN    NaN           NaN    7819         -0.075       NaN
+2026-11-12      3  1.000  0.000         1.000    6991         -0.083     0.105
+2026-11-13      1  1.000  0.000         1.000    5328         -0.074     0.106
+2026-11-16     17  0.706  0.294         0.412    6557         -0.040     0.132
+
+days with >= 10 top-1 % samples: 7; realised edge positive on 4, better than the rest of the day on 5
+rank correlation of the forecast edge with (T - A) over all samples: +0.0549; within days: +0.0587
+
+only the contracts the engine would actually buy ('exe'):
+                              n  days       T       A  realised
+grp                                                            
+1 below the 95 % line     23367    10  0.3165  0.3761   -0.0596
+2 95-99 %                   641     9  0.4930  0.4306    0.0624
+3 top 1 % (>= 99 % line)    117     9  0.5470  0.3846    0.1624
+
+top-1 % samples thinned to one per contract per 5 minutes: 187; T 0.503, A 0.433, realised +0.070; by day: {'10-27': (26, -0.15), '10-29': (30, 0.37), '11-03': (63, -0.02), '11-04': (5, 0.6), '11-06': (23, -0.26), '11-09': (28, 0.07), '11-12': (2, 1.0), '11-13': (1, 1.0), '11-16': (9, 0.56)}

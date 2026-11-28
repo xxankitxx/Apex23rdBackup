@@ -1,0 +1,22 @@
+(1) distinct entries, 'strad_excess > 5' against the rest, shuffled inside each day (5,000 times)
+  t28                   : entries  281; spike  59 on 10 days,  21W, mean +0.27 | rest  222,  50 % W, mean +2.01 | spike win  36 % | shuffle p 0.0796
+  lvl                   : entries  117; spike  39 on  6 days,  11W, mean -1.30 | rest   78,  60 % W, mean +4.20 | spike win  28 % | shuffle p 0.0048
+  spot                  : entries  859; spike 173 on 12 days,  77W, mean -0.50 | rest  686,  42 % W, mean +0.40 | spike win  45 % | shuffle p 0.0626
+  edge                  : entries  162; spike  44 on  7 days,  10W, mean -2.91 | rest  118,  47 % W, mean +1.90 | spike win  23 % | shuffle p 0.0200
+  t28+lvl+spot+edge     : entries  945; spike 180 on 13 days,  74W, mean -0.50 | rest  765,  43 % W, mean +0.38 | spike win  41 % | shuffle p 0.1108
+  gen2_n+gen2_p+gen2_s  : entries 2918; spike 481 on 13 days, 223W, mean -0.51 | rest 2437,  46 % W, mean -0.10 | spike win  46 % | shuffle p 0.1702
+  fade+fade_old         : entries  736; spike 124 on 13 days,  52W, mean -0.85 | rest  612,  48 % W, mean -0.31 | spike win  42 % | shuffle p 0.2696
+  v1_grid               : entries   34; spike  15 on  9 days,   9W, mean +1.28 | rest   19,  37 % W, mean +1.15 | spike win  60 % | shuffle p 0.4896
+  c20                   : entries  146; spike  52 on  4 days,  26W, mean +1.84 | rest   94,  55 % W, mean +5.00 | spike win  50 % | shuffle p 0.3920
+
+(2) each shadow book behind the live pool: blind, and only when its own trigger has strad_excess <= 5
+  time cap reached after 0 books of 94
+  baseline live account: 935.5
+Traceback (most recent call last):
+  File "D:\ApexOptions\data\research\16nov\agents\a06_vol\s14_spike_admit.py", line 69, in <module>
+    print("  books tested:", len(R), "; blind admission beats the baseline for", int((R.blind_vs_base > 0).sum()), "; filtered admission beats the baseline for", int((R.filt_vs_base > 0).sum()))
+                                                                                      ^^^^^^^^^^^^^^^
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\generic.py", line 6206, in __getattr__
+    return object.__getattribute__(self, name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AttributeError: 'DataFrame' object has no attribute 'blind_vs_base'

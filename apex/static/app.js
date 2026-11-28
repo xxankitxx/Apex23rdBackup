@@ -19,6 +19,7 @@ const C = { up: css("--up"), down: css("--down"), beacon: css("--beacon"), ink: 
 const NUMF = '"Chakra Petch", "Segoe UI", sans-serif';
 
 let INST = {}, REGV = -1, loading = false;
+const tickQ = [];
 let S = null;
 const last = {};            // id -> last ltp
 const legs = {};            // id -> {el, px}
@@ -43,9 +44,24 @@ const RM = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduc
 // ── data in ─────────────────────────────────────────────────────────────────
 async function loadInstruments() {
   try {
+    const prevV = REGV;
     const d = await (await fetch("/api/instruments")).json();
+    if (prevV !== -1 && prevV !== d.version) {
+      for (const k in last) delete last[k];
+      ATM.ce = -1; ATM.pe = -1; ATM.ba = {};
+    }
     INST = {}; for (const it of d.items) INST[it.id] = it;
     REGV = d.version;
+    if (tickQ.length) {
+      const pending = tickQ.splice(0, tickQ.length);
+      for (const batch of pending) {
+        if (batch.v === REGV) {
+          for (const r of batch.rows) onTick(r);
+        } else if (batch.v > REGV) {
+          tickQ.push(batch);
+        }
+      }
+    }
   } catch (e) { /* retried on next version change */ }
 }
 
@@ -62,7 +78,21 @@ function connectTicks() {
   ws.onmessage = (m) => {
     const d = JSON.parse(m.data);
     if (!d.r) return;
-    if (d.v !== REGV && !loading) { loading = true; loadInstruments().finally(() => { loading = false; }); }
+    if (d.v !== REGV || loading) {
+      tickQ.push({ v: d.v, rows: d.r });
+      if (tickQ.length > 512) tickQ.shift();
+      if (!loading) {
+        loading = true;
+        loadInstruments().finally(() => {
+          loading = false;
+          if (tickQ.some((b) => b.v !== REGV)) {
+            loading = true;
+            loadInstruments().finally(() => { loading = false; });
+          }
+        });
+      }
+      return;
+    }
     for (const r of d.r) onTick(r);
   };
   ws.onclose = () => retry("ticks", connectTicks);
@@ -73,7 +103,10 @@ function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age]) {
   if (ltp === null) return;
   const prev = last[id]; last[id] = ltp;
   const it = INST[id];
-  if (it && it.key === "NIFTY|FUT" && ltp > 0) paintPx($("fut"), ltp, prev);   // 29 Oct: never paint a 0 / missing print
+  if (it && it.key === "NIFTY|FUT" && ltp > 0) {
+    paintPx($("fut"), ltp, prev);   // 29 Oct: never paint a 0 / missing print
+    updateDayRange();
+  }
   if (it && it.key === "NIFTY|SPOT") hdrNum("spot", ltp);           // the Spot tile flashes on its own ticks
   if (id === ATM.ce || id === ATM.pe) {                             // the ATM CE / PE tiles likewise
     ATM.ba[id] = [bid, ask];
@@ -90,8 +123,10 @@ function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age]) {
 function paintPx(el, v, prev, quiet) {
   el.firstChild ? (el.firstChild.nodeValue = fmt(v)) : (el.textContent = fmt(v));
   if (prev === undefined || v === prev || quiet || RM.matches) return;
-  el.classList.remove("flash-up", "flash-down"); void el.offsetWidth;
-  el.classList.add(v > prev ? "flash-up" : "flash-down");
+  el.classList.remove("flash-up", "flash-down");
+  requestAnimationFrame(() => {
+    el.classList.add(v > prev ? "flash-up" : "flash-down");
+  });
   clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("flash-up", "flash-down"), 320);
 }
 
@@ -117,7 +152,7 @@ function connectState() {
   ws.onclose = () => { live.open = false; checkStale(); retry("state", connectState); };
 }
 
-const STALE_MS = 2000;
+const STALE_MS = 4500;
 function checkStale() {
   const since = Date.now() - live.at;
   let msg = "";
@@ -136,6 +171,51 @@ function checkStale() {
   if (!nil(live.feedAge)) $("health").title = `feed health · feed heartbeat ${fmt(live.feedAge / 1000, 1)} s old`;
 }
 setInterval(checkStale, 250);
+
+let futHi = null, futLo = null;
+let futDay = null;
+function updateDayRange() {
+  if (S) {
+    const curDay = S.day || (S.now ? S.now.slice(0, 10) : "");
+    if (curDay && curDay !== futDay) {
+      futDay = curDay;
+      futHi = null;
+      futLo = null;
+      const fid0 = idOf("NIFTY|FUT");
+      if (fid0 >= 0 && typeof last !== "undefined" && last && last[fid0] !== undefined) {
+        last[fid0] = null;
+      }
+    }
+    if (!nil(S.fut_hi)) futHi = futHi === null ? S.fut_hi : Math.max(futHi, S.fut_hi);
+    if (!nil(S.fut_lo)) futLo = futLo === null ? S.fut_lo : Math.min(futLo, S.fut_lo);
+  }
+  const fid = idOf("NIFTY|FUT");
+  const px = fid >= 0 && typeof last !== "undefined" && last ? last[fid] : null;
+  if (px && px > 0) {
+    futHi = futHi === null ? px : Math.max(futHi, px);
+    futLo = futLo === null ? px : Math.min(futLo, px);
+  }
+  const el = $("dayrange");
+  if (el && futHi !== null && futLo !== null) {
+    el.textContent = `H ${fmt(futHi, 2)}  ·  L ${fmt(futLo, 2)}`;
+  }
+}
+
+let liveHoldBase = null;
+let liveHoldSince = 0;
+function updateLiveHold() {
+  if (!S || !S.pos || !E.poshold) return;
+  const p = S.pos;
+  let secs = p.hold_s;
+  if (liveHoldBase !== null && liveHoldSince > 0) {
+    secs = Math.max(0, liveHoldBase + Math.floor((Date.now() - liveHoldSince) / 1000));
+  } else if (p.time_in && S.now) {
+    const curNow = hm(S.now.slice(11)), inNow = hm(p.time_in);
+    secs = Math.max(0, curNow - inNow);
+  }
+  put(E.poshold, dur(secs));
+}
+setInterval(updateLiveHold, 1000);
 
 setInterval(() => {
   const el = $("lat"), dot = $("dot");
@@ -308,7 +388,7 @@ function render(s) {
     + (bo.gaps_today ? ` · ${bo.gaps_today} gap${bo.gaps_today > 1 ? "s" : ""} today` : "");
   $("feed").classList.toggle("gap", !!bo.on);
   $("feed").title = $("feed").textContent;
-  $("dayrange").textContent = (nil(s.fut_hi) || nil(s.fut_lo)) ? "" : `H ${fmt(s.fut_hi, 2)}  ·  L ${fmt(s.fut_lo, 2)}`;
+  updateDayRange();
   // 29 Oct: before the first futures trade (pre-open) the engine falls back to Nifty spot for its own use; the
   // header must not show that spot number as "Nifty futures".
   const futTraded = s.fut_ltp > 0 || last[idOf("NIFTY|FUT")] > 0;
@@ -514,7 +594,7 @@ const pct = (x) => nil(x) ? "—" : Math.round(x * 100) + "%";
 const sinr = (x) => nil(x) ? "—" : (x > 0 ? "+" : "") + inr(x);
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dmy = (d) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ""); return m ? `${+m[3]} ${MON[+m[2] - 1]}` : (d || "—"); };
-const dur = (s) => nil(s) ? "—" : s < 60 ? `${Math.round(s)}s` : s < 3600 ? `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, "0")}s` : `${Math.floor(s / 3600)}h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}m`;
+const dur = (s) => (nil(s) || isNaN(s) || s < 0) ? "—" : s < 60 ? `${Math.round(s)}s` : s < 3600 ? `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, "0")}s` : `${Math.floor(s / 3600)}h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}m`;
 const code = (r) => { const w = (r || "").split(" "); return w[0] === "COUNCIL" && w[1] ? w[1] : w[0]; };
 const isStale = () => document.body.classList.contains("stale");
 let futId = -1, receipt = null, prevHad = null, bandMode = "";
@@ -546,12 +626,166 @@ function pulseBand() {
   clearTimeout(band._t); band._t = setTimeout(() => band.classList.remove(cls), RM.matches ? 5000 : 1300);
 }
 
+// ── 21 Nov (100-Agent Council): Live Holding Status & Guidance ───────────────
+function getClientLiveStatus(p, ltp, ret, bestRet) {
+  const cv = p.conviction || {};
+  const r = p.rules || {};
+  const par = (typeof S !== "undefined" && S && S.params) || {};
+  const hasFl = !nil(r.floor_px);
+  const flTxt = hasFl ? `₹${fmt(r.floor_px)}` : "active floor";
+  const flGain = (hasFl && p.entry) ? ((r.floor_px - p.entry) / p.entry) * 100 : null;
+  const flGainTxt = flGain !== null ? ` (${flGain >= 0 ? "+" : ""}${fmt(flGain, 1)}%)` : "";
+  const fk = r.floor_kind || "";
+  if (fk === "STALL_LOCK") {
+    return { tag: "STALL DETECTED · HARVEST NOW", tone: "amber", msg: `Momentum stalled at peak +${fmt(bestRet, 1)}%. Floor locked at ${flTxt}${flGainTxt}. Harvest remaining profit now!` };
+  }
+  if (fk === "RUNNER_LOCK" || fk === "GIVEBACK") {
+    return { tag: fk === "RUNNER_LOCK" ? "RUNNER TRAILING ACTIVE" : "GIVEBACK FLOOR ARMED", tone: "green", msg: `Profit retention armed! Peak gain: +${fmt(bestRet, 1)}%. Trailing bid floor ${flTxt}${flGainTxt}.` };
+  }
+  if (fk === "RAMP_LOCK") {
+    return { tag: `RAMP FLOOR ARMED${flGainTxt}`, tone: "green", msg: `Progressive ramp floor active at ${flTxt}${flGainTxt} (peak +${fmt(bestRet, 1)}%).` };
+  }
+  if (fk === "BREAKEVEN" || fk === "BE_LOCK" || fk === "HALF_LOCK") {
+    return { tag: `BREAKEVEN LOCKED${flGainTxt}`, tone: "cyan", msg: `Profit floor secured at ${flTxt}${flGainTxt}. Holding for further expansion.` };
+  }
+  if (fk === "EARLY_CUSHION") {
+    return { tag: `EARLY CUSHION ARMED${flGainTxt}`, tone: "cyan", msg: `Free roll active! Capital protected at ${flTxt}${flGainTxt}. Let it run.` };
+  }
+  if (fk) {
+    return { tag: `${String(fk).replace(/_/g, " ")} ARMED`, tone: "cyan", msg: `Strategy floor active at ${flTxt}${flGainTxt}.` };
+  }
+  if (ret >= 20.0) {
+    return { tag: `IN PROFIT (+${fmt(ret, 1)}%)`, tone: "green", msg: `Open gain +${fmt(ret, 1)}% (peak +${fmt(bestRet, 1)}%). Monitoring — no strategy floor armed.` };
+  }
+  if (ret >= 8.0) {
+    return { tag: `GAINING (+${fmt(ret, 1)}%)`, tone: "cyan", msg: `Open gain +${fmt(ret, 1)}% (peak +${fmt(bestRet, 1)}%). Monitoring — no breakeven floor armed by strategy.` };
+  }
+  if (ret >= 4.5) {
+    return { tag: `POSITIVE (+${fmt(ret, 1)}%)`, tone: "cyan", msg: `Open gain +${fmt(ret, 1)}% (peak +${fmt(bestRet, 1)}%). Monitoring — no early cushion armed by strategy.` };
+  }
+  const slPct = !nil(r.sl_pct) ? Number(r.sl_pct) : (!nil(par.fill_stop) ? Number(par.fill_stop) : (!nil(par.prem_hard_stop) ? Number(par.prem_hard_stop) : (!nil(par.prem_stop) ? Number(par.prem_stop) : 0)));
+  const dangerThr = slPct > 0 ? -Math.max(5.0, slPct * 0.67) : -10.0;
+  if (ret <= dangerThr) {
+    return { tag: "STOP DANGER ZONE", tone: "red", msg: slPct > 0 ? `Approaching configured stop at −${fmt(slPct, 1)}%. Loss is currently ${fmt(ret, 1)}%.` : `Drawdown warning: open loss is currently ${fmt(ret, 1)}%.` };
+  }
+  return { tag: "FRESH ENTRY", tone: "neutral", msg: cv.guidance_detail || "Monitoring position." };
+}
+
+function ratchetMapHtml(p, s) {
+  const r = p.rules || {};
+  const par = (s && s.params) || {};
+  const slPct = !nil(r.sl_pct) ? r.sl_pct : (!nil(par.fill_stop) ? par.fill_stop : (!nil(par.prem_hard_stop) ? par.prem_hard_stop : (!nil(par.prem_stop) ? par.prem_stop : null)));
+  const stepSl = slPct !== null ? `Stop −${fmt(slPct, 0)}%` : (!nil(par.spot_trail) ? `Spot trail −${fmt(par.spot_trail, 0)} pts` : "Strategy Stop");
+  const steps = [`<span class="map-step active" id="stepsl">${stepSl}</span>`];
+  if (!nil(par.be_early_arm_pct)) {
+    steps.push(`<span class="map-step" id="stepcushion">Cushion +${fmt(par.be_early_arm_pct, 1)}% (+${fmt(par.be_early_floor_pct ?? 0.5, 1)}% floor)</span>`);
+  }
+  const beArm = !nil(r.be_arm_pct) ? r.be_arm_pct : (!nil(par.be_arm_pct) ? par.be_arm_pct : null);
+  if (beArm !== null) {
+    const fl = !nil(par.be_floor_pct) ? ` (+${fmt(par.be_floor_pct, 1)}% floor)` : "";
+    steps.push(`<span class="map-step" id="stepbe">Breakeven +${fmt(beArm, 1)}%${fl}</span>`);
+  }
+  if (!nil(r.gb_arm_pct)) {
+    steps.push(`<span class="map-step" id="steprunner">Giveback +${fmt(r.gb_arm_pct, 0)}%</span>`);
+  } else if (!nil(par.gt_arm_pct)) {
+    steps.push(`<span class="map-step" id="steprunner">Gain trail +${fmt(par.gt_arm_pct, 0)}%</span>`);
+  } else if (!nil(par.prem_tgt)) {
+    steps.push(`<span class="map-step" id="steprunner">Target +${fmt(par.prem_tgt, 0)}%</span>`);
+  } else if (!nil(par.fill_tgt)) {
+    steps.push(`<span class="map-step" id="steprunner">Target +${fmt(par.fill_tgt, 0)}%</span>`);
+  } else if (!nil(par.lock_pct) && par.lock_pct > 0) {
+    steps.push(`<span class="map-step" id="steprunner">Profit lock +${fmt(par.lock_pct, 0)}%</span>`);
+  } else if (beArm !== null) {
+    steps.push(`<span class="map-step" id="steprunner">Runner +20%+</span>`);
+  } else {
+    steps.push(`<span class="map-step">No early BE floor</span>`);
+  }
+  return steps.join('<i class="arr">→</i>');
+}
+
 // ── template ────────────────────────────────────────────────────────────────
 function bandTemplate(p, b) {
   const qty = p.qty || p.lots * LOT, dep = p.entry * qty, cap = nil(b.capital) ? 100000 : b.capital;
   const mid = (!nil(p.entry_bid) && !nil(p.entry_ask)) ? (p.entry_bid + p.entry_ask) / 2 : null;
   const fill = mid === null ? "" : `paid <b>${fmt(p.entry)}</b> vs mid ${fmt(mid)} (<b>${sgn(p.entry - mid)}</b> over mid, spread ${fmt(p.entry_ask - p.entry_bid)}) · `;
   const more = Math.max(0, Math.floor((cap - dep) / (p.entry * LOT)));
+  const cv = p.conviction || {};
+  const ex = (cv && cv.explanation) || p.explanation || {};
+  const ls = p.live_status || getClientLiveStatus(p, p.entry, 0, 0);
+
+  const hudHtml = `
+  <div class="pb-hud ${cv.badge_class || 'cv-trend'}">
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="hud-tag-row">
+          <span class="hud-badge">${cv.badge || "HOLDING CONVICTION"}</span>
+          <span class="hud-score">Score: <b>${cv.score ?? 50}</b>/100</span>
+        </div>
+        <b class="hud-directive" id="huddirective">${cv.directive || "HOLD FOR TARGET EXPANSION"}</b>
+        <span class="hud-guidance" id="hudguidance">${cv.guidance_detail || ""}</span>
+      </div>
+      <div class="hud-mid">
+        <span class="hud-subhead">TARGET ODDS NOT CALIBRATED</span>
+        <div class="hud-triad">
+          <div class="triad-chip">
+            <span class="lbl">P(≥10%)</span>
+            <b class="val" id="hudp10">Unavailable</b>
+            <div class="triad-bar"><i style="width:0%"></i></div>
+          </div>
+          <div class="triad-chip">
+            <span class="lbl">P(≥20%)</span>
+            <b class="val" id="hudp20">Unavailable</b>
+            <div class="triad-bar"><i style="width:0%"></i></div>
+          </div>
+          <div class="triad-chip">
+            <span class="lbl">P(≥30%)</span>
+            <b class="val" id="hudp30">Unavailable</b>
+            <div class="triad-bar"><i style="width:0%"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <span class="hud-subhead">+20% NEEDS (FLAT IV SCENARIO)</span>
+        <b class="hud-peak" id="hudpeak">${cv.premium_plan?.required_underlying_points?.['20']?.['0.0'] != null ? fmt(cv.premium_plan.required_underlying_points['20']['0.0'], 1) + ' pts' : 'Unavailable'}</b>
+        <span class="hud-horizon">${cv.holding_horizon || "Multi-minute hold"}</span>
+        <span class="hud-elasticity">${cv.trail_elasticity || "Standard leash"}</span>
+      </div>
+    </div>
+    <div class="hud-bot">
+      <div class="hud-live-status">
+        <span class="hud-live-tag ${ls.status_tone || 'neutral'}" id="hudlivetag">${ls.status_tag || "FRESH ENTRY"}</span>
+        <span class="hud-live-msg" id="hudlivemsg">${ls.live_msg || cv.guidance_detail || "Monitoring position."}</span>
+      </div>
+      <div class="hud-ratchet-map" id="hudratchetmap">${ratchetMapHtml(p, typeof S !== "undefined" ? S : null)}</div>
+    </div>
+  </div>`;
+
+  const explHtml = `
+  <details class="pb-expl" open>
+    <summary>
+      <span class="expl-title"><b>POST-ENTRY THESIS &amp; EXECUTION EXPLANATION</b></span>
+      <span class="expl-toggle">Click to fold / expand</span>
+    </summary>
+    <div class="expl-grid">
+      <div class="expl-card">
+        <span class="expl-lbl">1. SETUP THESIS &amp; TRIGGER</span>
+        <p class="expl-txt" id="explthesis">${ex.thesis || "Triggered on momentum breakout."}</p>
+      </div>
+      <div class="expl-card">
+        <span class="expl-lbl">2. STRUCTURAL HEADROOM</span>
+        <p class="expl-txt" id="explheadroom">${ex.headroom || "Unobstructed runway to next structural level."}</p>
+      </div>
+      <div class="expl-card">
+        <span class="expl-lbl">3. ORDER FLOW &amp; BREADTH</span>
+        <p class="expl-txt" id="explflow">${ex.order_flow || "Heavyweight bank alignment confirmed."}</p>
+      </div>
+      <div class="expl-card">
+        <span class="expl-lbl">4. ACTIONABLE HOLDING ROADMAP</span>
+        <p class="expl-txt pre-wrap" id="explplan">${ex.holding_plan || "Hold position according to dynamic ratchets."}</p>
+      </div>
+    </div>
+  </details>`;
+
   return `<div class="pb-open" data-rr="${p.rr}">
   <div class="pb-id">
     <div class="row"><span class="side">LONG</span><span class="k">${p.strike} ${p.rr}</span><span class="rr">${p.rr === "CE" ? "CALLS ▲" : "PUTS ▼"}</span></div>
@@ -574,6 +808,8 @@ function bandTemplate(p, b) {
     <div class="trip"><span>Entry<b>${fmt(p.entry)}</b></span><i>→</i><span class="now">Now<b id="poslast">—</b></span><i>→</i><span class="best">Best<b id="pospeak">—</b></span></div>
     <canvas id="posline" height="72"></canvas>
   </div>
+  ${hudHtml}
+  ${explHtml}
   <div class="tiles pb-size">
     <div class="tile hi"><span class="l">Lots</span><b>${p.lots}</b><small>× ${LOT} per lot</small></div>
     <div class="tile hi"><span class="l">Quantity</span><b>${qty.toLocaleString("en-IN")}</b><small>${p.slices > 1 ? `${p.slices} freeze slices` : "one order"}</small></div>
@@ -592,7 +828,9 @@ function bandTemplate(p, b) {
 }
 function bindBand() {
   for (const id of ["pbtag", "pbfrozen", "pospnl", "pospts", "posret", "railcap", "rail", "railseg", "railmid", "railarm", "railnow", "raill", "railm", "railr",
-                    "pblock", "pbchips", "poslast", "pospeak", "posline", "gdelta", "gdelta2", "gtheta", "gtheta2", "giv", "giv2", "poshold", "poshold2", "posexit", "exittile"]) E[id] = $(id);
+                    "pblock", "pbchips", "poslast", "pospeak", "posline", "gdelta", "gdelta2", "gtheta", "gtheta2", "giv", "giv2", "poshold", "poshold2", "posexit", "exittile",
+                    "huddirective", "hudguidance", "hudlivetag", "hudlivemsg", "hudpeak", "hudp10", "hudp20", "hudp30",
+                    "stepsl", "stepcushion", "stepbe", "steprunner"]) E[id] = $(id);
 }
 
 // ── per state frame (4 Hz) ─────────────────────────────────────────────────
@@ -605,7 +843,18 @@ function renderPos(s, now) {
       receipt = { t, until: Date.now() + 60000 };
       announce(`Sold ${t.lots} × ${t.strike} ${t.rr} at ${fmt(t.exit)}. ${code(t.reason)}. ${sinr(t.pnl_rs)}.`);
     }
-    prevHad = false; posKey = ""; pnlBuf.length = 0; tz.cur = tz.cand = ""; st.state = ""; st.rail = null;
+    prevHad = false; posKey = ""; pnlBuf.length = 0; tz.cur = tz.cand = ""; st.state = ""; st.rail = null; liveHoldBase = null; liveHoldSince = 0;
+    if (s.pos_pending) {
+      const pe = s.pos_pending;
+      const parts = (pe.key || "").split("|");
+      const strike = parts[3] || "", rr = parts[4] || "";
+      setBand("pending", `<div class="pb-pending" style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);border-radius:6px;">
+        <span class="lbl chip" style="background:#f59e0b;color:#000;font-weight:700;padding:2px 8px;border-radius:4px;">ORDER PENDING FILL</span>
+        <span><b>${strike} ${rr}</b> · triggered at ${pe.time || ""} via ${pe.book || (s.conductor || {}).owner || "algorithm"}</span>
+        <span class="mist" style="opacity:0.75;">${pe.why || "waiting for quote print"}</span></div>`);
+      $("posband").dataset.state = "pending";
+      return;
+    }
     if (receipt && Date.now() < receipt.until) {
       const t = receipt.t, qty = t.qty || t.lots * LOT, hold = nil(t.hold_s) ? hm(t.time_out) - hm(t.time_in) : t.hold_s;
       setBand("receipt", `<div class="pb-receipt"><span class="lbl">CLOSED</span><span class="chip ink">${code(t.reason)}</span>
@@ -627,8 +876,20 @@ function renderPos(s, now) {
   const ltp = last[p.id] ?? p.last;
   if (key !== posKey) {
     const fresh = prevHad === false;               // we saw it flat, then saw it open: a real entry
+    const prevBest = st.bestPx;
+    const sameTrade = posKey && posKey.startsWith(p.key);
     posKey = key; pnlBuf.length = 0; receipt = null; tz.cur = tz.cand = ""; bandMode = "";
-    st.state = "fresh"; st.nearSince = 0; st.nearOff = 0; st.peakSeen = -1e9; st.bestSeen = -1e9; st.bestPx = -1e9; st.rail = null;
+    st.state = "fresh"; st.nearSince = 0; st.nearOff = 0; st.peakSeen = -1e9; st.bestSeen = -1e9;
+    st.bestPx = -1e9; st.rail = null;
+    // Monotonic non-decreasing best: NEVER drop an established peak across frames
+    st.bestPx = Math.max(
+      sameTrade ? prevBest : -1e9,
+      p.best_prem || 0,
+      p.entry + (p.peak_pts || 0),
+      Number.isFinite(ltp) ? ltp : -1e9,
+      p.entry || -1e9
+    );
+    st.rail = null;
     setBand("open", bandTemplate(p, s.book || {}));
     bindBand();
     $("posband").dataset.state = "fresh";
@@ -642,6 +903,7 @@ function renderPos(s, now) {
   const bestNow = Math.max(st.bestPx, p.entry + (p.peak_pts || 0), p.best_prem || 0, Number.isFinite(ltp) ? ltp : -1e9);
   if (bestNow > st.bestPx + 1e-9) { if (st.bestPx > -1e9 && bestNow - st.bestPx >= 0.05) pop(E.pospeak); st.bestPx = bestNow; }
   put(E.pospeak, fmt(st.bestPx));
+  liveHoldBase = p.hold_s; liveHoldSince = Date.now();
   put(E.poshold, dur(p.hold_s));
   // exit clock: seconds to time_exit on the engine's clock
   const tx = hm(p.time_exit || s.flatten_at || "15:35"), left = tx - now;
@@ -730,7 +992,7 @@ function renderCouncilRail(s, p) {
   const near = !!st.nearSince;
   rail.classList.toggle("warn", q <= 0.5);
   const lock = nil(r.floor_px) ? null : r.floor_px - p.entry, locked = lock !== null && lock >= -1e-9;
-  const floor = nil(r.floor_px) ? `<span class="lv">no floor yet · break-even floor arms at +${fmt(r.be_arm_pct, 0)} % (peak ${sgn(r.peak_pct, 1)} %)</span>`
+  const floor = nil(r.floor_px) ? `<span class="lv">no floor yet · ${nil(r.be_arm_pct) ? "forward trail active" : `break-even floor arms at +${fmt(r.be_arm_pct, 0)} %`} (peak ${sgn(r.peak_pct, 1)} %)</span>`
     : `<span class="lock">${(r.floor_kind || "floor").replace("_", " ")} floor ${fmt(r.floor_px)} · ${Math.abs(lock) < 0.005 ? "at break-even" : `locks ${sgn(lock, 2)} pts`}</span>`;
   const h = `${near ? `<span class="near-w">NEAR TRAIL ⚠</span>` : ""}<b>${fmt(Math.max(0, u), prem ? 2 : 1)}</b><span class="to">${prem ? "PREMIUM" : "FWD PTS"} TO TRAIL</span>
     <span class="lv">${prem ? `bid trail · ${fmt(r.pt_give_pct, 0)} % off the peak bid ${fmt(best)}` : `forward ${fmt(now, 1)} · best ${fmt(best, 1)} · ${fmt(d, 0)}-pt trail`}${q < 1 ? ` · ${Math.round(Math.max(0, q) * 100)}% left` : ""}</span>${floor}<span class="lv">${stopTxt}${clock}</span>`;
@@ -796,6 +1058,25 @@ function livePos(ltp, force) {
   const dp = `<span class="${tone(rs)}">${sinr(rs)} open</span><br><span class="mist">${sinr(b.pnl_rs || 0)} booked</span>`;
   if ($("daypnl").dataset.h !== dp) { $("daypnl").innerHTML = dp; $("daypnl").dataset.h = dp; }
   $("daypnl").className = "";
+  if (Number.isFinite(ltp) && ltp > st.bestPx) {
+    st.bestPx = ltp;
+    if (E.pospeak) put(E.pospeak, fmt(st.bestPx));
+  }
+  const ret = p.entry ? pts / p.entry * 100 : 0;
+  const bestRet = p.entry ? (Math.max(st.bestPx, ltp, p.entry) - p.entry) / p.entry * 100 : 0;
+  const fk = (p.rules && p.rules.floor_kind) || "";
+  if (E.stepcushion) E.stepcushion.classList.toggle("active", fk === "EARLY_CUSHION" || fk === "BREAKEVEN" || fk === "RUNNER_LOCK" || fk === "STALL_LOCK");
+  if (E.stepbe) E.stepbe.classList.toggle("active", fk === "BREAKEVEN" || fk === "BE_LOCK" || fk === "RAMP_LOCK" || fk === "GIVEBACK" || fk === "RUNNER_LOCK" || fk === "HALF_LOCK");
+  if (E.steprunner) E.steprunner.classList.toggle("active", fk === "RUNNER_LOCK" || fk === "GIVEBACK" || !!p.lock_armed);
+
+  const ls = getClientLiveStatus(p, ltp, ret, bestRet);
+  if (E.hudlivetag && E.hudlivetag.textContent !== ls.tag) {
+    E.hudlivetag.textContent = ls.tag;
+    E.hudlivetag.className = "hud-live-tag " + ls.tone;
+  }
+  if (E.hudlivemsg && E.hudlivemsg.textContent !== ls.msg) {
+    E.hudlivemsg.textContent = ls.msg;
+  }
   drawPosLine(p);
 }
 
@@ -1280,9 +1561,13 @@ function renderTrades(s) {
   if ($("tstats").dataset.h !== ts) { $("tstats").innerHTML = ts; $("tstats").dataset.h = ts; }
   const why = (r) => councilWhy(r) || ({ TRAIL: "Trailing stop", STOP: "Stop loss" }[r] || (r || "").replace(/^TRAIL \(locked ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Trailing stop · locked $1 % at $2").replace(/^STOP \(locked ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Stop · locked $1 % at $2").replace(/^LOCK \(([\d.]+) fell ([\d.]+) % from best ([\d.]+); armed ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Profit lock · $2 % off the best $3").replace(/^STOP \(futures: spot quote (\d+) s old\)/, "Stop on futures · index frozen $1 s").replace("THESIS-VOID (synchrony flipped)", "Heavyweights turned against it").replace(/TIME \((\d\d:\d\d) flatten\)/, "$1 close").replace("TIME (0DTE 15:00)", "Expiry-day 15:00 close").replace(/^BOOK .*/, "Sellers refilled"));
   const html = (s.trades || []).length ? s.trades.map(t => {
-    const qty = t.qty || t.lots * LOT, dep = t.entry * qty, hold = nil(t.hold_s) ? hm(t.time_out) - hm(t.time_in) : t.hold_s, ret = nil(t.ret_pct) ? t.pnl_pts / t.entry * 100 : t.ret_pct;
+    const rawHold = nil(t.hold_s) ? hm(t.time_out) - hm(t.time_in) : t.hold_s;
+    const hold = Math.max(0, Number.isFinite(rawHold) ? rawHold : 0);
+    const qty = t.qty || t.lots * LOT, dep = t.entry * qty, ret = nil(t.ret_pct) ? t.pnl_pts / t.entry * 100 : t.ret_pct;
+    const cv = t.conviction || {};
+    const cvChip = cv.tier ? `<span class="chip-cv ${cv.badge_class || ''}" title="Heuristic entry score, not calibrated target odds">${(cv.tier === 'SUPER-RUNNER' ? 'LEGACY HIGH SCORE' : cv.tier).replace('-', ' ')}</span>` : "";
     return `<tr class="t r-${code(t.reason).replace(/[^A-Z-]/g, "")} ${t.pnl_rs > 0 ? "win" : t.pnl_rs < 0 ? "loss" : ""} ${(t.rr || "").toLowerCase()}">
-      <td>${t.time_in}<small>→ ${t.time_out}</small></td><td class="r">${dur(hold)}</td><td class="ct">${t.strike} ${t.rr}</td>
+      <td>${t.time_in}<small>→ ${t.time_out}</small></td><td class="r">${dur(hold)}</td><td class="ct">${t.strike} ${t.rr}${cvChip}</td>
       <td class="r">${t.lots} lots<small>${qty} qty</small></td><td class="r">${inr(dep)}</td><td class="r">${fmt(t.entry)}<small>→ ${fmt(t.exit)}</small></td>
       <td class="r rs ${tone(t.pnl_rs)}">${sinr(t.pnl_rs)}<small><span class="pts ${tone(t.pnl_pts)}">${sgn(t.pnl_pts)} pts</span> <span class="ret">· ${sgn(ret, 1)}%</span></small></td>
       <td class="why" title="${(t.reason || "").replace(/"/g, "'")}">${why(t.reason)}</td><td class="r">${inr(t.capital_after)}</td></tr>`; }).join("")

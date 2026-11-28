@@ -1,0 +1,27 @@
+
+=== ch_break (class a17_books.ch_break; lab.play_class) ===
+ch_break                           trades  48 on 11 days  win  44 %  mean  +5.56  day-sum  +232.1  w/o best  +161.3  up/down 8/3  worst  -24.4
+   sum of trade % +267.0; normal days: 43 trades, day-sum +149.3, w/o best +89.1, up/down 6/2; expiry days: 5 trades, day-sum +82.8, up/down 2/1
+   by day: 10-19+71 10-21+60 10-26+28 10-27+0 10-29+46 11-03+36 11-04-10 11-06+13 11-09-24 11-11-1 11-12+11 11-13+1
+   entered while the live account was FLAT: 38 trades, 14 winners, sum +59.7 %, mean +1.57 % | while it HELD a trade: 10 trades, 7 winners, sum +207.3 %, mean +20.73 %
+   pooled behind the live pool: account  +907.0 (w/o best  +375.0), vs live  -28.5, better 4 worse 6 same 3, p 0.82, took 39; 10-21-14 10-26-80 10-29+11 11-03+22 11-04-0 11-06+37 11-09-20 11-11-1 11-12+19 11-13-3
+      pooled account: days up 9/13, worst day -26.9, trades 129, winners 62, losers 67
+   as a FILLER with take-over  : account  +921.9 (w/o best  +389.9), vs live  -13.6, better 3 worse 7 same 3, p 0.89, took 38, take-overs 12; 10-21-8 10-26-86 10-29-25 11-03+16 11-04-2 11-06+99 11-09-20 11-11-1 11-12+15 11-13-4
+
+=== ch_quiet (class a17_books.ch_quiet; lab.play_class) ===
+ch_quiet                           trades  24 on  7 days  win  50 %  mean +10.61  day-sum  +242.1  w/o best  +143.7  up/down 5/2  worst   -6.2
+   sum of trade % +254.8; normal days: 23 trades, day-sum +229.4, w/o best +131.1, up/down 4/2; expiry days: 1 trades, day-sum +12.7, up/down 1/0
+   by day: 10-19+13 10-21+98 10-26+31 10-27+0 10-29+71 11-03+0 11-04-6 11-06+37 11-09+0 11-11+0 11-12+0 11-13-2
+   entered while the live account was FLAT: 15 trades, 6 winners, sum +78.8 %, mean +5.25 % | while it HELD a trade: 9 trades, 6 winners, sum +175.9 %, mean +19.55 %
+   pooled behind the live pool: account  +960.1 (w/o best  +428.1), vs live  +24.6, better 3 worse 2 same 8, p 1.00, took 15; 10-21+40 10-26-87 10-29+35 11-06+43 11-13-7
+      pooled account: days up 8/13, worst day -36.3, trades 109, winners 55, losers 54
+   as a FILLER with take-over  : account  +916.6 (w/o best  +384.5), vs live  -19.0, better 1 worse 4 same 8, p 0.82, took 15, take-overs 8; 10-21-25 10-26-88 10-29-7 11-06+108 11-13-6
+
+=== rm_net (class a17_books.rm_net; lab.play_class) ===
+rm_net                             trades 155 on 12 days  win  39 %  mean  +3.32  day-sum  +738.4  w/o best  +261.1  up/down 6/6  worst  -71.0
+   sum of trade % +514.8; normal days: 77 trades, day-sum +28.2, w/o best -53.7, up/down 3/5; expiry days: 78 trades, day-sum +710.1, up/down 3/1
+   by day: 10-19+477 10-21+9 10-26-39 10-27+111 10-29-15 11-03-71 11-04+12 11-06+82 11-09+193 11-11-1 11-12-4 11-13-16
+   entered while the live account was FLAT: 110 trades, 45 winners, sum +421.8 %, mean +3.83 % | while it HELD a trade: 45 trades, 15 winners, sum +92.9 %, mean +2.07 %
+   pooled behind the live pool: account  +761.7 (w/o best  +410.1), vs live -173.9, better 4 worse 8 same 1, p 0.62, took 114; 10-19+137 10-21-55 10-26-171 10-27-180 10-29-8 11-03-41 11-04+2 11-06-26 11-09+169 11-11-1 11-12-3 11-13+3
+      pooled account: days up 7/13, worst day -77.1, trades 174, winners 75, losers 99
+   as a FILLER with take-over  : account +1358.7 (w/o best  +742.2), vs live +423.2, better 5 worse 7 same 1, p 0.56, took 110, take-overs 43; 10-19+96 10-21-39 10-26-170 10-27+84 10-29-16 11-03-38 11-04+2 11-06+84 11-09+459 11-11-26 11-12-6 11-13-8

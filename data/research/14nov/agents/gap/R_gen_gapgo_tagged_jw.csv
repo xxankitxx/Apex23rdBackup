@@ -1,0 +1,5 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+gen_gapgo_tagged,judged,normal,90,62,0.69,33.9,-0.49,-30.5,-0.34,-0.27,21.0,41.0,-17.6,70.7,246,375.8,36.2,305,270.6,35.1,-105.2
+gen_gapgo_tagged,judged,expiry,1,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0
+gen_gapgo_tagged,window,normal,14,10,0.71,60.0,-1.86,-18.6,-1.33,-0.67,6.0,4.0,-13.5,15.3,55,272.2,40.0,65,266.5,43.1,-5.7
+gen_gapgo_tagged,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0

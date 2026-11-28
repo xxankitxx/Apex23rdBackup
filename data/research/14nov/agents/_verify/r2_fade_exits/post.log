@@ -1,0 +1,71 @@
+by split x source:
+                 count  mean  <lambda_0>
+split  src                              
+found  hist1s      456  1.76       70.61
+judged hist1s      486  0.25       61.73
+window recorded     62 -1.55       62.90
+
+by month:
+         count  mean  <lambda_0>     sum
+mon                                     
+2025-11     57  0.86       66.67   49.28
+2025-12    100  0.03       60.00    2.83
+2026-01     79 -0.82       62.03  -64.53
+2026-02     82  0.55       53.66   45.11
+2026-03     77  0.80       61.04   61.27
+2026-04     74  0.02       67.57    1.72
+2026-05     84  2.11       71.43  177.21
+2026-06    106  2.37       71.70  251.56
+2026-07     92  1.83       69.57  168.65
+2026-08     87  1.26       67.82  109.96
+2026-09     61  1.57       75.41   95.49
+2026-10     76 -0.49       64.47  -37.52
+2026-11     29 -1.12       65.52  -32.56
+
+hold seconds by split:
+        count   mean    std   min    25%    50%    75%     max
+split                                                         
+found   456.0  345.0  251.0  61.0  157.0  263.0  478.0  1289.0
+judged  486.0  406.0  292.0  61.0  173.0  342.0  555.0  1715.0
+window   62.0  488.0  401.0  65.0  187.0  367.0  636.0  1607.0
+
+per-trade mean by split x run kind x source:
+                      count  mean
+split  kind src                  
+found  base hist1s      456  1.76
+       d    hist1s      866  0.80
+       null hist1s     2280 -1.41
+       str  hist1s     2280  0.40
+judged base hist1s      486  0.25
+       d    hist1s      932  0.01
+       null hist1s     2430 -1.61
+       str  hist1s     2430 -0.02
+window base recorded     62 -1.55
+       d    recorded    120 -1.60
+
+idea vs null trade-level Welch: {
+ "found_null": {
+  "idea": 1.75677551922485,
+  "null": -1.4083370579122056,
+  "diff": 3.1651125771370556,
+  "t_welch": 8.957958729864911
+ },
+ "found_str": {
+  "idea": 1.75677551922485,
+  "null": 0.3970868310412122,
+  "diff": 1.3596886881836379,
+  "t_welch": 4.665050802858911
+ },
+ "judged_null": {
+  "idea": 0.2543496973689047,
+  "null": -1.6088610660568927,
+  "diff": 1.8632107634257975,
+  "t_welch": 4.878406936961939
+ },
+ "judged_str": {
+  "idea": 0.2543496973689047,
+  "null": -0.021187286139926875,
+  "diff": 0.2755369835088316,
+  "t_welch": 0.8919889121779314
+ }
+}

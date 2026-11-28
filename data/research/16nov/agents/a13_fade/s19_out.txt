@@ -1,0 +1,29 @@
+
+thrust: refuse before 09:45
+veto on ['thr_sis', 'thr_hw']: blocks 17 of 85 trades (10 losers, 7 winners, sum -22.7 %, on 3 days); kept win rate 0.397 (all 0.4), kept mean 4.06 (all 2.98); shuffle p 0.176
+
+thrust: refuse puts
+veto on ['thr_sis', 'thr_hw']: blocks 50 of 85 trades (37 losers, 13 winners, sum -154.4 %, on 3 days); kept win rate 0.6 (all 0.4), kept mean 11.66 (all 2.98); shuffle p 0.001
+
+thrust: refuse when not on the VWAP side (vwap_side_with False)
+veto on ['thr_sis', 'thr_hw']: blocks 43 of 85 trades (28 losers, 15 winners, sum -16.5 %, on 3 days); kept win rate 0.452 (all 0.4), kept mean 6.43 (all 2.98); shuffle p 0.066
+
+thrust: refuse when the hour did not move our way (dir60 <= 0)
+veto on ['thr_sis', 'thr_hw']: blocks 19 of 85 trades (13 losers, 6 winners, sum -39.5 %, on 3 days); kept win rate 0.424 (all 0.4), kept mean 4.44 (all 2.98); shuffle p 0.218
+
+fade_switch: refuse outside 09:45-11:30
+veto on ['fade_switch']: blocks 443 of 714 trades (254 losers, 189 winners, sum -413.7 %, on 13 days); kept win rate 0.539 (all 0.469), kept mean 0.34 (all -0.45); shuffle p 0.003
+
+fade_switch: refuse the FOLLOW kind
+veto on ['fade_switch']: blocks 344 of 714 trades (182 losers, 162 winners, sum -243.3 %, on 13 days); kept win rate 0.468 (all 0.469), kept mean -0.21 (all -0.45); shuffle p 0.230
+
+fade_switch: refuse on expiry days
+veto on ['fade_switch']: blocks 213 of 714 trades (115 losers, 98 winners, sum -226.1 %, on 4 days); kept win rate 0.473 (all 0.469), kept mean -0.19 (all -0.45); shuffle p 1.000
+
+straddle_spike: refuse 13:00-14:15
+veto on ['straddle_spike']: blocks 19 of 61 trades (17 losers, 2 winners, sum -197.6 %, on 7 days); kept win rate 0.381 (all 0.295), kept mean 1.15 (all -2.45); shuffle p 0.002
+
+premium_momentum: refuse puts
+veto on ['premium_momentum']: blocks 116 of 231 trades (72 losers, 44 winners, sum -240.7 %, on 13 days); kept win rate 0.452 (all 0.416), kept mean 1.46 (all -0.32); shuffle p 0.008
+
+tests: 9

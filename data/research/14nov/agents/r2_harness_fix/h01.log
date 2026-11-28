@@ -1,0 +1,56 @@
+  split    typ  sessions  rec  fut1s  has_wx  feat  in_eval  realiv  model  skip  strikes_min  strikes_med  days_fwd_below_kmin  days_fwd_above_kmax
+  found expiry        23    0     23      23    23       23      23      0     0          9.0         13.0                    2                    2
+  found normal        90    0     90      90    90       90      90      0     0          7.0         13.0                    5                    1
+holdout expiry        33    0     33      11     0       11      11      0    22         10.0         13.0                    0                    0
+holdout normal       121    0    121      43     0      121      43     78     0          2.0         13.0                    1                    1
+ judged expiry        25    0     25      25    25       25      25      0     0         13.0         13.0                    1                    2
+ judged normal        90    0     90      90    90       90      90      0     0         13.0         13.0                    6                    5
+ window expiry         4    4      0       4     4        4       4      0     0         13.0         13.0                    0                    0
+ window normal        14   14      1      14    14       14      14      0     0         13.0         13.0                    2                    2
+{
+ "frozen_at": "2026-11-14 21:02:48",
+ "champion_sig_file": [
+  250,
+  246
+ ],
+ "champion_sig_now": [
+  400,
+  300
+ ],
+ "sig_matches": false,
+ "champion_parquet_mtime": "2026-11-14 18:52:06",
+ "champion_trades_by_split": [
+  {
+   "split": "found",
+   "price": "realiv",
+   "n": 420
+  },
+  {
+   "split": "holdout",
+   "price": "model",
+   "n": 2
+  },
+  {
+   "split": "judged",
+   "price": "realiv",
+   "n": 681
+  },
+  {
+   "split": "window",
+   "price": "realiv",
+   "n": 140
+  }
+ ],
+ "champion_days_by_split": {
+  "found": 90,
+  "holdout": 2,
+  "judged": 96,
+  "window": 18
+ },
+ "n_wx_files": 246,
+ "n_feat_files": 246,
+ "n_mythos_files": 145,
+ "arena_py_mtime": "2026-11-14 13:38:57",
+ "arena_py_sha1": "0bae8999844d9f55",
+ "secs": 160.7
+}

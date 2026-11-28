@@ -1,0 +1,7 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+k27_d10,found,normal,90,138,1.53,44.2,2.65,333.6,3.71,1.91,34.0,35.0,-32.2,88.3,182,-361.8,31.3,277,-103.8,37.5,258.0
+k27_d10,found,expiry,23,0,,,,,,,,,,,181,-251.1,23.8,181,-251.1,23.8,0.0
+k27_d10,judged,normal,90,284,3.16,32.7,0.26,29.8,0.33,0.11,33.0,55.0,-36.4,120.7,246,375.8,36.2,437,383.0,34.6,7.2
+k27_d10,judged,expiry,23,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0
+k27_d10,window,normal,14,7,0.5,42.9,-4.08,-28.0,-2.0,-1.27,2.0,3.0,-13.9,5.8,55,272.2,40.0,58,272.2,43.1,0.0
+k27_d10,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0

@@ -1,3 +1,5 @@
+> 17 November update: see [doc66](66_DOCUMENT_TASK_COMPLETION_17NOV.md) for the failed candidate verdict and completed operational repairs. Historical pending statements below retain their original context.
+
 # 65. More ways to trade, and a check before buying (16 Nov 2026)
 
 Owner, after the 16 Nov session: "You have kept me stuck in these stupid pullback-only trades. Your supposed champion

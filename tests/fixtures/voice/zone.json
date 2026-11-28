@@ -69,5 +69,6 @@
  "headline": "Ready to buy a CALL. The pullback is 25 pts (51 %). I buy the moment the forward turns up to 25,029.5.",
  "lines": [
   "From here I fired within 10 minutes about 7 times in 10 (normal days 19 Oct to 11 Nov; slower in the last week)."
- ]
+ ],
+ "commentary": "Ready to buy a CALL. The pullback is 25 pts (51 %). I buy the moment the forward turns up to 25,029.5. From here I fired within 10 minutes about 7 times in 10 (normal days 19 Oct to 11 Nov; slower in the last week). The trigger and book-readiness indicators show which conditions are still missing. A market move without an eligible pool trigger does not become an order, and a ready setup still needs a valid contract and an eligible fill. The Forecast Lab describes a separate market view; the live Conductor does not read it. Heavyweight, sister-index and Greek observations are not additional entry permissions unless the owning book or its admitted rule explicitly uses them. No probability of profit is implied by this commentary."
 }

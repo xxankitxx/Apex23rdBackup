@@ -1,0 +1,148 @@
+1. THE BUYER'S MATHEMATICS, c20_9y, medians at the trigger
+                                                                expiry days  normal days  16 Nov trade
+premium paid (Rs)                                                    98.975      193.575       110.850
+|delta|                                                               0.653        0.548         0.527
+option IV (%)                                                        31.915       16.050        17.380
+gearing (delta x F / premium)                                       153.935       66.905       120.220
+theta, % of premium per minute                                        0.481        0.023         0.101
+15 min of theta, % of premium                                         7.218        0.345         1.509
+spread, % of premium                                                  0.252        0.221         0.225
+15 min of theta + spread, as a share of a 10 % target                 0.750        0.056         0.173
+index points needed for +10 % within 5 min                           18.318       35.523        21.862
+index points needed for +10 % within 15 min                          25.522       36.150        23.845
+the engine's own distance to +10 % (po_a, no theta, no spread)       14.900       34.850        20.700
+index 1-min sd delivered (from speed15), points                       7.912        7.887         6.680
+last 15 minutes' range, points                                       45.850       47.550        47.550
+target in sigmas of 5 min of delivered movement                       0.969        2.079         1.464
+target in sigmas of 15 min of delivered movement                      0.781        1.224         0.922
+chance a driftless index touches the target in 15 min                 0.435        0.221         0.357
+the engine's own model, same question (po_up15)                       0.999        0.727         0.854
+target as a share of the last 15 minutes' range                       0.576        0.805         0.501
+index points against that hit the -15 % stop                         24.261       55.866        33.169
+stop in sigmas of 5 min of delivered movement                         1.165        3.302         2.221
+chance noise alone touches the stop within 5 min                      0.244        0.001         0.026
+option IV / realised vol of the last 5 min                            2.787        1.570         1.484
+ATM IV / realised 15 min (e_iv_rv)                                    2.770        1.595         1.740
+gamma rent: gamma income / theta cost at delivered movement           0.176        0.558         0.310
+15-min carry with no drift, % of premium                             -6.121       -0.353        -1.266
+  what happened, expiry days: 56 trades on 4 days; premium reached +10 % while held in 73%; winners 59%; mean +7.53 %; sum +421.8 %; share with negative no-drift carry 89%; share with IV above realised 100%
+  what happened, normal days: 32 trades on 9 days; premium reached +10 % while held in 53%; winners 44%; mean +7.99 %; sum +255.6 %; share with negative no-drift carry 91%; share with IV above realised 100%
+
+2. STOP-OUTS (reason contains SL)
+c20_9y
+       trades  stopped  losers  med_hold_s_stopped
+exp                                               
+False      32      1.0      18         1211.030451
+True       56     11.0      23           81.000000
+  stopped trades: 12; held under 2 min: 8; median stop distance 20.3 pts = 2.6 one-minute sigmas; dte of the stopped trades: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+live account
+       trades  stopped  losers  med_hold_s_stopped
+exp                                               
+False      37      1.0      19         1211.030451
+True       66     18.0      30           87.500000
+  stopped trades: 19; held under 2 min: 12; median stop distance 19.2 pts = 2.2 one-minute sigmas; dte of the stopped trades: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+              n  days  stopped    win    mean
+m_zstop5                                     
+(0.0, 0.8]    5     2    0.400  0.200  -8.064
+(0.8, 1.2]   22     3    0.182  0.636  13.816
+(1.2, 2.0]   27     7    0.148  0.704  10.287
+(2.0, 4.0]   19    11    0.053  0.368   7.296
+(4.0, 99.0]   9     5    0.000  0.333  -2.090
+
+3. THE GREEK VETOES ALREADY IN THE FAMILY: c20_9x -> c20_9y (IV_RICH: ATM IV 3.5 pts above its median; OI_WALL)
+trades c20_9x took and c20_9y did not (vetoed, or displaced):
+       day  time_in rr  ret_pct            reason  w_dte  w_iv_vs_med  w_atm_iv_chg5  w_opt_iv_chg5  w_wall_room
+2026-10-19 09:28:51 PE  -18.596 COUNCIL FWD_TRAIL      0        25.61           6.50           5.31        491.0
+2026-10-19 14:33:20 CE  -16.106        COUNCIL SL      0         4.91           1.01           0.98         31.9
+2026-10-21 10:39:47 CE   -3.751 COUNCIL FWD_TRAIL      6         0.02          -0.07           0.01         35.0
+2026-11-03 13:54:06 PE  -13.902        COUNCIL SL      0         3.77           0.51           0.71         13.0
+2026-11-03 14:18:35 PE  -20.207        COUNCIL SL      0         7.43           0.81           0.90          NaN
+2026-11-03 14:24:49 PE  -15.100        COUNCIL SL      0         7.53           0.17           0.60          NaN
+2026-11-09 14:30:40 PE  -16.645        COUNCIL SL      0        10.11           1.31           0.44        480.7
+2026-11-11 13:20:11 PE   23.374 COUNCIL FWD_TRAIL      6         0.23          -0.12          -0.07        290.7
+2026-11-11 14:15:15 CE   -7.875 COUNCIL FWD_TRAIL      6         0.05          -0.08           0.00        269.6
+2026-11-12 11:12:40 PE   10.716 COUNCIL FWD_TRAIL      5        -0.22           0.10           0.03          0.7
+trades c20_9y took and c20_9x did not (freed by a veto):
+       day  time_in rr  ret_pct            reason  w_dte  w_iv_vs_med
+2026-11-11 14:00:35 PE   -9.022 COUNCIL FWD_TRAIL      6         0.42
+2026-11-11 14:17:26 CE   -3.419 COUNCIL FWD_TRAIL      6         0.09
+2026-11-12 11:49:21 PE   10.350 COUNCIL FWD_TRAIL      5        -0.39
+  19 Oct - 4 Nov (the days the vetoes were fitted on): c20_9x sum +472.4 (59 trades), c20_9y sum +560.0 (53 trades); 9x-only -87.7 (6), 9y-only +0.0 (0)
+  6 - 16 Nov (after): c20_9x sum +129.0 (36 trades), c20_9y sum +117.3 (35 trades); 9x-only +9.6 (4), 9y-only -2.1 (3)
+
+4. THE 16 NOV LOSING TRADE against c20_9y's other 87 trades (percentile of its value; and the same among normal-day trades)
+               item  16 Nov  pct among all  pct among normal days  median winners (normal)  median losers (normal)
+        w_delta_abs   0.527           0.03                   0.10                    0.548                   0.549
+          w_premium 110.850           0.43                   0.00                  179.450                 211.500
+              iv_in  17.380           0.24                   0.68                   17.700                  15.800
+        w_theta_pct   0.101           0.34                   0.97                    0.032                   0.022
+          w_gearing 120.220           0.43                   1.00                   70.320                  64.080
+    w_extrinsic_pct  85.510           0.98                   0.94                   73.660                  74.630
+       w_spread_pct   0.225           0.45                   0.58                    0.215                   0.224
+        w_iv_vs_med  -0.270           0.47                   0.58                   -0.310                  -0.290
+    w_opt_iv_vs_atm   0.100           0.59                   0.81                    0.015                  -0.010
+          w_e_iv_rv   1.740           0.32                   0.74                    1.610                   1.590
+        m_iv_rv_own   1.484           0.11                   0.32                    1.588                   1.570
+      w_atm_iv_chg5  -0.470           0.26                   0.06                   -0.155                  -0.040
+      w_opt_iv_chg5  -0.530           0.21                   0.06                   -0.065                  -0.050
+   w_atm_iv_day_pos   0.015           0.05                   0.06                    0.147                   0.096
+           w_po_up5   0.440           0.29                   0.81                    0.167                   0.178
+          w_po_up15   0.854           0.23                   0.58                    0.635                   0.888
+          w_po_dn15   0.075           0.78                   0.52                    0.137                   0.001
+    w_prem_chg5_pct -14.220           0.02                   0.03                   -4.290                  -4.690
+w_prem_off_hi15_pct  17.170           0.91                   1.00                    9.150                   8.760
+       w_prem_pos15   0.168           0.03                   0.06                    0.410                   0.342
+         w_prem_rv5   1.250           0.23                   0.65                    1.496                   0.970
+       w_prem_resp1   0.825           0.14                   0.23                    1.087                   0.942
+          w_speed15   5.330           0.25                   0.26                    8.171                   6.043
+          w_range15  47.550           0.48                   0.48                   59.875                  43.175
+              w_rv5  11.710           0.63                   0.74                   10.475                   9.240
+   w_range_vs_strad   0.539           0.11                   0.29                    0.674                   0.557
+w_day_move_vs_strad   0.384           0.61                   0.77                   -0.068                   0.216
+           m_x10_15  23.845           0.22                   0.00                   35.185                  38.669
+           m_z10_15   0.922           0.48                   0.26                    0.922                   1.299
+           m_p10_15   0.357           0.45                   0.71                    0.356                   0.194
+        m_x10_rng15   0.501           0.29                   0.13                    0.615                   0.857
+           m_zstop5   2.221           0.63                   0.16                    2.409                   3.445
+       m_edge15_pct  -1.266           0.59                   0.03                   -0.327                  -0.361
+       m_gamma_rent   0.310           0.48                   0.10                    0.715                   0.511
+
+5. THE 'WINNER MARKS' day by day (c20_9y): n, winners, sum %
+  opt_iv_chg1 >= 0.3: 19 trades, 14 winners, mean +18.2 %; by day {'10-19': (6, 3, 50.0), '10-27': (6, 5, 187.0), '11-03': (2, 2, 8.0), '11-09': (5, 4, 101.0)}
+  opt_iv_vs_atm >= 1.0: 13 trades, 10 winners, mean +18.7 %; by day {'10-19': (1, 1, 49.0), '10-27': (2, 2, 122.0), '11-03': (4, 3, 3.0), '11-09': (6, 4, 68.0)}
+  po_up15 <= 0.85: 20 trades, 12 winners, mean +18.6 %; by day {'10-19': (1, 1, 9.0), '10-21': (3, 1, 67.0), '10-26': (2, 2, 109.0), '10-27': (1, 1, 80.0), '10-29': (2, 1, 34.0), '11-04': (3, 1, -12.0), '11-06': (3, 3, 87.0), '11-11': (3, 1, -4.0), '11-12': (1, 0, -3.0), '11-13': (1, 1, 5.0)}
+
+6. WHAT IS opt_iv_chg5 ON EXPIRY DAYS A STAND-IN FOR? Spearman with other items, expiry-day trades of c20_9y (56)
+               item  n  rho with opt_iv_chg5     p
+      w_opt_iv_chg1 56                  0.66 0.000
+      w_atm_iv_chg5 56                  0.69 0.000
+       w_prem_resp1 56                  0.49 0.000
+       w_strad_chg5 47                  0.60 0.000
+        w_e_iv_chg5 55                  0.71 0.000
+    w_prem_chg5_pct 56                  0.39 0.003
+        w_iv_vs_med 56                  0.33 0.013
+       w_prem_pos15 53                  0.31 0.024
+        w_theta_pct 56                  0.27 0.041
+        w_mins_open 56                  0.25 0.068
+w_prem_off_hi15_pct 53                 -0.25 0.071
+    w_prem_chg1_pct 56                  0.22 0.097
+            w_mv300 56                  0.19 0.158
+    w_opt_iv_vs_atm 56                  0.19 0.163
+          w_speed15 51                 -0.20 0.164
+    w_moneyness_pts 56                 -0.18 0.173
+        w_imp_depth 56                 -0.10 0.470
+             w_mv60 56                  0.09 0.493
+w_opp_prem_chg5_pct 56                 -0.08 0.570
+        w_delta_abs 56                 -0.03 0.848
+          w_svi_res 56                 -0.02 0.897
+          w_range15 52                  0.01 0.918
+simpler stand-ins on expiry days (n / days / winners / mean / z / p):
+   (dte == 0) & (prem_chg5_pct <= 0)                      2 /  2 /  1 /  -6.51 / -1.12 / 0.139
+   (dte == 0) & (prem_chg5_pct <= 5)                      3 /  3 /  1 /  -9.10 / -1.44 / 0.058
+   (dte == 0) & (atm_iv_chg5 <= -0.5)                    20 /  4 / 11 /  +7.64 / +0.34 / 0.633
+   (dte == 0) & (e_iv_chg5 <= -0.5)                      20 /  4 / 11 /  +7.64 / +0.34 / 0.633
+   (dte == 0) & (opt_iv_chg1 <= -0.2)                    18 /  4 /  7 /  -0.89 / -1.95 / 0.020
+   (dte == 0) & (prem_resp1 <= 0.9)                      13 /  4 /  6 /  +1.69 / -0.99 / 0.163
+   (dte == 0) & (opt_iv_vs_atm <= 0)                     20 /  4 / 10 /  +0.57 / -1.75 / 0.035
+   (dte == 0) & (opt_iv_chg5 - atm_iv_chg5 <= -0.3)      10 /  3 /  5 /  -2.18 / -1.46 / 0.069
+   (dte == 0) & (opt_iv_chg5 <= -0.5)                    17 /  4 /  6 /  -4.71 / -2.66 / 0.002

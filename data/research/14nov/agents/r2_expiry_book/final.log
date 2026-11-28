@@ -1,0 +1,31 @@
+           idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+F1_champ_oiexit  found expiry        23     247    10.74     24.7      -1.87   -272.0    -11.83 -0.69        7      -81.6         -306.8          -306.8          0.0            245            24.5           24.5
+F1_champ_oiexit judged expiry        25     449    17.96     30.3      -1.20   -603.6    -24.15 -2.13        7      -88.9         -668.9          -668.9          0.0            438            32.0           32.0
+F1_champ_oiexit window expiry         4      87    21.75     37.9       1.39     21.6      5.41  0.17        2      -45.9           95.7            95.7          0.0             85            38.8           38.8
+      idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day    t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+F2_book_pe  found expiry        23      73     3.17     42.5       5.34    324.2     14.09 1.58       11      -43.1         -306.8            -4.7        302.1            275            26.9           24.5
+F2_book_pe judged expiry        25      75     3.00     34.7       2.09     79.8      3.19 0.47        7      -30.7         -668.9          -493.4        175.5            454            32.2           32.0
+F2_book_pe window expiry         4      10     2.50     40.0       3.38     34.1      8.53 0.41        1      -16.4           95.7           116.2         20.5             86            38.4           38.8
+       idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+F3_book_all  found expiry        23     100     4.35     38.0       3.89    313.1     13.61  1.31        9      -43.3         -306.8            13.1        319.9            284            26.8           24.5
+F3_book_all judged expiry        25     115     4.60     33.0       0.26   -110.8     -4.43 -0.68        4      -50.7         -668.9          -475.4        193.5            462            31.6           32.0
+F3_book_all window expiry         4      16     4.00     25.0      -2.02    -46.1    -11.52 -1.01        1      -32.2           95.7            52.9        -42.8             89            37.1           38.8
+ split                           what  trades  per_day  winners  per_trade  day_sum     t  days_up  sessions  gain_vs_champ  null_gain  contrib
+ found               champion (cache)     245    10.65     24.5      -2.25   -306.8 -0.77        7        23            NaN        NaN      NaN
+ found F1 champion + writer-flow exit     247    10.74     24.7      -1.87   -272.0 -0.69        7        23           34.8        NaN      NaN
+ found          champion + F2_book_pe     275    11.96     26.9      -1.13     -4.7 -0.01        6        23          302.1      -62.6    364.7
+ found                F1 + F2_book_pe     278    12.09     27.0      -0.80     34.1  0.07        6        23          340.9        NaN      NaN
+ found         champion + F3_book_all     284    12.35     26.8      -1.23     13.1  0.02        6        23          319.9      136.5    183.4
+ found               F1 + F3_book_all     287    12.48     26.8      -0.91     49.1  0.09        6        23          355.9        NaN      NaN
+judged               champion (cache)     438    17.52     32.0      -1.32   -668.9 -2.72        6        25            NaN        NaN      NaN
+judged F1 champion + writer-flow exit     449    17.96     30.3      -1.20   -603.6 -2.13        7        25           65.3        NaN      NaN
+judged          champion + F2_book_pe     454    18.16     32.2      -0.72   -493.4 -1.81        8        25          175.5       31.4    144.1
+judged                F1 + F2_book_pe     466    18.64     30.7      -0.68   -445.6 -1.45        8        25          223.3        NaN      NaN
+judged         champion + F3_book_all     462    18.48     31.6      -0.69   -475.4 -1.70        9        25          193.5       30.4    163.1
+judged               F1 + F3_book_all     475    19.00     30.1      -0.67   -455.9 -1.56        9        25          213.0        NaN      NaN
+window               champion (cache)      85    21.25     38.8       1.68     95.7  0.44        2         4            NaN        NaN      NaN
+window F1 champion + writer-flow exit      87    21.75     37.9       1.39     21.6  0.17        2         4          -74.1        NaN      NaN
+window          champion + F2_book_pe      86    21.50     38.4       1.78    116.2  0.47        2         4           20.5       45.9    -25.4
+window                F1 + F2_book_pe      88    22.00     37.5       1.42     18.6  0.14        2         4          -77.1        NaN      NaN
+window         champion + F3_book_all      89    22.25     37.1       1.20     52.9  0.25        2         4          -42.8       45.9    -88.7
+window               F1 + F3_book_all      91    22.75     36.3       0.87    -28.1 -0.25        2         4         -123.8        NaN      NaN

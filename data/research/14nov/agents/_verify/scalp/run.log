@@ -1,0 +1,168 @@
+   idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+expfade  found normal        90       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -410.4          -410.4          0.0            175            28.6           28.6
+expfade  found expiry        23     258    11.22     58.9       0.80    197.3      8.58  1.34     13.0      -38.4         -306.8           132.1        438.9            364            36.8           24.5
+expfade judged normal        90       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN          169.9           169.9          0.0            243            31.7           31.7
+expfade judged expiry        25     314    12.56     61.1       0.19     78.0      3.12  0.44     11.0      -55.6         -668.9          -827.2       -158.3            541            37.3           32.0
+expfade window normal        14       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN          272.2           272.2          0.0             55            40.0           40.0
+expfade window expiry         4      52    13.00     53.8      -1.85    -97.1    -24.27 -2.61      0.0      -51.6           95.7           114.9         19.2            105            40.0           38.8
+eval done 83 s
+2026-05-12 found sig 6 taken 5 ce 4 88 s
+2026-05-19 found sig 15 taken 11 ce 5 90 s
+2026-05-26 found sig 5 taken 1 ce 1 92 s
+2026-06-02 found sig 19 taken 15 ce 4 97 s
+2026-06-09 found sig 6 taken 5 ce 3 99 s
+2026-06-16 found sig 1 taken 1 ce 1 101 s
+2026-06-23 found sig 8 taken 7 ce 6 105 s
+2026-06-30 found sig 9 taken 8 ce 5 108 s
+2026-07-07 found sig 2 taken 1 ce 1 109 s
+2026-07-14 found sig 4 taken 4 ce 3 111 s
+2026-07-21 found sig 1 taken 1 ce 1 112 s
+2026-08-04 found sig 1 taken 1 ce 0 114 s
+2026-08-11 found sig 2 taken 2 ce 2 115 s
+2026-08-18 found sig 11 taken 8 ce 5 118 s
+2026-08-25 found sig 14 taken 11 ce 5 121 s
+2026-09-01 found sig 39 taken 35 ce 18 127 s
+2026-09-08 found sig 19 taken 16 ce 8 129 s
+2026-09-15 found sig 52 taken 43 ce 29 134 s
+2026-09-22 found sig 34 taken 27 ce 17 137 s
+2026-09-29 found sig 37 taken 31 ce 16 139 s
+2026-10-06 found sig 14 taken 14 ce 5 143 s
+2026-10-13 found sig 16 taken 11 ce 1 145 s
+2025-11-18 judged sig 16 taken 15 ce 7 148 s
+2025-11-25 judged sig 26 taken 23 ce 12 151 s
+2025-12-02 judged sig 8 taken 8 ce 6 154 s
+2025-12-09 judged sig 22 taken 20 ce 10 157 s
+2025-12-16 judged sig 2 taken 2 ce 2 157 s
+2025-12-23 judged sig 2 taken 2 ce 1 159 s
+2025-12-30 judged sig 15 taken 13 ce 7 160 s
+2026-01-06 judged sig 11 taken 11 ce 7 162 s
+2026-01-13 judged sig 48 taken 41 ce 22 165 s
+2026-01-20 judged sig 21 taken 14 ce 10 168 s
+2026-01-27 judged sig 55 taken 46 ce 20 171 s
+2026-02-03 judged sig 36 taken 33 ce 20 174 s
+2026-02-17 judged sig 2 taken 2 ce 1 176 s
+2026-02-24 judged sig 9 taken 6 ce 3 178 s
+2026-03-02 judged sig 23 taken 19 ce 8 183 s
+2026-03-10 judged sig 12 taken 11 ce 5 186 s
+2026-03-17 judged sig 16 taken 15 ce 5 190 s
+2026-03-24 judged sig 18 taken 17 ce 7 195 s
+2026-03-30 judged sig 7 taken 7 ce 2 198 s
+2026-04-07 judged sig 4 taken 4 ce 2 199 s
+2026-04-28 judged sig 1 taken 1 ce 0 201 s
+2026-05-05 judged sig 4 taken 4 ce 2 203 s
+2026-10-19 window sig 17 taken 14 ce 10 210 s
+2026-10-27 window sig 15 taken 12 ce 7 214 s
+2026-11-03 window sig 4 taken 4 ce 2 218 s
+2026-11-09 window sig 24 taken 22 ce 10 223 s
+variant  split  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  days_down  worst_day  best_day
+   base  found        23     258    11.22     58.9       0.80    197.3      8.58  1.34       13          9      -38.4      89.6
+   base judged        25     314    12.56     61.1       0.19     78.0      3.12  0.44       11         11      -55.6     136.0
+   base window         4      52    13.00     53.8      -1.85    -97.1    -24.27 -2.61        0          4      -51.6     -11.9
+  lag30  found        23     258    11.22     55.8       0.27     51.0      2.22  0.42       11         11      -58.6      78.8
+  lag30 judged        25     313    12.52     57.5      -0.44   -146.2     -5.85 -1.09        8         14      -63.3      62.3
+  lag30 window         4      51    12.75     64.7       0.65     27.8      6.94  0.42        3          1      -38.1      39.4
+ lag120  found        23     251    10.91     61.4       0.48    104.6      4.55  0.77       13          9      -43.4      83.1
+ lag120 judged        25     304    12.16     59.9      -0.20    -82.3     -3.29 -0.70        8         14      -63.5      39.0
+ lag120 window         4      50    12.50     68.0       1.37     56.3     14.07  1.90        4          0        1.1      28.4
+ null11  found        23     258    11.22     50.0      -1.27   -282.8    -12.29 -2.16        7         15      -77.7      43.5
+ null11 judged        25     314    12.56     60.2      -0.14    -54.7     -2.19 -0.36       10         12      -54.2      72.7
+ null11 window         4      52    13.00     51.9      -1.18    -70.1    -17.53 -2.20        1          3      -34.4       4.0
+ null23  found        23     258    11.22     54.7       0.02     -4.2     -0.18 -0.03        9         13      -52.7      58.1
+ null23 judged        25     314    12.56     58.3      -0.28   -117.3     -4.69 -0.98       11         11      -57.6      32.9
+ null23 window         4      52    13.00     63.5       0.60     26.7      6.68  0.40        2          2      -24.3      51.0
+ null37  found        23     258    11.22     62.4       1.06    284.5     12.37  1.67        9         13      -27.6     105.4
+ null37 judged        25     314    12.56     56.7      -0.46    -86.0     -3.44 -0.59       12         10      -83.6      52.7
+ null37 window         4      52    13.00     57.7      -0.55    -40.9    -10.22 -1.13        1          3      -37.2       0.9
+ null41  found        23     258    11.22     55.0      -0.24    -13.8     -0.60 -0.08       12         10      -69.8      93.2
+ null41 judged        25     314    12.56     55.7      -0.38   -125.8     -5.03 -0.99        9         13      -73.6      46.6
+ null41 window         4      52    13.00     61.5       0.20    -10.3     -2.58 -0.66        1          3       -8.3       8.2
+ null59  found        23     258    11.22     53.1      -0.87   -247.4    -10.76 -2.55        8         14      -50.2      23.7
+ null59 judged        25     314    12.56     57.6      -0.14    -89.8     -3.59 -0.69        8         14      -45.3      75.0
+ null59 window         4      52    13.00     57.7      -0.27     -7.1     -1.78 -0.10        3          1      -54.1      29.6
+{
+ "null": {
+  "found": {
+   "per_trade_mean": -0.25999999999999995,
+   "per_trade_sd": 0.8962979415350679,
+   "day_sum_mean": -52.739999999999995,
+   "day_sum_sd": 228.26705412739702,
+   "per_trade": [
+    -1.27,
+    0.02,
+    1.06,
+    -0.24,
+    -0.87
+   ],
+   "day_sum": [
+    -282.8,
+    -4.2,
+    284.5,
+    -13.8,
+    -247.4
+   ]
+  },
+  "judged": {
+   "per_trade_mean": -0.2800000000000001,
+   "per_trade_sd": 0.14282856857085702,
+   "day_sum_mean": -94.72,
+   "day_sum_sd": 28.18540402406891,
+   "per_trade": [
+    -0.14,
+    -0.28,
+    -0.46,
+    -0.38,
+    -0.14
+   ],
+   "day_sum": [
+    -54.7,
+    -117.3,
+    -86.0,
+    -125.8,
+    -89.8
+   ]
+  },
+  "window": {
+   "per_trade_mean": -0.24,
+   "per_trade_sd": 0.6855289928223313,
+   "day_sum_mean": -20.339999999999996,
+   "day_sum_sd": 36.700245230788305,
+   "per_trade": [
+    -1.18,
+    0.6,
+    -0.55,
+    0.2,
+    -0.27
+   ],
+   "day_sum": [
+    -70.1,
+    26.7,
+    -40.9,
+    -10.3,
+    -7.1
+   ]
+  }
+ },
+ "conc": {
+  "day_sum_all": 275.4,
+  "day_sum_without_top5": 218.9,
+  "share_pct": 20.5,
+  "top5_rets": [
+   22.74,
+   16.86,
+   15.43,
+   15.28,
+   15.01
+  ],
+  "sum_ret": 264.7337809633933,
+  "top5_sum_ret": 85.3255415703238,
+  "hold_median": 37.0,
+  "why": {
+   "TP": 390,
+   "SL": 218,
+   "TIME": 16
+  },
+  "minute_min": 5,
+  "minute_max": 324
+ }
+}
+all done 225 s

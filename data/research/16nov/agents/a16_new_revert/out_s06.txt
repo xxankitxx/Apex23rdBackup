@@ -1,0 +1,26 @@
+entry_exit   | gated: account diff, days better/worse, taken, winners, their sum | ungated diff (s04)
+A_X0         |   +17.7  1/1  took  2 on 2 days, 1 winners, sum  +13.4 |   +11.4 | 10-21:-8 11-13:+25
+A_X1         |   +43.8  2/0  took  2 on 2 days, 2 winners, sum  +31.1 |   +93.5 | 10-21:+19 11-13:+25
+A_X2         |   +12.1  1/1  took  2 on 2 days, 1 winners, sum   +6.9 |   +21.5 | 10-21:-9 11-13:+21
+A_X3         |   +16.2  1/1  took  2 on 2 days, 1 winners, sum   +7.9 |   -14.3 | 10-21:-2 11-13:+18
+A_X4         |   +20.9  1/0  took  1 on 1 days, 1 winners, sum  +14.4 |   +67.4 | 11-13:+21
+A8_X0        |    -0.6  1/1  took  3 on 2 days, 1 winners, sum   -4.7 |  -121.2 | 11-12:+3 11-13:-4
+A8_X1        |    -6.1  1/1  took  3 on 2 days, 1 winners, sum  -13.3 |   -79.0 | 11-12:+3 11-13:-9
+A8_X2        |   -13.9  0/2  took  2 on 2 days, 0 winners, sum  -15.5 |   -55.5 | 11-12:-8 11-13:-6
+A8_X3        |    -2.7  1/1  took  2 on 2 days, 1 winners, sum   -4.1 |   -52.1 | 11-12:+6 11-13:-8
+A8_X4        |   -13.4  0/2  took  3 on 2 days, 1 winners, sum  -21.4 |  -198.1 | 11-12:-2 11-13:-11
+B_X0         |    +7.2  3/1  took  5 on 4 days, 0 winners, sum  -19.0 |   -83.8 | 10-21:+3 10-29:-5 11-04:+9 11-13:+1
+B_X1         |   +28.1  3/1  took  5 on 4 days, 1 winners, sum   -2.2 |   -62.9 | 10-21:+3 10-29:-15 11-04:+13 11-13:+27
+B_X2         |    +2.6  2/2  took  6 on 4 days, 2 winners, sum  -11.0 |   -29.2 | 10-21:+6 10-29:-8 11-04:+8 11-13:-4
+B_X3         |    -4.5  2/2  took  6 on 4 days, 2 winners, sum  -17.0 |    -0.2 | 10-21:+6 10-29:-12 11-04:+7 11-13:-5
+B_X4         |   -26.9  2/2  took  4 on 4 days, 2 winners, sum  -17.8 |    -8.8 | 10-21:+8 10-29:-40 11-13:+5
+C_X0         |    +0.0  0/0  took  0 on 0 days, 0 winners, sum   +0.0 |    -6.9 | 
+C_X1         |    +0.0  0/0  took  0 on 0 days, 0 winners, sum   +0.0 |    -9.0 | 
+C_X2         |    +0.0  0/0  took  0 on 0 days, 0 winners, sum   +0.0 |    -6.9 | 
+C_X3         |    +0.0  0/0  took  0 on 0 days, 0 winners, sum   +0.0 |   +10.4 | 
+C_X4         |    +0.0  0/0  took  0 on 0 days, 0 winners, sum   +0.0 |   -12.0 | 
+D_X0         |   +33.1  3/2  took  7 on 5 days, 2 winners, sum  +11.6 |   -21.3 | 10-21:-20 10-29:+31 11-04:+21 11-11:-1 11-13:+2
+D_X1         |   +26.9  3/2  took  6 on 5 days, 3 winners, sum   +5.6 |  -126.1 | 10-21:-14 10-29:+31 11-04:+21 11-11:-13 11-13:+2
+D_X2         |   -22.9  4/1  took  9 on 5 days, 4 winners, sum   +1.1 |  -103.3 | 10-21:-81 10-29:+24 11-04:+21 11-11:+5 11-13:+7
+D_X3         |   -32.2  4/1  took  9 on 5 days, 4 winners, sum  -16.3 |   -57.2 | 10-21:-85 10-29:+24 11-04:+14 11-11:+10 11-13:+5
+D_X4         |   -26.2  3/1  took  7 on 4 days, 3 winners, sum  -14.6 |   -69.5 | 10-21:-97 10-29:+48 11-04:+19 11-13:+4

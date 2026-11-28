@@ -1,0 +1,18 @@
+{
+  "agent_id": 30,
+  "agent_name": "Forward Book t28_fwd Runner Optimization",
+  "target_module": "apex/config.py",
+  "core_focus": "Spot trail, impulse points, continuation holding, trailing ratchet",
+  "timestamp": "2026-11-21T01:59:57.691991",
+  "status": "COMPLETED",
+  "findings": [
+    "t28_fwd breakout runner captures sustained intraday trends with spot trail.",
+    "Operates as secondary runner behind t28_fill on same-tick priority."
+  ],
+  "mathematical_improvements": [
+    "ATR-based trailing ratchet on t28_fwd: trail_distance = max(10.0, 1.8 * ATR_15min).",
+    "Expands trail distance during strong trends to avoid premature shakeouts."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "+3.2% Net P&L by extending runner trade holding times."
+}

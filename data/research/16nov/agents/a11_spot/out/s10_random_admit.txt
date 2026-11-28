@@ -1,0 +1,20 @@
+real: t12 | rv<1.0                                 sum  +1046.7 noBest  +580.7 up  9 worst  -45.5 | d  +111.2 (noBestDiff   +26.4) b/w 8/5 p 0.476 dSimple  +116.7 | add  89 on 13d W41/L48 sum  +178.1 d+  9 | lost c20  4 ( +61.4) last5  +55.2 BAR
+quiet trades per day: {'10-19': '8/17', '10-21': '10/22', '10-26': '14/22', '10-27': '11/20', '10-29': '8/16', '11-03': '9/14', '11-04': '10/20', '11-06': '14/24', '11-09': '16/27', '11-11': '8/21', '11-12': '11/18', '11-13': '11/19', '11-16': '12/20'}
+         dSum  dSimple  better  add_sum   add_n  add_win  noBestDiff
+count  300.00   300.00  300.00   300.00  300.00   300.00      300.00
+mean    -7.91    49.63    6.55    71.20   94.86     0.39      -92.31
+std    108.33    52.86    1.30    51.25    3.48     0.04       87.91
+min   -284.59   -91.45    3.00   -69.16   83.00     0.30     -330.93
+25%    -87.50    11.48    6.00    32.23   93.00     0.37     -153.66
+50%    -13.10    51.13    7.00    75.87   95.00     0.40      -96.59
+75%     74.91    89.48    7.00   109.10   97.00     0.42      -29.30
+max    256.43   195.00   10.00   200.16  105.00     0.51      127.93
+  dSum       real  +111.20  random mean    -7.91  share of random >= real: 0.160
+  dSimple    real  +116.70  random mean   +49.63  share of random >= real: 0.100
+  add_sum    real  +178.10  random mean   +71.20  share of random >= real: 0.010
+  noBestDiff real   +26.40  random mean   -92.31  share of random >= real: 0.100
+  add_win    real    +0.46  random mean    +0.39  share of random >= real: 0.030
+  better     real    +8.00  random mean    +6.55  share of random >= real: 0.243
+
+cross-check on the live family's own trades (not my aspect; one test):
+veto on ['c20_9y']: blocks 32 of 88 trades (15 losers, 17 winners, sum +257.0 %, on 12 days); kept win rate 0.536 (all 0.534), kept mean 7.51 (all 7.7); shuffle p 0.466

@@ -1,0 +1,75 @@
+
+== found normal  (90 days)  signals/trades (601, 601)  null short 1
+  idea  {'trades': 601, 'per_day': 6.68, 'winners': np.float64(44.3), 'per_trade': np.float64(1.01), 'day_sum': np.float64(731.9), 't': np.float64(2.0)}
+  pool  {'trades': 551, 'per_day': 6.12, 'winners': np.float64(42.8), 'per_trade': np.float64(1.13), 'day_sum': np.float64(716.6), 't': np.float64(2.02)}  pooled_gain 15.3
+  d30   {'trades': 592, 'per_day': 6.58, 'winners': np.float64(44.6), 'per_trade': np.float64(1.07), 'day_sum': np.float64(713.6), 't': np.float64(2.02)}
+  d120  {'trades': 569, 'per_day': 6.32, 'winners': np.float64(43.2), 'per_trade': np.float64(0.81), 'day_sum': np.float64(474.2), 't': np.float64(1.51)}
+  null mean {'trades': 600.8, 'per_trade': -2.76, 'day_sum': -1482.48, 'winners': 27.96} sd {'per_trade': 0.09, 'day_sum': 53.77}
+     seed 11 {'trades': 601, 'per_day': 6.68, 'winners': np.float64(27.5), 'per_trade': np.float64(-2.88), 'day_sum': np.float64(-1556.4), 't': np.float64(-6.85)}
+     seed 23 {'trades': 601, 'per_day': 6.68, 'winners': np.float64(27.8), 'per_trade': np.float64(-2.65), 'day_sum': np.float64(-1423.7), 't': np.float64(-5.69)}
+     seed 37 {'trades': 601, 'per_day': 6.68, 'winners': np.float64(27.5), 'per_trade': np.float64(-2.8), 'day_sum': np.float64(-1518.1), 't': np.float64(-5.5)}
+     seed 41 {'trades': 601, 'per_day': 6.68, 'winners': np.float64(29.0), 'per_trade': np.float64(-2.73), 'day_sum': np.float64(-1463.8), 't': np.float64(-5.88)}
+     seed 53 {'trades': 600, 'per_day': 6.67, 'winners': np.float64(28.0), 'per_trade': np.float64(-2.75), 'day_sum': np.float64(-1450.4), 't': np.float64(-5.78)}
+
+== found expiry  (23 days)  signals/trades (271, 271)  null short 0
+  idea  {'trades': 271, 'per_day': 11.78, 'winners': np.float64(28.8), 'per_trade': np.float64(-0.67), 'day_sum': np.float64(158.7), 't': np.float64(0.31)}
+  pool  {'trades': 262, 'per_day': 11.39, 'winners': np.float64(26.3), 'per_trade': np.float64(-1.39), 'day_sum': np.float64(-19.5), 't': np.float64(-0.04)}  pooled_gain 178.2
+  d30   {'trades': 257, 'per_day': 11.17, 'winners': np.float64(26.8), 'per_trade': np.float64(-0.96), 'day_sum': np.float64(-197.5), 't': np.float64(-0.67)}
+  d120  {'trades': 249, 'per_day': 10.83, 'winners': np.float64(29.3), 'per_trade': np.float64(-1.55), 'day_sum': np.float64(-52.1), 't': np.float64(-0.09)}
+  null mean {'trades': 271.0, 'per_trade': -2.74, 'day_sum': -663.4, 'winners': 23.9} sd {'per_trade': 0.99, 'day_sum': 198.09}
+     seed 11 {'trades': 271, 'per_day': 11.78, 'winners': np.float64(24.7), 'per_trade': np.float64(-2.37), 'day_sum': np.float64(-614.1), 't': np.float64(-2.83)}
+     seed 23 {'trades': 271, 'per_day': 11.78, 'winners': np.float64(23.6), 'per_trade': np.float64(-3.24), 'day_sum': np.float64(-810.4), 't': np.float64(-4.62)}
+     seed 37 {'trades': 271, 'per_day': 11.78, 'winners': np.float64(20.7), 'per_trade': np.float64(-4.21), 'day_sum': np.float64(-922.4), 't': np.float64(-5.75)}
+     seed 41 {'trades': 271, 'per_day': 11.78, 'winners': np.float64(23.6), 'per_trade': np.float64(-1.74), 'day_sum': np.float64(-518.4), 't': np.float64(-2.82)}
+     seed 53 {'trades': 271, 'per_day': 11.78, 'winners': np.float64(26.9), 'per_trade': np.float64(-2.13), 'day_sum': np.float64(-451.7), 't': np.float64(-1.61)}
+
+== judged normal  (90 days)  signals/trades (751, 751)  null short 1
+  idea  {'trades': 751, 'per_day': 8.34, 'winners': np.float64(39.7), 'per_trade': np.float64(0.63), 'day_sum': np.float64(567.7), 't': np.float64(1.43)}
+  pool  {'trades': 697, 'per_day': 7.74, 'winners': np.float64(38.3), 'per_trade': np.float64(0.67), 'day_sum': np.float64(663.1), 't': np.float64(1.45)}  pooled_gain -95.4
+  d30   {'trades': 731, 'per_day': 8.12, 'winners': np.float64(38.6), 'per_trade': np.float64(0.48), 'day_sum': np.float64(366.6), 't': np.float64(0.99)}
+  d120  {'trades': 705, 'per_day': 7.83, 'winners': np.float64(36.7), 'per_trade': np.float64(0.13), 'day_sum': np.float64(124.7), 't': np.float64(0.36)}
+  null mean {'trades': 750.8, 'per_trade': -2.52, 'day_sum': -1752.56, 'winners': 27.08} sd {'per_trade': 0.37, 'day_sum': 222.45}
+     seed 11 {'trades': 751, 'per_day': 8.34, 'winners': np.float64(28.9), 'per_trade': np.float64(-2.24), 'day_sum': np.float64(-1576.6), 't': np.float64(-6.78)}
+     seed 23 {'trades': 750, 'per_day': 8.33, 'winners': np.float64(28.0), 'per_trade': np.float64(-2.11), 'day_sum': np.float64(-1511.5), 't': np.float64(-6.73)}
+     seed 37 {'trades': 751, 'per_day': 8.34, 'winners': np.float64(28.0), 'per_trade': np.float64(-2.52), 'day_sum': np.float64(-1725.2), 't': np.float64(-7.62)}
+     seed 41 {'trades': 751, 'per_day': 8.34, 'winners': np.float64(25.7), 'per_trade': np.float64(-2.69), 'day_sum': np.float64(-1906.3), 't': np.float64(-9.98)}
+     seed 53 {'trades': 751, 'per_day': 8.34, 'winners': np.float64(24.8), 'per_trade': np.float64(-3.04), 'day_sum': np.float64(-2043.2), 't': np.float64(-10.18)}
+
+== judged expiry  (25 days)  signals/trades (488, 488)  null short 0
+  idea  {'trades': 488, 'per_day': 19.52, 'winners': np.float64(34.6), 'per_trade': np.float64(-0.83), 'day_sum': np.float64(-517.5), 't': np.float64(-1.89)}
+  pool  {'trades': 453, 'per_day': 18.12, 'winners': np.float64(32.2), 'per_trade': np.float64(-1.02), 'day_sum': np.float64(-643.2), 't': np.float64(-2.63)}  pooled_gain 125.7
+  d30   {'trades': 476, 'per_day': 19.04, 'winners': np.float64(33.2), 'per_trade': np.float64(-1.76), 'day_sum': np.float64(-800.7), 't': np.float64(-3.12)}
+  d120  {'trades': 445, 'per_day': 17.8, 'winners': np.float64(33.7), 'per_trade': np.float64(-0.81), 'day_sum': np.float64(-472.5), 't': np.float64(-1.8)}
+  null mean {'trades': 488.0, 'per_trade': -3.73, 'day_sum': -1234.52, 'winners': 24.1} sd {'per_trade': 0.77, 'day_sum': 136.87}
+     seed 11 {'trades': 488, 'per_day': 19.52, 'winners': np.float64(22.5), 'per_trade': np.float64(-4.8), 'day_sum': np.float64(-1432.1), 't': np.float64(-8.2)}
+     seed 23 {'trades': 488, 'per_day': 19.52, 'winners': np.float64(24.2), 'per_trade': np.float64(-3.53), 'day_sum': np.float64(-1285.6), 't': np.float64(-6.88)}
+     seed 37 {'trades': 488, 'per_day': 19.52, 'winners': np.float64(24.6), 'per_trade': np.float64(-2.95), 'day_sum': np.float64(-1069.2), 't': np.float64(-5.35)}
+     seed 41 {'trades': 488, 'per_day': 19.52, 'winners': np.float64(25.0), 'per_trade': np.float64(-3.16), 'day_sum': np.float64(-1157.6), 't': np.float64(-5.48)}
+     seed 53 {'trades': 488, 'per_day': 19.52, 'winners': np.float64(24.2), 'per_trade': np.float64(-4.21), 'day_sum': np.float64(-1228.1), 't': np.float64(-5.05)}
+
+== window normal  (14 days)  signals/trades (129, 129)  null short 0
+  idea  {'trades': 129, 'per_day': 9.21, 'winners': np.float64(36.4), 'per_trade': np.float64(0.64), 'day_sum': np.float64(169.5), 't': np.float64(0.61)}
+  pool  {'trades': 118, 'per_day': 8.43, 'winners': np.float64(37.3), 'per_trade': np.float64(1.58), 'day_sum': np.float64(264.8), 't': np.float64(0.95)}  pooled_gain -95.3
+  d30   {'trades': 127, 'per_day': 9.07, 'winners': np.float64(33.1), 'per_trade': np.float64(0.24), 'day_sum': np.float64(102.5), 't': np.float64(0.4)}
+  d120  {'trades': 124, 'per_day': 8.86, 'winners': np.float64(37.1), 'per_trade': np.float64(0.09), 'day_sum': np.float64(13.7), 't': np.float64(0.09)}
+  null mean {'trades': 129.0, 'per_trade': -3.14, 'day_sum': -360.26, 'winners': 24.36} sd {'per_trade': 1.21, 'day_sum': 113.4}
+     seed 11 {'trades': 129, 'per_day': 9.21, 'winners': np.float64(25.6), 'per_trade': np.float64(-1.49), 'day_sum': np.float64(-201.9), 't': np.float64(-1.91)}
+     seed 23 {'trades': 129, 'per_day': 9.21, 'winners': np.float64(24.8), 'per_trade': np.float64(-3.69), 'day_sum': np.float64(-415.1), 't': np.float64(-6.36)}
+     seed 37 {'trades': 129, 'per_day': 9.21, 'winners': np.float64(19.4), 'per_trade': np.float64(-4.69), 'day_sum': np.float64(-500.3), 't': np.float64(-6.96)}
+     seed 41 {'trades': 129, 'per_day': 9.21, 'winners': np.float64(23.3), 'per_trade': np.float64(-3.3), 'day_sum': np.float64(-381.2), 't': np.float64(-4.88)}
+     seed 53 {'trades': 129, 'per_day': 9.21, 'winners': np.float64(28.7), 'per_trade': np.float64(-2.54), 'day_sum': np.float64(-302.8), 't': np.float64(-3.71)}
+
+== window expiry  (4 days)  signals/trades (90, 90)  null short 0
+  idea  {'trades': 90, 'per_day': 22.5, 'winners': np.float64(37.8), 'per_trade': np.float64(-0.1), 'day_sum': np.float64(-78.8), 't': np.float64(-0.65)}
+  pool  {'trades': 84, 'per_day': 21.0, 'winners': np.float64(40.5), 'per_trade': np.float64(2.24), 'day_sum': np.float64(127.1), 't': np.float64(0.62)}  pooled_gain -205.9
+  d30   {'trades': 81, 'per_day': 20.25, 'winners': np.float64(34.6), 'per_trade': np.float64(1.5), 'day_sum': np.float64(24.5), 't': np.float64(0.2)}
+  d120  {'trades': 79, 'per_day': 19.75, 'winners': np.float64(39.2), 'per_trade': np.float64(4.23), 'day_sum': np.float64(363.5), 't': np.float64(1.16)}
+  null mean {'trades': 90.0, 'per_trade': -2.08, 'day_sum': -178.48, 'winners': 28.02} sd {'per_trade': 1.95, 'day_sum': 91.48}
+     seed 11 {'trades': 90, 'per_day': 22.5, 'winners': np.float64(28.9), 'per_trade': np.float64(-2.08), 'day_sum': np.float64(-212.7), 't': np.float64(-3.71)}
+     seed 23 {'trades': 90, 'per_day': 22.5, 'winners': np.float64(27.8), 'per_trade': np.float64(-1.75), 'day_sum': np.float64(-193.7), 't': np.float64(-2.92)}
+     seed 37 {'trades': 90, 'per_day': 22.5, 'winners': np.float64(25.6), 'per_trade': np.float64(-2.85), 'day_sum': np.float64(-166.5), 't': np.float64(-1.07)}
+     seed 41 {'trades': 90, 'per_day': 22.5, 'winners': np.float64(21.1), 'per_trade': np.float64(-4.54), 'day_sum': np.float64(-284.7), 't': np.float64(-7.6)}
+     seed 53 {'trades': 90, 'per_day': 22.5, 'winners': np.float64(36.7), 'per_trade': np.float64(0.83), 'day_sum': np.float64(-34.8), 't': np.float64(-0.27)}
+
+concentration normal: {'total': np.float64(1299.6), 'without_top5': np.float64(893.5), 'share_pct': np.float64(31.2), 'top5': [('2026-01-12', 'calm:hmm_fade10', 121.8), ('2026-01-05', 'champ:pb', 92.1), ('2026-07-15', 'calm:hmm_fade10', 70.3), ('2026-07-17', 'calm:hmm_fade10', 70.3), ('2026-09-03', 'calm:hmm_fade10', 64.7)], 'simple_share': np.float64(38.7)}
+concentration normal+expiry: {'total': np.float64(940.9), 'without_top5': np.float64(348.0), 'share_pct': np.float64(63.0), 'top5': [('2026-01-12', 'calm:hmm_fade10', 121.8), ('2026-03-24', 'champ:', 116.1), ('2026-06-02', 'calm:hmm_fade10', 109.1), ('2026-06-02', 'champ:', 105.3), ('2026-06-30', 'champ:', 94.3)], 'simple_share': np.float64(110.0)}

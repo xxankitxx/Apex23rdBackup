@@ -1,0 +1,28 @@
+{'leader = c20_9y with': 'stall 10 min', 'days': 'normal', 'trades_changed': 9, 'sum': 967.0, 'wo_best': 435.0, 'diff': 31.5, 'better': 4, 'worse': 0, 'p': 0.1247, 'by_day': '10-21:+5 10-29:+14 11-12:+5 11-13:+7'}
+{'leader = c20_9y with': "stall 15 min (= st15's rule)", 'days': 'normal', 'trades_changed': 7, 'sum': 972.5, 'wo_best': 440.5, 'diff': 37.0, 'better': 4, 'worse': 0, 'p': 0.1247, 'by_day': '10-29:+23 11-12:+6 11-13:+8'}
+{'leader = c20_9y with': 'stall 20 min', 'days': 'normal', 'trades_changed': 5, 'sum': 962.0, 'wo_best': 430.0, 'diff': 26.5, 'better': 3, 'worse': 0, 'p': 0.2494, 'by_day': '10-21:+0 10-29:+23 11-13:+3'}
+{'leader = c20_9y with': 'under water at 15 min', 'days': 'normal', 'trades_changed': 3, 'sum': 954.5, 'wo_best': 422.5, 'diff': 19.0, 'better': 2, 'worse': 0, 'p': 0.5006, 'by_day': '10-29:+19'}
+{'leader = c20_9y with': 'no +3% by 5 min', 'days': 'normal', 'trades_changed': 12, 'sum': 950.5, 'wo_best': 418.4, 'diff': 14.9, 'better': 4, 'worse': 2, 'p': 0.4062, 'by_day': '10-21:-2 10-29:+9 11-04:+6 11-06:-8 11-12:+2 11-13:+8'}
+{'leader = c20_9y with': 'take-profit +40%', 'days': 'expiry', 'trades_changed': 14, 'sum': 1006.3, 'wo_best': 487.1, 'diff': 70.8, 'better': 1, 'worse': 2, 'p': 1.0, 'by_day': '10-19:+84 10-27:-13 11-09:-0'}
+{'leader = c20_9y with': 'take-profit +50%', 'days': 'expiry', 'trades_changed': 8, 'sum': 953.0, 'wo_best': 433.4, 'diff': 17.5, 'better': 2, 'worse': 1, 'p': 0.7521, 'by_day': '10-19:+28 10-27:-12 11-09:+2'}
+{'leader = c20_9y with': "take-profit +60% (= tp's rule)", 'days': 'expiry', 'trades_changed': 6, 'sum': 1041.1, 'wo_best': 437.6, 'diff': 105.6, 'better': 3, 'worse': 0, 'p': 0.2524, 'by_day': '10-19:+12 10-27:+72 11-09:+22'}
+{'leader = c20_9y with': 'take-profit +70%', 'days': 'expiry', 'trades_changed': 3, 'sum': 946.4, 'wo_best': 427.3, 'diff': 10.9, 'better': 2, 'worse': 1, 'p': 0.7521, 'by_day': '10-19:+14 10-27:-13 11-09:+10'}
+{'leader = c20_9y with': 'take-profit +80%', 'days': 'expiry', 'trades_changed': 2, 'sum': 959.7, 'wo_best': 419.4, 'diff': 24.1, 'better': 2, 'worse': 0, 'p': 0.5033, 'by_day': '10-27:+8 11-09:+16'}
+{'leader = c20_9y with': 'take-profit +100%', 'days': 'expiry', 'trades_changed': 1, 'sum': 1035.8, 'wo_best': 403.5, 'diff': 100.3, 'better': 1, 'worse': 0, 'p': 1.0, 'by_day': '10-27:+100'}
+{'leader = c20_9y with': 'lock: +8% seen -> sell at entry', 'days': 'all', 'trades_changed': 20, 'sum': 628.7, 'wo_best': 277.1, 'diff': -306.8, 'better': 3, 'worse': 5, 'p': 0.0805, 'by_day': '10-19:-37 10-21:+5 10-26:-66 10-27:-180 11-03:-9 11-04:+2 11-09:-26 11-12:+5'}
+{'leader = c20_9y with': 'hard stop -10%', 'days': 'all', 'trades_changed': 29, 'sum': 891.3, 'wo_best': 322.5, 'diff': -44.2, 'better': 5, 'worse': 3, 'p': 0.709, 'by_day': '10-19:-14 10-21:+2 10-27:+37 10-29:+5 11-03:-4 11-04:+1 11-09:-74 11-13:+4'}
+
+           leader = c20_9y with   days  trades_changed    sum  wo_best   diff  better  worse      p                                                                       by_day
+                   stall 10 min normal               9  967.0    435.0   31.5       4      0 0.1247                                         10-21:+5 10-29:+14 11-12:+5 11-13:+7
+   stall 15 min (= st15's rule) normal               7  972.5    440.5   37.0       4      0 0.1247                                                  10-29:+23 11-12:+6 11-13:+8
+                   stall 20 min normal               5  962.0    430.0   26.5       3      0 0.2494                                                  10-21:+0 10-29:+23 11-13:+3
+          under water at 15 min normal               3  954.5    422.5   19.0       2      0 0.5006                                                                    10-29:+19
+                no +3% by 5 min normal              12  950.5    418.4   14.9       4      2 0.4062                        10-21:-2 10-29:+9 11-04:+6 11-06:-8 11-12:+2 11-13:+8
+               take-profit +40% expiry              14 1006.3    487.1   70.8       1      2 1.0000                                                 10-19:+84 10-27:-13 11-09:-0
+               take-profit +50% expiry               8  953.0    433.4   17.5       2      1 0.7521                                                 10-19:+28 10-27:-12 11-09:+2
+ take-profit +60% (= tp's rule) expiry               6 1041.1    437.6  105.6       3      0 0.2524                                                10-19:+12 10-27:+72 11-09:+22
+               take-profit +70% expiry               3  946.4    427.3   10.9       2      1 0.7521                                                10-19:+14 10-27:-13 11-09:+10
+               take-profit +80% expiry               2  959.7    419.4   24.1       2      0 0.5033                                                           10-27:+8 11-09:+16
+              take-profit +100% expiry               1 1035.8    403.5  100.3       1      0 1.0000                                                                   10-27:+100
+lock: +8% seen -> sell at entry    all              20  628.7    277.1 -306.8       3      5 0.0805 10-19:-37 10-21:+5 10-26:-66 10-27:-180 11-03:-9 11-04:+2 11-09:-26 11-12:+5
+                 hard stop -10%    all              29  891.3    322.5  -44.2       5      3 0.7090   10-19:-14 10-21:+2 10-27:+37 10-29:+5 11-03:-4 11-04:+1 11-09:-74 11-13:+4

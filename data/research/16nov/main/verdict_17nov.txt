@@ -1,0 +1,43 @@
+sealed sessions finished: 6 of 6: ['2026-10-22', '2026-10-23', '2026-10-28', '2026-10-30', '2026-11-02', '2026-11-05']
+
+1. the engine's own accounts, day result %
+day           new pool  main only  old pool  new-old   trades new/main/old   W-L new   W-L old
+2026-10-22       +6.60      -3.83     +7.77    -1.17     6/  4/  3              3-3       2-1
+2026-10-23      +35.07     +25.23    +25.23    +9.84     8/  5/  5              3-5       1-4
+2026-10-28      +29.07     +43.36    +56.23   -27.16     7/  6/  5              3-4       4-1
+2026-10-30      -21.55      -5.56     -5.56   -15.99     6/  3/  3              1-5       0-3
+2026-11-02      +50.40     +41.58    +41.58    +8.82     8/  4/  4              6-2       3-1
+2026-11-05       -9.06      -5.46     -5.90    -3.16     4/  2/  1              1-3       0-1
+
+2. THE BAR (6 sessions): new pool +90.5 against old +119.3, better on 2, worse on 4 -> FAILS
+   fallback, main family alone: +95.3 against +119.3, better on 1, worse on 2 -> FAILS
+   new pool           trades  39, winners  17, losers  22, worst day -21.6, take-overs 2
+   main family alone  trades  24, winners   9, losers  15, worst day -5.6, take-overs 0
+   old pool           trades  21, winners  10, losers  11, worst day -5.9, take-overs 0
+   new pool's trades by source book: {'st15_c20_9y': (19, 8, 134.2), 'lvl_trail_re': (15, 8, -5.1), 'c20_9s': (4, 0, -23.5), 'c20_9v': (1, 1, 9.5)} (trades, winners, sum of trade %)
+
+5. the combined leader against the stall twin (normal days: equal): {'10-22': (-3.83, -3.83), '10-23': (59.94, 59.94), '10-28': (34.84, 34.84), '10-30': (-2.2, -2.2), '11-02': (41.58, 41.58), '11-05': (-5.46, -5.46)}
+
+3. offline twin against the engine's own account (day %):
+   2026-10-22  new: twin   +6.60 engine   +6.60   old: twin   +7.77 engine   +7.77
+   2026-10-23  new: twin  +35.07 engine  +35.07   old: twin  +25.23 engine  +25.23
+   2026-10-28  new: twin  +29.07 engine  +29.07   old: twin  +56.23 engine  +56.23
+   2026-10-30  new: twin  -21.55 engine  -21.55   old: twin   -5.56 engine   -5.56
+   2026-11-02  new: twin  +50.50 engine  +50.40   old: twin  +41.58 engine  +41.58
+   2026-11-05  new: twin   -9.40 engine   -9.06   old: twin   -5.90 engine   -5.90
+
+4. the extra fillers and the guards, by the bar of docs/65 section 2b (offline twin, bench off, against the new pool's twin)
+   filler f1 spot_dc12_t12  rule R-028 : diff   +16.7 [yes], better 1 worse 0 [yes], its trades 12 on 1 days [no], winners 3 losers 9 [no] -> stays a shadow   by day {'11-02': 16.7}
+   filler f2 orbfade        rule R-029 : diff    +0.0 [no], better 0 worse 0 [no], its trades 0 on 0 days [no], winners 0 losers 0 [no] -> stays a shadow   by day {}
+   filler f3 t28_fill       rule R-022 : diff   -15.0 [no], better 3 worse 3 [no], its trades 30 on 6 days [yes], winners 13 losers 17 [no] -> stays a shadow   by day {'10-22': -12.1, '10-23': -6.1, '10-28': 1.8, '10-30': 16.5, '11-02': -45.2, '11-05': 30.0}
+   filler f4 n02_ctl_mr     rule R-030 : diff   +30.9 [yes], better 5 worse 0 [yes], its trades 76 on 5 days [yes], winners 41 losers 35 [yes] -> PASSES   by day {'10-22': 4.0, '10-28': 1.8, '10-30': 1.2, '11-02': 21.4, '11-05': 2.4}
+   filler f5 p02_top1       rule None  : diff    +3.1 [yes], better 2 worse 2 [no], its trades 31 on 4 days [yes], winners 16 losers 15 [yes] -> stays a shadow   by day {'10-28': -1.2, '10-30': 9.5, '11-02': 0.9, '11-05': -6.0}
+   filler f6 n02_relax      rule R-031 : diff   +20.4 [yes], better 5 worse 1 [yes], its trades 12 on 6 days [yes], winners 10 losers 2 [yes] -> PASSES   by day {'10-22': 4.4, '10-23': 4.4, '10-28': 2.1, '10-30': 9.6, '11-02': 2.8, '11-05': -2.9}
+   filler f7 sq_expand      rule None  : diff    +0.0 [no], better 0 worse 0 [no], its trades 0 on 0 days [no], winners 0 losers 0 [no] -> stays a shadow   by day {}
+   filler f8 rev_fbreak     rule None  : diff    +0.0 [no], better 0 worse 0 [no], its trades 0 on 0 days [no], winners 0 losers 0 [no] -> stays a shadow   by day {}
+   guard g1 R-023: diff   -13.1 [no], better 2 worse 1 [yes], refused 4 [no], of them losers 2 [no] -> stays a shadow   sum of the refused trades +26.2 %
+   guard g2 R-024: diff    +0.0 [no], better 0 worse 0 [no], refused 0 [no], of them losers 0 [no] -> stays a shadow   sum of the refused trades +0.0 %
+   guard g3 R-025: diff   -15.3 [no], better 2 worse 1 [yes], refused 7 [yes], of them losers 3 [no] -> stays a shadow   sum of the refused trades +118.5 %
+   guard g4 R-026: diff   -19.8 [no], better 3 worse 2 [no], refused 12 [yes], of them losers 7 [no] -> stays a shadow   sum of the refused trades +31.0 %
+
+   passes: ['conductor_f4', 'conductor_f6']

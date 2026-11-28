@@ -1,0 +1,28 @@
+
+
+
+### normal: all minutes: CE mean -1.31  PE mean -1.21
+  fade20         CE share all 0.48 | er>=.25: CE share 0.46, agree w fade20 1.00 | CE share by hour 9:0.34 10:0.49 11:0.51 12:0.52 13:0.51 14:0.49
+     trades by side: {'CE': {'size': 152, 'mean': 1.74}, 'PE': {'size': 154, 'mean': 0.13}}  days with trades 87
+  ivgap_rel      CE share all 0.50 | er>=.25: CE share 0.48, agree w fade20 0.52 | CE share by hour 9:0.48 10:0.49 11:0.52 12:0.51 13:0.52 14:0.48
+     trades by side: {'CE': {'size': 150, 'mean': 2.51}, 'PE': {'size': 147, 'mean': 1.47}}  days with trades 87
+  ivgap_atm_rel  CE share all 0.51 | er>=.25: CE share 0.48, agree w fade20 0.52 | CE share by hour 9:0.49 10:0.50 11:0.53 12:0.51 13:0.52 14:0.48
+     trades by side: {'CE': {'size': 156, 'mean': 1.78}, 'PE': {'size': 140, 'mean': 1.1}}  days with trades 87
+  skew_rel       CE share all 0.49 | er>=.25: CE share 0.46, agree w fade20 0.42 | CE share by hour 9:0.49 10:0.50 11:0.51 12:0.48 13:0.49 14:0.46
+     trades by side: {'CE': {'size': 146, 'mean': 1.59}, 'PE': {'size': 144, 'mean': 0.3}}  days with trades 87
+  sis_lead       CE share all 0.51 | er>=.25: CE share 0.54, agree w fade20 0.51 | CE share by hour 9:0.51 10:0.51 11:0.50 12:0.50 13:0.51 14:0.51
+     trades by side: {'CE': {'size': 161, 'mean': 0.88}, 'PE': {'size': 141, 'mean': -0.33}}  days with trades 87
+  coin value at the fade20 account's entries: -0.17 (n 306); every-minute avg -1.26
+
+### expiry: all minutes: CE mean -3.03  PE mean -1.50
+  fade20         CE share all 0.52 | er>=.25: CE share 0.56, agree w fade20 1.00 | CE share by hour 9:0.39 10:0.56 11:0.50 12:0.62 13:0.55 14:0.47
+     trades by side: {'CE': {'size': 70, 'mean': -3.86}, 'PE': {'size': 55, 'mean': 1.83}}  days with trades 22
+  ivgap_rel      CE share all 0.47 | er>=.25: CE share 0.47, agree w fade20 0.38 | CE share by hour 9:0.50 10:0.41 11:0.48 12:0.51 13:0.49 14:0.38
+     trades by side: {'CE': {'size': 61, 'mean': -1.52}, 'PE': {'size': 60, 'mean': 2.47}}  days with trades 22
+  ivgap_atm_rel  CE share all 0.48 | er>=.25: CE share 0.50, agree w fade20 0.43 | CE share by hour 9:0.51 10:0.41 11:0.49 12:0.52 13:0.49 14:0.41
+     trades by side: {'CE': {'size': 62, 'mean': -1.19}, 'PE': {'size': 60, 'mean': 3.2}}  days with trades 22
+  skew_rel       CE share all 0.45 | er>=.25: CE share 0.43, agree w fade20 0.35 | CE share by hour 9:0.49 10:0.41 11:0.48 12:0.51 13:0.40 14:0.34
+     trades by side: {'CE': {'size': 51, 'mean': 0.39}, 'PE': {'size': 62, 'mean': -1.18}}  days with trades 22
+  sis_lead       CE share all 0.50 | er>=.25: CE share 0.49, agree w fade20 0.58 | CE share by hour 9:0.46 10:0.49 11:0.50 12:0.53 13:0.51 14:0.55
+     trades by side: {'CE': {'size': 56, 'mean': -2.31}, 'PE': {'size': 66, 'mean': -1.22}}  days with trades 22
+  coin value at the fade20 account's entries: -0.70 (n 125); every-minute avg -2.27

@@ -1,0 +1,239 @@
+{"t": 1793935800.7, "time": "09:00:00", "event": "flat", "why": "flat: data blackout"}
+{"t": 1793935820.7, "time": "09:00:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793935880.7, "time": "09:01:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793935940.7, "time": "09:02:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936000.7, "time": "09:03:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936060.7, "time": "09:04:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936120.7, "time": "09:05:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936180.7, "time": "09:06:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936240.7, "time": "09:07:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936300.7, "time": "09:08:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936360.7, "time": "09:09:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936420.7, "time": "09:10:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936480.7, "time": "09:11:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936540.7, "time": "09:12:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936600.7, "time": "09:13:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936660.7, "time": "09:14:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936700.0, "time": "09:15:00", "event": "flat", "why": "flat: data blackout"}
+{"t": 1793936720.7, "time": "09:15:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936763.0, "time": "09:16:03", "event": "owner", "book": "thr_sis", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24400|PE", "why": "COUNCIL THR sisters BN -21 FIN -9 pts/60s d1"}
+{"t": 1793936764.0, "time": "09:16:04", "event": "entry", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24400|PE", "entry": 198.0, "lots": 7, "why": "COUNCIL THR sisters BN -21 FIN -9 pts/60s d1", "fill_delay_s": 1.0}
+{"t": 1793936816.0, "time": "09:16:56", "event": "exit", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24400|PE", "exit": 178.65, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": -8804.25, "ret_pct": -9.773, "capital": 91195.75}
+{"t": 1793936816.0, "time": "09:16:56", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793936827.0, "time": "09:17:07", "event": "owner", "book": "thr_hw", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24350|CE", "why": "COUNCIL THR heavyweights +54 pts breadth +0.83/60s d1"}
+{"t": 1793936828.0, "time": "09:17:08", "event": "entry", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24350|CE", "entry": 204.8, "lots": 6, "why": "COUNCIL THR heavyweights +54 pts breadth +0.83/60s d1", "fill_delay_s": 1.0}
+{"t": 1793937245.0, "time": "09:24:05", "event": "exit", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24350|CE", "exit": 230.6, "reason": "COUNCIL RAMP_LOCK", "pnl_rs": 10062.0, "ret_pct": 12.598, "capital": 101257.75}
+{"t": 1793937245.0, "time": "09:24:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793937305.0, "time": "09:25:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793937363.0, "time": "09:26:03", "event": "owner", "book": "thr_sis", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24500|PE", "why": "COUNCIL THR sisters BN -10 FIN -14 pts/60s d1"}
+{"t": 1793937364.0, "time": "09:26:04", "event": "entry", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24500|PE", "entry": 211.6, "lots": 7, "why": "COUNCIL THR sisters BN -10 FIN -14 pts/60s d1", "fill_delay_s": 1.0}
+{"t": 1793937432.0, "time": "09:27:12", "event": "occupied", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24400|CE", "by": "thr_sis", "since": "09:26:04"}
+{"t": 1793937451.0, "time": "09:27:31", "event": "exit", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24500|PE", "exit": 190.75, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": -9486.75, "ret_pct": -9.853, "capital": 91771.0}
+{"t": 1793937451.0, "time": "09:27:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793937511.0, "time": "09:28:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793937571.0, "time": "09:29:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793937631.0, "time": "09:30:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793937691.0, "time": "09:31:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793937751.0, "time": "09:32:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793937811.0, "time": "09:33:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793937871.0, "time": "09:34:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793937931.0, "time": "09:35:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793937991.0, "time": "09:36:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793938033.0, "time": "09:37:13", "event": "owner", "book": "thr_sis", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24600|PE", "why": "COUNCIL THR sisters BN -12 FIN -11 pts/60s d1"}
+{"t": 1793938034.0, "time": "09:37:14", "event": "entry", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24600|PE", "entry": 212.55, "lots": 6, "why": "COUNCIL THR sisters BN -12 FIN -11 pts/60s d1", "fill_delay_s": 1.0}
+{"t": 1793938153.0, "time": "09:39:13", "event": "occupied", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24450|CE", "by": "thr_sis", "since": "09:37:14"}
+{"t": 1793938421.0, "time": "09:43:41", "event": "exit", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24600|PE", "exit": 204.55, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": -3120.0, "ret_pct": -3.764, "capital": 88651.0}
+{"t": 1793938421.0, "time": "09:43:41", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793938481.0, "time": "09:44:41", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793938541.0, "time": "09:45:41", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793938601.0, "time": "09:46:41", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793938661.0, "time": "09:47:41", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793938721.0, "time": "09:48:41", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793938774.0, "time": "09:49:34", "event": "owner", "book": "thr_sis", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24650|PE", "why": "COUNCIL THR sisters BN -9 FIN -16 pts/60s d1"}
+{"t": 1793938775.0, "time": "09:49:35", "event": "entry", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "entry": 198.75, "lots": 6, "why": "COUNCIL THR sisters BN -9 FIN -16 pts/60s d1", "fill_delay_s": 1.0}
+{"t": 1793939025.0, "time": "09:53:45", "event": "exit", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "exit": 175.5, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": -9067.5, "ret_pct": -11.698, "capital": 79583.5}
+{"t": 1793939025.0, "time": "09:53:45", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793939085.0, "time": "09:54:45", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793939145.0, "time": "09:55:45", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793939205.0, "time": "09:56:45", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793939265.0, "time": "09:57:45", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793939325.0, "time": "09:58:45", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793939385.0, "time": "09:59:45", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793939410.0, "time": "10:00:10", "event": "owner", "book": "thr_hw", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24550|CE", "why": "COUNCIL THR heavyweights +17 pts breadth +0.62/60s d1"}
+{"t": 1793939411.0, "time": "10:00:11", "event": "entry", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24550|CE", "entry": 204.7, "lots": 5, "why": "COUNCIL THR heavyweights +17 pts breadth +0.62/60s d1", "fill_delay_s": 1.0}
+{"t": 1793939467.0, "time": "10:01:07", "event": "occupied", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24550|CE", "by": "thr_hw", "since": "10:00:11"}
+{"t": 1793941030.0, "time": "10:27:10", "event": "occupied", "book": "c20_9y", "rule": null, "key": "NIFTY|OPT|2026-11-09|24550|CE", "by": "thr_hw", "since": "10:00:11"}
+{"t": 1793941030.0, "time": "10:27:10", "event": "occupied", "book": "c20_9s", "rule": null, "key": "NIFTY|OPT|2026-11-09|24550|CE", "by": "thr_hw", "since": "10:00:11"}
+{"t": 1793941030.0, "time": "10:27:10", "event": "occupied", "book": "c20_9v", "rule": null, "key": "NIFTY|OPT|2026-11-09|24550|CE", "by": "thr_hw", "since": "10:00:11"}
+{"t": 1793941030.0, "time": "10:27:10", "event": "occupied", "book": "c20_9x", "rule": null, "key": "NIFTY|OPT|2026-11-09|24550|CE", "by": "thr_hw", "since": "10:00:11"}
+{"t": 1793941030.0, "time": "10:27:10", "event": "occupied", "book": "c20_9t", "rule": null, "key": "NIFTY|OPT|2026-11-09|24550|CE", "by": "thr_hw", "since": "10:00:11"}
+{"t": 1793941537.0, "time": "10:35:37", "event": "exit", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24550|CE", "exit": 223.25, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": 6028.75, "ret_pct": 9.062, "capital": 85612.25}
+{"t": 1793941537.0, "time": "10:35:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793941597.0, "time": "10:36:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793941657.0, "time": "10:37:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793941717.0, "time": "10:38:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793941777.0, "time": "10:39:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793941837.0, "time": "10:40:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793941851.0, "time": "10:40:51", "event": "owner", "book": "thr_hw", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24700|PE", "why": "COUNCIL THR heavyweights -12 pts breadth -0.52/60s d1"}
+{"t": 1793941852.0, "time": "10:40:52", "event": "entry", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24700|PE", "entry": 207.55, "lots": 6, "why": "COUNCIL THR heavyweights -12 pts breadth -0.52/60s d1", "fill_delay_s": 1.0}
+{"t": 1793942166.0, "time": "10:46:06", "event": "occupied", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24550|CE", "by": "thr_hw", "since": "10:40:52"}
+{"t": 1793942188.0, "time": "10:46:28", "event": "occupied", "book": "c20_9y", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "by": "thr_hw", "since": "10:40:52"}
+{"t": 1793942188.0, "time": "10:46:28", "event": "occupied", "book": "c20_9s", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "by": "thr_hw", "since": "10:40:52"}
+{"t": 1793942188.0, "time": "10:46:28", "event": "occupied", "book": "c20_9v", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "by": "thr_hw", "since": "10:40:52"}
+{"t": 1793942188.0, "time": "10:46:28", "event": "occupied", "book": "c20_9x", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "by": "thr_hw", "since": "10:40:52"}
+{"t": 1793942188.0, "time": "10:46:28", "event": "occupied", "book": "c20_9t", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "by": "thr_hw", "since": "10:40:52"}
+{"t": 1793942310.0, "time": "10:48:30", "event": "exit", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24700|PE", "exit": 207.5, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": -19.5, "ret_pct": -0.024, "capital": 85592.75}
+{"t": 1793942310.0, "time": "10:48:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793942370.0, "time": "10:49:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793942430.0, "time": "10:50:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793942477.0, "time": "10:51:17", "event": "owner", "book": "thr_hw", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24650|PE", "why": "COUNCIL THR heavyweights -10 pts breadth -0.60/60s d1"}
+{"t": 1793942478.0, "time": "10:51:18", "event": "entry", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "entry": 190.7, "lots": 6, "why": "COUNCIL THR heavyweights -10 pts breadth -0.60/60s d1", "fill_delay_s": 1.0}
+{"t": 1793943069.0, "time": "11:01:09", "event": "occupied", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24600|PE", "by": "thr_hw", "since": "10:51:18"}
+{"t": 1793943188.0, "time": "11:03:08", "event": "exit", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "exit": 202.9, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": 4758.0, "ret_pct": 6.397, "capital": 90350.75}
+{"t": 1793943188.0, "time": "11:03:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793943248.0, "time": "11:04:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793943308.0, "time": "11:05:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793943311.0, "time": "11:05:11", "event": "owner", "book": "c20_9t", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24650|PE", "why": "COUNCIL NORM pb v=+18"}
+{"t": 1793943312.0, "time": "11:05:12", "event": "entry", "book": "c20_9t", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "entry": 188.4, "lots": 7, "why": "COUNCIL NORM pb v=+18", "fill_delay_s": 1.0}
+{"t": 1793943354.0, "time": "11:05:54", "event": "occupied", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "by": "c20_9t", "since": "11:05:12"}
+{"t": 1793943691.0, "time": "11:11:31", "event": "occupied", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "by": "c20_9t", "since": "11:05:12"}
+{"t": 1793944420.0, "time": "11:23:40", "event": "exit", "book": "c20_9t", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "exit": 198.65, "reason": "COUNCIL RENT_TRAIL", "pnl_rs": 4663.75, "ret_pct": 5.441, "capital": 95014.5}
+{"t": 1793944420.0, "time": "11:23:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793944480.0, "time": "11:24:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793944540.0, "time": "11:25:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793944600.0, "time": "11:26:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793944660.0, "time": "11:27:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793944720.0, "time": "11:28:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793944780.0, "time": "11:29:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793944840.0, "time": "11:30:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793944900.0, "time": "11:31:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793944960.0, "time": "11:32:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793945020.0, "time": "11:33:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793945080.0, "time": "11:34:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793945140.0, "time": "11:35:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793945200.0, "time": "11:36:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793945260.0, "time": "11:37:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793945320.0, "time": "11:38:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793945380.0, "time": "11:39:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793945440.0, "time": "11:40:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793945500.0, "time": "11:41:40", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793945554.0, "time": "11:42:34", "event": "owner", "book": "thr_hw", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24650|PE", "why": "COUNCIL THR heavyweights -8 pts breadth -0.56/60s d1"}
+{"t": 1793945555.0, "time": "11:42:35", "event": "entry", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "entry": 190.5, "lots": 7, "why": "COUNCIL THR heavyweights -8 pts breadth -0.56/60s d1", "fill_delay_s": 1.0}
+{"t": 1793945822.0, "time": "11:47:02", "event": "occupied", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "by": "thr_hw", "since": "11:42:35"}
+{"t": 1793946394.0, "time": "11:56:34", "event": "exit", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "exit": 182.4, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": -3685.5, "ret_pct": -4.252, "capital": 91329.0}
+{"t": 1793946394.0, "time": "11:56:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793946454.0, "time": "11:57:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793946514.0, "time": "11:58:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793946550.0, "time": "11:59:10", "event": "owner", "book": "thr_sis", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24650|PE", "why": "COUNCIL THR sisters BN -11 FIN -9 pts/60s d1"}
+{"t": 1793946551.0, "time": "11:59:11", "event": "entry", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "entry": 184.3, "lots": 7, "why": "COUNCIL THR sisters BN -11 FIN -9 pts/60s d1", "fill_delay_s": 1.0}
+{"t": 1793946804.0, "time": "12:03:24", "event": "occupied", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "by": "thr_sis", "since": "11:59:11"}
+{"t": 1793947188.0, "time": "12:09:48", "event": "exit", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|PE", "exit": 182.65, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": -750.75, "ret_pct": -0.895, "capital": 90578.25}
+{"t": 1793947188.0, "time": "12:09:48", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793947248.0, "time": "12:10:48", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793947308.0, "time": "12:11:48", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793947368.0, "time": "12:12:48", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793947428.0, "time": "12:13:48", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793947488.0, "time": "12:14:48", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793947505.0, "time": "12:15:05", "event": "owner", "book": "thr_hw", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24650|CE", "why": "COUNCIL THR heavyweights +13 pts breadth +0.64/60s d1"}
+{"t": 1793947506.0, "time": "12:15:06", "event": "entry", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|CE", "entry": 168.8, "lots": 8, "why": "COUNCIL THR heavyweights +13 pts breadth +0.64/60s d1", "fill_delay_s": 1.0}
+{"t": 1793947516.0, "time": "12:15:16", "event": "occupied", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24600|CE", "by": "thr_hw", "since": "12:15:06"}
+{"t": 1793949944.0, "time": "12:55:44", "event": "exit", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|CE", "exit": 162.7, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": -3172.0, "ret_pct": -3.614, "capital": 87406.25}
+{"t": 1793949944.0, "time": "12:55:44", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793950004.0, "time": "12:56:44", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793950064.0, "time": "12:57:44", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793950121.0, "time": "12:58:41", "event": "owner", "book": "thr_hw", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24650|CE", "why": "COUNCIL THR heavyweights +8 pts breadth +0.81/60s d1"}
+{"t": 1793950122.0, "time": "12:58:42", "event": "entry", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|CE", "entry": 167.75, "lots": 8, "why": "COUNCIL THR heavyweights +8 pts breadth +0.81/60s d1", "fill_delay_s": 1.0}
+{"t": 1793950206.0, "time": "13:00:06", "event": "occupied", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|CE", "by": "thr_hw", "since": "12:58:42"}
+{"t": 1793954134.0, "time": "14:05:34", "event": "exit", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24650|CE", "exit": 266.1, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": 51142.0, "ret_pct": 58.629, "capital": 138548.25}
+{"t": 1793954134.0, "time": "14:05:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793954194.0, "time": "14:06:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793954254.0, "time": "14:07:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793954260.0, "time": "14:07:40", "event": "owner", "book": "thr_hw", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-11-09|24800|CE", "why": "COUNCIL THR heavyweights +13 pts breadth +0.58/60s d1"}
+{"t": 1793954261.0, "time": "14:07:41", "event": "entry", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24800|CE", "entry": 174.2, "lots": 12, "why": "COUNCIL THR heavyweights +13 pts breadth +0.58/60s d1", "fill_delay_s": 1.0}
+{"t": 1793954368.0, "time": "14:09:28", "event": "occupied", "book": "c20_9y", "rule": null, "key": "NIFTY|OPT|2026-11-09|24750|CE", "by": "thr_hw", "since": "14:07:41"}
+{"t": 1793954368.0, "time": "14:09:28", "event": "occupied", "book": "c20_9s", "rule": null, "key": "NIFTY|OPT|2026-11-09|24750|CE", "by": "thr_hw", "since": "14:07:41"}
+{"t": 1793954368.0, "time": "14:09:28", "event": "occupied", "book": "c20_9v", "rule": null, "key": "NIFTY|OPT|2026-11-09|24750|CE", "by": "thr_hw", "since": "14:07:41"}
+{"t": 1793954368.0, "time": "14:09:28", "event": "occupied", "book": "c20_9x", "rule": null, "key": "NIFTY|OPT|2026-11-09|24750|CE", "by": "thr_hw", "since": "14:07:41"}
+{"t": 1793954368.0, "time": "14:09:28", "event": "occupied", "book": "c20_9t", "rule": null, "key": "NIFTY|OPT|2026-11-09|24750|CE", "by": "thr_hw", "since": "14:07:41"}
+{"t": 1793954398.0, "time": "14:09:58", "event": "occupied", "book": "thr_sis", "rule": null, "key": "NIFTY|OPT|2026-11-09|24750|CE", "by": "thr_hw", "since": "14:07:41"}
+{"t": 1793958600.0, "time": "15:20:00", "event": "exit", "book": "thr_hw", "rule": null, "key": "NIFTY|OPT|2026-11-09|24800|CE", "exit": 289.15, "reason": "TIME (council forced flat)", "pnl_rs": 89661.0, "ret_pct": 65.987, "capital": 228209.25}
+{"t": 1793958600.0, "time": "15:20:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793958660.0, "time": "15:21:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793958720.0, "time": "15:22:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793958780.0, "time": "15:23:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793958840.0, "time": "15:24:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793958900.0, "time": "15:25:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793958960.0, "time": "15:26:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959020.0, "time": "15:27:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959080.0, "time": "15:28:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959140.0, "time": "15:29:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959200.0, "time": "15:30:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959260.0, "time": "15:31:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959320.0, "time": "15:32:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959380.0, "time": "15:33:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959440.0, "time": "15:34:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959500.0, "time": "15:35:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959560.0, "time": "15:36:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959620.0, "time": "15:37:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959680.0, "time": "15:38:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959740.0, "time": "15:39:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959800.0, "time": "15:40:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959860.0, "time": "15:41:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959920.0, "time": "15:42:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793959980.0, "time": "15:43:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960040.0, "time": "15:44:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960100.0, "time": "15:45:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960160.0, "time": "15:46:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960220.0, "time": "15:47:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960280.0, "time": "15:48:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960340.0, "time": "15:49:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960400.0, "time": "15:50:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960460.0, "time": "15:51:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960520.0, "time": "15:52:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960580.0, "time": "15:53:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960640.0, "time": "15:54:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960700.0, "time": "15:55:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960760.0, "time": "15:56:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960820.0, "time": "15:57:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960880.0, "time": "15:58:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793960940.0, "time": "15:59:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961000.0, "time": "16:00:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961060.0, "time": "16:01:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961120.0, "time": "16:02:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961180.0, "time": "16:03:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961240.0, "time": "16:04:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961300.0, "time": "16:05:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961360.0, "time": "16:06:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961420.0, "time": "16:07:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961480.0, "time": "16:08:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961540.0, "time": "16:09:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961600.0, "time": "16:10:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961660.0, "time": "16:11:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961720.0, "time": "16:12:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961780.0, "time": "16:13:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961840.0, "time": "16:14:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961900.0, "time": "16:15:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793961960.0, "time": "16:16:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962020.0, "time": "16:17:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962080.0, "time": "16:18:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962140.0, "time": "16:19:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962200.0, "time": "16:20:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962260.0, "time": "16:21:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962320.0, "time": "16:22:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962380.0, "time": "16:23:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962440.0, "time": "16:24:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962500.0, "time": "16:25:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962560.0, "time": "16:26:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962620.0, "time": "16:27:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962680.0, "time": "16:28:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962740.0, "time": "16:29:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962800.0, "time": "16:30:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962860.0, "time": "16:31:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962920.0, "time": "16:32:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793962980.0, "time": "16:33:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793963040.0, "time": "16:34:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793963100.0, "time": "16:35:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793963160.0, "time": "16:36:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793963220.0, "time": "16:37:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793963280.0, "time": "16:38:00", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1793963283.3, "time": "16:38:03", "event": "flat", "why": "flat: data blackout"}

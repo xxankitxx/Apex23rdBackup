@@ -1,0 +1,16 @@
+
+
+
+
+
+
+
+found  normal indep-null per_trade mean -1.26 (sd 0.38) day_sum mean -690.7 (sd 185.4)  seeds [np.float64(-651.7), np.float64(-671.4), np.float64(-410.7), np.float64(-853.6), np.float64(-865.9)]
+found  expiry indep-null per_trade mean -0.51 (sd 1.99) day_sum mean 1.1 (sd 719.6)  seeds [np.float64(-578.8), np.float64(199.5), np.float64(1166.4), np.float64(-514.6), np.float64(-267.1)]
+judged normal indep-null per_trade mean -1.03 (sd 0.40) day_sum mean -722.0 (sd 285.4)  seeds [np.float64(-702.0), np.float64(-1209.0), np.float64(-576.7), np.float64(-649.1), np.float64(-473.3)]
+judged expiry indep-null per_trade mean -0.90 (sd 0.86) day_sum mean -374.3 (sd 412.7)  seeds [np.float64(-298.4), np.float64(31.7), np.float64(-873.1), np.float64(-727.6), np.float64(-3.9)]
+window normal indep-null per_trade mean -1.36 (sd 1.10) day_sum mean -149.4 (sd 144.0)  seeds [np.float64(-48.4), np.float64(-302.2), np.float64(-259.0), np.float64(41.7), np.float64(-179.2)]
+window expiry indep-null per_trade mean 0.19 (sd 1.93) day_sum mean -54.8 (sd 88.6)  seeds [np.float64(-23.4), np.float64(-1.2), np.float64(45.9), np.float64(-155.5), np.float64(-140.0)]
+found ALL days idea {'trades': 872, 'per_day': 7.72, 'winners': np.float64(39.4), 'per_trade': np.float64(0.49), 'day_sum': np.float64(890.7), 't': np.float64(1.42)} pool {'trades': 813, 'per_day': 7.19, 'winners': np.float64(37.5), 'per_trade': np.float64(0.32), 'day_sum': np.float64(697.1), 't': np.float64(1.16)} d30 {'trades': 849, 'per_day': 7.51, 'winners': np.float64(39.2), 'per_trade': np.float64(0.45), 'day_sum': np.float64(516.1), 't': np.float64(1.12)}
+judged ALL days idea {'trades': 1239, 'per_day': 10.77, 'winners': np.float64(37.7), 'per_trade': np.float64(0.06), 'day_sum': np.float64(50.2), 't': np.float64(0.1)} pool {'trades': 1150, 'per_day': 10.0, 'winners': np.float64(35.9), 'per_trade': np.float64(0.01), 'day_sum': np.float64(20.0), 't': np.float64(0.04)} d30 {'trades': 1207, 'per_day': 10.5, 'winners': np.float64(36.5), 'per_trade': np.float64(-0.4), 'day_sum': np.float64(-434.1), 't': np.float64(-0.91)}
+window ALL days idea {'trades': 219, 'per_day': 12.17, 'winners': np.float64(37.0), 'per_trade': np.float64(0.34), 'day_sum': np.float64(90.7), 't': np.float64(0.3)} pool {'trades': 202, 'per_day': 11.22, 'winners': np.float64(38.6), 'per_trade': np.float64(1.85), 'day_sum': np.float64(391.9), 't': np.float64(1.18)} d30 {'trades': 208, 'per_day': 11.56, 'winners': np.float64(33.7), 'per_trade': np.float64(0.73), 'day_sum': np.float64(127.1), 't': np.float64(0.46)}

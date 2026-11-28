@@ -1,0 +1,37 @@
+live account:
+sum +935.5 %  (without best day +403.5)  days up 8/13  worst -36.3  trades 103  winners 54  losers 49  win rate 52%  expiry +560.7 normal +374.8
+  10-19 +22  10-21 +48  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+
+=== veto A  w['iv_vs_med'] > 0 ===
+veto on ['c20_9y']: blocks 33 of 88 trades (14 losers, 19 winners, sum +337.2 %, on 7 days); kept win rate 0.509 (all 0.534), kept mean 6.19 (all 7.7); shuffle p 0.908
+veto on ['c20_9y', 'c20_9s', 'c20_9v', 'c20_9x', 'c20_9t']: blocks 203 of 476 trades (95 losers, 108 winners, sum +1225.2 %, on 7 days); kept win rate 0.564 (all 0.55), kept mean 6.06 (all 6.05); shuffle p 0.975
+sum +559.4 %  (without best day +298.5)  days up 7/13  worst -26.7  trades 58  winners 32  losers 26  win rate 55%  expiry +252.8 normal +306.6
+  10-19 +33  10-21 -12  10-26 +261  10-27 +227  10-29 +25  11-03 +0  11-04 -27  11-06 +94  11-09 -7  11-11 +7  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 53, 'c20_9t': 4, 'c20_9v': 1}
+new - old: sum -376.1, mean -28.93 a day, better on 2, worse on 5, same on 6; sign-flip p 0.202
+  10-19 +11  10-21 -60  10-26 +0  10-27 -305  10-29 +0  11-03 +37  11-04 +0  11-06 -6  11-09 -51  11-11 -2  11-12 +0  11-13 +0  11-16 +0
+   normal days: +306.6 against +374.8
+   expiry days: +252.8 against +560.7
+
+=== veto B  w['range15'] < required move (+10 %, 15 min, spread and theta) ===
+veto on ['c20_9y']: blocks 11 of 88 trades (4 losers, 7 winners, sum +27.4 %, on 7 days); kept win rate 0.519 (all 0.534), kept mean 8.44 (all 7.7); shuffle p 0.345
+veto on ['c20_9y', 'c20_9s', 'c20_9v', 'c20_9x', 'c20_9t']: blocks 58 of 476 trades (17 losers, 41 winners, sum +229.6 %, on 9 days); kept win rate 0.529 (all 0.55), kept mean 6.34 (all 6.05); shuffle p 0.537
+sum +792.9 %  (without best day +397.6)  days up 8/13  worst -40.5  trades 92  winners 47  losers 45  win rate 51%  expiry +447.7 normal +345.2
+  10-19 +22  10-21 +50  10-26 +261  10-27 +395  10-29 +11  11-03 -40  11-04 -21  11-06 +81  11-09 +71  11-11 -9  11-12 +10  11-13 -24  11-16 -14
+  owners: {'c20_9y': 75, 'c20_9s': 9, 'c20_9t': 8}
+new - old: sum -142.7, mean -10.97 a day, better on 4, worse on 5, same on 4; sign-flip p 0.454
+  10-19 +0  10-21 +2  10-26 +0  10-27 -137  10-29 -14  11-03 -4  11-04 +6  11-06 -19  11-09 +28  11-11 -18  11-12 +14  11-13 +0  11-16 +0
+   normal days: +345.2 against +374.8
+   expiry days: +447.7 against +560.7
+
+=== veto B' w['range15'] < 0.2 * w['premium'] ===
+veto on ['c20_9y']: blocks 10 of 88 trades (6 losers, 4 winners, sum -2.8 %, on 6 days); kept win rate 0.551 (all 0.534), kept mean 8.72 (all 7.7); shuffle p 0.221
+veto on ['c20_9y', 'c20_9s', 'c20_9v', 'c20_9x', 'c20_9t']: blocks 48 of 476 trades (22 losers, 26 winners, sum +111.2 %, on 6 days); kept win rate 0.551 (all 0.55), kept mean 6.47 (all 6.05); shuffle p 0.154
+sum +919.6 %  (without best day +387.5)  days up 8/13  worst -36.3  trades 94  winners 50  losers 44  win rate 53%  expiry +560.7 normal +358.8
+  10-19 +22  10-21 +50  10-26 +261  10-27 +532  10-29 +24  11-03 -36  11-04 -21  11-06 +81  11-09 +43  11-11 -9  11-12 +10  11-13 -24  11-16 -14
+  owners: {'c20_9y': 77, 'c20_9s': 9, 'c20_9t': 8}
+new - old: sum -16.0, mean -1.23 a day, better on 3, worse on 3, same on 7; sign-flip p 0.719
+  10-19 +0  10-21 +2  10-26 +0  10-27 +0  10-29 -0  11-03 +0  11-04 +6  11-06 -19  11-09 +0  11-11 -18  11-12 +14  11-13 +0  11-16 +0
+   normal days: +358.8 against +374.8
+   expiry days: +560.7 against +560.7

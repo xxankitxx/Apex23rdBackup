@@ -1,0 +1,12 @@
+simulator copy against lab.account: 0.0000
+pairs with at least one flagged moment: 930
+
+OBSERVED: pairs clearing the trade-level bar 4; the whole bar 1
+                                       pair  blk  W   sum     z  acct_diff  better  worse  full_bar
+fut_opp_q REFILLING AND oi_own15>oi_other15    9  3 -41.9 -1.68       89.7       5      1      True
+           oi_net_help5<0 AND basis_chg60<0   13  3 -50.8 -1.65      -13.7       3      3     False
+        cp_vol_tilt60<0.5 AND basis against   14  4 -45.6 -1.76      -94.6       6      4     False
+   fut_buildup_with False AND oi_own_chg5>0   15  5 -51.5 -2.06     -150.5       5      2     False
+
+CHANCE (300 shuffles): trade-level bar mean 8.6 (5..95 % 0..24); whole bar mean 5.4 (5..95 % 0..18); share of shuffles with at least 1 whole-bar pairs: 0.893
+best account gain among whole-bar pairs: observed +89.7; chance median +126.9, 95 % +260.0; share of shuffles with at least as big a gain 0.663   [31s]

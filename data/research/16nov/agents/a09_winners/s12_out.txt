@@ -1,0 +1,59 @@
+== BASELINE: the live account
+sum +935.5 %  (without best day +403.5)  days up 8/13  worst -36.3  trades 103  winners 54  losers 49  win rate 52%  expiry +560.7 normal +374.8
+  10-19 +22  10-21 +48  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+   last five sessions +10.6
+
+== PROPOSAL: pool ['st15_c20_9y', 'tp_c20_9y', 'c20_9y', 'c20_9s', 'c20_9v', 'c20_9x', 'c20_9t'], st15_c20_9y refused when w['expiry_day']
+sum +1099.1 %  (without best day +495.8)  days up 9/13  worst -36.3  trades 104  winners 57  losers 47  win rate 55%  expiry +671.1 normal +428.0
+  10-19 +39  10-21 +53  10-26 +261  10-27 +603  10-29 +48  11-03 -36  11-04 -27  11-06 +100  11-09 +65  11-11 +9  11-12 +2  11-13 -16  11-16 -3
+  owners: {'tp_c20_9y': 55, 'st15_c20_9y': 31, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+new - old: sum +163.6, mean +12.58 a day, better on 8, worse on 0, same on 5; sign-flip p 0.008
+  10-19 +17  10-21 +5  10-26 +0  10-27 +71  10-29 +24  11-03 +0  11-04 +0  11-06 +0  11-09 +22  11-11 +0  11-12 +6  11-13 +8  11-16 +11
+   last five sessions +56.9;  26 Oct +260.9;  27 Oct +603.3
+   account trades that differ from the baseline: 13
+   trades owned by tp_c20_9y: 55 on 4 days;  by st15_c20_9y: 31 on 9 days
+
+== the same pool order WITHOUT the condition (st15 wins every tie, tp never used)
+sum +988.8 %  (without best day +456.7)  days up 9/13  worst -36.3  trades 104  winners 57  losers 47  win rate 55%  expiry +560.7 normal +428.0
+  10-19 +22  10-21 +53  10-26 +261  10-27 +532  10-29 +48  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 +2  11-13 -16  11-16 -3
+  owners: {'st15_c20_9y': 86, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+new - old: sum +53.2, mean +4.09 a day, better on 5, worse on 0, same on 8; sign-flip p 0.060
+  10-19 +0  10-21 +5  10-26 +0  10-27 +0  10-29 +24  11-03 +0  11-04 +0  11-06 +0  11-09 +0  11-11 +0  11-12 +6  11-13 +8  11-16 +11
+   last five sessions +35.0;  26 Oct +260.9;  27 Oct +532.0
+
+== HALF 1: st15_c20_9y first (normal days change), pool ['st15_c20_9y'] + live pool
+sum +988.8 %  (without best day +456.7)  days up 9/13  worst -36.3  trades 104  winners 57  losers 47  win rate 55%  expiry +560.7 normal +428.0
+  10-19 +22  10-21 +53  10-26 +261  10-27 +532  10-29 +48  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 +2  11-13 -16  11-16 -3
+  owners: {'st15_c20_9y': 86, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+new - old: sum +53.2, mean +4.09 a day, better on 5, worse on 0, same on 8; sign-flip p 0.060
+  10-19 +0  10-21 +5  10-26 +0  10-27 +0  10-29 +24  11-03 +0  11-04 +0  11-06 +0  11-09 +0  11-11 +0  11-12 +6  11-13 +8  11-16 +11
+   last five sessions +35.0;  26 Oct +260.9;  27 Oct +532.0
+
+== HALF 2: tp_c20_9y first (expiry days change), pool ['tp_c20_9y'] + live pool
+sum +1045.9 %  (without best day +442.6)  days up 8/13  worst -36.3  trades 103  winners 54  losers 49  win rate 52%  expiry +671.1 normal +374.8
+  10-19 +39  10-21 +48  10-26 +261  10-27 +603  10-29 +25  11-03 -36  11-04 -27  11-06 +100  11-09 +65  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'tp_c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+new - old: sum +110.4, mean +8.49 a day, better on 3, worse on 0, same on 10; sign-flip p 0.252
+  10-19 +17  10-21 +0  10-26 +0  10-27 +71  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +22  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+   last five sessions +32.5;  26 Oct +260.9;  27 Oct +603.3
+
+== sensitivity to the rest of the pool (the same day-type condition)
+   only the two twins          :  +1180.1 against  +1000.3 for the same pool with c20_9y's exits: change +179.8, better 8, worse 1, p 0.009
+   twins + c20_9y + c20_9s     :  +1052.1 against   +888.9 for the same pool with c20_9y's exits: change +163.1, better 8, worse 0, p 0.008
+   twins + pool without c20_9t :  +1050.0 against   +886.8 for the same pool with c20_9y's exits: change +163.1, better 8, worse 0, p 0.008
+
+== information only (NOT proposed): the near-miss of s11 stacked on the proposal: on expiry days c20_9e owns when er_day >= 0.08
+== stack
+sum +1305.7 %  (without best day +618.1)  days up 9/13  worst -26.7  trades 112  winners 68  losers 44  win rate 61%  expiry +877.7 normal +428.0
+  10-19 +46  10-21 +53  10-26 +261  10-27 +688  10-29 +48  11-03 -20  11-04 -27  11-06 +100  11-09 +164  11-11 +9  11-12 +2  11-13 -16  11-16 -3
+  owners: {'c20_9e': 37, 'tp_c20_9y': 32, 'st15_c20_9y': 31, 'c20_9t': 6, 'c20_9s': 5, 'c20_9v': 1}
+new - old: sum +370.2, mean +28.47 a day, better on 9, worse on 0, same on 4; sign-flip p 0.004
+  10-19 +24  10-21 +5  10-26 +0  10-27 +156  10-29 +24  11-03 +17  11-04 +0  11-06 +0  11-09 +121  11-11 +0  11-12 +6  11-13 +8  11-16 +11
+   last five sessions +155.7;  26 Oct +260.9;  27 Oct +687.6
+
+== information only: is the er_day asymmetry there on NORMAL days too? (c20_9t and fx_c20_9y as the quick sibling)
+   c20_9t     owns when normal day AND er_day >= 0.08 : change  -143.8, better 3, worse 4, p 0.297
+   c20_9t     owns when normal day AND er_day < 0.08  : change   -69.4, better 2, worse 3, p 0.373
+   fx_c20_9y  owns when normal day AND er_day >= 0.08 : change  -112.5, better 1, worse 3, p 0.374
+   fx_c20_9y  owns when normal day AND er_day < 0.08  : change   +11.7, better 2, worse 2, p 0.497

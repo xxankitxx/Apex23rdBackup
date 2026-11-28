@@ -1,0 +1,108 @@
+
+=== thr_sis: own book, all 41 trades, 17 winners, sum +185.6; by day {'10-26': 184.0, '11-06': 76.0, '11-16': -74.0}
+                                       cond  taken  win   sum  mean  days  missing                                          per_day
+                            c01 after 09:45     33   14 220.6  6.69     3        0  {'10-26': 162.0, '11-06': 97.0, '11-16': -42.0}
+                            c02 after 10:00     31   13 134.3  4.33     3        0  {'10-26': 64.0, '11-06': 109.0, '11-16': -42.0}
+           c03 hour moved our way (dir60>0)     15    6 135.2  9.02     3       18    {'10-26': 46.0, '11-06': 98.0, '11-16': -9.0}
+                            c04 regime_with     24    9  -7.7 -0.32     3        0   {'10-26': 34.0, '11-06': 14.0, '11-16': -58.0}
+                         c05 vwap_side_with     20   10 176.5  8.83     3        0 {'10-26': 126.0, '11-06': 122.0, '11-16': -73.0}
+                       c06 fut_buildup_with     13    5  35.6  2.74     3        0   {'10-26': 16.0, '11-06': 29.0, '11-16': -11.0}
+                         c07 er_day >= 0.20      5    1 -13.3 -2.67     2        5                   {'10-26': -6.0, '11-06': -9.0}
+                 c08 account idle >= 30 min     33   14 220.6  6.69     3        0  {'10-26': 162.0, '11-06': 97.0, '11-16': -42.0}
+                 c09 account idle >= 60 min     28   12 142.6  5.09     3        0   {'10-26': 70.0, '11-06': 96.0, '11-16': -26.0}
+c10 book not on a losing streak (streak>-2)     29   14 229.8  7.92     3        0  {'10-26': 182.0, '11-06': 84.0, '11-16': -39.0}
+    c11 premium not already up 10% in 5 min     32   13 219.1  6.85     3        3  {'10-26': 162.0, '11-06': 92.0, '11-16': -38.0}
+                             c12 calls only     19   11 235.4 12.39     3        0 {'10-26': 150.0, '11-06': 132.0, '11-16': -47.0}
+          c13 day move our way (day_move>0)     21   10 123.0  5.86     3        0  {'10-26': 72.0, '11-06': 112.0, '11-16': -62.0}
+                            c14 09:45-14:15     30   14 251.0  8.37     3        0  {'10-26': 171.0, '11-06': 97.0, '11-16': -20.0}
+--- account: live pool + thr_sis
+pool + thr_sis (no condition)                  sum   +886.2 diff   -49.3 (w/o best day   -68.8) better 1 worse 2 p 0.50 | acct trades 133 W62 L71 c20 97 | extra 36 (W 14, 3 days, own sum +22)
+        diff by day: 10-26 +20  11-06 -25  11-16 -44
+pool + thr_sis | c01 after 09:45               sum   +874.7 diff   -60.8 (w/o best day   -77.0) better 1 worse 2 p 0.49 | acct trades 125 W59 L66 c20 97 | extra 28 (W 11, 3 days, own sum +57)
+        diff by day: 10-26 -48  11-06 +16  11-16 -29
+pool + thr_sis | c02 after 10:00               sum   +900.1 diff   -35.4 (w/o best day   -77.0) better 1 worse 2 p 0.75 | acct trades 124 W59 L65 c20 97 | extra 27 (W 11, 3 days, own sum +68)
+        diff by day: 10-26 -48  11-06 +42  11-16 -29
+pool + thr_sis | c03 hour moved our way (dir60>0) sum   +971.0 diff   +35.4 (w/o best day    -5.0) better 2 worse 1 p 0.75 | acct trades 113 W56 L57 c20 101 | extra 12 (W 4, 3 days, own sum +54)
+        diff by day: 10-26 +11  11-06 +40  11-16 -16
+pool + thr_sis | c04 regime_with               sum   +866.6 diff   -69.0 (w/o best day  -114.7) better 1 worse 2 p 0.75 | acct trades 121 W59 L62 c20 99 | extra 22 (W 9, 3 days, own sum +12)
+        diff by day: 10-26 -76  11-06 +46  11-16 -39
+pool + thr_sis | c05 vwap_side_with            sum   +973.8 diff   +38.2 (w/o best day   -27.8) better 2 worse 1 p 0.75 | acct trades 117 W59 L58 c20 100 | extra 17 (W 8, 3 days, own sum +25)
+        diff by day: 10-26 +11  11-06 +66  11-16 -39
+pool + thr_sis | c06 fut_buildup_with          sum   +927.5 diff    -8.1 (w/o best day   -63.7) better 1 worse 2 p 1.00 | acct trades 113 W57 L56 c20 101 | extra 12 (W 5, 3 days, own sum +41)
+        diff by day: 10-26 -54  11-06 +56  11-16 -10
+pool + thr_sis | c07 er_day >= 0.20            sum   +870.9 diff   -64.6 (w/o best day   -64.6) better 0 worse 2 p 0.50 | acct trades 106 W53 L53 c20 101 | extra 5 (W 1, 2 days, own sum -13)
+        diff by day: 10-26 -22  11-06 -43
+pool + thr_sis | c08 account idle >= 30 min    sum   +875.7 diff   -59.9 (w/o best day  -136.7) better 1 worse 2 p 0.75 | acct trades 111 W54 L57 c20 101 | extra 10 (W 2, 3 days, own sum -12)
+        diff by day: 10-26 -103  11-06 +77  11-16 -33
+pool + thr_sis | c09 account idle >= 60 min    sum  +1116.8 diff  +181.2 (w/o best day   +75.3) better 3 worse 0 p 0.24 | acct trades 107 W57 L50 c20 103 | extra 4 (W 3, 3 days, own sum +100)
+        diff by day: 10-26 +56  11-06 +106  11-16 +19
+pool + thr_sis | c10 book not on a losing streak (streak>-2) sum   +932.5 diff    -3.0 (w/o best day   -22.5) better 2 worse 1 p 1.00 | acct trades 123 W60 L63 c20 98 | extra 25 (W 11, 3 days, own sum +60)
+        diff by day: 10-26 +20  11-06 +2  11-16 -25
+pool + thr_sis | c11 premium not already up 10% in 5 min sum   +866.9 diff   -68.7 (w/o best day   -72.0) better 1 worse 2 p 0.49 | acct trades 124 W58 L66 c20 97 | extra 27 (W 10, 3 days, own sum +55)
+        diff by day: 10-26 -48  11-06 +3  11-16 -24
+pool + thr_sis | c12 calls only                sum  +1076.0 diff  +140.5 (w/o best day   +42.4) better 2 worse 1 p 0.50 | acct trades 115 W59 L56 c20 99 | extra 16 (W 9, 3 days, own sum +84)
+        diff by day: 10-26 +71  11-06 +98  11-16 -29
+pool + thr_sis | c13 day move our way (day_move>0) sum  +1103.8 diff  +168.3 (w/o best day    +4.0) better 2 worse 1 p 0.50 | acct trades 118 W59 L59 c20 99 | extra 19 (W 9, 3 days, own sum +70)
+        diff by day: 10-26 +164  11-06 +41  11-16 -37
+pool + thr_sis | c14 09:45-14:15               sum   +942.4 diff    +6.9 (w/o best day    -9.3) better 2 worse 1 p 0.75 | acct trades 123 W60 L63 c20 98 | extra 25 (W 11, 3 days, own sum +87)
+        diff by day: 10-26 +5  11-06 +16  11-16 -14
+
+=== thr_hw: own book, all 44 trades, 17 winners, sum +68.1; by day {'10-26': -120.0, '11-06': 177.0, '11-16': 12.0}
+                                       cond  taken  win   sum  mean  days  missing                                          per_day
+                            c01 after 09:45     35   13  55.7  1.59     3        0  {'10-26': -80.0, '11-06': 117.0, '11-16': 17.0}
+                            c02 after 10:00     33   13  75.6  2.29     3        0  {'10-26': -60.0, '11-06': 117.0, '11-16': 17.0}
+           c03 hour moved our way (dir60>0)     15    8 109.1  7.27     3       18  {'10-26': -2.0, '11-06': 123.0, '11-16': -13.0}
+                            c04 regime_with     25    6 -93.3 -3.73     3        0  {'10-26': -107.0, '11-06': -2.0, '11-16': 16.0}
+                         c05 vwap_side_with     22    9  93.8  4.26     3        0 {'10-26': -77.0, '11-06': 190.0, '11-16': -19.0}
+                       c06 fut_buildup_with     14    5   6.9  0.49     3        0  {'10-26': -40.0, '11-06': -11.0, '11-16': 57.0}
+                         c07 er_day >= 0.20      6    2   1.9  0.32     2        6                  {'10-26': -39.0, '11-06': 41.0}
+                 c08 account idle >= 30 min     35   13  55.7  1.59     3        0  {'10-26': -80.0, '11-06': 117.0, '11-16': 17.0}
+                 c09 account idle >= 60 min     30   11  49.8  1.66     3        0 {'10-26': -44.0, '11-06': 108.0, '11-16': -16.0}
+c10 book not on a losing streak (streak>-2)     27   11  77.6  2.87     3        0 {'10-26': -41.0, '11-06': 129.0, '11-16': -10.0}
+    c11 premium not already up 10% in 5 min     35   16 144.3  4.12     3        3  {'10-26': -52.0, '11-06': 168.0, '11-16': 27.0}
+                             c12 calls only     16   10 172.7 10.80     3        0  {'10-26': -12.0, '11-06': 190.0, '11-16': -5.0}
+          c13 day move our way (day_move>0)     19    8  78.8  4.15     3        0 {'10-26': -63.0, '11-06': 162.0, '11-16': -20.0}
+                            c14 09:45-14:15     32   12  68.0  2.13     3        0  {'10-26': -68.0, '11-06': 117.0, '11-16': 17.0}
+--- account: live pool + thr_hw
+pool + thr_hw (no condition)                   sum   +836.4 diff   -99.1 (w/o best day  -338.6) better 1 worse 2 p 0.75 | acct trades 135 W62 L73 c20 96 | extra 39 (W 15, 3 days, own sum +56)
+        diff by day: 10-26 -315  11-06 +240  11-16 -24
+pool + thr_hw | c01 after 09:45                sum   +695.9 diff  -239.7 (w/o best day  -305.5) better 1 worse 2 p 0.75 | acct trades 126 W58 L68 c20 96 | extra 30 (W 11, 3 days, own sum +44)
+        diff by day: 10-26 -290  11-06 +66  11-16 -16
+pool + thr_hw | c02 after 10:00                sum   +780.0 diff  -155.6 (w/o best day  -221.4) better 1 worse 2 p 0.75 | acct trades 125 W59 L66 c20 97 | extra 28 (W 11, 3 days, own sum +64)
+        diff by day: 10-26 -205  11-06 +66  11-16 -16
+pool + thr_hw | c03 hour moved our way (dir60>0) sum   +943.3 diff    +7.7 (w/o best day  -102.3) better 1 worse 2 p 1.00 | acct trades 113 W58 L55 c20 101 | extra 12 (W 6, 3 days, own sum +93)
+        diff by day: 10-26 -89  11-06 +110  11-16 -14
+pool + thr_hw | c04 regime_with                sum   +587.2 diff  -348.3 (w/o best day  -348.3) better 0 worse 3 p 0.24 | acct trades 120 W53 L67 c20 98 | extra 22 (W 4, 3 days, own sum -129)
+        diff by day: 10-26 -312  11-06 -19  11-16 -17
+pool + thr_hw | c05 vwap_side_with             sum   +999.8 diff   +64.3 (w/o best day  -229.9) better 1 worse 2 p 1.00 | acct trades 122 W60 L62 c20 100 | extra 22 (W 9, 3 days, own sum +94)
+        diff by day: 10-26 -208  11-06 +294  11-16 -22
+pool + thr_hw | c06 fut_buildup_with           sum   +783.7 diff  -151.8 (w/o best day  -167.0) better 1 worse 2 p 0.50 | acct trades 112 W55 L57 c20 101 | extra 11 (W 3, 3 days, own sum -29)
+        diff by day: 10-26 -140  11-06 -27  11-16 +15
+pool + thr_hw | c07 er_day >= 0.20             sum   +888.5 diff   -47.1 (w/o best day   -91.4) better 1 worse 1 p 1.00 | acct trades 106 W54 L52 c20 101 | extra 5 (W 2, 2 days, own sum +13)
+        diff by day: 10-26 -91  11-06 +44
+pool + thr_hw | c08 account idle >= 30 min     sum   +813.3 diff  -122.2 (w/o best day  -221.6) better 2 worse 1 p 1.00 | acct trades 110 W56 L54 c20 101 | extra 9 (W 4, 3 days, own sum +35)
+        diff by day: 10-26 -233  11-06 +99  11-16 +11
+pool + thr_hw | c09 account idle >= 60 min     sum  +1130.9 diff  +195.4 (w/o best day   +71.9) better 3 worse 0 p 0.24 | acct trades 108 W58 L50 c20 103 | extra 5 (W 4, 3 days, own sum +83)
+        diff by day: 10-26 +70  11-06 +124  11-16 +2
+pool + thr_hw | c10 book not on a losing streak (streak>-2) sum   +866.6 diff   -68.9 (w/o best day  -179.8) better 1 worse 2 p 0.75 | acct trades 122 W59 L63 c20 99 | extra 23 (W 9, 3 days, own sum +50)
+        diff by day: 10-26 -147  11-06 +111  11-16 -33
+pool + thr_hw | c11 premium not already up 10% in 5 min sum   +859.2 diff   -76.3 (w/o best day  -280.9) better 1 worse 2 p 0.75 | acct trades 127 W62 L65 c20 97 | extra 30 (W 14, 3 days, own sum +128)
+        diff by day: 10-26 -269  11-06 +205  11-16 -12
+pool + thr_hw | c12 calls only                 sum  +1167.8 diff  +232.2 (w/o best day   -62.0) better 1 worse 2 p 1.00 | acct trades 117 W62 L55 c20 101 | extra 16 (W 10, 3 days, own sum +173)
+        diff by day: 10-26 -53  11-06 +294  11-16 -9
+pool + thr_hw | c13 day move our way (day_move>0) sum   +834.6 diff  -100.9 (w/o best day  -282.9) better 1 worse 2 p 0.75 | acct trades 119 W59 L60 c20 100 | extra 19 (W 8, 3 days, own sum +79)
+        diff by day: 10-26 -262  11-06 +182  11-16 -21
+pool + thr_hw | c14 09:45-14:15                sum   +710.4 diff  -225.1 (w/o best day  -290.9) better 1 worse 2 p 0.75 | acct trades 124 W58 L66 c20 97 | extra 27 (W 10, 3 days, own sum +56)
+        diff by day: 10-26 -275  11-06 +66  11-16 -16
+
+--- both thrust books, a few of the above
+pool + thr_sis, thr_hw | c01 after 09:45       sum   +726.2 diff  -209.3 (w/o best day  -262.6) better 1 worse 2 p 0.75 | acct trades 127 W58 L69 c20 95 | extra 32 (W 12, 3 days, own sum +121)
+        diff by day: 10-26 -248  11-06 +53  11-16 -15
+pool + thr_sis, thr_hw | c08 account idle >= 30 min sum   +747.6 diff  -187.9 (w/o best day  -266.8) better 1 worse 2 p 0.75 | acct trades 111 W53 L58 c20 100 | extra 11 (W 2, 3 days, own sum -17)
+        diff by day: 10-26 -233  11-06 +79  11-16 -33
+pool + thr_sis, thr_hw | c09 account idle >= 60 min sum  +1148.1 diff  +212.6 (w/o best day   +89.1) better 3 worse 0 p 0.24 | acct trades 108 W58 L50 c20 103 | extra 5 (W 4, 3 days, own sum +108)
+        diff by day: 10-26 +70  11-06 +124  11-16 +19
+pool + thr_sis, thr_hw | c03 hour moved our way (dir60>0) sum   +818.1 diff  -117.4 (w/o best day  -151.8) better 1 worse 2 p 0.49 | acct trades 118 W56 L62 c20 99 | extra 19 (W 6, 3 days, own sum +49)
+        diff by day: 10-26 -117  11-06 +34  11-16 -35
+pool + thr_sis, thr_hw | c13 day move our way (day_move>0) sum   +731.5 diff  -204.0 (w/o best day  -293.2) better 1 worse 2 p 0.75 | acct trades 127 W59 L68 c20 97 | extra 30 (W 11, 3 days, own sum +73)
+        diff by day: 10-26 -257  11-06 +89  11-16 -36

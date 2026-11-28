@@ -1,0 +1,16 @@
+{
+  "normal_expansion_voice_lead": null,
+  "expiry_expansion_voice_lead": "adv_expand",
+  "infinite_bid_exit": null,
+  "infinite_bid_peak": 100.0,
+  "out_of_bounds_exit": null,
+  "be_floor_at_10pct_peak": [
+    102.0,
+    "BE_LOCK"
+  ],
+  "be_exit_at_102": [
+    "SELL",
+    "BE"
+  ],
+  "infinite_ask_picker": 25000
+}

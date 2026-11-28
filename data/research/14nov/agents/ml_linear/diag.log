@@ -1,0 +1,66 @@
+B1 kept [('er20', 0.83), ('m15sq', -0.74)]
+B2 kept [('gap', -1.56), ('tod', 0.85)]
+B3 kept [('dpos', -0.57), ('from_open', -0.51), ('dhi', 0.84), ('dlo', -0.58), ('vs_ph', -1.22), ('vs_pl', 1.1), ('er20', 0.56), ('dte', 1.01), ('iv', 0.32)]
+B4 kept [('er20', 0.77), ('rng20', 0.14), ('iv', -0.37)]
+IN-SAMPLE ridge q0.08                              {"trades": 332, "per_day": 3.69, "day_sum": 254.0, "t": 0.86, "per_trade": 0.72, "win": 36.1} months [82.7, 210.5, -0.8, 181.1, -87.7, -131.8]
+fade m15 0.5                                       {"trades": 83, "per_day": 0.92, "day_sum": 66.4, "t": 0.4, "per_trade": 0.31, "win": 34.9} months [-22.9, 3.4, -27.0, 9.8, 96.6, 6.4]
+momo m15 0.5                                       {"trades": 70, "per_day": 0.78, "day_sum": 201.1, "t": 1.06, "per_trade": 2.73, "win": 31.4} months [10.3, 105.6, 50.6, 8.9, 5.2, 20.5]
+fade m30 0.6                                       {"trades": 94, "per_day": 1.04, "day_sum": -58.9, "t": -0.42, "per_trade": -0.85, "win": 31.9} months [-36.8, 16.1, -5.4, -12.7, 19.2, -39.4]
+momo m30 0.6                                       {"trades": 80, "per_day": 0.89, "day_sum": 145.0, "t": 0.67, "per_trade": 1.27, "win": 35.0} months [22.5, 100.1, 20.7, -47.1, -75.5, 124.3]
+fade m60 0.7                                       {"trades": 101, "per_day": 1.12, "day_sum": -54.3, "t": -0.43, "per_trade": -0.63, "win": 34.7} months [13.4, -22.3, -22.4, -43.4, 86.8, -66.4]
+momo m60 0.7                                       {"trades": 89, "per_day": 0.99, "day_sum": -21.3, "t": -0.1, "per_trade": -0.62, "win": 30.3} months [-43.3, 108.6, 39.7, -31.3, -148.4, 53.4]
+fade m15 0.35                                      {"trades": 212, "per_day": 2.36, "day_sum": -262.8, "t": -1.44, "per_trade": -1.27, "win": 31.6} months [-61.9, -30.3, 25.0, 27.5, -49.0, -174.1]
+momo m15 0.35                                      {"trades": 197, "per_day": 2.19, "day_sum": -102.8, "t": -0.44, "per_trade": -0.32, "win": 31.0} months [-127.6, 136.6, -81.4, -42.0, -145.7, 157.4]
+fade m30 0.45                                      {"trades": 181, "per_day": 2.01, "day_sum": -205.5, "t": -1.02, "per_trade": -1.4, "win": 29.8} months [38.5, -52.5, -17.6, -83.0, 23.5, -114.5]
+momo m30 0.45                                      {"trades": 159, "per_day": 1.77, "day_sum": 326.4, "t": 1.27, "per_trade": 2.08, "win": 37.1} months [-41.0, 159.7, -8.7, -2.8, 19.1, 200.0]
+C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\lib\_function_base_impl.py:576: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\lib\_function_base_impl.py:3015: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\lib\_function_base_impl.py:2888: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\lib\_function_base_impl.py:2888: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+     feat  05     06  07     08     09  10  B1  B2  B3  B4
+       m1 NaN  0.014 NaN  0.013  0.005 NaN NaN NaN NaN NaN
+       m5 NaN  0.022 NaN  0.017 -0.004 NaN NaN NaN NaN NaN
+      m15 NaN  0.030 NaN  0.008 -0.044 NaN NaN NaN NaN NaN
+      m30 NaN  0.068 NaN  0.009 -0.061 NaN NaN NaN NaN NaN
+      m60 NaN  0.111 NaN -0.008 -0.151 NaN NaN NaN NaN NaN
+     acc5 NaN  0.008 NaN  0.012  0.022 NaN NaN NaN NaN NaN
+    acc15 NaN -0.018 NaN  0.006  0.013 NaN NaN NaN NaN NaN
+     pos5 NaN  0.021 NaN  0.012 -0.004 NaN NaN NaN NaN NaN
+    pos20 NaN  0.028 NaN  0.036 -0.020 NaN NaN NaN NaN NaN
+    pos60 NaN  0.040 NaN  0.016 -0.099 NaN NaN NaN NaN NaN
+     dpos NaN  0.014 NaN -0.129 -0.080 NaN NaN NaN NaN NaN
+from_open NaN  0.011 NaN -0.185  0.045 NaN NaN NaN NaN NaN
+  from_pc NaN  0.028 NaN -0.196  0.037 NaN NaN NaN NaN NaN
+      gap NaN  0.024 NaN -0.106  0.014 NaN NaN NaN NaN NaN
+      dhi NaN  0.027 NaN -0.147 -0.015 NaN NaN NaN NaN NaN
+      dlo NaN  0.057 NaN -0.156 -0.046 NaN NaN NaN NaN NaN
+    vs_ph NaN  0.002 NaN -0.161  0.012 NaN NaN NaN NaN NaN
+    vs_pl NaN  0.021 NaN -0.154  0.006 NaN NaN NaN NaN NaN
+    dev20 NaN  0.033 NaN  0.017 -0.039 NaN NaN NaN NaN NaN
+      er5 NaN  0.014 NaN  0.013  0.046 NaN NaN NaN NaN NaN
+     er20 NaN  0.075 NaN  0.025  0.047 NaN NaN NaN NaN NaN
+     er60 NaN  0.067 NaN  0.008  0.039 NaN NaN NaN NaN NaN
+    rng20 NaN  0.055 NaN -0.002  0.024 NaN NaN NaN NaN NaN
+    rng60 NaN  0.090 NaN -0.000  0.023 NaN NaN NaN NaN NaN
+     drng NaN  0.028 NaN -0.009 -0.030 NaN NaN NaN NaN NaN
+      rv5 NaN  0.018 NaN -0.027 -0.022 NaN NaN NaN NaN NaN
+     rv15 NaN  0.037 NaN -0.024 -0.036 NaN NaN NaN NaN NaN
+     rv60 NaN  0.046 NaN -0.014 -0.050 NaN NaN NaN NaN NaN
+      tod NaN  0.012 NaN -0.071 -0.001 NaN NaN NaN NaN NaN
+      dte NaN  0.065 NaN -0.017  0.057 NaN NaN NaN NaN NaN
+       iv NaN -0.097 NaN -0.038  0.069 NaN NaN NaN NaN NaN
+    m15sq NaN  0.031 NaN -0.002 -0.049 NaN NaN NaN NaN NaN
+    m30sq NaN  0.100 NaN  0.012 -0.067 NaN NaN NaN NaN NaN
+    m60sq NaN  0.185 NaN -0.004 -0.157 NaN NaN NaN NaN NaN
+month   2026-05  2026-06  2026-07  2026-08  2026-09  2026-10
+CE_ret    -2.61    -0.05    -0.90    -0.27    -2.50    -2.98
+PE_ret    -1.72    -1.12    -0.28    -2.79    -1.27     0.58
+blk       B1    B2    B3    B4
+CE_ret -1.28 -0.16 -1.80 -1.97
+PE_ret -2.89 -1.40  0.21 -2.15

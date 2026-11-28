@@ -1,0 +1,60 @@
+{
+  "train": {
+    "n": 66,
+    "hits": 15,
+    "mean_prediction": 0.22741234807331698,
+    "brier": 0.16635409527600442,
+    "constant_prior_brier": 0.17568417741428125,
+    "book_prior_brier": 0.1755664869142301
+  },
+  "temporal_test": {
+    "n": 18,
+    "hits": 3,
+    "mean_prediction": 0.24838925007324686,
+    "brier": 0.15143251363045804,
+    "constant_prior_brier": 0.143598615916955,
+    "book_prior_brier": 0.14252938203987153
+  },
+  "prior": 0.23529411764705882,
+  "groups": {
+    "runner20": {
+      "n": 18,
+      "feature_medians": {
+        "required20_over_range15": 1.1237008179210186,
+        "iv_drain_over_premium": 0.0005876847290640395,
+        "breadth60": 0.354,
+        "premium_response": 1.035,
+        "vwap_aligned": 1.57,
+        "efficiency_hour": 0.1476,
+        "is_orb": 0.0
+      },
+      "note": "Descriptive, overlapping runner/loss groups possible; missing values training-median imputed"
+    },
+    "loss": {
+      "n": 28,
+      "feature_medians": {
+        "required20_over_range15": 1.1237008179210186,
+        "iv_drain_over_premium": 0.0005876847290640395,
+        "breadth60": 0.354,
+        "premium_response": 1.035,
+        "vwap_aligned": 1.57,
+        "efficiency_hour": 0.1476,
+        "is_orb": 0.0
+      },
+      "note": "Descriptive, overlapping runner/loss groups possible; missing values training-median imputed"
+    },
+    "small_winner": {
+      "n": 18,
+      "feature_medians": {
+        "required20_over_range15": 1.1237008179210186,
+        "iv_drain_over_premium": 0.0005876847290640395,
+        "breadth60": 0.354,
+        "premium_response": 1.035,
+        "vwap_aligned": 1.57,
+        "efficiency_hour": 0.1476,
+        "is_orb": 0.0
+      },
+      "note": "Descriptive, overlapping runner/loss groups possible; missing values training-median imputed"
+    }
+  }
+}

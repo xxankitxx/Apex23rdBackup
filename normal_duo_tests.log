@@ -1,0 +1,18 @@
+......F
+================================== FAILURES ===================================
+___________ test_shadow_does_not_backfill_history_or_replace_owner ____________
+
+    def test_shadow_does_not_backfill_history_or_replace_owner():
+        assert cond.shadow_members('normal_duo',[],['t28_fwd','t28_fill'],'2026-11-20','conductor_nd') == []
+        assert config.VARIANTS['conductor_nd']['twin']
+>       assert config.CHAMPION_OWNER[0] == 'conductor'
+E       AssertionError: assert 'c20_9x' == 'conductor'
+E         
+E         - conductor
+E         + c20_9x
+
+tests\test_normal_duo.py:55: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_normal_duo.py::test_shadow_does_not_backfill_history_or_replace_owner
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 6 passed in 3.55s

@@ -1,0 +1,1752 @@
+[
+  {
+    "path": "docs\\00_CONTEXT_PACK.md",
+    "sha256": "20c42f9510294a08a32e8ae5f27562b57119190e7135f46824d7e1c291645b28",
+    "lines": 237,
+    "task_markers": [
+      {
+        "line": 102,
+        "text": "- **MYTHOS** (`mythos/`, Jun–Oct 2026, still running daily as of 16 Oct): FastAPI/WebSocket dashboard, 1 Hz analytics thread + 4 Hz exit thread, SQLite flight recorder, virtual clock + tape replay, ~12 decision modules (most shadowed), a paper trader with full-capital sizing and intraday compounding.",
+        "context": "- **HAWK** (`run7/`, Apr–Jun 2026): Rich-console dashboard, \"brain\" subprocess, lock-free feed. \"All-in, no partials, capital compounds on every trade\" (on paper).\n- **MYTHOS** (`mythos/`, Jun–Oct 2026, still running daily as of 16 Oct): FastAPI/WebSocket dashboard, 1 Hz analytics thread + 4 Hz exit thread, SQLite flight recorder, virtual clock + tape replay, ~12 decision modules (most shadowed), a paper trader with full-capital sizing and intraday compounding.\n- **No order-placement code exists in either**: no `place_order`, `get_order_detail`, `get_portfolio_positions`, `square_off`, `cancel_order`, `get_margin`. The execution layer for ApexOptions is greenfield.\n"
+      },
+      {
+        "line": 211,
+        "text": "## 6. OPEN QUESTIONS FOR THE OWNER (he will answer later; state assumptions and proceed)",
+        "context": "\n## 6. OPEN QUESTIONS FOR THE OWNER (he will answer later; state assumptions and proceed)\n1. What fixed the 16 Oct WebSocket outage (certificate installed where? env var? SDK upgrade?)\n2. Exact `breeze-connect` version installed; ICICI account has API order placement for F&O enabled; brokerage plan; whether a static IP must be registered for API orders."
+      }
+    ]
+  },
+  {
+    "path": "docs\\01_MASTER_DESIGN.md",
+    "sha256": "83c53acfbe570e916187b4fd9102b5ea8f5da2a0776f51f94f1234224434e17d",
+    "lines": 357,
+    "task_markers": [
+      {
+        "line": 75,
+        "text": "- **The 16 Oct WebSocket outage was not fixed by the saved `cert.pem`** (UTF-16, leaf-only, referenced by nothing) [FACT]; the likely mechanism is Windows caching the missing intermediate certificate when it was viewed [HYPOTHESIS, strong]. → explicit, diagnosable trust (D-025).",
+        "context": "- **NFO depth carries order counts per level; depth and quotes are separate messages, never atomic; `ltq` under-counts (use `ttq` differences); `CHNGOI` is null on NFO; broker feeds are snapshots at ~1–4/s** [FACT / FACT-by-analogy, G3 §3].\n- **The 16 Oct WebSocket outage was not fixed by the saved `cert.pem`** (UTF-16, leaf-only, referenced by nothing) [FACT]; the likely mechanism is Windows caching the missing intermediate certificate when it was viewed [HYPOTHESIS, strong]. → explicit, diagnosable trust (D-025).\n- **This week's weekly expiry is Monday 19 Oct** (Tuesday 20 Oct is Dussehra) [FACT, NSE holiday list].\n- **Theta on a 6-day ATM Nifty weekly is ~0.03 pt per trading minute; one vol point is ~12 premium points** [ANALYSIS, Black-76 at Nifty 23,000]. → a buyer's five-minute enemy is IV and spread, not theta (D-019)."
+      },
+      {
+        "line": 218,
+        "text": "### 6.4 Exit geometry (pending your answer, OQ-5)",
+        "context": "\n### 6.4 Exit geometry (pending your answer, OQ-5)\nStructural stop in spot terms, converted to premium via delta, capped in % of capital · take-zone 0.6–0.7 × projected move · trail on the *futures path* (IV flicker and spread bounce cannot stop you out — only the underlying can) from +1R · evidence-only early exits. **No +3 floor, no breakeven ratchet, no 4-minute kill, no clock-only exit** — those turned MYTHOS's correct entries into +0 to +4 exits (132 ramp-floor exits at +3.8; 163 time-kills).\n"
+      }
+    ]
+  },
+  {
+    "path": "docs\\02_DECISION_LOG.md",
+    "sha256": "30e318b2ed4ed12ad5dfda81c693c23f4ca3f175e1bca3891ece897864cd1561",
+    "lines": 237,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\03_OPEN_QUESTIONS.md",
+    "sha256": "c557dda6f59cb3f0b607fa029320aca4ed83e856db8d74aa261888e948331aeb",
+    "lines": 45,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\04_EXTERNAL_REVIEWS.md",
+    "sha256": "81f684abd2863430ea6ac65515072a04533d65b67c2468519d782b174ad45928",
+    "lines": 150,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\05_STRENGTHENING.md",
+    "sha256": "b40c8c2bd0a1d1eef1e02c42c67d16a576e0c6e8b82d643f65998fdef60ac201",
+    "lines": 152,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\06_AUDIT.md",
+    "sha256": "f0f31c763e4eca1980049d7e4e0a46dd4bf83547faca04079fdc6ef870f40b06",
+    "lines": 95,
+    "task_markers": [
+      {
+        "line": 90,
+        "text": "## 5. Residual limitations (known, not fixed tonight)",
+        "context": "\n## 5. Residual limitations (known, not fixed tonight)\n\n- The guard watches the **futures** quote only. A partial outage in which the futures tick but the heavyweights freeze is not detected; the basket would read \"no move\" (synchrony 0), which fails the trigger safely, but a basket that freezes *then* jumps while the futures were live is not covered. Breeze delivers all subscriptions on one socket, so a partial freeze is unlikely; a per-stock staleness gate in the synchrony calculation is the next step if the live tick ages show otherwise."
+      }
+    ]
+  },
+  {
+    "path": "docs\\07_COUNCIL_REPORT.md",
+    "sha256": "81e89cd6e5f4ba250649669adf7b8fedb8343bddd48a886c5fd4d0ceee59adad",
+    "lines": 1005,
+    "task_markers": [
+      {
+        "line": 384,
+        "text": "**C-53 · D-020's IV band and sticky-IV attribution are not built, and exits record no Greeks.** grep finds no `vanna`, `charm` or attribution code. `close_trade` (`paper.py:416-430`) stores no `iv_out`, `delta_out` or exit DTE. *Found by* 02, 18. *Verified:* A-read and grep.",
+        "context": "\n**C-53 · D-020's IV band and sticky-IV attribution are not built, and exits record no Greeks.** grep finds no `vanna`, `charm` or attribution code. `close_trade` (`paper.py:416-430`) stores no `iv_out`, `delta_out` or exit DTE. *Found by* 02, 18. *Verified:* A-read and grep.\n\n**C-54 · Regime percentiles ignore time of day, so COMPRESSION is over-labelled in mid-morning.** `regime.py:49, 116`. On a U-shaped volatility profile, COMPRESSION covers 38 % of 10:15–11:15, against 14 % on a flat one. *Found by* 11. *Verified:* M-probe (11)."
+      },
+      {
+        "line": 708,
+        "text": "### 6.2 Work packages",
+        "context": "\n### 6.2 Work packages\n\n#### WP-1 · Feed and tick tape: crash-safe recording and feed hardening"
+      }
+    ]
+  },
+  {
+    "path": "docs\\08_COUNCIL_19OCT.md",
+    "sha256": "f9360d3d8bb180f326b31f6f6cbc0c9f70ea88134a38fbf2e74ed04990fac00c",
+    "lines": 272,
+    "task_markers": [
+      {
+        "line": 185,
+        "text": "| **D-105** `38231c2` `engine_main.py:971-994`, `feed_replay.py:121-192` | m25 F1, F2, F6: lock-step on a 0.1-s virtual grid. | The feed publishes boundaries and waits for the engine's ack. The engine steps once per boundary. Falls back to free-running after 30 s with no ack, and logs it. | **Correct.** It also fixes the clock standing still between records (F6) and the virtual-time ENGINE_PAUSE false alarms (F2). Still OPEN: the code hash in tape meta (F4; `_git_short()` returns None on the owner's PC), `replace_retry` in `install_registry` (F7), and learning from a partial replay day (F8). |",
+        "context": "| **Diagnostics class split + verdict text** `9a9dde9` `diagnostics.py:56`, `app.js humanReason` | m21 F1/F5, m28 F4/F5 | \"episode born in gap\" is a separate class; both DATA GAP texts are mapped. | **Correct.** Still missing: run-summary lines with max S, σ15 and the L threshold on the tape (m21 F5); z printed with 2 decimals (m21 F5.4, m03 F5). |\n| **D-105** `38231c2` `engine_main.py:971-994`, `feed_replay.py:121-192` | m25 F1, F2, F6: lock-step on a 0.1-s virtual grid. | The feed publishes boundaries and waits for the engine's ack. The engine steps once per boundary. Falls back to free-running after 30 s with no ack, and logs it. | **Correct.** It also fixes the clock standing still between records (F6) and the virtual-time ENGINE_PAUSE false alarms (F2). Still OPEN: the code hash in tape meta (F4; `_git_short()` returns None on the owner's PC), `replace_retry` in `install_registry` (F7), and learning from a partial replay day (F8). |\n| **D-106** `f84b94a` `feed_breeze.py:184-207, 468-469` | m17 F1, m20 F2: no thread per message; a lag meter; move recording off the hot path; unsubscribe. | engineio MESSAGE packets are dispatched synchronously in the read loop. | **Plausible, unverified.** The cause of the lag is a HYPOTHESIS. m20 measured total feed CPU at < 2 % of a core, and Breeze-side conflation is not ruled out. A handler that ever blocks (lock, recorder queue, antivirus) now stalls the socket read and the ping/pong. Proof needs a per-second lag meter **recorded on the tape** (E1, E2). The decision log marks it \"FIXED (verify live)\", which is the honest status. |\n| **random_entry deferral** `f84b94a` `paper.py:269-277` | m15 F3 | A missed slot fires at the next allowed moment. When several are pending, only the latest fires and the rest are recorded as skipped. | **Correct.** Note: after a mid-day restart, every past unfired slot is \"due\" at once, so the latest fires immediately and the others are skipped. That is acceptable, but it puts a control entry right after every restart. |"
+      },
+      {
+        "line": 193,
+        "text": "## 7. Still open",
+        "context": "\n## 7. Still open\n\n### Engineering (no owner decision needed; none of these touch m\\*, s\\*, L\\*, d\\* or the IV cap)"
+      }
+    ]
+  },
+  {
+    "path": "docs\\09_PLAN_AFTER_19OCT.md",
+    "sha256": "540c8c0de0cc8b6edeec35feeb752f08a7dacb409de7498799789b3cd3ba1f35",
+    "lines": 64,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\10_COUNCIL4_19OCT.md",
+    "sha256": "1b37b0b53b2c3a88d73c679680725c67238d2f2bf9aa114931eade9fc44d46a7",
+    "lines": 288,
+    "task_markers": [
+      {
+        "line": 69,
+        "text": "| 12 | **`fade_switch`** (impulse ≥ 10; follow if the 15-min range ≥ 60, else fade; bracket 12/12/180 s) | m14, m30 | 55/33 ₹2,13,886; AM ₹1,53,898; PM ₹1,39,702. From 09:35 ₹2,21k; nulls at the 99th percentile. Breaks at impulse floor 8 (₹93k FULL, ₹57k AM) and at 1 pt slippage per side (₹90k). Thin edge per trade on 55 trades. Needs a new bracket exit, and the regime gate must be off for it | FRAGILE | Proposed as a shadow book. Not implemented |",
+        "context": "| 11 | **Realised-vs-implied volatility gate (G-RV)** (enter only if σ15 raw ≥ VIX-implied) | m08 | ₹91,414 → ₹1,63,245; flat over k 0.7–1.2 and half-life 16–24 min; PM 0 trades. Today it is identical to \"no entries after ~10:45\". From 09:40 the gated system ends at ₹91,804 | ROBUST as a loss-avoider; FRAGILE as profit | Proposed: log `rv_iv` for ~10 days first, gate later |\n| 12 | **`fade_switch`** (impulse ≥ 10; follow if the 15-min range ≥ 60, else fade; bracket 12/12/180 s) | m14, m30 | 55/33 ₹2,13,886; AM ₹1,53,898; PM ₹1,39,702. From 09:35 ₹2,21k; nulls at the 99th percentile. Breaks at impulse floor 8 (₹93k FULL, ₹57k AM) and at 1 pt slippage per side (₹90k). Thin edge per trade on 55 trades. Needs a new bracket exit, and the regime gate must be off for it | FRAGILE | Proposed as a shadow book. Not implemented |\n| 13 | **Impulse floor / size** | m03, m14, m20, m29, m30 | Impulses < 10–12 pts: 0 % of 405 follow configurations profitable in the PM. Floor 20: ₹1,22,669, but that is 1 trade (+₹47,645); the 90th percentile of random entries is ₹1,23,241. Lowering the floor to 10–12 brings PM losers back under every gate | ROBUST as damage control (keep ≥ 15); raising it is not needed | D-109 (15 pts) implemented. Do not lower it |\n| 14 | **Exits, holds, targets** | m01, m10, m23, m24, m25, m30 | Race test: the hit ratio barely moves for X = 6…30 pts. 74 exits × 3 entry sets: none profitable in both halves on the champion's entries. d25 + 20-min time stop ₹3,03,002 [m10] collapses to ₹1,30k from 09:35, and the 24-min neighbour loses [m30]. Bank exit (20 → 0 over 120 s) beats live in 8 of 8 cells but also rescues 26 of 30 random-entry books, so it measures the day. fix20 beats fix12 in 5 of 6 pairings, a weak tilt | REJECTED as a profit source; time stop REJECTED; fix20 and bank are weak tilts | No change to the champion's d* = 12. Shadow `d_star = 20` with no time stop proposed (m01, m30). Bank as an observer, proposed (m24) |"
+      }
+    ]
+  },
+  {
+    "path": "docs\\11_COMMENTARY.md",
+    "sha256": "25e73708f191c33f4852e939e708871aa7b7cd005a6db718201052e9631e7324",
+    "lines": 1979,
+    "task_markers": [
+      {
+        "line": 478,
+        "text": "#### `time.opening_burst`",
+        "context": "\n#### `time.opening_burst`\n- **tone / prio / kind:** caution / 55 / time · **fires:** once per trade, from 16 s into the trade\n- **when:** `time_in` < 09:40:00"
+      },
+      {
+        "line": 576,
+        "text": "#### `room.open_road`",
+        "context": "\n#### `room.open_road`\n- **tone / prio / kind:** confidence / 40 / structure · **fires:** once per trade, from 20 s into the trade\n- **when:** `room_in` ≥ 100 pts"
+      },
+      {
+        "line": 1908,
+        "text": "- The day is {day_pnl} realised; this trade is {pnl_rs}. Do not ask it to repair the day — ask it to follow the rule.",
+        "context": "*evidence:* realised_rs < 0 with an open gain.\n- The day is {day_pnl} realised; this trade is {pnl_rs}. Do not ask it to repair the day — ask it to follow the rule.\n- Down on the day ({day_pnl}), up on the trade ({pnl_rs}). The trail does not know either number.\n- {pnl_rs} open against {day_pnl} booked. Staying in to \"get back to flat\" is the feeling the rule exists to replace."
+      }
+    ]
+  },
+  {
+    "path": "docs\\12_COUNCIL6_21OCT.md",
+    "sha256": "867cc41987fe611fa79816a79b47efb716662e254e4c9ff860dc627662330ebf",
+    "lines": 24,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\13_FABLE_DIAGNOSIS_21OCT.md",
+    "sha256": "f8af7f555d644cdd25759fc3dd0490dffe21b606f2ee098f0e75399a5e799006",
+    "lines": 131,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\14_COUNCIL7_21OCT.md",
+    "sha256": "d63529dfefcbf122a2d281081c63ad4d3f3cf13cb890a690b8817e8d349e63cc",
+    "lines": 41,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\15_COUNCIL8_DATA.md",
+    "sha256": "d581eda313af24cd1b4d3d3ed23fa2d5a3a1d204883ee572a9535c8e2fda8b30",
+    "lines": 37,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\16_REVIEWS_21OCT.md",
+    "sha256": "a79fd461f30f69b2498e304c396ff70342978f63519b7690adb6fe904d2b8aea",
+    "lines": 35,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\17_COUNCIL9_22OCT.md",
+    "sha256": "00b57251f1a5070d31aabcc20abe4361196c8c79753324ea488819866b65b9dd",
+    "lines": 56,
+    "task_markers": [
+      {
+        "line": 56,
+        "text": "to prove it on days they were not built on.",
+        "context": "the end of the trend is known (22 Oct 11:33 CE). The shadow books are where a range-day profit could come from; they have\nto prove it on days they were not built on."
+      }
+    ]
+  },
+  {
+    "path": "docs\\18_BUYER_EDGE.md",
+    "sha256": "9f67299297c045d12f5088531032a8d008a1f55b018e58b5e571a33cfd301006",
+    "lines": 191,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\19_C20_8X_STRATEGY_SPEC.md",
+    "sha256": "8e14a375c292708c505541995da07d37c39c921793aff6c937070f06f3e71508",
+    "lines": 531,
+    "task_markers": [
+      {
+        "line": 17,
+        "text": "## 1. The owner's fixed rules (not open to change)",
+        "context": "\n## 1. The owner's fixed rules (not open to change)\n\n| Rule | Meaning in the code |"
+      },
+      {
+        "line": 53,
+        "text": "### 3.1 Included (decided by the autopsy team's factorial, pending the engine replay)",
+        "context": "\n### 3.1 Included (decided by the autopsy team's factorial, pending the engine replay)\n\n| # | Change | Applies | Source | Why it was kept |"
+      },
+      {
+        "line": 466,
+        "text": "## 19. Known weaknesses and open questions for reviewers",
+        "context": "\n## 19. Known weaknesses and open questions for reviewers\n\n### 19.1 Small sample, especially expiry days"
+      }
+    ]
+  },
+  {
+    "path": "docs\\20_C20_9X_STRATEGY_SPEC.md",
+    "sha256": "5fa082384bbd412ab717eb14c1949d828461ddea25cc68d1b8d0ceb758edad40",
+    "lines": 270,
+    "task_markers": [
+      {
+        "line": 243,
+        "text": "## 11. Known weaknesses and open questions",
+        "context": "\n## 11. Known weaknesses and open questions\n\n1. **Concentration.** 73 % of the gain is on the two expiry days; 27 Oct alone is +1.70 L. Two of the five improvements"
+      }
+    ]
+  },
+  {
+    "path": "docs\\21_LIVE_VS_TAPE_3NOV.md",
+    "sha256": "306d1780e32940178d234b03de007d2f88e8b6fe2984be0b8407a2d7e90f6dd5",
+    "lines": 143,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\22_STUCK_TRADES_PANEL_3NOV.md",
+    "sha256": "d9d800de81cd63a61e6edd37e89f4e78a5e51d45152b93c24fd5c7f46166f25e",
+    "lines": 52,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\23_TWENTY_MEMBER_PANEL_4NOV.md",
+    "sha256": "2b103f4cdb67385112ad694bd26a26d969987bbbbc93bc81caec518398474c99",
+    "lines": 86,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\24_REVIEWS_QUANT_LAYER_5NOV.md",
+    "sha256": "e0e0537711834460448cf309a4f734288050703a5fd6e30f25049a033ee0179c",
+    "lines": 101,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\25_REVIEW_RESPONSE_6NOV.md",
+    "sha256": "5a532f0e9ac405ef8606f547e51cbc6368eb1fd4cd428fd6e6bafdec7f2af94d",
+    "lines": 406,
+    "task_markers": [
+      {
+        "line": 16,
+        "text": "* **NOT BUILT** — no code exists. The reason is given; where the reason is \"omitted\", the item should have been",
+        "context": "  but never tested as a trading rule. These are open gaps, not verdicts.\n* **NOT BUILT** — no code exists. The reason is given; where the reason is \"omitted\", the item should have been\n  done and was not.\n* **EXCLUDED** — left out on the owner's instruction."
+      },
+      {
+        "line": 53,
+        "text": "fusion, conformal calibration) was **not built** — see §B-4. That is the largest open item.",
+        "context": "five minutes. The *trained* version the reviews also describe (meta-labelling, a fitted survival model, Bayesian\nfusion, conformal calibration) was **not built** — see §B-4. That is the largest open item.\n\n---"
+      },
+      {
+        "line": 64,
+        "text": "| 0.2 | Change the central question to \"which option has the highest probability of an immediate premium gain before an adverse move\" | **REJECTED** (analytic form) / **NOT BUILT** (trained form) | `apex/quant/passage.py` answers exactly this question for any option. As a filter it lost at every setting; as an entry engine it lost (see A-3.4). The trained version was not built (A-3.12). |",
+        "context": "| 0.1 | Architecture is sound (multi-instrument impulse, futures book, premium tracking, candidate ledger, parallel books) | agreed | Unchanged. |\n| 0.2 | Change the central question to \"which option has the highest probability of an immediate premium gain before an adverse move\" | **REJECTED** (analytic form) / **NOT BUILT** (trained form) | `apex/quant/passage.py` answers exactly this question for any option. As a filter it lost at every setting; as an entry engine it lost (see A-3.4). The trained version was not built (A-3.12). |\n| 0.3 | More indicators are not the answer; measure incremental value | agreed, done | Every new model was tested one at a time against c20_9y (the \"ablation lab\", A-6.4). |\n| 0.4 | 7–12 sessions are not enough to promote a strategy | agreed | c20_9y and c20_9s run as **shadow books**; c20_9x stays champion. |"
+      },
+      {
+        "line": 70,
+        "text": "| Top-5 #3 | Competing-risk survival model | **REJECTED** (analytic) / **NOT BUILT** (fitted) | A-3.4. |",
+        "context": "| Top-5 #2 | Hidden semi-Markov model | **REJECTED** (simplified form) | A-3.1. |\n| Top-5 #3 | Competing-risk survival model | **REJECTED** (analytic) / **NOT BUILT** (fitted) | A-3.4. |\n| Top-5 #4 | Higher-order Greeks and full repricing | **DISPLAY** (and inside the premium model) | A-2.3. |\n| Top-5 #5 | Bayesian meta-labelling | **NOT BUILT** | A-3.12, A-3.13. |"
+      },
+      {
+        "line": 72,
+        "text": "| Top-5 #5 | Bayesian meta-labelling | **NOT BUILT** | A-3.12, A-3.13. |",
+        "context": "| Top-5 #4 | Higher-order Greeks and full repricing | **DISPLAY** (and inside the premium model) | A-2.3. |\n| Top-5 #5 | Bayesian meta-labelling | **NOT BUILT** | A-3.12, A-3.13. |\n\n### A-Intro. Three objectives: opportunity recall, entry precision, option profitability"
+      },
+      {
+        "line": 98,
+        "text": "| 2.1 Predict three distributions: P(Nifty move), P(premium move), P(target before barrier) | partly | Only the third exists, analytically (`passage.py`). P(Nifty move) exists only as a drift estimate (Kalman velocity), not a distribution model. P(premium move) as its own distribution: **NOT BUILT** (omitted). |",
+        "context": "|---|---|---|\n| 2.1 Predict three distributions: P(Nifty move), P(premium move), P(target before barrier) | partly | Only the third exists, analytically (`passage.py`). P(Nifty move) exists only as a drift estimate (Kalman velocity), not a distribution model. P(premium move) as its own distribution: **NOT BUILT** (omitted). |\n| 2.1 The premium model must be the final authority for entry | not adopted | It failed calibration, so making it the authority would have lost money (A-3.4). |\n| 2.2 GEX cannot identify dealer positioning | agreed | `apex/engine/gex.py` already states the long-call/short-put assumption and is display-only. |"
+      },
+      {
+        "line": 101,
+        "text": "| 2.2 Run three GEX scenarios (A, B, order-flow-inferred C) as features | **NOT BUILT** (omitted) | — |",
+        "context": "| 2.2 GEX cannot identify dealer positioning | agreed | `apex/engine/gex.py` already states the long-call/short-put assumption and is display-only. |\n| 2.2 Run three GEX scenarios (A, B, order-flow-inferred C) as features | **NOT BUILT** (omitted) | — |\n| 2.2 Do not make one dealer-positioning scenario a hard veto | **partly contradicted** | c20_9y vetoes a normal-day buy when the maximum-OI strike of the resisting type is ≤ 25 pts ahead. Kit: +25,165 over 12 days, no cliff at ±40 %, from only 5 vetoed buys. It is raw OI, not GEX, and the book is a shadow. The reviewers' caution stands; the evidence is thin. |\n| 2.3 Higher-order Greeks: vanna, vomma, charm, speed, color, ultima (+ zomma) | **DISPLAY** | `apex/quant/greeks_hi.py`, every Greek checked against a finite difference (tests/test_quant_greeks.py); shown live for the held option, else the ATM pair. Used inside the premium model. Not tested as stand-alone rules (A-2.3 note). |"
+      },
+      {
+        "line": 105,
+        "text": "| 2.3 Full repricing engine: forecast F, forecast the vol surface, reprice by Black-76 on bid/ask, P(required premium) | partly | Full repricing of target and stop **is** built (`forward_for_premium`). Forecasting F: Kalman drift only. Forecasting the vol surface at a future time: **NOT BUILT** (IV scenario parameter exists, set to 0). Executable bid/ask: the model prices from the ask paid. |",
+        "context": "| 2.3 Second-order cross Taylor (vanna·dF·dσ, ½vomma·dσ², charm·dF·dt) | built | `greeks_hi.taylor`; a test confirms it beats delta-gamma on a joint move. |\n| 2.3 Full repricing engine: forecast F, forecast the vol surface, reprice by Black-76 on bid/ask, P(required premium) | partly | Full repricing of target and stop **is** built (`forward_for_premium`). Forecasting F: Kalman drift only. Forecasting the vol surface at a future time: **NOT BUILT** (IV scenario parameter exists, set to 0). Executable bid/ask: the model prices from the ask paid. |\n| 2.3 Black-76 has no explicit discount factor e^(−rT) | decided, documented | The forward is the parity forward, so pricing, IV and parity all use r = 0 undiscounted (stated in `apex/quant/__init__.py`). For a ≤ 1-week horizon the difference is below the IV solver's tolerance. |\n| 2.3 `years_to_expiry()` 600-s / 60-s floor misstates the clock | partly | The new module uses the real clock (`greeks_hi.real_years`, 1-s floor). The engine's own `greeks.py` keeps its floor: changing it changes live IVs and so the champion's decisions, which needs its own test. |"
+      },
+      {
+        "line": 109,
+        "text": "| 2.4 Upgrade lag-cheapness into a premium-dislocation detector: residual vs model, standardised against same strike/moneyness, expiry time, IV regime, spread and time of day, plus its convergence rate | **NOT BUILT** (omitted) | Nearest pieces: (a) the panel's \"premium efficiency\" member compared the realised premium change with the Taylor model — that became the IV-rich veto in c20_9y (DECIDES); (b) the SVI residual (A-3.6) is a cross-sectional cheapness measure. The standardised time-series residual and its convergence rate do not exist. |",
+        "context": "| *Note to 2.3* | — | The exact DeepSeek rule \"no CE if charm < −X and vanna < 0\" was **not run**. Related panel tests failed (charm/time-of-day −2.39 L; vanna/IV −34k out of sample). |\n| 2.4 Upgrade lag-cheapness into a premium-dislocation detector: residual vs model, standardised against same strike/moneyness, expiry time, IV regime, spread and time of day, plus its convergence rate | **NOT BUILT** (omitted) | Nearest pieces: (a) the panel's \"premium efficiency\" member compared the realised premium change with the Taylor model — that became the IV-rich veto in c20_9y (DECIDES); (b) the SVI residual (A-3.6) is a cross-sectional cheapness measure. The standardised time-series residual and its convergence rate do not exist. |\n\n### A-3. Advanced models"
+      },
+      {
+        "line": 118,
+        "text": "| 3.2 Kalman / UKF state model of the heavyweight-to-Nifty impulse and lead-lag | partly / **NOT BUILT** | Only a local-linear-trend Kalman on the Nifty forward exists (`micro.KalmanVelocity`). As a gate (velocity t-stat must agree): −1.7 to −3.0 L across settings. The heavyweight lead-lag state model and the UKF: **NOT BUILT** (omitted). The existing `domino.py` heavyweight model is unchanged. |",
+        "context": "| 3.1 HMM / HSMM, six latent states, feed the posterior to the entry model | **REJECTED** | `apex/quant/regime.py`: Gaussian HMM, Baum-Welch with restarts, Viterbi, causal forward filter, plus a semi-Markov layer (expected remaining duration from empirical run lengths). **Four** states on 60-s bars (return, log range) — six would have ~70 % more parameters on ~4,000 bars; the number was not chosen by BIC (a gap). Not a full explicit-duration HSMM. Fitted states mostly separate quiet from busy tape (drifts −0.2, 0, +0.3, +2.2 pts/min); mean duration 2–3 min. Tests: \"trade only in the most likely state's direction\" −9.6 L; \"skip regimes about to end\" +7.3k at one setting (one trade) and −3.8 L at the next (a cliff). DISPLAY: posterior, state, minutes left. |\n| 3.2 Kalman / UKF state model of the heavyweight-to-Nifty impulse and lead-lag | partly / **NOT BUILT** | Only a local-linear-trend Kalman on the Nifty forward exists (`micro.KalmanVelocity`). As a gate (velocity t-stat must agree): −1.7 to −3.0 L across settings. The heavyweight lead-lag state model and the UKF: **NOT BUILT** (omitted). The existing `domino.py` heavyweight model is unchanged. |\n| 3.3 Multivariate Hawkes on seven event streams (aggressive futures buys/sells, ask/bid withdrawal, CE/PE buying, heavyweight impulses); P(intensity continues 30 s) | partly, **REJECTED** | `apex/quant/hawkes.py`: exponential kernel, O(1) live update, exact MLE on event times, binned MLE on per-second counts. Built for **two streams per option** (aggressive buy and sell prints on the CE and PE), one shared kernel — not cross-exciting, not the futures, liquidity or heavyweight streams. Fitted: branching ratio 0.86, half-life 84 s. Gate \"buy-side excitation ≥ r × sell-side on the bought option\": every setting lost (r = 1.0 −1.84 L; r = 1.25 −10.2 L). |\n| 3.3 Estimate on true event timestamps, not snapshots | not met | The kit holds 1-s snapshots; live the engine samples every 100 ms. No exchange event stream is recorded, so the fit is a binned approximation (a test shows the bias: a 1-s kernel loses half its branching inside a bin). |"
+      },
+      {
+        "line": 121,
+        "text": "| 3.4 First-passage / competing-risk survival: P(target in 1, 3, 5, 10, 15 min), P(adverse first) | **REJECTED** (analytic) / **NOT BUILT** (fitted) | `apex/quant/passage.py`: full-repricing barriers, Brownian forward with drift and jump-robust noise, theta as a headwind, exact two-barrier exit densities (images for short times, eigen-series for long ones); verified against the scale function, the inverse-Gaussian limit and a Monte Carlo. As a filter on c20_9y: best +10,95,819 (−1.36 L); \"eventually\" version −1.8 L or worse. As an entry engine (A-4): −1.2 L to −6.0 L. Cause: uncalibrated (table at the top). A survival model **fitted to observed outcomes** was not built (A-3.12). DISPLAY: the race for the ATM call and put, every second. |",
+        "context": "| 3.3 Estimate on true event timestamps, not snapshots | not met | The kit holds 1-s snapshots; live the engine samples every 100 ms. No exchange event stream is recorded, so the fit is a binned approximation (a test shows the bias: a 1-s kernel loses half its branching inside a bin). |\n| 3.4 First-passage / competing-risk survival: P(target in 1, 3, 5, 10, 15 min), P(adverse first) | **REJECTED** (analytic) / **NOT BUILT** (fitted) | `apex/quant/passage.py`: full-repricing barriers, Brownian forward with drift and jump-robust noise, theta as a headwind, exact two-barrier exit densities (images for short times, eigen-series for long ones); verified against the scale function, the inverse-Gaussian limit and a Monte Carlo. As a filter on c20_9y: best +10,95,819 (−1.36 L); \"eventually\" version −1.8 L or worse. As an entry engine (A-4): −1.2 L to −6.0 L. Cause: uncalibrated (table at the top). A survival model **fitted to observed outcomes** was not built (A-3.12). DISPLAY: the race for the ATM call and put, every second. |\n\n**Tier 2**"
+      },
+      {
+        "line": 127,
+        "text": "| 3.5 Heston / SABR; use a calibrated surface and short-horizon IV forecast, not as a signal | **NOT BUILT** | The reviewers rank these as valuation tools, not signals; no short-horizon IV forecast was built either (omitted). |",
+        "context": "|---|---|---|\n| 3.5 Heston / SABR; use a calibrated surface and short-horizon IV forecast, not as a signal | **NOT BUILT** | The reviewers rank these as valuation tools, not signals; no short-horizon IV forecast was built either (omitted). |\n| 3.6 SVI surface, residuals; use the surface position for strike selection | **DISPLAY**; strike selection **NOT TESTED** (omitted) | `apex/quant/svi.py`: raw SVI by the quasi-explicit (Zeliade) calibration, ~1 ms per smile, admissibility constraints; residual per strike shown live. Nearest weekly only — no term structure, no calendar-arbitrage check. Choosing the cheapest admissible strike was never run on the kit. |\n| 3.7 Rough volatility (behind HAR-RV and Heston benchmarks) | **NOT BUILT** | The reviewers themselves doubt the value at a 10–15-min horizon; HAR-RV also not built. |"
+      },
+      {
+        "line": 129,
+        "text": "| 3.7 Rough volatility (behind HAR-RV and Heston benchmarks) | **NOT BUILT** | The reviewers themselves doubt the value at a 10–15-min horizon; HAR-RV also not built. |",
+        "context": "| 3.6 SVI surface, residuals; use the surface position for strike selection | **DISPLAY**; strike selection **NOT TESTED** (omitted) | `apex/quant/svi.py`: raw SVI by the quasi-explicit (Zeliade) calibration, ~1 ms per smile, admissibility constraints; residual per strike shown live. Nearest weekly only — no term structure, no calendar-arbitrage check. Choosing the cheapest admissible strike was never run on the kit. |\n| 3.7 Rough volatility (behind HAR-RV and Heston benchmarks) | **NOT BUILT** | The reviewers themselves doubt the value at a 10–15-min horizon; HAR-RV also not built. |\n| 3.8 Merton jump diffusion, bipower variation, realised jump variation, CUSUM, SPRT | mostly built, **REJECTED** | `micro.RollingVar`: RV, bipower BV, JV, Huang-Tauchen jump z (on real price changes only, time-scaled). Gate \"no entry right after a jump\": z ≤ 10 changes nothing; z ≤ 6 −5.4 L; z ≤ 4 −8.5 L. CUSUM built (`micro.Cusum`, live drift-change alarm); the 20-member panel's CUSUM exit lost out of sample. SPRT time-stop (panel): lost out of sample. Merton jump diffusion: **NOT BUILT**. |\n"
+      },
+      {
+        "line": 130,
+        "text": "| 3.8 Merton jump diffusion, bipower variation, realised jump variation, CUSUM, SPRT | mostly built, **REJECTED** | `micro.RollingVar`: RV, bipower BV, JV, Huang-Tauchen jump z (on real price changes only, time-scaled). Gate \"no entry right after a jump\": z ≤ 10 changes nothing; z ≤ 6 −5.4 L; z ≤ 4 −8.5 L. CUSUM built (`micro.Cusum`, live drift-change alarm); the 20-member panel's CUSUM exit lost out of sample. SPRT time-stop (panel): lost out of sample. Merton jump diffusion: **NOT BUILT**. |",
+        "context": "| 3.7 Rough volatility (behind HAR-RV and Heston benchmarks) | **NOT BUILT** | The reviewers themselves doubt the value at a 10–15-min horizon; HAR-RV also not built. |\n| 3.8 Merton jump diffusion, bipower variation, realised jump variation, CUSUM, SPRT | mostly built, **REJECTED** | `micro.RollingVar`: RV, bipower BV, JV, Huang-Tauchen jump z (on real price changes only, time-scaled). Gate \"no entry right after a jump\": z ≤ 10 changes nothing; z ≤ 6 −5.4 L; z ≤ 4 −8.5 L. CUSUM built (`micro.Cusum`, live drift-change alarm); the 20-member panel's CUSUM exit lost out of sample. SPRT time-stop (panel): lost out of sample. Merton jump diffusion: **NOT BUILT**. |\n\n**Tier 3**"
+      },
+      {
+        "line": 137,
+        "text": "| 3.10 Liquidity resilience (replenished ÷ consumed, refill speed, cancellation intensity, queue lifetime) | **NOT BUILT** as specified | The existing level \"force\" detector already measures refill ρ and pull π at levels (`apex/engine/levels.py`); it was rejected as a trigger on 29 Oct. The full resilience model is not built. |",
+        "context": "| 3.9 Kyle's λ on futures, ATM CE, ATM PE, heavyweight futures, several horizons | built, **NOT WIRED** (omitted) | `micro.KyleLambda` exists and is unit-tested, but nothing calls it — not the strategies, not the dashboard. |\n| 3.10 Liquidity resilience (replenished ÷ consumed, refill speed, cancellation intensity, queue lifetime) | **NOT BUILT** as specified | The existing level \"force\" detector already measures refill ρ and pull π at levels (`apex/engine/levels.py`); it was rejected as a trigger on 29 Oct. The full resilience model is not built. |\n| 3.11 Lead-lag network (Granger, transfer entropy, partial correlation, sparse VAR, DCC) | **NOT BUILT** (omitted) | The existing heavyweight model uses weighted impulses and rolling correlations, unchanged. |\n"
+      },
+      {
+        "line": 138,
+        "text": "| 3.11 Lead-lag network (Granger, transfer entropy, partial correlation, sparse VAR, DCC) | **NOT BUILT** (omitted) | The existing heavyweight model uses weighted impulses and rolling correlations, unchanged. |",
+        "context": "| 3.10 Liquidity resilience (replenished ÷ consumed, refill speed, cancellation intensity, queue lifetime) | **NOT BUILT** as specified | The existing level \"force\" detector already measures refill ρ and pull π at levels (`apex/engine/levels.py`); it was rejected as a trigger on 29 Oct. The full resilience model is not built. |\n| 3.11 Lead-lag network (Granger, transfer entropy, partial correlation, sparse VAR, DCC) | **NOT BUILT** (omitted) | The existing heavyweight model uses weighted impulses and rolling correlations, unchanged. |\n\n**Tier 4**"
+      },
+      {
+        "line": 144,
+        "text": "| 3.12 Meta-labelling: Model A high-recall detector, Model B high-precision classifier (gradient boosting, calibrated) | **NOT BUILT** (Model B) | Model A was tested in its analytic form (the scanner, A-4). Model B was not built. Reason: 12 days of labelled outcomes is very little (the reviewers say the same, Appendix A). It also produces a learned score, which needs the owner's agreement: it would be used as one calibrated probability with one threshold. **This is the largest open item.** |",
+        "context": "|---|---|---|\n| 3.12 Meta-labelling: Model A high-recall detector, Model B high-precision classifier (gradient boosting, calibrated) | **NOT BUILT** (Model B) | Model A was tested in its analytic form (the scanner, A-4). Model B was not built. Reason: 12 days of labelled outcomes is very little (the reviewers say the same, Appendix A). It also produces a learned score, which needs the owner's agreement: it would be used as one calibrated probability with one threshold. **This is the largest open item.** |\n| 3.13 Bayesian evidence accumulation with dependency handling (Bayesian network / hierarchical) | **NOT BUILT** | Same data limit; also a composite of evidence, which the owner's rules forbid unless it reduces to one calibrated probability. |\n| 3.14 Conformal prediction, rolling and regime-conditional | **NOT BUILT** | Needs a trained model to calibrate; none exists. |"
+      },
+      {
+        "line": 145,
+        "text": "| 3.13 Bayesian evidence accumulation with dependency handling (Bayesian network / hierarchical) | **NOT BUILT** | Same data limit; also a composite of evidence, which the owner's rules forbid unless it reduces to one calibrated probability. |",
+        "context": "| 3.12 Meta-labelling: Model A high-recall detector, Model B high-precision classifier (gradient boosting, calibrated) | **NOT BUILT** (Model B) | Model A was tested in its analytic form (the scanner, A-4). Model B was not built. Reason: 12 days of labelled outcomes is very little (the reviewers say the same, Appendix A). It also produces a learned score, which needs the owner's agreement: it would be used as one calibrated probability with one threshold. **This is the largest open item.** |\n| 3.13 Bayesian evidence accumulation with dependency handling (Bayesian network / hierarchical) | **NOT BUILT** | Same data limit; also a composite of evidence, which the owner's rules forbid unless it reduces to one calibrated probability. |\n| 3.14 Conformal prediction, rolling and regime-conditional | **NOT BUILT** | Needs a trained model to calibrate; none exists. |\n| 3.15 Contextual bandit over pre-registered entry methods, shadow only | **NOT BUILT** | Parallel shadow books exist (≈ 70 books on identical data); no learned policy picks among them. |"
+      },
+      {
+        "line": 146,
+        "text": "| 3.14 Conformal prediction, rolling and regime-conditional | **NOT BUILT** | Needs a trained model to calibrate; none exists. |",
+        "context": "| 3.13 Bayesian evidence accumulation with dependency handling (Bayesian network / hierarchical) | **NOT BUILT** | Same data limit; also a composite of evidence, which the owner's rules forbid unless it reduces to one calibrated probability. |\n| 3.14 Conformal prediction, rolling and regime-conditional | **NOT BUILT** | Needs a trained model to calibrate; none exists. |\n| 3.15 Contextual bandit over pre-registered entry methods, shadow only | **NOT BUILT** | Parallel shadow books exist (≈ 70 books on identical data); no learned policy picks among them. |\n| 3.16 CUSUM on relationships breaking (heavyweights stop leading, OFI stops predicting, premium stops responding, walls stop holding) | **NOT BUILT** as specified | CUSUM runs only on the forward's own drift. |"
+      },
+      {
+        "line": 147,
+        "text": "| 3.15 Contextual bandit over pre-registered entry methods, shadow only | **NOT BUILT** | Parallel shadow books exist (≈ 70 books on identical data); no learned policy picks among them. |",
+        "context": "| 3.14 Conformal prediction, rolling and regime-conditional | **NOT BUILT** | Needs a trained model to calibrate; none exists. |\n| 3.15 Contextual bandit over pre-registered entry methods, shadow only | **NOT BUILT** | Parallel shadow books exist (≈ 70 books on identical data); no learned policy picks among them. |\n| 3.16 CUSUM on relationships breaking (heavyweights stop leading, OFI stops predicting, premium stops responding, walls stop holding) | **NOT BUILT** as specified | CUSUM runs only on the forward's own drift. |\n"
+      },
+      {
+        "line": 148,
+        "text": "| 3.16 CUSUM on relationships breaking (heavyweights stop leading, OFI stops predicting, premium stops responding, walls stop holding) | **NOT BUILT** as specified | CUSUM runs only on the forward's own drift. |",
+        "context": "| 3.15 Contextual bandit over pre-registered entry methods, shadow only | **NOT BUILT** | Parallel shadow books exist (≈ 70 books on identical data); no learned policy picks among them. |\n| 3.16 CUSUM on relationships breaking (heavyweights stop leading, OFI stops predicting, premium stops responding, walls stop holding) | **NOT BUILT** as specified | CUSUM runs only on the forward's own drift. |\n\n**Tier 5 table** — each item listed in the review:"
+      },
+      {
+        "line": 154,
+        "text": "| Fractional Brownian motion | NOT BUILT |",
+        "context": "|---|---|\n| Fractional Brownian motion | NOT BUILT |\n| Multivariate Hawkes | partly (two streams, shared kernel) — REJECTED |\n| Hidden semi-Markov | partly (HMM + empirical durations) — REJECTED |"
+      },
+      {
+        "line": 157,
+        "text": "| Unscented Kalman filter | NOT BUILT |",
+        "context": "| Hidden semi-Markov | partly (HMM + empirical durations) — REJECTED |\n| Unscented Kalman filter | NOT BUILT |\n| Transfer entropy | NOT BUILT |\n| Neural SDE | NOT BUILT |"
+      },
+      {
+        "line": 158,
+        "text": "| Transfer entropy | NOT BUILT |",
+        "context": "| Unscented Kalman filter | NOT BUILT |\n| Transfer entropy | NOT BUILT |\n| Neural SDE | NOT BUILT |\n| Temporal convolutional networks | NOT BUILT |"
+      },
+      {
+        "line": 159,
+        "text": "| Neural SDE | NOT BUILT |",
+        "context": "| Transfer entropy | NOT BUILT |\n| Neural SDE | NOT BUILT |\n| Temporal convolutional networks | NOT BUILT |\n| Transformers | NOT BUILT |"
+      },
+      {
+        "line": 160,
+        "text": "| Temporal convolutional networks | NOT BUILT |",
+        "context": "| Neural SDE | NOT BUILT |\n| Temporal convolutional networks | NOT BUILT |\n| Transformers | NOT BUILT |\n| Optimal stopping | tested as the opportunity-decay exit and the SPRT time-stop — REJECTED |"
+      },
+      {
+        "line": 161,
+        "text": "| Transformers | NOT BUILT |",
+        "context": "| Temporal convolutional networks | NOT BUILT |\n| Transformers | NOT BUILT |\n| Optimal stopping | tested as the opportunity-decay exit and the SPRT time-stop — REJECTED |\n| Extreme value theory | NOT BUILT |"
+      },
+      {
+        "line": 163,
+        "text": "| Extreme value theory | NOT BUILT |",
+        "context": "| Optimal stopping | tested as the opportunity-decay exit and the SPRT time-stop — REJECTED |\n| Extreme value theory | NOT BUILT |\n| Rough volatility | NOT BUILT |\n| Particle filters | NOT BUILT |"
+      },
+      {
+        "line": 164,
+        "text": "| Rough volatility | NOT BUILT |",
+        "context": "| Extreme value theory | NOT BUILT |\n| Rough volatility | NOT BUILT |\n| Particle filters | NOT BUILT |\n| Dynamic Bayesian networks | NOT BUILT |"
+      },
+      {
+        "line": 165,
+        "text": "| Particle filters | NOT BUILT |",
+        "context": "| Rough volatility | NOT BUILT |\n| Particle filters | NOT BUILT |\n| Dynamic Bayesian networks | NOT BUILT |\n"
+      },
+      {
+        "line": 166,
+        "text": "| Dynamic Bayesian networks | NOT BUILT |",
+        "context": "| Particle filters | NOT BUILT |\n| Dynamic Bayesian networks | NOT BUILT |\n\nThe review's own caution — establish simpler models before neural ones — was followed."
+      },
+      {
+        "line": 176,
+        "text": "* **The five-stage lifecycle state machine** — **NOT BUILT**.",
+        "context": "  back in (+18 to +32 trades, +14 to +28 losers).\n* **The five-stage lifecycle state machine** — **NOT BUILT**.\n* **Classifying why an opportunity decays** (catalyst gone, premium repriced, liquidity returned, level near) —\n  **NOT BUILT**."
+      },
+      {
+        "line": 178,
+        "text": "  **NOT BUILT**.",
+        "context": "* **Classifying why an opportunity decays** (catalyst gone, premium repriced, liquidity returned, level near) —\n  **NOT BUILT**.\n* **The detector use (\"Model A\")** — **REJECTED**. Every 5 s the scanner computed the race for the nearest-ITM\n  call and put and bought when P(+10 % first within 5 min) ≥ X. Exits: +10 % target, or a 5 % trail after"
+      },
+      {
+        "line": 200,
+        "text": "| 6.1 Event-level grouping, session clustering, purged walk-forward, embargo, effective sample size | partly | All tests split by **whole session** (leave-one-day-out, plus five never-fitted days), which is the coarsest grouping and immune to intraday overlap. Purging, embargo and effective-sample-size reporting: **NOT BUILT**. |",
+        "context": "|---|---|---|\n| 6.1 Event-level grouping, session clustering, purged walk-forward, embargo, effective sample size | partly | All tests split by **whole session** (leave-one-day-out, plus five never-fitted days), which is the coarsest grouping and immune to intraday overlap. Purging, embargo and effective-sample-size reporting: **NOT BUILT**. |\n| 6.2 Deflated Sharpe, PBO, CSCV, White's Reality Check, Hansen SPA | **NOT BUILT** | Selection bias is handled only by nudge (cliff) tests, leave-one-day-out and never-fitted days. c20_9y was chosen from many candidates; its gain rests on 8 skipped trades, and it is not promoted for that reason. |\n| 6.3 Metrics: target-first probability, MFE, MAE, time to MFE, time to target, initial adverse excursion, capture ratio, rejection cost, calibration error, incremental feature value | partly | Kit trades record peak (MFE %), hold time, exit reason; the scorecard reports give-back, missed moves and dead or stuck trades. Calibration error was measured once (the race). MAE, time to MFE/target, rejection cost and calibration in the nightly learning engine: **NOT BUILT**. |"
+      },
+      {
+        "line": 201,
+        "text": "| 6.2 Deflated Sharpe, PBO, CSCV, White's Reality Check, Hansen SPA | **NOT BUILT** | Selection bias is handled only by nudge (cliff) tests, leave-one-day-out and never-fitted days. c20_9y was chosen from many candidates; its gain rests on 8 skipped trades, and it is not promoted for that reason. |",
+        "context": "| 6.1 Event-level grouping, session clustering, purged walk-forward, embargo, effective sample size | partly | All tests split by **whole session** (leave-one-day-out, plus five never-fitted days), which is the coarsest grouping and immune to intraday overlap. Purging, embargo and effective-sample-size reporting: **NOT BUILT**. |\n| 6.2 Deflated Sharpe, PBO, CSCV, White's Reality Check, Hansen SPA | **NOT BUILT** | Selection bias is handled only by nudge (cliff) tests, leave-one-day-out and never-fitted days. c20_9y was chosen from many candidates; its gain rests on 8 skipped trades, and it is not promoted for that reason. |\n| 6.3 Metrics: target-first probability, MFE, MAE, time to MFE, time to target, initial adverse excursion, capture ratio, rejection cost, calibration error, incremental feature value | partly | Kit trades record peak (MFE %), hold time, exit reason; the scorecard reports give-back, missed moves and dead or stuck trades. Calibration error was measured once (the race). MAE, time to MFE/target, rejection cost and calibration in the nightly learning engine: **NOT BUILT**. |\n| 6.4 Feature-ablation laboratory | done (single-feature form) | Each model added alone to c20_9y and compared. Conditional permutation importance: not done; no model reached the stage where it would matter. |"
+      },
+      {
+        "line": 202,
+        "text": "| 6.3 Metrics: target-first probability, MFE, MAE, time to MFE, time to target, initial adverse excursion, capture ratio, rejection cost, calibration error, incremental feature value | partly | Kit trades record peak (MFE %), hold time, exit reason; the scorecard reports give-back, missed moves and dead or stuck trades. Calibration error was measured once (the race). MAE, time to MFE/target, rejection cost and calibration in the nightly learning engine: **NOT BUILT**. |",
+        "context": "| 6.2 Deflated Sharpe, PBO, CSCV, White's Reality Check, Hansen SPA | **NOT BUILT** | Selection bias is handled only by nudge (cliff) tests, leave-one-day-out and never-fitted days. c20_9y was chosen from many candidates; its gain rests on 8 skipped trades, and it is not promoted for that reason. |\n| 6.3 Metrics: target-first probability, MFE, MAE, time to MFE, time to target, initial adverse excursion, capture ratio, rejection cost, calibration error, incremental feature value | partly | Kit trades record peak (MFE %), hold time, exit reason; the scorecard reports give-back, missed moves and dead or stuck trades. Calibration error was measured once (the race). MAE, time to MFE/target, rejection cost and calibration in the nightly learning engine: **NOT BUILT**. |\n| 6.4 Feature-ablation laboratory | done (single-feature form) | Each model added alone to c20_9y and compared. Conditional permutation importance: not done; no model reached the stage where it would matter. |\n"
+      },
+      {
+        "line": 211,
+        "text": "| Synthetic future leading spot: quote noise, stale legs | partly | The engine drops option legs older than 30 s from the parity forward (D-102). Executable-side parity checked against the actual future: **NOT BUILT**. |",
+        "context": "| Maximum OI ≠ resistance | partly contradicted | c20_9y's OI-wall veto (A-2.2). |\n| Synthetic future leading spot: quote noise, stale legs | partly | The engine drops option legs older than 30 s from the parity forward (D-102). Executable-side parity checked against the actual future: **NOT BUILT**. |\n| Delta/gamma premium forecast | built | Full repricing (A-2.3). |\n| IV percentile misleads around expiry | partly | c20_9y's IV veto compares with *today's* median since 09:20, not a cross-day percentile; it still is not conditioned on moneyness or time to expiry. |"
+      },
+      {
+        "line": 218,
+        "text": "| 7.1 Scenario distribution (bullish/bearish/failure/sideways × IV paths); E[return], P(≥ +10 %), P(≤ −stop), EV = P(W)E[W] − P(L)E[L] − E[C] | **NOT BUILT** | The race uses one Brownian scenario with an optional IV shift (unused); no scenario mixture and no EV rule. The cost term E[C] is excluded on the owner's instruction. |",
+        "context": "| PE-on-support / CE-on-bounce IV hypothesis must not be a fixed rule | met | No such rule exists; the IV veto is symmetric for calls and puts. |\n| 7.1 Scenario distribution (bullish/bearish/failure/sideways × IV paths); E[return], P(≥ +10 %), P(≤ −stop), EV = P(W)E[W] − P(L)E[L] − E[C] | **NOT BUILT** | The race uses one Brownian scenario with an optional IV shift (unused); no scenario mixture and no EV rule. The cost term E[C] is excluded on the owner's instruction. |\n\n### A-8. Data quality"
+      },
+      {
+        "line": 225,
+        "text": "* **NOT BUILT:**",
+        "context": "  fresher than 5 s. There is a spot staleness guard, and the dashboard shows a data-health card.\n* **NOT BUILT:**\n  * a formal per-instrument quality score Q_t;\n  * all four clocks separated (exchange, broker, receipt, processing);"
+      },
+      {
+        "line": 235,
+        "text": "| 1 | Premium outcome prediction, full repricing, competing-risk labels | analytic model REJECTED; labels and trained model NOT BUILT |",
+        "context": "|---|---|---|\n| 1 | Premium outcome prediction, full repricing, competing-risk labels | analytic model REJECTED; labels and trained model NOT BUILT |\n| 2 | HSMM market state | simplified form REJECTED |\n| 3 | Opportunity Decay Model | REJECTED as an exit and as a detector |"
+      },
+      {
+        "line": 239,
+        "text": "| 5 | Kalman lead-lag | NOT BUILT (forward-only Kalman REJECTED) |",
+        "context": "| 4 | Hawkes | two-stream form REJECTED |\n| 5 | Kalman lead-lag | NOT BUILT (forward-only Kalman REJECTED) |\n| 6 | Higher-order Greeks and surface | DISPLAY |\n| 7 | Survival analysis | analytic only (step 1) |"
+      },
+      {
+        "line": 242,
+        "text": "| 8 | Bayesian aggregation | NOT BUILT |",
+        "context": "| 7 | Survival analysis | analytic only (step 1) |\n| 8 | Bayesian aggregation | NOT BUILT |\n| 9 | Conformal and change points | CUSUM built (DISPLAY); conformal NOT BUILT |\n| 10 | Contextual bandit | NOT BUILT |"
+      },
+      {
+        "line": 243,
+        "text": "| 9 | Conformal and change points | CUSUM built (DISPLAY); conformal NOT BUILT |",
+        "context": "| 8 | Bayesian aggregation | NOT BUILT |\n| 9 | Conformal and change points | CUSUM built (DISPLAY); conformal NOT BUILT |\n| 10 | Contextual bandit | NOT BUILT |\n"
+      },
+      {
+        "line": 244,
+        "text": "| 10 | Contextual bandit | NOT BUILT |",
+        "context": "| 9 | Conformal and change points | CUSUM built (DISPLAY); conformal NOT BUILT |\n| 10 | Contextual bandit | NOT BUILT |\n\n**Four survival tests** — all four were applied to every tested model:"
+      },
+      {
+        "line": 270,
+        "text": "| (2) Group candidates by event, report effective sample size | NOT BUILT |",
+        "context": "| (1) Slippage and charges | EXCLUDED (owner) |\n| (2) Group candidates by event, report effective sample size | NOT BUILT |\n| (3) Separate exchange, broker, receipt and processing timestamps | partly (receipt and exchange times exist) |\n| (4) Premium-outcome labels (target-first, MFE/MAE, time to target) in the candidate ledger | NOT BUILT — the prerequisite for the trained model (A-3.12) |"
+      },
+      {
+        "line": 272,
+        "text": "| (4) Premium-outcome labels (target-first, MFE/MAE, time to target) in the candidate ledger | NOT BUILT — the prerequisite for the trained model (A-3.12) |",
+        "context": "| (3) Separate exchange, broker, receipt and processing timestamps | partly (receipt and exchange times exist) |\n| (4) Premium-outcome labels (target-first, MFE/MAE, time to target) in the candidate ledger | NOT BUILT — the prerequisite for the trained model (A-3.12) |\n\nThe data-budget and event-data cautions proved right (A-3.1, A-3.3)."
+      },
+      {
+        "line": 285,
+        "text": "| Gap 3: constant-vol Black-76 is biased near expiry; Heston / rough Heston | NOT BUILT | A-3.5, A-3.7. |",
+        "context": "| Gap 2: no arbitrage-free surface (SVI/SABR) | SVI built — DISPLAY | Butterfly admissibility only; one expiry, so no calendar check (A-3.6). |\n| Gap 3: constant-vol Black-76 is biased near expiry; Heston / rough Heston | NOT BUILT | A-3.5, A-3.7. |\n| Gap 4: entries are hand-set thresholds; no supervised layer | NOT BUILT | A-3.12. |\n| Gap 5: options flow under-used (sweeps, large trades, opening/closing) | partly | Hawkes buy/sell excitation on each option's aggressive prints (REJECTED). Sweep and large-trade detection, and opening/closing classification: NOT BUILT. |"
+      },
+      {
+        "line": 286,
+        "text": "| Gap 4: entries are hand-set thresholds; no supervised layer | NOT BUILT | A-3.12. |",
+        "context": "| Gap 3: constant-vol Black-76 is biased near expiry; Heston / rough Heston | NOT BUILT | A-3.5, A-3.7. |\n| Gap 4: entries are hand-set thresholds; no supervised layer | NOT BUILT | A-3.12. |\n| Gap 5: options flow under-used (sweeps, large trades, opening/closing) | partly | Hawkes buy/sell excitation on each option's aggressive prints (REJECTED). Sweep and large-trade detection, and opening/closing classification: NOT BUILT. |\n| Gap 6: no slippage model | EXCLUDED (owner) | The kit already buys at the ask and sells at the bid. |"
+      },
+      {
+        "line": 287,
+        "text": "| Gap 5: options flow under-used (sweeps, large trades, opening/closing) | partly | Hawkes buy/sell excitation on each option's aggressive prints (REJECTED). Sweep and large-trade detection, and opening/closing classification: NOT BUILT. |",
+        "context": "| Gap 4: entries are hand-set thresholds; no supervised layer | NOT BUILT | A-3.12. |\n| Gap 5: options flow under-used (sweeps, large trades, opening/closing) | partly | Hawkes buy/sell excitation on each option's aggressive prints (REJECTED). Sweep and large-trade detection, and opening/closing classification: NOT BUILT. |\n| Gap 6: no slippage model | EXCLUDED (owner) | The kit already buys at the ask and sells at the bid. |\n| Higher-order Greeks as learning-loop features; gate \"no CE if charm < −X and vanna < 0\" | features DISPLAY; that exact gate NOT RUN | A-2.3 note. |"
+      },
+      {
+        "line": 290,
+        "text": "| SVI per expiry (voltorch / SciPy); surface fair value; skew and term residuals; Greeks from the surface; feed GEX and edge snapshot | partly | Own quasi-explicit calibration; residuals shown. Term structure, surface-differentiated Greeks and feeding GEX or the edge snapshot: NOT BUILT. |",
+        "context": "| Higher-order Greeks as learning-loop features; gate \"no CE if charm < −X and vanna < 0\" | features DISPLAY; that exact gate NOT RUN | A-2.3 note. |\n| SVI per expiry (voltorch / SciPy); surface fair value; skew and term residuals; Greeks from the surface; feed GEX and edge snapshot | partly | Own quasi-explicit calibration; residuals shown. Term structure, surface-differentiated Greeks and feeding GEX or the edge snapshot: NOT BUILT. |\n| Heston calibration; model-consistent delta/gamma logged beside Black-76; rough Heston later | NOT BUILT | — |\n| Gradient boosting / LSTM on `edge.py` features; RL for timing, sizing, strikes; start with a contextual bandit | NOT BUILT | Sizing: the owner's all-in rule makes it moot. Bandit: A-3.15. |"
+      },
+      {
+        "line": 291,
+        "text": "| Heston calibration; model-consistent delta/gamma logged beside Black-76; rough Heston later | NOT BUILT | — |",
+        "context": "| SVI per expiry (voltorch / SciPy); surface fair value; skew and term residuals; Greeks from the surface; feed GEX and edge snapshot | partly | Own quasi-explicit calibration; residuals shown. Term structure, surface-differentiated Greeks and feeding GEX or the edge snapshot: NOT BUILT. |\n| Heston calibration; model-consistent delta/gamma logged beside Black-76; rough Heston later | NOT BUILT | — |\n| Gradient boosting / LSTM on `edge.py` features; RL for timing, sizing, strikes; start with a contextual bandit | NOT BUILT | Sizing: the owner's all-in rule makes it moot. Bandit: A-3.15. |\n| Options flow features `opt_flow_imb_5m`, `sweep_count_1m`; VPIN on futures | NOT BUILT | — |"
+      },
+      {
+        "line": 292,
+        "text": "| Gradient boosting / LSTM on `edge.py` features; RL for timing, sizing, strikes; start with a contextual bandit | NOT BUILT | Sizing: the owner's all-in rule makes it moot. Bandit: A-3.15. |",
+        "context": "| Heston calibration; model-consistent delta/gamma logged beside Black-76; rough Heston later | NOT BUILT | — |\n| Gradient boosting / LSTM on `edge.py` features; RL for timing, sizing, strikes; start with a contextual bandit | NOT BUILT | Sizing: the owner's all-in rule makes it moot. Bandit: A-3.15. |\n| Options flow features `opt_flow_imb_5m`, `sweep_count_1m`; VPIN on futures | NOT BUILT | — |\n| Bayesian uncertainty, Bayesian change-point on the futures impulse | NOT BUILT | Frequentist CUSUM built instead (A-3.8). |"
+      },
+      {
+        "line": 293,
+        "text": "| Options flow features `opt_flow_imb_5m`, `sweep_count_1m`; VPIN on futures | NOT BUILT | — |",
+        "context": "| Gradient boosting / LSTM on `edge.py` features; RL for timing, sizing, strikes; start with a contextual bandit | NOT BUILT | Sizing: the owner's all-in rule makes it moot. Bandit: A-3.15. |\n| Options flow features `opt_flow_imb_5m`, `sweep_count_1m`; VPIN on futures | NOT BUILT | — |\n| Bayesian uncertainty, Bayesian change-point on the futures impulse | NOT BUILT | Frequentist CUSUM built instead (A-3.8). |\n| Almgren-Chriss / spread-crossing slippage | EXCLUDED (owner) | — |"
+      },
+      {
+        "line": 294,
+        "text": "| Bayesian uncertainty, Bayesian change-point on the futures impulse | NOT BUILT | Frequentist CUSUM built instead (A-3.8). |",
+        "context": "| Options flow features `opt_flow_imb_5m`, `sweep_count_1m`; VPIN on futures | NOT BUILT | — |\n| Bayesian uncertainty, Bayesian change-point on the futures impulse | NOT BUILT | Frequentist CUSUM built instead (A-3.8). |\n| Almgren-Chriss / spread-crossing slippage | EXCLUDED (owner) | — |\n| Malliavin calculus for Greeks | NOT BUILT | Unnecessary under Black-76: the Greeks are closed-form and exact. Relevant only after stochastic-vol models. |"
+      },
+      {
+        "line": 296,
+        "text": "| Malliavin calculus for Greeks | NOT BUILT | Unnecessary under Black-76: the Greeks are closed-form and exact. Relevant only after stochastic-vol models. |",
+        "context": "| Almgren-Chriss / spread-crossing slippage | EXCLUDED (owner) | — |\n| Malliavin calculus for Greeks | NOT BUILT | Unnecessary under Black-76: the Greeks are closed-form and exact. Relevant only after stochastic-vol models. |\n\n**DeepSeek roadmap**"
+      },
+      {
+        "line": 304,
+        "text": "| 3 | Heston | not built |",
+        "context": "| 2 | SVI | done (single slice) |\n| 3 | Heston | not built |\n| 4 | Gradient boosting gate | not built |\n| 5 | Options flow + slippage | flow partly; slippage excluded |"
+      },
+      {
+        "line": 305,
+        "text": "| 4 | Gradient boosting gate | not built |",
+        "context": "| 3 | Heston | not built |\n| 4 | Gradient boosting gate | not built |\n| 5 | Options flow + slippage | flow partly; slippage excluded |\n| 6 | RL, rough Heston | not built |"
+      },
+      {
+        "line": 307,
+        "text": "| 6 | RL, rough Heston | not built |",
+        "context": "| 5 | Options flow + slippage | flow partly; slippage excluded |\n| 6 | RL, rough Heston | not built |\n\n---"
+      },
+      {
+        "line": 315,
+        "text": "| Quadratic Rough Heston / QRH+, regime-conditional on downside smile curvature | NOT BUILT | Valuation models; no stochastic-vol layer exists yet (A-3.5). The paper's own finding — a well-specified non-rough benchmark matches them on average — puts them behind Heston. |",
+        "context": "|---|---|---|\n| Quadratic Rough Heston / QRH+, regime-conditional on downside smile curvature | NOT BUILT | Valuation models; no stochastic-vol layer exists yet (A-3.5). The paper's own finding — a well-specified non-rough benchmark matches them on average — puts them behind Heston. |\n| 4/2 rough-and-smooth model | NOT BUILT | Same. |\n| Fast rough-Heston pricing (modified Adams + SINH Fourier); \"ghost calibration\" warning | NOT BUILT | Same; the warning is noted for any future calibration. |"
+      },
+      {
+        "line": 316,
+        "text": "| 4/2 rough-and-smooth model | NOT BUILT | Same. |",
+        "context": "| Quadratic Rough Heston / QRH+, regime-conditional on downside smile curvature | NOT BUILT | Valuation models; no stochastic-vol layer exists yet (A-3.5). The paper's own finding — a well-specified non-rough benchmark matches them on average — puts them behind Heston. |\n| 4/2 rough-and-smooth model | NOT BUILT | Same. |\n| Fast rough-Heston pricing (modified Adams + SINH Fourier); \"ghost calibration\" warning | NOT BUILT | Same; the warning is noted for any future calibration. |\n| Signature-based optimal stopping (primal Longstaff-Schwartz / dual martingale) | NOT BUILT | Needs a learned policy and far more than 12 days. Optimal-stopping *rules* were tested and lost (A-4, A-3.8). |"
+      },
+      {
+        "line": 317,
+        "text": "| Fast rough-Heston pricing (modified Adams + SINH Fourier); \"ghost calibration\" warning | NOT BUILT | Same; the warning is noted for any future calibration. |",
+        "context": "| 4/2 rough-and-smooth model | NOT BUILT | Same. |\n| Fast rough-Heston pricing (modified Adams + SINH Fourier); \"ghost calibration\" warning | NOT BUILT | Same; the warning is noted for any future calibration. |\n| Signature-based optimal stopping (primal Longstaff-Schwartz / dual martingale) | NOT BUILT | Needs a learned policy and far more than 12 days. Optimal-stopping *rules* were tested and lost (A-4, A-3.8). |\n| Deep signature features (depth-3/4 iterated integrals of the futures path) for a gradient-boosted model | NOT BUILT | No supervised model exists to consume them (A-3.12). |"
+      },
+      {
+        "line": 318,
+        "text": "| Signature-based optimal stopping (primal Longstaff-Schwartz / dual martingale) | NOT BUILT | Needs a learned policy and far more than 12 days. Optimal-stopping *rules* were tested and lost (A-4, A-3.8). |",
+        "context": "| Fast rough-Heston pricing (modified Adams + SINH Fourier); \"ghost calibration\" warning | NOT BUILT | Same; the warning is noted for any future calibration. |\n| Signature-based optimal stopping (primal Longstaff-Schwartz / dual martingale) | NOT BUILT | Needs a learned policy and far more than 12 days. Optimal-stopping *rules* were tested and lost (A-4, A-3.8). |\n| Deep signature features (depth-3/4 iterated integrals of the futures path) for a gradient-boosted model | NOT BUILT | No supervised model exists to consume them (A-3.12). |\n| Signature methods for American options under rough vol | not applicable | Nifty index options are European. |"
+      },
+      {
+        "line": 319,
+        "text": "| Deep signature features (depth-3/4 iterated integrals of the futures path) for a gradient-boosted model | NOT BUILT | No supervised model exists to consume them (A-3.12). |",
+        "context": "| Signature-based optimal stopping (primal Longstaff-Schwartz / dual martingale) | NOT BUILT | Needs a learned policy and far more than 12 days. Optimal-stopping *rules* were tested and lost (A-4, A-3.8). |\n| Deep signature features (depth-3/4 iterated integrals of the futures path) for a gradient-boosted model | NOT BUILT | No supervised model exists to consume them (A-3.12). |\n| Signature methods for American options under rough vol | not applicable | Nifty index options are European. |\n| Finance-Informed Neural Network (no-arbitrage loss) | NOT BUILT | Pricing research; Black-76 Greeks are exact for the model used. |"
+      },
+      {
+        "line": 321,
+        "text": "| Finance-Informed Neural Network (no-arbitrage loss) | NOT BUILT | Pricing research; Black-76 Greeks are exact for the model used. |",
+        "context": "| Signature methods for American options under rough vol | not applicable | Nifty index options are European. |\n| Finance-Informed Neural Network (no-arbitrage loss) | NOT BUILT | Pricing research; Black-76 Greeks are exact for the model used. |\n| DeepOption with transformer, no-arbitrage loss, transfer learning | NOT BUILT | Same, plus the data limit. |\n| Arbitrage-free neural SDE market simulator (stress tests, augmentation, VaR) | NOT BUILT | Research-grade; the reviewer ranks it months 4–6. |"
+      },
+      {
+        "line": 322,
+        "text": "| DeepOption with transformer, no-arbitrage loss, transfer learning | NOT BUILT | Same, plus the data limit. |",
+        "context": "| Finance-Informed Neural Network (no-arbitrage loss) | NOT BUILT | Pricing research; Black-76 Greeks are exact for the model used. |\n| DeepOption with transformer, no-arbitrage loss, transfer learning | NOT BUILT | Same, plus the data limit. |\n| Arbitrage-free neural SDE market simulator (stress tests, augmentation, VaR) | NOT BUILT | Research-grade; the reviewer ranks it months 4–6. |\n| Neural spline flows with signatures (market simulator) | NOT BUILT | Same. |"
+      },
+      {
+        "line": 323,
+        "text": "| Arbitrage-free neural SDE market simulator (stress tests, augmentation, VaR) | NOT BUILT | Research-grade; the reviewer ranks it months 4–6. |",
+        "context": "| DeepOption with transformer, no-arbitrage loss, transfer learning | NOT BUILT | Same, plus the data limit. |\n| Arbitrage-free neural SDE market simulator (stress tests, augmentation, VaR) | NOT BUILT | Research-grade; the reviewer ranks it months 4–6. |\n| Neural spline flows with signatures (market simulator) | NOT BUILT | Same. |\n| RL deep hedging under frictions (TD3/SAC, CVaR) | not applicable as written | Buy-only, no hedging, no sizing (all-in). An exit policy minimising CVaR is the relevant part; exit rules tested so far all cut runners (A-4). |"
+      },
+      {
+        "line": 324,
+        "text": "| Neural spline flows with signatures (market simulator) | NOT BUILT | Same. |",
+        "context": "| Arbitrage-free neural SDE market simulator (stress tests, augmentation, VaR) | NOT BUILT | Research-grade; the reviewer ranks it months 4–6. |\n| Neural spline flows with signatures (market simulator) | NOT BUILT | Same. |\n| RL deep hedging under frictions (TD3/SAC, CVaR) | not applicable as written | Buy-only, no hedging, no sizing (all-in). An exit policy minimising CVaR is the relevant part; exit rules tested so far all cut runners (A-4). |\n| Deep hedging with IV-surface feedback | not applicable | Same. |"
+      },
+      {
+        "line": 328,
+        "text": "| Hawkes-based rough volatility, quadratic Hawkes, multivariate Hawkes LOB option pricing | NOT BUILT (theory) | The practical item is the next row. |",
+        "context": "| Imitation-learning deep hedging (BSM delta warm start) | not applicable | Same. |\n| Hawkes-based rough volatility, quadratic Hawkes, multivariate Hawkes LOB option pricing | NOT BUILT (theory) | The practical item is the next row. |\n| Branching ratio as a toxicity feature (high = herding noise, low branching with high intensity = information) | partly | Branching ratio fitted offline (0.86) and stored in `apex/quant/params.json`; the live panel shows buy/sell excitation, not a rolling branching ratio. Excitation as a gate lost (A-3.3). A rolling branching-ratio gate: NOT TESTED (omitted). |\n| VPIN, strike-specific, volume-time buckets | NOT BUILT | — |"
+      },
+      {
+        "line": 330,
+        "text": "| VPIN, strike-specific, volume-time buckets | NOT BUILT | — |",
+        "context": "| Branching ratio as a toxicity feature (high = herding noise, low branching with high intensity = information) | partly | Branching ratio fitted offline (0.86) and stored in `apex/quant/params.json`; the live panel shows buy/sell excitation, not a rolling branching ratio. Excitation as a gate lost (A-3.3). A rolling branching-ratio gate: NOT TESTED (omitted). |\n| VPIN, strike-specific, volume-time buckets | NOT BUILT | — |\n| Stochastic local volatility (Heston SLV, Monte Carlo calibration) | NOT BUILT | Needs a full surface and stochastic-vol layer first. |\n| Path-dependent volatility (running maximum) | NOT BUILT | — |"
+      },
+      {
+        "line": 331,
+        "text": "| Stochastic local volatility (Heston SLV, Monte Carlo calibration) | NOT BUILT | Needs a full surface and stochastic-vol layer first. |",
+        "context": "| VPIN, strike-specific, volume-time buckets | NOT BUILT | — |\n| Stochastic local volatility (Heston SLV, Monte Carlo calibration) | NOT BUILT | Needs a full surface and stochastic-vol layer first. |\n| Path-dependent volatility (running maximum) | NOT BUILT | — |\n| Quantum amplitude estimation / quantum-inspired Monte Carlo | NOT BUILT | The reviewer marks it \"watch\"; Black-76 needs no Monte Carlo. |"
+      },
+      {
+        "line": 332,
+        "text": "| Path-dependent volatility (running maximum) | NOT BUILT | — |",
+        "context": "| Stochastic local volatility (Heston SLV, Monte Carlo calibration) | NOT BUILT | Needs a full surface and stochastic-vol layer first. |\n| Path-dependent volatility (running maximum) | NOT BUILT | — |\n| Quantum amplitude estimation / quantum-inspired Monte Carlo | NOT BUILT | The reviewer marks it \"watch\"; Black-76 needs no Monte Carlo. |\n| Roadmap A Hawkes | partly, REJECTED | — |"
+      },
+      {
+        "line": 333,
+        "text": "| Quantum amplitude estimation / quantum-inspired Monte Carlo | NOT BUILT | The reviewer marks it \"watch\"; Black-76 needs no Monte Carlo. |",
+        "context": "| Path-dependent volatility (running maximum) | NOT BUILT | — |\n| Quantum amplitude estimation / quantum-inspired Monte Carlo | NOT BUILT | The reviewer marks it \"watch\"; Black-76 needs no Monte Carlo. |\n| Roadmap A Hawkes | partly, REJECTED | — |\n| Roadmap B QRH+/4-2 | not built | — |"
+      },
+      {
+        "line": 335,
+        "text": "| Roadmap B QRH+/4-2 | not built | — |",
+        "context": "| Roadmap A Hawkes | partly, REJECTED | — |\n| Roadmap B QRH+/4-2 | not built | — |\n| Roadmap C Signature features | not built | — |\n| Roadmap D Deep hedging | not applicable | — |"
+      },
+      {
+        "line": 336,
+        "text": "| Roadmap C Signature features | not built | — |",
+        "context": "| Roadmap B QRH+/4-2 | not built | — |\n| Roadmap C Signature features | not built | — |\n| Roadmap D Deep hedging | not applicable | — |\n| Roadmap E Neural SDE / FINN | not built | — |"
+      },
+      {
+        "line": 338,
+        "text": "| Roadmap E Neural SDE / FINN | not built | — |",
+        "context": "| Roadmap D Deep hedging | not applicable | — |\n| Roadmap E Neural SDE / FINN | not built | — |\n| Roadmap F Quantum | not built | — |\n| \"The path is the primitive, not the point\" | agreed in principle | The tested models are point-in-time; path representations (signatures) were not built. |"
+      },
+      {
+        "line": 339,
+        "text": "| Roadmap F Quantum | not built | — |",
+        "context": "| Roadmap E Neural SDE / FINN | not built | — |\n| Roadmap F Quantum | not built | — |\n| \"The path is the primitive, not the point\" | agreed in principle | The tested models are point-in-time; path representations (signatures) were not built. |\n"
+      },
+      {
+        "line": 340,
+        "text": "| \"The path is the primitive, not the point\" | agreed in principle | The tested models are point-in-time; path representations (signatures) were not built. |",
+        "context": "| Roadmap F Quantum | not built | — |\n| \"The path is the primitive, not the point\" | agreed in principle | The tested models are point-in-time; path representations (signatures) were not built. |\n\n---"
+      },
+      {
+        "line": 389,
+        "text": "## Part E — Open items in order of value",
+        "context": "\n## Part E — Open items in order of value\n\n1. **Premium-outcome labels and a trained, calibrated model (meta-labelling Model B).**"
+      }
+    ]
+  },
+  {
+    "path": "docs\\26_EVENT_STUDY_6NOV.md",
+    "sha256": "136b098e65813b4d7311d1b65a3577909330c27ca6eaeeac5cab9fc56cc98b62",
+    "lines": 100,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\27_PRE_TRADE_FACTORS.md",
+    "sha256": "4740cfe5eec8f87843f0795b03d7435bae0b7e2c13832129db0729aa4feb6ad2",
+    "lines": 247,
+    "task_markers": [
+      {
+        "line": 246,
+        "text": "and 127 are not built. The millisecond fields of 105, all of 106 and three text fields of 128 are recorded but not",
+        "context": "Items 123 to 126 are the continuation photograph (`weather_hold` on the trade), not entry items. Items 111 to 119\nand 127 are not built. The millisecond fields of 105, all of 106 and three text fields of 128 are recorded but not\nsearched."
+      }
+    ]
+  },
+  {
+    "path": "docs\\28_APEX_CONDUCTOR_PLAN.md",
+    "sha256": "13251b414ae53cf958a3c346fc4d23a21f80184e0d0050e798a2d60e606a16ff",
+    "lines": 628,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\29_MISSED_SIGNAL_RECORDER.md",
+    "sha256": "356bf02c59c20dd721c19a6aadeb9203ad8a5ed7a1cf05fc7b905f9609c5ab7c",
+    "lines": 154,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\30_BOOK_GUIDE.md",
+    "sha256": "e4fa168510d990a65ae4e798b6fdc8c4fcdc5d24b735dfea2dcfc467b9eaff91",
+    "lines": 1676,
+    "task_markers": [
+      {
+        "line": 1147,
+        "text": "#### 1.3 Opening-range breakout (`entry_mode = \"orb\"`, `evaluate_orb`, paper.py:348-373)",
+        "context": "\n#### 1.3 Opening-range breakout (`entry_mode = \"orb\"`, `evaluate_orb`, paper.py:348-373)\n* The opening range is the spot high and low from the first trusted print (about 09:15) for 2700 s, so to about\n  10:00 (`OR_WINDOW_S`)."
+      }
+    ]
+  },
+  {
+    "path": "docs\\31_RULE_REGISTER.md",
+    "sha256": "031690aa7d19731441ebfa05c6c4907febe293f8363aa2c0160c536a7b2ef60d",
+    "lines": 114,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\32_CLAUDE_IMPROVEMENT_HANDOFF.md",
+    "sha256": "bd515391889d08c73872e6b923b6d23e5ef1922e1d8c99f5dae67c56c82726b8",
+    "lines": 218,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\33_ADVANCED_MODELS_AND_SHADOW_BOOK_PLAN.md",
+    "sha256": "8ebf9c0f6661b297672727cf5a6e76c790779b021dfe0a03e02f3f30fde3f20d",
+    "lines": 347,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\34_CORRECTNESS_AUDIT_FOR_CLAUDE.md",
+    "sha256": "8f575f62a8227f0f14a5784e82e90b9073d8e89ed684022fef18e472448a7b8c",
+    "lines": 158,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\35_REPLAY_LOSS_ANALYSIS_FOR_CLAUDE.md",
+    "sha256": "7c8741eeab5f2c4d54b47ebbf5e0a8049c9f864f6c35f5970ce773175ff716a5",
+    "lines": 194,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\36_DISTINCT_SHADOW_BOOK_RESEARCH_BRIEF.md",
+    "sha256": "a408d8b8e41e4d2606e13f079d1ca35f853e8853781b348504e3e2e732617c62",
+    "lines": 162,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\37_LIVE_DAY_9NOV_AND_SECOND_GENERATION_BOOKS.md",
+    "sha256": "cbc36b2a43a01b1bb5a161246fe9b8ffd38f37828178b652026767db3bcabe5b",
+    "lines": 403,
+    "task_markers": [
+      {
+        "line": 167,
+        "text": "| N03 sequence order | ideas i15, i02 (endpoint checks) | **Distinct**, not built | needs a trained predictor: a tape job, see B5 |",
+        "context": "| N02 impact relaxation | fade_switch; `quant/micro.KyleLambda` (display) | **Distinct**, but shares N01's inputs | fade_switch has no flow-decay state. Merge with N01 if the events coincide |\n| N03 sequence order | ideas i15, i02 (endpoint checks) | **Distinct**, not built | needs a trained predictor: a tape job, see B5 |\n| N04 cross-strike propagation | t28_cheapK, idea i09 (strike choosers) | **Distinct** as an entry, not built | data exists (B2); model is the work |\n| N05 surface migration | straddle_spike; idea i08; SVI fit (display, 60 s) | **Extension** of straddle_spike | the level part duplicates the spike; only skew/curvature rotation is new |"
+      },
+      {
+        "line": 168,
+        "text": "| N04 cross-strike propagation | t28_cheapK, idea i09 (strike choosers) | **Distinct** as an entry, not built | data exists (B2); model is the work |",
+        "context": "| N03 sequence order | ideas i15, i02 (endpoint checks) | **Distinct**, not built | needs a trained predictor: a tape job, see B5 |\n| N04 cross-strike propagation | t28_cheapK, idea i09 (strike choosers) | **Distinct** as an entry, not built | data exists (B2); model is the work |\n| N05 surface migration | straddle_spike; idea i08; SVI fit (display, 60 s) | **Extension** of straddle_spike | the level part duplicates the spike; only skew/curvature rotation is new |\n| N06 leadership transfer | domino synchrony, gap books, photo items 83–85 | **Extension unless** it fires while futures z is below the domino threshold | built with exactly that condition (index must be still) |"
+      },
+      {
+        "line": 322,
+        "text": "## B5. The three ideas that were not built as books: tested on the tapes, all three rejected",
+        "context": "\n## B5. The three ideas that were not built as books: tested on the tapes, all three rejected\n\nRun on the night of 9 Nov after the owner's \"continue\". A 1-second dataset was built from all 15 days of tape"
+      },
+      {
+        "line": 390,
+        "text": "| 2 | Mechanism baseline, model version, ablation per book | Controls built and running beside each book. Ablations (N02 one-exponential, N01 without the depth test) not built |",
+        "context": "| 1 | Freeze hypotheses, thresholds, horizons before evaluation | **Done** for the batch (`gen2.P`, 9 Nov). 9 Nov has now been seen once on futures points |\n| 2 | Mechanism baseline, model version, ablation per book | Controls built and running beside each book. Ablations (N02 one-exponential, N01 without the depth test) not built |\n| 3 | Wins, losses, losing days, abstentions, overlap, performance while incumbents idle | Starts with the first live session; nothing to report yet |\n| 4 | Candidate alone / pool / pool + candidate / pool − member, reconciled as docs/35 | **Needs replays.** Not run |"
+      },
+      {
+        "line": 398,
+        "text": "## B7. Open decisions for the owner",
+        "context": "\n## B7. Open decisions for the owner\n\n1. Replays for the proof package (item 4). The futures-points pilot and the N03 / N04 / N05 tape tests are done."
+      }
+    ]
+  },
+  {
+    "path": "docs\\38_SESSION_REVIEW_AND_NEXT_SHADOW_WEATHER_PLAN.md",
+    "sha256": "5685c97f812228a28472c4638971b8245237cfea6d01e23f9aadfbabb0005f36",
+    "lines": 228,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\39_OPERATIONAL_FIXES_AND_THIRD_SHADOW_BATCH.md",
+    "sha256": "591c9d19aa098b38e7774ffe958b522403fbe870c16056269984b0eabba3549a",
+    "lines": 368,
+    "task_markers": [
+      {
+        "line": 80,
+        "text": "**Still open:** a step of up to about 0.7 s when many books enter together. It is under the 3 s fill window, so it",
+        "context": "\n**Still open:** a step of up to about 0.7 s when many books enter together. It is under the 3 s fill window, so it\ndoes not lapse an entry, but it is not fixed. Sharing one photograph build across the books of a step would remove\nmost of it. That change is not made."
+      },
+      {
+        "line": 81,
+        "text": "does not lapse an entry, but it is not fixed. Sharing one photograph build across the books of a step would remove",
+        "context": "**Still open:** a step of up to about 0.7 s when many books enter together. It is under the 3 s fill window, so it\ndoes not lapse an entry, but it is not fixed. Sharing one photograph build across the books of a step would remove\nmost of it. That change is not made.\n"
+      },
+      {
+        "line": 223,
+        "text": "defensible one-leg opportunity, abstain.\" **S02 is not built.**",
+        "context": "small and it is about the straddle, not about one leg. docs/38: \"If the model predicts volatility magnitude but no\ndefensible one-leg opportunity, abstain.\" **S02 is not built.**\n\n---"
+      },
+      {
+        "line": 302,
+        "text": "| S02 cross-expiry shock | **Not built.** Capability passes. No one-leg forecast found, so docs/38 says abstain |",
+        "context": "| S01 cash-futures transmission | **Built**, with both controls. First look does not support it |\n| S02 cross-expiry shock | **Not built.** Capability passes. No one-leg forecast found, so docs/38 says abstain |\n| S03 breadth recruitment | **Built.** Positive at the futures mid, not yet tested through option quotes or against its control at matched occupancy |\n| S04 premium-response residual | **Not built.** N04 and N05 both failed quote-aware in v2. A redesign has no basis yet |"
+      },
+      {
+        "line": 304,
+        "text": "| S04 premium-response residual | **Not built.** N04 and N05 both failed quote-aware in v2. A redesign has no basis yet |",
+        "context": "| S03 breadth recruitment | **Built.** Positive at the futures mid, not yet tested through option quotes or against its control at matched occupancy |\n| S04 premium-response residual | **Not built.** N04 and N05 both failed quote-aware in v2. A redesign has no basis yet |\n| S05 gain-maturity exit twin | **Not built.** The engine has no matched-entry twin mechanism. The continuation photograph now records what it would need |\n| S06 scale-transition entry twin | **Not built.** Needs items 118, 114 and 115, which are not built |"
+      },
+      {
+        "line": 305,
+        "text": "| S05 gain-maturity exit twin | **Not built.** The engine has no matched-entry twin mechanism. The continuation photograph now records what it would need |",
+        "context": "| S04 premium-response residual | **Not built.** N04 and N05 both failed quote-aware in v2. A redesign has no basis yet |\n| S05 gain-maturity exit twin | **Not built.** The engine has no matched-entry twin mechanism. The continuation photograph now records what it would need |\n| S06 scale-transition entry twin | **Not built.** Needs items 118, 114 and 115, which are not built |\n"
+      },
+      {
+        "line": 306,
+        "text": "| S06 scale-transition entry twin | **Not built.** Needs items 118, 114 and 115, which are not built |",
+        "context": "| S05 gain-maturity exit twin | **Not built.** The engine has no matched-entry twin mechanism. The continuation photograph now records what it would need |\n| S06 scale-transition entry twin | **Not built.** Needs items 118, 114 and 115, which are not built |\n\n2 of 6 built. 4 of 6 not built."
+      },
+      {
+        "line": 308,
+        "text": "2 of 6 built. 4 of 6 not built.",
+        "context": "\n2 of 6 built. 4 of 6 not built.\n\n---"
+      },
+      {
+        "line": 322,
+        "text": "| 7 | S02 raw, near-week control, residual | reported, not built |",
+        "context": "| 6 | S01 residual on cash and index momentum (run 2) | reported |\n| 7 | S02 raw, near-week control, residual | reported, not built |\n| 8 | S01 and S03 signal-side calibration, cover 0.7, four S03 threshold pairs counted by occupancy only | (0.6, 0.8) frozen |\n| 9 | gen3 VERSION 1 offline feed | reported |"
+      }
+    ]
+  },
+  {
+    "path": "docs\\40_PREDICTIVE_CONDUCTOR_PERFORMANCE_AND_STORAGE_PLAN.md",
+    "sha256": "ab0fd4c82689bc11e6dd27f73a3c5660a3950e94992a37246dd4be9d16e56b3a",
+    "lines": 229,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\41_PREDICTION_SERVICE_EVIDENCE_PERFORMANCE_AND_DISK.md",
+    "sha256": "a7e8eb434a0037bab278343d719e6739c6fdd12ce26ea12561688623ef28fabc",
+    "lines": 789,
+    "task_markers": [
+      {
+        "line": 26,
+        "text": "| What slows the live engine? | Other jobs on the same machine (measured today: 3 to 4 times slower, up to 17 times at the worst), the save freeze (fixed 9 to 10 Nov), and bursts when many books enter in one step (not fixed). Section 7 |",
+        "context": "| Does learning during the day help? | **Not on this evidence.** The calibrator that learns only from finished outcomes was slightly worse than the frozen forecast (section 3.5). It runs as a shadow so live evidence can overrule this |\n| What slows the live engine? | Other jobs on the same machine (measured today: 3 to 4 times slower, up to 17 times at the worst), the save freeze (fixed 9 to 10 Nov), and bursts when many books enter in one step (not fixed). Section 7 |\n| Disk | The repository is 4.5 GB of the 206 GB used on drive D. 93 MB freed safely. The large users are other folders (section 8) |\n"
+      },
+      {
+        "line": 249,
+        "text": "So P01 is **not built as a gate**. It is built as a record: at every champion-family fill the engine writes the",
+        "context": "\nSo P01 is **not built as a gate**. It is built as a record: at every champion-family fill the engine writes the\nforecast to the ledger and puts five numbers on the position (`fc`). After some live weeks the question can be\nasked again with far more than 64 entries."
+      },
+      {
+        "line": 322,
+        "text": "| Many books entering in one step | Profile replay of 9 Nov: 4 steps over 1 s and 310 over 300 ms in the day, all in the books phase | **Not fixed** |",
+        "context": "| Other jobs on the same machine | 10 Nov: with four replays and research jobs running, the same gen3 update took 1.9 to 2.9 ms against 0.166 ms the night before, 12 to 17 times slower. The replays' own step went from a median of 20 to 30 ms to 70 to 175 ms | **Guarded** (7.3). Not fixable in the engine alone |\n| Many books entering in one step | Profile replay of 9 Nov: 4 steps over 1 s and 310 over 300 ms in the day, all in the books phase | **Not fixed** |\n| The missed-signal recorder | 8 to 31 ms a tick in busy minutes of today's batch, one spike of 1,045 ms | Replays only. It is off in a live session |\n"
+      },
+      {
+        "line": 457,
+        "text": "4. The burst when many books enter together is not fixed. The photograph is not split.",
+        "context": "3. Step time of the present configuration on an idle machine, and a function-level profile.\n4. The burst when many books enter together is not fixed. The photograph is not split.\n5. P03 and a champion twin for P04 are not built. P01 is a record, not a book.\n6. Greeks as a scenario translator (docs/40 section 4) are not built. The forecast is a direct premium forecast."
+      },
+      {
+        "line": 458,
+        "text": "5. P03 and a champion twin for P04 are not built. P01 is a record, not a book.",
+        "context": "4. The burst when many books enter together is not fixed. The photograph is not split.\n5. P03 and a champion twin for P04 are not built. P01 is a record, not a book.\n6. Greeks as a scenario translator (docs/40 section 4) are not built. The forecast is a direct premium forecast.\n   Whether a Greek-based translation adds anything was not tested."
+      },
+      {
+        "line": 459,
+        "text": "6. Greeks as a scenario translator (docs/40 section 4) are not built. The forecast is a direct premium forecast.",
+        "context": "5. P03 and a champion twin for P04 are not built. P01 is a record, not a book.\n6. Greeks as a scenario translator (docs/40 section 4) are not built. The forecast is a direct premium forecast.\n   Whether a Greek-based translation adds anything was not tested.\n7. Premium-return quantiles and interval coverage are not built. Event probabilities and time to event are."
+      },
+      {
+        "line": 461,
+        "text": "7. Premium-return quantiles and interval coverage are not built. Event probabilities and time to event are.",
+        "context": "   Whether a Greek-based translation adds anything was not tested.\n7. Premium-return quantiles and interval coverage are not built. Event probabilities and time to event are.\n8. Sibling grouping into market episodes exists for the champion tests. The 216,029 origins are not grouped: rows\n   5 s apart overlap, so the standard errors in section 3.4 are for trades, which do not overlap, not for rows."
+      },
+      {
+        "line": 464,
+        "text": "9. A registry of runs with retention classes (docs/40 section 9) is not built.",
+        "context": "   5 s apart overlap, so the standard errors in section 3.4 are for trades, which do not overlap, not for rows.\n9. A registry of runs with retention classes (docs/40 section 9) is not built.\n10. Weather items 111 to 119 and 127, and shadows S02, S04, S05, S06 from docs/38, remain not built.\n11. Nothing here has run in a live session."
+      },
+      {
+        "line": 465,
+        "text": "10. Weather items 111 to 119 and 127, and shadows S02, S04, S05, S06 from docs/38, remain not built.",
+        "context": "9. A registry of runs with retention classes (docs/40 section 9) is not built.\n10. Weather items 111 to 119 and 127, and shadows S02, S04, S05, S06 from docs/38, remain not built.\n11. Nothing here has run in a live session.\n"
+      },
+      {
+        "line": 676,
+        "text": "**Not fixed:**",
+        "context": "\n**Not fixed:**\n- The rest of the publish growth: the straddle series and the other views sent whole at every publish. Not measured.\n- The books save grows with the trades stored. In a fast replay the save is written inside the step, so this figure"
+      },
+      {
+        "line": 685,
+        "text": "## 14. Update, 11 Nov before the open: the 15-day replay and the account contribution",
+        "context": "\n## 14. Update, 11 Nov before the open: the 15-day replay and the account contribution\n\n### 14.1 The run"
+      }
+    ]
+  },
+  {
+    "path": "docs\\42_FORECAST_AUDIT_AND_CHAMPION_IMPROVEMENT_PLAN.md",
+    "sha256": "0d9c3427425e3952b08cdd5b37078bfbd2086413c6401fd2cefcfa7047350f4c",
+    "lines": 236,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\43_REPLY_TO_FORECAST_AUDIT_FIRST_REPAIRS.md",
+    "sha256": "07b28379673b51f29aeefdbb6fdab43b606ca428df31085d4b11de54c5226285",
+    "lines": 176,
+    "task_markers": [
+      {
+        "line": 82,
+        "text": "- It does **not** refuse an in-sample replay. A registry of artefacts with effective dates is not built.",
+        "context": "  Every ledger record already carries the cut-off.\n- It does **not** refuse an in-sample replay. A registry of artefacts with effective dates is not built.\n\n### 3.5 The twins count what they did"
+      }
+    ]
+  },
+  {
+    "path": "docs\\44_AMBITIOUS_FORECASTING_MODEL_ROADMAP.md",
+    "sha256": "e406e55e26cce92411bce7667151fdc79964e609c6a915b56cb0ee6876239d10",
+    "lines": 225,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\45_FORECAST_IMPLEMENTATION_MATRIX.md",
+    "sha256": "b40083b13477de8272cfa05c26230774bff301532ce6bff672f3b514ffa3c07c",
+    "lines": 226,
+    "task_markers": [
+      {
+        "line": 208,
+        "text": "## 10. Reply to docs/46 (11 Nov, 08:30, before the open)",
+        "context": "\n## 10. Reply to docs/46 (11 Nov, 08:30, before the open)\n\nAll five findings were checked and hold. Three are fixed and tested now. Two are deliberately left until after the"
+      },
+      {
+        "line": 218,
+        "text": "| 3 | A path that ends before the horizon is labelled \"neither\" | **Not fixed today** | It is real: `targets.label` gives \"neither\" when the recording ends inside the horizon. The fix changes the target specification, and the engine refuses a model fitted on another specification. Changing it 45 minutes before the open would silence the forecaster for the day. After the session: new target version, rebuild `origins`, refit, and count the affected rows (origins in the last 300 s of each recorded part) |",
+        "context": "| 5 | \"Published\" inferred from a truthy field | **Fixed** | `published` must be a time `YYYY-MM-DD HH:MM:SS` before that session's 09:15 open. Anything else, including a later time, is reported as simulated availability |\n| 3 | A path that ends before the horizon is labelled \"neither\" | **Not fixed today** | It is real: `targets.label` gives \"neither\" when the recording ends inside the horizon. The fix changes the target specification, and the engine refuses a model fitted on another specification. Changing it 45 minutes before the open would silence the forecaster for the day. After the session: new target version, rebuild `origins`, refit, and count the affected rows (origins in the last 300 s of each recorded part) |\n| 4 | The validated registry is not wired into engine start | **Not fixed today** | True: the engine loads `config.PREDICT_MODEL` directly. Today that is `model_v2`, fitted through 9 Nov, so today is unseen for it. Wiring needs the two loading modes docs/46 asks for (chronological, discovery) and a test of the hash chosen per session. Not a change for the last hour before a session |\n"
+      },
+      {
+        "line": 219,
+        "text": "| 4 | The validated registry is not wired into engine start | **Not fixed today** | True: the engine loads `config.PREDICT_MODEL` directly. Today that is `model_v2`, fitted through 9 Nov, so today is unseen for it. Wiring needs the two loading modes docs/46 asks for (chronological, discovery) and a test of the hash chosen per session. Not a change for the last hour before a session |",
+        "context": "| 3 | A path that ends before the horizon is labelled \"neither\" | **Not fixed today** | It is real: `targets.label` gives \"neither\" when the recording ends inside the horizon. The fix changes the target specification, and the engine refuses a model fitted on another specification. Changing it 45 minutes before the open would silence the forecaster for the day. After the session: new target version, rebuild `origins`, refit, and count the affected rows (origins in the last 300 s of each recorded part) |\n| 4 | The validated registry is not wired into engine start | **Not fixed today** | True: the engine loads `config.PREDICT_MODEL` directly. Today that is `model_v2`, fitted through 9 Nov, so today is unseen for it. Wiring needs the two loading modes docs/46 asks for (chronological, discovery) and a test of the hash chosen per session. Not a change for the last hour before a session |\n\nTests: 3 more in `tests/test_forecast_repairs.py`. Full suite on the idle machine at 08:30: **543 passed, 8 skipped,"
+      }
+    ]
+  },
+  {
+    "path": "docs\\46_FORECAST_CORRECTNESS_REVIEW_LIVE_SESSION.md",
+    "sha256": "971b8f9d4ece542175bca1c6a51e61673d02e40094c6bb2ffe3f381c4a99fd07",
+    "lines": 68,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\47_ADVANCED_FORECASTING_RESEARCH.md",
+    "sha256": "2f605d427a120cc9d1964cc0d086cd5b38e2612f41e521263b0dca94cab901e2",
+    "lines": 1180,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\48_FORECAST_LAB.md",
+    "sha256": "70f55a58a81dcb467e25121ad7d629075028ea8ed4401378c5472c34727f891f",
+    "lines": 131,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\49_TRAILING_AND_REENTRY_STUDY.md",
+    "sha256": "ca62c51cbf2dc3678fce0be25678c76b38e9e7308ad931fe2bee2a90d2bd6933",
+    "lines": 103,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\50_FORECAST_LAB_V2_AND_PENDING_WORK.md",
+    "sha256": "a634e1e144c1782f5e6373118c914f0fa3b73f0ba81238631e4eb4398c2b243f",
+    "lines": 214,
+    "task_markers": [
+      {
+        "line": 6,
+        "text": "This document says what was built, the evidence on sessions each model had not seen, and what is still open.",
+        "context": "\nThis document says what was built, the evidence on sessions each model had not seen, and what is still open.\n**Display and shadow only: nothing here changes the champion, the pool or the Conductor.** \"No losing trade\" is unmet.\n"
+      },
+      {
+        "line": 183,
+        "text": "## 10. Still open",
+        "context": "\n## 10. Still open\n\n- The admission model: waits for p43's untraded triggers."
+      }
+    ]
+  },
+  {
+    "path": "docs\\51_build_plan.md",
+    "sha256": "98f0549b0162d760ecc80b56f51a9ab07b5012756b71c8d1f79e2c22abd18493",
+    "lines": 176,
+    "task_markers": [
+      {
+        "line": 55,
+        "text": "## 3. The 16 packages",
+        "context": "\n## 3. The 16 packages\n\nOrder: PKG-01 first, before p43 finishes at 08:10. Before 09:15 on 12 Nov, only where tests pass: PKG-02 (you then"
+      },
+      {
+        "line": 83,
+        "text": "## 4. Not built, and why",
+        "context": "\n## 4. Not built, and why\n\nThe round table set aside 21 ideas or parts of ideas. All 21 are listed here."
+      }
+    ]
+  },
+  {
+    "path": "docs\\53_nightly_runbook.md",
+    "sha256": "ce4d5bc9fcbf483e02eb99a9d14dc7ea4ef871cc890606c9e3fa6882e1dc144b",
+    "lines": 210,
+    "task_markers": [
+      {
+        "line": 201,
+        "text": "## 9. Still open (needs another package or your OK)",
+        "context": "\n## 9. Still open (needs another package or your OK)\n\n- `research/forecast_lab/train.py final` still writes brain.joblib directly, with no temp file and no check. Use"
+      }
+    ]
+  },
+  {
+    "path": "docs\\54_WHY_QUIET_12NOV.md",
+    "sha256": "240370b0cb18d2b2c92cd4883c60870a8860a4474acb6385c35a7477eabf7405",
+    "lines": 104,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\55_RUNTIME_FIXES_13NOV.md",
+    "sha256": "ffce1e3ef1d4675e7b9c2951883caa98995f8814e12e884e40f2c925156b74be",
+    "lines": 49,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\56_BUILD_13NOV_EVENING.md",
+    "sha256": "089604f302a0db080e4a1f34c9c1d0a248158fdf59a93e4e0b20a9dc52bf939b",
+    "lines": 108,
+    "task_markers": [
+      {
+        "line": 43,
+        "text": "four expiry days it lifts 9 Nov from +43 % to +100 % but cuts 27 Oct from +532 % to +338 %. Not built.",
+        "context": "Rejected by Phase B on 13 Nov: the expiry profit floor (R05 `c20_9y_xf`, 0.6 of the peak after +30 %). Per-second on all\nfour expiry days it lifts 9 Nov from +43 % to +100 % but cuts 27 Oct from +532 % to +338 %. Not built.\n\nOffline check of the built code (`account_sim.simulate(policy=)`, 17 days, early = 19 Oct to 6 Nov, late = 9 to 12 Nov"
+      }
+    ]
+  },
+  {
+    "path": "docs\\57_FASTLAB_AND_EXPIRY_REGIME_14NOV.md",
+    "sha256": "3ee02e0522667310260f695f4bc7cfba6b105e1ea03da9419a35ee0213155ee5",
+    "lines": 146,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\57_SYSTEM_PROFITABILITY_REVIEW.md",
+    "sha256": "0517567cdbe8a70e5d39c87098bff9787345832839c073da91ad94b0945a72b2",
+    "lines": 408,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\58_FOUR_YEAR_TEST_14NOV.md",
+    "sha256": "af06f0d3f44a312652cf3dfb02d0e7463f3cfa9bbdebb6f47ef29c096518b782",
+    "lines": 280,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\59_CURRENT_STATE_AND_WAY_FORWARD.md",
+    "sha256": "be45a25aaa2026dc4b26e5a7774ceb7c8e895902f806180573efd438ce121ccc",
+    "lines": 249,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\59_EVIDENCE.txt",
+    "sha256": "ff115382bc754ebffcf882cac496843ef8dc8f6936062a034afd886d74f9949f",
+    "lines": 114,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\60_night_report.html",
+    "sha256": "32938600a3391fe58c025c8141e552a7f0e6e1581558d1325511ffd1788ce77c",
+    "lines": 195,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\60_THIRTY_AGENT_SEARCH_14NOV.md",
+    "sha256": "043613c33fd3123ea339bb8add32ca107e688d4d0988014f951d4466962715dd",
+    "lines": 161,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\61_CODE_REVIEW_15NOV.md",
+    "sha256": "5004cf5429193a33e3c94fd1c4edf883a12fba15482a7757ebff17eae381da11",
+    "lines": 154,
+    "task_markers": [
+      {
+        "line": 103,
+        "text": "## 5. Open",
+        "context": "\n## 5. Open\n\n* Monday 16 Nov is the first live session for every book, account and card added since Friday."
+      },
+      {
+        "line": 153,
+        "text": "Tests: `tests/test_live_path_15nov.py` (10). Still open from the surveys: the points listed in `docs/62` sections 4 to",
+        "context": "\nTests: `tests/test_live_path_15nov.py` (10). Still open from the surveys: the points listed in `docs/62` sections 4 to\n16 that are not in the table above."
+      }
+    ]
+  },
+  {
+    "path": "docs\\62_REVIEWER_BRIEF_15NOV.md",
+    "sha256": "9fb8420c159951fa9ac4a45111ec8016f861a9838d54f82d8d4c03f3da07e481",
+    "lines": 821,
+    "task_markers": [
+      {
+        "line": 707,
+        "text": "## 19. Known weaknesses and open risks",
+        "context": "\n## 19. Known weaknesses and open risks\n\nThe largest weakness is not in the code: the system trades a pattern that four years of data do not support. The rest are ranked by how much they could mislead a decision."
+      }
+    ]
+  },
+  {
+    "path": "docs\\63_ADVANCED_DECISION_SYSTEM_REVIEW_15NOV.md",
+    "sha256": "555a0cfe7553e2b671e61b96cf6e0421875adec1ded0e4f53a89e124fabf2bef",
+    "lines": 391,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\64_FIRST_STEP_AFTER_OUTSIDE_REVIEW_15NOV.md",
+    "sha256": "42d81398411d7b7f9b356ea42fc31e590bf3c33150c037c5ceda2a2a05103086",
+    "lines": 433,
+    "task_markers": [
+      {
+        "line": 96,
+        "text": "section 5.1, which is not built.",
+        "context": "What the funnel cannot see: a market move that fired no pool book. That needs the decision ledger of `docs/63`\nsection 5.1, which is not built.\n\n### 3.3 Exits that still run when the underlying prices are missing"
+      },
+      {
+        "line": 121,
+        "text": "## 5. Open",
+        "context": "\n## 5. Open\n\n* **The expiry-day fill window.** Built as a shadow twin after the owner's \"Yes, build it\": section 6."
+      },
+      {
+        "line": 406,
+        "text": "and it is still open.",
+        "context": "several points a day and no better, and it may be unfair to the rent trail. This is `docs/63`'s first item, parity,\nand it is still open.\n\n## 9. Before the first live session (owner, 16 Nov: \"Is the code ready to run in production? Check thoroughly\")"
+      }
+    ]
+  },
+  {
+    "path": "docs\\65_MORE_WAYS_TO_TRADE_16NOV.md",
+    "sha256": "4f18c42b083f42fc26634323d4ffb72e5faba548c13b181d3da60c1a748f5496",
+    "lines": 384,
+    "task_markers": [
+      {
+        "line": 170,
+        "text": "| A new 10-minute high or low only while the option is cheap against the movement delivered (`ch_break`: gamma rent of 1 or more) | 48 trades, 21 winners, +232.1 %, +161.3 without its best day; the same trigger without the gate +0.6 % a trade against +5.7 % with it | -28.5: its winners are moves the main family is already riding | the one entry gated by option mathematics that holds on its own. Ported, but NOT switched on: its independent check failed (its data-gap guard does not work on the engine's price feed, and it is slow at 0.4 ms a second). To repair, then shadow. |",
+        "context": "| Failed break of the day's high or low, normal days (`rev_fbreak`) | 6 trades on 4 days, 4 winners, +41.0 %; +1.98 % a trade on 444 events in 365 older sessions | +93.5, better 3, worse 0 | six trades; a shadow book |\n| A new 10-minute high or low only while the option is cheap against the movement delivered (`ch_break`: gamma rent of 1 or more) | 48 trades, 21 winners, +232.1 %, +161.3 without its best day; the same trigger without the gate +0.6 % a trade against +5.7 % with it | -28.5: its winners are moves the main family is already riding | the one entry gated by option mathematics that holds on its own. Ported, but NOT switched on: its independent check failed (its data-gap guard does not work on the engine's price feed, and it is slow at 0.4 ms a second). To repair, then shadow. |\n| Three other reversal entries, four other volatility entries, four other trend entries | lose, or lose without their best day | negative | dropped |\n"
+      },
+      {
+        "line": 262,
+        "text": "Still running at the time of writing (16 Nov, 21:40). This section is written when all six sessions have finished.",
+        "context": "\nStill running at the time of writing (16 Nov, 21:40). This section is written when all six sessions have finished.\n\n## 7. How the live account decides, from 17 Nov"
+      },
+      {
+        "line": 325,
+        "text": "  second later. Not fixed.",
+        "context": "* When the filler and the main family want the same contract, the take-over still sells it and buys it back a\n  second later. Not fixed.\n* With no futures and no index price (a feed restart), the account leaves a trade copied from a book that is not\n  stepped in that state, such as the live filler, at the option's bid as soon as that option has a fresh quote. With"
+      },
+      {
+        "line": 337,
+        "text": "* Still open from the agents: eight duplicate grid books cost step time and are not removed; R-019 and R-020 failed",
+        "context": "  only when asked. Its own command line does neither and says so in its report.\n* Still open from the agents: eight duplicate grid books cost step time and are not removed; R-019 and R-020 failed\n  on their forward days and remain registered as shadow rules only; 158 photograph items are on the red-team agent's\n  throw-out list and nothing in the engine yet refuses a rule on one of them."
+      }
+    ]
+  },
+  {
+    "path": "docs\\council\\00_INDIVIDUAL_REPORTS.md",
+    "sha256": "6b791296e90569b5c8e37a4b6d732f02de7c039a6eec7c6733470fe4fd812f70",
+    "lines": 1751,
+    "task_markers": [
+      {
+        "line": 137,
+        "text": "**T3. D-020 is marked DECIDED, but three of its parts are not built. Severity: medium.**",
+        "context": "\n**T3. D-020 is marked DECIDED, but three of its parts are not built. Severity: medium.**\n- **What D-020 lists:** \"mid-price IV with uncertainty band ... charm/vanna ... sticky-IV P&L attribution\" (`docs/02_DECISION_LOG.md:28`).\n- **What the code has:** `grep -i 'vanna|charm|attribution|iv_bid|uncertainty' apex` finds nothing. Only a single mid IV exists."
+      },
+      {
+        "line": 515,
+        "text": "`_open(create=True)` unlinks a live segment (`table.py:69-76`). On POSIX that lets a second instance start next to orphaned children, with two engines then writing the same paper files. The port check catches this only while the orphaned gateway is still running. Windows correctly raises `FileExistsError` here.",
+        "context": "**T8. Linux only: a second instance can replace a segment that is still in use. Severity: low. Verified by read.**\n`_open(create=True)` unlinks a live segment (`table.py:69-76`). On POSIX that lets a second instance start next to orphaned children, with two engines then writing the same paper files. The port check catches this only while the orphaned gateway is still running. Windows correctly raises `FileExistsError` here.\n\n**T9. Possible but not observed: the `StateBlob` header may not be atomic. Severity: low, unverified.**"
+      },
+      {
+        "line": 598,
+        "text": "## Ideas from GitHub (all opened or cloned into /tmp/council/07/)",
+        "context": "\n## Ideas from GitHub (all opened or cloned into /tmp/council/07/)\n\n1. **pytest-dev/pluggy** (https://github.com/pytest-dev/pluggy, MIT). Borrow the \"hookspec plus registration-time verification\" idea from `src/pluggy/_manager.py:_verify_hook` (lines 429+, which rejects implementations whose arguments are not in the spec) and `check_pending()` (479)."
+      },
+      {
+        "line": 859,
+        "text": "- Effect: the comment's \"overnight repricing\" claim (`config.py:56`) and the domino's in-session sigma logic (`domino.py:84-89`) rest on a 9:15 jump that may now arrive at about 9:08. Options still open with a jump at 9:15.",
+        "context": "- Since 8 Dec 2025, NSE runs a pre-open session for futures (not options): orders 9:00-9:08, matching 9:08-9:12, buffer to 9:15. The 9:15 futures price is now discovered in an auction.\n- Effect: the comment's \"overnight repricing\" claim (`config.py:56`) and the domino's in-session sigma logic (`domino.py:84-89`) rest on a 9:15 jump that may now arrive at about 9:08. Options still open with a jump at 9:15.\n- Check (unverified): Monday's recorder should log whether Breeze streams futures ticks between 9:08 and 9:15. If it does, those ticks land in `last_msg` but outside `fut_sigma`, which is fine.\n- Separate effect: the first 10 minutes of the open feed the 20-minute EWMA. That inflates sigma at 9:25, when entries open (unverified size)."
+      },
+      {
+        "line": 1523,
+        "text": "## Ideas from GitHub (all opened)",
+        "context": "\n## Ideas from GitHub (all opened)\n\n1. **gitleaks/gitleaks** — https://github.com/gitleaks/gitleaks — MIT."
+      },
+      {
+        "line": 1740,
+        "text": "## Ideas from GitHub (all opened)",
+        "context": "\n## Ideas from GitHub (all opened)\n1. **gostevehoward/confseq** — https://github.com/gostevehoward/confseq — MIT. Borrow `src/confseq/betting.py` (betting confidence sequences for bounded means) or the normal-mixture boundary. Map: a new **observer** in `learning.py` that shows an *always-valid* confidence sequence on champion trade returns (clipped to e.g. [−100, +300]%). It stays valid under daily looks, unknown sigma and champion swaps if the stream is pooled. It needs no assumed sd, so it fixes F1's root cause. Run it beside the SPRT, report-only, and later make it the GO criterion through a logged decision.\n2. **esvhd/pypbo** — https://github.com/esvhd/pypbo — **AGPL-3.0, concept only.** The Probability of Backtest Overfitting (CSCV) and Deflated Sharpe ideas. Map: a nightly **observer** that treats the 13 non-control books' daily log-returns as the trial matrix and reports PBO, i.e. how often the in-sample best book ranks below median out of sample. If PBO > 0.5, champion swaps are chasing noise. Write it from the paper; do not copy code."
+      }
+    ]
+  },
+  {
+    "path": "docs\\council\\BRIEF.md",
+    "sha256": "264f8502172fdc9add43f7b78f516e45be5a1bf507ef6b91d479a2ef7449a6dd",
+    "lines": 46,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_01_microstructure.md",
+    "sha256": "5fa608123655d8ae1fe962b6191a0c276c2d5a19974c8185a5715046365b6d09",
+    "lines": 67,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_02_greeks.md",
+    "sha256": "5195962adcdae307bc249662f950e62a03dba72366a57852621118c3818f745c",
+    "lines": 106,
+    "task_markers": [
+      {
+        "line": 37,
+        "text": "**T3. D-020 is marked DECIDED, but three of its parts are not built. Severity: medium.**",
+        "context": "\n**T3. D-020 is marked DECIDED, but three of its parts are not built. Severity: medium.**\n- **What D-020 lists:** \"mid-price IV with uncertainty band ... charm/vanna ... sticky-IV P&L attribution\" (`docs/02_DECISION_LOG.md:28`).\n- **What the code has:** `grep -i 'vanna|charm|attribution|iv_bid|uncertainty' apex` finds nothing. Only a single mid IV exists."
+      }
+    ]
+  },
+  {
+    "path": "docs\\council\\member_03_statistics.md",
+    "sha256": "bba6682770a9b3440fade7aa75d6dd5bf3e619b4f8e87c9ea3cdfac725a1945a",
+    "lines": 99,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_04_replay.md",
+    "sha256": "e8f918b8e33d821e3f8238e1a529e923870cecec7aff901dd14c562315379e42",
+    "lines": 85,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_05_feed.md",
+    "sha256": "123d2f60feaf662b66bb3c8cedc1256d83d175769a6e9dc2016043a335573bd7",
+    "lines": 62,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_06_ipc.md",
+    "sha256": "4792a61ec86c5a4d0d0ab2d3d58f387f76188b939e7e90203404b5319186f498",
+    "lines": 87,
+    "task_markers": [
+      {
+        "line": 51,
+        "text": "`_open(create=True)` unlinks a live segment (`table.py:69-76`). On POSIX that lets a second instance start next to orphaned children, with two engines then writing the same paper files. The port check catches this only while the orphaned gateway is still running. Windows correctly raises `FileExistsError` here.",
+        "context": "**T8. Linux only: a second instance can replace a segment that is still in use. Severity: low. Verified by read.**\n`_open(create=True)` unlinks a live segment (`table.py:69-76`). On POSIX that lets a second instance start next to orphaned children, with two engines then writing the same paper files. The port check catches this only while the orphaned gateway is still running. Windows correctly raises `FileExistsError` here.\n\n**T9. Possible but not observed: the `StateBlob` header may not be atomic. Severity: low, unverified.**"
+      }
+    ]
+  },
+  {
+    "path": "docs\\council\\member_07_architecture.md",
+    "sha256": "3754921f7d90e49ba364a35a79e337e58bc623c86f3267642befdccab4fb4715",
+    "lines": 74,
+    "task_markers": [
+      {
+        "line": 44,
+        "text": "## Ideas from GitHub (all opened or cloned into /tmp/council/07/)",
+        "context": "\n## Ideas from GitHub (all opened or cloned into /tmp/council/07/)\n\n1. **pytest-dev/pluggy** (https://github.com/pytest-dev/pluggy, MIT). Borrow the \"hookspec plus registration-time verification\" idea from `src/pluggy/_manager.py:_verify_hook` (lines 429+, which rejects implementations whose arguments are not in the spec) and `check_pending()` (479)."
+      }
+    ]
+  },
+  {
+    "path": "docs\\council\\member_08_testing.md",
+    "sha256": "a2af14c56d14da6240210bb04db86065e7283bccd8ec082eb02cec6df6f49e09",
+    "lines": 75,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_09_dashboard.md",
+    "sha256": "b80e85cd99bfda86be160194e437c7d8fc3d587086915bd4446cbc5a1bf429f0",
+    "lines": 105,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_10_nse.md",
+    "sha256": "97cac040dda270e83d2a8862f6ded51082094b616e5329f47dbce619d1a58ede",
+    "lines": 77,
+    "task_markers": [
+      {
+        "line": 42,
+        "text": "- Effect: the comment's \"overnight repricing\" claim (`config.py:56`) and the domino's in-session sigma logic (`domino.py:84-89`) rest on a 9:15 jump that may now arrive at about 9:08. Options still open with a jump at 9:15.",
+        "context": "- Since 8 Dec 2025, NSE runs a pre-open session for futures (not options): orders 9:00-9:08, matching 9:08-9:12, buffer to 9:15. The 9:15 futures price is now discovered in an auction.\n- Effect: the comment's \"overnight repricing\" claim (`config.py:56`) and the domino's in-session sigma logic (`domino.py:84-89`) rest on a 9:15 jump that may now arrive at about 9:08. Options still open with a jump at 9:15.\n- Check (unverified): Monday's recorder should log whether Breeze streams futures ticks between 9:08 and 9:15. If it does, those ticks land in `last_msg` but outside `fut_sigma`, which is fine.\n- Separate effect: the first 10 minutes of the open feed the 20-minute EWMA. That inflates sigma at 9:25, when entries open (unverified size)."
+      }
+    ]
+  },
+  {
+    "path": "docs\\council\\member_11_regime.md",
+    "sha256": "7b54fee7a4aeb87ce8720e8f329925c63845e7e94e15a86205f795d7f84a899c",
+    "lines": 86,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_12_domino.md",
+    "sha256": "9970a7df4897b868230c290afa948a88ebb8f2899f933904f7fde9d691f15a93",
+    "lines": 86,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_13_oi_gex.md",
+    "sha256": "38a18cd0bc1a86a5f7c17e7a4fec7f02bc001d6f4d73c2ae748608e0d1599453",
+    "lines": 96,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_14_experiments.md",
+    "sha256": "a9b10995c9b6c9c192ddf0d55e781882b842a410ec69055a77e50d183162b454",
+    "lines": 82,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_15_observability.md",
+    "sha256": "8cf68e8924fe229c01555447a3e52bb6db59b7ee84e14e6d927b2175fe63810d",
+    "lines": 74,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_16_performance.md",
+    "sha256": "5dfa97cf55f5dfb5c247f921073a5c4d2447983cc480dc9654c86072dd655598",
+    "lines": 112,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_17_safety.md",
+    "sha256": "c4bd70255be2a6ccbf47179464ef1074f416baa6608aeda697a5b7dd2666e1e5",
+    "lines": 108,
+    "task_markers": [
+      {
+        "line": 72,
+        "text": "## Ideas from GitHub (all opened)",
+        "context": "\n## Ideas from GitHub (all opened)\n\n1. **gitleaks/gitleaks** — https://github.com/gitleaks/gitleaks — MIT."
+      }
+    ]
+  },
+  {
+    "path": "docs\\council\\member_18_exits.md",
+    "sha256": "3d7ac8d4ed5b50f722264bf2c03d1a6588ca86c5b3bbc9eb00ed875a7297da12",
+    "lines": 56,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_19_data.md",
+    "sha256": "f1f684191279be0ec8450ea38cd811b9c86ff99dcc2c5ddcc97e7556cdd7f239",
+    "lines": 60,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\council\\member_20_skeptic.md",
+    "sha256": "2e21709cd8ee07d12c8edfcfd79fef8d8d49f2401a2ac878d38bc419b56bfa75",
+    "lines": 67,
+    "task_markers": [
+      {
+        "line": 56,
+        "text": "## Ideas from GitHub (all opened)",
+        "context": "\n## Ideas from GitHub (all opened)\n1. **gostevehoward/confseq** — https://github.com/gostevehoward/confseq — MIT. Borrow `src/confseq/betting.py` (betting confidence sequences for bounded means) or the normal-mixture boundary. Map: a new **observer** in `learning.py` that shows an *always-valid* confidence sequence on champion trade returns (clipped to e.g. [−100, +300]%). It stays valid under daily looks, unknown sigma and champion swaps if the stream is pooled. It needs no assumed sd, so it fixes F1's root cause. Run it beside the SPRT, report-only, and later make it the GO criterion through a logged decision.\n2. **esvhd/pypbo** — https://github.com/esvhd/pypbo — **AGPL-3.0, concept only.** The Probability of Backtest Overfitting (CSCV) and Deflated Sharpe ideas. Map: a nightly **observer** that treats the 13 non-control books' daily log-returns as the trial matrix and reports PBO, i.e. how often the in-sample best book ranks below median out of sample. If PBO > 0.5, champion swaps are chasing noise. Write it from the paper; do not copy code."
+      }
+    ]
+  },
+  {
+    "path": "docs\\design_council\\BRIEF.md",
+    "sha256": "913b4f2ceb093bc6d90537b2cb3b7ab4f0d86a0d5390299d5de4d7f602429f80",
+    "lines": 39,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\design_council\\designer_1_hierarchy.md",
+    "sha256": "0ff715a44fa839be5be8d90eebac073fd2543be5aff6374dea824c4ca4b62517",
+    "lines": 85,
+    "task_markers": [
+      {
+        "line": 69,
+        "text": "## 4. Wireframe (OPEN, 1500 px, first viewport)",
+        "context": "\n## 4. Wireframe (OPEN, 1500 px, first viewport)\n\n```"
+      }
+    ]
+  },
+  {
+    "path": "docs\\design_council\\designer_2_trader.md",
+    "sha256": "492cd3c9012ce60d9f84798a6b8f4ab5aa6a98ec6eeab1c678822f0fc3e24f9f",
+    "lines": 76,
+    "task_markers": [
+      {
+        "line": 62,
+        "text": "## 4. Wireframe (open, 1500 px)",
+        "context": "\n## 4. Wireframe (open, 1500 px)\n\n```"
+      }
+    ]
+  },
+  {
+    "path": "docs\\design_council\\designer_3_colour.md",
+    "sha256": "5e181a587d628df570d014a5c0b05cfcb120740239860c3a5f514e20849ac42e",
+    "lines": 106,
+    "task_markers": [
+      {
+        "line": 93,
+        "text": "## 4. Wireframe (open, losing)",
+        "context": "\n## 4. Wireframe (open, losing)\n\n```"
+      }
+    ]
+  },
+  {
+    "path": "docs\\design_council\\designer_4_motion.md",
+    "sha256": "e6ce32313054dd39b24c4a7e2397c6c2f1132743cf05f7b9f6b6a54fe682a83a",
+    "lines": 83,
+    "task_markers": [
+      {
+        "line": 72,
+        "text": "## 4. Wireframe (open)",
+        "context": "\n## 4. Wireframe (open)\n\n```"
+      }
+    ]
+  },
+  {
+    "path": "docs\\design_council\\designer_5_layout.md",
+    "sha256": "355c15080b220fa4296778ad6cb63ed0a8c98f09a69f76e4d6b329a97dd8fbd2",
+    "lines": 88,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\design_council\\RESOLVED.md",
+    "sha256": "3de515abc9cc19cb0f3e8cd72385398e88c6967fb1ae718d2925e84d843612dd",
+    "lines": 84,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\00_MASTER_PLAN.md",
+    "sha256": "9149480d82276f8355fd7ac3b1e389f2c62d4cbd1d858613869f8fe715e18b14",
+    "lines": 371,
+    "task_markers": [
+      {
+        "line": 311,
+        "text": "| `R07\\phaseB_ms_alldays.py todo`, `feat <part>` per part, `eval`; then `R07\\phaseB_ms_gate.py`; `R07\\phaseB_l1_ofi_ticks.py <part>` | Forward-speed veto; true OFI. `eval` on 23 parts may pass 3 min: ask first |",
+        "context": "| `R09\\phaseB_sister_extract_all.py` (one part per run; 1 to 4 min each, some parts may need a split), then `R09\\phaseB_sister_wf.py` | Sister lead walk-forward on the late days |\n| `R07\\phaseB_ms_alldays.py todo`, `feat <part>` per part, `eval`; then `R07\\phaseB_ms_gate.py`; `R07\\phaseB_l1_ofi_ticks.py <part>` | Forward-speed veto; true OFI. `eval` on 23 parts may pass 3 min: ask first |\n| `R16\\phaseB_vwap_exit_gao.py <day>` per day | VWAP trailing exit; Gao first/last half hour |\n| `R03\\phaseB_daytypes_dsv2.py` | Day labels with weighted heavyweight features |"
+      }
+    ]
+  },
+  {
+    "path": "docs\\research\\13nov\\R01_c20_entry_teardown.md",
+    "sha256": "bc3b5cde403ed3a75150f6b628c1cc7f45d719b0b1a35e383f93b8ecd1c5d0af",
+    "lines": 270,
+    "task_markers": [
+      {
+        "line": 216,
+        "text": "### E5. Opening drive and the noise boundary (`s11_open.py`, `s12_noise.py`)",
+        "context": "\n### E5. Opening drive and the noise boundary (`s11_open.py`, `s12_noise.py`)\n\n| Day | First c20 trigger | Day move by then (pts) | Result |"
+      },
+      {
+        "line": 250,
+        "text": "* `data/research/13nov/work/R01/phaseB_c20_complements.py ALL` runs every normal day in ds_v2 (12 Nov is not built).",
+        "context": "\n* `data/research/13nov/work/R01/phaseB_c20_complements.py ALL` runs every normal day in ds_v2 (12 Nov is not built).\n  It gives the c20 replica arm census and the FLAG, GRIND and REV families with c20_9x normal-day exits.\n* `data/research/13nov/work/R01/phaseB_pb_sweep.py` covers: the arm census with the futures continuation 15 and"
+      }
+    ]
+  },
+  {
+    "path": "docs\\research\\13nov\\R02_exit_hold_teardown.md",
+    "sha256": "750f13e910e92ad28f8cee392e9f38bac38b331fe8ab3e03bdf8b25adcabcf50",
+    "lines": 293,
+    "task_markers": [
+      {
+        "line": 277,
+        "text": "| `phaseB_merge.py` | Merges every run and scores each variant walk-forward (19 Oct to 4 Nov against 5 to 11 Nov). Reports strike rate, change in log return, without the best trade, losing book-days, worst book-day, the Conductor subset per day, the per-test-day change, and a promotion-screen PASS flag. 12 Nov is not built. |",
+        "context": "| `phaseB_paths.py <part> <chunk>` | Runs `a4_paths.py` (63 variants: the 51 above plus expiry TP 55/60/70 %, smoothed-bid stops, expiry forward stops, PGB on every book). Writes `a4_B_<part>_<chunk>.json`. |\n| `phaseB_merge.py` | Merges every run and scores each variant walk-forward (19 Oct to 4 Nov against 5 to 11 Nov). Reports strike rate, change in log return, without the best trade, losing book-days, worst book-day, the Conductor subset per day, the per-test-day change, and a promotion-screen PASS flag. 12 Nov is not built. |\n\n## Variants tried (multiple testing)"
+      }
+    ]
+  },
+  {
+    "path": "docs\\research\\13nov\\R03_day_type_regime.md",
+    "sha256": "bf4f4a067f3bdc3fe18caa3b5aa982eaf423d7ddabcb4e1e8da2a6f2ee21aa46",
+    "lines": 298,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\R04_weather_combinatorics_entry.md",
+    "sha256": "97207dbd5ec6ec3ddcad6ccd58bfe4dba2429685592812375222b01a3b95229a",
+    "lines": 246,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\R05_weather_hold_exit.md",
+    "sha256": "a0f9724d1201d7a93cc19270ddd0be5389f994a4e66fef1863c564de61d46235",
+    "lines": 222,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\R06_greeks_iv_strike_expiry.md",
+    "sha256": "2251fa48759b30e0af071d0203a607e7d528a5fc3dbeaabc3b1490b1044c5cf1",
+    "lines": 252,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\R07_microstructure_order_flow.md",
+    "sha256": "81389d35dcc42e44d81897e6263f6b987b13858eacf91bdca3483abc265859a7",
+    "lines": 283,
+    "task_markers": [
+      {
+        "line": 278,
+        "text": "| phaseB_ms_alldays.py | Step 1: per-second features for each ds_v2 part still missing (20 parts). Step 2: s3, s5, s6, s7, s8 on every part, outputs to `phaseB_s*_out.txt` | `py -3.13 phaseB_ms_alldays.py todo`, then `... feat <part>` once per part (about 20 s each today), then `... eval` |",
+        "context": "|---|---|---|\n| phaseB_ms_alldays.py | Step 1: per-second features for each ds_v2 part still missing (20 parts). Step 2: s3, s5, s6, s7, s8 on every part, outputs to `phaseB_s*_out.txt` | `py -3.13 phaseB_ms_alldays.py todo`, then `... feat <part>` once per part (about 20 s each today), then `... eval` |\n| phaseB_ms_gate.py | The four pre-registered vetoes of I5 on the pool books and the Conductor's trades, early against late, per day, strike rate, compounded return, losing days, without best trade and best day | `py -3.13 phaseB_ms_gate.py` (after eval) |\n| phaseB_l1_ofi_ticks.py | Event-level L1 OFI, multi-level OFI and signed trade flow from the raw tick tape, per second, and their score against the ds_v2 OFI | `py -3.13 phaseB_l1_ofi_ticks.py <part>`, then `... eval <part> ...` |"
+      }
+    ]
+  },
+  {
+    "path": "docs\\research\\13nov\\R08_heavyweights_weighted.md",
+    "sha256": "bbe5af1548ee8c2bf9502097c69e9f11be1d55220a63e99fd7cccc32311870d8",
+    "lines": 256,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\R09_sister_indices.md",
+    "sha256": "a35284b60c51d9dd8e532c83e6ce5ee2fe41bf69de7d6ef1ae5abfb2a0b8ec0f",
+    "lines": 234,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\R10_forecaster_stand_model.md",
+    "sha256": "4cea7628a18272177068a378c1ba8553c20f279005eb5b0a5147b5ace5534414",
+    "lines": 287,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\R11_forecaster_ui_spec.md",
+    "sha256": "0fd0fd7f148e53a0946d71af38cff1063c72d90234b353fd3ef507ed6cf992f2",
+    "lines": 254,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\R12_system_voice_commentary.md",
+    "sha256": "fd4702f4c7449853c1d1e4dfcd7af29b4b0285bc3639f35387c4db00e03f6996",
+    "lines": 321,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\R13_live_reliability.md",
+    "sha256": "cc2a31990efca31056a589679a7283efc2ace075d04b949acbee62cc4984f22d",
+    "lines": 495,
+    "task_markers": [
+      {
+        "line": 473,
+        "text": "### 13. Label the 09:15 wait as the open, not a data gap (display, high confidence)",
+        "context": "\n### 13. Label the 09:15 wait as the open, not a data gap (display, high confidence)\n* Every day the guard logs \"data gap: futures quote 327-380 s old\" at 09:15:00 and lifts it at 09:15:20. That is\n  the futures waking up at the open, and the 20 s wait is right. Logging it as a gap inflates the day's gap count."
+      }
+    ]
+  },
+  {
+    "path": "docs\\research\\13nov\\R14_engine_speed.md",
+    "sha256": "c95149229fb8816b3ae2682bf691c0d648adbc1d404ca144837710b767dd1f84",
+    "lines": 336,
+    "task_markers": [
+      {
+        "line": 278,
+        "text": "### 10. Strikes tape kept open",
+        "context": "\n### 10. Strikes tape kept open\n\n* Mechanism: one append handle per day, `write` plus `flush` per event, closed in `end_day` and `stop_path`. Same"
+      }
+    ]
+  },
+  {
+    "path": "docs\\research\\13nov\\R15_book_universe_ensemble.md",
+    "sha256": "4043d5987134623e7b956c62d285b20523570197420eca898adda187617a58c3",
+    "lines": 213,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\R16_internet_github_research.md",
+    "sha256": "8347b2bcc1293f6209e1f10673411b7871c464dccb0c21591903a7474b2d4166",
+    "lines": 283,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\R17_loss_avoidance.md",
+    "sha256": "89640379534c8b5493b1bd20a7e99e56ced65c14a1272aebc72524cca0f82731",
+    "lines": 240,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\R18_time_gap_expiry_events.md",
+    "sha256": "b358bec60b3da76e6c1251febf46b52bae59f698c2934bdebadd4eeb82758d94",
+    "lines": 232,
+    "task_markers": [
+      {
+        "line": 96,
+        "text": "### By gap, opening range, prior-day level and expiry (Conductor; pool in brackets)",
+        "context": "\n### By gap, opening range, prior-day level and expiry (Conductor; pool in brackets)\n\n| Group | Trades | Won | Mean % |"
+      },
+      {
+        "line": 173,
+        "text": "### Opening-drive and last-half-hour families (16 variants, all 107 books as one account)",
+        "context": "\n### Opening-drive and last-half-hour families (16 variants, all 107 books as one account)\n\n| Family | Early trades won / mean | Late trades won / mean | Verdict |"
+      },
+      {
+        "line": 191,
+        "text": "PE (with the unfilled gap) was still open when I read the log. One day; anecdote only.",
+        "context": "spot already below PDL): -7.1 %; the with-gap-unfilled veto and the beyond-PDL veto would both have blocked it. 14:29\nPE (with the unfilled gap) was still open when I read the log. One day; anecdote only.\n\n### Multiple testing"
+      }
+    ]
+  },
+  {
+    "path": "docs\\research\\13nov\\R19_statistics_overfitting.md",
+    "sha256": "c06b3ce77a40881a3b4ba6a7d88694993356a309d8496c450ed23e6092bac8a7",
+    "lines": 208,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\research\\13nov\\R20_adaptive_meta_controller.md",
+    "sha256": "9fe8cd470f5b5d6b6cde26d4bc63ee2fa76d7fc1fea68f4fadc3bbc295514252",
+    "lines": 271,
+    "task_markers": [
+      {
+        "line": 62,
+        "text": "| `docs/25:147, 244` | \"Contextual bandit over pre-registered entry methods, shadow only: NOT BUILT\" | Still not built; this report says a bandit is the wrong framing (Finding 2) |",
+        "context": "| `apex/engine_main.py:1677-1683` | Conductor step timed under `_ph_add(\"conductor\")` after all books | Good place for an adaptive layer: the books have already run, their closed trades are known, and the cost is measured |\n| `docs/25:147, 244` | \"Contextual bandit over pre-registered entry methods, shadow only: NOT BUILT\" | Still not built; this report says a bandit is the wrong framing (Finding 2) |\n\n## Evidence"
+      }
+    ]
+  },
+  {
+    "path": "docs\\research\\pre_monday_review.md",
+    "sha256": "e2fd0d468b6d16a7bcf74fa3f439a75cf2e3f4864c4d521495c52b635d5515d7",
+    "lines": 239,
+    "task_markers": [
+      {
+        "line": 80,
+        "text": "### H3. Futures impulse scale: the 4-pt seed is discarded on the first sample and pre-open zeros dilute σ15 → z inflated 1.5–2.5× for the first hour",
+        "context": "\n### H3. Futures impulse scale: the 4-pt seed is discarded on the first sample and pre-open zeros dilute σ15 → z inflated 1.5–2.5× for the first hour\n`apex/engine/domino.py:29-34` (`EW.add`: `a = max(1/n, …)` → with n=1, a=1 → `v = x`),\n`:73-83` (`r15 = 0.0` when the price is NaN, then `fut_sigma.add(abs(r15))` every second)."
+      },
+      {
+        "line": 157,
+        "text": "### M6. Dashboard: `pnlBuf` grows without bound while a position is open; `Math.max(1, ...pnlBuf.map())` will throw on a long hold and freeze `render()`",
+        "context": "\n### M6. Dashboard: `pnlBuf` grows without bound while a position is open; `Math.max(1, ...pnlBuf.map())` will throw on a long hold and freeze `render()`\n`apex/static/app.js:219, 254`. 4 Hz × a multi-hour hold (a trailing runner, or a 0DTE Δ≥0.9 hold\nuntil 15:25) → tens of thousands of elements; V8 throws `RangeError: Maximum call stack size"
+      }
+    ]
+  },
+  {
+    "path": "docs\\research\\repos_group_A.md",
+    "sha256": "bd47b6928763ced90134ada90663cf035056fff650e1e20e1c3729a004929148",
+    "lines": 358,
+    "task_markers": [
+      {
+        "line": 290,
+        "text": "## 5. \"openclaw-TradingAgents\": exact repo NOT FOUND; reviewed nearest match",
+        "context": "\n## 5. \"openclaw-TradingAgents\": exact repo NOT FOUND; reviewed nearest match\n\n**What I tried:**"
+      }
+    ]
+  },
+  {
+    "path": "docs\\research\\repos_group_B.md",
+    "sha256": "ac1636ba2022aa09e5365e562e4787d519f51abe76924dc95521365a3c50416f",
+    "lines": 456,
+    "task_markers": [
+      {
+        "line": 212,
+        "text": "## 3. JakeNesler/OpenProphet (successor to Claude_Prophet)",
+        "context": "\n## 3. JakeNesler/OpenProphet (successor to Claude_Prophet)\n\n**What it is.** A Go (Gin) trading backend for Alpaca, plus a Node.js agent server, an MCP tool server (45+ tools) and a web dashboard."
+      }
+    ]
+  },
+  {
+    "path": "docs\\research\\websites_myfno_icharts.md",
+    "sha256": "bd8446980c29f5da8b6ec1dcfaf327516960e492d4352593ebacef7f08dcc917",
+    "lines": 332,
+    "task_markers": []
+  },
+  {
+    "path": "docs\\teams\\G1_domino_lag.md",
+    "sha256": "b5f088ae62aa8c68c8d51f04c6ba98053871b0bc9479ddd25ed0278ff048f35c",
+    "lines": 279,
+    "task_markers": [
+      {
+        "line": 269,
+        "text": "## 9. Open questions for the owner",
+        "context": "\n## 9. Open questions for the owner\n1. Which domino have you actually watched? Name the usual first-mover(s) and the timescale you have in mind (seconds or minutes) — it decides whether F1 is looking for the right thing.\n2. For domino trades, do you want the convex ATM (bigger % move, exposed to IV sign and theta) or the delta-0.7–0.9 ITM that tracks the move (bigger capture in points, wider spread, more capital per lot)? The resume brain found ITM beat ATM on its own entries **[FACT]**; we would optimise F3 for your preference."
+      }
+    ]
+  },
+  {
+    "path": "docs\\teams\\G2_pressure_zones.md",
+    "sha256": "b2bac697ee32bbc1f0ffcc422e9d7b4b38a08a527a62710f477ab831d76cf1d6",
+    "lines": 245,
+    "task_markers": [
+      {
+        "line": 235,
+        "text": "## 9. Open questions for the owner",
+        "context": "\n## 9. Open questions for the owner\n\n1. Will you hold to the destination when the leg takes 10–40 minutes, or should the sail target the first ~100 pts of a void only? (Assumed: hold to destination or wind-reset, G6's trail.)"
+      }
+    ]
+  },
+  {
+    "path": "docs\\teams\\G3_orderbook_force.md",
+    "sha256": "ea6eb950031d7b8269343b79793025d648e9c9ec4ffacf89b50df00eaf281593",
+    "lines": 280,
+    "task_markers": [
+      {
+        "line": 263,
+        "text": "## 9. Open questions for the owner",
+        "context": "\n## 9. Open questions for the owner\n\n1. Is the picture you mean by \"number of buyers and sellers\" the broker terminal's five-level depth with order counts and the two totals? (Assumed yes.)"
+      }
+    ]
+  },
+  {
+    "path": "docs\\teams\\G4_greeks_instrument.md",
+    "sha256": "6ae54c131e94bf8f114b4f8c77e615052f31732e229a3c6fb877e1f88d9744cc",
+    "lines": 246,
+    "task_markers": [
+      {
+        "line": 64,
+        "text": "**D1 — Theta per minute. The brief's prior (§5.4: 0.3–0.5 pt/min morning, 1–1.5 pt/min afternoon in expiry week) is 3–10× too high for ATM at Nifty 23,000.** Computed [ANALYSIS]: 6-day ATM (prem 166) 0.033 pt per trading minute; Monday of expiry week (prem 75) 0.08; expiry Tuesday 11:00 (prem 38, IV 18%) 0.07; 14:00 (prem 27, IV 22%) 0.15; 15:00 ≈ 0.25. Over a 5-minute hold: 0.2–1.3 pts. Marco and Vikram: the owner's *felt* bleed is real but it is IV drift + spread, not theta. **Decided:** theta stays in the cost formula (it is the floor of the bleed), but the stall rule is not built on it; the vega term is. **Evidence that settles it:** on the recorded frames, the realised decay of the ATM straddle in windows where |Δspot| < 5 pts over 10 minutes, bucketed by DTE and time of day — this gives empirical theta+IV-drift per minute, which the engine will then use as a multiplier on BS theta.",
+        "context": "\n**D1 — Theta per minute. The brief's prior (§5.4: 0.3–0.5 pt/min morning, 1–1.5 pt/min afternoon in expiry week) is 3–10× too high for ATM at Nifty 23,000.** Computed [ANALYSIS]: 6-day ATM (prem 166) 0.033 pt per trading minute; Monday of expiry week (prem 75) 0.08; expiry Tuesday 11:00 (prem 38, IV 18%) 0.07; 14:00 (prem 27, IV 22%) 0.15; 15:00 ≈ 0.25. Over a 5-minute hold: 0.2–1.3 pts. Marco and Vikram: the owner's *felt* bleed is real but it is IV drift + spread, not theta. **Decided:** theta stays in the cost formula (it is the floor of the bleed), but the stall rule is not built on it; the vega term is. **Evidence that settles it:** on the recorded frames, the realised decay of the ATM straddle in windows where |Δspot| < 5 pts over 10 minutes, bucketed by DTE and time of day — this gives empirical theta+IV-drift per minute, which the engine will then use as a multiplier on BS theta.\n\n**D2 — Default strike.** Marco: just-ITM. Rao/Farah: on a 6-day contract ATM vs ITM1 is a wash in rupees (7.8% vs 6.6% of capital for a 25-pt move) and the ITM spread may cost the difference; on 1 DTE and 0DTE the ITM case is overwhelming (risk per point halves). Vikram: 0DTE ITM only. **Decided:** a DTE-dependent delta band (§5.3), spread-aware, with \"which strike is already moving\" as tie-break. **Evidence:** the recorder's measured spreads at ITM1/ITM2 at the moment of triggers, and the backtest's net ₹ per trigger by strike."
+      },
+      {
+        "line": 234,
+        "text": "## 9. Open questions for the owner",
+        "context": "\n## 9. Open questions for the owner\n\n1. Risk cap per trade as % of capital (we assume 6–8% for the exit geometry) and whether any daily stop exists — the streak table in §5.6 is the input."
+      }
+    ]
+  },
+  {
+    "path": "docs\\teams\\G5_data_platform_latency.md",
+    "sha256": "a9c77d102732f79590354ca118592ce8a9b797397706ac86c0a67a1ccb383048",
+    "lines": 310,
+    "task_markers": [
+      {
+        "line": 295,
+        "text": "## 9. Open questions for the owner",
+        "context": "\n## 9. Open questions for the owner\n\n1. On 16 Oct, how did you \"save\" the certificate — browser certificate viewer, `certmgr`? Please check: `certmgr.msc → Intermediate Certification Authorities` — is **GlobalSign GCC R46 EV TLS CA 2025** there, and dated when? And from the Windows box: `openssl s_client -connect livestream.icicidirect.com:443 -servername livestream.icicidirect.com -showcerts` — one certificate or two? (Plus `python -c \"import ssl,sys;print(sys.version, ssl.OPENSSL_VERSION)\"`.)"
+      }
+    ]
+  },
+  {
+    "path": "docs\\teams\\G6_execution_risk_capital.md",
+    "sha256": "9d91dd70d4aa3db68658c5e67e19035512b48aeb2bdf204638ff24ba8eb791f5",
+    "lines": 337,
+    "task_markers": [
+      {
+        "line": 119,
+        "text": "  still open after 5 s → ALARM (audio + banner), keep working at band edge, manual checklist",
+        "context": "  modify → max(lowerCktLm, bid'' − e2)          TTL 2.0 s     (band edge ≈ \"market\")\n  still open after 5 s → ALARM (audio + banner), keep working at band edge, manual checklist\n  if a notification says the SL already executed/partially → that is the exit; reconcile\n  ▼"
+      },
+      {
+        "line": 320,
+        "text": "## 9. Open questions for the owner",
+        "context": "\n## 9. Open questions for the owner\n\n1. Static IP: does your API key have a declared static IP, and is your home line static? If not, ISP static IP or cloud executor (we recommend ISP)."
+      }
+    ]
+  },
+  {
+    "path": "docs\\teams\\G7_red_team_validation.md",
+    "sha256": "b505dcea6ebdf411e1bb1ad1a81eb25ed386f74369a54f8de515ca63e16b8201",
+    "lines": 307,
+    "task_markers": [
+      {
+        "line": 288,
+        "text": "## 8. Top ten open questions only the owner can answer",
+        "context": "\n## 8. Top ten open questions only the owner can answer\n\nMerged with `03_OPEN_QUESTIONS.md`. **Promoted:** OQ-9 (measurement first) into Tier A and re-dated to Monday; OQ-3 (proceeds) stays Tier A. **New:** questions 1, 3, 5 and the ICICI half of 6. **Demoted:** OQ-4 (certificate forensics) to Tier B — `truststore` and the probe make the answer non-blocking; OQ-12 (frames use) to Tier C — already assumed; OQ-11 (rejection sails) — answered by the team: out of v1."
+      }
+    ]
+  },
+  {
+    "path": "docs\\UI_DESIGN.md",
+    "sha256": "9bfc873b1107e66af5d9158e5a484bc43d57caa3d63125d7ca962b1336cd5c3b",
+    "lines": 95,
+    "task_markers": []
+  }
+]

@@ -1,0 +1,3 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+gen_hmm_fadecalm,found,normal,90,175,1.94,42.9,2.45,450.2,5.0,1.8,37,42,-39.0,108.0,182,-361.8,31.3,292,360.8,40.4,722.6
+gen_hmm_fadecalm,found,expiry,23,44,1.91,45.5,8.93,407.5,17.72,2.0,10,11,-48.8,143.7,181,-251.1,23.8,206,15.1,27.2,266.2

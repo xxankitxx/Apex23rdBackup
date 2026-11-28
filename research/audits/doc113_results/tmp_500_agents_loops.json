@@ -1,0 +1,6853 @@
+{
+  "loop_0": [
+    {
+      "day": "2026-10-17",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "status": "FLAT"
+    },
+    {
+      "day": "2026-10-18",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "status": "FLAT"
+    },
+    {
+      "day": "2026-10-19",
+      "book": "m1.5_s0.4",
+      "trades": 25,
+      "wins": 7,
+      "losses": 18,
+      "pnl": -41177.50000000003,
+      "cap": 58822.49999999997,
+      "pts": -46.65000000000002,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "09:37:09",
+          "side": "CE",
+          "strike": 23050.0,
+          "entry": 112.2,
+          "exit": 112.2,
+          "pts": 0.0,
+          "pnl": 0.0,
+          "cap": 100000.0,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "09:44:07",
+          "side": "CE",
+          "strike": 23050.0,
+          "entry": 112.2,
+          "exit": 112.2,
+          "pts": 0.0,
+          "pnl": 0.0,
+          "cap": 100000.0,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "11:00:26",
+          "side": "PE",
+          "strike": 23250.0,
+          "entry": 206.85,
+          "exit": 200.9,
+          "pts": -5.949999999999989,
+          "pnl": -2707.249999999995,
+          "cap": 97292.75,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "11:16:27",
+          "side": "CE",
+          "strike": 23000.0,
+          "entry": 144.0,
+          "exit": 144.0,
+          "pts": 0.0,
+          "pnl": 0.0,
+          "cap": 97292.75,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "12:28:30",
+          "side": "PE",
+          "strike": 23350.0,
+          "entry": 421.85,
+          "exit": 414.9,
+          "pts": -6.9500000000000455,
+          "pnl": -1355.2500000000089,
+          "cap": 95937.49999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "12:52:54",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 100.9,
+          "exit": 101.95,
+          "pts": 1.0499999999999972,
+          "pnl": 955.4999999999974,
+          "cap": 96892.99999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "12:53:40",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 93.15,
+          "exit": 90.8,
+          "pts": -2.3500000000000085,
+          "pnl": -2444.000000000009,
+          "cap": 94448.99999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "12:54:22",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 112.35,
+          "exit": 110.35,
+          "pts": -2.0,
+          "pnl": -1560.0,
+          "cap": 92888.99999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "12:57:45",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 77.05,
+          "exit": 104.95,
+          "pts": 27.900000000000006,
+          "pnl": 32643.000000000007,
+          "cap": 125531.99999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:04:37",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 195.1,
+          "exit": 199.5,
+          "pts": 4.400000000000006,
+          "pnl": 2574.000000000003,
+          "cap": 128105.99999999997,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "13:05:29",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 202.7,
+          "exit": 198.6,
+          "pts": -4.099999999999994,
+          "pnl": -2398.499999999997,
+          "cap": 125707.49999999997,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:12:54",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 82.2,
+          "exit": 80.0,
+          "pts": -2.200000000000003,
+          "pnl": -3289.000000000004,
+          "cap": 122418.49999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:15:04",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 108.55,
+          "exit": 111.8,
+          "pts": 3.25,
+          "pnl": 3591.25,
+          "cap": 126009.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:17:44",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 78.3,
+          "exit": 72.55,
+          "pts": -5.75,
+          "pnl": -8970.0,
+          "cap": 117039.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:17:57",
+          "side": "PE",
+          "strike": 22950.0,
+          "entry": 81.1,
+          "exit": 87.8,
+          "pts": 6.700000000000003,
+          "pnl": 9581.000000000004,
+          "cap": 126620.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:20:43",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 98.65,
+          "exit": 91.5,
+          "pts": -7.150000000000006,
+          "pnl": -8830.250000000007,
+          "cap": 117790.49999999997,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:24:22",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 85.35,
+          "exit": 76.65,
+          "pts": -8.699999999999989,
+          "pnl": -11875.499999999984,
+          "cap": 105914.99999999999,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:25:02",
+          "side": "PE",
+          "strike": 22900.0,
+          "entry": 75.25,
+          "exit": 67.8,
+          "pts": -7.450000000000003,
+          "pnl": -10169.250000000004,
+          "cap": 95745.74999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:25:57",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 85.2,
+          "exit": 79.0,
+          "pts": -6.200000000000003,
+          "pnl": -6851.000000000003,
+          "cap": 88894.74999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:27:19",
+          "side": "PE",
+          "strike": 22900.0,
+          "entry": 72.6,
+          "exit": 67.55,
+          "pts": -5.049999999999997,
+          "pnl": -5908.499999999996,
+          "cap": 82986.24999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:28:14",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 82.9,
+          "exit": 77.8,
+          "pts": -5.1000000000000085,
+          "pnl": -4972.500000000008,
+          "cap": 78013.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:41:27",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 94.6,
+          "exit": 94.45,
+          "pts": -0.14999999999999147,
+          "pnl": -116.99999999999335,
+          "cap": 77896.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:42:23",
+          "side": "PE",
+          "strike": 22950.0,
+          "entry": 89.25,
+          "exit": 90.0,
+          "pts": 0.75,
+          "pnl": 633.75,
+          "cap": 78530.49999999997,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:42:43",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 97.65,
+          "exit": 90.15,
+          "pts": -7.5,
+          "pnl": -5850.0,
+          "cap": 72680.49999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:42:49",
+          "side": "PE",
+          "strike": 22950.0,
+          "entry": 93.1,
+          "exit": 106.4,
+          "pts": 13.300000000000011,
+          "pnl": 10374.00000000001,
+          "cap": 83054.49999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:49:43",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 83.45,
+          "exit": 75.65,
+          "pts": -7.799999999999997,
+          "pnl": -7604.999999999997,
+          "cap": 75449.49999999999,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "14:10:33",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 90.4,
+          "exit": 81.1,
+          "pts": -9.300000000000011,
+          "pnl": -7254.000000000009,
+          "cap": 68195.49999999997,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "14:22:13",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 73.3,
+          "exit": 63.0,
+          "pts": -10.299999999999997,
+          "pnl": -9372.999999999998,
+          "cap": 58822.49999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-21",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -10939.5,
+      "cap": 89060.5,
+      "pts": -24.450000000000017,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:08:01",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 185.75,
+          "exit": 174.95,
+          "pts": -10.800000000000011,
+          "pnl": -5616.0000000000055,
+          "cap": 94384.0,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "12:16:05",
+          "side": "PE",
+          "strike": 22800.0,
+          "entry": 210.4,
+          "exit": 196.75,
+          "pts": -13.650000000000006,
+          "pnl": -5323.500000000002,
+          "cap": 89060.5,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-22",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "pnl": 822.2499999999854,
+      "cap": 100822.24999999999,
+      "pts": 2.9499999999999886,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "11:45:12",
+          "side": "PE",
+          "strike": 22750.0,
+          "entry": 190.3,
+          "exit": 204.2,
+          "pts": 13.899999999999977,
+          "pnl": 7227.999999999988,
+          "cap": 107227.99999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "15:00:14",
+          "side": "CE",
+          "strike": 22650.0,
+          "entry": 182.95,
+          "exit": 172.0,
+          "pts": -10.949999999999989,
+          "pnl": -6405.749999999994,
+          "cap": 100822.24999999999,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-23",
+      "book": "m1.5_s0.4",
+      "trades": 3,
+      "wins": 2,
+      "losses": 1,
+      "pnl": 3487.25,
+      "cap": 103487.25,
+      "pts": 8.25,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "13:39:31",
+          "side": "CE",
+          "strike": 22550.0,
+          "entry": 160.95,
+          "exit": 164.7,
+          "pts": 3.75,
+          "pnl": 2193.75,
+          "cap": 102193.75,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "13:42:32",
+          "side": "CE",
+          "strike": 22600.0,
+          "entry": 165.15,
+          "exit": 179.95,
+          "pts": 14.799999999999983,
+          "pnl": 8657.99999999999,
+          "cap": 110851.74999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "15:00:45",
+          "side": "CE",
+          "strike": 22550.0,
+          "entry": 151.85,
+          "exit": 141.55,
+          "pts": -10.299999999999983,
+          "pnl": -7364.499999999988,
+          "cap": 103487.25,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-26",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "pnl": 5271.5,
+      "cap": 105271.5,
+      "pts": 9.900000000000006,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "14:08:10",
+          "side": "CE",
+          "strike": 22650.0,
+          "entry": 160.1,
+          "exit": 178.0,
+          "pts": 17.900000000000006,
+          "pnl": 10471.500000000004,
+          "cap": 110471.5,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "15:00:39",
+          "side": "PE",
+          "strike": 22850.0,
+          "entry": 159.4,
+          "exit": 151.4,
+          "pts": -8.0,
+          "pnl": -5200.0,
+          "cap": 105271.5,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-27",
+      "book": "m1.5_s0.4",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pnl": 40170.0,
+      "cap": 140170.0,
+      "pts": 43.15000000000002,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:18:38",
+          "side": "PE",
+          "strike": 22850.0,
+          "entry": 139.35,
+          "exit": 172.15,
+          "pts": 32.80000000000001,
+          "pnl": 23452.000000000007,
+          "cap": 123452.0,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "12:42:29",
+          "side": "CE",
+          "strike": 22750.0,
+          "entry": 85.75,
+          "exit": 93.15,
+          "pts": 7.400000000000006,
+          "pnl": 10582.000000000007,
+          "cap": 134034.0,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "14:39:50",
+          "side": "CE",
+          "strike": 22700.0,
+          "entry": 64.2,
+          "exit": 67.15,
+          "pts": 2.950000000000003,
+          "pnl": 6136.0000000000055,
+          "cap": 140170.0,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-28",
+      "book": "m1.5_s0.4",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "pts": 0.0,
+      "status": "FLAT",
+      "trades_list": []
+    },
+    {
+      "day": "2026-10-29",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pnl": 8502.0,
+      "cap": 108502.0,
+      "pts": 16.349999999999994,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:26:09",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 186.55,
+          "exit": 202.9,
+          "pts": 16.349999999999994,
+          "pnl": 8501.999999999996,
+          "cap": 108502.0,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-30",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pnl": 4075.4999999999854,
+      "cap": 104075.49999999999,
+      "pts": 5.699999999999989,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "14:09:11",
+          "side": "CE",
+          "strike": 23000.0,
+          "entry": 129.3,
+          "exit": 135.0,
+          "pts": 5.699999999999989,
+          "pnl": 4075.499999999992,
+          "cap": 104075.49999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-02",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -10120.500000000015,
+      "cap": 89879.49999999999,
+      "pts": -13.750000000000014,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "12:03:32",
+          "side": "CE",
+          "strike": 23250.0,
+          "entry": 119.85,
+          "exit": 109.2,
+          "pts": -10.649999999999991,
+          "pnl": -8306.999999999993,
+          "cap": 91693.0,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:09:09",
+          "side": "PE",
+          "strike": 23300.0,
+          "entry": 146.8,
+          "exit": 143.7,
+          "pts": -3.1000000000000227,
+          "pnl": -1813.5000000000132,
+          "cap": 89879.49999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-03",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -9620.0,
+      "cap": 90380.0,
+      "pts": -9.25,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "12:11:55",
+          "side": "PE",
+          "strike": 23700.0,
+          "entry": 93.3,
+          "exit": 84.05,
+          "pts": -9.25,
+          "pnl": -9620.0,
+          "cap": 90380.0,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-04",
+      "book": "m1.5_s0.4",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pnl": 16214.249999999985,
+      "cap": 116214.24999999999,
+      "pts": 31.849999999999994,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:19:40",
+          "side": "PE",
+          "strike": 23900.0,
+          "entry": 213.0,
+          "exit": 215.3,
+          "pts": 2.3000000000000114,
+          "pnl": 1046.5000000000052,
+          "cap": 101046.5,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "10:23:23",
+          "side": "PE",
+          "strike": 23850.0,
+          "entry": 200.8,
+          "exit": 203.85,
+          "pts": 3.049999999999983,
+          "pnl": 1387.7499999999923,
+          "cap": 102434.24999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "13:25:53",
+          "side": "CE",
+          "strike": 23850.0,
+          "entry": 177.6,
+          "exit": 204.1,
+          "pts": 26.5,
+          "pnl": 13780.0,
+          "cap": 116214.24999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-05",
+      "book": "c20_9y",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -5486.0,
+      "cap": 94514.0,
+      "pts": -10.550000000000011,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:16:28",
+          "side": "PE",
+          "strike": 24450.0,
+          "entry": 189.75,
+          "exit": 179.2,
+          "pts": -10.550000000000011,
+          "pnl": -5486.0000000000055,
+          "cap": 94514.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-06",
+      "book": "c20_9y",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pnl": 93821.0,
+      "cap": 193821.0,
+      "pts": 165.79999999999998,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:27:11",
+          "side": "CE",
+          "strike": 24550.0,
+          "entry": 203.8,
+          "exit": 222.9,
+          "pts": 19.099999999999994,
+          "pnl": 8690.499999999998,
+          "cap": 108690.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:46:29",
+          "side": "PE",
+          "strike": 24650.0,
+          "entry": 193.15,
+          "exit": 203.75,
+          "pts": 10.599999999999994,
+          "pnl": 5511.999999999997,
+          "cap": 114202.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:09:31",
+          "side": "CE",
+          "strike": 24750.0,
+          "entry": 190.9,
+          "exit": 327.0,
+          "pts": 136.1,
+          "pnl": 79618.5,
+          "cap": 193821.0,
+          "reason": "TIME (council forced flat)"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-09",
+      "book": "conductor",
+      "trades": 12,
+      "wins": 6,
+      "losses": 6,
+      "pnl": 59663.50000000003,
+      "cap": 159663.50000000003,
+      "pts": 70.25000000000001,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "09:26:56",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 176.8,
+          "exit": 154.65,
+          "pts": -22.150000000000006,
+          "pnl": -11518.000000000004,
+          "cap": 88482.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:35:29",
+          "side": "PE",
+          "strike": 25000.0,
+          "entry": 142.4,
+          "exit": 151.9,
+          "pts": 9.5,
+          "pnl": 5557.5,
+          "cap": 94039.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:45:30",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 152.65,
+          "exit": 138.4,
+          "pts": -14.25,
+          "pnl": -8336.25,
+          "cap": 85703.25,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:55:09",
+          "side": "PE",
+          "strike": 25000.0,
+          "entry": 137.35,
+          "exit": 129.3,
+          "pts": -8.049999999999983,
+          "pnl": -4709.24999999999,
+          "cap": 80994.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:20:18",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 137.05,
+          "exit": 129.4,
+          "pts": -7.650000000000006,
+          "pnl": -4475.250000000004,
+          "cap": 76518.75000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:26:14",
+          "side": "PE",
+          "strike": 25000.0,
+          "entry": 123.95,
+          "exit": 131.25,
+          "pts": 7.299999999999997,
+          "pnl": 4270.499999999998,
+          "cap": 80789.25000000001,
+          "reason": "COUNCIL RENT_TRAIL"
+        },
+        {
+          "time_in": "10:38:12",
+          "side": "PE",
+          "strike": 24950.0,
+          "entry": 114.0,
+          "exit": 130.4,
+          "pts": 16.400000000000006,
+          "pnl": 10660.000000000004,
+          "cap": 91449.25000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:56:23",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 108.1,
+          "exit": 92.05,
+          "pts": -16.049999999999997,
+          "pnl": -13562.249999999998,
+          "cap": 77887.00000000001,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "11:13:21",
+          "side": "CE",
+          "strike": 24800.0,
+          "entry": 114.25,
+          "exit": 132.55,
+          "pts": 18.30000000000001,
+          "pnl": 11895.000000000007,
+          "cap": 89782.00000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:33:18",
+          "side": "CE",
+          "strike": 24900.0,
+          "entry": 108.25,
+          "exit": 178.45,
+          "pts": 70.19999999999999,
+          "pnl": 54755.99999999999,
+          "cap": 144538.00000000003,
+          "reason": "COUNCIL PREM_TRAIL"
+        },
+        {
+          "time_in": "11:51:28",
+          "side": "PE",
+          "strike": 25050.0,
+          "entry": 116.9,
+          "exit": 105.4,
+          "pts": -11.5,
+          "pnl": -14202.5,
+          "cap": 130335.50000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:57:17",
+          "side": "PE",
+          "strike": 25050.0,
+          "entry": 120.7,
+          "exit": 148.9,
+          "pts": 28.200000000000003,
+          "pnl": 29328.000000000004,
+          "cap": 159663.50000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-11",
+      "book": "conductor",
+      "trades": 4,
+      "wins": 2,
+      "losses": 2,
+      "pnl": 7439.249999999985,
+      "cap": 107439.24999999999,
+      "pts": 40.049999999999955,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "12:18:45",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 274.0,
+          "exit": 296.9,
+          "pts": 22.899999999999977,
+          "pnl": 7442.499999999993,
+          "cap": 107442.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:20:12",
+          "side": "PE",
+          "strike": 25400.0,
+          "entry": 281.3,
+          "exit": 341.35,
+          "pts": 60.05000000000001,
+          "pnl": 19516.250000000004,
+          "cap": 126958.75,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:00:36",
+          "side": "PE",
+          "strike": 25300.0,
+          "entry": 265.85,
+          "exit": 241.0,
+          "pts": -24.850000000000023,
+          "pnl": -11306.750000000011,
+          "cap": 115651.99999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:15:16",
+          "side": "CE",
+          "strike": 25250.0,
+          "entry": 244.4,
+          "exit": 226.35,
+          "pts": -18.05000000000001,
+          "pnl": -8212.750000000005,
+          "cap": 107439.24999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-12",
+      "book": "conductor",
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "pnl": 3675.7499999999854,
+      "cap": 103675.74999999999,
+      "pts": 11.499999999999972,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "11:12:40",
+          "side": "PE",
+          "strike": 25350.0,
+          "entry": 223.5,
+          "exit": 247.45,
+          "pts": 23.94999999999999,
+          "pnl": 9340.499999999996,
+          "cap": 109340.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:53:26",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 211.55,
+          "exit": 205.35,
+          "pts": -6.200000000000017,
+          "pnl": -2821.0000000000077,
+          "cap": 106519.49999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:45:24",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 213.1,
+          "exit": 206.85,
+          "pts": -6.25,
+          "pnl": -2843.75,
+          "cap": 103675.74999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-13",
+      "book": "conductor",
+      "trades": 3,
+      "wins": 0,
+      "losses": 3,
+      "pnl": -27101.75,
+      "cap": 72898.25,
+      "pts": -56.35000000000002,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:53:36",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 182.05,
+          "exit": 159.55,
+          "pts": -22.5,
+          "pnl": -11700.0,
+          "cap": 88300.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:36:27",
+          "side": "PE",
+          "strike": 25200.0,
+          "entry": 184.1,
+          "exit": 170.95,
+          "pts": -13.150000000000006,
+          "pnl": -5983.250000000003,
+          "cap": 82316.75,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:29:47",
+          "side": "PE",
+          "strike": 25150.0,
+          "entry": 166.9,
+          "exit": 146.2,
+          "pts": -20.700000000000017,
+          "pnl": -9418.500000000007,
+          "cap": 72898.25,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-16",
+      "book": "conductor",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -14069.25,
+      "cap": 85930.75,
+      "pts": -16.650000000000006,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:03:41",
+          "side": "CE",
+          "strike": 25300.0,
+          "entry": 111.5,
+          "exit": 94.85,
+          "pts": -16.650000000000006,
+          "pnl": -14069.250000000005,
+          "cap": 85930.75,
+          "reason": "COUNCIL SL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-17",
+      "book": "conductor",
+      "trades": 10,
+      "wins": 5,
+      "losses": 5,
+      "pnl": 281297.25,
+      "cap": 381297.25,
+      "pts": 101.14999999999999,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "09:25:50",
+          "side": "PE",
+          "strike": 25400.0,
+          "entry": 108.65,
+          "exit": 108.4,
+          "pts": -0.25,
+          "pnl": -227.5,
+          "cap": 99772.5,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "09:40:06",
+          "side": "CE",
+          "strike": 25300.0,
+          "entry": 76.15,
+          "exit": 107.8,
+          "pts": 31.64999999999999,
+          "pnl": 41144.999999999985,
+          "cap": 140917.5,
+          "reason": "COUNCIL TIME"
+        },
+        {
+          "time_in": "10:17:29",
+          "side": "CE",
+          "strike": 25350.0,
+          "entry": 84.8,
+          "exit": 84.5,
+          "pts": -0.29999999999999716,
+          "pnl": -487.4999999999954,
+          "cap": 140430.0,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "10:33:12",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 93.9,
+          "exit": 79.75,
+          "pts": -14.150000000000006,
+          "pnl": -21154.250000000007,
+          "cap": 119275.75,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "11:16:46",
+          "side": "CE",
+          "strike": 25400.0,
+          "entry": 76.8,
+          "exit": 76.3,
+          "pts": -0.5,
+          "pnl": -747.5,
+          "cap": 118528.25,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "11:56:06",
+          "side": "CE",
+          "strike": 25450.0,
+          "entry": 72.25,
+          "exit": 71.3,
+          "pts": -0.9500000000000028,
+          "pnl": -1543.7500000000045,
+          "cap": 116984.5,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "12:34:13",
+          "side": "PE",
+          "strike": 25550.0,
+          "entry": 86.1,
+          "exit": 101.9,
+          "pts": 15.800000000000011,
+          "pnl": 20540.000000000015,
+          "cap": 137524.5,
+          "reason": "COUNCIL TIME"
+        },
+        {
+          "time_in": "13:04:22",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 50.6,
+          "exit": 82.35,
+          "pts": 31.749999999999993,
+          "pnl": 84613.74999999999,
+          "cap": 222138.25,
+          "reason": "COUNCIL PREM_TRAIL"
+        },
+        {
+          "time_in": "13:29:43",
+          "side": "CE",
+          "strike": 25350.0,
+          "entry": 60.65,
+          "exit": 81.25,
+          "pts": 20.6,
+          "pnl": 74984.0,
+          "cap": 297122.25,
+          "reason": "COUNCIL TIME"
+        },
+        {
+          "time_in": "13:51:19",
+          "side": "CE",
+          "strike": 25400.0,
+          "entry": 60.95,
+          "exit": 78.45,
+          "pts": 17.5,
+          "pnl": 84175.0,
+          "cap": 381297.25,
+          "reason": "COUNCIL TIME"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-18",
+      "book": "conductor",
+      "trades": 6,
+      "wins": 1,
+      "losses": 5,
+      "pnl": -22243.0,
+      "cap": 77757.0,
+      "pts": -52.80000000000001,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:07:06",
+          "side": "CE",
+          "strike": 25250.0,
+          "entry": 193.65,
+          "exit": 183.35,
+          "pts": -10.300000000000011,
+          "pnl": -4686.5000000000055,
+          "cap": 95313.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:28:42",
+          "side": "PE",
+          "strike": 25300.0,
+          "entry": 196.6,
+          "exit": 193.15,
+          "pts": -3.4499999999999886,
+          "pnl": -1569.7499999999948,
+          "cap": 93743.75,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:33:22",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 202.4,
+          "exit": 190.75,
+          "pts": -11.650000000000006,
+          "pnl": -5300.750000000003,
+          "cap": 88443.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:11:42",
+          "side": "PE",
+          "strike": 25300.0,
+          "entry": 201.95,
+          "exit": 180.1,
+          "pts": -21.849999999999994,
+          "pnl": -8521.499999999998,
+          "cap": 79921.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:59:12",
+          "side": "PE",
+          "strike": 25250.0,
+          "entry": 193.75,
+          "exit": 203.35,
+          "pts": 9.599999999999994,
+          "pnl": 3743.9999999999977,
+          "cap": 83665.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:45:19",
+          "side": "PE",
+          "strike": 25200.0,
+          "entry": 184.25,
+          "exit": 169.1,
+          "pts": -15.150000000000006,
+          "pnl": -5908.500000000002,
+          "cap": 77757.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-19",
+      "book": "conductor",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pnl": 15236.0,
+      "cap": 115236.0,
+      "pts": 29.30000000000001,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:59:58",
+          "side": "CE",
+          "strike": 25250.0,
+          "entry": 172.7,
+          "exit": 202.0,
+          "pts": 29.30000000000001,
+          "pnl": 15236.000000000005,
+          "cap": 115236.0,
+          "reason": "COUNCIL RAMP_LOCK"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-20",
+      "book": "conductor",
+      "trades": 4,
+      "wins": 0,
+      "losses": 4,
+      "pnl": -31547.749999999985,
+      "cap": 68452.25000000001,
+      "pts": -55.39999999999998,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:47:22",
+          "side": "CE",
+          "strike": 25500.0,
+          "entry": 141.9,
+          "exit": 131.4,
+          "pts": -10.5,
+          "pnl": -6825.0,
+          "cap": 93175.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:16:26",
+          "side": "PE",
+          "strike": 25550.0,
+          "entry": 149.7,
+          "exit": 128.55,
+          "pts": -21.149999999999977,
+          "pnl": -12372.749999999987,
+          "cap": 80802.25000000001,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "13:59:40",
+          "side": "CE",
+          "strike": 25700.0,
+          "entry": 148.05,
+          "exit": 140.05,
+          "pts": -8.0,
+          "pnl": -4160.0,
+          "cap": 76642.25000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:42:40",
+          "side": "PE",
+          "strike": 25800.0,
+          "entry": 146.95,
+          "exit": 131.2,
+          "pts": -15.75,
+          "pnl": -8190.0,
+          "cap": 68452.25000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-23",
+      "book": "conductor",
+      "trades": 30,
+      "wins": 11,
+      "losses": 19,
+      "pnl": -62068.49999999997,
+      "cap": 37931.50000000003,
+      "pts": -66.24999999999994,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:07:30",
+          "side": "PE",
+          "strike": 25700.0,
+          "entry": 156.85,
+          "exit": 134.05,
+          "pts": -22.799999999999983,
+          "pnl": -13337.99999999999,
+          "cap": 86662.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:16:25",
+          "side": "CE",
+          "strike": 25600.0,
+          "entry": 107.45,
+          "exit": 92.45,
+          "pts": -15.0,
+          "pnl": -11700.0,
+          "cap": 74962.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:53:25",
+          "side": "PE",
+          "strike": 25650.0,
+          "entry": 126.5,
+          "exit": 124.4,
+          "pts": -2.0999999999999943,
+          "pnl": -1228.4999999999966,
+          "cap": 73733.50000000001,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "11:03:06",
+          "side": "PE",
+          "strike": 25600.0,
+          "entry": 113.8,
+          "exit": 103.7,
+          "pts": -10.099999999999994,
+          "pnl": -5908.499999999996,
+          "cap": 67825.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:08:16",
+          "side": "CE",
+          "strike": 25500.0,
+          "entry": 124.3,
+          "exit": 112.2,
+          "pts": -12.099999999999994,
+          "pnl": -6291.999999999997,
+          "cap": 61533.000000000015,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:14:27",
+          "side": "CE",
+          "strike": 25550.0,
+          "entry": 107.3,
+          "exit": 126.85,
+          "pts": 19.549999999999997,
+          "pnl": 10165.999999999998,
+          "cap": 71699.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:18:41",
+          "side": "CE",
+          "strike": 25500.0,
+          "entry": 141.75,
+          "exit": 133.25,
+          "pts": -8.5,
+          "pnl": -3867.5,
+          "cap": 67831.50000000001,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "11:20:56",
+          "side": "PE",
+          "strike": 25650.0,
+          "entry": 109.5,
+          "exit": 100.25,
+          "pts": -9.25,
+          "pnl": -5411.25,
+          "cap": 62420.250000000015,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:24:54",
+          "side": "CE",
+          "strike": 25550.0,
+          "entry": 112.7,
+          "exit": 103.85,
+          "pts": -8.850000000000009,
+          "pnl": -4602.000000000005,
+          "cap": 57818.25000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:33:04",
+          "side": "PE",
+          "strike": 25650.0,
+          "entry": 97.2,
+          "exit": 159.05,
+          "pts": 61.85000000000001,
+          "pnl": 36182.25000000001,
+          "cap": 94000.50000000001,
+          "reason": "COUNCIL TIME"
+        },
+        {
+          "time_in": "11:58:47",
+          "side": "PE",
+          "strike": 25600.0,
+          "entry": 120.4,
+          "exit": 122.7,
+          "pts": 2.299999999999997,
+          "pnl": 1793.9999999999977,
+          "cap": 95794.50000000001,
+          "reason": "BOOK at 25500 25500.0 (best 25504.2 could not break it)"
+        },
+        {
+          "time_in": "12:05:57",
+          "side": "PE",
+          "strike": 25600.0,
+          "entry": 135.45,
+          "exit": 131.05,
+          "pts": -4.399999999999977,
+          "pnl": -2859.9999999999854,
+          "cap": 92934.50000000003,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "12:08:19",
+          "side": "CE",
+          "strike": 25450.0,
+          "entry": 106.25,
+          "exit": 111.0,
+          "pts": 4.75,
+          "pnl": 4013.75,
+          "cap": 96948.25000000003,
+          "reason": "COUNCIL RENT_TRAIL"
+        },
+        {
+          "time_in": "12:12:24",
+          "side": "CE",
+          "strike": 25500.0,
+          "entry": 84.55,
+          "exit": 72.0,
+          "pts": -12.549999999999997,
+          "pnl": -13867.749999999996,
+          "cap": 83080.50000000003,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "12:33:46",
+          "side": "CE",
+          "strike": 25500.0,
+          "entry": 73.5,
+          "exit": 62.25,
+          "pts": -11.25,
+          "pnl": -12431.25,
+          "cap": 70649.25000000003,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "12:37:55",
+          "side": "PE",
+          "strike": 25550.0,
+          "entry": 98.9,
+          "exit": 84.95,
+          "pts": -13.950000000000003,
+          "pnl": -9067.500000000002,
+          "cap": 61581.75000000003,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "12:41:34",
+          "side": "PE",
+          "strike": 25550.0,
+          "entry": 97.8,
+          "exit": 82.5,
+          "pts": -15.299999999999997,
+          "pnl": -8950.499999999998,
+          "cap": 52631.25000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:46:23",
+          "side": "CE",
+          "strike": 25500.0,
+          "entry": 70.6,
+          "exit": 60.05,
+          "pts": -10.549999999999997,
+          "pnl": -7543.249999999998,
+          "cap": 45088.00000000003,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "12:52:31",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 64.15,
+          "exit": 64.05,
+          "pts": -0.10000000000000853,
+          "pnl": -65.00000000000554,
+          "cap": 45023.00000000002,
+          "reason": "COUNCIL BE"
+        },
+        {
+          "time_in": "13:08:55",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 74.35,
+          "exit": 74.45,
+          "pts": 0.10000000000000853,
+          "pnl": 58.50000000000499,
+          "cap": 45081.50000000003,
+          "reason": "COUNCIL BE"
+        },
+        {
+          "time_in": "13:29:13",
+          "side": "CE",
+          "strike": 25400.0,
+          "entry": 92.5,
+          "exit": 78.45,
+          "pts": -14.049999999999997,
+          "pnl": -6392.749999999999,
+          "cap": 38688.75000000003,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "13:40:08",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 79.75,
+          "exit": 81.2,
+          "pts": 1.4500000000000028,
+          "pnl": 659.7500000000013,
+          "cap": 39348.50000000003,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "13:51:53",
+          "side": "CE",
+          "strike": 25400.0,
+          "entry": 78.65,
+          "exit": 91.25,
+          "pts": 12.599999999999994,
+          "pnl": 5732.999999999997,
+          "cap": 45081.50000000003,
+          "reason": "LOCK (91.05 fell 10.1 % from best 101.30; armed +18 % at 13:52:58)"
+        },
+        {
+          "time_in": "13:55:20",
+          "side": "CE",
+          "strike": 25400.0,
+          "entry": 83.0,
+          "exit": 87.75,
+          "pts": 4.75,
+          "pnl": 2470.0,
+          "cap": 47551.50000000003,
+          "reason": "LOCK (87.75 fell 10.6 % from best 98.10; armed +18 % at 13:57:43)"
+        },
+        {
+          "time_in": "14:02:27",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 79.5,
+          "exit": 96.25,
+          "pts": 16.75,
+          "pnl": 9798.75,
+          "cap": 57350.25000000003,
+          "reason": "COUNCIL GIVEBACK"
+        },
+        {
+          "time_in": "14:18:08",
+          "side": "CE",
+          "strike": 25400.0,
+          "entry": 68.4,
+          "exit": 69.25,
+          "pts": 0.8499999999999943,
+          "pnl": 662.9999999999956,
+          "cap": 58013.25000000002,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "14:21:55",
+          "side": "CE",
+          "strike": 25450.0,
+          "entry": 54.55,
+          "exit": 45.0,
+          "pts": -9.549999999999997,
+          "pnl": -9931.999999999996,
+          "cap": 48081.25000000003,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "14:33:08",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 72.5,
+          "exit": 69.05,
+          "pts": -3.450000000000003,
+          "pnl": -2242.500000000002,
+          "cap": 45838.75000000003,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "14:34:36",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 46.35,
+          "exit": 36.15,
+          "pts": -10.200000000000003,
+          "pnl": -9945.000000000004,
+          "cap": 35893.75000000003,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "14:39:23",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 48.35,
+          "exit": 51.2,
+          "pts": 2.8500000000000014,
+          "pnl": 2037.750000000001,
+          "cap": 37931.50000000003,
+          "reason": "COUNCIL BE_LOCK"
+        }
+      ]
+    }
+  ],
+  "loop_1": [
+    {
+      "day": "2026-10-17",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "status": "FLAT"
+    },
+    {
+      "day": "2026-10-18",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "status": "FLAT"
+    },
+    {
+      "day": "2026-10-19",
+      "book": "m1.5_s0.4",
+      "trades": 25,
+      "wins": 7,
+      "losses": 18,
+      "pnl": -41177.50000000003,
+      "cap": 58822.49999999997,
+      "pts": -46.65000000000002,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "09:37:09",
+          "side": "CE",
+          "strike": 23050.0,
+          "entry": 112.2,
+          "exit": 112.2,
+          "pts": 0.0,
+          "pnl": 0.0,
+          "cap": 100000.0,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "09:44:07",
+          "side": "CE",
+          "strike": 23050.0,
+          "entry": 112.2,
+          "exit": 112.2,
+          "pts": 0.0,
+          "pnl": 0.0,
+          "cap": 100000.0,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "11:00:26",
+          "side": "PE",
+          "strike": 23250.0,
+          "entry": 206.85,
+          "exit": 200.9,
+          "pts": -5.949999999999989,
+          "pnl": -2707.249999999995,
+          "cap": 97292.75,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "11:16:27",
+          "side": "CE",
+          "strike": 23000.0,
+          "entry": 144.0,
+          "exit": 144.0,
+          "pts": 0.0,
+          "pnl": 0.0,
+          "cap": 97292.75,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "12:28:30",
+          "side": "PE",
+          "strike": 23350.0,
+          "entry": 421.85,
+          "exit": 414.9,
+          "pts": -6.9500000000000455,
+          "pnl": -1355.2500000000089,
+          "cap": 95937.49999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "12:52:54",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 100.9,
+          "exit": 101.95,
+          "pts": 1.0499999999999972,
+          "pnl": 955.4999999999974,
+          "cap": 96892.99999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "12:53:40",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 93.15,
+          "exit": 90.8,
+          "pts": -2.3500000000000085,
+          "pnl": -2444.000000000009,
+          "cap": 94448.99999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "12:54:22",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 112.35,
+          "exit": 110.35,
+          "pts": -2.0,
+          "pnl": -1560.0,
+          "cap": 92888.99999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "12:57:45",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 77.05,
+          "exit": 104.95,
+          "pts": 27.900000000000006,
+          "pnl": 32643.000000000007,
+          "cap": 125531.99999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:04:37",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 195.1,
+          "exit": 199.5,
+          "pts": 4.400000000000006,
+          "pnl": 2574.000000000003,
+          "cap": 128105.99999999997,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "13:05:29",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 202.7,
+          "exit": 198.6,
+          "pts": -4.099999999999994,
+          "pnl": -2398.499999999997,
+          "cap": 125707.49999999997,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:12:54",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 82.2,
+          "exit": 80.0,
+          "pts": -2.200000000000003,
+          "pnl": -3289.000000000004,
+          "cap": 122418.49999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:15:04",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 108.55,
+          "exit": 111.8,
+          "pts": 3.25,
+          "pnl": 3591.25,
+          "cap": 126009.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:17:44",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 78.3,
+          "exit": 72.55,
+          "pts": -5.75,
+          "pnl": -8970.0,
+          "cap": 117039.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:17:57",
+          "side": "PE",
+          "strike": 22950.0,
+          "entry": 81.1,
+          "exit": 87.8,
+          "pts": 6.700000000000003,
+          "pnl": 9581.000000000004,
+          "cap": 126620.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:20:43",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 98.65,
+          "exit": 91.5,
+          "pts": -7.150000000000006,
+          "pnl": -8830.250000000007,
+          "cap": 117790.49999999997,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:24:22",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 85.35,
+          "exit": 76.65,
+          "pts": -8.699999999999989,
+          "pnl": -11875.499999999984,
+          "cap": 105914.99999999999,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:25:02",
+          "side": "PE",
+          "strike": 22900.0,
+          "entry": 75.25,
+          "exit": 67.8,
+          "pts": -7.450000000000003,
+          "pnl": -10169.250000000004,
+          "cap": 95745.74999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:25:57",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 85.2,
+          "exit": 79.0,
+          "pts": -6.200000000000003,
+          "pnl": -6851.000000000003,
+          "cap": 88894.74999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:27:19",
+          "side": "PE",
+          "strike": 22900.0,
+          "entry": 72.6,
+          "exit": 67.55,
+          "pts": -5.049999999999997,
+          "pnl": -5908.499999999996,
+          "cap": 82986.24999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:28:14",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 82.9,
+          "exit": 77.8,
+          "pts": -5.1000000000000085,
+          "pnl": -4972.500000000008,
+          "cap": 78013.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:41:27",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 94.6,
+          "exit": 94.45,
+          "pts": -0.14999999999999147,
+          "pnl": -116.99999999999335,
+          "cap": 77896.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:42:23",
+          "side": "PE",
+          "strike": 22950.0,
+          "entry": 89.25,
+          "exit": 90.0,
+          "pts": 0.75,
+          "pnl": 633.75,
+          "cap": 78530.49999999997,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:42:43",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 97.65,
+          "exit": 90.15,
+          "pts": -7.5,
+          "pnl": -5850.0,
+          "cap": 72680.49999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:42:49",
+          "side": "PE",
+          "strike": 22950.0,
+          "entry": 93.1,
+          "exit": 106.4,
+          "pts": 13.300000000000011,
+          "pnl": 10374.00000000001,
+          "cap": 83054.49999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:49:43",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 83.45,
+          "exit": 75.65,
+          "pts": -7.799999999999997,
+          "pnl": -7604.999999999997,
+          "cap": 75449.49999999999,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "14:10:33",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 90.4,
+          "exit": 81.1,
+          "pts": -9.300000000000011,
+          "pnl": -7254.000000000009,
+          "cap": 68195.49999999997,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "14:22:13",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 73.3,
+          "exit": 63.0,
+          "pts": -10.299999999999997,
+          "pnl": -9372.999999999998,
+          "cap": 58822.49999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-21",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -10939.5,
+      "cap": 89060.5,
+      "pts": -24.450000000000017,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:08:01",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 185.75,
+          "exit": 174.95,
+          "pts": -10.800000000000011,
+          "pnl": -5616.0000000000055,
+          "cap": 94384.0,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "12:16:05",
+          "side": "PE",
+          "strike": 22800.0,
+          "entry": 210.4,
+          "exit": 196.75,
+          "pts": -13.650000000000006,
+          "pnl": -5323.500000000002,
+          "cap": 89060.5,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-22",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "pnl": 822.2499999999854,
+      "cap": 100822.24999999999,
+      "pts": 2.9499999999999886,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "11:45:12",
+          "side": "PE",
+          "strike": 22750.0,
+          "entry": 190.3,
+          "exit": 204.2,
+          "pts": 13.899999999999977,
+          "pnl": 7227.999999999988,
+          "cap": 107227.99999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "15:00:14",
+          "side": "CE",
+          "strike": 22650.0,
+          "entry": 182.95,
+          "exit": 172.0,
+          "pts": -10.949999999999989,
+          "pnl": -6405.749999999994,
+          "cap": 100822.24999999999,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-23",
+      "book": "m1.5_s0.4",
+      "trades": 3,
+      "wins": 2,
+      "losses": 1,
+      "pnl": 3487.25,
+      "cap": 103487.25,
+      "pts": 8.25,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "13:39:31",
+          "side": "CE",
+          "strike": 22550.0,
+          "entry": 160.95,
+          "exit": 164.7,
+          "pts": 3.75,
+          "pnl": 2193.75,
+          "cap": 102193.75,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "13:42:32",
+          "side": "CE",
+          "strike": 22600.0,
+          "entry": 165.15,
+          "exit": 179.95,
+          "pts": 14.799999999999983,
+          "pnl": 8657.99999999999,
+          "cap": 110851.74999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "15:00:45",
+          "side": "CE",
+          "strike": 22550.0,
+          "entry": 151.85,
+          "exit": 141.55,
+          "pts": -10.299999999999983,
+          "pnl": -7364.499999999988,
+          "cap": 103487.25,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-26",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "pnl": 5271.5,
+      "cap": 105271.5,
+      "pts": 9.900000000000006,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "14:08:10",
+          "side": "CE",
+          "strike": 22650.0,
+          "entry": 160.1,
+          "exit": 178.0,
+          "pts": 17.900000000000006,
+          "pnl": 10471.500000000004,
+          "cap": 110471.5,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "15:00:39",
+          "side": "PE",
+          "strike": 22850.0,
+          "entry": 159.4,
+          "exit": 151.4,
+          "pts": -8.0,
+          "pnl": -5200.0,
+          "cap": 105271.5,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-27",
+      "book": "m1.5_s0.4",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pnl": 40170.0,
+      "cap": 140170.0,
+      "pts": 43.15000000000002,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:18:38",
+          "side": "PE",
+          "strike": 22850.0,
+          "entry": 139.35,
+          "exit": 172.15,
+          "pts": 32.80000000000001,
+          "pnl": 23452.000000000007,
+          "cap": 123452.0,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "12:42:29",
+          "side": "CE",
+          "strike": 22750.0,
+          "entry": 85.75,
+          "exit": 93.15,
+          "pts": 7.400000000000006,
+          "pnl": 10582.000000000007,
+          "cap": 134034.0,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "14:39:50",
+          "side": "CE",
+          "strike": 22700.0,
+          "entry": 64.2,
+          "exit": 67.15,
+          "pts": 2.950000000000003,
+          "pnl": 6136.0000000000055,
+          "cap": 140170.0,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-28",
+      "book": "m1.5_s0.4",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "pts": 0.0,
+      "status": "FLAT",
+      "trades_list": []
+    },
+    {
+      "day": "2026-10-29",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pnl": 8502.0,
+      "cap": 108502.0,
+      "pts": 16.349999999999994,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:26:09",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 186.55,
+          "exit": 202.9,
+          "pts": 16.349999999999994,
+          "pnl": 8501.999999999996,
+          "cap": 108502.0,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-30",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pnl": 4075.4999999999854,
+      "cap": 104075.49999999999,
+      "pts": 5.699999999999989,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "14:09:11",
+          "side": "CE",
+          "strike": 23000.0,
+          "entry": 129.3,
+          "exit": 135.0,
+          "pts": 5.699999999999989,
+          "pnl": 4075.499999999992,
+          "cap": 104075.49999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-02",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -10120.500000000015,
+      "cap": 89879.49999999999,
+      "pts": -13.750000000000014,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "12:03:32",
+          "side": "CE",
+          "strike": 23250.0,
+          "entry": 119.85,
+          "exit": 109.2,
+          "pts": -10.649999999999991,
+          "pnl": -8306.999999999993,
+          "cap": 91693.0,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:09:09",
+          "side": "PE",
+          "strike": 23300.0,
+          "entry": 146.8,
+          "exit": 143.7,
+          "pts": -3.1000000000000227,
+          "pnl": -1813.5000000000132,
+          "cap": 89879.49999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-03",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -9620.0,
+      "cap": 90380.0,
+      "pts": -9.25,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "12:11:55",
+          "side": "PE",
+          "strike": 23700.0,
+          "entry": 93.3,
+          "exit": 84.05,
+          "pts": -9.25,
+          "pnl": -9620.0,
+          "cap": 90380.0,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-04",
+      "book": "m1.5_s0.4",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pnl": 16214.249999999985,
+      "cap": 116214.24999999999,
+      "pts": 31.849999999999994,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:19:40",
+          "side": "PE",
+          "strike": 23900.0,
+          "entry": 213.0,
+          "exit": 215.3,
+          "pts": 2.3000000000000114,
+          "pnl": 1046.5000000000052,
+          "cap": 101046.5,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "10:23:23",
+          "side": "PE",
+          "strike": 23850.0,
+          "entry": 200.8,
+          "exit": 203.85,
+          "pts": 3.049999999999983,
+          "pnl": 1387.7499999999923,
+          "cap": 102434.24999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "13:25:53",
+          "side": "CE",
+          "strike": 23850.0,
+          "entry": 177.6,
+          "exit": 204.1,
+          "pts": 26.5,
+          "pnl": 13780.0,
+          "cap": 116214.24999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-05",
+      "book": "c20_9y",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -5486.0,
+      "cap": 94514.0,
+      "pts": -10.550000000000011,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:16:28",
+          "side": "PE",
+          "strike": 24450.0,
+          "entry": 189.75,
+          "exit": 179.2,
+          "pts": -10.550000000000011,
+          "pnl": -5486.0000000000055,
+          "cap": 94514.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-06",
+      "book": "c20_9y",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pnl": 93821.0,
+      "cap": 193821.0,
+      "pts": 165.79999999999998,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:27:11",
+          "side": "CE",
+          "strike": 24550.0,
+          "entry": 203.8,
+          "exit": 222.9,
+          "pts": 19.099999999999994,
+          "pnl": 8690.499999999998,
+          "cap": 108690.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:46:29",
+          "side": "PE",
+          "strike": 24650.0,
+          "entry": 193.15,
+          "exit": 203.75,
+          "pts": 10.599999999999994,
+          "pnl": 5511.999999999997,
+          "cap": 114202.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:09:31",
+          "side": "CE",
+          "strike": 24750.0,
+          "entry": 190.9,
+          "exit": 327.0,
+          "pts": 136.1,
+          "pnl": 79618.5,
+          "cap": 193821.0,
+          "reason": "TIME (council forced flat)"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-09",
+      "book": "conductor",
+      "trades": 12,
+      "wins": 6,
+      "losses": 6,
+      "pnl": 59663.50000000003,
+      "cap": 159663.50000000003,
+      "pts": 70.25000000000001,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "09:26:56",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 176.8,
+          "exit": 154.65,
+          "pts": -22.150000000000006,
+          "pnl": -11518.000000000004,
+          "cap": 88482.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:35:29",
+          "side": "PE",
+          "strike": 25000.0,
+          "entry": 142.4,
+          "exit": 151.9,
+          "pts": 9.5,
+          "pnl": 5557.5,
+          "cap": 94039.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:45:30",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 152.65,
+          "exit": 138.4,
+          "pts": -14.25,
+          "pnl": -8336.25,
+          "cap": 85703.25,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:55:09",
+          "side": "PE",
+          "strike": 25000.0,
+          "entry": 137.35,
+          "exit": 129.3,
+          "pts": -8.049999999999983,
+          "pnl": -4709.24999999999,
+          "cap": 80994.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:20:18",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 137.05,
+          "exit": 129.4,
+          "pts": -7.650000000000006,
+          "pnl": -4475.250000000004,
+          "cap": 76518.75000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:26:14",
+          "side": "PE",
+          "strike": 25000.0,
+          "entry": 123.95,
+          "exit": 131.25,
+          "pts": 7.299999999999997,
+          "pnl": 4270.499999999998,
+          "cap": 80789.25000000001,
+          "reason": "COUNCIL RENT_TRAIL"
+        },
+        {
+          "time_in": "10:38:12",
+          "side": "PE",
+          "strike": 24950.0,
+          "entry": 114.0,
+          "exit": 130.4,
+          "pts": 16.400000000000006,
+          "pnl": 10660.000000000004,
+          "cap": 91449.25000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:56:23",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 108.1,
+          "exit": 92.05,
+          "pts": -16.049999999999997,
+          "pnl": -13562.249999999998,
+          "cap": 77887.00000000001,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "11:13:21",
+          "side": "CE",
+          "strike": 24800.0,
+          "entry": 114.25,
+          "exit": 132.55,
+          "pts": 18.30000000000001,
+          "pnl": 11895.000000000007,
+          "cap": 89782.00000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:33:18",
+          "side": "CE",
+          "strike": 24900.0,
+          "entry": 108.25,
+          "exit": 178.45,
+          "pts": 70.19999999999999,
+          "pnl": 54755.99999999999,
+          "cap": 144538.00000000003,
+          "reason": "COUNCIL PREM_TRAIL"
+        },
+        {
+          "time_in": "11:51:28",
+          "side": "PE",
+          "strike": 25050.0,
+          "entry": 116.9,
+          "exit": 105.4,
+          "pts": -11.5,
+          "pnl": -14202.5,
+          "cap": 130335.50000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:57:17",
+          "side": "PE",
+          "strike": 25050.0,
+          "entry": 120.7,
+          "exit": 148.9,
+          "pts": 28.200000000000003,
+          "pnl": 29328.000000000004,
+          "cap": 159663.50000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-11",
+      "book": "conductor",
+      "trades": 4,
+      "wins": 2,
+      "losses": 2,
+      "pnl": 7439.249999999985,
+      "cap": 107439.24999999999,
+      "pts": 40.049999999999955,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "12:18:45",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 274.0,
+          "exit": 296.9,
+          "pts": 22.899999999999977,
+          "pnl": 7442.499999999993,
+          "cap": 107442.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:20:12",
+          "side": "PE",
+          "strike": 25400.0,
+          "entry": 281.3,
+          "exit": 341.35,
+          "pts": 60.05000000000001,
+          "pnl": 19516.250000000004,
+          "cap": 126958.75,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:00:36",
+          "side": "PE",
+          "strike": 25300.0,
+          "entry": 265.85,
+          "exit": 241.0,
+          "pts": -24.850000000000023,
+          "pnl": -11306.750000000011,
+          "cap": 115651.99999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:15:16",
+          "side": "CE",
+          "strike": 25250.0,
+          "entry": 244.4,
+          "exit": 226.35,
+          "pts": -18.05000000000001,
+          "pnl": -8212.750000000005,
+          "cap": 107439.24999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-12",
+      "book": "conductor",
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "pnl": 3675.7499999999854,
+      "cap": 103675.74999999999,
+      "pts": 11.499999999999972,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "11:12:40",
+          "side": "PE",
+          "strike": 25350.0,
+          "entry": 223.5,
+          "exit": 247.45,
+          "pts": 23.94999999999999,
+          "pnl": 9340.499999999996,
+          "cap": 109340.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:53:26",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 211.55,
+          "exit": 205.35,
+          "pts": -6.200000000000017,
+          "pnl": -2821.0000000000077,
+          "cap": 106519.49999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:45:24",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 213.1,
+          "exit": 206.85,
+          "pts": -6.25,
+          "pnl": -2843.75,
+          "cap": 103675.74999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-13",
+      "book": "conductor",
+      "trades": 3,
+      "wins": 0,
+      "losses": 3,
+      "pnl": -27101.75,
+      "cap": 72898.25,
+      "pts": -56.35000000000002,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:53:36",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 182.05,
+          "exit": 159.55,
+          "pts": -22.5,
+          "pnl": -11700.0,
+          "cap": 88300.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:36:27",
+          "side": "PE",
+          "strike": 25200.0,
+          "entry": 184.1,
+          "exit": 170.95,
+          "pts": -13.150000000000006,
+          "pnl": -5983.250000000003,
+          "cap": 82316.75,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:29:47",
+          "side": "PE",
+          "strike": 25150.0,
+          "entry": 166.9,
+          "exit": 146.2,
+          "pts": -20.700000000000017,
+          "pnl": -9418.500000000007,
+          "cap": 72898.25,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-16",
+      "book": "conductor",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -14069.25,
+      "cap": 85930.75,
+      "pts": -16.650000000000006,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:03:41",
+          "side": "CE",
+          "strike": 25300.0,
+          "entry": 111.5,
+          "exit": 94.85,
+          "pts": -16.650000000000006,
+          "pnl": -14069.250000000005,
+          "cap": 85930.75,
+          "reason": "COUNCIL SL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-17",
+      "book": "conductor",
+      "trades": 9,
+      "wins": 4,
+      "losses": 5,
+      "pnl": 223811.25,
+      "cap": 323811.25,
+      "pts": 85.34999999999998,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "09:25:50",
+          "side": "PE",
+          "strike": 25400.0,
+          "entry": 108.65,
+          "exit": 108.4,
+          "pts": -0.25,
+          "pnl": -227.5,
+          "cap": 99772.5,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "09:40:06",
+          "side": "CE",
+          "strike": 25300.0,
+          "entry": 76.15,
+          "exit": 107.8,
+          "pts": 31.64999999999999,
+          "pnl": 41144.999999999985,
+          "cap": 140917.5,
+          "reason": "COUNCIL TIME"
+        },
+        {
+          "time_in": "10:17:29",
+          "side": "CE",
+          "strike": 25350.0,
+          "entry": 84.8,
+          "exit": 84.5,
+          "pts": -0.29999999999999716,
+          "pnl": -487.4999999999954,
+          "cap": 140430.0,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "10:33:12",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 93.9,
+          "exit": 79.75,
+          "pts": -14.150000000000006,
+          "pnl": -21154.250000000007,
+          "cap": 119275.75,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "11:16:46",
+          "side": "CE",
+          "strike": 25400.0,
+          "entry": 76.8,
+          "exit": 76.3,
+          "pts": -0.5,
+          "pnl": -747.5,
+          "cap": 118528.25,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "11:56:06",
+          "side": "CE",
+          "strike": 25450.0,
+          "entry": 72.25,
+          "exit": 71.3,
+          "pts": -0.9500000000000028,
+          "pnl": -1543.7500000000045,
+          "cap": 116984.5,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "13:04:22",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 50.6,
+          "exit": 82.35,
+          "pts": 31.749999999999993,
+          "pnl": 72231.24999999999,
+          "cap": 189215.75,
+          "reason": "COUNCIL PREM_TRAIL"
+        },
+        {
+          "time_in": "13:29:43",
+          "side": "CE",
+          "strike": 25350.0,
+          "entry": 60.65,
+          "exit": 81.25,
+          "pts": 20.6,
+          "pnl": 62933.00000000001,
+          "cap": 252148.75,
+          "reason": "COUNCIL TIME"
+        },
+        {
+          "time_in": "13:51:19",
+          "side": "CE",
+          "strike": 25400.0,
+          "entry": 60.95,
+          "exit": 78.45,
+          "pts": 17.5,
+          "pnl": 71662.5,
+          "cap": 323811.25,
+          "reason": "COUNCIL TIME"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-18",
+      "book": "conductor",
+      "trades": 6,
+      "wins": 1,
+      "losses": 5,
+      "pnl": -22243.0,
+      "cap": 77757.0,
+      "pts": -52.80000000000001,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:07:06",
+          "side": "CE",
+          "strike": 25250.0,
+          "entry": 193.65,
+          "exit": 183.35,
+          "pts": -10.300000000000011,
+          "pnl": -4686.5000000000055,
+          "cap": 95313.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:28:42",
+          "side": "PE",
+          "strike": 25300.0,
+          "entry": 196.6,
+          "exit": 193.15,
+          "pts": -3.4499999999999886,
+          "pnl": -1569.7499999999948,
+          "cap": 93743.75,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:33:22",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 202.4,
+          "exit": 190.75,
+          "pts": -11.650000000000006,
+          "pnl": -5300.750000000003,
+          "cap": 88443.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:11:42",
+          "side": "PE",
+          "strike": 25300.0,
+          "entry": 201.95,
+          "exit": 180.1,
+          "pts": -21.849999999999994,
+          "pnl": -8521.499999999998,
+          "cap": 79921.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:59:12",
+          "side": "PE",
+          "strike": 25250.0,
+          "entry": 193.75,
+          "exit": 203.35,
+          "pts": 9.599999999999994,
+          "pnl": 3743.9999999999977,
+          "cap": 83665.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:45:19",
+          "side": "PE",
+          "strike": 25200.0,
+          "entry": 184.25,
+          "exit": 169.1,
+          "pts": -15.150000000000006,
+          "pnl": -5908.500000000002,
+          "cap": 77757.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-19",
+      "book": "conductor",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pnl": 15236.0,
+      "cap": 115236.0,
+      "pts": 29.30000000000001,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:59:58",
+          "side": "CE",
+          "strike": 25250.0,
+          "entry": 172.7,
+          "exit": 202.0,
+          "pts": 29.30000000000001,
+          "pnl": 15236.000000000005,
+          "cap": 115236.0,
+          "reason": "COUNCIL RAMP_LOCK"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-20",
+      "book": "conductor",
+      "trades": 3,
+      "wins": 0,
+      "losses": 3,
+      "pnl": -23357.749999999985,
+      "cap": 76642.25000000001,
+      "pts": -39.64999999999998,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:47:22",
+          "side": "CE",
+          "strike": 25500.0,
+          "entry": 141.9,
+          "exit": 131.4,
+          "pts": -10.5,
+          "pnl": -6825.0,
+          "cap": 93175.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:16:26",
+          "side": "PE",
+          "strike": 25550.0,
+          "entry": 149.7,
+          "exit": 128.55,
+          "pts": -21.149999999999977,
+          "pnl": -12372.749999999987,
+          "cap": 80802.25000000001,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "13:59:40",
+          "side": "CE",
+          "strike": 25700.0,
+          "entry": 148.05,
+          "exit": 140.05,
+          "pts": -8.0,
+          "pnl": -4160.0,
+          "cap": 76642.25000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-23",
+      "book": "conductor",
+      "trades": 18,
+      "wins": 6,
+      "losses": 12,
+      "pnl": -32100.24999999997,
+      "cap": 67899.75000000003,
+      "pts": -23.699999999999953,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:07:30",
+          "side": "PE",
+          "strike": 25700.0,
+          "entry": 156.85,
+          "exit": 134.05,
+          "pts": -22.799999999999983,
+          "pnl": -13337.99999999999,
+          "cap": 86662.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:53:25",
+          "side": "PE",
+          "strike": 25650.0,
+          "entry": 126.5,
+          "exit": 124.4,
+          "pts": -2.0999999999999943,
+          "pnl": -1364.9999999999964,
+          "cap": 85297.00000000001,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "11:03:06",
+          "side": "PE",
+          "strike": 25600.0,
+          "entry": 113.8,
+          "exit": 103.7,
+          "pts": -10.099999999999994,
+          "pnl": -7221.499999999996,
+          "cap": 78075.50000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:18:41",
+          "side": "CE",
+          "strike": 25500.0,
+          "entry": 141.75,
+          "exit": 133.25,
+          "pts": -8.5,
+          "pnl": -4420.0,
+          "cap": 73655.50000000001,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "11:20:56",
+          "side": "PE",
+          "strike": 25650.0,
+          "entry": 109.5,
+          "exit": 100.25,
+          "pts": -9.25,
+          "pnl": -6012.5,
+          "cap": 67643.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:24:54",
+          "side": "CE",
+          "strike": 25550.0,
+          "entry": 112.7,
+          "exit": 103.85,
+          "pts": -8.850000000000009,
+          "pnl": -5177.250000000005,
+          "cap": 62465.75000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:33:04",
+          "side": "PE",
+          "strike": 25650.0,
+          "entry": 97.2,
+          "exit": 159.05,
+          "pts": 61.85000000000001,
+          "pnl": 36182.25000000001,
+          "cap": 98648.00000000001,
+          "reason": "COUNCIL TIME"
+        },
+        {
+          "time_in": "11:58:47",
+          "side": "PE",
+          "strike": 25600.0,
+          "entry": 120.4,
+          "exit": 122.7,
+          "pts": 2.299999999999997,
+          "pnl": 1793.9999999999977,
+          "cap": 100442.00000000001,
+          "reason": "BOOK at 25500 25500.0 (best 25504.2 could not break it)"
+        },
+        {
+          "time_in": "12:05:57",
+          "side": "PE",
+          "strike": 25600.0,
+          "entry": 135.45,
+          "exit": 131.05,
+          "pts": -4.399999999999977,
+          "pnl": -3145.9999999999836,
+          "cap": 97296.00000000003,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "12:37:55",
+          "side": "PE",
+          "strike": 25550.0,
+          "entry": 98.9,
+          "exit": 84.95,
+          "pts": -13.950000000000003,
+          "pnl": -13601.250000000004,
+          "cap": 83694.75000000003,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "12:41:34",
+          "side": "PE",
+          "strike": 25550.0,
+          "entry": 97.8,
+          "exit": 82.5,
+          "pts": -15.299999999999997,
+          "pnl": -12928.499999999998,
+          "cap": 70766.25000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:52:31",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 64.15,
+          "exit": 64.05,
+          "pts": -0.10000000000000853,
+          "pnl": -104.00000000000887,
+          "cap": 70662.25000000001,
+          "reason": "COUNCIL BE"
+        },
+        {
+          "time_in": "13:08:55",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 74.35,
+          "exit": 74.45,
+          "pts": 0.10000000000000853,
+          "pnl": 91.00000000000776,
+          "cap": 70753.25000000003,
+          "reason": "COUNCIL BE"
+        },
+        {
+          "time_in": "13:40:08",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 79.75,
+          "exit": 81.2,
+          "pts": 1.4500000000000028,
+          "pnl": 1225.2500000000025,
+          "cap": 71978.50000000003,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "14:02:27",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 79.5,
+          "exit": 96.25,
+          "pts": 16.75,
+          "pnl": 14153.75,
+          "cap": 86132.25000000003,
+          "reason": "COUNCIL GIVEBACK"
+        },
+        {
+          "time_in": "14:33:08",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 72.5,
+          "exit": 69.05,
+          "pts": -3.450000000000003,
+          "pnl": -4036.500000000003,
+          "cap": 82095.75000000003,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "14:34:36",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 46.35,
+          "exit": 36.15,
+          "pts": -10.200000000000003,
+          "pnl": -17901.000000000004,
+          "cap": 64194.75000000003,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "14:39:23",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 48.35,
+          "exit": 51.2,
+          "pts": 2.8500000000000014,
+          "pnl": 3705.000000000002,
+          "cap": 67899.75000000003,
+          "reason": "COUNCIL BE_LOCK"
+        }
+      ]
+    }
+  ],
+  "loop_2": [
+    {
+      "day": "2026-10-17",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "status": "FLAT"
+    },
+    {
+      "day": "2026-10-18",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "status": "FLAT"
+    },
+    {
+      "day": "2026-10-19",
+      "book": "m1.5_s0.4",
+      "trades": 25,
+      "wins": 7,
+      "losses": 18,
+      "pnl": -41177.50000000003,
+      "cap": 58822.49999999997,
+      "pts": -46.65000000000002,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "09:37:09",
+          "side": "CE",
+          "strike": 23050.0,
+          "entry": 112.2,
+          "exit": 112.2,
+          "pts": 0.0,
+          "pnl": 0.0,
+          "cap": 100000.0,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "09:44:07",
+          "side": "CE",
+          "strike": 23050.0,
+          "entry": 112.2,
+          "exit": 112.2,
+          "pts": 0.0,
+          "pnl": 0.0,
+          "cap": 100000.0,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "11:00:26",
+          "side": "PE",
+          "strike": 23250.0,
+          "entry": 206.85,
+          "exit": 200.9,
+          "pts": -5.949999999999989,
+          "pnl": -2707.249999999995,
+          "cap": 97292.75,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "11:16:27",
+          "side": "CE",
+          "strike": 23000.0,
+          "entry": 144.0,
+          "exit": 144.0,
+          "pts": 0.0,
+          "pnl": 0.0,
+          "cap": 97292.75,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "12:28:30",
+          "side": "PE",
+          "strike": 23350.0,
+          "entry": 421.85,
+          "exit": 414.9,
+          "pts": -6.9500000000000455,
+          "pnl": -1355.2500000000089,
+          "cap": 95937.49999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "12:52:54",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 100.9,
+          "exit": 101.95,
+          "pts": 1.0499999999999972,
+          "pnl": 955.4999999999974,
+          "cap": 96892.99999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "12:53:40",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 93.15,
+          "exit": 90.8,
+          "pts": -2.3500000000000085,
+          "pnl": -2444.000000000009,
+          "cap": 94448.99999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "12:54:22",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 112.35,
+          "exit": 110.35,
+          "pts": -2.0,
+          "pnl": -1560.0,
+          "cap": 92888.99999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "12:57:45",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 77.05,
+          "exit": 104.95,
+          "pts": 27.900000000000006,
+          "pnl": 32643.000000000007,
+          "cap": 125531.99999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:04:37",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 195.1,
+          "exit": 199.5,
+          "pts": 4.400000000000006,
+          "pnl": 2574.000000000003,
+          "cap": 128105.99999999997,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "13:05:29",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 202.7,
+          "exit": 198.6,
+          "pts": -4.099999999999994,
+          "pnl": -2398.499999999997,
+          "cap": 125707.49999999997,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:12:54",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 82.2,
+          "exit": 80.0,
+          "pts": -2.200000000000003,
+          "pnl": -3289.000000000004,
+          "cap": 122418.49999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:15:04",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 108.55,
+          "exit": 111.8,
+          "pts": 3.25,
+          "pnl": 3591.25,
+          "cap": 126009.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:17:44",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 78.3,
+          "exit": 72.55,
+          "pts": -5.75,
+          "pnl": -8970.0,
+          "cap": 117039.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:17:57",
+          "side": "PE",
+          "strike": 22950.0,
+          "entry": 81.1,
+          "exit": 87.8,
+          "pts": 6.700000000000003,
+          "pnl": 9581.000000000004,
+          "cap": 126620.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:20:43",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 98.65,
+          "exit": 91.5,
+          "pts": -7.150000000000006,
+          "pnl": -8830.250000000007,
+          "cap": 117790.49999999997,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:24:22",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 85.35,
+          "exit": 76.65,
+          "pts": -8.699999999999989,
+          "pnl": -11875.499999999984,
+          "cap": 105914.99999999999,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:25:02",
+          "side": "PE",
+          "strike": 22900.0,
+          "entry": 75.25,
+          "exit": 67.8,
+          "pts": -7.450000000000003,
+          "pnl": -10169.250000000004,
+          "cap": 95745.74999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:25:57",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 85.2,
+          "exit": 79.0,
+          "pts": -6.200000000000003,
+          "pnl": -6851.000000000003,
+          "cap": 88894.74999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:27:19",
+          "side": "PE",
+          "strike": 22900.0,
+          "entry": 72.6,
+          "exit": 67.55,
+          "pts": -5.049999999999997,
+          "pnl": -5908.499999999996,
+          "cap": 82986.24999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:28:14",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 82.9,
+          "exit": 77.8,
+          "pts": -5.1000000000000085,
+          "pnl": -4972.500000000008,
+          "cap": 78013.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:41:27",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 94.6,
+          "exit": 94.45,
+          "pts": -0.14999999999999147,
+          "pnl": -116.99999999999335,
+          "cap": 77896.74999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:42:23",
+          "side": "PE",
+          "strike": 22950.0,
+          "entry": 89.25,
+          "exit": 90.0,
+          "pts": 0.75,
+          "pnl": 633.75,
+          "cap": 78530.49999999997,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:42:43",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 97.65,
+          "exit": 90.15,
+          "pts": -7.5,
+          "pnl": -5850.0,
+          "cap": 72680.49999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:42:49",
+          "side": "PE",
+          "strike": 22950.0,
+          "entry": 93.1,
+          "exit": 106.4,
+          "pts": 13.300000000000011,
+          "pnl": 10374.00000000001,
+          "cap": 83054.49999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:49:43",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 83.45,
+          "exit": 75.65,
+          "pts": -7.799999999999997,
+          "pnl": -7604.999999999997,
+          "cap": 75449.49999999999,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "14:10:33",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 90.4,
+          "exit": 81.1,
+          "pts": -9.300000000000011,
+          "pnl": -7254.000000000009,
+          "cap": 68195.49999999997,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "14:22:13",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 73.3,
+          "exit": 63.0,
+          "pts": -10.299999999999997,
+          "pnl": -9372.999999999998,
+          "cap": 58822.49999999997,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-21",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -10939.5,
+      "cap": 89060.5,
+      "pts": -24.450000000000017,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:08:01",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 185.75,
+          "exit": 174.95,
+          "pts": -10.800000000000011,
+          "pnl": -5616.0000000000055,
+          "cap": 94384.0,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "12:16:05",
+          "side": "PE",
+          "strike": 22800.0,
+          "entry": 210.4,
+          "exit": 196.75,
+          "pts": -13.650000000000006,
+          "pnl": -5323.500000000002,
+          "cap": 89060.5,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-22",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "pnl": 822.2499999999854,
+      "cap": 100822.24999999999,
+      "pts": 2.9499999999999886,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "11:45:12",
+          "side": "PE",
+          "strike": 22750.0,
+          "entry": 190.3,
+          "exit": 204.2,
+          "pts": 13.899999999999977,
+          "pnl": 7227.999999999988,
+          "cap": 107227.99999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "15:00:14",
+          "side": "CE",
+          "strike": 22650.0,
+          "entry": 182.95,
+          "exit": 172.0,
+          "pts": -10.949999999999989,
+          "pnl": -6405.749999999994,
+          "cap": 100822.24999999999,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-23",
+      "book": "m1.5_s0.4",
+      "trades": 3,
+      "wins": 2,
+      "losses": 1,
+      "pnl": 3487.25,
+      "cap": 103487.25,
+      "pts": 8.25,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "13:39:31",
+          "side": "CE",
+          "strike": 22550.0,
+          "entry": 160.95,
+          "exit": 164.7,
+          "pts": 3.75,
+          "pnl": 2193.75,
+          "cap": 102193.75,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "13:42:32",
+          "side": "CE",
+          "strike": 22600.0,
+          "entry": 165.15,
+          "exit": 179.95,
+          "pts": 14.799999999999983,
+          "pnl": 8657.99999999999,
+          "cap": 110851.74999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "15:00:45",
+          "side": "CE",
+          "strike": 22550.0,
+          "entry": 151.85,
+          "exit": 141.55,
+          "pts": -10.299999999999983,
+          "pnl": -7364.499999999988,
+          "cap": 103487.25,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-26",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "pnl": 5271.5,
+      "cap": 105271.5,
+      "pts": 9.900000000000006,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "14:08:10",
+          "side": "CE",
+          "strike": 22650.0,
+          "entry": 160.1,
+          "exit": 178.0,
+          "pts": 17.900000000000006,
+          "pnl": 10471.500000000004,
+          "cap": 110471.5,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "15:00:39",
+          "side": "PE",
+          "strike": 22850.0,
+          "entry": 159.4,
+          "exit": 151.4,
+          "pts": -8.0,
+          "pnl": -5200.0,
+          "cap": 105271.5,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-27",
+      "book": "m1.5_s0.4",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pnl": 40170.0,
+      "cap": 140170.0,
+      "pts": 43.15000000000002,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:18:38",
+          "side": "PE",
+          "strike": 22850.0,
+          "entry": 139.35,
+          "exit": 172.15,
+          "pts": 32.80000000000001,
+          "pnl": 23452.000000000007,
+          "cap": 123452.0,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "12:42:29",
+          "side": "CE",
+          "strike": 22750.0,
+          "entry": 85.75,
+          "exit": 93.15,
+          "pts": 7.400000000000006,
+          "pnl": 10582.000000000007,
+          "cap": 134034.0,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "14:39:50",
+          "side": "CE",
+          "strike": 22700.0,
+          "entry": 64.2,
+          "exit": 67.15,
+          "pts": 2.950000000000003,
+          "pnl": 6136.0000000000055,
+          "cap": 140170.0,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-28",
+      "book": "m1.5_s0.4",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "pts": 0.0,
+      "status": "FLAT",
+      "trades_list": []
+    },
+    {
+      "day": "2026-10-29",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pnl": 8502.0,
+      "cap": 108502.0,
+      "pts": 16.349999999999994,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:26:09",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 186.55,
+          "exit": 202.9,
+          "pts": 16.349999999999994,
+          "pnl": 8501.999999999996,
+          "cap": 108502.0,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-30",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pnl": 4075.4999999999854,
+      "cap": 104075.49999999999,
+      "pts": 5.699999999999989,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "14:09:11",
+          "side": "CE",
+          "strike": 23000.0,
+          "entry": 129.3,
+          "exit": 135.0,
+          "pts": 5.699999999999989,
+          "pnl": 4075.499999999992,
+          "cap": 104075.49999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-02",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -10120.500000000015,
+      "cap": 89879.49999999999,
+      "pts": -13.750000000000014,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "12:03:32",
+          "side": "CE",
+          "strike": 23250.0,
+          "entry": 119.85,
+          "exit": 109.2,
+          "pts": -10.649999999999991,
+          "pnl": -8306.999999999993,
+          "cap": 91693.0,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "13:09:09",
+          "side": "PE",
+          "strike": 23300.0,
+          "entry": 146.8,
+          "exit": 143.7,
+          "pts": -3.1000000000000227,
+          "pnl": -1813.5000000000132,
+          "cap": 89879.49999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-03",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -9620.0,
+      "cap": 90380.0,
+      "pts": -9.25,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "12:11:55",
+          "side": "PE",
+          "strike": 23700.0,
+          "entry": 93.3,
+          "exit": 84.05,
+          "pts": -9.25,
+          "pnl": -9620.0,
+          "cap": 90380.0,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-04",
+      "book": "m1.5_s0.4",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pnl": 16214.249999999985,
+      "cap": 116214.24999999999,
+      "pts": 31.849999999999994,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:19:40",
+          "side": "PE",
+          "strike": 23900.0,
+          "entry": 213.0,
+          "exit": 215.3,
+          "pts": 2.3000000000000114,
+          "pnl": 1046.5000000000052,
+          "cap": 101046.5,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "10:23:23",
+          "side": "PE",
+          "strike": 23850.0,
+          "entry": 200.8,
+          "exit": 203.85,
+          "pts": 3.049999999999983,
+          "pnl": 1387.7499999999923,
+          "cap": 102434.24999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "13:25:53",
+          "side": "CE",
+          "strike": 23850.0,
+          "entry": 177.6,
+          "exit": 204.1,
+          "pts": 26.5,
+          "pnl": 13780.0,
+          "cap": 116214.24999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-05",
+      "book": "c20_9y",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -5486.0,
+      "cap": 94514.0,
+      "pts": -10.550000000000011,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:16:28",
+          "side": "PE",
+          "strike": 24450.0,
+          "entry": 189.75,
+          "exit": 179.2,
+          "pts": -10.550000000000011,
+          "pnl": -5486.0000000000055,
+          "cap": 94514.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-06",
+      "book": "c20_9y",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pnl": 93821.0,
+      "cap": 193821.0,
+      "pts": 165.79999999999998,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:27:11",
+          "side": "CE",
+          "strike": 24550.0,
+          "entry": 203.8,
+          "exit": 222.9,
+          "pts": 19.099999999999994,
+          "pnl": 8690.499999999998,
+          "cap": 108690.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:46:29",
+          "side": "PE",
+          "strike": 24650.0,
+          "entry": 193.15,
+          "exit": 203.75,
+          "pts": 10.599999999999994,
+          "pnl": 5511.999999999997,
+          "cap": 114202.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:09:31",
+          "side": "CE",
+          "strike": 24750.0,
+          "entry": 190.9,
+          "exit": 327.0,
+          "pts": 136.1,
+          "pnl": 79618.5,
+          "cap": 193821.0,
+          "reason": "TIME (council forced flat)"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-09",
+      "book": "conductor",
+      "trades": 8,
+      "wins": 4,
+      "losses": 4,
+      "pnl": 18206.50000000003,
+      "cap": 118206.50000000003,
+      "pts": 16.45000000000003,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "09:26:56",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 176.8,
+          "exit": 154.65,
+          "pts": -22.150000000000006,
+          "pnl": -11518.000000000004,
+          "cap": 88482.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:35:29",
+          "side": "PE",
+          "strike": 25000.0,
+          "entry": 142.4,
+          "exit": 151.9,
+          "pts": 9.5,
+          "pnl": 5557.5,
+          "cap": 94039.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:45:30",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 152.65,
+          "exit": 138.4,
+          "pts": -14.25,
+          "pnl": -8336.25,
+          "cap": 85703.25,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:55:09",
+          "side": "PE",
+          "strike": 25000.0,
+          "entry": 137.35,
+          "exit": 129.3,
+          "pts": -8.049999999999983,
+          "pnl": -4709.24999999999,
+          "cap": 80994.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:38:12",
+          "side": "PE",
+          "strike": 24950.0,
+          "entry": 114.0,
+          "exit": 130.4,
+          "pts": 16.400000000000006,
+          "pnl": 10660.000000000004,
+          "cap": 91654.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:13:21",
+          "side": "CE",
+          "strike": 24800.0,
+          "entry": 114.25,
+          "exit": 132.55,
+          "pts": 18.30000000000001,
+          "pnl": 14274.00000000001,
+          "cap": 105928.00000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:51:28",
+          "side": "PE",
+          "strike": 25050.0,
+          "entry": 116.9,
+          "exit": 105.4,
+          "pts": -11.5,
+          "pnl": -9717.5,
+          "cap": 96210.50000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:57:17",
+          "side": "PE",
+          "strike": 25050.0,
+          "entry": 120.7,
+          "exit": 148.9,
+          "pts": 28.200000000000003,
+          "pnl": 21996.000000000004,
+          "cap": 118206.50000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-11",
+      "book": "conductor",
+      "trades": 4,
+      "wins": 2,
+      "losses": 2,
+      "pnl": 7439.249999999985,
+      "cap": 107439.24999999999,
+      "pts": 40.049999999999955,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "12:18:45",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 274.0,
+          "exit": 296.9,
+          "pts": 22.899999999999977,
+          "pnl": 7442.499999999993,
+          "cap": 107442.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:20:12",
+          "side": "PE",
+          "strike": 25400.0,
+          "entry": 281.3,
+          "exit": 341.35,
+          "pts": 60.05000000000001,
+          "pnl": 19516.250000000004,
+          "cap": 126958.75,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:00:36",
+          "side": "PE",
+          "strike": 25300.0,
+          "entry": 265.85,
+          "exit": 241.0,
+          "pts": -24.850000000000023,
+          "pnl": -11306.750000000011,
+          "cap": 115651.99999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:15:16",
+          "side": "CE",
+          "strike": 25250.0,
+          "entry": 244.4,
+          "exit": 226.35,
+          "pts": -18.05000000000001,
+          "pnl": -8212.750000000005,
+          "cap": 107439.24999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-12",
+      "book": "conductor",
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "pnl": 3675.7499999999854,
+      "cap": 103675.74999999999,
+      "pts": 11.499999999999972,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "11:12:40",
+          "side": "PE",
+          "strike": 25350.0,
+          "entry": 223.5,
+          "exit": 247.45,
+          "pts": 23.94999999999999,
+          "pnl": 9340.499999999996,
+          "cap": 109340.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:53:26",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 211.55,
+          "exit": 205.35,
+          "pts": -6.200000000000017,
+          "pnl": -2821.0000000000077,
+          "cap": 106519.49999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:45:24",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 213.1,
+          "exit": 206.85,
+          "pts": -6.25,
+          "pnl": -2843.75,
+          "cap": 103675.74999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-13",
+      "book": "conductor",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -17602.000000000015,
+      "cap": 82397.99999999999,
+      "pts": -33.85000000000002,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "12:36:27",
+          "side": "PE",
+          "strike": 25200.0,
+          "entry": 184.1,
+          "exit": 170.95,
+          "pts": -13.150000000000006,
+          "pnl": -6838.000000000003,
+          "cap": 93162.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:29:47",
+          "side": "PE",
+          "strike": 25150.0,
+          "entry": 166.9,
+          "exit": 146.2,
+          "pts": -20.700000000000017,
+          "pnl": -10764.00000000001,
+          "cap": 82397.99999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-16",
+      "book": "conductor",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -14069.25,
+      "cap": 85930.75,
+      "pts": -16.650000000000006,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:03:41",
+          "side": "CE",
+          "strike": 25300.0,
+          "entry": 111.5,
+          "exit": 94.85,
+          "pts": -16.650000000000006,
+          "pnl": -14069.250000000005,
+          "cap": 85930.75,
+          "reason": "COUNCIL SL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-17",
+      "book": "conductor",
+      "trades": 8,
+      "wins": 3,
+      "losses": 5,
+      "pnl": 152148.75,
+      "cap": 252148.75,
+      "pts": 67.84999999999998,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "09:25:50",
+          "side": "PE",
+          "strike": 25400.0,
+          "entry": 108.65,
+          "exit": 108.4,
+          "pts": -0.25,
+          "pnl": -227.5,
+          "cap": 99772.5,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "09:40:06",
+          "side": "CE",
+          "strike": 25300.0,
+          "entry": 76.15,
+          "exit": 107.8,
+          "pts": 31.64999999999999,
+          "pnl": 41144.999999999985,
+          "cap": 140917.5,
+          "reason": "COUNCIL TIME"
+        },
+        {
+          "time_in": "10:17:29",
+          "side": "CE",
+          "strike": 25350.0,
+          "entry": 84.8,
+          "exit": 84.5,
+          "pts": -0.29999999999999716,
+          "pnl": -487.4999999999954,
+          "cap": 140430.0,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "10:33:12",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 93.9,
+          "exit": 79.75,
+          "pts": -14.150000000000006,
+          "pnl": -21154.250000000007,
+          "cap": 119275.75,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "11:16:46",
+          "side": "CE",
+          "strike": 25400.0,
+          "entry": 76.8,
+          "exit": 76.3,
+          "pts": -0.5,
+          "pnl": -747.5,
+          "cap": 118528.25,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "11:56:06",
+          "side": "CE",
+          "strike": 25450.0,
+          "entry": 72.25,
+          "exit": 71.3,
+          "pts": -0.9500000000000028,
+          "pnl": -1543.7500000000045,
+          "cap": 116984.5,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "13:04:22",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 50.6,
+          "exit": 82.35,
+          "pts": 31.749999999999993,
+          "pnl": 72231.24999999999,
+          "cap": 189215.75,
+          "reason": "COUNCIL PREM_TRAIL"
+        },
+        {
+          "time_in": "13:29:43",
+          "side": "CE",
+          "strike": 25350.0,
+          "entry": 60.65,
+          "exit": 81.25,
+          "pts": 20.6,
+          "pnl": 62933.00000000001,
+          "cap": 252148.75,
+          "reason": "COUNCIL TIME"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-18",
+      "book": "conductor",
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "pnl": -8196.5,
+      "cap": 91803.5,
+      "pts": -15.850000000000023,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:07:06",
+          "side": "CE",
+          "strike": 25250.0,
+          "entry": 193.65,
+          "exit": 183.35,
+          "pts": -10.300000000000011,
+          "pnl": -4686.5000000000055,
+          "cap": 95313.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:59:12",
+          "side": "PE",
+          "strike": 25250.0,
+          "entry": 193.75,
+          "exit": 203.35,
+          "pts": 9.599999999999994,
+          "pnl": 4367.999999999997,
+          "cap": 99681.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:45:19",
+          "side": "PE",
+          "strike": 25200.0,
+          "entry": 184.25,
+          "exit": 169.1,
+          "pts": -15.150000000000006,
+          "pnl": -7878.000000000003,
+          "cap": 91803.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-19",
+      "book": "conductor",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "pts": 0.0,
+      "status": "FLAT",
+      "trades_list": []
+    },
+    {
+      "day": "2026-11-20",
+      "book": "conductor",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -11505.0,
+      "cap": 88495.0,
+      "pts": -18.5,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:47:22",
+          "side": "CE",
+          "strike": 25500.0,
+          "entry": 141.9,
+          "exit": 131.4,
+          "pts": -10.5,
+          "pnl": -6825.0,
+          "cap": 93175.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:59:40",
+          "side": "CE",
+          "strike": 25700.0,
+          "entry": 148.05,
+          "exit": 140.05,
+          "pts": -8.0,
+          "pnl": -4680.0,
+          "cap": 88495.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-23",
+      "book": "conductor",
+      "trades": 14,
+      "wins": 5,
+      "losses": 9,
+      "pnl": -9538.749999999985,
+      "cap": 90461.25000000001,
+      "pts": -8.499999999999972,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:07:30",
+          "side": "PE",
+          "strike": 25700.0,
+          "entry": 156.85,
+          "exit": 134.05,
+          "pts": -22.799999999999983,
+          "pnl": -13337.99999999999,
+          "cap": 86662.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:53:25",
+          "side": "PE",
+          "strike": 25650.0,
+          "entry": 126.5,
+          "exit": 124.4,
+          "pts": -2.0999999999999943,
+          "pnl": -1364.9999999999964,
+          "cap": 85297.00000000001,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "11:03:06",
+          "side": "PE",
+          "strike": 25600.0,
+          "entry": 113.8,
+          "exit": 103.7,
+          "pts": -10.099999999999994,
+          "pnl": -7221.499999999996,
+          "cap": 78075.50000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:18:41",
+          "side": "CE",
+          "strike": 25500.0,
+          "entry": 141.75,
+          "exit": 133.25,
+          "pts": -8.5,
+          "pnl": -4420.0,
+          "cap": 73655.50000000001,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "11:20:56",
+          "side": "PE",
+          "strike": 25650.0,
+          "entry": 109.5,
+          "exit": 100.25,
+          "pts": -9.25,
+          "pnl": -6012.5,
+          "cap": 67643.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:24:54",
+          "side": "CE",
+          "strike": 25550.0,
+          "entry": 112.7,
+          "exit": 103.85,
+          "pts": -8.850000000000009,
+          "pnl": -5177.250000000005,
+          "cap": 62465.75000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:33:04",
+          "side": "PE",
+          "strike": 25650.0,
+          "entry": 97.2,
+          "exit": 159.05,
+          "pts": 61.85000000000001,
+          "pnl": 36182.25000000001,
+          "cap": 98648.00000000001,
+          "reason": "COUNCIL TIME"
+        },
+        {
+          "time_in": "11:58:47",
+          "side": "PE",
+          "strike": 25600.0,
+          "entry": 120.4,
+          "exit": 122.7,
+          "pts": 2.299999999999997,
+          "pnl": 1793.9999999999977,
+          "cap": 100442.00000000001,
+          "reason": "BOOK at 25500 25500.0 (best 25504.2 could not break it)"
+        },
+        {
+          "time_in": "12:37:55",
+          "side": "PE",
+          "strike": 25550.0,
+          "entry": 98.9,
+          "exit": 84.95,
+          "pts": -13.950000000000003,
+          "pnl": -13601.250000000004,
+          "cap": 86840.75000000001,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "12:41:34",
+          "side": "PE",
+          "strike": 25550.0,
+          "entry": 97.8,
+          "exit": 82.5,
+          "pts": -15.299999999999997,
+          "pnl": -12928.499999999998,
+          "cap": 73912.25000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:52:31",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 64.15,
+          "exit": 64.05,
+          "pts": -0.10000000000000853,
+          "pnl": -110.50000000000942,
+          "cap": 73801.75,
+          "reason": "COUNCIL BE"
+        },
+        {
+          "time_in": "13:08:55",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 74.35,
+          "exit": 74.45,
+          "pts": 0.10000000000000853,
+          "pnl": 97.50000000000831,
+          "cap": 73899.25000000001,
+          "reason": "COUNCIL BE"
+        },
+        {
+          "time_in": "13:40:08",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 79.75,
+          "exit": 81.2,
+          "pts": 1.4500000000000028,
+          "pnl": 1319.5000000000025,
+          "cap": 75218.75000000001,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "14:02:27",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 79.5,
+          "exit": 96.25,
+          "pts": 16.75,
+          "pnl": 15242.5,
+          "cap": 90461.25000000001,
+          "reason": "COUNCIL GIVEBACK"
+        }
+      ]
+    }
+  ],
+  "loop_3": [
+    {
+      "day": "2026-10-17",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "status": "FLAT"
+    },
+    {
+      "day": "2026-10-18",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "status": "FLAT"
+    },
+    {
+      "day": "2026-10-19",
+      "book": "m1.5_s0.4",
+      "trades": 11,
+      "wins": 3,
+      "losses": 8,
+      "pnl": -9587.499999999985,
+      "cap": 90412.50000000001,
+      "pts": 1.0000000000000142,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "12:53:40",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 93.15,
+          "exit": 90.8,
+          "pts": -2.3500000000000085,
+          "pnl": -2444.000000000009,
+          "cap": 97555.99999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "12:54:22",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 112.35,
+          "exit": 110.35,
+          "pts": -2.0,
+          "pnl": -1690.0,
+          "cap": 95865.99999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "12:57:45",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 77.05,
+          "exit": 104.95,
+          "pts": 27.900000000000006,
+          "pnl": 34456.50000000001,
+          "cap": 130322.5,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:17:44",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 78.3,
+          "exit": 72.55,
+          "pts": -5.75,
+          "pnl": -9343.75,
+          "cap": 120978.75,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:17:57",
+          "side": "PE",
+          "strike": 22950.0,
+          "entry": 81.1,
+          "exit": 87.8,
+          "pts": 6.700000000000003,
+          "pnl": 9581.000000000004,
+          "cap": 130559.75,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:25:02",
+          "side": "PE",
+          "strike": 22900.0,
+          "entry": 75.25,
+          "exit": 67.8,
+          "pts": -7.450000000000003,
+          "pnl": -12590.500000000005,
+          "cap": 117969.25,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:25:57",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 85.2,
+          "exit": 79.0,
+          "pts": -6.200000000000003,
+          "pnl": -8463.000000000004,
+          "cap": 109506.25,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:27:19",
+          "side": "PE",
+          "strike": 22900.0,
+          "entry": 72.6,
+          "exit": 67.55,
+          "pts": -5.049999999999997,
+          "pnl": -7549.749999999995,
+          "cap": 101956.5,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:42:49",
+          "side": "PE",
+          "strike": 22950.0,
+          "entry": 93.1,
+          "exit": 106.4,
+          "pts": 13.300000000000011,
+          "pnl": 13832.000000000011,
+          "cap": 115788.50000000001,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:49:43",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 83.45,
+          "exit": 75.65,
+          "pts": -7.799999999999997,
+          "pnl": -10646.999999999996,
+          "cap": 105141.50000000001,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "14:22:13",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 73.3,
+          "exit": 63.0,
+          "pts": -10.299999999999997,
+          "pnl": -14728.999999999996,
+          "cap": 90412.50000000001,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-21",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -6210.75,
+      "cap": 93789.25,
+      "pts": -13.650000000000006,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "12:16:05",
+          "side": "PE",
+          "strike": 22800.0,
+          "entry": 210.4,
+          "exit": 196.75,
+          "pts": -13.650000000000006,
+          "pnl": -6210.750000000003,
+          "cap": 93789.25,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-22",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pnl": 7227.999999999985,
+      "cap": 107227.99999999999,
+      "pts": 13.899999999999977,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "11:45:12",
+          "side": "PE",
+          "strike": 22750.0,
+          "entry": 190.3,
+          "exit": 204.2,
+          "pts": 13.899999999999977,
+          "pnl": 7227.999999999988,
+          "cap": 107227.99999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-23",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "pnl": -4501.249999999985,
+      "cap": 95498.75000000001,
+      "pts": -6.549999999999983,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "13:39:31",
+          "side": "CE",
+          "strike": 22550.0,
+          "entry": 160.95,
+          "exit": 164.7,
+          "pts": 3.75,
+          "pnl": 2193.75,
+          "cap": 102193.75,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "15:00:45",
+          "side": "CE",
+          "strike": 22550.0,
+          "entry": 151.85,
+          "exit": 141.55,
+          "pts": -10.299999999999983,
+          "pnl": -6694.999999999989,
+          "cap": 95498.75000000001,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-26",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -4680.0,
+      "cap": 95320.0,
+      "pts": -8.0,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "15:00:39",
+          "side": "PE",
+          "strike": 22850.0,
+          "entry": 159.4,
+          "exit": 151.4,
+          "pts": -8.0,
+          "pnl": -4680.0,
+          "cap": 95320.0,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-27",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 2,
+      "losses": 0,
+      "pnl": 12970.75,
+      "cap": 112970.75,
+      "pts": 10.350000000000009,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "12:42:29",
+          "side": "CE",
+          "strike": 22750.0,
+          "entry": 85.75,
+          "exit": 93.15,
+          "pts": 7.400000000000006,
+          "pnl": 8177.000000000006,
+          "cap": 108177.0,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "14:39:50",
+          "side": "CE",
+          "strike": 22700.0,
+          "entry": 64.2,
+          "exit": 67.15,
+          "pts": 2.950000000000003,
+          "pnl": 4793.750000000005,
+          "cap": 112970.75,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-28",
+      "book": "m1.5_s0.4",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "pts": 0.0,
+      "status": "FLAT",
+      "trades_list": []
+    },
+    {
+      "day": "2026-10-29",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pnl": 8502.0,
+      "cap": 108502.0,
+      "pts": 16.349999999999994,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:26:09",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 186.55,
+          "exit": 202.9,
+          "pts": 16.349999999999994,
+          "pnl": 8501.999999999996,
+          "cap": 108502.0,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-30",
+      "book": "m1.5_s0.4",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "pts": 0.0,
+      "status": "FLAT",
+      "trades_list": []
+    },
+    {
+      "day": "2026-11-02",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -2015.0000000000146,
+      "cap": 97984.99999999999,
+      "pts": -3.1000000000000227,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "13:09:09",
+          "side": "PE",
+          "strike": 23300.0,
+          "entry": 146.8,
+          "exit": 143.7,
+          "pts": -3.1000000000000227,
+          "pnl": -2015.0000000000148,
+          "cap": 97984.99999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-03",
+      "book": "m1.5_s0.4",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "pts": 0.0,
+      "status": "FLAT",
+      "trades_list": []
+    },
+    {
+      "day": "2026-11-04",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 2,
+      "losses": 0,
+      "pnl": 15167.749999999985,
+      "cap": 115167.74999999999,
+      "pts": 29.549999999999983,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:23:23",
+          "side": "PE",
+          "strike": 23850.0,
+          "entry": 200.8,
+          "exit": 203.85,
+          "pts": 3.049999999999983,
+          "pnl": 1387.7499999999923,
+          "cap": 101387.74999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "13:25:53",
+          "side": "CE",
+          "strike": 23850.0,
+          "entry": 177.6,
+          "exit": 204.1,
+          "pts": 26.5,
+          "pnl": 13780.0,
+          "cap": 115167.74999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-05",
+      "book": "c20_9y",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -5486.0,
+      "cap": 94514.0,
+      "pts": -10.550000000000011,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:16:28",
+          "side": "PE",
+          "strike": 24450.0,
+          "entry": 189.75,
+          "exit": 179.2,
+          "pts": -10.550000000000011,
+          "pnl": -5486.0000000000055,
+          "cap": 94514.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-06",
+      "book": "c20_9y",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pnl": 93821.0,
+      "cap": 193821.0,
+      "pts": 165.79999999999998,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:27:11",
+          "side": "CE",
+          "strike": 24550.0,
+          "entry": 203.8,
+          "exit": 222.9,
+          "pts": 19.099999999999994,
+          "pnl": 8690.499999999998,
+          "cap": 108690.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:46:29",
+          "side": "PE",
+          "strike": 24650.0,
+          "entry": 193.15,
+          "exit": 203.75,
+          "pts": 10.599999999999994,
+          "pnl": 5511.999999999997,
+          "cap": 114202.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:09:31",
+          "side": "CE",
+          "strike": 24750.0,
+          "entry": 190.9,
+          "exit": 327.0,
+          "pts": 136.1,
+          "pnl": 79618.5,
+          "cap": 193821.0,
+          "reason": "TIME (council forced flat)"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-09",
+      "book": "conductor",
+      "trades": 8,
+      "wins": 4,
+      "losses": 4,
+      "pnl": 18206.50000000003,
+      "cap": 118206.50000000003,
+      "pts": 16.45000000000003,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "09:26:56",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 176.8,
+          "exit": 154.65,
+          "pts": -22.150000000000006,
+          "pnl": -11518.000000000004,
+          "cap": 88482.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:35:29",
+          "side": "PE",
+          "strike": 25000.0,
+          "entry": 142.4,
+          "exit": 151.9,
+          "pts": 9.5,
+          "pnl": 5557.5,
+          "cap": 94039.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:45:30",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 152.65,
+          "exit": 138.4,
+          "pts": -14.25,
+          "pnl": -8336.25,
+          "cap": 85703.25,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:55:09",
+          "side": "PE",
+          "strike": 25000.0,
+          "entry": 137.35,
+          "exit": 129.3,
+          "pts": -8.049999999999983,
+          "pnl": -4709.24999999999,
+          "cap": 80994.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:38:12",
+          "side": "PE",
+          "strike": 24950.0,
+          "entry": 114.0,
+          "exit": 130.4,
+          "pts": 16.400000000000006,
+          "pnl": 10660.000000000004,
+          "cap": 91654.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:13:21",
+          "side": "CE",
+          "strike": 24800.0,
+          "entry": 114.25,
+          "exit": 132.55,
+          "pts": 18.30000000000001,
+          "pnl": 14274.00000000001,
+          "cap": 105928.00000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:51:28",
+          "side": "PE",
+          "strike": 25050.0,
+          "entry": 116.9,
+          "exit": 105.4,
+          "pts": -11.5,
+          "pnl": -9717.5,
+          "cap": 96210.50000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:57:17",
+          "side": "PE",
+          "strike": 25050.0,
+          "entry": 120.7,
+          "exit": 148.9,
+          "pts": 28.200000000000003,
+          "pnl": 21996.000000000004,
+          "cap": 118206.50000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-11",
+      "book": "conductor",
+      "trades": 4,
+      "wins": 2,
+      "losses": 2,
+      "pnl": 7439.249999999985,
+      "cap": 107439.24999999999,
+      "pts": 40.049999999999955,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "12:18:45",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 274.0,
+          "exit": 296.9,
+          "pts": 22.899999999999977,
+          "pnl": 7442.499999999993,
+          "cap": 107442.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:20:12",
+          "side": "PE",
+          "strike": 25400.0,
+          "entry": 281.3,
+          "exit": 341.35,
+          "pts": 60.05000000000001,
+          "pnl": 19516.250000000004,
+          "cap": 126958.75,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:00:36",
+          "side": "PE",
+          "strike": 25300.0,
+          "entry": 265.85,
+          "exit": 241.0,
+          "pts": -24.850000000000023,
+          "pnl": -11306.750000000011,
+          "cap": 115651.99999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:15:16",
+          "side": "CE",
+          "strike": 25250.0,
+          "entry": 244.4,
+          "exit": 226.35,
+          "pts": -18.05000000000001,
+          "pnl": -8212.750000000005,
+          "cap": 107439.24999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-12",
+      "book": "conductor",
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "pnl": 3675.7499999999854,
+      "cap": 103675.74999999999,
+      "pts": 11.499999999999972,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "11:12:40",
+          "side": "PE",
+          "strike": 25350.0,
+          "entry": 223.5,
+          "exit": 247.45,
+          "pts": 23.94999999999999,
+          "pnl": 9340.499999999996,
+          "cap": 109340.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:53:26",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 211.55,
+          "exit": 205.35,
+          "pts": -6.200000000000017,
+          "pnl": -2821.0000000000077,
+          "cap": 106519.49999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:45:24",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 213.1,
+          "exit": 206.85,
+          "pts": -6.25,
+          "pnl": -2843.75,
+          "cap": 103675.74999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-13",
+      "book": "conductor",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -17602.000000000015,
+      "cap": 82397.99999999999,
+      "pts": -33.85000000000002,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "12:36:27",
+          "side": "PE",
+          "strike": 25200.0,
+          "entry": 184.1,
+          "exit": 170.95,
+          "pts": -13.150000000000006,
+          "pnl": -6838.000000000003,
+          "cap": 93162.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:29:47",
+          "side": "PE",
+          "strike": 25150.0,
+          "entry": 166.9,
+          "exit": 146.2,
+          "pts": -20.700000000000017,
+          "pnl": -10764.00000000001,
+          "cap": 82397.99999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-16",
+      "book": "conductor",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -14069.25,
+      "cap": 85930.75,
+      "pts": -16.650000000000006,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:03:41",
+          "side": "CE",
+          "strike": 25300.0,
+          "entry": 111.5,
+          "exit": 94.85,
+          "pts": -16.650000000000006,
+          "pnl": -14069.250000000005,
+          "cap": 85930.75,
+          "reason": "COUNCIL SL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-17",
+      "book": "conductor",
+      "trades": 8,
+      "wins": 3,
+      "losses": 5,
+      "pnl": 152148.75,
+      "cap": 252148.75,
+      "pts": 67.84999999999998,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "09:25:50",
+          "side": "PE",
+          "strike": 25400.0,
+          "entry": 108.65,
+          "exit": 108.4,
+          "pts": -0.25,
+          "pnl": -227.5,
+          "cap": 99772.5,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "09:40:06",
+          "side": "CE",
+          "strike": 25300.0,
+          "entry": 76.15,
+          "exit": 107.8,
+          "pts": 31.64999999999999,
+          "pnl": 41144.999999999985,
+          "cap": 140917.5,
+          "reason": "COUNCIL TIME"
+        },
+        {
+          "time_in": "10:17:29",
+          "side": "CE",
+          "strike": 25350.0,
+          "entry": 84.8,
+          "exit": 84.5,
+          "pts": -0.29999999999999716,
+          "pnl": -487.4999999999954,
+          "cap": 140430.0,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "10:33:12",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 93.9,
+          "exit": 79.75,
+          "pts": -14.150000000000006,
+          "pnl": -21154.250000000007,
+          "cap": 119275.75,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "11:16:46",
+          "side": "CE",
+          "strike": 25400.0,
+          "entry": 76.8,
+          "exit": 76.3,
+          "pts": -0.5,
+          "pnl": -747.5,
+          "cap": 118528.25,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "11:56:06",
+          "side": "CE",
+          "strike": 25450.0,
+          "entry": 72.25,
+          "exit": 71.3,
+          "pts": -0.9500000000000028,
+          "pnl": -1543.7500000000045,
+          "cap": 116984.5,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "13:04:22",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 50.6,
+          "exit": 82.35,
+          "pts": 31.749999999999993,
+          "pnl": 72231.24999999999,
+          "cap": 189215.75,
+          "reason": "COUNCIL PREM_TRAIL"
+        },
+        {
+          "time_in": "13:29:43",
+          "side": "CE",
+          "strike": 25350.0,
+          "entry": 60.65,
+          "exit": 81.25,
+          "pts": 20.6,
+          "pnl": 62933.00000000001,
+          "cap": 252148.75,
+          "reason": "COUNCIL TIME"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-18",
+      "book": "conductor",
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "pnl": -8196.5,
+      "cap": 91803.5,
+      "pts": -15.850000000000023,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:07:06",
+          "side": "CE",
+          "strike": 25250.0,
+          "entry": 193.65,
+          "exit": 183.35,
+          "pts": -10.300000000000011,
+          "pnl": -4686.5000000000055,
+          "cap": 95313.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:59:12",
+          "side": "PE",
+          "strike": 25250.0,
+          "entry": 193.75,
+          "exit": 203.35,
+          "pts": 9.599999999999994,
+          "pnl": 4367.999999999997,
+          "cap": 99681.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:45:19",
+          "side": "PE",
+          "strike": 25200.0,
+          "entry": 184.25,
+          "exit": 169.1,
+          "pts": -15.150000000000006,
+          "pnl": -7878.000000000003,
+          "cap": 91803.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-19",
+      "book": "conductor",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "pts": 0.0,
+      "status": "FLAT",
+      "trades_list": []
+    },
+    {
+      "day": "2026-11-20",
+      "book": "conductor",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -11505.0,
+      "cap": 88495.0,
+      "pts": -18.5,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:47:22",
+          "side": "CE",
+          "strike": 25500.0,
+          "entry": 141.9,
+          "exit": 131.4,
+          "pts": -10.5,
+          "pnl": -6825.0,
+          "cap": 93175.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:59:40",
+          "side": "CE",
+          "strike": 25700.0,
+          "entry": 148.05,
+          "exit": 140.05,
+          "pts": -8.0,
+          "pnl": -4680.0,
+          "cap": 88495.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-23",
+      "book": "conductor",
+      "trades": 14,
+      "wins": 5,
+      "losses": 9,
+      "pnl": -9538.749999999985,
+      "cap": 90461.25000000001,
+      "pts": -8.499999999999972,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:07:30",
+          "side": "PE",
+          "strike": 25700.0,
+          "entry": 156.85,
+          "exit": 134.05,
+          "pts": -22.799999999999983,
+          "pnl": -13337.99999999999,
+          "cap": 86662.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:53:25",
+          "side": "PE",
+          "strike": 25650.0,
+          "entry": 126.5,
+          "exit": 124.4,
+          "pts": -2.0999999999999943,
+          "pnl": -1364.9999999999964,
+          "cap": 85297.00000000001,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "11:03:06",
+          "side": "PE",
+          "strike": 25600.0,
+          "entry": 113.8,
+          "exit": 103.7,
+          "pts": -10.099999999999994,
+          "pnl": -7221.499999999996,
+          "cap": 78075.50000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:18:41",
+          "side": "CE",
+          "strike": 25500.0,
+          "entry": 141.75,
+          "exit": 133.25,
+          "pts": -8.5,
+          "pnl": -4420.0,
+          "cap": 73655.50000000001,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "11:20:56",
+          "side": "PE",
+          "strike": 25650.0,
+          "entry": 109.5,
+          "exit": 100.25,
+          "pts": -9.25,
+          "pnl": -6012.5,
+          "cap": 67643.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:24:54",
+          "side": "CE",
+          "strike": 25550.0,
+          "entry": 112.7,
+          "exit": 103.85,
+          "pts": -8.850000000000009,
+          "pnl": -5177.250000000005,
+          "cap": 62465.75000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:33:04",
+          "side": "PE",
+          "strike": 25650.0,
+          "entry": 97.2,
+          "exit": 159.05,
+          "pts": 61.85000000000001,
+          "pnl": 36182.25000000001,
+          "cap": 98648.00000000001,
+          "reason": "COUNCIL TIME"
+        },
+        {
+          "time_in": "11:58:47",
+          "side": "PE",
+          "strike": 25600.0,
+          "entry": 120.4,
+          "exit": 122.7,
+          "pts": 2.299999999999997,
+          "pnl": 1793.9999999999977,
+          "cap": 100442.00000000001,
+          "reason": "BOOK at 25500 25500.0 (best 25504.2 could not break it)"
+        },
+        {
+          "time_in": "12:37:55",
+          "side": "PE",
+          "strike": 25550.0,
+          "entry": 98.9,
+          "exit": 84.95,
+          "pts": -13.950000000000003,
+          "pnl": -13601.250000000004,
+          "cap": 86840.75000000001,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "12:41:34",
+          "side": "PE",
+          "strike": 25550.0,
+          "entry": 97.8,
+          "exit": 82.5,
+          "pts": -15.299999999999997,
+          "pnl": -12928.499999999998,
+          "cap": 73912.25000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:52:31",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 64.15,
+          "exit": 64.05,
+          "pts": -0.10000000000000853,
+          "pnl": -110.50000000000942,
+          "cap": 73801.75,
+          "reason": "COUNCIL BE"
+        },
+        {
+          "time_in": "13:08:55",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 74.35,
+          "exit": 74.45,
+          "pts": 0.10000000000000853,
+          "pnl": 97.50000000000831,
+          "cap": 73899.25000000001,
+          "reason": "COUNCIL BE"
+        },
+        {
+          "time_in": "13:40:08",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 79.75,
+          "exit": 81.2,
+          "pts": 1.4500000000000028,
+          "pnl": 1319.5000000000025,
+          "cap": 75218.75000000001,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "14:02:27",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 79.5,
+          "exit": 96.25,
+          "pts": 16.75,
+          "pnl": 15242.5,
+          "cap": 90461.25000000001,
+          "reason": "COUNCIL GIVEBACK"
+        }
+      ]
+    }
+  ],
+  "loop_4": [
+    {
+      "day": "2026-10-17",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "status": "FLAT"
+    },
+    {
+      "day": "2026-10-18",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "status": "FLAT"
+    },
+    {
+      "day": "2026-10-19",
+      "book": "m1.5_s0.4",
+      "trades": 11,
+      "wins": 3,
+      "losses": 8,
+      "pnl": -9587.499999999985,
+      "cap": 90412.50000000001,
+      "pts": 1.0000000000000142,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "12:53:40",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 93.15,
+          "exit": 90.8,
+          "pts": -2.3500000000000085,
+          "pnl": -2444.000000000009,
+          "cap": 97555.99999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "12:54:22",
+          "side": "PE",
+          "strike": 23000.0,
+          "entry": 112.35,
+          "exit": 110.35,
+          "pts": -2.0,
+          "pnl": -1690.0,
+          "cap": 95865.99999999999,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "12:57:45",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 77.05,
+          "exit": 104.95,
+          "pts": 27.900000000000006,
+          "pnl": 34456.50000000001,
+          "cap": 130322.5,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:17:44",
+          "side": "CE",
+          "strike": 22850.0,
+          "entry": 78.3,
+          "exit": 72.55,
+          "pts": -5.75,
+          "pnl": -9343.75,
+          "cap": 120978.75,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:17:57",
+          "side": "PE",
+          "strike": 22950.0,
+          "entry": 81.1,
+          "exit": 87.8,
+          "pts": 6.700000000000003,
+          "pnl": 9581.000000000004,
+          "cap": 130559.75,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:25:02",
+          "side": "PE",
+          "strike": 22900.0,
+          "entry": 75.25,
+          "exit": 67.8,
+          "pts": -7.450000000000003,
+          "pnl": -12590.500000000005,
+          "cap": 117969.25,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:25:57",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 85.2,
+          "exit": 79.0,
+          "pts": -6.200000000000003,
+          "pnl": -8463.000000000004,
+          "cap": 109506.25,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:27:19",
+          "side": "PE",
+          "strike": 22900.0,
+          "entry": 72.6,
+          "exit": 67.55,
+          "pts": -5.049999999999997,
+          "pnl": -7549.749999999995,
+          "cap": 101956.5,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:42:49",
+          "side": "PE",
+          "strike": 22950.0,
+          "entry": 93.1,
+          "exit": 106.4,
+          "pts": 13.300000000000011,
+          "pnl": 13832.000000000011,
+          "cap": 115788.50000000001,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        },
+        {
+          "time_in": "13:49:43",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 83.45,
+          "exit": 75.65,
+          "pts": -7.799999999999997,
+          "pnl": -10646.999999999996,
+          "cap": 105141.50000000001,
+          "reason": "STOP"
+        },
+        {
+          "time_in": "14:22:13",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 73.3,
+          "exit": 63.0,
+          "pts": -10.299999999999997,
+          "pnl": -14728.999999999996,
+          "cap": 90412.50000000001,
+          "reason": "THESIS-VOID (synchrony flipped)"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-21",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -6210.75,
+      "cap": 93789.25,
+      "pts": -13.650000000000006,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "12:16:05",
+          "side": "PE",
+          "strike": 22800.0,
+          "entry": 210.4,
+          "exit": 196.75,
+          "pts": -13.650000000000006,
+          "pnl": -6210.750000000003,
+          "cap": 93789.25,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-22",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pnl": 7227.999999999985,
+      "cap": 107227.99999999999,
+      "pts": 13.899999999999977,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "11:45:12",
+          "side": "PE",
+          "strike": 22750.0,
+          "entry": 190.3,
+          "exit": 204.2,
+          "pts": 13.899999999999977,
+          "pnl": 7227.999999999988,
+          "cap": 107227.99999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-23",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "pnl": -4501.249999999985,
+      "cap": 95498.75000000001,
+      "pts": -6.549999999999983,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "13:39:31",
+          "side": "CE",
+          "strike": 22550.0,
+          "entry": 160.95,
+          "exit": 164.7,
+          "pts": 3.75,
+          "pnl": 2193.75,
+          "cap": 102193.75,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "15:00:45",
+          "side": "CE",
+          "strike": 22550.0,
+          "entry": 151.85,
+          "exit": 141.55,
+          "pts": -10.299999999999983,
+          "pnl": -6694.999999999989,
+          "cap": 95498.75000000001,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-26",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -4680.0,
+      "cap": 95320.0,
+      "pts": -8.0,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "15:00:39",
+          "side": "PE",
+          "strike": 22850.0,
+          "entry": 159.4,
+          "exit": 151.4,
+          "pts": -8.0,
+          "pnl": -4680.0,
+          "cap": 95320.0,
+          "reason": "STOP"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-27",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 2,
+      "losses": 0,
+      "pnl": 12970.75,
+      "cap": 112970.75,
+      "pts": 10.350000000000009,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "12:42:29",
+          "side": "CE",
+          "strike": 22750.0,
+          "entry": 85.75,
+          "exit": 93.15,
+          "pts": 7.400000000000006,
+          "pnl": 8177.000000000006,
+          "cap": 108177.0,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "14:39:50",
+          "side": "CE",
+          "strike": 22700.0,
+          "entry": 64.2,
+          "exit": 67.15,
+          "pts": 2.950000000000003,
+          "pnl": 4793.750000000005,
+          "cap": 112970.75,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-28",
+      "book": "m1.5_s0.4",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "pts": 0.0,
+      "status": "FLAT",
+      "trades_list": []
+    },
+    {
+      "day": "2026-10-29",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pnl": 8502.0,
+      "cap": 108502.0,
+      "pts": 16.349999999999994,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:26:09",
+          "side": "CE",
+          "strike": 22800.0,
+          "entry": 186.55,
+          "exit": 202.9,
+          "pts": 16.349999999999994,
+          "pnl": 8501.999999999996,
+          "cap": 108502.0,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-10-30",
+      "book": "m1.5_s0.4",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "pts": 0.0,
+      "status": "FLAT",
+      "trades_list": []
+    },
+    {
+      "day": "2026-11-02",
+      "book": "m1.5_s0.4",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -2015.0000000000146,
+      "cap": 97984.99999999999,
+      "pts": -3.1000000000000227,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "13:09:09",
+          "side": "PE",
+          "strike": 23300.0,
+          "entry": 146.8,
+          "exit": 143.7,
+          "pts": -3.1000000000000227,
+          "pnl": -2015.0000000000148,
+          "cap": 97984.99999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-03",
+      "book": "m1.5_s0.4",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "pts": 0.0,
+      "status": "FLAT",
+      "trades_list": []
+    },
+    {
+      "day": "2026-11-04",
+      "book": "m1.5_s0.4",
+      "trades": 2,
+      "wins": 2,
+      "losses": 0,
+      "pnl": 15167.749999999985,
+      "cap": 115167.74999999999,
+      "pts": 29.549999999999983,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:23:23",
+          "side": "PE",
+          "strike": 23850.0,
+          "entry": 200.8,
+          "exit": 203.85,
+          "pts": 3.049999999999983,
+          "pnl": 1387.7499999999923,
+          "cap": 101387.74999999999,
+          "reason": "TRAIL"
+        },
+        {
+          "time_in": "13:25:53",
+          "side": "CE",
+          "strike": 23850.0,
+          "entry": 177.6,
+          "exit": 204.1,
+          "pts": 26.5,
+          "pnl": 13780.0,
+          "cap": 115167.74999999999,
+          "reason": "TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-05",
+      "book": "c20_9y",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -5486.0,
+      "cap": 94514.0,
+      "pts": -10.550000000000011,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:16:28",
+          "side": "PE",
+          "strike": 24450.0,
+          "entry": 189.75,
+          "exit": 179.2,
+          "pts": -10.550000000000011,
+          "pnl": -5486.0000000000055,
+          "cap": 94514.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-06",
+      "book": "c20_9y",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pnl": 93821.0,
+      "cap": 193821.0,
+      "pts": 165.79999999999998,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "10:27:11",
+          "side": "CE",
+          "strike": 24550.0,
+          "entry": 203.8,
+          "exit": 222.9,
+          "pts": 19.099999999999994,
+          "pnl": 8690.499999999998,
+          "cap": 108690.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:46:29",
+          "side": "PE",
+          "strike": 24650.0,
+          "entry": 193.15,
+          "exit": 203.75,
+          "pts": 10.599999999999994,
+          "pnl": 5511.999999999997,
+          "cap": 114202.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:09:31",
+          "side": "CE",
+          "strike": 24750.0,
+          "entry": 190.9,
+          "exit": 327.0,
+          "pts": 136.1,
+          "pnl": 79618.5,
+          "cap": 193821.0,
+          "reason": "TIME (council forced flat)"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-09",
+      "book": "conductor",
+      "trades": 8,
+      "wins": 4,
+      "losses": 4,
+      "pnl": 18206.50000000003,
+      "cap": 118206.50000000003,
+      "pts": 16.45000000000003,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "09:26:56",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 176.8,
+          "exit": 154.65,
+          "pts": -22.150000000000006,
+          "pnl": -11518.000000000004,
+          "cap": 88482.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:35:29",
+          "side": "PE",
+          "strike": 25000.0,
+          "entry": 142.4,
+          "exit": 151.9,
+          "pts": 9.5,
+          "pnl": 5557.5,
+          "cap": 94039.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:45:30",
+          "side": "CE",
+          "strike": 24850.0,
+          "entry": 152.65,
+          "exit": 138.4,
+          "pts": -14.25,
+          "pnl": -8336.25,
+          "cap": 85703.25,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:55:09",
+          "side": "PE",
+          "strike": 25000.0,
+          "entry": 137.35,
+          "exit": 129.3,
+          "pts": -8.049999999999983,
+          "pnl": -4709.24999999999,
+          "cap": 80994.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:38:12",
+          "side": "PE",
+          "strike": 24950.0,
+          "entry": 114.0,
+          "exit": 130.4,
+          "pts": 16.400000000000006,
+          "pnl": 10660.000000000004,
+          "cap": 91654.00000000001,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:13:21",
+          "side": "CE",
+          "strike": 24800.0,
+          "entry": 114.25,
+          "exit": 132.55,
+          "pts": 18.30000000000001,
+          "pnl": 14274.00000000001,
+          "cap": 105928.00000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:51:28",
+          "side": "PE",
+          "strike": 25050.0,
+          "entry": 116.9,
+          "exit": 105.4,
+          "pts": -11.5,
+          "pnl": -9717.5,
+          "cap": 96210.50000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "11:57:17",
+          "side": "PE",
+          "strike": 25050.0,
+          "entry": 120.7,
+          "exit": 148.9,
+          "pts": 28.200000000000003,
+          "pnl": 21996.000000000004,
+          "cap": 118206.50000000003,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-11",
+      "book": "conductor",
+      "trades": 4,
+      "wins": 2,
+      "losses": 2,
+      "pnl": 7439.249999999985,
+      "cap": 107439.24999999999,
+      "pts": 40.049999999999955,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "12:18:45",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 274.0,
+          "exit": 296.9,
+          "pts": 22.899999999999977,
+          "pnl": 7442.499999999993,
+          "cap": 107442.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:20:12",
+          "side": "PE",
+          "strike": 25400.0,
+          "entry": 281.3,
+          "exit": 341.35,
+          "pts": 60.05000000000001,
+          "pnl": 19516.250000000004,
+          "cap": 126958.75,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:00:36",
+          "side": "PE",
+          "strike": 25300.0,
+          "entry": 265.85,
+          "exit": 241.0,
+          "pts": -24.850000000000023,
+          "pnl": -11306.750000000011,
+          "cap": 115651.99999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:15:16",
+          "side": "CE",
+          "strike": 25250.0,
+          "entry": 244.4,
+          "exit": 226.35,
+          "pts": -18.05000000000001,
+          "pnl": -8212.750000000005,
+          "cap": 107439.24999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-12",
+      "book": "conductor",
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "pnl": 3675.7499999999854,
+      "cap": 103675.74999999999,
+      "pts": 11.499999999999972,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "11:12:40",
+          "side": "PE",
+          "strike": 25350.0,
+          "entry": 223.5,
+          "exit": 247.45,
+          "pts": 23.94999999999999,
+          "pnl": 9340.499999999996,
+          "cap": 109340.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:53:26",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 211.55,
+          "exit": 205.35,
+          "pts": -6.200000000000017,
+          "pnl": -2821.0000000000077,
+          "cap": 106519.49999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:45:24",
+          "side": "CE",
+          "strike": 25200.0,
+          "entry": 213.1,
+          "exit": 206.85,
+          "pts": -6.25,
+          "pnl": -2843.75,
+          "cap": 103675.74999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-13",
+      "book": "conductor",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -17602.000000000015,
+      "cap": 82397.99999999999,
+      "pts": -33.85000000000002,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "12:36:27",
+          "side": "PE",
+          "strike": 25200.0,
+          "entry": 184.1,
+          "exit": 170.95,
+          "pts": -13.150000000000006,
+          "pnl": -6838.000000000003,
+          "cap": 93162.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "14:29:47",
+          "side": "PE",
+          "strike": 25150.0,
+          "entry": 166.9,
+          "exit": 146.2,
+          "pts": -20.700000000000017,
+          "pnl": -10764.00000000001,
+          "cap": 82397.99999999999,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-16",
+      "book": "conductor",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pnl": -14069.25,
+      "cap": 85930.75,
+      "pts": -16.650000000000006,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:03:41",
+          "side": "CE",
+          "strike": 25300.0,
+          "entry": 111.5,
+          "exit": 94.85,
+          "pts": -16.650000000000006,
+          "pnl": -14069.250000000005,
+          "cap": 85930.75,
+          "reason": "COUNCIL SL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-17",
+      "book": "conductor",
+      "trades": 8,
+      "wins": 3,
+      "losses": 5,
+      "pnl": 152148.75,
+      "cap": 252148.75,
+      "pts": 67.84999999999998,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "09:25:50",
+          "side": "PE",
+          "strike": 25400.0,
+          "entry": 108.65,
+          "exit": 108.4,
+          "pts": -0.25,
+          "pnl": -227.5,
+          "cap": 99772.5,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "09:40:06",
+          "side": "CE",
+          "strike": 25300.0,
+          "entry": 76.15,
+          "exit": 107.8,
+          "pts": 31.64999999999999,
+          "pnl": 41144.999999999985,
+          "cap": 140917.5,
+          "reason": "COUNCIL TIME"
+        },
+        {
+          "time_in": "10:17:29",
+          "side": "CE",
+          "strike": 25350.0,
+          "entry": 84.8,
+          "exit": 84.5,
+          "pts": -0.29999999999999716,
+          "pnl": -487.4999999999954,
+          "cap": 140430.0,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "10:33:12",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 93.9,
+          "exit": 79.75,
+          "pts": -14.150000000000006,
+          "pnl": -21154.250000000007,
+          "cap": 119275.75,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "11:16:46",
+          "side": "CE",
+          "strike": 25400.0,
+          "entry": 76.8,
+          "exit": 76.3,
+          "pts": -0.5,
+          "pnl": -747.5,
+          "cap": 118528.25,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "11:56:06",
+          "side": "CE",
+          "strike": 25450.0,
+          "entry": 72.25,
+          "exit": 71.3,
+          "pts": -0.9500000000000028,
+          "pnl": -1543.7500000000045,
+          "cap": 116984.5,
+          "reason": "COUNCIL BE_LOCK"
+        },
+        {
+          "time_in": "13:04:22",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 50.6,
+          "exit": 82.35,
+          "pts": 31.749999999999993,
+          "pnl": 72231.24999999999,
+          "cap": 189215.75,
+          "reason": "COUNCIL PREM_TRAIL"
+        },
+        {
+          "time_in": "13:29:43",
+          "side": "CE",
+          "strike": 25350.0,
+          "entry": 60.65,
+          "exit": 81.25,
+          "pts": 20.6,
+          "pnl": 62933.00000000001,
+          "cap": 252148.75,
+          "reason": "COUNCIL TIME"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-18",
+      "book": "conductor",
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "pnl": -8196.5,
+      "cap": 91803.5,
+      "pts": -15.850000000000023,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:07:06",
+          "side": "CE",
+          "strike": 25250.0,
+          "entry": 193.65,
+          "exit": 183.35,
+          "pts": -10.300000000000011,
+          "pnl": -4686.5000000000055,
+          "cap": 95313.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "12:59:12",
+          "side": "PE",
+          "strike": 25250.0,
+          "entry": 193.75,
+          "exit": 203.35,
+          "pts": 9.599999999999994,
+          "pnl": 4367.999999999997,
+          "cap": 99681.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:45:19",
+          "side": "PE",
+          "strike": 25200.0,
+          "entry": 184.25,
+          "exit": 169.1,
+          "pts": -15.150000000000006,
+          "pnl": -7878.000000000003,
+          "cap": 91803.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-19",
+      "book": "conductor",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "cap": 100000.0,
+      "pts": 0.0,
+      "status": "FLAT",
+      "trades_list": []
+    },
+    {
+      "day": "2026-11-20",
+      "book": "conductor",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pnl": -11505.0,
+      "cap": 88495.0,
+      "pts": -18.5,
+      "status": "RED",
+      "trades_list": [
+        {
+          "time_in": "10:47:22",
+          "side": "CE",
+          "strike": 25500.0,
+          "entry": 141.9,
+          "exit": 131.4,
+          "pts": -10.5,
+          "pnl": -6825.0,
+          "cap": 93175.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:59:40",
+          "side": "CE",
+          "strike": 25700.0,
+          "entry": 148.05,
+          "exit": 140.05,
+          "pts": -8.0,
+          "pnl": -4680.0,
+          "cap": 88495.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        }
+      ]
+    },
+    {
+      "day": "2026-11-23",
+      "book": "adv_expand",
+      "trades": 10,
+      "wins": 6,
+      "losses": 4,
+      "pnl": 116954.50000000003,
+      "cap": 216954.50000000003,
+      "pts": 143.35000000000002,
+      "status": "GREEN",
+      "trades_list": [
+        {
+          "time_in": "09:20:07",
+          "side": "PE",
+          "strike": 25900.0,
+          "entry": 126.8,
+          "exit": 202.65,
+          "pts": 75.85000000000001,
+          "pnl": 59163.00000000001,
+          "cap": 159163.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:32:05",
+          "side": "PE",
+          "strike": 25750.0,
+          "entry": 164.4,
+          "exit": 209.9,
+          "pts": 45.5,
+          "pnl": 41405.0,
+          "cap": 200568.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:53:40",
+          "side": "CE",
+          "strike": 25600.0,
+          "entry": 151.7,
+          "exit": 136.85,
+          "pts": -14.849999999999994,
+          "pnl": -19304.999999999993,
+          "cap": 181263.0,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "09:59:06",
+          "side": "PE",
+          "strike": 25700.0,
+          "entry": 129.3,
+          "exit": 129.6,
+          "pts": 0.29999999999998295,
+          "pnl": 409.4999999999767,
+          "cap": 181672.49999999997,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "10:05:58",
+          "side": "CE",
+          "strike": 25600.0,
+          "entry": 122.1,
+          "exit": 103.25,
+          "pts": -18.849999999999994,
+          "pnl": -26955.499999999993,
+          "cap": 154716.99999999997,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "11:33:04",
+          "side": "PE",
+          "strike": 25650.0,
+          "entry": 97.2,
+          "exit": 159.05,
+          "pts": 61.85000000000001,
+          "pnl": 96486.00000000001,
+          "cap": 251203.0,
+          "reason": "COUNCIL TIME"
+        },
+        {
+          "time_in": "12:41:34",
+          "side": "PE",
+          "strike": 25550.0,
+          "entry": 97.8,
+          "exit": 82.5,
+          "pts": -15.299999999999997,
+          "pnl": -38785.49999999999,
+          "cap": 212417.5,
+          "reason": "COUNCIL FWD_TRAIL"
+        },
+        {
+          "time_in": "13:08:55",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 74.35,
+          "exit": 74.45,
+          "pts": 0.10000000000000853,
+          "pnl": 279.5000000000238,
+          "cap": 212697.00000000003,
+          "reason": "COUNCIL BE"
+        },
+        {
+          "time_in": "13:41:00",
+          "side": "PE",
+          "strike": 25450.0,
+          "entry": 51.4,
+          "exit": 43.4,
+          "pts": -8.0,
+          "pnl": -32760.0,
+          "cap": 179937.00000000003,
+          "reason": "COUNCIL SL"
+        },
+        {
+          "time_in": "14:02:27",
+          "side": "PE",
+          "strike": 25500.0,
+          "entry": 79.5,
+          "exit": 96.25,
+          "pts": 16.75,
+          "pnl": 37017.5,
+          "cap": 216954.50000000003,
+          "reason": "COUNCIL GIVEBACK"
+        }
+      ]
+    }
+  ]
+}

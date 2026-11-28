@@ -1,0 +1,6 @@
+snapshot claim cutoff 15:42:00 wx days 305
+             idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+F3_switch60_claim judged normal        90     251     2.79     37.1       0.74    151.6      1.68  0.64       33      -42.2          375.8           680.2        304.4            407            38.3           36.2
+F3_switch60_claim judged expiry         7      27     3.86     40.7       1.30     -1.6     -0.22 -0.08        3       -9.1            0.0            -1.6         -1.6             27            40.7            NaN
+judged both day types {'sessions': 97, 'trades': 278, 'per_day': 2.87, 'winners': np.float64(37.4), 'per_trade': np.float64(0.79), 'day_sum': np.float64(150.0), 'mean_day': np.float64(1.55), 't': np.float64(0.63), 'days_up': 36, 'days_down': 47, 'worst_day': np.float64(-42.2), 'best_day': np.float64(104.1)}
+elapsed 36.0 s

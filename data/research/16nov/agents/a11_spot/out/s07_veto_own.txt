@@ -1,0 +1,105 @@
+
+== spot_dc12_t12
+  keep morning             blocks 163/260 (L  99 W  64) blocked sum  +133.0 mean 0.82  kept mean 1.42 (all 1.04) kept win 0.402 (all 0.396) days 13  p 0.247
+  keep midday              blocks 169/260 (L 101 W  68) blocked sum  +165.0 mean 0.98  kept mean 1.16 (all 1.04) kept win 0.385 (all 0.396) days 13  p 0.540
+  keep afternoon           blocks 188/260 (L 114 W  74) blocked sum  +243.9 mean 1.3  kept mean 0.38 (all 1.04) kept win 0.403 (all 0.396) days 13  p 0.733
+  keep er_day>=.10         blocks 148/260 (L  89 W  59) blocked sum  +177.9 mean 1.2  kept mean 0.83 (all 1.04) kept win 0.393 (all 0.396) days 13  p 0.385
+  keep er_day<.10          blocks 117/260 (L  70 W  47) blocked sum  +113.7 mean 0.97  kept mean 1.1 (all 1.04) kept win 0.392 (all 0.396) days 13  p 0.684
+  keep reg DIR/BRK         blocks 180/260 (L 110 W  70) blocked sum  +186.7 mean 1.04  kept mean 1.05 (all 1.04) kept win 0.412 (all 0.396) days 13  p 0.457
+  keep reg RNG/COMP        blocks 165/260 (L 103 W  62) blocked sum  +168.6 mean 1.02  kept mean 1.08 (all 1.04) kept win 0.432 (all 0.396) days 13  p 0.539
+  drop reg UNC/EXH/WARM    blocks  85/260 (L  56 W  29) blocked sum   +84.4 mean 0.99  kept mean 1.07 (all 1.04) kept win 0.423 (all 0.396) days 13  p 0.504
+  keep regime_with         blocks   9/260 (L   6 W   3) blocked sum    +6.2 mean 0.69  kept mean 1.05 (all 1.04) kept win 0.398 (all 0.396) days  6  p 0.303
+  keep rv_ratio<1          blocks 118/260 (L  80 W  38) blocked sum   -49.2 mean -0.42  kept mean 2.25 (all 1.04) kept win 0.458 (all 0.396) days 13  p 0.003
+  keep rv_ratio>=1         blocks 142/260 (L  77 W  65) blocked sum  +320.1 mean 2.25  kept mean -0.42 (all 1.04) kept win 0.322 (all 0.396) days 13  p 0.997
+
+== spot_dc12_t12_1130
+  keep morning             blocks 112/209 (L  70 W  42) blocked sum   +62.3 mean 0.56  kept mean 1.42 (all 0.96) kept win 0.402 (all 0.388) days  9  p 0.390
+  keep midday              blocks 148/209 (L  89 W  59) blocked sum  +170.5 mean 1.15  kept mean 0.49 (all 0.96) kept win 0.361 (all 0.388) days 13  p 0.579
+  keep afternoon           blocks 158/209 (L  97 W  61) blocked sum  +167.6 mean 1.06  kept mean 0.64 (all 0.96) kept win 0.392 (all 0.388) days 13  p 0.519
+  keep er_day>=.10         blocks 111/209 (L  69 W  42) blocked sum  +120.7 mean 1.09  kept mean 0.81 (all 0.96) kept win 0.398 (all 0.388) days 13  p 0.367
+  keep er_day<.10          blocks 103/209 (L  61 W  42) blocked sum  +100.2 mean 0.97  kept mean 0.94 (all 0.96) kept win 0.368 (all 0.388) days 13  p 0.662
+  keep reg DIR/BRK         blocks 144/209 (L  90 W  54) blocked sum  +129.2 mean 0.9  kept mean 1.09 (all 0.96) kept win 0.415 (all 0.388) days 13  p 0.387
+  keep reg RNG/COMP        blocks 128/209 (L  83 W  45) blocked sum   +75.1 mean 0.59  kept mean 1.54 (all 0.96) kept win 0.444 (all 0.388) days 13  p 0.324
+  drop reg UNC/EXH/WARM    blocks  63/209 (L  45 W  18) blocked sum    +4.1 mean 0.07  kept mean 1.34 (all 0.96) kept win 0.432 (all 0.388) days 12  p 0.216
+  keep regime_with         blocks   6/209 (L   5 W   1) blocked sum   -20.3 mean -3.38  kept mean 1.09 (all 0.96) kept win 0.394 (all 0.388) days  5  p 0.033
+  keep rv_ratio<1          blocks  92/209 (L  62 W  30) blocked sum    -0.4 mean -0.0  kept mean 1.72 (all 0.96) kept win 0.436 (all 0.388) days 12  p 0.028
+  keep rv_ratio>=1         blocks 117/209 (L  66 W  51) blocked sum  +200.7 mean 1.72  kept mean -0.0 (all 0.96) kept win 0.326 (all 0.388) days 13  p 0.974
+
+== spot_dc12_t12_first
+  keep morning             blocks 335/546 (L 213 W 122) blocked sum   +48.1 mean 0.14  kept mean 0.27 (all 0.19) kept win 0.37 (all 0.366) days 13  p 0.464
+  keep midday              blocks 353/546 (L 218 W 135) blocked sum  +147.5 mean 0.42  kept mean -0.22 (all 0.19) kept win 0.337 (all 0.366) days 13  p 0.883
+  keep afternoon           blocks 404/546 (L 261 W 143) blocked sum   +16.0 mean 0.04  kept mean 0.63 (all 0.19) kept win 0.401 (all 0.366) days 13  p 0.135
+  keep er_day>=.10         blocks 322/546 (L 206 W 116) blocked sum  +108.4 mean 0.34  kept mean -0.01 (all 0.19) kept win 0.375 (all 0.366) days 13  p 0.270
+  keep er_day<.10          blocks 236/546 (L 147 W  89) blocked sum    -8.3 mean -0.04  kept mean 0.37 (all 0.19) kept win 0.358 (all 0.366) days 13  p 0.682
+  keep reg DIR/BRK         blocks 398/546 (L 253 W 145) blocked sum    -4.2 mean -0.01  kept mean 0.74 (all 0.19) kept win 0.372 (all 0.366) days 13  p 0.194
+  keep reg RNG/COMP        blocks 303/546 (L 194 W 109) blocked sum   +98.8 mean 0.33  kept mean 0.03 (all 0.19) kept win 0.374 (all 0.366) days 13  p 0.693
+  drop reg UNC/EXH/WARM    blocks 155/546 (L 101 W  54) blocked sum   -11.1 mean -0.07  kept mean 0.3 (all 0.19) kept win 0.373 (all 0.366) days 13  p 0.357
+  keep regime_with         blocks  28/546 (L  17 W  11) blocked sum    +3.9 mean 0.14  kept mean 0.2 (all 0.19) kept win 0.365 (all 0.366) days 11  p 0.474
+  keep rv_ratio<1          blocks 204/546 (L 123 W  81) blocked sum   +79.7 mean 0.39  kept mean 0.08 (all 0.19) kept win 0.348 (all 0.366) days 13  p 0.596
+  keep rv_ratio>=1         blocks 343/546 (L 224 W 119) blocked sum   +23.7 mean 0.07  kept mean 0.4 (all 0.19) kept win 0.399 (all 0.366) days 13  p 0.408
+
+== spot_ft_prem10
+  keep morning             blocks 284/451 (L 132 W 152) blocked sum  +276.3 mean 0.97  kept mean 0.67 (all 0.86) kept win 0.527 (all 0.532) days 13  p 0.658
+  keep midday              blocks 293/451 (L 141 W 152) blocked sum  +159.7 mean 0.55  kept mean 1.45 (all 0.86) kept win 0.557 (all 0.532) days 13  p 0.179
+  keep afternoon           blocks 325/451 (L 149 W 176) blocked sum  +342.0 mean 1.05  kept mean 0.37 (all 0.86) kept win 0.508 (all 0.532) days 13  p 0.745
+  keep er_day>=.10         blocks 281/451 (L 137 W 144) blocked sum  +155.4 mean 0.55  kept mean 1.37 (all 0.86) kept win 0.565 (all 0.532) days 13  p 0.162
+  keep er_day<.10          blocks 183/451 (L  84 W  99) blocked sum  +155.3 mean 0.85  kept mean 0.87 (all 0.86) kept win 0.526 (all 0.532) days 13  p 0.467
+  keep reg DIR/BRK         blocks 230/451 (L 112 W 118) blocked sum  +126.5 mean 0.55  kept mean 1.19 (all 0.86) kept win 0.552 (all 0.532) days 13  p 0.263
+  keep reg RNG/COMP        blocks 336/451 (L 164 W 172) blocked sum  +139.2 mean 0.41  kept mean 2.17 (all 0.86) kept win 0.591 (all 0.532) days 13  p 0.084
+  drop reg UNC/EXH/WARM    blocks 115/451 (L  65 W  50) blocked sum  -123.3 mean -1.07  kept mean 1.52 (all 0.86) kept win 0.565 (all 0.532) days 13  p 0.016
+  keep regime_with         blocks   9/451 (L   2 W   7) blocked sum   +45.9 mean 5.1  kept mean 0.78 (all 0.86) kept win 0.527 (all 0.532) days  7  p 0.877
+  keep rv_ratio<1          blocks 213/451 (L  98 W 115) blocked sum  +216.7 mean 1.02  kept mean 0.72 (all 0.86) kept win 0.525 (all 0.532) days 13  p 0.603
+  keep rv_ratio>=1         blocks 239/451 (L 113 W 126) blocked sum  +182.4 mean 0.76  kept mean 0.97 (all 0.86) kept win 0.538 (all 0.532) days 13  p 0.416
+
+== spot_pb45
+  keep morning             blocks  19/ 45 (L   5 W  14) blocked sum   +13.2 mean 0.69  kept mean 1.97 (all 1.43) kept win 0.538 (all 0.622) days 11  p 0.462
+  keep midday              blocks  37/ 45 (L  13 W  24) blocked sum   +80.7 mean 2.18  kept mean -2.03 (all 1.43) kept win 0.5 (all 0.622) days 13  p 0.575
+  keep afternoon           blocks  34/ 45 (L  16 W  18) blocked sum   +35.0 mean 1.03  kept mean 2.68 (all 1.43) kept win 0.909 (all 0.622) days 13  p 0.496
+  keep er_day>=.10         blocks  28/ 45 (L  12 W  16) blocked sum   -43.6 mean -1.56  kept mean 6.36 (all 1.43) kept win 0.706 (all 0.622) days 11  p 0.612
+  keep er_day<.10          blocks  20/ 45 (L   8 W  12) blocked sum   +52.2 mean 2.61  kept mean 0.49 (all 1.43) kept win 0.64 (all 0.622) days 11  p 0.074
+  keep reg DIR/BRK         blocks  28/ 45 (L  12 W  16) blocked sum   -77.6 mean -2.77  kept mean 8.35 (all 1.43) kept win 0.706 (all 0.622) days 13  p 0.096
+  keep reg RNG/COMP        blocks  29/ 45 (L  12 W  17) blocked sum   +14.3 mean 0.49  kept mean 3.13 (all 1.43) kept win 0.688 (all 0.622) days 13  p 0.509
+  drop reg UNC/EXH/WARM    blocks  12/ 45 (L   7 W   5) blocked sum  -127.7 mean -10.64  kept mean 5.82 (all 1.43) kept win 0.697 (all 0.622) days  9  p 0.042
+  keep regime_with         blocks  42/ 45 (L  16 W  26) blocked sum  +112.1 mean 2.67  kept mean -15.89 (all 1.43) kept win 0.667 (all 0.622) days 13  p 0.783
+  keep rv_ratio<1          blocks  16/ 45 (L   2 W  14) blocked sum  +124.6 mean 7.79  kept mean -2.07 (all 1.43) kept win 0.483 (all 0.622) days 11  p 0.949
+  keep rv_ratio>=1         blocks  29/ 45 (L  15 W  14) blocked sum   -60.2 mean -2.07  kept mean 7.79 (all 1.43) kept win 0.875 (all 0.622) days 13  p 0.046
+
+== spot_dual
+  keep morning             blocks  62/106 (L  31 W  31) blocked sum  +202.0 mean 3.26  kept mean 2.19 (all 2.82) kept win 0.477 (all 0.491) days 11  p 0.565
+  keep midday              blocks  71/106 (L  35 W  36) blocked sum  +153.5 mean 2.16  kept mean 4.14 (all 2.82) kept win 0.457 (all 0.491) days 13  p 0.333
+  keep afternoon           blocks  79/106 (L  42 W  37) blocked sum  +241.3 mean 3.05  kept mean 2.12 (all 2.82) kept win 0.556 (all 0.491) days 13  p 0.588
+  keep er_day>=.10         blocks  65/106 (L  31 W  34) blocked sum  +230.8 mean 3.55  kept mean 1.65 (all 2.82) kept win 0.439 (all 0.491) days 12  p 0.708
+  keep er_day<.10          blocks  46/106 (L  25 W  21) blocked sum   +54.9 mean 1.19  kept mean 4.06 (all 2.82) kept win 0.517 (all 0.491) days 12  p 0.167
+  keep reg DIR/BRK         blocks  70/106 (L  37 W  33) blocked sum  +129.0 mean 1.84  kept mean 4.71 (all 2.82) kept win 0.528 (all 0.491) days 13  p 0.297
+  keep reg RNG/COMP        blocks  69/106 (L  35 W  34) blocked sum  +219.0 mean 3.17  kept mean 2.15 (all 2.82) kept win 0.486 (all 0.491) days 13  p 0.649
+  drop reg UNC/EXH/WARM    blocks  33/106 (L  18 W  15) blocked sum   +49.6 mean 1.5  kept mean 3.41 (all 2.82) kept win 0.507 (all 0.491) days 10  p 0.449
+  keep regime_with         blocks  33/106 (L  14 W  19) blocked sum  +167.5 mean 5.07  kept mean 1.79 (all 2.82) kept win 0.452 (all 0.491) days 12  p 0.471
+  keep rv_ratio<1          blocks  43/106 (L  23 W  20) blocked sum  +127.5 mean 2.97  kept mean 2.71 (all 2.82) kept win 0.508 (all 0.491) days 11  p 0.422
+  keep rv_ratio>=1         blocks  63/106 (L  31 W  32) blocked sum  +170.9 mean 2.71  kept mean 2.97 (all 2.82) kept win 0.465 (all 0.491) days 13  p 0.595
+
+== spot_dual_lvl
+  keep morning             blocks  62/107 (L  32 W  30) blocked sum  +158.1 mean 2.55  kept mean 1.21 (all 1.99) kept win 0.511 (all 0.495) days 10  p 0.528
+  keep midday              blocks  72/107 (L  36 W  36) blocked sum   +78.1 mean 1.08  kept mean 3.84 (all 1.99) kept win 0.486 (all 0.495) days 13  p 0.356
+  keep afternoon           blocks  80/107 (L  40 W  40) blocked sum  +188.6 mean 2.36  kept mean 0.88 (all 1.99) kept win 0.481 (all 0.495) days 13  p 0.637
+  keep er_day>=.10         blocks  64/107 (L  30 W  34) blocked sum  +167.1 mean 2.61  kept mean 1.05 (all 1.99) kept win 0.442 (all 0.495) days 10  p 0.749
+  keep er_day<.10          blocks  49/107 (L  25 W  24) blocked sum   +55.5 mean 1.13  kept mean 2.7 (all 1.99) kept win 0.5 (all 0.495) days 12  p 0.300
+  keep reg DIR/BRK         blocks  67/107 (L  37 W  30) blocked sum   +85.7 mean 1.28  kept mean 3.17 (all 1.99) kept win 0.575 (all 0.495) days 12  p 0.422
+  keep reg RNG/COMP        blocks  72/107 (L  34 W  38) blocked sum  +205.2 mean 2.85  kept mean 0.2 (all 1.99) kept win 0.429 (all 0.495) days 13  p 0.801
+  drop reg UNC/EXH/WARM    blocks  32/107 (L  17 W  15) blocked sum   +78.5 mean 2.45  kept mean 1.79 (all 1.99) kept win 0.507 (all 0.495) days 10  p 0.773
+  keep regime_with         blocks  33/107 (L  15 W  18) blocked sum   +66.5 mean 2.01  kept mean 1.97 (all 1.99) kept win 0.473 (all 0.495) days 12  p 0.466
+  keep rv_ratio<1          blocks  45/107 (L  24 W  21) blocked sum   +60.2 mean 1.34  kept mean 2.45 (all 1.99) kept win 0.516 (all 0.495) days 10  p 0.234
+  keep rv_ratio>=1         blocks  62/107 (L  30 W  32) blocked sum  +152.2 mean 2.45  kept mean 1.34 (all 1.99) kept win 0.467 (all 0.495) days 13  p 0.762
+
+== spot_orb45
+  keep morning             blocks   4/ 14 (L   1 W   3) blocked sum   +31.3 mean 7.84  kept mean -0.78 (all 1.68) kept win 0.7 (all 0.714) days  4  p 0.751
+  keep midday              blocks  12/ 14 (L   4 W   8) blocked sum   -16.4 mean -1.37  kept mean 19.97 (all 1.68) kept win 1.0 (all 0.714) days 10  p 1.000
+  keep afternoon           blocks  12/ 14 (L   3 W   9) blocked sum   +32.1 mean 2.68  kept mean -4.29 (all 1.68) kept win 0.5 (all 0.714) days 12  p 0.501
+  keep er_day>=.10         blocks   6/ 14 (L   2 W   4) blocked sum   +29.2 mean 4.86  kept mean -0.7 (all 1.68) kept win 0.75 (all 0.714) days  6  p 0.750
+  keep er_day<.10          blocks   8/ 14 (L   2 W   6) blocked sum    -5.6 mean -0.7  kept mean 4.86 (all 1.68) kept win 0.667 (all 0.714) days  8  p 0.502
+  keep reg DIR/BRK         blocks  11/ 14 (L   3 W   8) blocked sum   +53.5 mean 4.86  kept mean -9.97 (all 1.68) kept win 0.667 (all 0.714) days 10  p 1.000
+  keep reg RNG/COMP        blocks   9/ 14 (L   3 W   6) blocked sum   -26.2 mean -2.92  kept mean 9.96 (all 1.68) kept win 0.8 (all 0.714) days  8  p 1.000
+  drop reg UNC/EXH/WARM    blocks   6/ 14 (L   2 W   4) blocked sum    +3.7 mean 0.61  kept mean 2.48 (all 1.68) kept win 0.75 (all 0.714) days  6  p 1.000
+  keep regime_with         blocks   0/ 14 (L   0 W   0) blocked sum    +0.0 mean None  kept mean 1.68 (all 1.68) kept win 0.714 (all 0.714) days  0  p 1.000
+  keep rv_ratio<1          blocks   5/ 14 (L   1 W   4) blocked sum    -6.3 mean -1.26  kept mean 3.32 (all 1.68) kept win 0.667 (all 0.714) days  4  p 0.494
+  keep rv_ratio>=1         blocks   9/ 14 (L   3 W   6) blocked sum   +29.9 mean 3.32  kept mean -1.26 (all 1.68) kept win 0.8 (all 0.714) days  9  p 1.000
+tests: 88  p<=0.05: 6

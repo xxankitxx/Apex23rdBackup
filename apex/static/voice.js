@@ -73,6 +73,7 @@ function renderVoice(s) {
     `<div class="v-head"><span class="v-pill">${word}</span><h2>What I would do now</h2>` +
     `<span class="v-day">today ${d.trades || 0} trade${d.trades === 1 ? "" : "s"}, ${d.won || 0} won, ${inr(d.pnl_rs)} · capital ${inr(v.capital)} · ${vesc(v.time || "")}</span></div>` +
     `<p class="v-headline">${vesc(v.headline)}</p>` +
+    (v.commentary ? `<div class="v-commentary"><strong>Current situation and next action</strong><p>${vesc(v.commentary)}</p><small>Account decision as of ${vesc(v.time || "unknown")}; display-only explanation.</small></div>` : "") +
     `<div class="v-body"><div class="v-left">` +
     (v.lines && v.lines.length ? `<ul class="v-lines">${v.lines.map(x => `<li>${vesc(x)}</li>`).join("")}</ul>` : "") +
     `</div><div class="v-right">` +

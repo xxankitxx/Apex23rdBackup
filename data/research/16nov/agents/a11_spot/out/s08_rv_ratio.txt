@@ -1,0 +1,87 @@
+trades 260 rv_ratio present 260
+
+(a) threshold sweep: take when rv_ratio < x
+  < 0.7: n  15 win 0.73 mean +8.64 sum  +129.6 days+  7/ 9 | >= : n 245 win 0.38 mean +0.58 sum  +141.3
+  < 0.8: n  41 win 0.59 mean +4.93 sum  +202.2 days+  9/13 | >= : n 219 win 0.36 mean +0.31 sum   +68.7
+  < 0.9: n  83 win 0.47 mean +2.98 sum  +247.1 days+ 10/13 | >= : n 177 win 0.36 mean +0.13 sum   +23.8
+  < 1.0: n 142 win 0.46 mean +2.25 sum  +320.1 days+  9/13 | >= : n 118 win 0.32 mean -0.42 sum   -49.2
+  < 1.1: n 184 win 0.41 mean +1.52 sum  +278.8 days+  9/13 | >= : n  76 win 0.36 mean -0.10 sum    -7.9
+  < 1.2: n 212 win 0.42 mean +1.38 sum  +293.2 days+ 10/13 | >= : n  48 win 0.31 mean -0.46 sum   -22.3
+  < 1.4: n 248 win 0.40 mean +1.03 sum  +255.2 days+ 10/13 | >= : n  12 win 0.42 mean +1.31 sum   +15.7
+
+   quintiles of rv_ratio:
+                 n   win  mean   med     sum
+q                                           
+(0.524, 0.823]  52  0.56  4.32  0.74  224.68
+(0.823, 0.946]  52  0.38  2.17 -1.61  112.89
+(0.946, 1.027]  52  0.37 -0.81 -1.71  -42.19
+(1.027, 1.178]  52  0.33 -0.16 -1.66   -8.35
+(1.178, 1.761]  52  0.35 -0.31 -1.90  -16.10
+
+(b) by day: quiet (<1) vs hot (>=1)
+  day  n_q  win_q  mean_q  sum_q  n_h  win_h  mean_h  sum_h  q_better
+10-19    8   0.75   10.89   87.1    9   0.33    1.96   17.7      True
+10-21   10   0.20   -1.04  -10.4   12   0.42    0.87   10.4     False
+10-26   14   0.36    1.65   23.1    8   0.38    1.01    8.1      True
+10-27   11   0.55    3.08   33.9    9   0.33   -1.75  -15.7      True
+10-29    8   0.50    3.21   25.7    8   0.12   -2.44  -19.5      True
+11-03    9   0.44   -1.63  -14.7    5   0.20   -5.41  -27.0      True
+11-04   10   0.40    0.47    4.7   10   0.60    1.81   18.1     False
+11-06   14   0.71    4.31   60.4   10   0.30   -1.05  -10.5      True
+11-09   16   0.50    4.20   67.3   11   0.36   -0.29   -3.1      True
+11-11    8   0.38   -0.18   -1.4   13   0.31    0.71    9.3     False
+11-12   11   0.18   -1.49  -16.3    7   0.14   -1.95  -13.7      True
+11-13   11   0.36    0.30    3.3    8   0.38   -0.56   -4.5      True
+11-16   12   0.58    4.79   57.5    8   0.12   -2.33  -18.6      True
+days quiet mean > hot mean: 10 of 13 | days quiet sum > 0: 9 | days hot sum > 0: 5
+
+(c) halves
+  first 6 days     quiet n  60 win 0.45 mean +2.41 sum  +144.7 | hot n  51 win 0.31 mean -0.51 sum   -26.1
+  last 7 days      quiet n  82 win 0.46 mean +2.14 sum  +175.4 | hot n  67 win 0.33 mean -0.34 sum   -23.1
+  without 19 Oct   quiet n 134 win 0.44 mean +1.74 sum  +233.0 | hot n 109 win 0.32 mean -0.61 sum   -66.9
+
+(d) by day type and clock
+                   n  days   win  mean     sum
+daytype    quiet                              
+day_before False  26     3  0.27 -0.81  -21.06
+           True   40     3  0.55  3.53  141.01
+expiry     False  34     4  0.32 -0.83  -28.24
+           True   44     4  0.55  3.95  173.63
+other      False  58     6  0.34  0.00    0.12
+           True   58     6  0.33  0.09    5.47
+                    n  days   win  mean     sum
+clock       quiet                              
+1_morning   False  37    12  0.30  0.25    9.26
+            True   60    13  0.47  2.14  128.64
+2_midday    False  42    13  0.36  0.46   19.15
+            True   49    13  0.41  1.77   86.82
+3_afternoon False  39    13  0.31 -1.99  -77.59
+            True   33    13  0.52  3.17  104.64
+           n  days   win  mean     sum
+rr quiet                              
+CE False  48    13  0.38  0.64   30.79
+   True   73    13  0.52  3.54  258.29
+PE False  70    13  0.29 -1.14  -79.97
+   True   69    13  0.39  0.90   61.82
+
+(e) what a quiet retest looks like (medians)
+       fill_delay_s  w_rv1  w_rv15_spot  w_rv5  w_mv5  w_mv30  w_mv60  w_speed15  w_prem_chg5_pct  hold_s  peak_pts  worst_pts   entry
+quiet                                                                                                                                 
+False           0.4  11.36         9.73   9.84  -1.27    0.15    6.30       5.60             6.37  117.50      5.73      -4.77  177.58
+True            0.4   9.00        10.38   9.84  -1.12    0.40    3.92       6.26             6.14  142.45      8.77      -4.10  171.30
+
+(f) the parts: rv1 and rv15 alone (median split)
+  w_rv1 < 10.07: n 130 mean +1.48 win 0.42 | >= : n 130 mean +0.60 win 0.38
+  w_rv15_spot < 10.02: n 130 mean +0.94 win 0.39 | >= : n 130 mean +1.15 win 0.40
+  w_rv5 < 9.84: n 130 mean +1.56 win 0.40 | >= : n 130 mean +0.52 win 0.39
+
+exit reasons, quiet vs hot:
+quiet  False  True 
+rs                 
+LOCK       2      5
+STOP       4      4
+TRAIL    112    133
+       count  mean   std    min   25%   50%   75%    max
+quiet                                                   
+False  118.0 -0.42  6.80 -12.78 -3.85 -1.96  1.37  28.50
+True   142.0  2.25  9.52 -15.50 -3.23 -0.69  4.84  38.71

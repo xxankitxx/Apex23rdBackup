@@ -1,0 +1,1032 @@
+{
+  "feature_coverage": {
+    "required20_over_range15": {
+      "train_valid": 27,
+      "test_valid": 17
+    },
+    "iv_drain_over_premium": {
+      "train_valid": 31,
+      "test_valid": 18
+    },
+    "breadth60": {
+      "train_valid": 31,
+      "test_valid": 18
+    },
+    "premium_response": {
+      "train_valid": 31,
+      "test_valid": 18
+    },
+    "vwap_aligned": {
+      "train_valid": 31,
+      "test_valid": 18
+    },
+    "efficiency_hour": {
+      "train_valid": 12,
+      "test_valid": 13
+    },
+    "is_orb": {
+      "train_valid": 66,
+      "test_valid": 18
+    }
+  },
+  "features": [
+    "required20_over_range15",
+    "iv_drain_over_premium",
+    "breadth60",
+    "premium_response",
+    "vwap_aligned",
+    "efficiency_hour",
+    "is_orb"
+  ],
+  "train_end": "2026-11-23",
+  "event": "fresh sampled bid reaches +20% before recorded source exit",
+  "train": {
+    "n": 66,
+    "hits": 15,
+    "mean_prediction": 0.22741234807331698,
+    "brier": 0.16635409527600442,
+    "constant_prior_brier": 0.17568417741428125,
+    "book_prior_brier": 0.1755664869142301
+  },
+  "temporal_test": {
+    "n": 18,
+    "hits": 3,
+    "mean_prediction": 0.24838925007324686,
+    "brier": 0.15143251363045804,
+    "constant_prior_brier": 0.143598615916955,
+    "book_prior_brier": 0.14252938203987153
+  },
+  "prior": 0.23529411764705882,
+  "coefficients": [
+    -0.9214972838917644,
+    -0.1893714765547968,
+    -0.010064423813444218,
+    -0.006047710660759453,
+    -0.07764088880586321,
+    0.10075121446736118,
+    -0.18949093272940382,
+    0.06082798571575346,
+    -0.10816254429617388,
+    0.03308675434386547,
+    0.03308675434386547,
+    0.03308675434386547,
+    0.033086754343865425,
+    -0.39824316613499094,
+    0.0
+  ],
+  "median": [
+    1.1237008179210186,
+    0.0005876847290640395,
+    0.354,
+    1.035,
+    1.57,
+    0.1476,
+    0.0
+  ],
+  "mean": [
+    1.1647409784961957,
+    0.0011949759550587615,
+    0.3900075757575756,
+    1.0506969696969692,
+    1.5036363636363639,
+    0.14964696969696975,
+    0.36363636363636365
+  ],
+  "scale": [
+    0.36341109853299675,
+    0.05,
+    0.2368982989249121,
+    0.21099310413095795,
+    0.9685660071429502,
+    0.05,
+    0.4810456929208345
+  ],
+  "groups": {
+    "runner20": {
+      "n": 18,
+      "feature_medians": {
+        "required20_over_range15": 1.1237008179210186,
+        "iv_drain_over_premium": 0.0005876847290640395,
+        "breadth60": 0.354,
+        "premium_response": 1.035,
+        "vwap_aligned": 1.57,
+        "efficiency_hour": 0.1476,
+        "is_orb": 0.0
+      },
+      "note": "Descriptive, overlapping runner/loss groups possible; missing values training-median imputed"
+    },
+    "loss": {
+      "n": 28,
+      "feature_medians": {
+        "required20_over_range15": 1.1237008179210186,
+        "iv_drain_over_premium": 0.0005876847290640395,
+        "breadth60": 0.354,
+        "premium_response": 1.035,
+        "vwap_aligned": 1.57,
+        "efficiency_hour": 0.1476,
+        "is_orb": 0.0
+      },
+      "note": "Descriptive, overlapping runner/loss groups possible; missing values training-median imputed"
+    },
+    "small_winner": {
+      "n": 18,
+      "feature_medians": {
+        "required20_over_range15": 1.1237008179210186,
+        "iv_drain_over_premium": 0.0005876847290640395,
+        "breadth60": 0.354,
+        "premium_response": 1.035,
+        "vwap_aligned": 1.57,
+        "efficiency_hour": 0.1476,
+        "is_orb": 0.0
+      },
+      "note": "Descriptive, overlapping runner/loss groups possible; missing values training-median imputed"
+    }
+  },
+  "nov27": [
+    {
+      "time": "09:33:51",
+      "source": "apex_edge",
+      "scenario": {
+        "version": 1,
+        "horizon_min": 15.0,
+        "probability_status": "unavailable",
+        "model": "local_delta_gamma_theta_vega_scenario",
+        "missing": [],
+        "required_underlying_points": {
+          "10": {
+            "-1.0": 56.17305866365189,
+            "0.0": 37.198664973601,
+            "1.0": 17.62279041655445
+          },
+          "20": {
+            "-1.0": 88.10413202396516,
+            "0.0": 70.06150510818301,
+            "1.0": 51.50412019511329
+          },
+          "30": {
+            "-1.0": 118.57854350762696,
+            "0.0": 101.34262286601174,
+            "1.0": 83.65965287676113
+          }
+        },
+        "swing_ahead_points": 51.45,
+        "break_required_for_20": true,
+        "commentary": "At the paid premium, +20% in 15 minutes needs approximately 70.1 favourable underlying points at unchanged IV, or 88.1 points if IV falls one percentage point. This includes current bid friction and local delta, gamma, theta and vega; it is a scenario, not a forecast. The recorded swing ahead is 51.5 points away; the target needs a break beyond it. The straddle state is DECAYING. Trade-aligned heavyweight breadth is 25%. Continuation needs fresh directional support and premium response; the strategy still exits under its configured rules. Calibrated target probabilities are unavailable."
+      },
+      "exit_attribution": {
+        "mark": "exit",
+        "time": "10:03:51",
+        "hold_s": 1800.1,
+        "gain_pts": 5.3,
+        "gain_pct": 2.734,
+        "peak_pts": 23.15,
+        "time_to_peak_s": null,
+        "peak_age_s": null,
+        "gain_vs_peak": null,
+        "giveback_pts": null,
+        "giveback_share": null,
+        "giveback_rate_pts_min": null,
+        "worst_pts": -15.7,
+        "fut_fav_pts": 20.55,
+        "fut_best_fav_pts": 41.5,
+        "fut_giveback_pts": 20.95,
+        "attr_delta_pts": 11.31,
+        "attr_theta_pts": -1.52,
+        "attr_iv_chg": -0.7,
+        "attr_resid_pts": -4.49,
+        "thesis_ep_against": null,
+        "thesis_fires_with_n": 0,
+        "thesis_fires_against_n": 0,
+        "thesis_held_with_n": 57,
+        "thesis_held_against_n": 2,
+        "thesis_impact_with": false
+      }
+    },
+    {
+      "time": "10:25:17",
+      "source": "spot_orb45",
+      "scenario": {
+        "version": 1,
+        "horizon_min": 15.0,
+        "probability_status": "unavailable",
+        "model": "local_delta_gamma_theta_vega_scenario",
+        "missing": [],
+        "required_underlying_points": {
+          "10": {
+            "-1.0": 54.21162786781544,
+            "0.0": 35.85342662331433,
+            "1.0": 16.92138404971678
+          },
+          "20": {
+            "-1.0": 85.36227609831435,
+            "0.0": 67.90104732302304,
+            "1.0": 49.94828878318499
+          },
+          "30": {
+            "-1.0": 115.0982128083793,
+            "0.0": 98.41411879336498,
+            "1.0": 81.30284452763456
+          }
+        },
+        "swing_ahead_points": null,
+        "break_required_for_20": null,
+        "commentary": "At the paid premium, +20% in 15 minutes needs approximately 67.9 favourable underlying points at unchanged IV, or 85.4 points if IV falls one percentage point. This includes current bid friction and local delta, gamma, theta and vega; it is a scenario, not a forecast. No valid positive swing-distance estimate is available. The straddle state is FLAT. Trade-aligned heavyweight breadth is 89%. Continuation needs fresh directional support and premium response; the strategy still exits under its configured rules. Calibrated target probabilities are unavailable."
+      },
+      "exit_attribution": {
+        "mark": "exit",
+        "time": "10:58:46",
+        "hold_s": 2008.8,
+        "gain_pts": 34.1,
+        "gain_pct": 17.636,
+        "peak_pts": 37.15,
+        "time_to_peak_s": null,
+        "peak_age_s": null,
+        "gain_vs_peak": null,
+        "giveback_pts": null,
+        "giveback_share": null,
+        "giveback_rate_pts_min": null,
+        "worst_pts": -13.65,
+        "fut_fav_pts": 54.0,
+        "fut_best_fav_pts": 56.5,
+        "fut_giveback_pts": 2.5,
+        "attr_delta_pts": 31.43,
+        "attr_theta_pts": -1.65,
+        "attr_iv_chg": 0.02,
+        "attr_resid_pts": 4.32,
+        "thesis_ep_against": true,
+        "thesis_fires_with_n": 0,
+        "thesis_fires_against_n": 0,
+        "thesis_held_with_n": 31,
+        "thesis_held_against_n": 1,
+        "thesis_impact_with": null
+      }
+    },
+    {
+      "time": "11:38:55",
+      "source": "apex_edge",
+      "scenario": {
+        "version": 1,
+        "horizon_min": 15.0,
+        "probability_status": "unavailable",
+        "model": "local_delta_gamma_theta_vega_scenario",
+        "missing": [],
+        "required_underlying_points": {
+          "10": {
+            "-1.0": 53.22203226558208,
+            "0.0": 34.61475842195738,
+            "1.0": 15.39874275564091
+          },
+          "20": {
+            "-1.0": 83.2449202792823,
+            "0.0": 65.54138085573193,
+            "1.0": 47.31603757936559
+          },
+          "30": {
+            "-1.0": 111.91368655562594,
+            "0.0": 94.99379307372429,
+            "1.0": 77.62013662581708
+          }
+        },
+        "swing_ahead_points": 47.35,
+        "break_required_for_20": true,
+        "commentary": "At the paid premium, +20% in 15 minutes needs approximately 65.5 favourable underlying points at unchanged IV, or 83.2 points if IV falls one percentage point. This includes current bid friction and local delta, gamma, theta and vega; it is a scenario, not a forecast. The recorded swing ahead is 47.4 points away; the target needs a break beyond it. The straddle state is DECAYING. Trade-aligned heavyweight breadth is 0%. Continuation needs fresh directional support and premium response; the strategy still exits under its configured rules. Calibrated target probabilities are unavailable."
+      },
+      "exit_attribution": {
+        "mark": "exit",
+        "time": "12:01:59",
+        "hold_s": 1383.8,
+        "gain_pts": -17.2,
+        "gain_pct": -9.409,
+        "peak_pts": 23.2,
+        "time_to_peak_s": null,
+        "peak_age_s": null,
+        "gain_vs_peak": null,
+        "giveback_pts": null,
+        "giveback_share": null,
+        "giveback_rate_pts_min": null,
+        "worst_pts": -18.45,
+        "fut_fav_pts": -35.6,
+        "fut_best_fav_pts": 24.45,
+        "fut_giveback_pts": 60.05,
+        "attr_delta_pts": -18.53,
+        "attr_theta_pts": -1.2,
+        "attr_iv_chg": 0.02,
+        "attr_resid_pts": 2.53,
+        "thesis_ep_against": true,
+        "thesis_fires_with_n": 0,
+        "thesis_fires_against_n": 0,
+        "thesis_held_with_n": 28,
+        "thesis_held_against_n": 8,
+        "thesis_impact_with": false
+      }
+    },
+    {
+      "time": "12:05:55",
+      "source": "apex_edge",
+      "scenario": {
+        "version": 1,
+        "horizon_min": 15.0,
+        "probability_status": "unavailable",
+        "model": "local_delta_gamma_theta_vega_scenario",
+        "missing": [],
+        "required_underlying_points": {
+          "10": {
+            "-1.0": 52.609202387178286,
+            "0.0": 34.032910326924345,
+            "1.0": 14.849314485358555
+          },
+          "20": {
+            "-1.0": 81.96242336930142,
+            "0.0": 64.27004029689218,
+            "1.0": 46.05541492692831
+          },
+          "30": {
+            "-1.0": 110.01750438575296,
+            "0.0": 93.09375524035426,
+            "1.0": 75.71466163572013
+          }
+        },
+        "swing_ahead_points": 38.05,
+        "break_required_for_20": true,
+        "commentary": "At the paid premium, +20% in 15 minutes needs approximately 64.3 favourable underlying points at unchanged IV, or 82.0 points if IV falls one percentage point. This includes current bid friction and local delta, gamma, theta and vega; it is a scenario, not a forecast. The recorded swing ahead is 38.0 points away; the target needs a break beyond it. The straddle state is DECAYING. Trade-aligned heavyweight breadth is 25%. Continuation needs fresh directional support and premium response; the strategy still exits under its configured rules. Calibrated target probabilities are unavailable."
+      },
+      "exit_attribution": {
+        "mark": "exit",
+        "time": "12:35:56",
+        "hold_s": 1800.6,
+        "gain_pts": 0.2,
+        "gain_pct": 0.112,
+        "peak_pts": 17.8,
+        "time_to_peak_s": null,
+        "peak_age_s": null,
+        "gain_vs_peak": null,
+        "giveback_pts": null,
+        "giveback_share": null,
+        "giveback_rate_pts_min": null,
+        "worst_pts": -11.4,
+        "fut_fav_pts": 3.45,
+        "fut_best_fav_pts": 26.7,
+        "fut_giveback_pts": 23.25,
+        "attr_delta_pts": 1.86,
+        "attr_theta_pts": -1.53,
+        "attr_iv_chg": -0.1,
+        "attr_resid_pts": -0.13,
+        "thesis_ep_against": true,
+        "thesis_fires_with_n": 0,
+        "thesis_fires_against_n": 0,
+        "thesis_held_with_n": 27,
+        "thesis_held_against_n": 16,
+        "thesis_impact_with": false
+      }
+    },
+    {
+      "time": "12:42:00",
+      "source": "apex_edge",
+      "scenario": {
+        "version": 1,
+        "horizon_min": 15.0,
+        "probability_status": "unavailable",
+        "model": "local_delta_gamma_theta_vega_scenario",
+        "missing": [],
+        "required_underlying_points": {
+          "10": {
+            "-1.0": 52.88401530325922,
+            "0.0": 34.80561412766385,
+            "1.0": 16.153265825647402
+          },
+          "20": {
+            "-1.0": 83.14891338427987,
+            "0.0": 65.95511953614215,
+            "1.0": 48.269856220981715
+          },
+          "30": {
+            "-1.0": 112.03792373066966,
+            "0.0": 95.61039152946047,
+            "1.0": 78.75583891247099
+          }
+        },
+        "swing_ahead_points": 35.4,
+        "break_required_for_20": true,
+        "commentary": "At the paid premium, +20% in 15 minutes needs approximately 66.0 favourable underlying points at unchanged IV, or 83.1 points if IV falls one percentage point. This includes current bid friction and local delta, gamma, theta and vega; it is a scenario, not a forecast. The recorded swing ahead is 35.4 points away; the target needs a break beyond it. The straddle state is DECAYING. Trade-aligned heavyweight breadth is 17%. Continuation needs fresh directional support and premium response; the strategy still exits under its configured rules. Calibrated target probabilities are unavailable."
+      },
+      "exit_attribution": {
+        "mark": "exit",
+        "time": "13:12:00",
+        "hold_s": 1800.2,
+        "gain_pts": 21.95,
+        "gain_pct": 11.679,
+        "peak_pts": 25.45,
+        "time_to_peak_s": null,
+        "peak_age_s": null,
+        "gain_vs_peak": null,
+        "giveback_pts": null,
+        "giveback_share": null,
+        "giveback_rate_pts_min": null,
+        "worst_pts": -16.55,
+        "fut_fav_pts": 36.25,
+        "fut_best_fav_pts": 40.6,
+        "fut_giveback_pts": 4.35,
+        "attr_delta_pts": 20.83,
+        "attr_theta_pts": -1.48,
+        "attr_iv_chg": -0.03,
+        "attr_resid_pts": 2.6,
+        "thesis_ep_against": true,
+        "thesis_fires_with_n": 0,
+        "thesis_fires_against_n": 0,
+        "thesis_held_with_n": 31,
+        "thesis_held_against_n": 2,
+        "thesis_impact_with": true
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "day": "2026-10-23",
+      "book": "spot_orb45",
+      "time": "10:00:05",
+      "p": 0.23645324822367295,
+      "hit": false
+    },
+    {
+      "day": "2026-10-26",
+      "book": "spot_orb45",
+      "time": "10:06:31",
+      "p": 0.23645324822367295,
+      "hit": false
+    },
+    {
+      "day": "2026-10-27",
+      "book": "spot_orb45",
+      "time": "10:00:35",
+      "p": 0.23645324822367295,
+      "hit": false
+    },
+    {
+      "day": "2026-10-27",
+      "book": "spot_orb45",
+      "time": "14:15:02",
+      "p": 0.23645324822367295,
+      "hit": false
+    },
+    {
+      "day": "2026-10-28",
+      "book": "apex_edge",
+      "time": "09:43:28",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-10-28",
+      "book": "apex_edge",
+      "time": "10:47:08",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-10-28",
+      "book": "apex_edge",
+      "time": "12:17:08",
+      "p": 0.21438837524627893,
+      "hit": true
+    },
+    {
+      "day": "2026-10-28",
+      "book": "apex_edge",
+      "time": "13:18:32",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-10-28",
+      "book": "apex_edge",
+      "time": "13:30:01",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-10-28",
+      "book": "apex_edge",
+      "time": "14:27:27",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-10-28",
+      "book": "spot_orb45",
+      "time": "10:06:35",
+      "p": 0.23645324822367295,
+      "hit": false
+    },
+    {
+      "day": "2026-10-28",
+      "book": "spot_orb45",
+      "time": "12:10:29",
+      "p": 0.23645324822367295,
+      "hit": false
+    },
+    {
+      "day": "2026-10-29",
+      "book": "apex_edge",
+      "time": "10:58:29",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-10-29",
+      "book": "apex_edge",
+      "time": "12:59:02",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-10-29",
+      "book": "spot_orb45",
+      "time": "10:02:56",
+      "p": 0.23645324822367295,
+      "hit": false
+    },
+    {
+      "day": "2026-10-30",
+      "book": "apex_edge",
+      "time": "09:48:06",
+      "p": 0.21438837524627893,
+      "hit": true
+    },
+    {
+      "day": "2026-10-30",
+      "book": "apex_edge",
+      "time": "09:57:12",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-10-30",
+      "book": "apex_edge",
+      "time": "10:42:57",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-10-30",
+      "book": "apex_edge",
+      "time": "14:16:13",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-10-30",
+      "book": "spot_orb45",
+      "time": "10:16:34",
+      "p": 0.23645324822367295,
+      "hit": false
+    },
+    {
+      "day": "2026-10-30",
+      "book": "spot_orb45",
+      "time": "11:13:21",
+      "p": 0.23645324822367295,
+      "hit": true
+    },
+    {
+      "day": "2026-11-02",
+      "book": "apex_edge",
+      "time": "09:25:07",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-11-02",
+      "book": "apex_edge",
+      "time": "13:20:32",
+      "p": 0.21438837524627893,
+      "hit": true
+    },
+    {
+      "day": "2026-11-02",
+      "book": "spot_orb45",
+      "time": "10:26:15",
+      "p": 0.23645324822367295,
+      "hit": false
+    },
+    {
+      "day": "2026-11-02",
+      "book": "spot_orb45",
+      "time": "13:13:13",
+      "p": 0.23645324822367295,
+      "hit": false
+    },
+    {
+      "day": "2026-11-03",
+      "book": "apex_edge",
+      "time": "09:28:11",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-11-03",
+      "book": "spot_orb45",
+      "time": "10:00:31",
+      "p": 0.23645324822367295,
+      "hit": true
+    },
+    {
+      "day": "2026-11-04",
+      "book": "apex_edge",
+      "time": "10:51:01",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-11-05",
+      "book": "apex_edge",
+      "time": "10:06:48",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-11-05",
+      "book": "spot_orb45",
+      "time": "12:36:39",
+      "p": 0.23645324822367295,
+      "hit": true
+    },
+    {
+      "day": "2026-11-06",
+      "book": "apex_edge",
+      "time": "10:36:17",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-11-06",
+      "book": "apex_edge",
+      "time": "11:12:06",
+      "p": 0.21438837524627893,
+      "hit": false
+    },
+    {
+      "day": "2026-11-06",
+      "book": "apex_edge",
+      "time": "14:09:00",
+      "p": 0.21438837524627893,
+      "hit": true
+    },
+    {
+      "day": "2026-11-06",
+      "book": "spot_orb45",
+      "time": "10:28:45",
+      "p": 0.23645324822367295,
+      "hit": false
+    },
+    {
+      "day": "2026-11-09",
+      "book": "apex_edge",
+      "time": "09:44:44",
+      "p": 0.22666746689678258,
+      "hit": false
+    },
+    {
+      "day": "2026-11-11",
+      "book": "apex_edge",
+      "time": "09:25:33",
+      "p": 0.15513286378133384,
+      "hit": false
+    },
+    {
+      "day": "2026-11-11",
+      "book": "apex_edge",
+      "time": "10:00:10",
+      "p": 0.15057113622027254,
+      "hit": false
+    },
+    {
+      "day": "2026-11-11",
+      "book": "spot_orb45",
+      "time": "13:11:07",
+      "p": 0.1744532967708829,
+      "hit": false
+    },
+    {
+      "day": "2026-11-12",
+      "book": "apex_edge",
+      "time": "10:10:21",
+      "p": 0.1432163229375278,
+      "hit": false
+    },
+    {
+      "day": "2026-11-12",
+      "book": "spot_orb45",
+      "time": "10:00:01",
+      "p": 0.32222470888495364,
+      "hit": false
+    },
+    {
+      "day": "2026-11-13",
+      "book": "apex_edge",
+      "time": "09:30:42",
+      "p": 0.17102902402396628,
+      "hit": false
+    },
+    {
+      "day": "2026-11-13",
+      "book": "apex_edge",
+      "time": "10:19:25",
+      "p": 0.23103104019108486,
+      "hit": true
+    },
+    {
+      "day": "2026-11-13",
+      "book": "spot_orb45",
+      "time": "10:35:02",
+      "p": 0.3291911018320033,
+      "hit": false
+    },
+    {
+      "day": "2026-11-13",
+      "book": "spot_orb45",
+      "time": "14:04:02",
+      "p": 0.1667559856412443,
+      "hit": false
+    },
+    {
+      "day": "2026-11-16",
+      "book": "apex_edge",
+      "time": "11:05:13",
+      "p": 0.28036305563643416,
+      "hit": false
+    },
+    {
+      "day": "2026-11-16",
+      "book": "spot_orb45",
+      "time": "10:46:48",
+      "p": 0.17911117419093017,
+      "hit": false
+    },
+    {
+      "day": "2026-11-17",
+      "book": "apex_edge",
+      "time": "09:35:05",
+      "p": 0.2944773879191222,
+      "hit": false
+    },
+    {
+      "day": "2026-11-17",
+      "book": "apex_edge",
+      "time": "09:42:42",
+      "p": 0.2443477379642177,
+      "hit": true
+    },
+    {
+      "day": "2026-11-17",
+      "book": "apex_edge",
+      "time": "09:50:42",
+      "p": 0.2987877698437437,
+      "hit": true
+    },
+    {
+      "day": "2026-11-17",
+      "book": "spot_orb45",
+      "time": "10:08:15",
+      "p": 0.2035923974600725,
+      "hit": false
+    },
+    {
+      "day": "2026-11-18",
+      "book": "apex_edge",
+      "time": "09:25:44",
+      "p": 0.1595598817908581,
+      "hit": false
+    },
+    {
+      "day": "2026-11-18",
+      "book": "apex_edge",
+      "time": "09:58:04",
+      "p": 0.2131105501708679,
+      "hit": false
+    },
+    {
+      "day": "2026-11-18",
+      "book": "apex_edge",
+      "time": "13:16:55",
+      "p": 0.17989295354009857,
+      "hit": false
+    },
+    {
+      "day": "2026-11-18",
+      "book": "apex_edge",
+      "time": "14:37:34",
+      "p": 0.13281806472166527,
+      "hit": false
+    },
+    {
+      "day": "2026-11-18",
+      "book": "spot_orb45",
+      "time": "12:30:11",
+      "p": 0.2981012615585578,
+      "hit": true
+    },
+    {
+      "day": "2026-11-19",
+      "book": "apex_edge",
+      "time": "09:36:40",
+      "p": 0.2068057920245558,
+      "hit": false
+    },
+    {
+      "day": "2026-11-19",
+      "book": "apex_edge",
+      "time": "10:26:50",
+      "p": 0.1987083758526922,
+      "hit": true
+    },
+    {
+      "day": "2026-11-19",
+      "book": "spot_orb45",
+      "time": "10:00:02",
+      "p": 0.2932806490219786,
+      "hit": false
+    },
+    {
+      "day": "2026-11-20",
+      "book": "apex_edge",
+      "time": "09:26:19",
+      "p": 0.15926942661254292,
+      "hit": false
+    },
+    {
+      "day": "2026-11-20",
+      "book": "apex_edge",
+      "time": "10:20:54",
+      "p": 0.26843166656888645,
+      "hit": false
+    },
+    {
+      "day": "2026-11-20",
+      "book": "apex_edge",
+      "time": "11:05:13",
+      "p": 0.3684228325707798,
+      "hit": true
+    },
+    {
+      "day": "2026-11-20",
+      "book": "spot_orb45",
+      "time": "10:37:47",
+      "p": 0.3435363978103699,
+      "hit": true
+    },
+    {
+      "day": "2026-11-23",
+      "book": "apex_edge",
+      "time": "09:27:26",
+      "p": 0.232284321015462,
+      "hit": false
+    },
+    {
+      "day": "2026-11-23",
+      "book": "apex_edge",
+      "time": "09:37:06",
+      "p": 0.2897750990941482,
+      "hit": false
+    },
+    {
+      "day": "2026-11-23",
+      "book": "apex_edge",
+      "time": "09:59:42",
+      "p": 0.2596990020102112,
+      "hit": false
+    },
+    {
+      "day": "2026-11-23",
+      "book": "spot_orb45",
+      "time": "10:51:49",
+      "p": 0.23645324822367295,
+      "hit": true
+    },
+    {
+      "day": "2026-11-25",
+      "book": "apex_edge",
+      "time": "09:25:43",
+      "p": 0.18249006336717594,
+      "hit": true
+    },
+    {
+      "day": "2026-11-25",
+      "book": "apex_edge",
+      "time": "09:38:27",
+      "p": 0.21758784824684615,
+      "hit": false
+    },
+    {
+      "day": "2026-11-25",
+      "book": "apex_edge",
+      "time": "12:16:18",
+      "p": 0.2242377595939662,
+      "hit": false
+    },
+    {
+      "day": "2026-11-25",
+      "book": "apex_edge",
+      "time": "13:30:03",
+      "p": 0.1594108162582337,
+      "hit": false
+    },
+    {
+      "day": "2026-11-25",
+      "book": "apex_edge",
+      "time": "14:23:05",
+      "p": 0.18847988545950375,
+      "hit": false
+    },
+    {
+      "day": "2026-11-25",
+      "book": "spot_orb45",
+      "time": "10:18:50",
+      "p": 0.3568710293836856,
+      "hit": true
+    },
+    {
+      "day": "2026-11-25",
+      "book": "spot_orb45",
+      "time": "13:06:53",
+      "p": 0.17596867546510447,
+      "hit": false
+    },
+    {
+      "day": "2026-11-26",
+      "book": "apex_edge",
+      "time": "09:30:32",
+      "p": 0.21661885217959012,
+      "hit": true
+    },
+    {
+      "day": "2026-11-26",
+      "book": "apex_edge",
+      "time": "09:51:13",
+      "p": 0.19016263259972951,
+      "hit": false
+    },
+    {
+      "day": "2026-11-26",
+      "book": "apex_edge",
+      "time": "11:54:14",
+      "p": 0.19613647370079307,
+      "hit": false
+    },
+    {
+      "day": "2026-11-26",
+      "book": "apex_edge",
+      "time": "13:19:19",
+      "p": 0.25821832103281495,
+      "hit": false
+    },
+    {
+      "day": "2026-11-26",
+      "book": "spot_orb45",
+      "time": "10:18:20",
+      "p": 0.4153329571370847,
+      "hit": false
+    },
+    {
+      "day": "2026-11-27",
+      "book": "apex_edge",
+      "time": "09:33:51",
+      "p": 0.20259337025520807,
+      "hit": false
+    },
+    {
+      "day": "2026-11-27",
+      "book": "apex_edge",
+      "time": "11:38:55",
+      "p": 0.2579916918921099,
+      "hit": false
+    },
+    {
+      "day": "2026-11-27",
+      "book": "apex_edge",
+      "time": "12:05:55",
+      "p": 0.24621379961362871,
+      "hit": false
+    },
+    {
+      "day": "2026-11-27",
+      "book": "apex_edge",
+      "time": "12:42:00",
+      "p": 0.364899416884462,
+      "hit": false
+    },
+    {
+      "day": "2026-11-27",
+      "book": "apex_edge",
+      "time": "13:49:51",
+      "p": 0.17734189587323487,
+      "hit": false
+    },
+    {
+      "day": "2026-11-27",
+      "book": "spot_orb45",
+      "time": "10:25:17",
+      "p": 0.4404510123752723,
+      "hit": false
+    }
+  ]
+}

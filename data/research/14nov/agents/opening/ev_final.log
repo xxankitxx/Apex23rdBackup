@@ -1,0 +1,12 @@
+idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+ qxf judged normal        90     162     1.80     38.3       0.08     -5.0     -0.06 -0.04       33      -26.8          375.8           303.5        -72.3            340            37.1           36.2
+ qxf window normal        14      17     1.21     35.3       2.63     39.0      2.78  0.62        3      -19.9          272.2           254.8        -17.4             65            36.9           40.0
+[qxf] 60s
+  idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day    t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+qxf_n3 judged normal        90      58     0.64     46.6       1.81     97.7      1.09 0.94       20      -17.0          375.8           422.5         46.7            278            38.1           36.2
+qxf_n3 window normal        14       8     0.57     37.5       6.84     54.6      3.90 0.90        3      -12.6          272.2           247.1        -25.1             59            37.3           40.0
+[qxf_n3] 47s
+    idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day    t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+orb_late judged normal        90      87     0.97     48.3       5.39    468.8      5.21 2.20       42      -18.0          375.8           790.4        414.6            295            39.3           36.2
+orb_late window normal        14      11     0.79     45.5       5.30     58.3      4.16 0.88        5      -10.7          272.2           315.4         43.2             60            40.0           40.0
+[orb_late] 51s

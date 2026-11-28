@@ -1,0 +1,60 @@
+(a) the sessions: smoothed forward; the live account's trades
+  2026-10-19 EXP open 23176  high 23176 at 09:15  low 22841 at 14:25  close 22889 (-287, range 335, er 0.19)  at 10:15 -120  12:00 -204  14:00 -310 | live 18 trades +22 %, busy 32 % of 10:00-14:45
+        live trades: 09:25-09:26P+49 09:28-09:31P-19 09:35-09:39C+9 09:52-09:53P-16 09:55-10:00P+29 10:19-10:26C-1 10:30-10:31C-15 10:34-10:42P+24 11:34-11:41P+16 11:51-12:06P+20 12:16-12:17P-16 12:26-12:40C-15 12:41-12:42P-14 12:50-13:03P-16 13:03-13:03C+4 13:10-13:25P+50 13:44-13:49P-14 14:33-14:34C-16
+  2026-10-21     open 23009  high 23133 at 09:36  low 22663 at 14:47  close 22737 (-271, range 470, er 0.22)  at 10:15 -48  12:00 -185  14:00 -297 | live 5 trades +48 %, busy 51 % of 10:00-14:45
+        live trades: 09:46-09:51C-12 10:39-10:58C-4 11:15-12:30P+81 13:16-13:58P-2 14:34-14:59P-2
+  2026-10-26     open 22558  high 22785 at 14:09  low 22443 at 09:26  close 22773 (+215, range 342, er 0.14)  at 10:15 +209  12:00 +87  14:00 +146 | live 6 trades +261 %, busy 31 % of 10:00-14:45
+        live trades: 09:49-10:01C+91 10:31-10:40P+18 11:20-11:36P+20 11:44-11:50P+6 13:42-14:11C+23 14:17-14:48C+7
+  2026-10-27 EXP open 22698  high 22839 at 12:43  low 22633 at 14:16  close 22750 (+52, range 207, er 0.04)  at 10:15 +82  12:00 +83  14:00 -1 | live 13 trades +532 %, busy 38 % of 10:00-14:45
+        live trades: 09:28-09:32C+3 09:40-09:46C-10 10:00-10:06C+5 10:17-10:21P+26 10:34-10:49C+13 11:29-11:44C+2 11:47-11:48P-15 12:31-12:45C+43 12:52-13:07P+33 13:08-13:23P+44 13:57-14:12P+8 14:15-14:18P-0 14:36-14:40C+80
+  2026-10-29     open 22669  high 22983 at 15:08  low 22645 at 09:15  close 22970 (+301, range 339, er 0.33)  at 10:15 +134  12:00 +194  14:00 +241 | live 4 trades +25 %, busy 54 % of 10:00-14:45
+        live trades: 09:43-10:51C+45 11:15-12:09P-12 12:59-13:34P-12 14:12-14:28C+14
+  2026-11-03 EXP open 23474  high 23811 at 15:30  low 23465 at 09:15  close 23811 (+337, range 345, er 0.42)  at 10:15 +150  12:00 +212  14:00 +235 | live 13 trades -36 %, busy 30 % of 10:00-14:45
+        live trades: 09:26-09:31C+1 09:48-10:02C-13 10:14-10:29C+10 11:04-11:06P+0 11:37-11:52C+7 12:10-12:12P-1 12:29-12:36C-16 12:49-13:04C+6 13:16-13:31C+6 13:54-13:54P-14 14:18-14:20P-20 14:24-14:30P-15 14:34-14:36C+11
+  2026-11-04     open 23651  high 23945 at 15:02  low 23651 at 09:15  close 23937 (+286, range 294, er 0.23)  at 10:15 +249  12:00 +84  14:00 +250 | live 5 trades -27 %, busy 17 % of 10:00-14:45
+        live trades: 10:34-10:46P-3 10:54-10:59C-11 11:11-11:18P-10 11:27-11:34C-9 12:04-12:23P+1
+  2026-11-06     open 24431  high 25028 at 15:24  low 24341 at 09:16  close 25012 (+582, range 688, er 0.42)  at 10:15 +180  12:00 +190  14:00 +403 | live 4 trades +100 %, busy 28 % of 10:00-14:45
+        live trades: 10:27-10:35C+10 10:46-11:03P+6 11:05-11:23P+5 14:09-15:20C+72
+  2026-11-09 EXP open 25047  high 25083 at 11:38  low 24827 at 10:44  close 25045 (-2, range 256, er 0.00)  at 10:15 -135  12:00 -89  14:00 -91 | live 22 trades +43 %, busy 33 % of 10:00-14:45
+        live trades: 09:26-09:29C-13 09:35-09:42P+7 09:45-09:47C-9 09:55-09:59P-5 10:20-10:24C-6 10:26-10:27P+8 10:38-10:45P+12 10:56-10:58C-14 11:13-11:16C+14 11:33-11:38C+61 11:44-11:44P-14 11:51-11:53P-13 11:56-12:04P+20 12:16-12:31P+20 12:39-12:54C+8 13:02-13:03C+1 13:11-13:19P+41 13:31-13:37C-1 13:46-13:57C+3 14:02-14:03P-14 14:05-14:06C-17 14:30-14:32P-17
+  2026-11-11     open 25306  high 25445 at 09:45  low 25145 at 15:08  close 25187 (-119, range 300, er 0.10)  at 10:15 +56  12:00 +113  14:00 -65 | live 4 trades +9 %, busy 27 % of 10:00-14:45
+        live trades: 12:18-12:49P+8 13:20-13:58P+23 14:00-14:04P-9 14:15-14:19C-8
+  2026-11-12     open 25135  high 25405 at 10:00  low 25135 at 09:15  close 25287 (+153, range 270, er 0.13)  at 10:15 +223  12:00 +140  14:00 +105 | live 4 trades -4 %, busy 38 % of 10:00-14:45
+        live trades: 10:08-10:11C-9 11:12-12:22P+11 12:53-13:16C-3 13:45-13:58C-3
+  2026-11-13     open 25193  high 25261 at 10:47  low 25064 at 14:22  close 25156 (-37, range 197, er 0.04)  at 10:15 +19  12:00 -17  14:00 -79 | live 4 trades -24 %, busy 21 % of 10:00-14:45
+        live trades: 09:41-10:04C+5 10:53-11:03C-13 12:36-13:19P-8 14:29-14:33P-13
+
+(b) the grid walker against fastlab's own play loop (the 82 trades of s02)
+   82 trades compared, 0 differ
+
+(c) the grid: mean % of a trade bought at a given minute (10:00-14:45), plain ladder
+  all 12    all minutes   CE  3361 tr +0.26 % ( 34 % win) | PE  3361 tr -1.04 % ( 33 % win) | WITH the day  3361 tr +1.37 % ( 38 % win) | AGAINST  3361 tr -2.15 % ( 29 % win)
+  all 12    account idle  CE  2215 tr +0.12 % ( 36 % win) | PE  2215 tr -1.09 % ( 31 % win) | WITH the day  2215 tr +0.28 % ( 36 % win) | AGAINST  2215 tr -1.25 % ( 31 % win)
+  all 12    account busy  CE  1146 tr +0.52 % ( 32 % win) | PE  1146 tr -0.93 % ( 36 % win) | WITH the day  1146 tr +3.48 % ( 42 % win) | AGAINST  1146 tr -3.89 % ( 26 % win)
+  normal 8  all minutes   CE  2227 tr +0.25 % ( 32 % win) | PE  2227 tr -1.19 % ( 33 % win) | WITH the day  2227 tr +2.27 % ( 39 % win) | AGAINST  2227 tr -3.21 % ( 26 % win)
+  normal 8  account idle  CE  1466 tr -0.16 % ( 35 % win) | PE  1466 tr -1.54 % ( 30 % win) | WITH the day  1466 tr +1.09 % ( 38 % win) | AGAINST  1466 tr -2.78 % ( 26 % win)
+  normal 8  account busy  CE   761 tr +1.04 % ( 28 % win) | PE   761 tr -0.52 % ( 38 % win) | WITH the day   761 tr +4.56 % ( 40 % win) | AGAINST   761 tr -4.03 % ( 26 % win)
+  expiry 4  all minutes   CE  1134 tr +0.26 % ( 39 % win) | PE  1134 tr -0.74 % ( 33 % win) | WITH the day  1134 tr -0.40 % ( 36 % win) | AGAINST  1134 tr -0.07 % ( 35 % win)
+  expiry 4  account idle  CE   749 tr +0.66 % ( 38 % win) | PE   749 tr -0.22 % ( 34 % win) | WITH the day   749 tr -1.31 % ( 32 % win) | AGAINST   749 tr +1.75 % ( 40 % win)
+  expiry 4  account busy  CE   385 tr -0.52 % ( 40 % win) | PE   385 tr -1.74 % ( 32 % win) | WITH the day   385 tr +1.36 % ( 44 % win) | AGAINST   385 tr -3.62 % ( 28 % win)
+
+  with the day's direction (side of the open), by session, account idle minutes only / all minutes:
+  2026-10-19 EXP idle: with   194 tr +1.00 % ( 35 % win) against   194 tr -3.86 % ( 30 % win) | all: with   283 tr +2.18 % ( 40 % win) against   283 tr -5.07 % ( 28 % win)
+  2026-10-21     idle: with   140 tr +2.08 % ( 24 % win) against   140 tr -3.51 % ( 19 % win) | all: with   286 tr +5.93 % ( 39 % win) against   286 tr -5.26 % ( 14 % win)
+  2026-10-26     idle: with   197 tr -2.85 % ( 32 % win) against   197 tr -5.95 % ( 23 % win) | all: with   285 tr -2.15 % ( 33 % win) against   285 tr -6.64 % ( 22 % win)
+  2026-10-27 EXP idle: with   168 tr -1.64 % ( 32 % win) against   168 tr +6.46 % ( 47 % win) | all: with   279 tr -2.28 % ( 30 % win) against   279 tr +3.90 % ( 41 % win)
+  2026-10-29     idle: with   131 tr +8.30 % ( 62 % win) against   131 tr -5.80 % ( 24 % win) | all: with   284 tr +8.85 % ( 55 % win) against   284 tr -6.03 % ( 25 % win)
+  2026-11-03 EXP idle: with   201 tr -1.73 % ( 37 % win) against   201 tr -1.66 % ( 34 % win) | all: with   286 tr +1.35 % ( 48 % win) against   286 tr -4.69 % ( 26 % win)
+  2026-11-04     idle: with   236 tr +2.35 % ( 52 % win) against   236 tr -2.96 % ( 29 % win) | all: with   285 tr +1.65 % ( 51 % win) against   285 tr -2.80 % ( 30 % win)
+  2026-11-06     idle: with   204 tr +9.06 % ( 50 % win) against   204 tr -6.16 % ( 15 % win) | all: with   283 tr +12.83 % ( 52 % win) against   283 tr -5.89 % ( 16 % win)
+  2026-11-09 EXP idle: with   186 tr -2.96 % ( 24 % win) against   186 tr +7.02 % ( 48 % win) | all: with   286 tr -2.88 % ( 27 % win) against   286 tr +5.61 % ( 47 % win)
+  2026-11-11     idle: with   208 tr -2.13 % ( 19 % win) against   208 tr +0.44 % ( 34 % win) | all: with   286 tr -1.82 % ( 26 % win) against   286 tr +0.22 % ( 34 % win)
+  2026-11-12     idle: with   177 tr -3.66 % ( 25 % win) against   177 tr +1.21 % ( 28 % win) | all: with   286 tr -4.75 % ( 16 % win) against   286 tr +1.32 % ( 38 % win)
+  2026-11-13     idle: with   173 tr -3.07 % ( 39 % win) against   173 tr -0.03 % ( 36 % win) | all: with   232 tr -3.25 % ( 39 % win) against   232 tr -0.05 % ( 32 % win)
+
+  with the day's direction by hour (all 12 sessions; idle minutes):
+  10:00-11:00  with   508 tr -3.55 % ( 25 % win) | against   508 tr +1.59 % ( 39 % win)
+  11:00-12:00  with   428 tr +1.31 % ( 34 % win) | against   428 tr +0.00 % ( 36 % win)
+  12:00-13:00  with   443 tr +1.15 % ( 38 % win) | against   443 tr -2.42 % ( 32 % win)
+  13:00-14:00  with   436 tr +4.42 % ( 47 % win) | against   436 tr -5.77 % ( 17 % win)
+  14:00-15:00  with   400 tr -1.45 % ( 37 % win) | against   400 tr +0.03 % ( 28 % win)

@@ -1,0 +1,45 @@
+1. THE REPLAY AGAINST THE LIVE DAY (day result of a book, live minus replay, points)
+   all books, 11-13 Nov                             n 314  root mean square   5.63  median abs  1.06  mean  +1.14  share of days where the SIGN of the day result differs 0.16
+   all books, 9 Nov (the live engine froze at noon) n  85  root mean square  66.08  median abs 30.76  mean -36.15  share of days where the SIGN of the day result differs 0.65
+   c20 family, 11-13 Nov                            n  30  root mean square   4.92  median abs  3.60  mean  +1.64  share of days where the SIGN of the day result differs 0.23
+   lvl + t28 families, 11-13 Nov                    n  78  root mean square   7.28  median abs  1.57  mean  +3.37  share of days where the SIGN of the day result differs 0.26
+   spot family, 11-13 Nov                           n  48  root mean square   6.79  median abs  1.48  mean  -0.22  share of days where the SIGN of the day result differs 0.06
+   the live account, 11-13 Nov                      n   3  root mean square   4.97  median abs  3.60  mean  +0.83  share of days where the SIGN of the day result differs 0.33
+   the live account, all four days                  n   4  root mean square   9.30  median abs  5.63  mean  +4.74  share of days where the SIGN of the day result differs 0.25
+   conductor      11-09 live  +59.7 replay  +43.2 (trades 12/22, matched 10)  11-11 live   +7.4 replay   +9.0 (trades 4/4, matched 4)  11-12 live   +3.7 replay   -4.0 (trades 3/4, matched 3)  11-13 live  -27.1 replay  -23.5 (trades 3/4, matched 3)
+   c20_9y         11-09 live  +30.5 replay  +57.1 (trades 12/20, matched 10)  11-11 live   -5.2 replay   -4.8 (trades 3/3, matched 3)  11-12 live   +3.4 replay   -4.3 (trades 3/4, matched 3)  11-13 live  -27.1 replay  -23.5 (trades 3/4, matched 3)
+   c20_9t         11-09 live  +58.5 replay  +14.9 (trades 14/24, matched 9)  11-11 live  +10.6 replay   +5.9 (trades 3/4, matched 2)  11-12 live  +13.8 replay   +6.2 (trades 3/4, matched 3)  11-13 live  -18.3 replay  -23.6 (trades 3/4, matched 3)
+   lvl_trail_re   11-09 live   -1.7 replay +101.0 (trades 5/21, matched 3)  11-11 live  +14.2 replay  +15.8 (trades 5/5, matched 2)  11-12 live   -8.7 replay   -9.6 (trades 1/1, matched 1)  11-13 live   +0.5 replay   -8.9 (trades 2/3, matched 0)
+   t28_fill       11-09 live   -1.7 replay +101.0 (trades 5/21, matched 3)  11-11 live  +21.8 replay   +2.3 (trades 11/9, matched 5)  11-12 live   +6.2 replay   +6.3 (trades 6/6, matched 0)  11-13 live  +19.1 replay  +18.2 (trades 6/6, matched 1)
+   t28_dur20      11-09 live   -1.7 replay +101.0 (trades 5/21, matched 3)  11-11 live  +14.0 replay  +14.7 (trades 3/3, matched 1)  11-12 live   -8.7 replay   -9.6 (trades 1/1, matched 1)  11-13 live  +10.9 replay   +1.2 (trades 1/2, matched 0)
+   t28_gap        11-09 live   -1.7 replay +101.0 (trades 5/21, matched 3)  11-11 live   +3.4 replay   +4.9 (trades 4/4, matched 3)  11-12 live   -8.7 replay   -9.6 (trades 1/1, matched 1)  11-13 live   +0.5 replay   -8.9 (trades 2/3, matched 0)
+   spot_dc12_t12  11-09 live   -2.1 replay  +59.5 (trades 5/27, matched 3)  11-11 live   -1.3 replay   +5.9 (trades 22/21, matched 12)  11-12 live  -25.9 replay  -24.6 (trades 21/18, matched 11)  11-13 live   -0.7 replay   -4.1 (trades 19/19, matched 11)
+   n02_ctl_mr     11-11 live  -11.2 replay   -9.4 (trades 103/98, matched 82)  11-12 live  +20.9 replay  +18.2 (trades 85/83, matched 69)  11-13 live  +11.8 replay   +6.8 (trades 56/57, matched 49)
+   n02_relax      11-11 live   -5.3 replay   -2.0 (trades 26/25, matched 16)  11-12 live   +2.7 replay   -2.2 (trades 47/47, matched 30)  11-13 live  +24.1 replay  +20.9 (trades 16/14, matched 11)
+   p02_top1       11-11 live   +0.0 replay   +0.0 (trades 0/0, matched 0)  11-12 live   +0.0 replay   +0.0 (trades 0/0, matched 0)  11-13 live   +0.0 replay   +0.0 (trades 0/0, matched 0)
+   the DIFFERENCE (shadow book minus a pool book), live against replay, 11-13 Nov: n 975, root mean square 8.49, median abs 6.79
+   over six days that is a noise of about 21 points (root mean square x sqrt 6) in the SUM of the day differences
+
+2. CHANCE VETOES (photographs re-dealt inside the day; 6 re-deals x 13273 conditions = 79638 systems), nine normal days
+   normal days a chance veto changes: median 4; sum of differences over the nine days: median -63.5, share > 0 0.155
+   passes docs/65's bar on six normal days: 0.208;  passes one-sided sign-flip p <= 0.05: 0.003;  that and sum >= +30: 0.003
+   six-day sum of differences of a chance veto: quantiles {0.05: -258.0, 0.25: -107.8, 0.5: -26.0, 0.75: 0.0, 0.9: 14.8, 0.95: 25.3, 0.99: 48.3}
+
+   PLACEBO FILLERS, rule 'always' (110 shadow books in the candidate's filler slot, gain over the main family alone), nine normal days
+   passes docs/65's bar on six normal days: 0.332;  one-sided sign-flip p <= 0.05: 0.074;  that and sum >= +30: 0.073
+   six-day sum of a placebo filler: quantiles {0.05: -118.7, 0.25: -17.3, 0.5: 0.0, 0.75: 20.9, 0.9: 63.2, 0.95: 85.4, 0.99: 154.5}
+
+   PLACEBO FILLERS, rule 'vwap' (110 shadow books in the candidate's filler slot, gain over the main family alone), nine normal days
+   passes docs/65's bar on six normal days: 0.351;  one-sided sign-flip p <= 0.05: 0.110;  that and sum >= +30: 0.109
+   six-day sum of a placebo filler: quantiles {0.05: -81.1, 0.25: -8.9, 0.5: 0.0, 0.75: 46.6, 0.9: 90.9, 0.95: 107.2, 0.99: 162.2}
+
+4. THE CANDIDATE, in-sample, through the bars (nine normal discovery days, 84 six-day draws)
+   whole candidate vs today's account     normal-day differences [30.3, 48.9, 23.7, 5.4, 24.7, 8.8, 5.8, 16.5, 11.7]  docs/65 bar 1.00  sign-flip 1.00  sign-flip and >= +30 1.00  six-day sum median +117.8
+   main family alone vs today's account   normal-day differences [5.2, 0.0, 23.7, 0.0, 0.0, 0.0, 5.8, 7.9, 10.6]  docs/65 bar 1.00  sign-flip 0.05  sign-flip and >= +30 0.05  six-day sum median +37.4
+   filler vs main family alone            normal-day differences [25.1, 48.9, 0.0, 5.4, 24.7, 8.8, 0.0, 8.6, 1.0]  docs/65 bar 1.00  sign-flip 0.58  sign-flip and >= +30 0.58  six-day sum median +87.8
+   the filler's gain shrunk towards a random placebo book (s = share of the in-sample gain that is real):
+     s 1.00: docs/65 bar 1.000   sign-flip p <= 0.05 0.583   that and sum >= +30 0.583   six-day sum median +87.8
+     s 0.75: docs/65 bar 1.000   sign-flip p <= 0.05 0.513   that and sum >= +30 0.509   six-day sum median +65.1
+     s 0.50: docs/65 bar 0.956   sign-flip p <= 0.05 0.398   that and sum >= +30 0.371   six-day sum median +45.7
+     s 0.25: docs/65 bar 0.839   sign-flip p <= 0.05 0.222   that and sum >= +30 0.173   six-day sum median +26.3
+     s 0.00: docs/65 bar 0.562   sign-flip p <= 0.05 0.007   that and sum >= +30 0.007   six-day sum median +9.4

@@ -1,0 +1,37 @@
+single conditions: 93
+pairs formed: 4144; found on half 1 (n>=12 in each half, blocked mean<0, p<=0.01): 95
+confirmed on half 2 (blocked mean<0, worse than kept, p<=0.05): 3; chance alone would give about 4.8
+same sign on half 2 (blocked worse than kept): 49 of 95 (chance: half)
+
+the half-1 list, best on half 2 first:
+                                               text  h1_n  h1_mean  h1_kept   h1_p  h2_n  h2_mean  h2_kept   h2_p  h2_win
+    w["reversals60"] > 32 and w["imp_depth"] > 0.28    29    -4.43     1.71 0.0014    29    -4.13     1.24 0.0054    0.28
+ w["reversals60"] > 32 and w["pos_in_range"] > 0.34    29    -3.68     1.60 0.0033    37    -3.23     1.31 0.0337    0.27
+        w["er60"] < 0.13 and w["imp_age_min"] < 3.9    33    -3.63     1.70 0.0056    28    -3.20     1.03 0.0420    0.29
+  w["regime_ext_pct"] > 77 and w["mins_open"] < 110    12    -4.79     1.23 0.0086    13    -4.68     0.76 0.0543    0.31
+                w["dir60"] == 1 and w["z20"] < 0.65    74    -2.26     2.52 0.0078    61    -1.93     1.57 0.0675    0.28
+          w["dir60"] == 1 and w["imp_depth"] > 0.38    29    -3.82     1.62 0.0084    21    -4.26     0.98 0.0885    0.24
+          w["er60"] > 0.06 and w["mins_open"] < 110    21    -5.48     1.58 0.0004    21    -3.17     0.84 0.0994    0.29
+      w["reversals60"] > 32 and w["pos_dir"] < 0.49    20    -5.26     1.52 0.0012    13    -3.60     0.67 0.1027    0.31
+      w["ma_stack"] == 2 and w["imp_age_min"] < 3.9    30    -5.30     1.89 0.0001    38    -1.93     0.99 0.1044    0.32
+        w["give"] < 0.19 and w["imp_age_min"] < 3.9    26    -5.75     1.80 0.0004    29    -2.35     0.89 0.1136    0.34
+          w["dir60"] == 1 and w["imp_depth"] > 0.28    68    -3.78     3.03 0.0002    61    -1.31     1.24 0.1338    0.33
+w["reversals60"] > 32 and w["day_move_share"] < 0.4    33    -3.69     1.71 0.0024    34    -1.77     0.87 0.1492    0.35
+               w["er60"] > 0.06 and w["dir60"] == 1    79    -2.01     2.55 0.0098    88    -0.78     1.50 0.1527    0.36
+       w["reversals60"] > 32 and w["vwap_z"] < 0.11    19    -5.80     1.54 0.0006    12    -2.93     0.60 0.1641    0.42
+      w["reversals60"] > 32 and w["vwap_ext"] < 2.3    19    -5.80     1.54 0.0006    12    -2.93     0.60 0.1641    0.42
+ w["reversals60"] > 32 and w["vwap_side_with"] == 0    19    -5.80     1.54 0.0006    12    -2.93     0.60 0.1641    0.42
+          w["er60"] > 0.13 and w["mins_open"] < 110    12    -5.38     1.26 0.0059    12    -2.87     0.59 0.1763    0.33
+       w["vwap_z"] > 1.6 and w["imp_age_min"] < 3.9    28    -5.09     1.78 0.0004    32    -1.63     0.80 0.1792    0.38
+       w["dir60"] == 1 and w["regime_ext_pct"] > 40    87    -2.24     2.99 0.0041    84    -0.68     1.31 0.1868    0.33
+w["pos_in_range"] > 0.68 and w["imp_age_min"] < 3.9    16    -5.91     1.43 0.0005    27    -1.78     0.74 0.1888    0.33
+         w["pos_dir"] > 0.78 and w["rsi14_1m"] > 61    21    -5.48     1.58 0.0000    28    -2.04     0.81 0.1981    0.29
+        w["dir60"] == 1 and w["with_share30"] > 0.5    70    -3.05     2.77 0.0012    70    -0.75     1.09 0.2057    0.36
+       w["dir60"] == 1 and w["vwap_side_with"] == 0    23    -6.28     1.74 0.0027    19    -1.96     0.64 0.2129    0.42
+             w["er_day"] < 0.04 and w["dir60"] == 1    45    -4.62     2.34 0.0005    40    -1.14     0.80 0.2168    0.38
+        w["reversals60"] > 32 and w["vwap_z"] < 1.6    34    -3.18     1.65 0.0088    26    -1.47     0.67 0.2261    0.38
+
+step 3, the confirmed pairs on c20_9y's 32 normal-day pullbacks of the discovery sessions (photograph items; er5 is not in the photograph):
+   w["reversals60"] > 32 and w["imp_depth"] > 0.28: out of sample h1 -4.43 (n 29), h2 -4.13 (n 29) | discovery blocks 1 on 1 days, 0W/1L, sum -12.2, mean -12.23
+   w["reversals60"] > 32 and w["pos_in_range"] > 0.34: out of sample h1 -3.68 (n 29), h2 -3.23 (n 37) | discovery blocks 2 on 2 days, 1W/1L, sum -6.7, mean -3.34
+   w["er60"] < 0.13 and w["imp_age_min"] < 3.9: out of sample h1 -3.63 (n 33), h2 -3.20 (n 28) | discovery blocks 5 on 5 days, 2W/3L, sum -3.5, mean -0.70

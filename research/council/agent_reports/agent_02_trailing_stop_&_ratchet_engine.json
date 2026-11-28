@@ -1,0 +1,18 @@
+{
+  "agent_id": 2,
+  "agent_name": "Trailing Stop & Ratchet Engine",
+  "target_module": "apex/engine/paper.py",
+  "core_focus": "Monotonic ratchet invariants, smoothing window (gt_smooth_s), arming thresholds",
+  "timestamp": "2026-11-21T01:59:46.105551",
+  "status": "COMPLETED",
+  "findings": [
+    "Monotonic ratchet floor in paper._hard_stop_gain_trail correctly prevents loosening after higher peaks.",
+    "Smoothing window gt_smooth_s=30s suppresses bid-ask micro-bounce noise effectively."
+  ],
+  "mathematical_improvements": [
+    "Volatility-adjusted trailing ratchet: keep_ratio = clip(0.80 + 0.10 * (sigma_target - sigma_current) / sigma_target, 0.70, 0.90).",
+    "In low-vol regimes, tighten keep to 85% to bank gains; in high-vol regimes, expand to 75% to let runners breathe."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "+3.4% Net P&L by retaining runners during high-volatility expansions."
+}

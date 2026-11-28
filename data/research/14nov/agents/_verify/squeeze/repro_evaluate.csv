@@ -1,0 +1,7 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+xfade_reverify,found,normal,90,410,4.56,46.3,0.88,405.0,4.5,1.99,52.0,37.0,-38.8,57.3,182,-361.8,31.3,510,293.3,42.9,655.1
+xfade_reverify,found,expiry,23,0,,,,,,,,,,,181,-251.1,23.8,181,-251.1,23.8,0.0
+xfade_reverify,judged,normal,90,483,5.37,41.0,0.15,119.5,1.33,0.53,39.0,51.0,-44.3,112.3,246,375.8,36.2,645,614.9,39.4,239.1
+xfade_reverify,judged,expiry,21,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0
+xfade_reverify,window,normal,14,73,5.21,27.4,-1.23,-86.3,-6.16,-1.23,4.0,10.0,-31.6,26.2,55,272.2,40.0,109,196.8,34.9,-75.4
+xfade_reverify,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0

@@ -1,0 +1,26 @@
+(a) own trades, block the hot retests of the last two sessions:
+veto on ['spot_dc12_t12']: blocks 60 of 260 trades (42 losers, 18 winners, sum -49.3 %, on 7 days); kept win rate 0.425 (all 0.396), kept mean 1.6 (all 1.04); shuffle p 0.002
+    near & quiet own trades: n 84 on 7 days, win 0.55, mean +3.75, sum +314.6, days positive 6
+(c) added in the account: 50; winners 26 avg +10.49 %; losers 24 avg -4.39 %; worst -15.5; best +38.7; median hold 2.4 min
+(b) account-level random admission on the same sessions:
+    dSum     real  +116.50  random mean   -13.35 sd 103.90  share of random >= real 0.123
+    add_sum  real  +167.50  random mean   +77.68 sd 47.39  share of random >= real 0.030
+    add_win  real    +0.52  random mean    +0.42 sd 0.05  share of random >= real 0.020
+(d) breakout-type books by day type (own trades): sum of ret %, days positive / days
+                                    n   win   mean    sum days+
+book                daytype                                    
+spot_dc12_t12       1 expiry       78  0.45   1.86  145.4   3/4
+                    2 day before   66  0.44   1.82  120.0   3/3
+                    3 ordinary    116  0.34   0.05    5.6   4/6
+spot_dc12_t12_first 1 expiry      151  0.42   1.22  184.9   3/4
+                    2 day before  143  0.36   0.10   14.9   2/3
+                    3 ordinary    252  0.34  -0.37  -94.0   1/6
+spot_ft_prem10      1 expiry      234  0.53   1.07  249.2   2/4
+                    2 day before  114  0.53   0.54   61.9   2/3
+                    3 ordinary    103  0.53   0.76   77.8   4/6
+spot_orb45          1 expiry        5  1.00  13.31   66.6   4/4
+                    2 day before    3  0.67   5.91   17.7   2/3
+                    3 ordinary      6  0.50 -10.12  -60.7   3/5
+spot_pb45           1 expiry       17  0.65  -5.21  -88.6   2/4
+                    2 day before   10  0.60   2.03   20.3   2/3
+                    3 ordinary     18  0.61   7.37  132.7   4/6

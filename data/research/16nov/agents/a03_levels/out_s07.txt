@@ -1,0 +1,91 @@
+trades 17853 sessions 914 from 2022-11-30 to 2026-10-16
+                          n  days  win  mean
+variant         model                       
+closes          False   193    85   35  1.17
+                True    732   395   34  0.62
+exp_brk         False   266    31   25 -0.32
+                True   1821   198   17 -1.17
+exp_brk_scaled  False   295    31   23 -0.93
+                True   2152   200   18 -0.60
+hl              False   385   105   28 -0.64
+                True   1586   559   33 -0.12
+hl_pb0.4        False   512   111   29 -0.82
+                True   2214   634   33 -0.01
+hl_pb0.4_scaled False   545   111   28 -0.96
+                True   2547   690   34  0.15
+hl_scaled       False   413   107   28 -0.69
+                True   1832   620   33  0.10
+hl_v35          False   441   109   30 -0.32
+                True   1919   626   34 -0.01
+
+=== NORMAL days, the pullback (1-minute high/low version), model option: 1586 trades on 559 sessions, win 33 %, mean -0.12 %
+  WITH the gap (gap > 0)                     blocks   755 of  1586 on  422 days | blocked: win  34 % mean  +0.14 sum     +108 | kept: win  32 % mean  -0.35 | days with both: kept better on 154 of 313 | shuffle p 0.795
+  AGAINST the gap (gap < 0)                  blocks   831 of  1586 on  450 days | blocked: win  32 % mean  -0.35 sum     -294 | kept: win  34 % mean  +0.14 | days with both: kept better on 154 of 313 | shuffle p 0.204
+  with the gap, gap > 20 pts                 blocks   629 of  1586 on  343 days | blocked: win  34 % mean  +0.09 sum      +55 | kept: win  32 % mean  -0.25 | days with both: kept better on 128 of 261 | shuffle p 0.735
+  with the gap, gap > 50 pts                 blocks   429 of  1586 on  235 days | blocked: win  34 % mean  +0.25 sum     +106 | kept: win  32 % mean  -0.25 | days with both: kept better on 87 of 176 | shuffle p 0.642
+  with the gap, gap > 80 pts                 blocks   289 of  1586 on  148 days | blocked: win  35 % mean  +0.18 sum      +53 | kept: win  32 % mean  -0.18 | days with both: kept better on 62 of 119 | shuffle p 0.412
+  with the gap, gap > 120 pts                blocks   190 of  1586 on   89 days | blocked: win  31 % mean  -0.90 sum     -171 | kept: win  33 % mean  -0.01 | days with both: kept better on 42 of 77 | shuffle p 0.150
+  with the gap, gap > 0.1 % of spot          blocks   613 of  1586 on  335 days | blocked: win  35 % mean  +0.29 sum     +180 | kept: win  32 % mean  -0.38 | days with both: kept better on 123 of 254 | shuffle p 0.801
+  with the gap, gap > 0.2 % of spot          blocks   452 of  1586 on  248 days | blocked: win  34 % mean  +0.20 sum      +90 | kept: win  32 % mean  -0.24 | days with both: kept better on 93 of 189 | shuffle p 0.752
+  with the gap, gap > 0.4 % of spot          blocks   262 of  1586 on  130 days | blocked: win  35 % mean  +0.11 sum      +29 | kept: win  32 % mean  -0.16 | days with both: kept better on 56 of 106 | shuffle p 0.442
+  2022-24: WITH the gap                      blocks   338 of  1586 on  194 days | blocked: win  37 % mean  +1.02 sum     +344 | kept: win  32 % mean  -0.42 | days with both: kept better on 65 of 139 | shuffle p 0.880
+  2025-26: WITH the gap                      blocks   417 of  1586 on  228 days | blocked: win  31 % mean  -0.57 sum     -236 | kept: win  33 % mean  +0.04 | days with both: kept better on 89 of 174 | shuffle p 0.503
+  2022: WITH the gap                         blocks     6 of  1586 on    6 days | blocked: win  33 % mean  +2.57 sum      +15 | kept: win  33 % mean  -0.13 | days with both: kept better on 1 of 3 | shuffle p 0.757
+      2022: with-gap mean +2.57 (n 6), against-gap mean +5.00 (n 9)
+  2023: WITH the gap                         blocks    73 of  1586 on   52 days | blocked: win  42 % mean  +1.13 sum      +83 | kept: win  32 % mean  -0.18 | days with both: kept better on 15 of 30 | shuffle p 0.779
+      2023: with-gap mean +1.13 (n 73), against-gap mean -1.27 (n 109)
+  2024: WITH the gap                         blocks   259 of  1586 on  136 days | blocked: win  36 % mean  +0.95 sum     +245 | kept: win  32 % mean  -0.32 | days with both: kept better on 49 of 106 | shuffle p 0.814
+      2024: with-gap mean +0.95 (n 259), against-gap mean -0.30 (n 280)
+  2025: WITH the gap                         blocks   212 of  1586 on  122 days | blocked: win  34 % mean  +0.38 sum      +81 | kept: win  33 % mean  -0.19 | days with both: kept better on 45 of 87 | shuffle p 0.648
+      2025: with-gap mean +0.38 (n 212), against-gap mean +0.10 (n 218)
+  2026: WITH the gap                         blocks   205 of  1586 on  106 days | blocked: win  28 % mean  -1.55 sum     -317 | kept: win  34 % mean  +0.09 | days with both: kept better on 44 of 87 | shuffle p 0.310
+      2026: with-gap mean -1.55 (n 205), against-gap mean -0.64 (n 215)
+  last twelve months before the window, by month: with-gap mean / against-gap mean (n with / n against)
+   25-10: +0.6/-4.7 (17/15)  25-11: -2.4/-0.4 (13/9)  25-12: -0.1/+3.0 (9/11)  26-01: +2.0/+2.4 (16/24)  26-02: -0.4/-3.2 (17/19)  26-03: +0.1/-0.2 (39/34)  26-04: -2.8/-0.3 (32/30)  26-05: -2.5/-0.4 (29/33)  26-06: -1.8/-0.9 (21/25)  26-07: -7.8/-0.4 (20/23)  26-08: -2.2/-3.3 (4/2)  26-09: -1.3/-12.4 (9/10)  26-10: +1.8/+3.6 (18/15)
+
+=== NORMAL days, the pullback on 1-minute closes, model option: 732 trades on 395 sessions, win 34 %, mean +0.62 %
+  WITH the gap (gap > 0)                     blocks   348 of   732 on  249 days | blocked: win  32 % mean  +0.34 sum     +119 | kept: win  35 % mean  +0.87 | days with both: kept better on 59 of 125 | shuffle p 0.513
+  AGAINST the gap (gap < 0)                  blocks   384 of   732 on  271 days | blocked: win  35 % mean  +0.87 sum     +334 | kept: win  32 % mean  +0.34 | days with both: kept better on 64 of 125 | shuffle p 0.487
+  with the gap, gap > 20 pts                 blocks   288 of   732 on  205 days | blocked: win  32 % mean  +0.55 sum     +157 | kept: win  35 % mean  +0.67 | days with both: kept better on 49 of 105 | shuffle p 0.692
+  with the gap, gap > 50 pts                 blocks   192 of   732 on  137 days | blocked: win  32 % mean  +0.40 sum      +77 | kept: win  35 % mean  +0.70 | days with both: kept better on 36 of 74 | shuffle p 0.579
+  with the gap, gap > 80 pts                 blocks   137 of   732 on   90 days | blocked: win  30 % mean  -0.12 sum      -16 | kept: win  35 % mean  +0.79 | days with both: kept better on 24 of 52 | shuffle p 0.677
+  with the gap, gap > 120 pts                blocks    82 of   732 on   54 days | blocked: win  26 % mean  -2.41 sum     -197 | kept: win  35 % mean  +1.00 | days with both: kept better on 14 of 32 | shuffle p 0.777
+  with the gap, gap > 0.1 % of spot          blocks   277 of   732 on  197 days | blocked: win  33 % mean  +0.91 sum     +253 | kept: win  34 % mean  +0.44 | days with both: kept better on 46 of 101 | shuffle p 0.799
+  with the gap, gap > 0.2 % of spot          blocks   199 of   732 on  142 days | blocked: win  32 % mean  +0.35 sum      +70 | kept: win  35 % mean  +0.72 | days with both: kept better on 36 of 76 | shuffle p 0.610
+  with the gap, gap > 0.4 % of spot          blocks   124 of   732 on   81 days | blocked: win  27 % mean  -0.37 sum      -46 | kept: win  35 % mean  +0.82 | days with both: kept better on 22 of 45 | shuffle p 0.584
+  2022-24: WITH the gap                      blocks   139 of   732 on  103 days | blocked: win  35 % mean  +1.94 sum     +270 | kept: win  34 % mean  +0.31 | days with both: kept better on 20 of 47 | shuffle p 0.752
+  2025-26: WITH the gap                      blocks   209 of   732 on  146 days | blocked: win  31 % mean  -0.72 sum     -151 | kept: win  35 % mean  +1.15 | days with both: kept better on 39 of 78 | shuffle p 0.229
+  2022: WITH the gap                         blocks     2 of   732 on    2 days | blocked: win   0 % mean  -5.19 sum      -10 | kept: win  34 % mean  +0.64 | days with both: kept better on 0 of 0 | shuffle p 1.000
+      2022: with-gap mean -5.19 (n 2), against-gap mean -7.60 (n 4)
+  2023: WITH the gap                         blocks    26 of   732 on   22 days | blocked: win  42 % mean  +5.55 sum     +144 | kept: win  34 % mean  +0.44 | days with both: kept better on 2 of 6 | shuffle p 0.868
+      2023: with-gap mean +5.55 (n 26), against-gap mean -0.13 (n 38)
+  2024: WITH the gap                         blocks   111 of   732 on   79 days | blocked: win  34 % mean  +1.22 sum     +136 | kept: win  34 % mean  +0.51 | days with both: kept better on 18 of 41 | shuffle p 0.616
+      2024: with-gap mean +1.22 (n 111), against-gap mean +1.25 (n 128)
+  2025: WITH the gap                         blocks   108 of   732 on   75 days | blocked: win  32 % mean  -0.78 sum      -84 | kept: win  34 % mean  +0.86 | days with both: kept better on 21 of 38 | shuffle p 0.299
+      2025: with-gap mean -0.78 (n 108), against-gap mean +1.89 (n 112)
+  2026: WITH the gap                         blocks   101 of   732 on   71 days | blocked: win  29 % mean  -0.66 sum      -67 | kept: win  35 % mean  +0.82 | days with both: kept better on 18 of 40 | shuffle p 0.285
+      2026: with-gap mean -0.66 (n 101), against-gap mean -0.03 (n 102)
+  last twelve months before the window, by month: with-gap mean / against-gap mean (n with / n against)
+   25-10: -4.3/-5.7 (5/8)  25-11: -1.3/-3.2 (9/6)  25-12: -10.1/-2.2 (3/4)  26-01: +5.0/+9.5 (11/9)  26-02: -2.3/-1.6 (6/9)  26-03: +1.1/-4.2 (23/16)  26-04: -4.9/+1.4 (12/17)  26-05: -4.9/-6.2 (17/15)  26-06: -5.6/+4.9 (8/10)  26-07: -3.4/+2.7 (9/12)  26-08: +15.9/+1.7 (2/2)  26-09: -5.8/-5.0 (3/5)  26-10: +7.2/+0.3 (10/7)
+
+=== NORMAL days, REAL option bars: 385 trades on 105 sessions (2024-11-18 to 2025-06-16), win 28 %, mean -0.64 %
+  WITH the gap (gap > 0)                     blocks   183 of   385 on   93 days | blocked: win  28 % mean  -1.80 sum     -330 | kept: win  29 % mean  +0.40 | days with both: kept better on 38 of 79 | shuffle p 0.309
+  with the gap, gap > 50 pts                 blocks    92 of   385 on   46 days | blocked: win  30 % mean  -0.95 sum      -88 | kept: win  28 % mean  -0.55 | days with both: kept better on 17 of 39 | shuffle p 0.284
+
+=== EXPIRY days, the range break on 1-minute closes, model option: 1821 trades on 198 sessions, win 17 %, mean -1.17 %   (docs/58: 1-minute bars are a poor judge of expiry-day breakouts)
+  room to day extreme < 0.3 x the +10 % move blocks   284 of  1821 on  141 days | blocked: win  20 % mean  +0.67 sum     +190 | kept: win  17 % mean  -1.51 | days with both: kept better on 66 of 135 | shuffle p 0.974
+  room to day extreme < 0.5 x the +10 % move blocks   385 of  1821 on  160 days | blocked: win  18 % mean  -0.78 sum     -301 | kept: win  17 % mean  -1.28 | days with both: kept better on 79 of 152 | shuffle p 0.725
+  room to day extreme < 0.7 x the +10 % move blocks   458 of  1821 on  167 days | blocked: win  17 % mean  -1.37 sum     -627 | kept: win  17 % mean  -1.11 | days with both: kept better on 78 of 158 | shuffle p 0.412
+  room to day extreme < 1.0 x the +10 % move blocks   543 of  1821 on  172 days | blocked: win  19 % mean  -0.96 sum     -519 | kept: win  17 % mean  -1.27 | days with both: kept better on 75 of 159 | shuffle p 0.602
+  room to day extreme < 2.0 x the +10 % move blocks   717 of  1821 on  188 days | blocked: win  19 % mean  -1.01 sum     -722 | kept: win  16 % mean  -1.28 | days with both: kept better on 82 of 170 | shuffle p 0.646
+  room to day extreme < 2 pts                blocks   259 of  1821 on  134 days | blocked: win  17 % mean  -1.61 sum     -418 | kept: win  17 % mean  -1.10 | days with both: kept better on 74 of 129 | shuffle p 0.616
+  room to day extreme < 5 pts                blocks   454 of  1821 on  167 days | blocked: win  17 % mean  -0.96 sum     -437 | kept: win  17 % mean  -1.24 | days with both: kept better on 79 of 157 | shuffle p 0.574
+  room to day extreme < 10 pts               blocks   624 of  1821 on  184 days | blocked: win  18 % mean  -0.81 sum     -506 | kept: win  17 % mean  -1.36 | days with both: kept better on 76 of 164 | shuffle p 0.663
+  expiry: WITH the gap                       blocks   858 of  1821 on  180 days | blocked: win  17 % mean  -1.59 sum    -1366 | kept: win  18 % mean  -0.80 | days with both: kept better on 84 of 171 | shuffle p 0.303
+
+=== NORMAL days, room to the day's extreme (pullback, model option)
+  room to day extreme < 0.3 x the +10 % move blocks    28 of  1586 on   26 days | blocked: win  29 % mean  -3.69 sum     -103 | kept: win  33 % mean  -0.05 | days with both: kept better on 13 of 20 | shuffle p 0.012
+  room to day extreme < 0.5 x the +10 % move blocks    95 of  1586 on   82 days | blocked: win  31 % mean  -1.64 sum     -156 | kept: win  33 % mean  -0.02 | days with both: kept better on 32 of 66 | shuffle p 0.575
+  room to day extreme < 0.7 x the +10 % move blocks   198 of  1586 on  153 days | blocked: win  29 % mean  -2.24 sum     -443 | kept: win  33 % mean  +0.19 | days with both: kept better on 67 of 121 | shuffle p 0.051
+  room to day extreme < 1.0 x the +10 % move blocks   410 of  1586 on  290 days | blocked: win  31 % mean  -2.01 sum     -825 | kept: win  34 % mean  +0.54 | days with both: kept better on 125 of 216 | shuffle p 0.011
+  room to day extreme < 2.0 x the +10 % move blocks   875 of  1586 on  473 days | blocked: win  32 % mean  -0.99 sum     -870 | kept: win  34 % mean  +0.96 | days with both: kept better on 129 of 259 | shuffle p 0.323

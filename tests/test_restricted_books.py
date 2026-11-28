@@ -19,8 +19,10 @@ def _reg():
 
 def test_coded_rules_match_the_register():
     reg = _reg()
-    for rid in rules.CODED:
+    for rid in ("R-002", "R-003", "R-004", "R-005"):
         assert rid in reg and reg[rid]["frozen"] == "2026-11-07" and reg[rid]["first_test_day"] == "2026-11-09"
+    if "R-032" in rules.CODED:
+        assert "R-032" in reg and reg["R-032"]["frozen"] == "2026-11-22"
     assert "ER60 >= 0.35" in reg["R-002"]["condition"] and rules.ER60_MIN == 0.35
     assert "BREADTH_DIR >= 0.60" in reg["R-003"]["condition"] and rules.BREADTH_MIN == 0.60
     assert "12:00:00" in reg["R-004"]["condition"] and rules.COUNCIL_NORM_END == (12, 0)

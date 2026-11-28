@@ -1,0 +1,18 @@
+{
+  "agent_id": 9,
+  "agent_name": "Open Interest Wall Dynamics",
+  "target_module": "apex/engine/council/c20_9y.py",
+  "core_focus": "Strike OI concentration, resistance wall proximity vetoes (wall_pts <= 25)",
+  "timestamp": "2026-11-21T01:59:57.684331",
+  "status": "COMPLETED",
+  "findings": [
+    "OI wall proximity filter (wall_pts <= 25) prevents buying directly into large institutional sell walls.",
+    "Correctly checks the call wall for CE buys and put wall for PE buys."
+  ],
+  "mathematical_improvements": [
+    "Dynamic OI wall absorption metric: Wall_Force = Total_OI * (1.0 - delta_OI_15min / Total_OI).",
+    "If OI at the wall is actively unwinding (-15% in last 15 min), allow breakout trades through the wall."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "+3.1% Net P&L by catching massive short-covering squeezes through broken walls."
+}

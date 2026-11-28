@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "D:\ApexOptions\data\research\14nov\work\s53_fixed_verdict.py", line 33, in <module>
+    for (g, sp, d0), x in T.groupby(["gen", "split", "dte0"]):
+                          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\util\_decorators.py", line 336, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\frame.py", line 10817, in groupby
+    return DataFrameGroupBy(
+        obj=self,
+    ...<6 lines>...
+        dropna=dropna,
+    )
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\groupby\groupby.py", line 1095, in __init__
+    grouper, exclusions, obj = get_grouper(
+                               ~~~~~~~~~~~^
+        obj,
+        ^^^^
+    ...<4 lines>...
+        dropna=self.dropna,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\groupby\grouper.py", line 901, in get_grouper
+    raise KeyError(gpr)
+KeyError: 'dte0'

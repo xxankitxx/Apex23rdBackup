@@ -1,0 +1,20 @@
+{
+ "part": "2026-11-16",
+ "version": 2,
+ "rows": 22431,
+ "first": 1794800700.0,
+ "last": 1794823199.0,
+ "packets": 3326094,
+ "disorder": 0,
+ "tape_end_marker": true,
+ "tape_torn": false,
+ "expiry": "2026-11-17",
+ "expiry2": "2026-11-23",
+ "strikes": 29,
+ "strikes2": 13,
+ "stocks": 14,
+ "stock_futures": 14,
+ "tape_sha256": "08d3bc322301441df682c689a06c6e8c09318b4a4e4d24de8e92c1a5bd6fab59",
+ "tape_bytes": 243108210,
+ "npz_sha256": "efe9679af7df531961ae7ff1797d62d7064864df66bd6773669ddd9b3e8899f8"
+}

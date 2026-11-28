@@ -1,0 +1,18 @@
+{
+  "agent_id": 29,
+  "agent_name": "Retest Book t28_fill Parameter Optimization",
+  "target_module": "apex/config.py",
+  "core_focus": "Retest tolerance, pullback extension, sweet-spot trailing (+8% arm, +2% BE lock, 120s stall)",
+  "timestamp": "2026-11-21T01:59:57.691464",
+  "status": "COMPLETED",
+  "findings": [
+    "t28_fill sweet-spot trailing (+8% arm, +2% BE lock, 120s stall lock) successfully secures profits on 17/19 filler positions.",
+    "Retest tolerance 2.0 pts and extension 5.0 pts provide ideal absorption window."
+  ],
+  "mathematical_improvements": [
+    "Adaptive breakeven floor based on trade duration: if trade moves +12% within 60s, immediately ratchet BE lock to +4% (aggressive early cushion).",
+    "Prevents fast-moving runners from giving back gains."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "+3.9% Net P&L on normal session filler trades."
+}

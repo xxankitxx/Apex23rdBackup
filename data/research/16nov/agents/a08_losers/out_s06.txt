@@ -1,0 +1,106 @@
+availability of w_iv_vs_med on the pool books' trades: 476 of 476
+            n  has_item  n_gt3.5  gt3.5_winners  gt3.5_sum  gt3.5_days
+book                                                                  
+c20_9s   90.0      90.0     12.0            4.0       50.0         4.0
+c20_9t  108.0     108.0     14.0            6.0       38.5         4.0
+c20_9v   95.0      95.0     12.0            4.0       50.0         4.0
+c20_9x   95.0      95.0     12.0            4.0       50.0         4.0
+c20_9y   88.0      88.0      6.0            4.0      150.5         3.0
+
+c20_9x trades with iv_vs_med > 3.5 (c20_9x has none of c20_9y's vetoes):
+       day  expiry_day  time_in rr  entry  ret_pct             reason  w_iv_vs_med  w_mins_open  w_dte
+2026-10-19        True 09:25:34 PE 107.80    48.84 COUNCIL PREM_TRAIL        21.28        10.55      0
+2026-10-19        True 09:28:51 PE 131.75   -18.60  COUNCIL FWD_TRAIL        25.61        13.83      0
+2026-10-19        True 09:35:16 CE 149.25     8.91  COUNCIL FWD_TRAIL         5.82        20.25      0
+2026-10-19        True 13:44:35 PE  69.95   -14.01         COUNCIL SL         4.20       269.55      0
+2026-10-19        True 14:33:20 CE  41.60   -16.11         COUNCIL SL         4.91       318.32      0
+2026-10-27        True 14:36:18 CE  40.60    79.68 COUNCIL PREM_TRAIL         4.01       321.28      0
+2026-11-03        True 13:54:06 PE  63.30   -13.90         COUNCIL SL         3.77       279.08      0
+2026-11-03        True 14:18:35 PE  48.25   -20.21         COUNCIL SL         7.43       303.57      0
+2026-11-03        True 14:24:49 PE  47.35   -15.10         COUNCIL SL         7.53       309.80      0
+2026-11-09        True 11:44:20 PE 113.30   -14.30         COUNCIL SL         3.73       149.32      0
+2026-11-09        True 13:11:29 PE 103.95    41.41   COUNCIL GIVEBACK         4.70       236.47      0
+2026-11-09        True 14:30:40 PE  78.70   -16.64         COUNCIL SL        10.11       315.65      0
+
+c20_9y's OWN trades with iv_vs_med > 3.5 (its ATM-IV veto let these through; the photograph item is the option's own IV):
+       day  expiry_day  time_in rr  entry  ret_pct             reason  w_iv_vs_med  w_mins_open
+2026-10-19        True 09:25:34 PE 107.80    48.84 COUNCIL PREM_TRAIL        21.28        10.55
+2026-10-19        True 09:35:16 CE 149.25     8.91  COUNCIL FWD_TRAIL         5.82        20.25
+2026-10-19        True 13:44:35 PE  69.95   -14.01         COUNCIL SL         4.20       269.55
+2026-10-27        True 14:36:18 CE  40.60    79.68 COUNCIL PREM_TRAIL         4.01       321.28
+2026-11-09        True 11:44:20 PE 113.30   -14.30         COUNCIL SL         3.73       149.32
+2026-11-09        True 13:11:29 PE 103.95    41.41   COUNCIL GIVEBACK         4.70       236.47
+
+--- veto_test on c20_9x's own trades, thresholds 2.5 .. 6 (the line 3.5 is c20_9y's, not fitted here) ---
+iv_vs_med > 2.5: veto on ['c20_9x']: blocks 20 of 95 trades (11 losers, 9 winners, sum +81.4 %, on 4 days); kept win rate 0.52 (all 0.505), kept mean 6.93 (all 6.33); shuffle p 0.518
+iv_vs_med > 3.0: veto on ['c20_9x']: blocks 16 of 95 trades (10 losers, 6 winners, sum +61.6 %, on 4 days); kept win rate 0.532 (all 0.505), kept mean 6.83 (all 6.33); shuffle p 0.537
+iv_vs_med > 3.5: veto on ['c20_9x']: blocks 12 of 95 trades (8 losers, 4 winners, sum +50.0 %, on 4 days); kept win rate 0.53 (all 0.505), kept mean 6.64 (all 6.33); shuffle p 0.582
+iv_vs_med > 4.0: veto on ['c20_9x']: blocks 10 of 95 trades (6 losers, 4 winners, sum +78.2 %, on 4 days); kept win rate 0.518 (all 0.505), kept mean 6.16 (all 6.33); shuffle p 0.750
+iv_vs_med > 5.0: veto on ['c20_9x']: blocks 6 of 95 trades (4 losers, 2 winners, sum -12.8 %, on 3 days); kept win rate 0.517 (all 0.505), kept mean 6.9 (all 6.33); shuffle p 0.327
+iv_vs_med > 6.0: veto on ['c20_9x']: blocks 5 of 95 trades (4 losers, 1 winners, sum -21.7 %, on 3 days); kept win rate 0.522 (all 0.505), kept mean 6.92 (all 6.33); shuffle p 0.285
+
+--- the same on the four siblings together (their trades overlap heavily: not independent) ---
+veto on ['c20_9s', 'c20_9v', 'c20_9x', 'c20_9t']: blocks 50 of 388 trades (32 losers, 18 winners, sum +188.4 %, on 4 days); kept win rate 0.583 (all 0.554), kept mean 5.95 (all 5.67); shuffle p 0.674
+
+--- on every pool book incl. c20_9y ---
+veto on ['c20_9y', 'c20_9s', 'c20_9v', 'c20_9x', 'c20_9t']: blocks 56 of 476 trades (34 losers, 22 winners, sum +338.9 %, on 4 days); kept win rate 0.571 (all 0.55), kept mean 6.05 (all 6.05); shuffle p 0.868
+
+--- expiry days only / normal days only, c20_9x ---
+veto on ['c20_9x']: blocks 12 of 95 trades (8 losers, 4 winners, sum +50.0 %, on 4 days); kept win rate 0.53 (all 0.505), kept mean 6.64 (all 6.33); shuffle p 0.582
+veto on ['c20_9x']: blocks 0 of 95 trades (0 losers, 0 winners, sum +0.0 %, on 0 days); kept win rate 0.505 (all 0.505), kept mean 6.33 (all 6.33); shuffle p 1.000
+
+=== ACCOUNT: the live pool with the IV-rich line on every pool book ===
+
+-- refuse when iv_vs_med > 2.5 (any pool book; a missing item is let through) --
+sum +626.9 %  (without best day +366.0)  days up 8/13  worst -26.7  trades 84  winners 45  losers 39  win rate 54%  expiry +252.1 normal +374.8
+  10-19 +30  10-21 +48  10-26 +261  10-27 +178  10-29 +25  11-03 -13  11-04 -27  11-06 +100  11-09 +56  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 71, 'c20_9t': 9, 'c20_9s': 3, 'c20_9v': 1}
+new - old: sum -308.6, mean -23.74 a day, better on 3, worse on 1, same on 9; sign-flip p 1.000
+  10-19 +9  10-21 +0  10-26 +0  10-27 -354  10-29 +0  11-03 +24  11-04 +0  11-06 +0  11-09 +13  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+
+-- refuse when iv_vs_med > 3.5 (any pool book; a missing item is let through) --
+sum +719.6 %  (without best day +458.7)  days up 8/13  worst -26.7  trades 91  winners 50  losers 41  win rate 55%  expiry +344.8 normal +374.8
+  10-19 +30  10-21 +48  10-26 +261  10-27 +252  10-29 +25  11-03 -2  11-04 -27  11-06 +100  11-09 +64  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 79, 'c20_9t': 8, 'c20_9s': 3, 'c20_9v': 1}
+new - old: sum -215.9, mean -16.61 a day, better on 3, worse on 1, same on 9; sign-flip p 1.000
+  10-19 +9  10-21 +0  10-26 +0  10-27 -280  10-29 +0  11-03 +34  11-04 +0  11-06 +0  11-09 +21  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+
+-- refuse when iv_vs_med > 5.0 (any pool book; a missing item is let through) --
+sum +951.2 %  (without best day +419.2)  days up 7/13  worst -26.7  trades 97  winners 51  losers 46  win rate 53%  expiry +576.4 normal +374.8
+  10-19 -11  10-21 +48  10-26 +261  10-27 +532  10-29 +25  11-03 -16  11-04 -27  11-06 +100  11-09 +71  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 83, 'c20_9t': 8, 'c20_9s': 5, 'c20_9v': 1}
+new - old: sum +15.7, mean +1.21 a day, better on 2, worse on 1, same on 10; sign-flip p 1.000
+  10-19 -33  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 +21  11-04 +0  11-06 +0  11-09 +28  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+
+-- refuse when iv_vs_med > 3.5, siblings only (c20_9y keeps its own ATM-IV veto, nothing more) --
+sum +1054.3 %  (without best day +522.2)  days up 8/13  worst -26.7  trades 96  winners 53  losers 43  win rate 55%  expiry +679.5 normal +374.8
+  10-19 +78  10-21 +48  10-26 +261  10-27 +532  10-29 +25  11-03 -2  11-04 -27  11-06 +100  11-09 +71  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 85, 'c20_9t': 7, 'c20_9s': 3, 'c20_9v': 1}
+new - old: sum +118.7, mean +9.13 a day, better on 3, worse on 0, same on 10; sign-flip p 0.253
+  10-19 +57  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 +34  11-04 +0  11-06 +0  11-09 +28  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+  refused triggers: 25
+    ('2026-10-19', 'c20_9s', 'iv_vs_med 25.61 > 3.5')
+    ('2026-10-19', 'c20_9v', 'iv_vs_med 25.61 > 3.5')
+    ('2026-10-19', 'c20_9x', 'iv_vs_med 25.61 > 3.5')
+    ('2026-10-19', 'c20_9t', 'iv_vs_med 25.61 > 3.5')
+    ('2026-10-19', 'c20_9s', 'iv_vs_med 4.91 > 3.5')
+    ('2026-10-19', 'c20_9v', 'iv_vs_med 4.91 > 3.5')
+    ('2026-10-19', 'c20_9x', 'iv_vs_med 4.91 > 3.5')
+    ('2026-10-19', 'c20_9t', 'iv_vs_med 4.91 > 3.5')
+    ('2026-11-03', 'c20_9s', 'iv_vs_med 3.77 > 3.5')
+    ('2026-11-03', 'c20_9v', 'iv_vs_med 3.77 > 3.5')
+    ('2026-11-03', 'c20_9x', 'iv_vs_med 3.77 > 3.5')
+    ('2026-11-03', 'c20_9t', 'iv_vs_med 3.77 > 3.5')
+    ('2026-11-03', 'c20_9s', 'iv_vs_med 7.43 > 3.5')
+    ('2026-11-03', 'c20_9v', 'iv_vs_med 7.43 > 3.5')
+    ('2026-11-03', 'c20_9x', 'iv_vs_med 7.43 > 3.5')
+    ('2026-11-03', 'c20_9t', 'iv_vs_med 7.43 > 3.5')
+    ('2026-11-03', 'c20_9s', 'iv_vs_med 7.53 > 3.5')
+    ('2026-11-03', 'c20_9v', 'iv_vs_med 7.53 > 3.5')
+    ('2026-11-03', 'c20_9x', 'iv_vs_med 7.53 > 3.5')
+    ('2026-11-03', 'c20_9t', 'iv_vs_med 7.53 > 3.5')
+    ('2026-11-03', 'c20_9t', 'iv_vs_med 6.38 > 3.5')
+    ('2026-11-09', 'c20_9s', 'iv_vs_med 10.11 > 3.5')
+    ('2026-11-09', 'c20_9v', 'iv_vs_med 10.11 > 3.5')
+    ('2026-11-09', 'c20_9x', 'iv_vs_med 10.11 > 3.5')
+    ('2026-11-09', 'c20_9t', 'iv_vs_med 10.11 > 3.5')

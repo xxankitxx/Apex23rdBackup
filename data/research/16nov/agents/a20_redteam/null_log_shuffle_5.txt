@@ -1,0 +1,4 @@
+0 14.7 {'q99': 112.29, 'max': 266.519, 'n_pre': 268, 'n_bar': 135, 'n_bar_items': 31, 'max_bar': 266.519, 'min_p_top40': 0.001}
+10 68.0 {'q99': 186.29, 'max': 312.05, 'n_pre': 202, 'n_bar': 99, 'n_bar_items': 35, 'max_bar': 280.781, 'min_p_top40': 0.0}
+20 120.3 {'q99': 83.694, 'max': 228.859, 'n_pre': 154, 'n_bar': 52, 'n_bar_items': 23, 'max_bar': 228.859, 'min_p_top40': 0.0}
+done shuffle 5 30 re-deals in 173.8 s

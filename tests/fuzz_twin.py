@@ -83,8 +83,8 @@ def engine_for(mode):
     return cond
 
 
-DAY = "2026-11-17"
-BASE = datetime(2026, 11, 17, 10, 30, 0, tzinfo=config.IST).timestamp()
+DAY = os.environ.get("APEX_FUZZ_DAY", "2026-11-17")
+BASE = datetime.fromisoformat(DAY + "T10:30:00").replace(tzinfo=config.IST).timestamp()
 STALE = config.EXIT_QUOTE_STALE_S
 KEYS = [f"NIFTY|OPT|{DAY}|25000|CE", f"NIFTY|OPT|{DAY}|25000|PE", f"NIFTY|OPT|{DAY}|25100|CE", f"NIFTY|OPT|{DAY}|24900|PE"]
 

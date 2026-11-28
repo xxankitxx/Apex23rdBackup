@@ -1,0 +1,273 @@
+{
+  "doc104_hash_checks": [
+    {
+      "file": "apex/engine/conductor.py",
+      "claimed": "9b45e90b26de9ed13bb5868cb5d9a1f436abf913013dcc89079e03a96f3a96c1",
+      "actual": "62c53e6f5abd142d8bbbe8c065ef417b5ac97da916e4618f6d78137496f25b7d",
+      "match": false
+    },
+    {
+      "file": "apex/engine/trade_conviction.py",
+      "claimed": "218254d0825cc7b95bcb141c94c32e068904e91987c0dc9e969d76ba5bf9354c",
+      "actual": "6d68d84ab2591c592eafa44159dfcad3126f3685287736da56cad99605eb094c",
+      "match": false
+    },
+    {
+      "file": "apex/engine/council/adv_expand.py",
+      "claimed": "6d3a4d7e9ca5082497cfc7bfa141e8b43b108ce065398535112708033279aa4f",
+      "actual": "82fc93627b6c78ecb487c46b3752edfc103e44517d4eb9622d45ce5e8ee9c488",
+      "match": false
+    },
+    {
+      "file": "apex/engine/voice.py",
+      "claimed": "95db324ebdce955e9c94ee2512bcc290107dcc28c13654a735c45b97b170aa24",
+      "actual": "95db324ebdce955e9c94ee2512bcc290107dcc28c13654a735c45b97b170aa24",
+      "match": true
+    },
+    {
+      "file": "apex/static/app.js",
+      "claimed": "b8799e94a7f570e1d49c89de4846a49f7e029021d4a433e067fb5f0d3ace437a",
+      "actual": "8eb4091941e422007d10e7b32bc3521290de2a34b8b401b805d345369a7ab47f",
+      "match": false
+    },
+    {
+      "file": "research/audits/simulate_adv_expand_pillar1.py",
+      "claimed": "573e75b04e6b8320eb5d05cad20c50f1aa6bbdd590ac409b0faed5667b08917b",
+      "actual": "3f135ac4bc7c0e15c9e7271573c952f12da89cc78e6f717120598bed730b0a8d",
+      "match": false
+    },
+    {
+      "file": "research/audits/verify_master_zero_loss.py",
+      "claimed": "6cc2cb5500a5d6bc74d2f28d414e0bb78a7c83532f2381cd5a00bb2b745ff5a2",
+      "actual": "00a36b8523c4a4f5ec329e42ae9b4cd6169fca5dc34bc514752f77eda9e7d351",
+      "match": false
+    },
+    {
+      "file": "research/audits/doc98_verify.py",
+      "claimed": "ee14ce9626409ae8135213a2ba224157fe50f51b9e784ebb25bff09e47d84ee2",
+      "actual": "ee14ce9626409ae8135213a2ba224157fe50f51b9e784ebb25bff09e47d84ee2",
+      "match": true
+    }
+  ],
+  "pillar1_recorded_ledger": {
+    "pnl": 35353.49999999997,
+    "trades": 19,
+    "wins": 7,
+    "losses": 12,
+    "refused": 8,
+    "refused_recorded_pnl": -96200.0
+  },
+  "oracle_summary": {
+    "pnl": 2126510.75,
+    "trades": 392,
+    "wins": 235,
+    "losses": 157,
+    "days": 26
+  },
+  "loops": {
+    "loop1": {
+      "pnl": 307014.5,
+      "green": 9,
+      "red": 15,
+      "flat": 2
+    },
+    "loop2": {
+      "pnl": 287686.75000000023,
+      "green": 9,
+      "red": 15,
+      "flat": 2
+    },
+    "loop3": {
+      "pnl": 355140.5000000001,
+      "green": 10,
+      "red": 14,
+      "flat": 2
+    }
+  },
+  "main_loss_gates": {
+    "dd": null,
+    "pause": null,
+    "peak": null
+  },
+  "vwap_gate_cases": {
+    "CE_-3": "regime: quant veto (extreme adverse vwap dispersion: vwap_z -3.00 < -2.0 for CE)",
+    "CE_3": null,
+    "PE_-3": "regime: quant veto (extreme adverse vwap dispersion: vwap_z -3.00 < -2.0 for PE)",
+    "PE_3": null
+  },
+  "weather_fallback": "regime: quant veto (extreme adverse vwap dispersion: vwap_z -3.00 < -2.0 for CE)",
+  "direction_transform": {
+    "raw_minus3_CE": -3.0,
+    "raw_minus3_PE": 3.0,
+    "raw_plus3_CE": 3.0,
+    "raw_plus3_PE": -3.0
+  },
+  "normal_expansion_voice_lead": "adv_expand",
+  "PE_flow": {
+    "-0.8": {
+      "score": 77.6,
+      "p_10": 93.0,
+      "p_20": 80.1,
+      "p_30": 49.8
+    },
+    "0.8": {
+      "score": 49.1,
+      "p_10": 50.8,
+      "p_20": 23.7,
+      "p_30": 7.1
+    }
+  },
+  "rounded_probability_order": {
+    "score": 95.0,
+    "p_10": 100.0,
+    "p_20": 100.0,
+    "p_30": 100.0
+  },
+  "holding_plan": "1. INITIAL RISK: Premium hard stop at -10.0% (\u20b990.00).\n2. BREAKEVEN PROTECTION: At +9.0% gain (\u20b9109.00), floor locks +2.0% (\u20b9102.00) (+15.0% on expiry).\n3. RUNNER RETENTION: At +20.0% gain (\u20b9120.00), retains 55% of peak gains (forward trail 35 pts).\n4. Target Strategy: HOLD FOR RUNNER (+20% to +30%). Expected peak: ~40.0%. Horizon: 10 to 25 minutes (Patience for expansion).",
+  "extreme_delta": "no error",
+  "runner_timeout": {
+    "normal": {
+      "held_s": 5401,
+      "peak_return": 0.3,
+      "current_return": 0.17999999999999994,
+      "result": null
+    },
+    "expiry": {
+      "held_s": 1201,
+      "peak_return": 0.3,
+      "current_return": 0.15999999999999992,
+      "result": null
+    }
+  },
+  "parameters": {
+    "P": {
+      "W_COIL": 900,
+      "W_FAST": 300,
+      "RNG15_MAX": 48.0,
+      "COIL_RATIO_MAX": 0.65,
+      "BN_MIN": 0.0008,
+      "HW_MIN_BPS": 6.0,
+      "HW_ALIGN_MIN": 0.6,
+      "SKEW_MIN": 0.03,
+      "AEI_THRESH": 70.0,
+      "REARM": 600,
+      "COOL": 60,
+      "STALE": 5,
+      "T0": 300,
+      "CHOP_VETO_T0": 3300,
+      "CHOP_VETO_T1": 6000,
+      "T1": 20700,
+      "T1X": 18000,
+      "DMIN": 0.48
+    },
+    "NORM": {
+      "sl": 0.15,
+      "be": 0.09,
+      "gb": 0.2,
+      "keep": 0.55,
+      "trail": 35.0,
+      "hold": 5400,
+      "dt": 0.52
+    },
+    "EXP": {
+      "sl": 0.15,
+      "be": 0.15,
+      "gb": 0.25,
+      "keep": 0.5,
+      "trail": 25.0,
+      "hold": 1200,
+      "dt": 0.6
+    }
+  },
+  "early_expansion_trade": {
+    "time_in": "09:20:07",
+    "time_out": "09:26:08",
+    "why": "COUNCIL AEI 70 (Stage 3 Ignition, coil+bnf+hw+break)",
+    "entry": 126.8,
+    "exit": 202.65,
+    "pnl_rs": 59163.0,
+    "reason": "COUNCIL FWD_TRAIL",
+    "vwap_z": 2.88
+  },
+  "retained_below_current_AEI": [
+    {
+      "time_in": "09:37:11",
+      "why": "COUNCIL AEI 68 (Stage 3 Ignition, coil+bnf+hw+break)",
+      "pnl_rs": 19376.5
+    },
+    {
+      "time_in": "09:47:47",
+      "why": "COUNCIL AEI 68 (Stage 3 Ignition, coil+bnf+hw+break)",
+      "pnl_rs": -18252.0
+    },
+    {
+      "time_in": "10:20:51",
+      "why": "COUNCIL AEI 68 (Stage 3 Ignition, coil+bnf+hw+break)",
+      "pnl_rs": -8008.0
+    },
+    {
+      "time_in": "10:35:50",
+      "why": "COUNCIL AEI 68 (Stage 3 Ignition, coil+bnf+hw+break)",
+      "pnl_rs": -4290.0
+    },
+    {
+      "time_in": "11:03:06",
+      "why": "COUNCIL AEI 68 (Stage 3 Ignition, coil+bnf+hw+break)",
+      "pnl_rs": -9191.0
+    },
+    {
+      "time_in": "11:20:56",
+      "why": "COUNCIL AEI 68 (Stage 3 Ignition, coil+bnf+hw+break)",
+      "pnl_rs": -7215.0
+    },
+    {
+      "time_in": "11:24:54",
+      "why": "COUNCIL AEI 68 (Stage 3 Ignition, coil+bnf+hw+break)",
+      "pnl_rs": -5752.5
+    },
+    {
+      "time_in": "12:00:06",
+      "why": "COUNCIL AEI 68 (Stage 3 Ignition, coil+bnf+hw+break)",
+      "pnl_rs": -12928.5
+    },
+    {
+      "time_in": "12:52:31",
+      "why": "COUNCIL AEI 67 (Stage 3 Ignition, coil+bnf+hw+break)",
+      "pnl_rs": -91.0
+    }
+  ],
+  "morning_rule_blocks": [
+    {
+      "t": 1795405806.0464656,
+      "time": "09:20:06",
+      "event": "rule_block",
+      "book": "adv_expand",
+      "rule": null,
+      "key": "NIFTY|OPT|2026-11-23|25900|PE",
+      "why": "regime: expiry session trades c20 pool only"
+    },
+    {
+      "t": 1795405806.0464656,
+      "time": "09:20:06",
+      "event": "flat",
+      "why": "flat: trigger blocked by its rule"
+    },
+    {
+      "t": 1795405806.5396085,
+      "time": "09:20:06",
+      "event": "flat",
+      "why": "flat: no eligible trigger"
+    }
+  ],
+  "early_PE_research_filter_rejects": true,
+  "source_hashes": {
+    "apex/engine/conductor.py": "62c53e6f5abd142d8bbbe8c065ef417b5ac97da916e4618f6d78137496f25b7d",
+    "apex/engine/council/adv_expand.py": "82fc93627b6c78ecb487c46b3752edfc103e44517d4eb9622d45ce5e8ee9c488",
+    "apex/engine/trade_conviction.py": "6d68d84ab2591c592eafa44159dfcad3126f3685287736da56cad99605eb094c",
+    "apex/engine/voice.py": "95db324ebdce955e9c94ee2512bcc290107dcc28c13654a735c45b97b170aa24",
+    "apex/static/app.js": "8eb4091941e422007d10e7b32bc3521290de2a34b8b401b805d345369a7ab47f",
+    "apex/engine/weather4.py": "627f31be596624f6d489f867e4314706377d8fb9ff528d68fd5773c0ce5c9d4f",
+    "research/audits/verify_master_zero_loss.py": "00a36b8523c4a4f5ec329e42ae9b4cd6169fca5dc34bc514752f77eda9e7d351",
+    "research/audits/simulate_adv_expand_pillar1.py": "3f135ac4bc7c0e15c9e7271573c952f12da89cc78e6f717120598bed730b0a8d"
+  }
+}

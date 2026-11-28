@@ -1,0 +1,91 @@
+A. NORMAL days, real c20_9x class per second, 2025-11-14..2026-10-16: 393 trades, 135 sessions, win 38 %, mean +0.65
+ A1. a floor pivot ahead (true levels)
+  pivot ahead < 0.5 x the +10 % move             blocks   44 of  393 on  36 days | blocked: win  27 % mean  -3.46 sum    -152 | kept: win  40 % mean  +1.17 | days with both: kept better 20/29 | shuffle p 0.077
+  pivot ahead < 0.75 x the +10 % move            blocks   68 of  393 on  52 days | blocked: win  24 % mean  -3.11 sum    -212 | kept: win  41 % mean  +1.44 | days with both: kept better 30/39 | shuffle p 0.007
+  pivot ahead < 1.0 x the +10 % move             blocks   95 of  393 on  66 days | blocked: win  29 % mean  -1.04 sum     -99 | kept: win  41 % mean  +1.19 | days with both: kept better 33/48 | shuffle p 0.027
+  pivot ahead < 1.25 x the +10 % move            blocks  112 of  393 on  73 days | blocked: win  30 % mean  -0.56 sum     -62 | kept: win  41 % mean  +1.13 | days with both: kept better 37/52 | shuffle p 0.030
+  pivot ahead < 1.5 x the +10 % move             blocks  140 of  393 on  87 days | blocked: win  31 % mean  -0.16 sum     -23 | kept: win  42 % mean  +1.10 | days with both: kept better 42/61 | shuffle p 0.038
+  pivot ahead < 2.0 x the +10 % move             blocks  175 of  393 on  96 days | blocked: win  33 % mean  +0.26 sum     +45 | kept: win  42 % mean  +0.97 | days with both: kept better 38/56 | shuffle p 0.101
+  pivot ahead < 15 pts                           blocks   37 of  393 on  31 days | blocked: win  30 % mean  -1.38 sum     -51 | kept: win  39 % mean  +0.86 | days with both: kept better 15/24 | shuffle p 0.189
+  pivot ahead < 20 pts                           blocks   51 of  393 on  43 days | blocked: win  29 % mean  -0.79 sum     -40 | kept: win  39 % mean  +0.87 | days with both: kept better 22/34 | shuffle p 0.247
+  pivot ahead < 30 pts                           blocks   80 of  393 on  60 days | blocked: win  34 % mean  -0.11 sum      -9 | kept: win  39 % mean  +0.85 | days with both: kept better 28/41 | shuffle p 0.077
+  pivot ahead < 40 pts                           blocks  106 of  393 on  77 days | blocked: win  31 % mean  -0.65 sum     -69 | kept: win  41 % mean  +1.13 | days with both: kept better 36/52 | shuffle p 0.030
+  pivot ahead < 50 pts                           blocks  131 of  393 on  85 days | blocked: win  32 % mean  -0.48 sum     -63 | kept: win  41 % mean  +1.22 | days with both: kept better 38/55 | shuffle p 0.014
+  pivot ahead < 60 pts                           blocks  160 of  393 on  96 days | blocked: win  31 % mean  -0.88 sum    -141 | kept: win  43 % mean  +1.71 | days with both: kept better 39/57 | shuffle p 0.005
+ A2. PLACEBO: the same five levels moved by a fixed number of points (no market meaning)
+ shift_pts  n_blocked  blocked_mean  kept_mean  p_shuffle
+      -137         64         -1.76       1.12      0.251
+      -113         70          0.40       0.71      0.312
+       -89         73          1.14       0.54      0.436
+       -71         87         -1.14       1.16      0.683
+       -53         69          0.38       0.71      0.924
+       -37         73          0.20       0.76      0.290
+        37         77         -0.43       0.92      0.517
+        53         70         -0.17       0.83      0.372
+        71         59          0.42       0.69      0.411
+        89         67          0.65       0.65      0.234
+       113         59         -0.65       0.88      0.223
+       137         44          1.92       0.49      0.889
+ A3. the premium on its own (need10 = 0.10 x premium / 0.55): is a dear option the real driver?
+  need10 > 35.6 pts (q50)                        blocks  196 of  393 on  64 days | blocked: win  36 % mean  -0.32 sum     -63 | kept: win  41 % mean  +1.62 | days with both: kept better 5/9 | shuffle p 0.318
+  need10 > 40.6 pts (q67)                        blocks  130 of  393 on  44 days | blocked: win  37 % mean  -0.22 sum     -29 | kept: win  39 % mean  +1.09 | days with both: kept better 7/12 | shuffle p 0.332
+  need10 > 43.2 pts (q75)                        blocks   98 of  393 on  31 days | blocked: win  36 % mean  +0.15 sum     +14 | kept: win  39 % mean  +0.82 | days with both: kept better 3/7 | shuffle p 0.520
+  inside need10 halves: pivot ahead < 0.75 x
+  cheap half: pivot ahead < 0.75 x               blocks   23 of  197 on  20 days | blocked: win  17 % mean  -2.78 sum     -64 | kept: win  44 % mean  +2.21 | days with both: kept better 12/16 | shuffle p 0.093
+  dear half: pivot ahead < 0.75 x                blocks   45 of  196 on  32 days | blocked: win  27 % mean  -3.28 sum    -148 | kept: win  38 % mean  +0.56 | days with both: kept better 16/22 | shuffle p 0.016
+ A4. halves of the year
+  Nov25-Apr26: pivot ahead < 0.75 x              blocks   39 of  223 on  27 days | blocked: win  28 % mean  -1.49 sum     -58 | kept: win  39 % mean  +1.33 | days with both: kept better 17/22 | shuffle p 0.078
+  Nov25-Apr26: pivot ahead < 1.0 x               blocks   53 of  223 on  34 days | blocked: win  34 % mean  -0.62 sum     -33 | kept: win  38 % mean  +1.29 | days with both: kept better 19/26 | shuffle p 0.044
+  Nov25-Apr26: pivot ahead < 40 pts              blocks   58 of  223 on  40 days | blocked: win  38 % mean  +0.86 sum     +50 | kept: win  37 % mean  +0.83 | days with both: kept better 20/28 | shuffle p 0.113
+  Nov25-Apr26: day extreme ahead < 1.0 x         blocks   77 of  223 on  40 days | blocked: win  36 % mean  -0.96 sum     -74 | kept: win  38 % mean  +1.78 | days with both: kept better 15/30 | shuffle p 0.115
+  May26-Oct26: pivot ahead < 0.75 x              blocks   29 of  170 on  25 days | blocked: win  17 % mean  -5.29 sum    -153 | kept: win  44 % mean  +1.59 | days with both: kept better 13/17 | shuffle p 0.025
+  May26-Oct26: pivot ahead < 1.0 x               blocks   42 of  170 on  32 days | blocked: win  24 % mean  -1.58 sum     -66 | kept: win  45 % mean  +1.07 | days with both: kept better 14/22 | shuffle p 0.162
+  May26-Oct26: pivot ahead < 40 pts              blocks   48 of  170 on  37 days | blocked: win  23 % mean  -2.48 sum    -119 | kept: win  46 % mean  +1.55 | days with both: kept better 16/24 | shuffle p 0.077
+  May26-Oct26: day extreme ahead < 1.0 x         blocks   66 of  170 on  40 days | blocked: win  32 % mean  -2.99 sum    -197 | kept: win  44 % mean  +2.57 | days with both: kept better 20/28 | shuffle p 0.063
+ A5. the day's extreme ahead, and the two together
+  day extreme ahead < 0.5 x                      blocks   33 of  393 on  29 days | blocked: win  39 % mean  -2.10 sum     -69 | kept: win  38 % mean  +0.91 | days with both: kept better 11/25 | shuffle p 0.407
+  day extreme ahead < 0.75 x                     blocks   95 of  393 on  62 days | blocked: win  34 % mean  -1.91 sum    -182 | kept: win  40 % mean  +1.47 | days with both: kept better 29/51 | shuffle p 0.092
+  day extreme ahead < 1.0 x                      blocks  143 of  393 on  80 days | blocked: win  34 % mean  -1.89 sum    -271 | kept: win  40 % mean  +2.11 | days with both: kept better 35/58 | shuffle p 0.026
+  nearer of the two < 0.5 x                      blocks   72 of  393 on  56 days | blocked: win  32 % mean  -2.86 sum    -206 | kept: win  40 % mean  +1.44 | days with both: kept better 26/46 | shuffle p 0.108
+  nearer of the two < 0.75 x                     blocks  145 of  393 on  83 days | blocked: win  30 % mean  -2.28 sum    -330 | kept: win  43 % mean  +2.37 | days with both: kept better 41/61 | shuffle p 0.001
+  nearer of the two < 1.0 x                      blocks  198 of  393 on  99 days | blocked: win  33 % mean  -1.18 sum    -234 | kept: win  43 % mean  +2.52 | days with both: kept better 38/61 | shuffle p 0.005
+  pivot < 0.75 x AND extreme >= 1 x              blocks   36 of  393 on  32 days | blocked: win  22 % mean  -2.20 sum     -79 | kept: win  40 % mean  +0.94 | days with both: kept better 23/30 | shuffle p 0.030
+  extreme < 1 x AND pivot >= 0.75 x              blocks  111 of  393 on  66 days | blocked: win  37 % mean  -1.25 sum    -138 | kept: win  39 % mean  +1.40 | days with both: kept better 31/55 | shuffle p 0.082
+ A6. all-in day result, own trades compounded, with and without the pivot veto (0.75 x), against random removal
+  normal, pivot ahead < 0.75 x: sum of day results +249 -> +450; days better 41, worse 11; random removal of the same number per day gives +313 on average; share of random removals as good: 0.016
+  normal, pivot ahead < 40 pts: sum of day results +249 -> +271; days better 53, worse 24; random removal of the same number per day gives +116 on average; share of random removals as good: 0.058
+  normal, day extreme ahead < 1.0 x: sum of day results +249 -> +515; days better 53, worse 27; random removal of the same number per day gives +359 on average; share of random removals as good: 0.030
+
+B. NORMAL days, the pattern on 1-minute bars, model option, 2022-12-06..2026-10-16: 1586 trades, 559 sessions, win 33 %, mean -0.12
+  pivot ahead < 0.5 x the +10 % move             blocks  169 of 1586 on 133 days | blocked: win  36 % mean  -0.64 sum    -109 | kept: win  32 % mean  -0.05 | days with both: kept better 54/111 | shuffle p 0.361
+  pivot ahead < 0.75 x the +10 % move            blocks  265 of 1586 on 190 days | blocked: win  37 % mean  +0.76 sum    +203 | kept: win  32 % mean  -0.29 | days with both: kept better 74/147 | shuffle p 0.858
+  pivot ahead < 1.0 x the +10 % move             blocks  345 of 1586 on 235 days | blocked: win  35 % mean  +0.40 sum    +137 | kept: win  32 % mean  -0.26 | days with both: kept better 85/174 | shuffle p 0.875
+  pivot ahead < 1.25 x the +10 % move            blocks  430 of 1586 on 272 days | blocked: win  33 % mean  +0.01 sum      +5 | kept: win  33 % mean  -0.17 | days with both: kept better 96/190 | shuffle p 0.700
+  pivot ahead < 20 pts                           blocks  225 of 1586 on 182 days | blocked: win  36 % mean  +0.89 sum    +200 | kept: win  32 % mean  -0.28 | days with both: kept better 70/143 | shuffle p 0.844
+  pivot ahead < 30 pts                           blocks  377 of 1586 on 269 days | blocked: win  34 % mean  +0.13 sum     +48 | kept: win  32 % mean  -0.19 | days with both: kept better 93/187 | shuffle p 0.771
+  pivot ahead < 40 pts                           blocks  507 of 1586 on 328 days | blocked: win  34 % mean  +0.14 sum     +72 | kept: win  32 % mean  -0.24 | days with both: kept better 105/215 | shuffle p 0.762
+  day extreme ahead < 0.5 x                      blocks   95 of 1586 on  82 days | blocked: win  31 % mean  -1.64 sum    -156 | kept: win  33 % mean  -0.02 | days with both: kept better 32/66 | shuffle p 0.621
+  day extreme ahead < 0.75 x                     blocks  241 of 1586 on 184 days | blocked: win  28 % mean  -2.30 sum    -554 | kept: win  34 % mean  +0.27 | days with both: kept better 79/139 | shuffle p 0.028
+  day extreme ahead < 1.0 x                      blocks  410 of 1586 on 290 days | blocked: win  31 % mean  -2.01 sum    -825 | kept: win  34 % mean  +0.54 | days with both: kept better 125/216 | shuffle p 0.012
+  only the three years BEFORE the per-second year (to 13 Nov 2025):
+  pivot ahead < 0.75 x                           blocks  184 of 1132 on 139 days | blocked: win  41 % mean  +1.37 sum    +251 | kept: win  33 % mean  +0.04 | days with both: kept better 50/106 | shuffle p 0.796
+  pivot ahead < 1.0 x                            blocks  241 of 1132 on 171 days | blocked: win  40 % mean  +1.34 sum    +324 | kept: win  33 % mean  -0.04 | days with both: kept better 53/122 | shuffle p 0.924
+  pivot ahead < 40 pts                           blocks  380 of 1132 on 253 days | blocked: win  36 % mean  +0.64 sum    +244 | kept: win  33 % mean  +0.06 | days with both: kept better 72/159 | shuffle p 0.819
+  day extreme ahead < 1.0 x                      blocks  259 of 1132 on 201 days | blocked: win  33 % mean  -1.89 sum    -490 | kept: win  35 % mean  +0.89 | days with both: kept better 88/149 | shuffle p 0.005
+  by year: blocked mean / kept mean (n blocked)
+   pivot ahead < 0.75 x         2022: -0.11/+4.32 (1)  2023: +1.38/-0.56 (24)  2024: +1.31/+0.10 (89)  2025: +1.91/-0.11 (74)  2026: -1.15/-1.06 (77)
+   pivot ahead < 40 pts         2022: -6.11/+7.71 (4)  2023: -0.57/-0.09 (82)  2024: +0.83/+0.08 (155)  2025: +1.61/-0.52 (153)  2026: -2.06/-0.72 (113)
+   day extreme ahead < 1.0 x    2022: +1.11/+5.09 (4)  2023: -3.60/+0.45 (34)  2024: -1.21/+0.76 (127)  2025: -2.42/+1.02 (98)  2026: -2.15/-0.50 (147)
+
+C. EXPIRY days, real class per second, real option seconds, 2025-11-18..2026-10-13: 639 trades, 48 sessions, win 31 %, mean -0.62
+  day extreme ahead < 0.3 x the +10 % move       blocks  142 of  639 on  43 days | blocked: win  28 % mean  -1.59 sum    -225 | kept: win  32 % mean  -0.34 | days with both: kept better 24/42 | shuffle p 0.429
+  day extreme ahead < 0.5 x the +10 % move       blocks  152 of  639 on  45 days | blocked: win  28 % mean  -1.83 sum    -279 | kept: win  32 % mean  -0.24 | days with both: kept better 26/44 | shuffle p 0.290
+  day extreme ahead < 0.7 x the +10 % move       blocks  163 of  639 on  46 days | blocked: win  28 % mean  -1.97 sum    -322 | kept: win  32 % mean  -0.15 | days with both: kept better 27/45 | shuffle p 0.258
+  day extreme ahead < 1.0 x the +10 % move       blocks  177 of  639 on  46 days | blocked: win  28 % mean  -1.32 sum    -233 | kept: win  32 % mean  -0.35 | days with both: kept better 27/45 | shuffle p 0.410
+  pivot ahead < 0.75 x                           blocks   37 of  639 on  24 days | blocked: win  30 % mean  +1.12 sum     +41 | kept: win  31 % mean  -0.72 | days with both: kept better 16/24 | shuffle p 0.377
+  pivot ahead < 1.0 x                            blocks   46 of  639 on  26 days | blocked: win  35 % mean  +3.81 sum    +175 | kept: win  31 % mean  -0.96 | days with both: kept better 13/26 | shuffle p 0.744
+  pivot ahead < 2.0 x                            blocks   96 of  639 on  37 days | blocked: win  35 % mean  +1.59 sum    +153 | kept: win  30 % mean  -1.01 | days with both: kept better 19/37 | shuffle p 0.823
+  expiry, day extreme ahead < 0.5 x: sum of day results -579 -> -380; days better 34, worse 11; random removal of the same number per day gives -448 on average; share of random removals as good: 0.370
+  normal: pivot ahead < 0.75 x: sessions with both 39, mean (blocked - kept) -5.85 %, t -2.86
+  normal: day extreme < 1.0 x: sessions with both 58, mean (blocked - kept) -3.62 %, t -1.95
+  expiry: day extreme < 0.5 x: sessions with both 44, mean (blocked - kept) -0.16 %, t -0.08

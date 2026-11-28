@@ -1,0 +1,23 @@
+Original trades: 30, Dropped: 13, Remaining: 17
+
+DROPPED TRADES:
+  10:16:25 | adv_expand | NIFTY|OPT|2026-11-23|25600|CE | -15.00 pts | ₹-11,700.00 | REASON: AEI < 75 (weak coil compression)
+  11:03:06 | adv_expand | NIFTY|OPT|2026-11-23|25600|PE | -10.10 pts | ₹-5,908.50 | REASON: AEI < 75 (weak coil compression)
+  11:08:16 | c20_9y | NIFTY|OPT|2026-11-23|25500|CE | -12.10 pts | ₹-6,292.00 | REASON: Counter-range 0-DTE CE trap (spot at extreme day low pos_in_range < 0.12)
+  11:20:56 | adv_expand | NIFTY|OPT|2026-11-23|25650|PE | -9.25 pts | ₹-5,411.25 | REASON: AEI < 75 (weak coil compression)
+  11:24:54 | adv_expand | NIFTY|OPT|2026-11-23|25550|CE | -8.85 pts | ₹-4,602.00 | REASON: AEI < 75 (weak coil compression)
+  12:12:24 | c20_9t | NIFTY|OPT|2026-11-23|25500|CE | -12.55 pts | ₹-13,867.75 | REASON: Counter-range 0-DTE CE trap (spot at extreme day low pos_in_range < 0.12)
+  12:33:46 | adv_expand | NIFTY|OPT|2026-11-23|25500|CE | -11.25 pts | ₹-12,431.25 | REASON: AEI < 75 (weak coil compression)
+  12:41:34 | adv_expand | NIFTY|OPT|2026-11-23|25550|PE | -15.30 pts | ₹-8,950.50 | REASON: AEI < 75 (weak coil compression)
+  12:46:23 | adv_expand | NIFTY|OPT|2026-11-23|25500|CE | -10.55 pts | ₹-7,543.25 | REASON: AEI < 75 (weak coil compression)
+  12:52:31 | adv_expand | NIFTY|OPT|2026-11-23|25500|PE | -0.10 pts | ₹-65.00 | REASON: AEI < 75 (weak coil compression)
+  13:08:55 | adv_expand | NIFTY|OPT|2026-11-23|25500|PE | +0.10 pts | ₹+58.50 | REASON: AEI < 75 (weak coil compression)
+  13:29:13 | c20_9y | NIFTY|OPT|2026-11-23|25400|CE | -14.05 pts | ₹-6,392.75 | REASON: Counter-range 0-DTE CE trap (spot at extreme day low pos_in_range < 0.12)
+  14:21:55 | c20_9s | NIFTY|OPT|2026-11-23|25450|CE | -9.55 pts | ₹-9,932.00 | REASON: Counter-range 0-DTE CE trap (spot at extreme day low pos_in_range < 0.12)
+
+--- REPLAY RESULT FOR 2026-11-23 ---
+Trades taken: 17
+Wins: 10, Losses: 7, Win Rate: 58.8%
+Starting Capital: ₹100,000.00
+Ending Capital:   ₹166,082.25
+Net Profit:       ₹+66,082.25 (66.1%)

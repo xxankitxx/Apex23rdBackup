@@ -1,0 +1,12 @@
+vr            27 trades, sum   +43.0 | dir: control   +2.1 +/-  89.9, z +0.45, p 0.311 | side: control   -9.1 +/-  90.8, z +0.57, p 0.274 | blind: control   -1.0 +/-  90.3, z +0.49, p 0.298
+vr_vwap       18 trades, sum   +38.3 | dir: control  -23.8 +/-  70.9, z +0.88, p 0.190 | side: control  -32.9 +/-  68.5, z +1.04, p 0.148 | blind: control   -5.2 +/-  73.3, z +0.59, p 0.264
+sq            14 trades, sum   -52.4 | dir: control  +34.7 +/-  69.0, z -1.26, p 0.898 | side: control  +30.2 +/-  69.4, z -1.19, p 0.886 | blind: control  -11.3 +/-  63.2, z -0.65, p 0.730
+l2             1 trades, sum    +6.7 | dir: control   +9.5 +/-  20.1, z -0.14, p 0.472 | side: control   +9.5 +/-  20.1, z -0.14, p 0.472 | blind: control   +1.9 +/-  17.1, z +0.28, p 0.244
+h1             9 trades, sum   +26.9 | dir: control  +26.9 +/-  60.3, z -0.00, p 0.469 | side: control  +45.6 +/-  63.9, z -0.29, p 0.586 | blind: control   +5.5 +/-  57.8, z +0.37, p 0.322
+h1_alone      12 trades, sum    -5.0 | dir: control  +21.9 +/-  64.5, z -0.42, p 0.642 | side: control  +39.9 +/-  69.2, z -0.65, p 0.726 | blind: control   +5.8 +/-  64.0, z -0.17, p 0.539
+nh             1 trades, sum    +6.7 | dir: control  +16.2 +/-  21.4, z -0.45, p 0.621 | side: control  +16.2 +/-  21.4, z -0.45, p 0.621 | blind: control   +4.9 +/-  19.3, z +0.09, p 0.319
+nh2           14 trades, sum   +38.4 | dir: control  +83.9 +/-  71.8, z -0.63, p 0.732 | side: control  +82.5 +/-  70.6, z -0.62, p 0.726 | blind: control   +2.6 +/-  67.6, z +0.53, p 0.286
+l22           14 trades, sum    +2.3 | dir: control  +71.8 +/-  78.6, z -0.88, p 0.808 | side: control  +74.8 +/-  77.8, z -0.93, p 0.823 | blind: control   -0.3 +/-  65.9, z +0.04, p 0.451
+sq2           26 trades, sum  +191.3 | dir: control  +67.1 +/-  92.1, z +1.35, p 0.094 | side: control  +70.1 +/-  95.9, z +1.26, p 0.106 | blind: control   -5.8 +/-  84.6, z +2.33, p 0.018
+
+[exited with code 0]

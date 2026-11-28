@@ -1,0 +1,34 @@
+10 normal days with signals, 76s, base trades 56
+20 normal days with signals, 144s, base trades 114
+30 normal days with signals, 222s, base trades 168
+40 normal days with signals, 283s, base trades 211
+50 normal days with signals, 336s, base trades 250
+60 normal days with signals, 396s, base trades 289
+70 normal days with signals, 462s, base trades 328
+80 normal days with signals, 529s, base trades 367
+90 normal days with signals, 601s, base trades 411
+100 normal days with signals, 632s, base trades 467
+110 normal days with signals, 672s, base trades 518
+120 normal days with signals, 748s, base trades 568
+130 normal days with signals, 824s, base trades 617
+140 normal days with signals, 895s, base trades 662
+150 normal days with signals, 982s, base trades 720
+160 normal days with signals, 1075s, base trades 783
+170 normal days with signals, 1156s, base trades 840
+180 normal days with signals, 1241s, base trades 900
+190 normal days with signals, 1320s, base trades 953
+          idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+xfade_reverify  found normal        90     410     4.56     46.3       0.88    405.0      4.50  1.99     52.0      -38.8         -361.8           293.3        655.1            510            42.9           31.3
+xfade_reverify  found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+xfade_reverify judged normal        90     483     5.37     41.0       0.15    119.5      1.33  0.53     39.0      -44.3          375.8           614.9        239.1            645            39.4           36.2
+xfade_reverify judged expiry        21       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN            0.0             0.0          0.0              0             NaN            NaN
+xfade_reverify window normal        14      73     5.21     27.4      -1.23    -86.3     -6.16 -1.23      4.0      -31.6          272.2           196.8        -75.4            109            34.9           40.0
+xfade_reverify window expiry         4       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN           95.7            95.7          0.0             85            38.8           38.8
+             idea   split    days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  days_down  worst_day  best_day  champ_trades  champ_day_sum  champ_winners  pooled_trades  pooled_day_sum  pooled_winners  pooled_gain
+0  xfade_reverify   found  normal        90     410     4.56     46.3       0.88    405.0      4.50  1.99     52.0       37.0      -38.8      57.3           182         -361.8           31.3            510           293.3            42.9        655.1
+1  xfade_reverify   found  expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN        NaN       NaN           181         -251.1           23.8            181          -251.1            23.8          0.0
+2  xfade_reverify  judged  normal        90     483     5.37     41.0       0.15    119.5      1.33  0.53     39.0       51.0      -44.3     112.3           246          375.8           36.2            645           614.9            39.4        239.1
+3  xfade_reverify  judged  expiry        21       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN        NaN       NaN             0            0.0            NaN              0             0.0             NaN          0.0
+4  xfade_reverify  window  normal        14      73     5.21     27.4      -1.23    -86.3     -6.16 -1.23      4.0       10.0      -31.6      26.2            55          272.2           40.0            109           196.8            34.9        -75.4
+5  xfade_reverify  window  expiry         4       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN        NaN       NaN            85           95.7           38.8             85            95.7            38.8          0.0
+done in 1341s

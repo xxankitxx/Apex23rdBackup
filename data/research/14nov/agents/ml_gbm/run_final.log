@@ -1,0 +1,7 @@
+              idea split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day   t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+pxsym_short_q95_wf found normal        90     328     3.64     42.1       0.35    108.4       1.2 0.5       24      -41.5         -361.8          -287.1         74.7            481            38.0           31.3
+151s
+           idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+pxsym_short_q95 judged normal        90     492     5.47     38.6       0.64    313.4      3.48  1.23       37      -57.8          375.8           460.5         84.7            634            37.7           36.2
+pxsym_short_q95 window normal        14     102     7.29     35.3      -0.38    -31.0     -2.21 -0.32        7      -45.5          272.2           257.6        -14.6            126            38.9           40.0
+280s

@@ -1,0 +1,44 @@
+found done 184s
+judged done 275s
+missed per seed {11: 0, 23: 0, 37: 0, 41: 0, 53: 0}
+   variant  split days_type  sessions  trades  per_day  winners  per_trade  day_sum     t
+      idea  found    normal        90     175     1.94     42.9       2.45    450.2  1.80
+      idea  found    expiry        23      44     1.91     45.5       8.93    407.5  2.00
+      idea judged    normal        90     177     1.97     32.8       0.47    100.4  0.38
+      idea judged    expiry        11      37     3.36     35.1       1.40     35.1  0.34
+  fade_all  found    normal        90     393     4.37     37.2       0.06    -13.3 -0.05
+  fade_all  found    expiry        23     132     5.74     34.1       1.48    121.5  0.59
+  fade_all judged    normal        90     412     4.58     35.9       1.38    420.8  1.19
+  fade_all judged    expiry        11      63     5.73     34.9       1.12     22.8  0.27
+follow_all  found    normal        90     412     4.58     31.1      -0.84   -410.8 -1.42
+follow_all  found    expiry        23     139     6.04     25.9      -1.83   -308.9 -1.58
+follow_all judged    normal        90     415     4.61     38.6       0.34    137.3  0.41
+follow_all judged    expiry        11      64     5.82     28.1      -2.55   -204.5 -2.21
+  tnull_11  found    normal        90     175     1.94     25.1      -3.57   -624.0 -3.74
+  tnull_11  found    expiry        23      44     1.91     20.5      -5.38   -222.4 -2.50
+  tnull_11 judged    normal        90     177     1.97     31.1      -0.53    -22.9 -0.09
+  tnull_11 judged    expiry        11      37     3.36     24.3      -5.43   -180.9 -2.61
+  tnull_23  found    normal        90     175     1.94     31.4      -1.93   -342.5 -1.94
+  tnull_23  found    expiry        23      44     1.91     27.3      -4.74   -201.1 -2.18
+  tnull_23 judged    normal        90     177     1.97     24.3      -0.83   -184.9 -0.95
+  tnull_23 judged    expiry        11      37     3.36     37.8       4.46    106.8  1.11
+  tnull_37  found    normal        90     175     1.94     30.3      -2.69   -504.3 -3.44
+  tnull_37  found    expiry        23      44     1.91     13.6      -6.34   -256.1 -2.78
+  tnull_37 judged    normal        90     177     1.97     31.1      -1.03   -213.2 -1.28
+  tnull_37 judged    expiry        11      37     3.36     29.7      -2.71   -104.6 -1.34
+  tnull_41  found    normal        90     175     1.94     29.7      -1.31   -243.4 -1.35
+  tnull_41  found    expiry        23      44     1.91     25.0      -3.83   -190.9 -2.13
+  tnull_41 judged    normal        90     177     1.97     25.4      -2.68   -468.3 -3.12
+  tnull_41 judged    expiry        11      37     3.36     27.0      -2.61   -106.9 -1.67
+  tnull_53  found    normal        90     175     1.94     25.1      -3.36   -557.4 -3.38
+  tnull_53  found    expiry        23      44     1.91     27.3      -2.18   -113.8 -1.23
+  tnull_53 judged    normal        90     177     1.97     32.2      -1.09   -223.5 -1.53
+  tnull_53 judged    expiry        11      37     3.36     13.5      -9.25   -305.1 -5.88
+                 per_trade             day_sum               
+                      mean   std   max    mean     std    max
+split  days_type                                             
+found  expiry        -4.49  1.58 -2.18 -196.86   52.71 -113.8
+       normal        -2.57  0.95 -1.31 -454.32  157.25 -243.4
+judged expiry        -3.11  5.02  4.46 -118.14  149.83  106.8
+       normal        -1.23  0.84 -0.53 -222.56  159.50  -22.9
+281s

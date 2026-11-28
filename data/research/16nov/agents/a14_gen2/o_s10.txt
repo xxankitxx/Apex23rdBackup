@@ -1,0 +1,48 @@
+
+====================================================================================================
+LAST TRADED PRICE, every session
+sessions 472 from 2024-11-14 to 2026-10-16  trades 43058  a day 91.2
+exits: {'STOP': 19998, 'TARGET': 18399, 'HOLD': 4661}  median hold s 42
+                cell  trades  days  mean_pts   win   sum_pts  days_up  days_dn  t_day
+          all trades   43058   472    -0.388 0.479 -16724.95      178      294 -8.110
+       range mode ON    7800   261    -0.270 0.487  -2107.70      120      141 -2.461
+      range mode OFF   35258   472    -0.415 0.477 -14617.25      176      296 -7.816
+       er_day < 0.10   25700   444    -0.387 0.479  -9935.45      178      266 -6.350
+      er_day >= 0.10   16164   468    -0.408 0.477  -6598.85      190      278 -5.320
+ON and er_day < 0.10    7265   256    -0.274 0.487  -1987.30      116      140 -2.483
+         after 13:30   10831   471    -0.296 0.484  -3204.35      212      259 -3.326
+        before 13:30   32227   472    -0.420 0.477 -13520.60      182      290 -7.741
+
+by half:
+    cell  trades  days  mean_pts   win   sum_pts  days_up  days_dn  t_day               half
+      ON    3453   132    -0.196 0.492   -675.30       59       73 -1.318 A 2024-11..2025-10
+     OFF   16404   236    -0.135 0.495  -2217.95      104      132 -1.884 A 2024-11..2025-10
+ er<0.10   11231   224    -0.116 0.496  -1297.25      105      119 -1.445 A 2024-11..2025-10
+er>=0.10    8040   235    -0.202 0.491  -1627.75      101      134 -1.973 A 2024-11..2025-10
+      ON    4347   129    -0.330 0.483  -1432.40       61       68 -2.087 B 2025-11..2026-10
+     OFF   18854   236    -0.658 0.462 -12399.30       72      164 -8.998 B 2025-11..2026-10
+ er<0.10   14469   220    -0.597 0.467  -8638.20       73      147 -7.001 B 2025-11..2026-10
+er>=0.10    8124   233    -0.612 0.463  -4971.10       89      144 -5.434 B 2025-11..2026-10
+
+by quarter, range mode ON / OFF (mean futures points a trade, trades):
+        mean_OFF  mean_ON  size_OFF  size_ON  on_minus_off
+q                                                         
+2024Q4     0.009   -0.113      2715      463        -0.123
+2025Q1    -0.304   -0.096      4582     1133         0.207
+2025Q2    -0.105   -0.213      4533     1285        -0.109
+2025Q3     0.051   -0.693      3302      380        -0.744
+2025Q4    -0.415    0.353      3482      573         0.768
+2026Q1    -0.168    0.098      5243     1433         0.266
+2026Q2    -0.863   -0.707      5861     1741         0.156
+2026Q3    -0.991   -0.720      4289      648         0.271
+2026Q4    -1.047   -0.378      1251      144         0.670
+quarters where ON beat OFF: 6 of 9 ; quarters where ON was above +0.6: 0 ; above 0: 2
+
+days with both kinds of trade: 261; mean of (ON mean - OFF mean) +0.274 pts, t +1.30, ON better on 150 of 261 days
+
+the last 60 of these sessions, just before the discovery window ( 2026-07-23 to 2026-10-16 ):
+cell  trades  days  mean_pts   win  sum_pts  days_up  days_dn  t_day
+  ON     513    20    -1.012 0.446   -519.3        7       13 -1.933
+ OFF    4386    60    -1.017 0.440  -4459.4       15       45 -6.069
+
+windows of 10 consecutive range-mode days (>= 5 fade trades each): 221; as good as the discovery window's futures record (>= 8 of 10 days up AND mean >= +1.0 pt a trade): 1

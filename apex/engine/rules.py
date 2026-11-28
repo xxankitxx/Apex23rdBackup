@@ -10,7 +10,9 @@ The code below is the register's text, nothing more: R-002 and R-003 read the sa
 the photograph records, with the register's numbers. tests/test_restricted_books.py checks every coded rule
 against the register (id present, frozen, condition numbers) so the two cannot drift apart.
 """
+from datetime import date
 import json
+import math
 import os
 
 TREND_PATTERNS = ("SPOT-BREAKOUT", "SPOT-RETEST", "SPOT-RETEST-FILL", "SPOT-PULLBACK", "ORB", "CO-FIRST", "FORMING",
@@ -83,7 +85,23 @@ def r005(w, ctx, pattern):
     return None
 
 
-CODED = {"R-002": r002, "R-003": r003, "R-004": r004, "R-005": r005}
+def r032(w, ctx, pattern):
+    """Opposite-Expansion Veto (DOC 85/86 / DOC 92 §5.3):
+    On normal sessions (>= 1 DTE), veto entries when market is in active counter-trend expansion
+    (breadth_dir < 0.35 and fmv300 < -15.0).
+    On 0-DTE expiry sessions, this normal-day guard does NOT apply."""
+    day = ctx.get("day") if ctx else None
+    exp = ctx.get("expiry") if ctx else (w.get("expiry") if w else None)
+    if day and exp and day == exp:
+        return None  # Expiry session: R-032 is a normal-day guard only
+    b_dir = float(w.get("breadth_dir") or 0.5) if w else 0.5
+    fmv = float(w.get("fmv300") or 0.0) if w else 0.0
+    if b_dir < 0.35 and fmv < -15.0:
+        return f"R-032: counter-expansion trap veto (breadth_dir={b_dir:.2f} < 0.35 and fmv300={fmv:.1f} < -15.0)"
+    return None
+
+
+CODED = {"R-002": r002, "R-003": r003, "R-004": r004, "R-005": r005, "R-032": r032}
 
 # 8 Nov (Conductor): a rule the register states as factor / op / line (register.propose, the weather cards) is checked
 # here straight from the photograph: `weather_trig.<factor> <op> <line>`; a missing value blocks the entry, like
@@ -209,6 +227,11 @@ def composite(rule, w):
     A veto must not turn a missing measurement into a missed trade, so block_any needs every item of the group known.
     None = allowed, else the refusal text."""
     rid = rule.get("id")
+    fam = str(rule.get("family") or "")
+    if "normal_day" in fam and (w.get("dte") == 0 or w.get("expiry_day") is True):
+        return None
+    if "expiry_day" in fam and (w.get("dte") is not None and w.get("dte") > 0):
+        return None
     for c in rule.get("allow_all") or ():
         ok, v = _cond(c, w)
         if ok is None:
@@ -267,7 +290,49 @@ def check_rule(rid, w, ctx, pattern, reg=None):
     r = (reg if reg is not None else register_rules()).get(rid)
     if r is None:
         return f"{rid}: not in the register"           # never trade on a rule that cannot be checked
+    from .feature_quality import problems
+    quality = problems(r)
+    if quality:
+        return quality[0]
     return generic(r, w)
+
+
+_OPEN_MINS_CACHE = None
+
+
+def _market_open_mins():
+    global _OPEN_MINS_CACHE
+    if _OPEN_MINS_CACHE is None:
+        from .. import config
+        _OPEN_MINS_CACHE = config.mins(config.MARKET_OPEN)
+    return _OPEN_MINS_CACHE
+
+
+def _coded_photo(ctx, d, need_fmv=False):
+    """Lightweight photograph containing only the fields read by CODED rules (R-002..R-005, R-032)."""
+    b = (ctx or {}).get("weather") or {}
+    now = (ctx or {}).get("now_dt")
+    mins_open = None
+    expiry_day = None
+    if now is not None:
+        mins_open = round(now.hour * 60 + now.minute + now.second / 60.0 - _market_open_mins(), 2)
+        try:
+            dte = (date.fromisoformat(str(ctx.get("w0"))) - now.date()).days
+        except (TypeError, ValueError):
+            dte = None
+        expiry_day = (dte == 0 if dte is not None else None)
+    dir60_raw = b.get("dir60")
+    out = {
+        "mins_open": mins_open,
+        "expiry_day": expiry_day,
+        "er60": b.get("er60"),
+        "dir60": (dir60_raw * d) if dir60_raw is not None else None,
+        "breadth_dir": b.get("breadth_up") if d > 0 else b.get("breadth_dn"),
+    }
+    if need_fmv:
+        fmv = b.get("fmv300")
+        out["fmv300"] = (round(float(fmv) * d, 2) if (fmv is not None and math.isfinite(fmv)) else None)
+    return out
 
 
 def check(book, ctx, opt, why=None):
@@ -275,10 +340,17 @@ def check(book, ctx, opt, why=None):
     ids = (getattr(book, "p", None) or {}).get("rules") or ()
     if not ids:
         return None
-    from .weather import photo
     d = 1 if (opt or {}).get("rr") == "CE" else -1
-    w = photo(ctx, d, opt, book)
     pattern = entry_pattern(book, ctx, why)
+    if all(rid in CODED for rid in ids):
+        w = _coded_photo(ctx, d, need_fmv=("R-032" in ids))
+        for rid in ids:
+            msg = CODED[rid](w, ctx, pattern)
+            if msg:
+                return msg
+        return None
+    from .weather import photo
+    w = photo(ctx, d, opt, book)
     reg = register_rules()
     for rid in ids:
         msg = check_rule(rid, w, ctx, pattern, reg)

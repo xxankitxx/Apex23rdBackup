@@ -1,0 +1,596 @@
+{
+ "probe": {
+  "entry_checked": 24,
+  "entry_moved": 0,
+  "exit_checked": 22,
+  "exit_moved": 0,
+  "details": []
+ },
+ "runs": {
+  "found": {
+   "base": {
+    "sessions": 90,
+    "trades": 456,
+    "per_day": 5.07,
+    "winners": 70.6,
+    "per_trade": 1.76,
+    "day_sum": 849.1,
+    "mean_day": 9.43,
+    "t": 5.73,
+    "days_up": 68,
+    "days_down": 21,
+    "worst_day": -30.4,
+    "best_day": 62.7
+   },
+   "d30": {
+    "sessions": 90,
+    "trades": 455,
+    "per_day": 5.06,
+    "winners": 71.6,
+    "per_trade": 1.38,
+    "day_sum": 648.1,
+    "mean_day": 7.2,
+    "t": 5.2,
+    "days_up": 68,
+    "days_down": 21,
+    "worst_day": -30.1,
+    "best_day": 31.0
+   },
+   "d120": {
+    "sessions": 90,
+    "trades": 411,
+    "per_day": 4.57,
+    "winners": 62.5,
+    "per_trade": 0.15,
+    "day_sum": 52.1,
+    "mean_day": 0.58,
+    "t": 0.41,
+    "days_up": 51,
+    "days_down": 38,
+    "worst_day": -34.0,
+    "best_day": 33.1
+   },
+   "null11": {
+    "sessions": 90,
+    "trades": 456,
+    "per_day": 5.07,
+    "winners": 51.1,
+    "per_trade": -1.43,
+    "day_sum": -564.5,
+    "mean_day": -6.27,
+    "t": -2.47,
+    "days_up": 34,
+    "days_down": 55,
+    "worst_day": -75.9,
+    "best_day": 63.8
+   },
+   "null23": {
+    "sessions": 90,
+    "trades": 456,
+    "per_day": 5.07,
+    "winners": 50.2,
+    "per_trade": -1.78,
+    "day_sum": -801.7,
+    "mean_day": -8.91,
+    "t": -3.45,
+    "days_up": 28,
+    "days_down": 61,
+    "worst_day": -54.3,
+    "best_day": 120.2
+   },
+   "null37": {
+    "sessions": 90,
+    "trades": 456,
+    "per_day": 5.07,
+    "winners": 50.4,
+    "per_trade": -1.9,
+    "day_sum": -865.2,
+    "mean_day": -9.61,
+    "t": -4.59,
+    "days_up": 31,
+    "days_down": 58,
+    "worst_day": -48.8,
+    "best_day": 45.0
+   },
+   "null51": {
+    "sessions": 90,
+    "trades": 456,
+    "per_day": 5.07,
+    "winners": 53.5,
+    "per_trade": -0.32,
+    "day_sum": -200.5,
+    "mean_day": -2.23,
+    "t": -0.86,
+    "days_up": 37,
+    "days_down": 52,
+    "worst_day": -43.8,
+    "best_day": 117.6
+   },
+   "null73": {
+    "sessions": 90,
+    "trades": 456,
+    "per_day": 5.07,
+    "winners": 50.9,
+    "per_trade": -1.62,
+    "day_sum": -750.6,
+    "mean_day": -8.34,
+    "t": -4.07,
+    "days_up": 27,
+    "days_down": 62,
+    "worst_day": -52.0,
+    "best_day": 48.1
+   },
+   "str11": {
+    "sessions": 90,
+    "trades": 456,
+    "per_day": 5.07,
+    "winners": 65.8,
+    "per_trade": 0.64,
+    "day_sum": 277.2,
+    "mean_day": 3.08,
+    "t": 2.95,
+    "days_up": 58,
+    "days_down": 31,
+    "worst_day": -35.3,
+    "best_day": 29.4
+   },
+   "str23": {
+    "sessions": 90,
+    "trades": 456,
+    "per_day": 5.07,
+    "winners": 64.5,
+    "per_trade": 0.43,
+    "day_sum": 199.1,
+    "mean_day": 2.21,
+    "t": 1.65,
+    "days_up": 55,
+    "days_down": 34,
+    "worst_day": -35.0,
+    "best_day": 39.7
+   },
+   "str37": {
+    "sessions": 90,
+    "trades": 456,
+    "per_day": 5.07,
+    "winners": 62.3,
+    "per_trade": 0.38,
+    "day_sum": 174.5,
+    "mean_day": 1.94,
+    "t": 1.44,
+    "days_up": 50,
+    "days_down": 39,
+    "worst_day": -31.6,
+    "best_day": 45.1
+   },
+   "str51": {
+    "sessions": 90,
+    "trades": 456,
+    "per_day": 5.07,
+    "winners": 68.6,
+    "per_trade": 0.5,
+    "day_sum": 217.1,
+    "mean_day": 2.41,
+    "t": 2.12,
+    "days_up": 51,
+    "days_down": 38,
+    "worst_day": -19.6,
+    "best_day": 41.6
+   },
+   "str73": {
+    "sessions": 90,
+    "trades": 456,
+    "per_day": 5.07,
+    "winners": 62.5,
+    "per_trade": 0.03,
+    "day_sum": -2.8,
+    "mean_day": -0.03,
+    "t": -0.02,
+    "days_up": 48,
+    "days_down": 41,
+    "worst_day": -34.3,
+    "best_day": 34.0
+   },
+   "base_equals_evaluate": true
+  },
+  "judged": {
+   "base": {
+    "sessions": 90,
+    "trades": 486,
+    "per_day": 5.4,
+    "winners": 61.7,
+    "per_trade": 0.25,
+    "day_sum": 101.8,
+    "mean_day": 1.13,
+    "t": 0.81,
+    "days_up": 51,
+    "days_down": 39,
+    "worst_day": -41.1,
+    "best_day": 28.6
+   },
+   "d30": {
+    "sessions": 90,
+    "trades": 485,
+    "per_day": 5.39,
+    "winners": 62.5,
+    "per_trade": 0.4,
+    "day_sum": 178.7,
+    "mean_day": 1.99,
+    "t": 1.39,
+    "days_up": 52,
+    "days_down": 38,
+    "worst_day": -37.9,
+    "best_day": 36.7
+   },
+   "d120": {
+    "sessions": 90,
+    "trades": 447,
+    "per_day": 4.97,
+    "winners": 55.7,
+    "per_trade": -0.41,
+    "day_sum": -167.4,
+    "mean_day": -1.86,
+    "t": -1.07,
+    "days_up": 46,
+    "days_down": 44,
+    "worst_day": -44.4,
+    "best_day": 34.9
+   },
+   "null11": {
+    "sessions": 90,
+    "trades": 486,
+    "per_day": 5.4,
+    "winners": 51.4,
+    "per_trade": -1.54,
+    "day_sum": -734.8,
+    "mean_day": -8.16,
+    "t": -3.22,
+    "days_up": 32,
+    "days_down": 58,
+    "worst_day": -48.0,
+    "best_day": 75.1
+   },
+   "null23": {
+    "sessions": 90,
+    "trades": 486,
+    "per_day": 5.4,
+    "winners": 47.1,
+    "per_trade": -1.73,
+    "day_sum": -761.6,
+    "mean_day": -8.46,
+    "t": -3.14,
+    "days_up": 30,
+    "days_down": 60,
+    "worst_day": -68.4,
+    "best_day": 74.6
+   },
+   "null37": {
+    "sessions": 90,
+    "trades": 486,
+    "per_day": 5.4,
+    "winners": 44.9,
+    "per_trade": -2.73,
+    "day_sum": -1264.2,
+    "mean_day": -14.05,
+    "t": -6.53,
+    "days_up": 22,
+    "days_down": 68,
+    "worst_day": -70.7,
+    "best_day": 42.3
+   },
+   "null51": {
+    "sessions": 90,
+    "trades": 486,
+    "per_day": 5.4,
+    "winners": 50.4,
+    "per_trade": -1.3,
+    "day_sum": -590.0,
+    "mean_day": -6.56,
+    "t": -2.49,
+    "days_up": 34,
+    "days_down": 56,
+    "worst_day": -67.3,
+    "best_day": 77.3
+   },
+   "null73": {
+    "sessions": 90,
+    "trades": 486,
+    "per_day": 5.4,
+    "winners": 52.1,
+    "per_trade": -0.75,
+    "day_sum": -340.5,
+    "mean_day": -3.78,
+    "t": -0.97,
+    "days_up": 33,
+    "days_down": 57,
+    "worst_day": -51.8,
+    "best_day": 185.5
+   },
+   "str11": {
+    "sessions": 90,
+    "trades": 486,
+    "per_day": 5.4,
+    "winners": 61.9,
+    "per_trade": -0.18,
+    "day_sum": -93.2,
+    "mean_day": -1.04,
+    "t": -0.79,
+    "days_up": 40,
+    "days_down": 50,
+    "worst_day": -35.9,
+    "best_day": 31.7
+   },
+   "str23": {
+    "sessions": 90,
+    "trades": 486,
+    "per_day": 5.4,
+    "winners": 63.2,
+    "per_trade": -0.19,
+    "day_sum": -105.6,
+    "mean_day": -1.17,
+    "t": -0.95,
+    "days_up": 49,
+    "days_down": 41,
+    "worst_day": -40.7,
+    "best_day": 29.7
+   },
+   "str37": {
+    "sessions": 90,
+    "trades": 486,
+    "per_day": 5.4,
+    "winners": 61.5,
+    "per_trade": 0.12,
+    "day_sum": 61.4,
+    "mean_day": 0.68,
+    "t": 0.51,
+    "days_up": 51,
+    "days_down": 39,
+    "worst_day": -30.1,
+    "best_day": 32.7
+   },
+   "str51": {
+    "sessions": 90,
+    "trades": 486,
+    "per_day": 5.4,
+    "winners": 63.4,
+    "per_trade": -0.08,
+    "day_sum": -50.6,
+    "mean_day": -0.56,
+    "t": -0.44,
+    "days_up": 45,
+    "days_down": 45,
+    "worst_day": -33.5,
+    "best_day": 31.9
+   },
+   "str73": {
+    "sessions": 90,
+    "trades": 486,
+    "per_day": 5.4,
+    "winners": 64.6,
+    "per_trade": 0.22,
+    "day_sum": 103.3,
+    "mean_day": 1.15,
+    "t": 0.92,
+    "days_up": 51,
+    "days_down": 39,
+    "worst_day": -36.5,
+    "best_day": 28.5
+   },
+   "base_equals_evaluate": true
+  },
+  "window": {
+   "base": {
+    "sessions": 14,
+    "trades": 62,
+    "per_day": 4.43,
+    "winners": 62.9,
+    "per_trade": -1.55,
+    "day_sum": -106.5,
+    "mean_day": -7.61,
+    "t": -1.95,
+    "days_up": 5,
+    "days_down": 9,
+    "worst_day": -38.8,
+    "best_day": 13.2
+   },
+   "d30": {
+    "sessions": 14,
+    "trades": 62,
+    "per_day": 4.43,
+    "winners": 53.2,
+    "per_trade": -2.18,
+    "day_sum": -141.2,
+    "mean_day": -10.08,
+    "t": -2.88,
+    "days_up": 3,
+    "days_down": 11,
+    "worst_day": -33.1,
+    "best_day": 12.6
+   },
+   "d120": {
+    "sessions": 14,
+    "trades": 58,
+    "per_day": 4.14,
+    "winners": 55.2,
+    "per_trade": -0.97,
+    "day_sum": -60.3,
+    "mean_day": -4.3,
+    "t": -0.75,
+    "days_up": 6,
+    "days_down": 8,
+    "worst_day": -37.6,
+    "best_day": 35.2
+   },
+   "base_equals_evaluate": true
+  }
+ },
+ "null": {
+  "found_null": {
+   "idea_per_trade": 1.76,
+   "idea_day_sum": 849.1,
+   "idea_trades": 456,
+   "per_trade_mean": -1.41,
+   "per_trade_sd": 0.6343500610861482,
+   "per_trade": [
+    -1.43,
+    -1.78,
+    -1.9,
+    -0.32,
+    -1.62
+   ],
+   "day_sum_mean": -636.5,
+   "day_sum_sd": 268.2785585916251,
+   "day_sum": [
+    -564.5,
+    -801.7,
+    -865.2,
+    -200.5,
+    -750.6
+   ],
+   "trades": [
+    456,
+    456,
+    456,
+    456,
+    456
+   ]
+  },
+  "found_str": {
+   "idea_per_trade": 1.76,
+   "idea_day_sum": 849.1,
+   "idea_trades": 456,
+   "per_trade_mean": 0.396,
+   "per_trade_sd": 0.22678183348760544,
+   "per_trade": [
+    0.64,
+    0.43,
+    0.38,
+    0.5,
+    0.03
+   ],
+   "day_sum_mean": 173.02,
+   "day_sum_sd": 105.34650919703034,
+   "day_sum": [
+    277.2,
+    199.1,
+    174.5,
+    217.1,
+    -2.8
+   ],
+   "trades": [
+    456,
+    456,
+    456,
+    456,
+    456
+   ]
+  },
+  "judged_null": {
+   "idea_per_trade": 0.25,
+   "idea_day_sum": 101.8,
+   "idea_trades": 486,
+   "per_trade_mean": -1.61,
+   "per_trade_sd": 0.7261886807159693,
+   "per_trade": [
+    -1.54,
+    -1.73,
+    -2.73,
+    -1.3,
+    -0.75
+   ],
+   "day_sum_mean": -738.22,
+   "day_sum_sd": 338.143330556733,
+   "day_sum": [
+    -734.8,
+    -761.6,
+    -1264.2,
+    -590.0,
+    -340.5
+   ],
+   "trades": [
+    486,
+    486,
+    486,
+    486,
+    486
+   ]
+  },
+  "judged_str": {
+   "idea_per_trade": 0.25,
+   "idea_day_sum": 101.8,
+   "idea_trades": 486,
+   "per_trade_mean": -0.022000000000000002,
+   "per_trade_sd": 0.18390214789392756,
+   "per_trade": [
+    -0.18,
+    -0.19,
+    0.12,
+    -0.08,
+    0.22
+   ],
+   "day_sum_mean": -16.94,
+   "day_sum_sd": 94.0797427717572,
+   "day_sum": [
+    -93.2,
+    -105.6,
+    61.4,
+    -50.6,
+    103.3
+   ],
+   "trades": [
+    486,
+    486,
+    486,
+    486,
+    486
+   ]
+  }
+ },
+ "conc": {
+  "total_day_sum": 950.9,
+  "without_top5": 872.8000000000001,
+  "share_removal": 8.213271637396142,
+  "share_simple": 8.07306588797824,
+  "top5": [
+   {
+    "day": "2026-06-19",
+    "i_in": 20654,
+    "side": "CE",
+    "ret": 19.334609914890912,
+    "why": "MR600",
+    "split": "found"
+   },
+   {
+    "day": "2026-06-29",
+    "i_in": 431,
+    "side": "PE",
+    "ret": 14.545656939055252,
+    "why": "MR600",
+    "split": "found"
+   },
+   {
+    "day": "2026-01-19",
+    "i_in": 4432,
+    "side": "CE",
+    "ret": 14.388839153424815,
+    "why": "MR600",
+    "split": "judged"
+   },
+   {
+    "day": "2025-12-01",
+    "i_in": 12484,
+    "side": "CE",
+    "ret": 14.324187282061596,
+    "why": "MR600",
+    "split": "judged"
+   },
+   {
+    "day": "2026-05-11",
+    "i_in": 16270,
+    "side": "PE",
+    "ret": 14.173490239352503,
+    "why": "MR600",
+    "split": "found"
+   }
+  ]
+ }
+}

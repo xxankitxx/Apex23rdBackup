@@ -1,0 +1,22 @@
+day,kind,src,time,ret,state,exp,why,hold_clash
+2026-10-19,add,c20_9s,09:28:51,-18.596,leader flat and silent (its veto or its state),True,COUNCIL EXP brk v=-66,0
+2026-10-19,add,c20_9t,12:26:31,-14.956,leader flat and silent (its veto or its state),True,COUNCIL EXP brk v=+21,0
+2026-10-19,add,c20_9t,13:03:21,3.763,leader flat and silent (its veto or its state),True,COUNCIL EXP brk v=+21,0
+2026-10-19,add,c20_9s,14:33:20,-16.106,leader flat and silent (its veto or its state),True,COUNCIL EXP brk v=+20,0
+2026-10-21,add,c20_9s,10:39:47,-3.751,leader flat and silent (its veto or its state),False,COUNCIL NORM pb v=+26,0
+2026-10-26,add,c20_9t,11:44:44,6.005,leader flat and silent (its veto or its state),False,COUNCIL NORM pb v=-41,0
+2026-10-26,add,c20_9t,14:17:43,7.33,leader flat and silent (its veto or its state),False,COUNCIL NORM pb v=+36,0
+2026-11-03,add,c20_9s,13:54:06,-13.902,leader flat and silent (its veto or its state),True,COUNCIL EXP brk v=-25,0
+2026-11-03,add,c20_9s,14:18:35,-20.207,leader flat and silent (its veto or its state),True,COUNCIL EXP brk v=-29,0
+2026-11-03,add,c20_9s,14:24:49,-15.1,leader flat and silent (its veto or its state),True,COUNCIL EXP brk v=-28,0
+2026-11-03,add,c20_9t,14:34:43,10.747,leader flat and silent (its veto or its state),True,COUNCIL EXP brk v=+21,0
+2026-11-06,add,c20_9t,11:05:12,5.441,leader flat and silent (its veto or its state),False,COUNCIL NORM pb v=+18,0
+2026-11-09,add,c20_9t,10:26:14,7.905,leader flat and silent (its veto or its state),True,COUNCIL EXP brk v=-22,1
+2026-11-09,add,c20_9t,14:05:35,-16.536,leader flat and silent (its veto or its state),True,COUNCIL EXP brk v=+20,0
+2026-11-09,add,c20_9s,14:30:40,-16.645,leader flat and silent (its veto or its state),True,COUNCIL EXP brk v=-22,0
+2026-11-09,lost,c20_9y,10:27:17,-14.592,,True,COUNCIL EXP brk v=-32,0
+2026-11-11,add,c20_9s,13:20:11,23.374,leader flat and silent (its veto or its state),False,COUNCIL NORM pb v=+1,0
+2026-11-11,add,c20_9s,14:15:15,-7.875,leader flat and silent (its veto or its state),False,COUNCIL NORM pb v=+92,1
+2026-11-11,lost,c20_9y,14:17:26,-3.419,,False,COUNCIL NORM pb v=+46,0
+2026-11-12,add,c20_9v,11:12:40,10.716,leader flat and silent (its veto or its state),False,COUNCIL NORM pb v=-35,1
+2026-11-12,lost,c20_9y,11:49:21,10.35,,False,COUNCIL NORM pb v=+10,0

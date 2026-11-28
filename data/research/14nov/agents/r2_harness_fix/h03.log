@@ -1,0 +1,62 @@
+heavyweights\gen_narrowfade.py ok 2 20.0
+heavyweights\gen_bankrev.py ok 13 12.5
+oi_flow\gen_cwab_nf.py ok 26 7.3
+ml_linear\gen_B.py ok, insensitive? 10 8.5
+ml_linear\gen_A.py ok 21 10.4
+oi_flow\gen_cwab_h1800.py ok 26 7.7
+heavyweights\gen_lead.py ok 319 13.3
+oi_flow\gen_cwab.py ok 26 7.4
+expiry\gen_mom.py ok 0 5.2
+sisters\gen_corr_follow.py ok 2 8.4
+sisters\gen_price_follow.py ok 2 8.3
+sisters\gen_broad_follow.py ok 2 8.0
+regime\gen_hmm_switch60.py ok 15 5.7
+regime\gen_hmm_switch.py ok 9 6.7
+regime\gen_hmm_fadecalm.py ok 9 6.7
+oi_flow\gen_base.py error None None
+ml_gbm\gen_pxsym_short_q95_wf.py ok 8 51.2
+ml_gbm\gen_pxsym_short_q95.py ok 58 8.4
+kalman_cp\gen_cusum_flip_h55.py ok 9 5.8
+kalman_cp\gen_drift_reversal.py ok 8 6.7
+kalman_cp\gen_cusum_flip.py ok 5 6.3
+ml_linear\gen_ml.py ok 21 9.6
+gap\gen_gapgo_tagged.py ok 6 5.4
+opening\gen_orb_late.py ok 5 5.1
+opening\gen_qxf_n3.py ok 0 5.4
+gamma_rent\gen_exp_rent_wide.py ok 9 5.3
+gamma_rent\gen_fade60_rent.py ok 0 6.6
+gamma_rent\gen_rent_trend.py ok 245 5.9
+gap\gen_revgap_dips.py ok 6 5.7
+gap\gen_revgap.py ok 3 4.9
+volnorm_mom\gen_norm_toward_open.py ok 62 5.5
+volnorm_mom\gen_exp_zr900.py ok 6 5.5
+meanrev\gen_mr_exhaust.py ok 11 8.2
+meanrev\gen_mr_reentry.py ok 16 4.9
+meanrev\gen_mr_union.py ok 24 5.8
+vwap\gen_vband2_wide_g15.py ok 18 6.5
+vwap\gen_vband2_wide.py ok 14 5.9
+vwap\gen_vband2.py ok 14 5.3
+tod_regimes\gen_tod_union.py ok 43 7.4
+tod_regimes\gen_tod_minimal.py ok 27 5.3
+opening\gen_qxf.py ok 15 5.7
+squeeze\gen_xfade.py ok 101 13.2
+exits_fade\gen_fade3_rt60.py ok 11 5.1
+heavyweights\gen_thrust.py ok 7 8.6
+exits_fade\gen_fade3_tp20.py ok 11 5.6
+calculus\gen_mid_ignite.py ok 41 9.6
+trend_day\gen_td_div.py ok 131 5.7
+trend_day\gen_td_with.py ok 119 7.0
+greeks_select\gen_gk_mom.py ok, insensitive? 2 10.1
+greeks_select\gen_gk_mom_ng.py ok, insensitive? 2 8.1
+greeks_select\gen_gk_expiry.py ok, insensitive? 0 4.5
+scalp\gen_scalp_accel.py ok 12 5.6
+scalp\gen_scalp_burst.py ok 18 7.1
+scalp\gen_scalp_expfade.py ok 3 6.1
+scalp\gen_ctrl_expiry_random.py ok, insensitive? 96 5.2
+src                    status          
+finalist_recheck       ok                   4
+newer_than_round1_run  ok                   6
+                       ok, insensitive?     4
+round1_unchecked       error                1
+                       ok                  39
+                       ok, insensitive?     1

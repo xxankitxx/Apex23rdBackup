@@ -1,0 +1,1780 @@
+[
+ [
+  "Refine:r2_orb_late_plus",
+  {
+   "theme": "r2_orb_late_plus",
+   "summary": "Negative result for my additions. The original orb_late is still the best of its family out of sample, and nothing I added beat it on data it was not tuned on.\n\n(1) RE-SCORE on fully real-IV judged (all 90 normal and 25 expiry judged sessions now have minute history). The original D:\\ApexOptions\\data\\research\\14nov\\agents\\opening\\gen_orb_late.py, normal days:\n- found: +149.4 (84 trades, t 1.13)\n- judged: +235.7 (87 trades, 0.97 a day, +2.71 % a trade, 44.8 % winners, t 1.57, pooled gain +143.3). This is down from +468.8 (t 2.2) when judged was model-priced.\n- window: +58.3 (pooled +43.2), identical to the opening agent's arena.evaluate.\nIt is still positive alone and pooled in all three splits. But it is lumpy: the top-5 days are 93 % of judged and more than 100 % of found and window, and the median traded day is negative in every split. Judged was positive in 6 of 7 months. The two ranges trade places: orb30 made found (+251) and orb60 made judged (+202).\n\n(2) MORE TRIGGERS (found tuning, 74 variants, all recorded):\n- 45/90-minute ranges: added +85 on found.\n- 75/120-minute ranges: +13.\n- A second fade after the first exits: -18 with 4 ranges, +63 with 2.\n- The 'fresh session extreme after an extreme 40+ minutes old' trigger: strong alone with the champion's ladder (age 30/40/60: +321/+312/+380). But the top-5 days are about 100 % of its sum and the median day is negative. A coin for the side at the same seconds still kept +150, so its value is volatility timing, not direction. In the union it added only +9 to +37 and fell apart with a +30 s delay (282 -> 204). Not a finalist.\nOut of sample the extra ranges only moved money around:\n- judged: 4 ranges +187.1 vs 2 ranges +187.5; 6 ranges +143.8.\n- window: -50.9 / -1.6 / +37.0.\n\n(3) EXITS: the reversion ladder (25 % stop, no trail, no floor, 45-minute clock, retrace target 0.6 x range width by delta-gamma). On found it is a broad plateau:\n- retrace 0.4-1.0: +259 to +337\n- fixed tp 15-25 %: +271 to +351\n- 60-minute clock weaker.\nIt lifts winners (45 % -> 55-61 %) and makes the median day positive in all splits. But it does not lift day_sum out of sample: the same entries make judged +187.5 vs +235.7 and window -1.6 vs +58.3. Most reversion trades end on the clock at about 0 % (62 of 87 judged trades at +0.11 %). The original's money comes from ramp-floor exits (21 trades at +19.5 %), which the reversion ladder removes.\n\n(4) EXPIRY (expiry ladder on a 45-minute clock):\n- Late ORB fade: found -61 (2 ranges) / -53 (4 ranges); judged +128 / +147 (t 0.8-0.9, 8 of 22 days up, top-5 trades 184-196 % of the sum); window -45 / -56 (0 of 4 days up).\n- The untuned 15-minute orbfade: found +136, judged -195 (t -4.72, 3 of 25 days up, the same with the 45-minute clock), window +7.\nLate beats early on judged expiry days but not on found, so neither is usable on expiry.\n\nFINALISTS, each scored once on judged and window (normal days):\n- F1 orbl_rev45 (the exit swap): found +187.6 / judged +187.5 / window -1.6.\n- F2 orb4_rev45 (4 ranges): found +272.7 / judged +187.1 / window -50.9.\n- F3 orb6_rev45 (6 ranges, the most trades): found +285.2 (1.66 a day, t 1.79, pooled +389.9) / judged +143.8 (1.57 a day, t 0.76, pooled +35.0) / window +37.0 (1.29 a day, pooled -13.3). Its expiry rows are the same as F2's.\nOut-of-sample totals (judged + window): original +294, F1 +186, F3 +181, F2 +136.\n\nRECOMMENDATION: keep the original gen_orb_late.py as a shadow book, unchanged and normal days only. Do not adopt the extra ranges, the second fade, the old-extreme trigger, the reversion ladder for this entry, or any expiry version.\n\nMETHOD: 3 single-pass loops using arena.run_day, stats and pool unchanged, with contract prices memoised per session inside my own process. My signal code reproduces gen_orb_late.py exactly on found, and the window re-score matches the earlier arena.evaluate exactly. About 33 minutes of compute. Files are in D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_orb_late_plus\\ (p1_found.csv, p1b_found.csv, p1b_found_null.csv, p3_final.csv, p3_final_null.csv, trials.jsonl with 108 rows).",
+   "variants_tried": 77,
+   "candidates": [
+    {
+     "name": "orb_late ORIGINAL, re-scored on full real-IV (reference, not a new idea)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\opening\\gen_orb_late.py",
+     "description": "Unchanged round-1 rule: fade the first minute-end break of the 30-minute opening range if it comes at or after 10:15 (until 12:59), and the first break of the 60-minute range (until 13:29). Champion's normal ladder, normal days only. Re-scored with every split on real-IV prices. Top-5 day share (top-5 days / day_sum): found 1.29, judged 0.93, window 1.76. Without the 5 best days: -44.0 / +15.4 / -44.6. Median traded day: -0.77 / -0.42 / -2.86. Per range on judged: orb60 67 trades +201.8, orb30 20 trades +33.9; on found: orb30 +251, orb60 -102. Judged months: 6 of 7 positive. No delay or null run was done for this exact rule. F1 has the same entry seconds, and its coin-side null is in F1's row.",
+     "day_types": "normal",
+     "needs_captured_data": false,
+     "found": {
+      "trades": 84,
+      "per_day": 0.93,
+      "winners": 45.2,
+      "per_trade": 1.78,
+      "day_sum": 149.4,
+      "t": 1.13,
+      "pooled_gain": 240.5
+     },
+     "judged": {
+      "trades": 87,
+      "per_day": 0.97,
+      "winners": 44.8,
+      "per_trade": 2.71,
+      "day_sum": 235.7,
+      "t": 1.57,
+      "pooled_gain": 143.3
+     },
+     "window": {
+      "trades": 11,
+      "per_day": 0.79,
+      "winners": 45.5,
+      "per_trade": 5.3,
+      "day_sum": 58.3,
+      "t": 0.88,
+      "pooled_gain": 43.2
+     },
+     "verdict": "KEEP AS SHADOW, unchanged; still not proven. It is positive alone and pooled in all three splits on real-IV prices, and the best of the family out of sample (judged + window +294). Real-IV pricing halved its judged result (+469 -> +236, t 2.2 -> 1.57). The gain sits on a few days and the median day is negative. It needs the holdout year before any pool row."
+    },
+    {
+     "name": "F1 orbl_rev45: the original entries with the reversion ladder",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_orb_late_plus\\gen_orbl_rev45.py",
+     "description": "The same entries as gen_orb_late.py. Normal-day exits: 25 % stop, no forward trail, no floor, 45-minute clock, and a target of 0.6 x the opening-range width converted to a premium fraction by delta-gamma at entry (exits_fade's rt60 rule, not re-tuned). Expiry days: the same entries with fastlab.EXP on a 45-minute clock.\nExpiry rows:\n- found: 20 trades, -60.9, t -0.72\n- judged: 22 trades, +127.7, t 0.79, 8 of 22 days up, top-5 trades 196 % of the sum, coin-side null mean -17.5 (sd 90), random-time null mean -65.2 (sd 96)\n- window: 4 trades, -44.7, 0 of 4 days up\nNormal-day robustness:\n- top-5 day share: found 0.67 (+61.6 without the 5 best days), judged 1.05 (-9.9), window negative (-81.3)\n- median traded day: +1.76 / +1.55 / +3.00\n- delays +30 / +120 s: found +194.7 / +178.9, judged +158.1 / +212.4, window -31.2 / -29.8\n- null at the same seconds with a coin for the side (20 seeds): found mean +30 (sd 134, p90 154), judged -62.7 (sd 154, p90 136), window -3.0 (sd 64)\n- null at random seconds, same trades a day, same exits: found +2.8 (sd 107, p90 122), judged -8.3 (sd 165, p90 173), window -16.6 (sd 46)\n- judged exits: 62 of 87 on the clock at +0.11 %, 18 at the target (+19.9 %), 7 stopped (-25.3 %)",
+     "day_types": "normal (numbers below); expiry in description",
+     "needs_captured_data": false,
+     "found": {
+      "trades": 84,
+      "per_day": 0.93,
+      "winners": 60.7,
+      "per_trade": 2.23,
+      "day_sum": 187.6,
+      "t": 1.7,
+      "pooled_gain": 317.4
+     },
+     "judged": {
+      "trades": 87,
+      "per_day": 0.97,
+      "winners": 55.2,
+      "per_trade": 2.15,
+      "day_sum": 187.5,
+      "t": 1.23,
+      "pooled_gain": 140.2
+     },
+     "window": {
+      "trades": 11,
+      "per_day": 0.79,
+      "winners": 54.5,
+      "per_trade": -0.15,
+      "day_sum": -1.6,
+      "t": -0.03,
+      "pooled_gain": -8.6
+     },
+     "verdict": "REJECT as a replacement. It raises winners (45 % -> 55-61 %) and makes the median day positive, and it holds up to delays. But out of sample it makes less than the original: judged +187.5 vs +235.7, window -1.6 vs +58.3. Its judged result is only about 1.2-1.6 null standard deviations above either null. The expiry extension is negative on found and window, so do not use it on expiry."
+    },
+    {
+     "name": "F2 orb4_rev45: first-break fade of the 30/45/60/90-minute ranges after 10:15, reversion ladder",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_orb_late_plus\\gen_orb4_rev45.py",
+     "description": "One first-break fade per opening range of 30, 45, 60 and 90 minutes. Each is kept only when its first minute-end break comes at or after 10:15, searched until the range's end + 195 minutes. One position at a time. Normal days use F1's reversion ladder; expiry days use fastlab.EXP on a 45-minute clock.\nExpiry rows: found 31 trades -52.8; judged 30 trades +146.7 (t 0.88, top-5 trades 184 % of the sum); window 5 trades -56.2.\nFound plateau:\n- retrace 0.4 / 0.6 / 0.8 / 1.0: +259 / +273 / +331 / +337\n- fixed tp 15 / 20 / 25 %: +351 / +299 / +271\n- champion's ladder: +256\n- earliest minute 45 / 60 / 75: +264 / +273 / +190\nPer range on judged: orb60 +186, orb30 / orb45 / orb90 about 0 each. On found orb30 +143, orb45 +95, orb90 +81, orb60 -51.\nTop-5 day share: found 0.61 (+106 without the 5 best days), judged 1.33 (-61.6).\nDelays +30 / +120 s: found +264.7 / +238.6, judged +135.3 / +182.1, window -77.4 / -74.1.\nNulls (20 seeds):\n- coin side at the same seconds: found -1.6 (sd 171, p90 230), judged -108 (sd 213, p90 137), window -24 (sd 76)\n- random seconds at the same trade rate: found -82 (sd 138, p90 22), judged +62.6 (sd 157, p90 234), window -6 (sd 72)",
+     "day_types": "normal (numbers below); expiry in description",
+     "needs_captured_data": false,
+     "found": {
+      "trades": 117,
+      "per_day": 1.3,
+      "winners": 61.5,
+      "per_trade": 2.3,
+      "day_sum": 272.7,
+      "t": 1.91,
+      "pooled_gain": 301.5
+     },
+     "judged": {
+      "trades": 113,
+      "per_day": 1.26,
+      "winners": 53.1,
+      "per_trade": 1.61,
+      "day_sum": 187.1,
+      "t": 1.07,
+      "pooled_gain": 108.8
+     },
+     "window": {
+      "trades": 15,
+      "per_day": 1.07,
+      "winners": 46.7,
+      "per_trade": -2.46,
+      "day_sum": -50.9,
+      "t": -0.91,
+      "pooled_gain": -126.6
+     },
+     "verdict": "REJECT. The extra ranges add about 0.3 trades a day but no money out of sample. Judged equals F1 (+187.1 vs +187.5), the window loses -50.9 (pooled -126.6), and on judged it beats random timing at the same trade rate by only about 0.8 sd. The found gain from the 45/90-minute ranges did not carry over. The 6-range version (gen_orb6_rev45.py: judged +143.8 at 1.57 trades a day, window +37.0, pooled +35 / -13) is worse still on judged."
+    }
+   ],
+   "ideas_for_round2": [
+    "Only the original 30/60-minute rule survives. Check it on the holdout year and the four-year 1-minute lab (run owner) before any pool row. The 30- and 60-minute ranges trade places between found and judged, so judge the pair together, never one range alone.",
+    "Change one exit element at a time. The original's out-of-sample money comes from ramp-floor exits (judged: 21 FLOOR exits at +19.5 %). The reversion ladder removed the floor and turned most trades into clock exits near 0. Next test: the champion's ladder with only the trail widened (to 60-100 points), or a retrace target added on top of the floor.",
+    "The old-extreme trigger (a fresh session extreme after an extreme 30-60 minutes old) made +312 to +380 on found with the champion's ladder, and a coin for the side at the same seconds still kept +150. Its value is volatility timing, not direction. Test it as a FOLLOW entry, or with a side chosen by a slower trend (er3600 or the 60-minute move), on found and then the four-year lab.",
+    "Expiry days: the late ORB fade beat the 15-minute orbfade on judged (+128 / +147 vs -195; orbfade t -4.7, 3 of 25 days up) but lost on found and window. On judged the 15-minute break CONTINUED. A sign-switching expiry rule (follow early breaks, fade late ones) is the natural test, judged on the holdout year's MYTHOS expiry bars.",
+    "Measure pure addition with a champion-priority pool: the idea trades only while the champion is flat. On found, 17-37 displaced champion trades with summed returns of about -85 to -170 % inflate every pooled gain here; the found champion's normal days lose -410.",
+    "More trades without dilution: every extra trigger here (ranges 45/75/90/120, a second fade, old extremes) moved day_sum around rather than adding it. More trades from this family are unlikely; look for a different, uncorrelated afternoon family instead of more fades of the same morning range."
+   ],
+   "harness_issues": [
+    "Cost on the shared machine: importing arena took 53-94 s, a context took 2.5-4.5 s per session, and a found pass took 4-11 minutes. So 15 arena.evaluate calls do not fit in 40 minutes. I used a one-pass mirror (arena.run_day, stats and pool unchanged; arena._price memoised per session inside my own process, no shared file edited). The mirror reproduces the opening agent's arena.evaluate for gen_orb_late.py on the window exactly: 11 trades, +58.3, pooled +43.2.",
+    "The arena docstring is stale. It says normal days are model-priced and that judged expiry days are skipped. Now all 115 judged sessions (including 25 expiry) and every found and window session have minute history, and the champion cache (sig [250, 246]) has judged expiry trades (champion judged expiry day_sum -668.9). Judged-expiry pooled gains are therefore real for the first time in this round.",
+    "Re-scoring the same generator now gives different found numbers than round 1 (gen_orb_late.py found +149.4 now vs +176.5 then, and the champion's found normal -410.4 vs -361.8), because history and the champion cache changed in between. Round-1 and round-2 numbers are not directly comparable.",
+    "On judged expiry days the 15-minute orbfade gives identical results with a 15- or 45-minute clock: every trade exits on the 15 % stop or the 25-point trail before 900 s, so the hold override is inert there. This is not a bug, but it means a clock change on expiry days only matters for trades that survive the first 15 minutes."
+   ]
+  }
+ ],
+ [
+  "Refine:r2_expiry_book",
+  {
+   "theme": "r2_expiry_book",
+   "summary": "Tuning used only the 23 found expiry days. All pricing went through arena.run_day on real-IV prices, with pricing memoised inside my own process; no shared file was edited. 203 variants were logged on found, then 3 finalists were run once each on found, judged (25 real-IV expiry sessions) and window (4). The baseline is the cached champion's expiry book: found -306.8 (245 trades, -2.25 % a trade, 7 of 23 days up), judged -668.9 (438 trades, t -2.72, 6 of 25 up), window +95.7. The random null on found expiry is -2.4 to -2.9 % a trade, so the champion's breakout is no better than random entries there.\n\n(1) Hold 2700 on the champion's expiry breakout does NOT help. On found it gave -351.0 against -306.8. Hold 1800 gave -245.7, and hold 3600 was identical to 2700 because the 25-point trail, the pex floor and the premium trail always exit first. The +218 vs +112 that exits_fade found was for the fade streams' expiry trades, not for the breakout. Rejected on found, so it was never judged.\n\n(2) The oi_flow writer-flow signal as an exit for LOSING trades (F1). A trade leaves at a minute end when the forward is against it and the 15-minute PCR change has turned against it by q. On found it was a plateau for q 0.075-0.20: +28 to +41 against the champion, paired day t 1.2-2.1, at the same trade count; q 0.05 was -17. Out of sample it was mixed: judged +65.3 (-603.6 vs -668.9), window -74.1 (+21.6 vs +95.7), about -9 net. It is no real edge and does not change the sign of the champion's expiry losses.\n\n(3) Additive streams on found. The champion takes about 11 expiry trades a day, so any stream that holds the single slot shows a pooled gain partly by crowding it out. I therefore pooled a zero-return copy of each stream's trades with the champion (null_gain) and took contrib = pooled_gain - null_gain. Results:\n- The late deep-ITM momentum (gk, dt 0.70/0.80/0.90) was positive at every dt (+168 / +82 / +40 alone), so the plateau holds.\n- The OR15 slow failure (fb) gave +216, and the writer-flow exit nudged it to +248.\n- The busy-follow leg was positive alone in 33 of 36 cells (W 10/15, z 0.15-0.25, P(busy) 0.6-0.8, all sides or PE only). Pooled, PE-only beat all-sides in contrib in all 9 W10 cells.\n- Call-wall abandon was +493 (reference only; it already failed out of sample).\n\n(4) PE-over-CE. Found expiry days drifted down (16 of 23 days down, mean -28 points), so the found asymmetry is partly drift. On judged the busy-follow puts lost -1.79 % a trade and the calls -2.93 %. The direction held, but neither side makes money.\n\nFinalists, judged once:\n- F2 (gk80 + fb + busy-follow PUT side, all with the writer-flow exit, in that order) is positive alone and pooled in all three splits. Found +324.2 (pooled gain +302, contrib +365). Judged +79.8, t 0.47, 3.0 trades a day (pooled gain +175.5, null +31, contrib +144). Window +34.1 (pooled gain +20.5, contrib -25).\n- The F3 control (busy-follow on both sides) failed: judged -110.8, window -46.1.\n- Judged by stream for F2: gk 9 trades at +14 to +17 % a trade and fb 28 trades at +3 % carry it. The busy-follow put leg lost (38 trades, -1.8 %).\n- F2 is lottery-shaped. Its judged median trade is -3 %, only 7 of 25 days are up, and without its best 3 days it is -156.\n\nAccount-level effect on judged expiry (F2 pooled with the champion): -668.9 becomes -493.4, about +7 % of a day's capital per expiry day, with about 0.6 more trades a day. The expiry account stays clearly negative: the champion's breakout is the leak, and no exit change fixed it.\n\nCaveat: gk and fb were picked because their own agents had already seen them pass judged on 10-13 sessions, so F2's judged result is not fully independent. The holdout year (no OI there, so the gk + fb part only) is the real test.",
+   "variants_tried": 206,
+   "candidates": [
+    {
+     "name": "F2_book_pe: additive expiry book (gk80 late deep-ITM momentum + OR15 slow failure + busy-state follow PUT side only, writer-flow exit q0.10 on losing trades)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_expiry_book\\gen_book_pe.py",
+     "description": "Expiry days only. Three streams in priority order, one position at a time, each on the champion's expiry ladder plus one added exit. Stream 1 is greeks_select gk.make(mom, W20, g0.30, dt0.80), as pre-registered and not re-tuned. Stream 2 is the failed_brk OR15 slow failure, unchanged. Stream 3 is the regime HMM busy-state follow of a 10-min 0.2-sigma stretch, P(busy) >= 0.7, PE only. The added exit: a losing trade leaves at a minute end when the 15-min PCR change has turned against it by 0.10. Pooled with the cached champion it adds about 0.5-1.3 trades per expiry day. pooled_gain = pooled day_sum minus the champion alone. With a zero-return copy of the same trades pooled instead (null), the contribution beyond crowd-out is +365 found, +144 judged, -25 window.",
+     "day_types": "expiry",
+     "found": {
+      "trades": 73,
+      "per_day": 3.17,
+      "winners": 42.5,
+      "per_trade": 5.34,
+      "day_sum": 324.2,
+      "t": 1.58,
+      "pooled_gain": 302.1
+     },
+     "judged": {
+      "trades": 75,
+      "per_day": 3,
+      "winners": 34.7,
+      "per_trade": 2.09,
+      "day_sum": 79.8,
+      "t": 0.47,
+      "pooled_gain": 175.5
+     },
+     "window": {
+      "trades": 10,
+      "per_day": 2.5,
+      "winners": 40,
+      "per_trade": 3.38,
+      "day_sum": 34.1,
+      "t": 0.41,
+      "pooled_gain": 20.5
+     },
+     "needs_captured_data": true,
+     "verdict": "Weak but consistent: positive alone and pooled in found, judged and window, and the only expiry idea here that adds on judged beyond crowding out the champion (contrib +144). Not proven, for four reasons. Judged t is 0.47. The result is lottery-shaped (median trade -3 %, 7 of 25 judged days up, ex-top-3 days -156). The gk and fb streams were chosen knowing they had passed judged before, so judged is partly contaminated. The new element, the busy-follow put leg, lost on judged (-1.8 % a trade, worse than the -0.7 to -1.1 % random null). Recommend a shadow book. Pre-register gk80 + fb without the busy-follow leg for the holdout; it does not need the OI exit or captured data if that exit is dropped."
+    },
+    {
+     "name": "F1_champ_oiexit: the champion's expiry breakout with the writer-flow exit for losing trades",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_expiry_book\\gen_champ_oiexit.py",
+     "description": "The champion's own expiry entries (lab1s.sig_exp) with one added exit. At each minute end after the fill, if the forward is against the trade and the 15-min PCR change has turned against it by 0.10 (CE: dpcr15 <= -0.10; PE: >= +0.10), sell. Same trade count as the champion. It REPLACES the champion's expiry exits, so pooled_gain here = F1 day_sum minus the cached champion's expiry day_sum. Found plateau q 0.075-0.20: +28 to +41, paired day t 1.2-2.1; q 0.05 was -17.",
+     "day_types": "expiry",
+     "found": {
+      "trades": 247,
+      "per_day": 10.74,
+      "winners": 24.7,
+      "per_trade": -1.87,
+      "day_sum": -272,
+      "t": -0.69,
+      "pooled_gain": 34.8
+     },
+     "judged": {
+      "trades": 449,
+      "per_day": 17.96,
+      "winners": 30.3,
+      "per_trade": -1.2,
+      "day_sum": -603.6,
+      "t": -2.13,
+      "pooled_gain": 65.3
+     },
+     "window": {
+      "trades": 87,
+      "per_day": 21.75,
+      "winners": 37.9,
+      "per_trade": 1.39,
+      "day_sum": 21.6,
+      "t": 0.17,
+      "pooled_gain": -74.1
+     },
+     "needs_captured_data": true,
+     "verdict": "Rejected. The gain was small and positive on found and judged but -74 on the 4 window days, about -9 net out of sample. Writer flow used as an exit does not fix the champion's expiry book, which stays clearly negative (judged t -2.1). Hold 2700 for the same entries was rejected on found (-351 vs -307)."
+    },
+    {
+     "name": "F3_book_all: control for F2, the same book with the busy-follow leg on both sides",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_expiry_book\\gen_book_all.py",
+     "description": "Identical to F2 except the HMM busy-state follow trades both CE and PE. F2 minus F3 out of sample tests the PE-over-CE asymmetry.",
+     "day_types": "expiry",
+     "found": {
+      "trades": 100,
+      "per_day": 4.35,
+      "winners": 38,
+      "per_trade": 3.89,
+      "day_sum": 313.1,
+      "t": 1.31,
+      "pooled_gain": 319.9
+     },
+     "judged": {
+      "trades": 115,
+      "per_day": 4.6,
+      "winners": 33,
+      "per_trade": 0.26,
+      "day_sum": -110.8,
+      "t": -0.68,
+      "pooled_gain": 193.5
+     },
+     "window": {
+      "trades": 16,
+      "per_day": 4,
+      "winners": 25,
+      "per_trade": -2.02,
+      "day_sum": -46.1,
+      "t": -1.01,
+      "pooled_gain": -42.8
+     },
+     "needs_captured_data": true,
+     "verdict": "Rejected. Negative alone on judged and window. The CE busy-follow trades lose out of sample (judged -2.9 % a trade, window 0 of 6 winners), so F2 beats F3 by +191 on judged and +80 on window. That confirms the PE-over-CE asymmetry only as a relative effect. Found expiry days had a down drift (16 of 23 days down), and neither side's follow trades are profitable on judged."
+    }
+   ],
+   "harness_issues": [
+    "The champion's cached judged-expiry baseline is -668.9 over 438 trades on 25 sessions (t -2.72), not the -521 / 384 trades quoted in the task. The cache was rebuilt at 18:52 with more downloaded days, so earlier agents' judged-expiry pooled gains were measured against a different baseline.",
+    "arena.evaluate can only pool with the cached champion. A book cannot be scored against a modified champion (e.g. the champion's expiry entries with new exits). I used arena.pool and arena.stats directly on saved trades (final_combined.csv).",
+    "Exits: only fam.stall can be added to the ladder. An exit driven by external data (the OI writer-flow exit) has to be encoded as a per-trade hold, computed in the generator from minute ends after the signal. It is causal as built (decided at second j from bars closed by j and the forward up to j), but a static leak checker could flag it. An exit-callable hook in run_day would be cleaner and would let the champion's trades use it.",
+    "pooled_gain rewards simply occupying the slot: on judged, a zero-return copy of the book's trades already gains +31 against the champion. Every expiry idea should be reported with null_gain and contrib = pooled_gain - null_gain (score.py in my folder does this).",
+    "Importing arena (lab1s/hist1s/fastlab module-level loads) took about 95 s per process on the loaded machine; a context load took 4-7 s per expiry session."
+   ],
+   "ideas_for_round2": [
+    "Pre-register for the holdout: gk80 + OR15 slow failure ONLY (no busy-follow leg, no OI exit), so it needs no captured data. A post-hoc read of F2's judged trades says those two streams made +14 to +17 % (gk, 9 trades) and +3 % (fb, 28 trades) a trade, while the busy-follow leg dragged. Judge it by median trade and days up as well as day_sum, because it is lottery-shaped.",
+    "The real leak is the champion's expiry breakout: -307 found, -669 judged (t -2.7), about the random null. Hold 1800/2700/3600 and the writer-flow exit do not change its sign. Test its entries on the NEXT weekly expiry's contract (the calculus agent measured 27 %/hr carry on dte 0), or a cap of N expiry trades a day. If neither works, put it to the owner as a pool decision, not an exit tweak.",
+    "PE-over-CE on expiry days as a side-specific ladder rather than an entry filter. On judged, busy-follow puts lost 1.1 % a trade less than calls, and on found blind CE buys lost -3.1 % against -1.5 % for PE. Test on the holdout year's real-IV expiry days whether this is drift or structural spot-vol (put IV rising on falls): compare it with that year's expiry-day drift.",
+    "Late deep-ITM expiry momentum is the most consistent single stream: positive found at dt 0.70/0.80/0.90, judged +14 to +17 % a trade, window 1 trade -16 %. Widen its trade count with a lower g (0.25) or W 15/30 only after a holdout check, since it fires only about 0.4 times a day.",
+    "An expiry-day stream that never collides with the champion: fire only when the champion has been flat for N seconds, or only after 13:30 when gk fires. On judged the null gain is +31, so crowding out the champion is mildly positive there and negative on found. A collision-aware book would separate edge from slot effects."
+   ]
+  }
+ ],
+ [
+  "Refine:r2_tod_fade_council",
+  {
+   "theme": "r2_tod_fade_council",
+   "summary": "Negative result. Putting the round-1 fade survivors into one account on a clock gives more than 4 trades a day, but out of sample the edge drops to about zero. None of the three finalists should go live.\n\nMethod. I priced every signal from 11 streams (orbL, f3rt, f3tp, s10, s10tp, orbLtp, xf, thr, hmm, s60f, pb) on its own exit ladder, using arena's own functions (pick_strike, _price, fastlab.exit_ladder). That gave a found bank of 4,669 priced signals. Any schedule can then be replayed exactly as run_day would play the merged signal list. I checked this replay against arena.trades on 12 found sessions: 74 of 74 trades were identical, with a return difference of 0.0. I also ran one official arena.evaluate of F1 on the window split, and it matched the sealed-bank numbers exactly (82 trades, -128.4, pooled -149.0). Tuning used found only. The judged and window banks were built sealed and read once, for the three frozen finalists. Every variant is recorded in trials.jsonl (31 records).\n\nFound-split clock results, normal days, from base S0 (the 5 streams, 09:45-14:15; orbL from 10:15 with its own built-in cut-offs):\n- S0 made 149.4.\n- Stopping all fade entries at 13:00 (pm_off) made 306.0, t 1.12, with both halves positive. Ending at 13:30 made 314; ending at 14:45 made 129. Starting at 09:30 made 51; starting at 10:00 made -164.\n- So the round-1 clock (09:45-13:00) is confirmed on found. The start time is a sharp optimum, not a plateau.\n- Giving 13:00-14:30 to the champion's pullback (pb) lost: -4.31 % a trade in the union.\n- Giving 13:00-14:30 to the S60 trend-follow raised found normal to 341.7, but the second half went negative (-37), so it is not robust.\n\nLeave-one-out (found, pm_off): orbL adds +98, f3rt adds +33. thr (-31), s10 (-70) and xf (-149) each subtract, but none subtracts in both found halves. By my pre-set rule (drop a stream only if it subtracts in both halves), all five stayed.\n\nFinalists, judged then window:\n- F1 council_am, normal days: judged +7.7 (t 0.03, pooled -59), window -128.4 (t -1.75, pooled -149).\n- F1, expiry days: judged -64 (pooled +160), window -106 (pooled +65).\n- F2 (adds the afternoon trend stream) and F3 (HMM calm fade in place of s10) were no better.\n\nWhy the council fails is crowding. The frequent fades, s10 and xf, have no edge out of sample on their own: judged s10 +4.0, xf -1.3; window s10 -85, xf -82. Yet they take 70-85 % of the union's trades and block the rare streams that do hold up. orbL alone made judged +207 (t 1.40) and window +58, but inside the union it got only 21 of its 86 judged trades. f3rt on expiry days alone made judged +162 and window +34.\n\nLeave-one-out done after the finalists were frozen (diagnostic only): dropping s10 improves the account alone on all three splits. Only orbL adds on both found and judged. The signs for xf and f3rt flip between splits.\n\nThe pooled gains on expiry days come mostly from pushing the champion's expiry breakout out of the account. That breakout lost -668.9 on 25 judged expiry sessions.\n\nCompute: about 35 minutes (found bank 11 min, sealed banks 10 min, 1 arena.evaluate, the rest replays). Files are in D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_tod_fade_council\\: council.py (library), gen_council_am*.py, t1/t2/t3/f1/f2 logs, f1_final.csv, f2_crowding.csv, c1_equiv.log.",
+   "variants_tried": 31,
+   "candidates": [
+    {
+     "name": "F1 council_am (five fade streams, 09:45-13:00 clock, nothing after 13:00)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_tod_fade_council\\gen_council_am.py",
+     "description": "One account, one position at a time, priority on exact-second ties in this order: orbL 10:15-13:00 (late 30/60-min opening-range break fade, default ladder), f3rt 09:45-13:00 (f20/f60/orb15 fades on the 60%-retrace reversion ladder), thr 09:45-13:00 (heavyweight thrust fade, default ladder), s10 09:45-13:00 (10-min 0.2-sigma stretch fade, default ladder), xf 09:45-13:00 (day-extreme box-break fade, sl 10%/trail 25/20 min). Expiry days: f3rt and s10, 09:45-13:00, on expiry ladders. Each stream keeps its round-1 ladder. Rows <= i only. Numbers below are normal days. Expiry days: found 93 trades (4.04/day), +4.54 %/trade, day_sum +335.3, t 1.71, pooled +233.8; judged 127 trades (5.08/day), +0.14, -64.0, t -0.47, pooled +159.8; window 20 trades, -5.28, -106.0, t -3.63, pooled +65.0.",
+     "day_types": "normal+expiry",
+     "needs_captured_data": false,
+     "found": {
+      "trades": 361,
+      "per_day": 4.01,
+      "winners": 42.7,
+      "per_trade": 0.69,
+      "day_sum": 306,
+      "t": 1.12,
+      "pooled_gain": 564.7
+     },
+     "judged": {
+      "trades": 420,
+      "per_day": 4.67,
+      "winners": 38.1,
+      "per_trade": 0.1,
+      "day_sum": 7.7,
+      "t": 0.03,
+      "pooled_gain": -59
+     },
+     "window": {
+      "trades": 82,
+      "per_day": 5.86,
+      "winners": 26.8,
+      "per_trade": -1.4,
+      "day_sum": -128.4,
+      "t": -1.75,
+      "pooled_gain": -149
+     },
+     "verdict": "REJECT. It meets the more-than-3-trades-a-day target (4-6 a day). Per trade it beats the random null on judged (+0.10 vs about -0.6 normal; +0.14 vs about -0.8 expiry) but not on the window (-1.40 vs about +0.05 normal; -5.28 vs about 0 expiry). Judged day_sum is about zero; the window is negative. Pooled gain across judged and window, both day types, is about +17, and the expiry part of that comes from displacing the champion's losing expiry breakout. Cause: s10 and xf have no out-of-sample edge, crowd the account, and block orbL and f3rt. The window numbers were confirmed by an official arena.evaluate."
+    },
+    {
+     "name": "F2 council_am_pm (F1 plus the afternoon trend handover: S60 follow 13:00-14:30)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_tod_fade_council\\gen_council_am_pm.py",
+     "description": "F1 plus a 13:00-14:30 trend stream on both day types: FOLLOW a 60-min move of 0.5 day-sigmas (tod_regimes S60, one per side per 30 min, default ladder). This is the test of whether 13:00-14:30 should go to trend entries. Giving it to the champion's pullback (pb) was also tested on found and lost (-4.31 %/trade). Normal-day numbers below. Expiry days: found 103 trades, +5.06, +436.6, t 1.94, pooled +167.4; judged 134 trades, -0.40, -146.4, t -1.14, pooled +142.2; window 22 trades, -5.36, -113.7, t -3.20, pooled +23.0.",
+     "day_types": "normal+expiry",
+     "needs_captured_data": false,
+     "found": {
+      "trades": 399,
+      "per_day": 4.43,
+      "winners": 41.6,
+      "per_trade": 0.7,
+      "day_sum": 341.7,
+      "t": 1.05,
+      "pooled_gain": 579
+     },
+     "judged": {
+      "trades": 463,
+      "per_day": 5.14,
+      "winners": 37.8,
+      "per_trade": 0.19,
+      "day_sum": -8.8,
+      "t": -0.03,
+      "pooled_gain": -53.9
+     },
+     "window": {
+      "trades": 88,
+      "per_day": 6.29,
+      "winners": 27.3,
+      "per_trade": -1.3,
+      "day_sum": -135.4,
+      "t": -1.94,
+      "pooled_gain": -123.6
+     },
+     "verdict": "REJECT. The afternoon trend stream does not help. On normal days S60 made +1.0 %/trade on judged (43 trades) and about 0 on the window (6 trades). On expiry days it lost -10.2 %/trade on judged (7 trades). Found had already shown an unstable second half (-37). Answer to the theme question: 13:00-14:30 should NOT go to fades (found: fades after 13:00 lose), but neither the champion's pullback nor the S60 follow earns it either. Leaving the account to the champion in the pool is the best of the three."
+    },
+    {
+     "name": "F3 council_am_hmm (F1 with the HMM calm-state fade in place of plain S10)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_tod_fade_council\\gen_council_am_hmm.py",
+     "description": "F1 with regime/gen_hmm_fadecalm in place of s10: the 10-min 0.2-sigma stretch is faded only when the hand-set 2-state HMM forward filter says P(busy) < 0.3. Normal and expiry days, 09:45-13:00. Normal-day numbers below. Expiry days: found 47 trades (2.04/day), +10.61, +487.2, t 2.33, pooled +364.8; judged 71 trades, +0.37, -4.4, t -0.03, pooled +35.4; window 9 trades, -3.08, -27.0, pooled +67.1.",
+     "day_types": "normal+expiry",
+     "needs_captured_data": false,
+     "found": {
+      "trades": 331,
+      "per_day": 3.68,
+      "winners": 46.8,
+      "per_trade": 0.91,
+      "day_sum": 343.6,
+      "t": 1.42,
+      "pooled_gain": 560.3
+     },
+     "judged": {
+      "trades": 374,
+      "per_day": 4.16,
+      "winners": 38,
+      "per_trade": -0.33,
+      "day_sum": -76.1,
+      "t": -0.3,
+      "pooled_gain": -160.9
+     },
+     "window": {
+      "trades": 71,
+      "per_day": 5.07,
+      "winners": 28.2,
+      "per_trade": -1.43,
+      "day_sum": -95.7,
+      "t": -1.05,
+      "pooled_gain": 158.4
+     },
+     "verdict": "REJECT. It was the best on found (t 1.42 normal, 2.33 expiry), but the HMM fade itself lost out of sample: -2.65 %/trade on judged normal days, -3.72 on window normal, -1.32 on judged expiry. The +158 window pooled gain is noise: the stream alone lost on those days. On expiry days it takes only about 2 trades a day."
+    }
+   ],
+   "ideas_for_round2": [
+    "SPARSE council, pre-registered now and to be tested only on the owner's holdout: only the rare streams that held up alone, orbL then f3rt on normal days (09:45-13:00) and f3rt on expiry days. Found only (judged and window already spent): normal 129 trades (1.43/day), +2.16 %/trade, day_sum +290.2, t 1.68 (halves +277 / +13); expiry 19 trades, +5.82 %/trade. It misses the 3-a-day target, but alone orbL made judged +207 (t 1.40) and window +58, and f3rt-expiry made judged +162 and window +34.",
+    "Pre-emption in the harness: let a higher-priority rare signal (orbL, f3rt) close and replace an open position from a frequent stream. Without it, frequent fades with no edge (s10, xf) take 70-85 % of the account and block the streams with edge. This is the mechanism behind the G1 failure and behind all three finalists here.",
+    "Expiry days: REPLACE the champion's 10-minute expiry breakout (-668.9 on 25 judged real-IV expiry sessions under the current cache) with f3rt on the 45-minute expiry ladder, instead of pooling behind it. Most of the expiry pooled gains in this round come from displacing that breakout.",
+    "Clock-exit handover: give fade trades hold = min(ladder hold, 13:00 - entry) so the account is flat at 13:00. Needs re-pricing; not done. Found shows fade ENTRIES after 13:00 lose, but whether HOLDING fades into the afternoon loses was not separated.",
+    "Crowding asymmetry: stop-outs free the account quickly while winners hold, so a union of fades re-fades trend days. Try a signal-level side lockout the generator can compute: after a same-side fade signal, block further same-side fades for 30 min if the forward has moved further against it. It works as dedupe, not as a weather filter.",
+    "Leave-one-out done after freezing (diagnostic): dropping s10 improved the account alone on found, judged and window. Treat the plain S10 fade as a shadow book, not a live stream, unless a holdout test says otherwise.",
+    "For any council test, rank on the 'neutral' in-pool score (the idea's own surviving trades) and report how many champion trades were displaced. On found the champion loses, so raw pooled gain rewards displacing it (found pooled +565 versus neutral +431 for F1)."
+   ],
+   "harness_issues": [
+    "The cached champion trades (_champion_trades.parquet, rebuilt 18:52) differ from what round 1 used. Judged normal champ_day_sum is now +169.9 (round-1 logs: +375.8), found normal is -410.4 (was -361.8), and judged expiry now has 25 real-IV sessions with champ -668.9 (was 0 sessions). Round-1 and round-2 pooled gains are not comparable.",
+    "Per-stream judged results under the current data and the 09:45-13:00 clock differ from the round-1 reports: xf alone judged -1.3 (round 1: +120.6 all day), f3rt normal judged -12.0 (round 1: +153.6). Part of this is the clock, part is the history download changing the data. Round-1 finalist numbers should be re-run before anyone cites them.",
+    "The machine was heavily loaded. Importing arena took about 90 s, and a context took 5-7 s per session, so a found bank of 11 streams took 11 minutes. A shell-level py call that only printed a CSV once took more than 2 minutes.",
+    "The judged split partly determined which streams were in this council (skeptic-confirmed after round-1 judged looks), so judged is not a fully clean test for a council of them. Only the holdout is.",
+    "run_day has no pre-emption: a later, higher-quality signal cannot replace an open position. Exits cannot depend on another stream's signal either. Because of this, a council of many streams turns into 'first come takes the account'."
+   ]
+  }
+ ],
+ [
+  "Refine:r2_regime_pool",
+  {
+   "theme": "r2_regime_pool: regime-switched account (calm tape fades, busy tape trends)",
+   "summary": "Negative result. Used as a switch that replaces the champion, the HMM regime account loses money on the data it was not tuned on. On found it looked strong, but none of the three finalists is profitable on judged or window, and all three trail the champion on window.\n\nWhat I built: one all-in account. The forward-filtered 2-state HMM from round 1 (regime_lib.p_busy, hand-set parameters) reads the last completed minute at each decision second and picks which family may open the single position.\n- CALM: the fade council. On normal days that is the 10-minute 0.2-em stretch fade (f10), orb_late and xfade; on expiry days, f10.\n- BUSY: the champion's own entries (gen_champion), plus the 10-minute stretch follow (w10) on expiry days. Variants also add the 60-minute 0.5-em stretch follow (w60).\n- Files: gen_rp_*.py, rp_gen.py and rp_lib.py.\n\nHow I tuned and tested:\n- I priced every candidate entry of every family on found alone through arena.run_day (s1_cache.py). Switch rules were then replayed exactly as run_day takes signals (sim.py).\n- The finalists rerun through run_day on found give identical numbers to the replay (860.1 / 1168.3 / 1292.2).\n- Judged and window ran ONCE per finalist (s6_final.py) through arena.run_day and arena.stats on evaluate's day lists, with has_wx frozen at the start. It also ran +30/+120 s delays and a 5-seed random null with the same trade count, sides and exits per day.\n- The champion was re-priced in the same pass. It matches the cached champion exactly: judged 681 trades, -499.0; window 140 trades, +367.9.\n\nFOUND (tuning; champion alone -717.2, t -1.69, 3.72 trades/day):\n- spec (the theme design, 0.3/0.7): +860.1, t 1.94, 4.99/day.\n- w60 (spec + 60-minute follow when busy): +1168.3, t 2.40, 5.32/day.\n- switch05 (pure 0.5 switch, no dead band, + w60): +1292.2, t 2.66, 5.90/day.\n- Plateau: thresholds 0.2/0.8, 0.3/0.7, 0.4/0.6, 0.5 and mid=both all gave +1107 to +1300.\n- switch05 delays: +30 s gives +995, +120 s gives +954. The null gives -829 to -2132.\n\nJUDGED (champion alone -499.0, t -1.15: normal +169.9, expiry -668.9):\n\n| Finalist | All days | Normal | Expiry | vs champion |\n|---|---|---|---|---|\n| spec | -244.4 (t -0.66) | +62.5 | -307.0 | +254.6 |\n| w60 | -8.1 (t -0.02) | +312.1 | -320.2 | +490.9 |\n| switch05 | -306.0 (t -0.74) | +141.7 | -447.6 | +193.0 |\n\n- Every gain over the champion comes from cutting the champion's expiry-day breakout losses.\n- switch05 delays: +30 s gives -559, +120 s gives -591. The null gives -1135 to -2289.\n\nWINDOW (champion alone +367.9: normal +272.2, expiry +95.7):\n- spec +1.2, w60 -49.3, switch05 -158.9, which is 367 to 527 below the champion.\n\nWhere it breaks, by family:\n- The calm stretch fade f10 on normal days turned negative out of sample: +1.0 to +1.3 per trade on found, -1.2/-1.3 on judged, -1.9/-2.7 on window. On expiry days it gave +6.8/+9.5 on found, +0.4/+0.8 on judged, -10 to -12 on window.\n- The champion's expiry breakout looked state-dependent on found: -4.30 per trade calm, +3.92 busy. Restricted to busy it lost on judged (-1.8 to -2.3 per trade, 104-134 trades).\n- The one component positive on both halves is the busy-state 60-minute follow (w60) on normal days: found +235 (45 trades, +5.2 per trade), judged +274 (48 trades, +5.7), window -35 (6 trades).\n\nDay gauge known by 10:15, set on the four-year lab before 2024-11-14 (normal days only): a busy first hour (rv1h, top tercile) favoured trend families (+6.79 vs -0.22 per session). The same cuts did not carry to found: the champion pullback made -1.10 per trade on high-rv1h days and +3.38 on low ones. Adding the gauge as a second switch input lowered found from 1168 to 1025, so I dropped it.\n\nOn the four-year lab before the holdout, the intraday state split itself did hold for trend families: +1.36 per trade busy vs +0.09 calm.\n\nAdditive view, computed after judging, not tuned (s7): the champion trades unrestricted and is first on a tie; the finalist's other trades fill the gaps.\n- spec adds +1117 found, +254 judged, +29 window.\n- w60 adds +1382 found, +323 judged, -6 window.\n- Pooled winners never fall more than 1.4 points below the champion's. Trades per day roughly double on normal days.\n- Pooled t is still below 1 on judged normal days (w60: 0.93).\n\nBottom line: the switch's entries beat random at the same trade rate by about 2 % a trade, but that does not cover what all-in at-the-money buying costs. As a replacement for the champion, the switch fails tests 1, 3 and 6.",
+   "variants_tried": 13,
+   "candidates": [
+    {
+     "name": "w60: HMM switch (calm fade council / busy champion + 60-min stretch follow), 0.3/0.7",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_regime_pool\\gen_rp_w60.py",
+     "description": "One all-in account switched by the forward-filtered 2-state HMM (P(busy) from 1-minute closes up to the last completed minute). CALM (P<0.3): normal days f10 (10-min 0.2-em stretch fade), orb_late, xfade; expiry days f10. BUSY (P>=0.7): the champion's entries plus the 60-min 0.5-em stretch FOLLOW, plus the 10-min follow on expiry days. Between: no trade. Each family keeps its own exits. Numbers are for all days (normal + expiry). pooled_gain = the champion unrestricted pooled with this account minus the champion alone.",
+     "day_types": "normal+expiry",
+     "needs_captured_data": false,
+     "found": {
+      "day_sum": 1168.3,
+      "per_day": 5.32,
+      "per_trade": 1.84,
+      "pooled_gain": 1382.3,
+      "t": 2.4,
+      "trades": 601,
+      "winners": 41.4
+     },
+     "judged": {
+      "day_sum": -8.1,
+      "per_day": 6.65,
+      "per_trade": -0.01,
+      "pooled_gain": 323.3,
+      "t": -0.02,
+      "trades": 765,
+      "winners": 36.5
+     },
+     "window": {
+      "day_sum": -49.3,
+      "per_day": 6.83,
+      "per_trade": 0.13,
+      "pooled_gain": -6.1,
+      "t": -0.36,
+      "trades": 123,
+      "winners": 32.5
+     },
+     "verdict": "FAIL as a switch replacing the champion. Judged -8.1 (normal +312.1 t 0.85, expiry -320.2) is better than the champion's -499.0 only because the champion's expiry breakout loses -668.9. Window -49.3 vs the champion's +367.9. On window it takes fewer trades a day than the champion (6.83 vs 7.78), so it fails the more-trades requirement there. Its one durable part is the busy-state 60-min follow on normal days (found +5.2, judged +5.7 per trade). As a pool book next to an unrestricted champion it adds +323 on judged and -6 on window: worth testing as an additive book, not as a switch."
+    },
+    {
+     "name": "switch05: pure HMM switch at P(busy)=0.5 (no dead band), trend family = champion + w60 (+ w10 on expiry)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_regime_pool\\gen_rp_switch05.py",
+     "description": "The same families as w60 but with no dead band: P(busy) < 0.5 opens the fade council and >= 0.5 opens the trend family. It is the most switch-like, takes the most trades, and was the found leader. All days. Delays and a 5-seed null at the same count, sides and exits were run on every split.",
+     "day_types": "normal+expiry",
+     "needs_captured_data": false,
+     "found": {
+      "day_sum": 1292.2,
+      "per_day": 5.9,
+      "per_trade": 1.98,
+      "pooled_gain": 1395.4,
+      "t": 2.66,
+      "trades": 667,
+      "winners": 41.4
+     },
+     "judged": {
+      "day_sum": -306,
+      "per_day": 7.5,
+      "per_trade": -0.16,
+      "pooled_gain": 172.8,
+      "t": -0.74,
+      "trades": 862,
+      "winners": 35.2
+     },
+     "window": {
+      "day_sum": -158.9,
+      "per_day": 8.17,
+      "per_trade": -0.31,
+      "pooled_gain": -206.5,
+      "t": -1.37,
+      "trades": 147,
+      "winners": 30.6
+     },
+     "verdict": "FAIL. Best on found (+1292, t 2.66), but judged -306 (t -0.74; normal +141.7, expiry -447.6) and window -158.9 against the champion's +367.9. The edge is not robust to timing: judged at +30 s gives -559 and at +120 s gives -591. It does beat random at the same trade rate: judged nulls -1135 to -2289, window nulls -199 to -551. So the entries carry roughly +2 % a trade over random, which is not enough to pay the cost of all-in at-the-money buying. It is the only finalist with more trades a day than the champion on every split (found 5.90 vs 3.72, judged 7.50 vs 5.92, window 8.17 vs 7.78)."
+    },
+    {
+     "name": "spec: the theme's switch (calm fade council / busy champion + expiry busy-follow), 0.3/0.7",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_regime_pool\\gen_rp_spec.py",
+     "description": "The theme exactly as specified. CALM (P(busy)<0.3) opens the fade council (calm 10-min stretch fade, orb_late, xfade; expiry days only the calm fade). BUSY (>=0.7) opens the champion's own entries plus the 10-min stretch follow on expiry days. Between: no trade. All days.",
+     "day_types": "normal+expiry",
+     "needs_captured_data": false,
+     "found": {
+      "day_sum": 860.1,
+      "per_day": 4.99,
+      "per_trade": 1.44,
+      "pooled_gain": 1117.3,
+      "t": 1.94,
+      "trades": 564,
+      "winners": 41.1
+     },
+     "judged": {
+      "day_sum": -244.4,
+      "per_day": 6.39,
+      "per_trade": -0.21,
+      "pooled_gain": 254.1,
+      "t": -0.66,
+      "trades": 735,
+      "winners": 35.9
+     },
+     "window": {
+      "day_sum": 1.2,
+      "per_day": 6.5,
+      "per_trade": 0.45,
+      "pooled_gain": 28.9,
+      "t": 0.01,
+      "trades": 117,
+      "winners": 33.3
+     },
+     "verdict": "FAIL as a switch. Judged -244.4 (normal +62.5, expiry -307.0) and window +1.2 against the champion's +367.9. It has fewer trades a day than the champion on window (6.50 vs 7.78). Its pooled view, computed after judging (the champion unrestricted, the account's other trades in the gaps), is the only one that adds in all three splits: +1117 / +254 / +29, winners within 0.4 points. That is a weak hint that the calm council plus the expiry busy-follow can be an additive shadow book, not a regime switch."
+    }
+   ],
+   "ideas_for_round2": [
+    "Test the busy-state 60-minute 0.5-em stretch FOLLOW (w60) on normal days alone as an ADDITIVE pool book next to an unrestricted champion. It is the only component positive on both halves (found 45 trades +5.2 %/trade, judged 48 trades +5.7 %/trade; window 6 trades -5.3 %). Check a plateau over W 45/60/90 and z 0.4/0.5/0.6, and the four-year lab before 2024-11-14 (trend families there: +1.36 per trade busy vs +0.09 calm).",
+    "Drop the calm 10-minute stretch fade (f10) from normal-day councils. Out of sample it turned negative in every finalist (judged -0.5 to -1.3 %/trade, window -1.9 to -2.7). orb_late held better (judged +2.1 to +3.6 %/trade, but only 17 trades).",
+    "De-seasonalise the HMM. The busy state is partly a time-of-day proxy (the U-shaped intraday volatility). Divide 1-minute returns by a causal time-of-day volatility profile (from prior sessions) before filtering, or use a 3-state HMM, and re-ask whether the state still separates fades from trends.",
+    "Tie exits to the regime: close a calm-state fade when P(busy) crosses 0.7, and close a busy-state follow when it falls below 0.3. Today the state only gates entries, and each family keeps its ladder after the regime it was bought in has ended.",
+    "Work on the cost side rather than adding entries. At 6-8 trades a day, random entries with the same sides and exits lose about 2-3 % a trade (nulls), and the switch's entries are only about 2 % better than that. Fewer, larger-edge entries or cheaper fills matter more than more entries.",
+    "Expiry days: the champion's breakout looked state-dependent on found (calm -4.3 vs busy +3.9 %/trade), but busy-only lost on judged (-1.8 to -2.3 %/trade on 104-134 trades). Do not build on this split. The calm-fade-on-expiry with the fade3 45-minute ladder (found 15 trades, +24.5 %/trade) is too small a sample to trust without a four-year check, which needs expiry trades the four-year search table does not have.",
+    "The four-year 10:15 day gauge (a busy first hour means a trend day: trend families +6.79 vs fades -0.22 per session in the top tercile of first-hour realised vol, before 2024-11-14) did not transfer to the champion's pullback on found. Re-test it with w60 and breakout-type entries on the four-year lab and judged instead of the pullback."
+   ],
+   "harness_issues": [
+    "arena.run_day skips a signal whose contract has no minute history (realiv_series returns None) without advancing 'free' and without logging it. This is a selection effect, also flagged by r2_harness_fix.",
+    "realiv_series interpolates each minute's IV toward that minute's own close, so the IV path can run up to 59 s ahead of the decision (flagged by r2_harness_fix). Minute-end entries such as the stretch fades may be helped slightly.",
+    "has_wx changes during a run as the history download lands: judged now has 25 expiry sessions with minute history, against 7-11 in round 1, so round-1 judged expiry numbers are not comparable. I froze has_wx at the start of my final pass.",
+    "_champion_trades.parquet.sig says [250, 246] while the disk now holds more sessions (r2_harness_fix manifest: [400, 300]). I re-priced the champion in the same pass and it matched the cache exactly on judged (681 trades, -499.0) and window (140 trades, +367.9), so the cache is fine for these splits.",
+    "The four-year search table (work/h1/search4y.parquet) holds only normal-day trades, so a four-year check cannot cover expiry-day ideas.",
+    "arena.evaluate re-prices everything on every call. To stay within the compute budget, I priced each candidate once through run_day and replayed the switch rules from that cache. The replay matched run_day exactly on found (860.1 / 1168.3 / 1292.2 / champion 420 trades -717.2). A shared per-(day, strike, side, mode) price cache inside arena would make evaluate several times faster for everyone."
+   ]
+  }
+ ],
+ [
+  "Refine:r2_xfade_two_sided",
+  {
+   "theme": "r2_xfade_two_sided: day-extreme breaks, followed or faded by what IV says",
+   "summary": "Short version: the two-sided book the theme asked for does not work, and nothing I built clearly beats the round-1 xfade. None of the three finalists should be promoted.\n\n1. Real-IV re-score of squeeze/gen_xfade.py. Every split now has real-IV prices and minute data (found 113/113, judged 115/115, window 18/18).\n   - found normal: 410 trades, 4.56 a day, +0.88 % a trade, day_sum +405, t 1.99\n   - judged normal: 482 trades, 5.36 a day, +0.24 % a trade, +165, t 0.72, pooled gain +172. This is not the +0.72 the brief quoted. The champion's own judged normal day_sum is now +169.9; the round-1 model-priced scoring had +375.8.\n   - window normal: -1.23 % a trade, -86, the same as round 1.\n   - With entries 120 s late: judged -0.39 % a trade.\n   - Added on top of the champion plus the fade20/fade60/orbfade references, it gives -34 on judged and +25 on window. So its judged gain mostly overlaps trades the fade references already take; 41 % of its found trades overlap a reference trade in time.\n\n2. The IV split. I fitted the spot-vol norm on found normal minutes: o_iv5 = -0.0113 - 0.00319 x f_mom5 (residual sd 0.170) and o_iv15 = -0.0329 - 0.00283 x f_mom15 (sd 0.244). R2 is only 0.07; it is saved in ivfit_found.json.\n   - The theme's guess is wrong on found. Following a fresh day-extreme break loses in every IV quintile: -2.0 to -6.2 % a trade, and worst (-6.2) when IV is bid hardest.\n   - Fading is best in that same top quintile (+1.83 % a trade). Bid IV at a new extreme marks exhaustion, not a driven move.\n   - All 16 two-sided variants (z5 or z15, threshold 0.5 or 1.0 sd, three ladder pairs, plus fade-only and follow-only halves) did worse than fading every break. The best was +0.10 % a trade, with its follow half at -3.0.\n   - IV as a filter on the fade also hurts: fade only when z15 < 1 gave +0.62 vs +0.88.\n   - Near-extreme (top 10 %) breaks with the IV split: -0.50 and -1.41 % a trade.\n   - Expiry days: the two-sided book -1.83 and -3.53, fade alone -1.18, follow alone -1.89 % a trade.\n\n3. Cures for the delay fragility, on found.\n   - The reversion ladder on the break entries: +1.19 % a trade, but -0.02 when 120 s late.\n   - The confirmation entry (first 1-minute close back inside the broken box) with the reversion ladder: +0.75 % a trade, and +0.73 when 120 s late. It was the only delay-proof variant, but it failed on judged (-0.98 % a trade, -212).\n   - Using the confirmation fade as a second chance after the break fade: those trades lost -0.94 % a trade.\n\n4. The skeptic's day-type gauge (er3600 and day range in em units).\n   - As a switch to following the break on trend days: +0.82 % a trade, below plain fading, because the follow trades lost -2.3.\n   - As a switch to cash on trend days (finalist xfade_gauge): found +1.07 % a trade, +420, t 2.22. Judged +0.30, +171, t 0.78, pooled gain +193. Window -0.72, -49. On top of the champion plus references: judged -24, window +49.\n\nMethod:\n- Each process starts slowly (about 100 s of imports) on the shared machine, so I made no arena.evaluate calls.\n- One found pass built 23,392 single-trade results with arena.run_day; every found account was replayed from those. The replay matches the generators run through run_day trade for trade on 4 sessions (p4_verify.py).\n- One pass over judged and window ran the 3 finalists through the harness's own path: arena.context, the generator, run_day, arena.stats and arena.pool.\n- 56 found variants plus 6 final rows are in trials.jsonl; the 120 s delay rows were reported, not used to choose.\n- Compute was about 30 minutes, one process at a time, single-threaded. The holdout was never touched.",
+   "variants_tried": 56,
+   "candidates": [
+    {
+     "name": "xfade_gauge (xfade, standing down on trend days)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_xfade_two_sided\\gen_xfade_gauge.py",
+     "description": "The round-1 day-extreme break fade (same entries; ladder sl 10 %, trail 25 points, hold 20 min). On a trend day so far (er3600 >= 0.1423 and day range so far >= 0.823 em; the 75th and 60th percentiles of found break events) it does not trade, because following the break there also lost (-2.3 % a trade). Normal days only.",
+     "day_types": "normal",
+     "found": {
+      "trades": 369,
+      "per_day": 4.1,
+      "winners": 47.2,
+      "per_trade": 1.07,
+      "day_sum": 420.1,
+      "t": 2.22,
+      "pooled_gain": 548.9
+     },
+     "judged": {
+      "trades": 417,
+      "per_day": 4.63,
+      "winners": 42.4,
+      "per_trade": 0.3,
+      "day_sum": 171.3,
+      "t": 0.78,
+      "pooled_gain": 192.6
+     },
+     "window": {
+      "trades": 60,
+      "per_day": 4.29,
+      "winners": 31.7,
+      "per_trade": -0.72,
+      "day_sum": -48.6,
+      "t": -0.89,
+      "pooled_gain": -72.5
+     },
+     "needs_captured_data": false,
+     "verdict": "Not promotable. It is a slightly better xfade on found and judged, but judged t is 0.78 and the window is negative. On top of the champion plus fade20/fade60/orbfade it adds -24 on judged and +49 on window, so it adds no clearly separate edge. 120 s late: judged -0.12, window -0.79 % a trade. Still fragile."
+    },
+    {
+     "name": "xfade re-scored on real-IV (round-1 squeeze finalist)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\squeeze\\gen_xfade.py",
+     "description": "Buys against a compressed-box break that is also a new day high or low. W = 5/10/20/30 minutes, sl 10 %, trail 25, hold 20 min, normal days. Re-scored unchanged; every split now uses real-IV prices.",
+     "day_types": "normal",
+     "found": {
+      "trades": 410,
+      "per_day": 4.56,
+      "winners": 46.3,
+      "per_trade": 0.88,
+      "day_sum": 405,
+      "t": 1.99,
+      "pooled_gain": 663.9
+     },
+     "judged": {
+      "trades": 482,
+      "per_day": 5.36,
+      "winners": 41.7,
+      "per_trade": 0.24,
+      "day_sum": 164.8,
+      "t": 0.72,
+      "pooled_gain": 172
+     },
+     "window": {
+      "trades": 73,
+      "per_day": 5.21,
+      "winners": 27.4,
+      "per_trade": -1.23,
+      "day_sum": -86.3,
+      "t": -1.23,
+      "pooled_gain": -75.4
+     },
+     "needs_captured_data": false,
+     "verdict": "Not promotable. On real-IV judged it makes +0.24 % a trade (t 0.72), not +0.72. 120 s late it turns to -0.39 on judged. On top of the champion plus the three fade references it adds -34 on judged and +25 on window. The edge lives in the first minute after the break, and the window loses."
+    },
+    {
+     "name": "xcb_rv (confirmation fade, reversion ladder)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_xfade_two_sided\\gen_xcb_rv.py",
+     "description": "After a day-extreme box break, waits for the first 1-minute close (within 15 min) with the forward back inside the broken box, then buys against the break. Exit: tp 20 %, sl 25 %, 45-min clock, no trail, no floor. This was the proposed cure for the delay fragility.",
+     "day_types": "normal",
+     "found": {
+      "trades": 242,
+      "per_day": 2.69,
+      "winners": 50.4,
+      "per_trade": 0.75,
+      "day_sum": 162.7,
+      "t": 0.81,
+      "pooled_gain": 80.5
+     },
+     "judged": {
+      "trades": 266,
+      "per_day": 2.96,
+      "winners": 43.6,
+      "per_trade": -0.98,
+      "day_sum": -212.1,
+      "t": -0.79,
+      "pooled_gain": -189.6
+     },
+     "window": {
+      "trades": 38,
+      "per_day": 2.71,
+      "winners": 42.1,
+      "per_trade": -0.61,
+      "day_sum": 1.4,
+      "t": 0.01,
+      "pooled_gain": 41.2
+     },
+     "needs_captured_data": false,
+     "verdict": "Rejected. On found it was robust to delay (+0.75, +0.73 at 120 s late), but on judged it lost -0.98 % a trade (-0.69 at 120 s late). This matches the failed_brk agent's result: fading confirmed failed breaks does not hold out of sample."
+    }
+   ],
+   "ideas_for_round2": [
+    "Exhaustion fade on bid IV (the reverse of this theme's guess). Found, single trades: at a downside day-extreme break with z5 (5-min ATM IV change beyond the spot-vol norm) in the top third, following loses -8.3 % a trade (n=208) while fading with calls makes +1.4 (xfade ladder) or +2.3 (reversion ladder). Needs a fresh found-tuned rule and an untouched test; judged and window are already used for this theme.",
+    "Days to expiry as a switch on the break fade. Found: +1.2 to +1.3 % a trade at dte 3-4, +0.07 at dte 2, -0.8 at dte 1. Fade only at dte >= 2, or shorten the hold near expiry.",
+    "Skew picks the side. Found: upside breaks with low put-call skew fade well (+2.2 % a trade); with high skew, following is the only positive follow cell (+0.9). A skew-based two-sided book could replace the IV-based one, which failed.",
+    "Map how fast the delay kills the edge (entries 5/15/30/60 s late) and compare with the Conductor's real signal-to-fill delay. If the live delay is a few seconds, the 120 s stress may be too harsh; if not, break fades are not tradeable.",
+    "Wide-range days (day range > 1.2 em so far): fade and follow both lose (-1.0 and -4.0 % a trade). Test one stand-down for every fade book (xfade, fade20/60, orb_late) on such days, applied jointly so it adds no new parameters per book.",
+    "Expiry days: break events lose in every form (fade -1.18, follow -1.89, IV split -1.8 to -3.5 % a trade). Stop spending agents on expiry break entries."
+   ],
+   "harness_issues": [
+    "I did not call arena.evaluate. Each new process spent about 100 s on imports on the loaded machine, so one found pass built single-trade results with arena.run_day and found accounts were replayed from them (one position at a time, free = i_out + cool, the same rule as run_day). The replay matched the generators run through run_day trade for trade on 4 sessions (p4_verify.py). Judged and window used one shared pass: arena.context, generator, arena.run_day, scored by arena.stats and pooled by arena.pool with arena.champion_trades, the same as evaluate's loop.",
+    "Speed-only patches inside my own processes: arena._price is cached per (day, strike, side), and break events are cached per session (xlib.py). Neither changes any result; no shared file was edited.",
+    "The brief said xfade made +0.72 % a trade on real-IV judged; the current harness gives +0.24 over 482 trades. The champion's judged normal day_sum is now +169.9 (round 1 had +375.8), so round-1 judged pooled gains are not comparable with current ones.",
+    "o_iv is an ATM-straddle approximation whose strike jumps as the forward moves. The spot-vol fit explains only 7 % of 5-min and 15-min IV changes, so the IV residual is noisy. A per-strike IV of a fixed strike over the window would be cleaner.",
+    "Captured minute data (M) is now present for every session in found, judged and window (113/115/18), so the mfeat fallback is no longer needed."
+   ]
+  }
+ ],
+ [
+  "Refine:r2_fade_exits",
+  {
+   "theme": "r2_fade_exits: exit ladders built for reversion trades",
+   "summary": "Short answer: no candidate is promotable. The exit lesson is real, but it holds only in some market regimes.\n\nWhat I tested: 21 normal-day ladders and 10 expiry-day ladders. The ladders were the champion's ladder (CH), time ladders, carry-aware clocks, a shorter clock after 11:00, the stall rule, and new state exits written as callables. The state exits are: back to the rolling 10/20/30-minute mean, retrace to a mean frozen at entry, back to VWAP, the fitted 5/10-minute velocity stalling, and the held contract's real IV returning to its pre-stretch level. They plug into FL.exit_ladder through arena.run_day's stall hook, which I wrapped in-process in r2fx.py; no shared file was edited. Every ladder ran on 9 normal-day streams (orb_late, xfade, hmm_fadecalm, thrust, f20, f60, the 15-minute opening-range fade, fade3, and the union of the four survivors), 5 expiry-day streams, and 6 random entries a day. All pricing is arena.run_day's.\n\nFound split, with the exit's value separated from the entry's:\n- Random entries, normal days: CH ladder -0.92 %/trade; plain 45-minute ladder (sl 25 %, no trail, no floor) -0.60; rolling 10-minute-mean exit (R45mr06) -0.03; mean plus velocity +0.25. The mean exits make the ladder roughly cost-free.\n- Same xfade entries: day_sum +849 on R45mr06 (5.1 trades/day, 70.6 % winners, t 5.73, pooled +648) against +298 on CH and +405 on xfade's own ladder.\n- Robustness on found: every month positive; without the top 5 days +641; 30-s entry delay +648, 60-s +435; constant-IV model pricing +758; a 180-s minimum hold +762.\n- The four-fade book on R45mr06: +1030, 7.4 trades/day.\n- Velocity, IV-reversion, VWAP, carry clocks and the 11:00 clock never beat the plain rolling-mean exit on normal days. The HMM stream did best on CH, the ladder its entries were built on.\n- Expiry days: the champion's expiry ladder loses -3.31 %/trade on random entries. A 3 %-of-premium carry clock (EC3: about 7 minutes at the open and close, 13 mid-day; sl 25 %, no trail, no floor, no premium trail) makes +0.38.\n\nOut of sample, the 3 finalists in one pass (judged and window, once):\n- The mean exit still beats CH on the same entries in judged: xfade +102 vs -502 (+604); the book +60 vs -222.\n- It loses to CH in the window: xfade -106 vs +89. In that trending stretch even random entries make +1.83 %/trade on CH against +0.67 on the mean exit.\n- The fade entries lost their edge. Edge over random entries on the same ladder: found +1.79, judged +0.28, window about -2.2 %/trade.\n- On the tape (the window's recorded quotes), real-IV pricing is about 0.5 %/trade too generous for these 6-minute holds (xfade -1.55 real-IV vs -2.08 tape). Long CH-ladder holds price the same on both (0.16 vs 0.17).\n- On judged expiry days, the HMM calm fade on EC3 lost -72.5 against +27.7 on CH. EC3 still beat CH on random expiry entries (judged -1.82 vs -3.07, window -1.78 vs -1.87).\n\nVerdict: an exit cannot rescue entries whose edge does not hold out of sample. The ladder's value flips with the regime: the mean exit wins in range-bound periods (found, judged), the champion's trend-holding ladder wins in trending ones (window).\n\nFiles (all in D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_fade_exits\\):\n- Library: r2fx.py, ladders.py, genlib.py\n- Scripts: grid.py, score.py, check.py, final.py, tape.py\n- Results: score_found.csv, final_judged_window.csv, tape_window.parquet\n- Multiple-testing log: trials.jsonl (275 records)",
+   "variants_tried": 284,
+   "candidates": [
+    {
+     "name": "xf_mr06: xfade (day-extreme break fade) on a rolling-10-minute-mean exit",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_fade_exits\\gen_xf_mr06.py",
+     "description": "Entries are squeeze/gen_xfade.py, unchanged. Exit: stop 25 % of premium, no forward trail, no profit floor, 45-minute clock, and a state exit. The state exit sells when the 5-s smoothed forward is back at its rolling 10-minute mean; the mean is recomputed causally every second, the rule arms only if the entry is stretched against the mean, and the minimum hold is 60 s (r2fx.mr). 452 of 456 found exits were this rule. Normal days only.",
+     "day_types": "normal",
+     "needs_captured_data": false,
+     "found": {
+      "trades": 456,
+      "per_day": 5.07,
+      "winners": 70.6,
+      "per_trade": 1.76,
+      "day_sum": 849.1,
+      "t": 5.73,
+      "pooled_gain": 648.4
+     },
+     "judged": {
+      "trades": 486,
+      "per_day": 5.4,
+      "winners": 61.7,
+      "per_trade": 0.25,
+      "day_sum": 101.8,
+      "t": 0.81,
+      "pooled_gain": -29.1
+     },
+     "window": {
+      "trades": 62,
+      "per_day": 4.43,
+      "winners": 62.9,
+      "per_trade": -1.55,
+      "day_sum": -106.5,
+      "t": -1.95,
+      "pooled_gain": 39.2
+     },
+     "verdict": "REJECT as a trading idea; keep the exit lesson.\n\nThe exit beats the champion's ladder on the same entries in found (+551) and in judged (+604, where the reference is -502 with t -2.12). It loses to it in the window (-195; the reference is +89).\n\nThe entry's edge did not hold. Edge over random entries on the same ladder: found +1.79 %/trade, judged +0.28, window -2.2.\n\nOn the window tape it is worse still: -2.08 %/trade on real quotes against -1.55 on real-IV prices. The edge also decays quickly with entry delay (found +849, +648, +435 at 0, 30 and 60 s). Judged t is 0.81 and the pooled gain is -29."
+    },
+    {
+     "name": "fadebook_mr06: four surviving fades on the mean exit, plus the HMM calm fade on an expiry carry clock",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_fade_exits\\gen_fadebook_mr06.py",
+     "description": "Normal days: orb_late, xfade, hmm_fadecalm and thrust (entries unchanged), one position at a time, all on R45mr06 (as finalist 1).\n\nExpiry days: hmm_fadecalm on EC3. EC3 is sl 25 %, no trail, no floor, no premium trail, and a hold that spends 3 % of premium on expiry carry: 27 %/hr, half that 10:00-13:30, so about 7 minutes at the open and close and 13 mid-day.\n\nThe numbers below are normal days. Expiry: found 43 trades, +9.76 %/trade, day_sum +443, t 2.11, pooled +350; judged 73 trades, -0.57, -72.5, pooled -98; window 7 trades, -86, pooled +33.",
+     "day_types": "normal + expiry",
+     "needs_captured_data": true,
+     "found": {
+      "trades": 663,
+      "per_day": 7.37,
+      "winners": 68,
+      "per_trade": 1.44,
+      "day_sum": 1030.4,
+      "t": 4.93,
+      "pooled_gain": 743
+     },
+     "judged": {
+      "trades": 706,
+      "per_day": 7.84,
+      "winners": 61.5,
+      "per_trade": 0.08,
+      "day_sum": 60.4,
+      "t": 0.3,
+      "pooled_gain": -21
+     },
+     "window": {
+      "trades": 121,
+      "per_day": 8.64,
+      "winners": 66.9,
+      "per_trade": -0.51,
+      "day_sum": -86.2,
+      "t": -1.16,
+      "pooled_gain": 81.5
+     },
+     "verdict": "REJECT.\n\nIt takes the most trades: 7.8 a day on normal days plus about 2 on expiry days.\n\nIn judged it is about flat (+60, t 0.30, pooled -21), though still +282 better than the same entries on the champion's ladder (-222). In the window it is -86, and its pooled gain of +81.5 is below the reference's +204. The tape check marks its window trades down a further 0.46 %/trade.\n\nOn judged expiry days the carry clock lost to the champion's ladder on the same HMM entries (-72.5 vs +27.7)."
+    },
+    {
+     "name": "fadebook_perstream: the same four fades, each on its own best found ladder",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_fade_exits\\gen_fadebook_perstream.py",
+     "description": "Each stream gets its best ladder from found:\n- xfade: R45mr06\n- orb_late: R45mf12h, which exits half-way back to the 20-minute mean frozen at entry\n- hmm_fadecalm: the champion's ladder\n- thrust: R45mr18 (rolling 30-minute mean)\n\nExpiry days: hmm_fadecalm on EC3, the same as finalist 2. The found numbers come from merging the per-stream grid trades one position at a time; the same merge reproduced finalist 2 exactly (1030.8 vs 1030.4). The numbers below are normal days.",
+     "day_types": "normal + expiry",
+     "needs_captured_data": true,
+     "found": {
+      "trades": 578,
+      "per_day": 6.42,
+      "winners": 64.5,
+      "per_trade": 2,
+      "day_sum": 1280.1,
+      "t": 4.07,
+      "pooled_gain": 1316.4
+     },
+     "judged": {
+      "trades": 641,
+      "per_day": 7.12,
+      "winners": 56.9,
+      "per_trade": 0.21,
+      "day_sum": 168.4,
+      "t": 0.52,
+      "pooled_gain": 17.3
+     },
+     "window": {
+      "trades": 107,
+      "per_day": 7.64,
+      "winners": 53.3,
+      "per_trade": -1.26,
+      "day_sum": -154.6,
+      "t": -1.94,
+      "pooled_gain": 169.9
+     },
+     "verdict": "REJECT.\n\nTuning a ladder per stream bought nothing out of sample. It has the best judged day_sum of the three (+168, t 0.52, pooled +17), but the worst window (-155, t -1.94).\n\nIts found pooled gain of +1316 was inflated by crowding out the champion while the champion was losing on found normal days (-410)."
+    }
+   ],
+   "ideas_for_round2": [
+    "Choose the ladder by regime, causally, at entry: the rolling-mean exit in range-bound tape (a low efficiency ratio er1200/er3600, or the HMM calm state) and the champion's trend-holding ladder in trending tape. On random entries the mean exit is better in found (-0.03 vs -0.92 %/trade) and judged (-0.03 vs -0.16), and worse in the trending window (+0.67 vs +1.83).",
+    "Put the champion's own expiry entries on the carry clock (EC3: sl 25 %, no trail, no floor, no premium trail, hold about 3 % of premium of carry). The champion's expiry ladder costs -3.31 / -3.07 / -1.87 %/trade on random expiry entries in found / judged / window; EC3 scores +0.38 / -1.82 / -1.78.",
+    "Use R45mr06 as the near-zero-cost baseline ladder for entry research. Random entries on it come to about 0 in found and judged (-0.03 / -0.03 %/trade), so an entry's result on it reads directly as its edge, without the champion ladder's regime-dependent cost (-0.92 to +1.83).",
+    "Check every short-hold idea on the tape before trusting its found score. Real-IV pricing was about 0.5 %/trade too generous for 6-minute mean-exit trades in the window (xfade -1.55 vs -2.08 on the tape; random entries +0.67 vs +0.48), while long CH-ladder holds priced the same on both (0.16 vs 0.17). Apply a short-hold haircut.",
+    "Measure live signal-to-fill latency before building on day-extreme-break fades: on found, xfade on the mean exit fell from +849 to +648 to +435 at 0, 30 and 60 s of entry delay, so the edge lives in the first minute after the break.",
+    "Scale the mean-exit window to the time scale of the entry's stretch (a 5-minute box gets a 10-minute mean, a 60-minute stretch a 30-minute mean) instead of one window for all. On found, f60 and thrust preferred longer means and xfade a short one."
+   ],
+   "harness_issues": [
+    "arena.run_day accepts a custom exit callable only through exits['stall'] -> fam.stall(*args). I wrapped fam.stall in-process (r2fx.py; fam.py not edited) so that string-keyed tuples reach my rules. A documented 'ext' key in the exits dict would be cleaner and would stop agents from patching.",
+    "arena's docstring says normal days use model pricing, but run_day uses real-IV whenever minute history exists, which is every found and judged normal day here. The docstring is out of date.",
+    "Real-IV pricing interpolates each contract's IV toward the IV at the END of the current minute, so prices inside a minute carry up to 59 s of future IV. In the window tape check it was about 0.5 %/trade too generous for 6-minute mean-exit trades and unbiased for long CH-ladder holds.",
+    "arena.evaluate reloads context and pricing on every call. A grid of ladders needs a memoised loop over arena.run_day (I did this as exits_fade/grid.py did). One shared multi-ladder evaluate would save the machine a lot.",
+    "My first final.py run failed at import, before any session was read (a sys.path ordering bug in my script). It was fixed, and the out-of-sample pass ran exactly once. The finalist generators reproduce the grid exactly through arena.trades (checked on 7 found sessions, one of them an expiry day)."
+   ]
+  }
+ ],
+ [
+  "Refine:r2_skeptic_fixes",
+  {
+   "theme": "r2_skeptic_fixes: apply the fixes the round-1 skeptics asked for, with no new tuning (CUSUM flip vote on a feed-invariant series, S10 fade as a z-union, ml_A refit causally each morning with predicted result > 0, re-scoring push-fade K27 and rx30 against time-matched nulls)",
+   "summary": "PLAIN RESULT: all four items FAIL. Nothing here is ready for the live account.\n\nMethod: one chronological pass over judged, then found, then window (2120 s, never the holdout), in run_pass.py. Each session got the arena context and a per-minute label bank: the result of a single CE and a single PE trade at every minute end, priced by the arena's own functions through ml_linear/build_labels. Found labels were reused; I built judged and window. Every idea ran through arena.run_day at delays 0, +30 s and +120 s, and was scored with arena.stats / arena.pool exactly as arena.evaluate does. A reproduction through arena.evaluate (cv_s60, window) matched to the decimal. The label bank matched arena.run_day on 1153 of 1153 and 574 of 574 minute-end trades.\n\nThe pass bar was written down in analyze.py before any result was seen:\n- (A) A time-matched random null at the same trade rate: 500 count-matched books, entry minutes from the idea's own time-of-day distribution \u00b15 min, side a coin at the idea's call share. The idea needs at least the 80th percentile of the null on found, judged AND window.\n- (B) Day_sum stays above 0 with +30 s and +120 s delays on all three splits.\n- (C) The top-5 trades carry less than 50 % of the combined day_sum.\nNo new tuning was done on any idea. Judged days are now all real-IV priced (the download finished), so round-1 judged numbers are stale.\n\n(1) CUSUM drift-reversal vote over h 5/5.5/6/6.5/7 (3 of 5 must flip within 600 s).\n- Feed invariance was fixed. Normal-day signals per session on found/judged/window: original F1 0.91/1.70/3.43 (max/min 3.8), AR(1)-whitened 15-s innovations 1.92/2.54/3.14 (1.6), 60-s sampling 0.47/0.48/0.57 (1.2).\n- cv_s60 became the primary by that rate criterion alone, without looking at results.\n- But the edge is gone. cv_s60 normal day_sum: found -59.7, judged +2.4, window +8.1 (null percentiles 32/64/62). cv_white: -108.5, +13.6, -11.1.\n- FAIL. The original +320 on found depended on the found-feed autocorrelation and the h 6 knife edge.\n\n(2) S10 fade 09:45-13:00 as a union over z 0.15, 0.175, 0.20, 0.225, 0.25.\n- Normal days: found -200.6 (-0.90 %/trade), judged -581.6 (-1.54 %, t -2.55), window -218.8 (-2.84 %), at 3.8-6.3 trades a day. Delays swing found from -201 to +396, which is noise.\n- FAIL. The +1.2 %/trade at z 0.2 was a single-threshold artefact; the whole band loses.\n\n(3) ml_A refit each morning on the trailing 20 normal sessions (at least 15), predicted result > 0.\n- Normal days: found -275.0 (-1.08 %/trade, 3.0 a day), judged -218.6 (-0.79 %), window -143.8 (-1.92 %).\n- Pooled gains: -20.6, -132.4, -231.1.\n- FAIL. A causal refit does not rescue it; the frozen model's judged +454 was model-pricing and luck.\n\n(4a) Push-fade K27 d10, re-scored (real IV).\n- Found +333.6 (t 1.91), judged +42.5 (t 0.16; was +93 model-priced), window -28.0 on 7 trades.\n- It beats the null on found and judged but not window (24th percentile). Window is negative at every delay.\n- Top-5 share 111 %: without its 5 best trades the combined +348 becomes -38.\n- FAIL.\n\n(4b) rx30, re-scored.\n- Found +288.3 (t 1.84), judged +56.7 (t 0.35; was +101.5), window -13.4.\n- Null percentiles 99/84/46. Window is negative at all delays. Top-5 share 96 %. Pooled gain on judged -137.4.\n- FAIL.\n\nMethod finding: the count-matched rejection null (used by the round-1 skeptics and pre-registered here) is biased low for ideas that trade often. To fit n trades that do not overlap, it keeps books whose trades exit early, and early exits are mostly stop-outs. Example: the s10 found null averages -1141, about -3.4 %/trade, while the unconditioned random-entry result is -1.08 %/trade. So high null percentiles for frequent traders (s10, mlA) mean nothing. Every verdict above also fails the fairer unconditioned per-trade null in at least one split.\n\nBiggest effect seen: random-entry per-trade results swing by split. On normal days they are found -1.1 to -1.5 %, judged -0.5 to -0.75 % and window +0.05 to +0.9 %. That swing is larger than any idea's edge, and every fade or reversal idea loses in the window.\n\nCompute: about 60 min single-threaded, over the 40-min target. The first analysis run used a slow null loop; I stopped it and rewrote it vectorised with the same rule. 0 extra arena.evaluate calls apart from 1 reproduction check.",
+   "variants_tried": 6,
+   "candidates": [
+    {
+     "name": "cv_s60: CUSUM drift-reversal majority vote over h 5-7 on 60-s sampled standardised returns (item 1 primary; cv_white = whitened-innovation alternative)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_skeptic_fixes\\gen_cusum_vote_s60.py",
+     "description": "kalman_cp gen_cusum_flip rebuilt as the skeptic asked. Two-sided Page CUSUM (k 0.25) for each of h = 5, 5.5, 6, 6.5, 7 on returns sampled every 60 s, standardised by a causal 10-min EWMA vol. Buy in direction sg when at least 3 of the 5 detectors have flipped to sg within 600 s and not alarmed back. 09:25-14:55, one signal per side per 600 s, champion ladder, both day types (normal primary). The 60-s series was chosen over the AR(1)-whitened one by the outcome-blind firing-rate rule.",
+     "day_types": "normal (expiry secondary: found +54.6 on 8 trades, judged -15.1 on 6, window +5.6 on 5)",
+     "found": {
+      "trades": 40,
+      "per_day": 0.44,
+      "winners": 27.5,
+      "per_trade": -1.43,
+      "day_sum": -59.7,
+      "t": -0.43,
+      "pooled_gain": -7.2
+     },
+     "judged": {
+      "trades": 42,
+      "per_day": 0.47,
+      "winners": 31,
+      "per_trade": -0.02,
+      "day_sum": 2.4,
+      "t": 0.02,
+      "pooled_gain": -45.1
+     },
+     "window": {
+      "trades": 8,
+      "per_day": 0.57,
+      "winners": 37.5,
+      "per_trade": 0.94,
+      "day_sum": 8.1,
+      "t": 0.25,
+      "pooled_gain": -1.3
+     },
+     "verdict": "FAIL. The feed-invariance fix works: normal-day signals per session are 0.47/0.48/0.57 on found/judged/window, against 0.91/1.70/3.43 for the original F1. But there is no edge left. Null percentiles are 31.6 / 63.8 / 62.2 (bar 80). Delays: +30 s gives -65.8/+30.9/-4.6, +120 s gives -0.1/+9.5/-14.1. The combined day_sum is -49.2. The whitened version (cv_white) also fails: normal -108.5/+13.6/-11.1 at 1.5-2.4 trades a day, null percentiles 81/94/59. Its expiry found +306 is 207 % top-5 trades. The original's +320 on found came from the found feed's -0.25 lag-1 autocorrelation plus the h 6 knife edge. Drop the CUSUM-flip family."
+    },
+    {
+     "name": "s10_zunion: fade a 10-minute stretch 09:45-13:00, union over z 0.15-0.25 (item 2)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_skeptic_fixes\\gen_s10_zunion.py",
+     "description": "The S10 fade from tod_regimes/gen_tod_minimal.py with its single z 0.2 replaced by a union of z = 0.15, 0.175, 0.20, 0.225, 0.25. Read at minute ends. Fade a 10-min move of at least z day-sigmas, each level one signal per side per 10 min. No S60 follow. Champion ladder.",
+     "day_types": "normal (expiry secondary: found -136.1, judged +171.7, window -123.9)",
+     "found": {
+      "trades": 339,
+      "per_day": 3.77,
+      "winners": 33.3,
+      "per_trade": -0.9,
+      "day_sum": -200.6,
+      "t": -0.66,
+      "pooled_gain": 13.1
+     },
+     "judged": {
+      "trades": 356,
+      "per_day": 3.96,
+      "winners": 29.5,
+      "per_trade": -1.54,
+      "day_sum": -581.6,
+      "t": -2.55,
+      "pooled_gain": -726.9
+     },
+     "window": {
+      "trades": 88,
+      "per_day": 6.29,
+      "winners": 23.9,
+      "per_trade": -2.84,
+      "day_sum": -218.8,
+      "t": -2.04,
+      "pooled_gain": -304.6
+     },
+     "verdict": "FAIL. It loses on normal days in all three splits and subtracts 727 from the pooled account on judged. Delays are unstable: found swings from -200.6 to +123.9 (+30 s) and +396.1 (+120 s), and judged stays negative. The count-matched null percentiles (100/100/71) are meaningless here because that null is biased low for a 3.8-a-day idea. Against the unconditioned random-entry per-trade null the difference is +0.18 / -0.80 / -3.71 %. The round-1 +1.2 %/trade at z 0.2 was a single-threshold artefact; the 0.15-0.25 sigma band as a whole loses."
+    },
+    {
+     "name": "mlA_causal: ml_linear model A refit each morning on the trailing 20 normal sessions, predicted result > 0 (item 3)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_skeptic_fixes\\gen_mlA_causal.py",
+     "description": "ml_linear fit_final 'A' procedure, unchanged except that it is refit each morning on the 20 previous normal sessions (at least 15). Four time-of-day blocks; direction-mirrored ridge, alpha 50; stability selection over 4 consecutive chunks standing in for the months; BASE+DER price features. Entry threshold = max(0, 97th percentile of in-sample predictions). Training labels come from the label bank and only use sessions before the trading day. Normal days only.",
+     "day_types": "normal",
+     "found": {
+      "trades": 272,
+      "per_day": 3.02,
+      "winners": 34.2,
+      "per_trade": -1.08,
+      "day_sum": -275,
+      "t": -1.23,
+      "pooled_gain": -20.6
+     },
+     "judged": {
+      "trades": 242,
+      "per_day": 2.69,
+      "winners": 31,
+      "per_trade": -0.79,
+      "day_sum": -218.6,
+      "t": -1.16,
+      "pooled_gain": -132.4
+     },
+     "window": {
+      "trades": 60,
+      "per_day": 4.29,
+      "winners": 33.3,
+      "per_trade": -1.92,
+      "day_sum": -143.8,
+      "t": -2.19,
+      "pooled_gain": -231.1
+     },
+     "verdict": "FAIL. It is negative on all splits at every delay (+30 s: -331.9/-258.5/-162.7; +120 s: -295.0/-275.2/-111.4) and subtracts from the pooled account everywhere. Against the unconditioned random-entry per-trade null it is +0.28 / -0.26 / -2.16 %, which is no skill. The frozen model's judged +454 was model pricing plus a call-favouring half year. A causal 20-session refit confirms there is no learnable linear entry in these price features."
+    },
+    {
+     "name": "pushfade_k27_d10 re-scored (micro_1s push-count exhaustion fade, item 4)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\micro_1s\\gen_pushfade_k27_d10.py",
+     "description": "Unchanged round-1 generator, re-scored on current real-IV pricing (all judged days now have minute history) against the time-matched null, delays and concentration.",
+     "day_types": "normal",
+     "found": {
+      "trades": 138,
+      "per_day": 1.53,
+      "winners": 44.2,
+      "per_trade": 2.65,
+      "day_sum": 333.6,
+      "t": 1.91,
+      "pooled_gain": 265.7
+     },
+     "judged": {
+      "trades": 284,
+      "per_day": 3.16,
+      "winners": 33.1,
+      "per_trade": 0.3,
+      "day_sum": 42.5,
+      "t": 0.16,
+      "pooled_gain": 77.5
+     },
+     "window": {
+      "trades": 7,
+      "per_day": 0.5,
+      "winners": 42.9,
+      "per_trade": -4.08,
+      "day_sum": -28,
+      "t": -1.27,
+      "pooled_gain": 0
+     },
+     "verdict": "FAIL on all three tests. (A) Null percentiles are 99.8 / 99.2 / 24.4; it fails the window. (B) Delays hold on found and judged (+30 s: 361.1/179.7; +120 s: 333.0/162.2) but the window is negative (-25.8/-29.7). (C) The top-5 share is 111 %: the combined +348.1 becomes -38.4 without its 5 best trades. Under real IV the judged half fell from +93.1 to +42.5 (t 0.16). Per trade against the unconditioned random null, t is 2.88 on found (where it was tuned), 0.85 on judged and -1.54 on window."
+    },
+    {
+     "name": "rx30 re-scored (reentry: after a non-stop exit, follow a 0.30-sigma reversal past the exit level, item 4)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\reentry\\gen_rx30.py",
+     "description": "Unchanged round-1 generator (anchors: champion + fade union, chained, skips stop-loss exits), re-scored on current real-IV pricing against the time-matched null, delays and concentration.",
+     "day_types": "normal",
+     "found": {
+      "trades": 35,
+      "per_day": 0.39,
+      "winners": 54.3,
+      "per_trade": 8.1,
+      "day_sum": 288.3,
+      "t": 1.84,
+      "pooled_gain": 276.3
+     },
+     "judged": {
+      "trades": 64,
+      "per_day": 0.71,
+      "winners": 37.5,
+      "per_trade": 0.36,
+      "day_sum": 56.7,
+      "t": 0.35,
+      "pooled_gain": -137.4
+     },
+     "window": {
+      "trades": 10,
+      "per_day": 0.71,
+      "winners": 20,
+      "per_trade": -1.55,
+      "day_sum": -13.4,
+      "t": -0.22,
+      "pooled_gain": -66.5
+     },
+     "verdict": "FAIL on all three tests. (A) Null percentiles are 99.2 / 84.4 / 46.2; it fails the window. (B) The window is negative at both delays (+30 s: -9.1; +120 s: -15.1), and judged falls to +18.9 at +120 s. (C) The top-5 share is 96 %: the combined +331.6 becomes +13.3 without its 5 best trades. Under real IV the judged half fell from +101.5 to +56.7 (t 0.35), and the pooled gain on judged is -137.4. It also takes under one trade a day, so it does not serve the more-trades goal."
+    }
+   ],
+   "harness_issues": [
+    "Count-matched rejection nulls (the round-1 skeptics' method, and the one I pre-registered) are biased LOW for ideas that trade often. To fit n trades that do not overlap in the window, the sampler keeps books whose trades exit early, and early exits are mostly stop-outs. Example: the s10_zunion found normal null averaged day_sum -1140.8 over 339 trades (about -3.4 %/trade), against -1.08 %/trade for unconditioned random single entries at the same times. High null percentiles for ideas trading more than about 2 a day overstate skill. Use unconditioned per-trade nulls (diag_pertrade.py) or signal-count-matched nulls.",
+    "All judged sessions now have real minute option history (90/90 normal, 25/25 expiry), so round-1 judged numbers, which were model-priced, are stale. rx30 judged went from +101.5 to +56.7, push-fade from +93.1 to +42.5.",
+    "arena._minute_feats builds shared feature files on demand (s44_wxfeat.one writes into hist_wx/feat). For price-only ideas I set it to return None so nothing is written outside my folder. This did not change results; arena.evaluate reproduced cv_s60 window to the decimal.",
+    "Label bank now available for reuse: D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_skeptic_fixes\\labels_judged.parquet and labels_window.parquet, plus ml_linear\\labels_found.parquet. Together they cover all 246 found/judged/window sessions with the arena-priced result of a single CE and PE trade at every minute end on the default ladder. They match arena.run_day exactly (1153/1153 and 574/574 trades) and make minute-end screening and nulls about 100x faster.",
+    "Random-entry per-trade baseline (normal days, label bank) swings by split: found about -1.1 to -1.5 %, judged about -0.55 to -0.75 %, window about +0.05 to +0.9 %. Split-level comparisons of raw day_sum mostly measure this regime, not the idea.",
+    "Compute went over budget: about 60 min single-threaded against the 40-min target. My first analysis used a slow per-seed rejection loop; I stopped my own process and rewrote it vectorised with the identical rule."
+   ],
+   "ideas_for_round2": [
+    "Day-level regime meter from the label bank: the trailing 5-20 sessions' mean random-entry option result (realised gamma against implied, known each morning) as a causal switch. Trade more and follow when random buying has been paying (as in the Oct-Nov window); fade or stand aside when it has been losing (as in found and judged). The split-level swing (-1.5 to +0.9 %/trade) is larger than any entry edge found so far. It can be tested exactly and quickly on the label bank.",
+    "Replace count-matched rejection nulls with unconditioned per-trade nulls (or signal-count-matched nulls) in every skeptic check, and re-check any round-1 idea that trades more than about 2 a day and passed only on null percentile.",
+    "Use the label bank for fast exact screening of every minute-end rule across all 246 sessions before spending arena.evaluate calls. Use it also for causal walk-forward learners: a daily refit is now cheap.",
+    "Push-fade K27 and rx30 have significance only on the half they were tuned on, and their real-IV judged edges halved. If anyone pursues them, test on the four-year 1-minute bars (MYTHOS) rather than spending more looks here.",
+    "Drop from the search: the CUSUM drift-reversal family (no edge once feed-invariant), the 0.15-0.25 sigma 10-minute stretch fade (the band loses per trade), and linear learned entries on price features (a causal refit also loses)."
+   ]
+  }
+ ],
+ [
+  "Refine:r2_harness_fix",
+  {
+   "theme": "r2_harness_fix (harness audit, round 2: findings, tests and a proposed patch for the run owner; arena.py not edited)",
+   "summary": "DATA STATE, frozen at 21:02 (manifest_days.csv, manifest.json). found has 90 normal + 23 expiry sessions, judged 90 + 25, window 14 + 4. All 246 have hist_wx bars and a feat file and are priced real-IV; none is model-priced. The champion cache (1,241 trades across the three splits) was re-run from gen_champion and matches exactly. The .sig [250, 246] was right when it was built (246 split sessions plus 4 holdout). It now reads [400, 300] only because holdout 1-s futures and MYTHOS bars are on disk. The cache already holds 2 holdout trades, and champion_trades(rebuild=True) would price 154 holdout sessions.\n\nRE-SCORE. One single-threaded pass ran the 7 finalists and the champion through arena.run_day itself on 246 sessions (31 min). Rows are built exactly as arena.evaluate builds them and logged with arena.record. A second implementation (arena_patch.run_day_v2) matched arena.run_day trade for trade on every generator and every day. No finalist reaches judged t 1.6, against a multiple-testing bar near 3.6.\n\n(a) POOL. arena.pool's gain = idea effect minus the summed returns of the champion trades it displaces. Over the 7 finalists, displaced champion trades summed -351 % in found (rewarding ideas) and +490 % in judged (punishing them). A champion-priority pool was added: the idea buys only while the champion is flat and is sold the second a champion trade fills (PREEMPT). On it, found pooled gain falls from 3,102 to 1,744, judged from 199 to 167 and window from 253 to 166.\n- Uniform random null (same count per day, the idea's exits, random side): priority gain -38 to -210 per finalist in found.\n- Jittered null (the idea's own times +-30 min, random side): often positive. ml_A found +297, judged +166. thrust judged standalone 171 against its own 294. So much of what the finalists earn comes from when they trade, not which side.\n\n(b) DROPS. 368 signals bought nothing and did not advance 'free':\n- 342 had no minute history (strike outside the 13 downloaded). Champion 22/3/1 (found/judged/window), xfade 53/109/49.\n- 24 had no strike because the window's recorded forward was NaN (ml_A 22, thrust 2).\nThe model fallback adds xfade +17/+28/+13 trades (day_sum +23/+50/-1) and champion window normal 272 -> 330. t3 reproduces the cascade: a dropped call, then a put 60 s later that loses 14.9 %.\n\n(c) RAW LEVELS. The raw pc/ph/pl differ from the spot-like forward by the prior session's basis: mean 57.7 pts, max 189. The raw gap and M c_gap carry the overnight basis change: mean |18.9| pts, max 181 pts (1.48 day-sigmas), over 0.1 sigma on 84 of 246 sessions. ml_A (gap, vs_ph, vs_pl) and ml_linear gen_B (gap only) read it. With spot coordinates, 451 of 1,844 ml_A signals change on 66 sessions: found +37, judged -36, window +7.\n\n(d) BASIS. The whole-day median against a 09:20 (first-5-minute) estimate differs by sd 12.8 pts, mean |9.8|, p95 26, max 45, over 25 pts on 15 of 228 non-recorded sessions. It changes the strike on 17 % of finalist trades. Mean effect per trade is small (+0.03 normal, +0.05 expiry), but expiry rows swing: hmm judged expiry goes 28 -> 194. Separately, the option-implied (put-call parity) forward sits 14.5 pts above the harness forward (sd 19), rising with sessions to expiry from 1.8 to 22.7. The harness solves IV against spot, not the weekly forward.\n\n(e) IV. A +10 % bump to the 10:55 close moves arena's price at 10:55:10 by +1.8 %, 49 s early; the causal last-completed-minute IV (zoh) moves 0 (t1). Arena minus zoh, per trade:\n- normal days: +0.22 % (follow entries 0.34, fade 0.18);\n- expiry days: +1.35 % (follow 1.39, fade 1.25).\nThis matches the claimed 0.4 / 1.5 and is not specific to follow entries. Finalist expiry day_sum falls from 948 to 359 (-1.92 %/trade); normal from 2,876 to 2,338 (-0.19 %/trade). Champion expiry: found -307 -> -857, judged -669 -> -871, window +96 -> -82. zoh is a pessimistic bound (stops gap through at the minute jump). The call/put-averaged IV variant (pczoh) moves the level by +0.3 %/trade normal and +2 %/trade expiry, so it is a sensitivity check, not a fix.\n\nLEAK CHECK.\n- The 41 round-1-skipped generators: 39 ok. oi_flow\\gen_base.py is a library with no signals. ml_linear\\gen_B is insensitive by design (its only inputs are the open gap and time of day).\n- The 4 finalist re-checks, now scrambling lab1s.meta()[today] too, are ok. The round-1 check misses a meta-array peek (t8: 0 leaks found, against 5 with h03).\n- 4 newer generators looked 'insensitive' because per-day module caches (greeks_select gk.py; oi_lib, vwap_lib, scalp simlib, iv_dynamics mfeat also cache) blind the scramble. All 14 cache users re-pass on freshly imported modules.\n- Direct reads outside ctx that the scramble cannot test: oi_lib and sisters gen_lib (hist_wx bars), vwap_lib (recorded tape), gap _genbase (today's whole-day basis).\n\nMEMO. calculus\\scan.py and tod_regimes\\multi.py key on (day, K, side, mode), ignoring the forward, so a shifted session gets the stale price (t6). scan.py never clears (180 KB per contract). arena.realiv_series costs about 200 ms a contract because minute_grid re-parses every datetime per call; one grid pass per day costs about 25-50 ms.\n\nHOOK. run_day drops exits['ext'] (t7: TIME after 5,401 s vs HOOK30 after 31 s).\n\nMULTIPLE TESTING. 4,014 variants are logged (6,860 rows, 39 themes). The expected maximum null t is 3.55 at N = 3,000 and 3.62 at N = 4,014. The one-sided 5 % Bonferroni bar is 4.15 / 4.22. With about 100 judged finalists the bar is 3.29.\n\nPATCH. arena_fix.patch (447 lines; arena_fixed.py) adds: zoh IV by default; a model fallback that advances 'free' and logs drops; exits 'ext' hooks; a busy/preempt champion-priority pool with a random null in evaluate (pooled_gain, null_gain, null_sd, gain_z, pooled_gain_first); the 09:20 basis; spot-coordinate meta and c_gap; a per-day grid cache and a fingerprinted, bounded memo; a champion sig per split that excludes the holdout. With legacy switches it reproduces arena exactly (window xfade, 73/73 trades). Fixed, the window champion is normal +330 and expiry -82, and xfade's priority gain is -3 against a null of +42 +- 86.\n\nAll 8 tests in h05_tests.py pass. Compute was about 60 min, single-threaded and one process at a time; this is over the 40-min box because the re-score pass covers 8 generators x 5 pricings x 2 pools x 6 nulls.\n\nFiles (all in D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_harness_fix\\): findings.json, h07_finalists.csv, h04_rows.csv, h04_nulls.csv, h04_pricing_cmp.csv, h04_basis.csv, h04_parity.csv, h02_*.parquet, leakrun2.json, leakrun2_fresh.json, h05_tests.json, h06.json, h08.json, arena_patch.py, arena_fixed.py, arena_fix.patch.",
+   "variants_tried": 7,
+   "candidates": [
+    {
+     "name": "orb_late (re-score)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\opening\\gen_orb_late.py",
+     "description": "Fades the first late break (10:15-12:59) of the 30-minute opening range and of the 60-minute range. Normal days only, champion ladder. Re-scored once on the frozen real-IV data via arena.run_day.",
+     "day_types": "normal",
+     "found": {
+      "trades": 84,
+      "per_day": 0.93,
+      "winners": 45.2,
+      "per_trade": 1.78,
+      "day_sum": 149.4,
+      "t": 1.13,
+      "pooled_gain": 240.5
+     },
+     "judged": {
+      "trades": 87,
+      "per_day": 0.97,
+      "winners": 44.8,
+      "per_trade": 2.71,
+      "day_sum": 235.7,
+      "t": 1.57,
+      "pooled_gain": 143.3
+     },
+     "window": {
+      "trades": 11,
+      "per_day": 0.79,
+      "winners": 45.5,
+      "per_trade": 5.3,
+      "day_sum": 58.3,
+      "t": 0.88,
+      "pooled_gain": 43.2
+     },
+     "needs_captured_data": false,
+     "verdict": "The most robust of the seven. It is positive alone in all three splits and stays positive under causal zoh IV in found and judged (175.5 / 276.6), but the 11 window trades go to -1.1. Under champion priority its pooled gain is 99 / 0.0 / 77, against a uniform null of -38 / -24 / -27 (z 1.5 / 0.2 / 2.9). About half of its arena pooled gain came from displacing champion losers (16 displaced each in found and judged, return sums -133 and -78). Judged t of 1.57 is far below the ~3.6 multiple-testing bar. Promising, not proven; only 0.9 trades a day."
+    },
+    {
+     "name": "xfade (re-score)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\squeeze\\gen_xfade.py",
+     "description": "Fades a box break that is also a new day extreme (box sizes 5/10/20/30 minutes). Normal days, sl 10 %, trail 25, hold 20 minutes. Re-scored once.",
+     "day_types": "normal",
+     "found": {
+      "trades": 410,
+      "per_day": 4.56,
+      "winners": 46.3,
+      "per_trade": 0.88,
+      "day_sum": 405,
+      "t": 1.99,
+      "pooled_gain": 663.9
+     },
+     "judged": {
+      "trades": 482,
+      "per_day": 5.36,
+      "winners": 41.7,
+      "per_trade": 0.24,
+      "day_sum": 164.8,
+      "t": 0.72,
+      "pooled_gain": 172
+     },
+     "window": {
+      "trades": 73,
+      "per_day": 5.21,
+      "winners": 27.4,
+      "per_trade": -1.23,
+      "day_sum": -86.3,
+      "t": -1.23,
+      "pooled_gain": -75.4
+     },
+     "needs_captured_data": false,
+     "verdict": "It trades most (about 5 a day) but its edge decays from found (t 2.0) to judged (t 0.7) to window (t -1.2). Champion-priority gain is 365 / 101 / -5, against a uniform null of -210 / -168 / -27. It is the worst victim of defect (b): 53 / 109 / 49 signals dropped because the needed strike lies outside the downloaded strikes at day extremes. Pricing those on the model gives 428 / 215 / -88. Not ready."
+    },
+    {
+     "name": "fade3_rt60 (re-score)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\exits_fade\\gen_fade3_rt60.py",
+     "description": "The three fades with a 60 %-retrace target ladder on normal days and the 45-minute expiry ladder. Re-scored once. Numbers shown are normal days; expiry day_sum is 218.4 (t 1.41, 47 trades) / 95.5 (t 0.53) / 62.5 (6 trades).",
+     "day_types": "normal+expiry",
+     "found": {
+      "trades": 158,
+      "per_day": 1.76,
+      "winners": 53.8,
+      "per_trade": 1.59,
+      "day_sum": 319.4,
+      "t": 1.45,
+      "pooled_gain": 272.5
+     },
+     "judged": {
+      "trades": 153,
+      "per_day": 1.7,
+      "winners": 51,
+      "per_trade": 1,
+      "day_sum": 139.8,
+      "t": 0.78,
+      "pooled_gain": -254.3
+     },
+     "window": {
+      "trades": 23,
+      "per_day": 1.64,
+      "winners": 52.2,
+      "per_trade": -0.81,
+      "day_sum": -30.2,
+      "t": -0.42,
+      "pooled_gain": 4.6
+     },
+     "needs_captured_data": false,
+     "verdict": "The expiry half is a pricing artifact: under causal zoh IV, expiry found falls from 218 to 25 and judged from 96 to -35. The normal half survives zoh (393 / 106 / -34) but is weak out of sample. Normal priority gain is 170 / -25 / 35, near or below the jittered null (3 / -111 / 82). Its judged arena pooled gain of -254 is mostly displaced champion winners (+286). Not ready."
+    },
+    {
+     "name": "hmm_fadecalm (re-score)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\regime\\gen_hmm_fadecalm.py",
+     "description": "Fades a 10-minute 0.2-sigma stretch when a 2-state HMM says the tape is calm. Both day types. Numbers shown are normal days; expiry day_sum is 407.5 / 27.7 / -75.5.",
+     "day_types": "normal+expiry",
+     "found": {
+      "trades": 175,
+      "per_day": 1.94,
+      "winners": 42.9,
+      "per_trade": 2.45,
+      "day_sum": 450.2,
+      "t": 1.8,
+      "pooled_gain": 761.2
+     },
+     "judged": {
+      "trades": 181,
+      "per_day": 2.01,
+      "winners": 30.4,
+      "per_trade": -0.71,
+      "day_sum": -99.8,
+      "t": -0.4,
+      "pooled_gain": 131.4
+     },
+     "window": {
+      "trades": 45,
+      "per_day": 3.21,
+      "winners": 35.6,
+      "per_trade": -1.02,
+      "day_sum": -61.5,
+      "t": -1.09,
+      "pooled_gain": 83.9
+     },
+     "needs_captured_data": false,
+     "verdict": "Fails out of sample: judged and window are negative on both day types. Its found arena pooled gain of 761 halves to 383 under champion priority. Its judged and window arena pooled gains (131 / 84) come from blocking champion trades, not from its own results. Reject."
+    },
+    {
+     "name": "thrust (re-score)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\heavyweights\\gen_thrust.py",
+     "description": "Fades the heavyweight breadth thrust (W 5, B 0.6). Normal days, default ladder, needs ctx M. Re-scored once.",
+     "day_types": "normal",
+     "found": {
+      "trades": 72,
+      "per_day": 0.8,
+      "winners": 36.1,
+      "per_trade": 1.04,
+      "day_sum": 63.1,
+      "t": 0.61,
+      "pooled_gain": 181.3
+     },
+     "judged": {
+      "trades": 106,
+      "per_day": 1.18,
+      "winners": 37.7,
+      "per_trade": 2.42,
+      "day_sum": 294.2,
+      "t": 1.32,
+      "pooled_gain": -83.9
+     },
+     "window": {
+      "trades": 20,
+      "per_day": 1.43,
+      "winners": 60,
+      "per_trade": 4.83,
+      "day_sum": 95.4,
+      "t": 1.42,
+      "pooled_gain": 116.6
+     },
+     "needs_captured_data": true,
+     "verdict": "Positive alone in all three splits and under zoh (37 / 248 / 94). But random-side entries within 30 minutes of its own times earn 171 of its 294 in judged, so the edge is mostly timing (being long options when the tape moves), not direction. Champion-priority gain is 93 / 17 / 30. Worth a timing-only follow-up; not promotable at t 1.3-1.4."
+    },
+    {
+     "name": "cusum_flip (re-score)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\kalman_cp\\gen_cusum_flip.py",
+     "description": "Follows a CUSUM drift reversal (k 0.25, h 6) on both day types, champion ladder. Numbers shown are normal days; expiry day_sum is 116.3 / 106.2 / -10.6.",
+     "day_types": "normal+expiry",
+     "found": {
+      "trades": 73,
+      "per_day": 0.81,
+      "winners": 43.8,
+      "per_trade": 4.23,
+      "day_sum": 320.3,
+      "t": 1.54,
+      "pooled_gain": 251.9
+     },
+     "judged": {
+      "trades": 129,
+      "per_day": 1.43,
+      "winners": 40.3,
+      "per_trade": 1.18,
+      "day_sum": 134.3,
+      "t": 0.77,
+      "pooled_gain": -119.5
+     },
+     "window": {
+      "trades": 37,
+      "per_day": 2.64,
+      "winners": 40.5,
+      "per_trade": -1.06,
+      "day_sum": -46.6,
+      "t": -0.7,
+      "pooled_gain": 79.8
+     },
+     "needs_captured_data": false,
+     "verdict": "Decays from found to judged to window and loses in the window. Champion-priority gain is 287 / -92 / 2 on normal days. Under zoh, expiry drops from 116 / 106 / -11 to 69 / 57 / -24. Not ready."
+    },
+    {
+     "name": "ml_A (re-score)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\ml_linear\\gen_A.py",
+     "description": "Frozen mirrored ridge per time-of-day block (top 3 %). Normal days. Its 10:00-11:30 block uses only the raw gap and time of day; its 11:30-13:30 block uses vs_ph / vs_pl.",
+     "day_types": "normal",
+     "found": {
+      "trades": 183,
+      "per_day": 2.03,
+      "winners": 36.6,
+      "per_trade": 1.78,
+      "day_sum": 320.6,
+      "t": 1.31,
+      "pooled_gain": 320.1
+     },
+     "judged": {
+      "trades": 259,
+      "per_day": 2.88,
+      "winners": 35.9,
+      "per_trade": 1.14,
+      "day_sum": 231.3,
+      "t": 1.02,
+      "pooled_gain": 113.7
+     },
+     "window": {
+      "trades": 44,
+      "per_day": 3.14,
+      "winners": 15.9,
+      "per_trade": -4.25,
+      "day_sum": -181.9,
+      "t": -3.17,
+      "pooled_gain": -126.4
+     },
+     "needs_captured_data": true,
+     "verdict": "Reject. Random-side entries within 30 minutes of its own times beat it (365 vs 321 found, 280 vs 231 judged), so its side choice adds nothing. It is the main user of defect (c): spot coordinates change 451 of 1,844 signals on 66 sessions (judged -36). Under zoh it falls to 190 / 64. The window is -182 at t -3.2."
+    }
+   ],
+   "ideas_for_round2": [
+    "Adopt arena_fix.patch and rebuild the champion cache once, on found/judged/window only. Re-score every finalist on the champion-priority pool with gain_z against the random null before anything is promoted. arena.pool's pooled_gain swings with whether the displaced champion trades won (+351 % found vs -490 % judged), so it should not be used to rank ideas.",
+    "Test stops against the real option bar's low and high each minute (stop hit if low <= stop, fill at the stop or at the open on a gap) instead of an interpolated IV path. This is causal and lies between the optimistic interp and the pessimistic zoh (1.35 %/trade apart on expiry days).",
+    "Solve IV and pick strikes against the minute's put-call-parity forward (K + C - P at the money). The harness forward is 14.5 pts below it on average, 23 pts at 4 sessions to expiry, so call IVs come out high and put IVs low.",
+    "The jittered null shows that random-side entries near the finalists' own times earn much of their result (ml_A, thrust, xfade found). Test volatility-timing directly, e.g. enter when realised-to-implied volatility jumps and pick the side by a weak causal rule, and judge it against the uniform null.",
+    "Expiry results swing with a 50-pt strike change (hmm judged expiry 28 -> 194 when the basis moves the strike on 17 % of trades). Require expiry ideas to stay positive at the target strike +-1.",
+    "Make leakcheck part of evaluate: run 2 sessions with today's lab1s.meta arrays scrambled and modules freshly imported, and flag direct reads of hist_wx, feat files or tapes (oi_lib, sisters gen_lib, vwap_lib) for hand review.",
+    "Promotion bar: with 4,014 logged variants the expected best null t is about 3.6; with about 100 judged finalists the 5 % Bonferroni bar is 3.29. No finalist is above 1.6 on judged; judge on judged and window combined with a deflated statistic.",
+    "Price dropped and fallback trades separately (price='model_fb') and report their share. Fix the recorded window's NaN-forward seconds (24 'no_strike' drops) by forward-filling the parity forward."
+   ],
+   "harness_issues": [
+    "(a) arena.pool is first-come: an idea's open trade blocks later champion trades, so pooled_gain = idea effect - sum of displaced champion returns. Over the 7 finalists, 211 displaced champion trades summed -351 % in found and 263 summed +490 % in judged. Champion-priority (preempt) gains: found 1,744 vs 3,102, judged 167 vs 199, window 166 vs 253. Uniform-random null priority gains run -38 to -210 per finalist in found; jittered-time nulls are often positive. Fix: run_day(busy=champion trades) plus nulls in evaluate (arena_fixed.py). Also, pool()'s itertuples renames the _p column, so pooled rows cannot tell champion from idea.",
+    "(b) run_day silently drops a signal when its strike is outside the 13 downloaded strikes, or when pick_strike or exit_ladder returns None, and does not advance 'free'. 368 drops over 8 generators (342 no minute history, 24 no strike from NaN forward on recorded window days). Champion 22/3/1, xfade 53/109/49, ml_A 12/34/14 (+22 no_strike). With the model fallback: xfade +17/+28/+13 trades (+23/+50/-1 day_sum), champion window normal 272 -> 330. t3 reproduces the cascade.",
+    "(c) ctx meta pc/ph/pl/gap and M c_gap are raw-future values while D['fwd'] is spot-like. pc/ph/pl are off by the prior session's basis (mean 57.7, max 189 pts). The gap is off by the basis change (mean |18.9|, max 181 pts = 1.48 day-sigma, over 0.1 sigma on 84/246 sessions). Users: ml_A (gap, vs_ph, vs_pl: 451/1,844 signals change, judged -36) and ml_linear gen_B (gap only). gap/levels/failed_brk libraries already correct for it. Fix: meta_spot().",
+    "(d) The basis is the whole-day median of future minus spot, which reads the rest of the day: sd 12.8 pts against the 09:20 estimate (mean |9.8|, p95 26, max 45; 15 sessions over 25). It changes the strike on 17 % of finalist trades; mean effect +0.03/+0.05 %/trade but large expiry swings. Separately, the parity forward is 14.5 pts above the harness forward, rising with sessions to expiry from 1.8 to 22.7. Fix: ARENA_BASIS=first5, later a parity forward.",
+    "(e) realiv_series interpolates IV toward the current minute's close (up to 59 s ahead): a 10 % bump to the 10:55 close moves the 10:55:10 price by 1.8 % (t1). Arena minus causal zoh: +0.22 %/trade normal (follow 0.34, fade 0.18), +1.35 %/trade expiry (follow 1.39, fade 1.25). Finalists' expiry day_sum 948 -> 359; champion expiry found -307 -> -857, window +96 -> -82. Also the leading NaN IV is back-filled from a later minute, and minute_grid forward-fills stale closes.",
+    "Generators can read lab1s.meta()[today] full-day 1-minute arrays and today's whole-day basis, and round-1 leakcheck did not scramble them (t8). Per-day module caches (oi_lib, vwap_lib, greeks_select gk, scalp simlib, iv_dynamics mfeat) blind the scramble. Direct file reads (hist_wx bars, recorded tapes) are untestable by scrambling. h03 adds the meta scramble, fresh-module loading and a static scan; the 41 unchecked generators plus 14 cache users and 4 finalist re-checks show no leaks.",
+    "Price memos in calculus\\scan.py and tod_regimes\\multi.py key on (day, K, side, mode), ignoring the forward, so a modified session gets a stale price (t6). scan.py's memo is unbounded (180 KB a contract). arena.realiv_series costs about 200 ms a contract (minute_grid re-parses datetimes; set(wx.what.unique()) runs per call). A per-day grid cache plus a bounded, forward-fingerprinted memo fixes both (arena_fixed.py).",
+    "run_day accepts only fixed exit keys plus stall; exits['ext'] is silently ignored (t7). arena_fixed adds ext callables (single or a list, the first to fire wins) and the busy/preempt behaviour.",
+    "The champion cache .sig counts all sessions incl. the holdout: [250, 246] at build, [400, 300] now. The cache holds 2 holdout trades and a rebuild would price 154 holdout sessions. Use a sig per split, never the holdout, and add the pricing switches to the sig (arena_fixed.champion_trades).",
+    "arena.py's docstring still says normal days are model-priced; every split session is real-IV.",
+    "Multiple testing: 4,014 logged variants / 6,860 rows over 39 themes. The expected maximum null t is 3.55 (N 3,000) to 3.62 (N 4,014); the 5 % Bonferroni bar is 4.15 to 4.22, or 3.29 for about 100 judged finalists."
+   ]
+  }
+ ],
+ [
+  "Refine:r2_signal_handover",
+  {
+   "theme": "r2_signal_handover",
+   "summary": "Negative result. Handing the one position from one family to another does not add to arena.pool on data it was not tuned on. The one structural finding that holds in all three splits is about pool semantics, not handover.\n\nMethod. I wrote my own one-position account (hand.py) on arena's own pricing: arena.pick_strike, arena._price with real IV and the model fallback, and fastlab.exit_ladder with each family's own exits. A handed-over trade is the same ladder with its clock cut at the handover second: sold at the bid of row s+1, the new trade bought at the ask of row s+1. Every decision reads rows <= s only: the families' causal signals and the open trade's bid at s. Checks:\n- the engine equals arena.run_day per family on 5 sessions;\n- the handover accounts, replayed as arena signals with a forced clock and cooldown -1 (genlib.py), equal arena.run_day on 11 more sessions;\n- arena.evaluate of finalist F1 on the window gives exactly the engine's numbers: 129 trades, +169.5 normal; 90 trades, -78.8 expiry.\n\nFamilies: champion (pullback on normal days, breakout on expiry days), the F1 HMM calm fade, orb_late, xfade and fade3_tp20. Rules:\n- A: an opposite fade sells an open champion trade and buys the fade (always, or only when the champion trade is in profit).\n- B: a fresh opposite champion signal closes a flat or losing fade (<= +2 %) and enters the trend.\n- C: fade to fade.\n- S: the two-leg version, a scalp with the break that hands over to the fade.\nBaselines on the same signals: arena.pool; an event-driven first-come account (fcfs); the champion-priority pool, where the champion is never blocked and a fade is sold the second a champion trade fills.\n\nFound, 86 variants. The four-family pool (champion, calm, orb, xfade) makes +716.6 on normal days (6.1 trades a day, t 2.02) and -19.5 on expiry days. Against that pool:\n- The champion-priority pool is the worst: -543 normal (paired t -3.2), -239 expiry.\n- Rule B: -190 normal, -221 expiry.\n- Rule A: +15 normal, +124 to +178 expiry.\n- Full A+B: -208 normal.\n\nDecomposition on found:\n- Rule B sells fades at their drawdown. Those fades went on to +3 to +6 % on their own ladders, so each B handover gives up about 7 % against the fade's own ladder, and the champion trades it enters lose 7-8 % each.\n- Rule A on normal days sells the champion trade at about what its ladder gets (+11.6 %). The calm fade entered there loses 6.5 %. On expiry days the cut adds +8.6 % a trade.\n\nTwo-leg: falsified. Buying WITH xfade's day-extreme breaks loses badly:\n- 5-minute scalp: -676 day_sum, -1.34 % a trade, t -4.2.\n- 2-minute scalp: t -4.6.\n- Delaying the fade by 5 minutes turns xfade from +405 to -190.\n- With the day-high/low (dayx) breaks: scalp -150, two-leg -46.\nOn real-IV option prices there is no 5-minute continuation to harvest. The reversal starts at once (the 'continues 5 minutes' reading was probably the fs-lag bias exits_trend warned about).\n\nThe one look at judged and window: 3 finalists, a 2x2 of A-profit and B on the pool semantics, scored in one pass with the baselines. Totals are both day types, judged + window, against the pool's +411.8:\n- F1 (A-profit): +140.9, so -271. It loses on judged normal (-95), window normal (-95) and window expiry (-206); it gains only on judged expiry (+126).\n- F2 (A-profit + B): -288.\n- F3 (B alone): +10 (judged normal +51, window -58).\n- champion-priority pool: -256.\n- fcfs: -198.\nNone should go live.\n\nRobust finding: arena.pool's semantics, where each family's own trade blocks its later signals even when the pool dropped that trade (a phantom trade), beats letting a blocked family fire again. On normal days it is ahead by +144 (found), +146 (judged) and +28 (window), because second fades of a stretch that keeps stretching lose. A live Conductor that pools raw signals first-come will not match arena.pool.\n\nContext: the four-family pool itself, round 1's work, beats the champion alone in every split:\n- found: +697 vs -717;\n- judged: +20 vs -499;\n- window: +392 vs +368.\nIt does this with about 2x the trades (10-11 a day with expiry). Its weak point is judged expiry days (-643), where the champion's expiry breakout (-669, 17.5 trades a day) dominates; no handover fixes that.\n\nCompute: about 24 minutes, one Python process at a time, 1 arena.evaluate call (certification), 133 trial records. Files are in D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_signal_handover\\ (hand.py, genlib.py, p1_run.py, p3_found.py, p4_rescore.py, p5_final.py, the logs and score CSVs).",
+   "variants_tried": 86,
+   "candidates": [
+    {
+     "name": "F1 S4_P_hAp: four-family pool + fade-takes-profit handover (rule A, champion trade in profit)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_signal_handover\\gen_F1_S4_hAp.py",
+     "description": "One position; champion + calm fade + orb_late + xfade on arena.pool semantics (each family offers only the signals it takes alone). While a champion trade is open and its bid is above entry, an opposite fade signal sells it and buys the fade in the same second. Each family keeps its own exits. Numbers below are NORMAL days; pooled_gain = gain over arena.pool on the same signals. Expiry: found 271 trades +158.7 (t 0.31, +178 vs pool); judged 488 trades -517.5 (t -1.89, +126 vs pool); window 90 trades -78.8 (t -0.65, -206 vs pool).",
+     "day_types": "normal and expiry",
+     "found": {
+      "trades": 601,
+      "per_day": 6.68,
+      "winners": 44.3,
+      "per_trade": 1.01,
+      "day_sum": 731.9,
+      "t": 2,
+      "pooled_gain": 15.3
+     },
+     "judged": {
+      "trades": 751,
+      "per_day": 8.34,
+      "winners": 39.7,
+      "per_trade": 0.63,
+      "day_sum": 567.7,
+      "t": 1.43,
+      "pooled_gain": -95.4
+     },
+     "window": {
+      "trades": 129,
+      "per_day": 9.21,
+      "winners": 36.4,
+      "per_trade": 0.64,
+      "day_sum": 169.5,
+      "t": 0.61,
+      "pooled_gain": -95.3
+     },
+     "needs_captured_data": false,
+     "verdict": "REJECT. It was the best handover on found, but there only +15 normal / +178 expiry over the plain pool. Out of sample it is -271 against the pool over judged+window (both day types). Its one positive cell (judged expiry, +126) is reversed in the window (-206). It does take more trades (+0.5 to +1.2 a day) but not more profit. Window numbers certified by arena.evaluate (identical)."
+    },
+    {
+     "name": "F2 S4_P_hApB: the theme's full handover (rule A-profit + rule B: champion closes a flat or losing fade)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_signal_handover\\gen_F2_S4_hApB.py",
+     "description": "F1 plus rule B: while a fade is open with bid/entry - 1 <= +2 %, an opposite fresh champion signal sells it and buys the trend. NORMAL-day numbers; pooled_gain = gain over arena.pool. Expiry: found -92.1 (-73 vs pool), judged -506.5 (+137), window -94.9 (-222).",
+     "day_types": "normal and expiry",
+     "found": {
+      "trades": 623,
+      "per_day": 6.92,
+      "winners": 42.9,
+      "per_trade": 0.64,
+      "day_sum": 508.4,
+      "t": 1.39,
+      "pooled_gain": -208.3
+     },
+     "judged": {
+      "trades": 763,
+      "per_day": 8.48,
+      "winners": 39.8,
+      "per_trade": 0.65,
+      "day_sum": 576.9,
+      "t": 1.45,
+      "pooled_gain": -86.3
+     },
+     "window": {
+      "trades": 131,
+      "per_day": 9.36,
+      "winners": 35.1,
+      "per_trade": 0.44,
+      "day_sum": 148.4,
+      "t": 0.53,
+      "pooled_gain": -116.4
+     },
+     "needs_captured_data": false,
+     "verdict": "REJECT. I evaluated it as a pre-registered test of round 1's crowd-out premise, even though found already rejected it. It is -288 against the pool over judged+window. Decomposition: rule B sells fades in their drawdown. On found those fades' own ladders would have ended +3 to +6 %, so each B handover gives up about 7 % against the fade's ladder, and the champion trades entered lose 7-8 % each."
+    },
+    {
+     "name": "F3 S4_P_hB: rule B alone on the four-family pool",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_signal_handover\\gen_F3_S4_hB.py",
+     "description": "Only rule B: an opposite fresh champion signal closes a fade at <= +2 % and enters the trend; otherwise arena.pool. NORMAL-day numbers; pooled_gain = gain over arena.pool. Expiry: found -240.7 (-221 vs pool), judged -626.7 (+16.5), window +89.7 (-37.4).",
+     "day_types": "normal and expiry",
+     "found": {
+      "trades": 567,
+      "per_day": 6.3,
+      "winners": 41.6,
+      "per_trade": 0.82,
+      "day_sum": 526.2,
+      "t": 1.51,
+      "pooled_gain": -190.5
+     },
+     "judged": {
+      "trades": 706,
+      "per_day": 7.84,
+      "winners": 38.5,
+      "per_trade": 0.72,
+      "day_sum": 714.5,
+      "t": 1.54,
+      "pooled_gain": 51.4
+     },
+     "window": {
+      "trades": 121,
+      "per_day": 8.64,
+      "winners": 36.4,
+      "per_trade": 1.33,
+      "day_sum": 244.3,
+      "t": 0.87,
+      "pooled_gain": -20.5
+     },
+     "needs_captured_data": false,
+     "verdict": "NO. It is about +10 over the pool on judged+window, which is noise (only 12+2 handovers on normal days in judged+window), and -411 on found. The champion-priority pool, the strong form of the same idea, is -543 found / -257 judged on normal days. Letting the champion pre-empt fades does not pay, even in the champion's good months."
+    }
+   ],
+   "harness_issues": [
+    "My own bug, fixed before the judged/window look, and a warning for any agent with a hand-written pool: on a day with no champion trade, my apool returned the other families' trades without pooling them into one position. The fix is arena.pool(b, b.iloc[:0]). p1's S4/S5 apool rows were re-scored in p4_rescore.py from the saved alone_* trades and logged as *_FIXEDPOOL.",
+    "arena.pool's semantics are not 'first come first served on signals'. Each family's isolated trade blocks its own later signals even when the pool dropped that trade (a phantom trade). On normal days this is worth +144 (found), +146 (judged) and +28 (window) over an event-driven account that lets a blocked family fire again. A live Conductor must pool isolated books this way, or its results will not match arena's pooled numbers.",
+    "arena.evaluate's pooled_* columns are meaningless for a generator whose account already contains the champion: it pools the cached champion a second time (F1 window shows pooled -4.6 / +31.4 for that reason).",
+    "run_day accepts cool=-1 and any forced hold through the exits dict. That makes exact replay of an external account possible (used here and verified), but it also means arena cannot tell when a generator does its own pricing internally. Causality of such generators has to be audited by reading them.",
+    "Handover accounts trade 12-22 times per expiry day and exit mid-minute. r2_harness_fix measured the interpolated-IV look-ahead at about +1.35 % a trade on expiry (zoh vs std), so expiry results of high-turnover accounts are optimistic. I did not re-price under zoh."
+   ],
+   "ideas_for_round2": [
+    "Keep arena.pool's phantom-trade semantics in the live pool and give every family a 'refractory period': after a family fires, ignore its same-direction signals for its own typical hold whether or not the account traded it. This is the one handover-theme effect that was positive in found, judged and window (normal days).",
+    "Turn the phantom-block finding into an additive entry: a SECOND same-direction fade signal on a stretch that keeps stretching (the signals the phantom block removes, which lose) may be a trend-confirmation entry. Score it as a follow signal on found, as a pool member, not a veto.",
+    "Expiry days are the hole in every pool: the champion's expiry breakout gives judged expiry -669 at 17.5 trades a day, and every pool inherits it (-643). Replacing or cutting that one book matters far more than any handover rule.",
+    "Rule A on expiry days only (fade = take-profit of an open champion breakout): found +178, judged +126, window -206 (4 days). The run owner could check it on the holdout's expiry days; on its own it is not proven.",
+    "Two-leg falsified, but its mirror image is strong: buying WITH xfade's day-extreme box breaks loses -1.34 % a trade (t -4.2 on found, 5.9 trades a day). So the fade side of those breaks is right, and the immediate fade beats any delayed one. Test an immediate fade at more box sizes, with the reversion ladder from exits_fade.",
+    "Do not pursue champion-priority or 'champion closes a losing fade' rules again. Every split shows they cut fades at their drawdown (the fade's own ladder recovers +3 to +6 %), and the champion entries made by pre-emption lose 6-8 % each on found."
+   ]
+  }
+ ],
+ [
+  "Refine:r2_timing_vs_side",
+  {
+   "theme": "r2_timing_vs_side",
+   "summary": "I split each trade into two independent decisions. WHEN to buy is scored on the side-averaged real-IV result (the auditor's labels: a CE and a PE bought every minute). WHICH side to buy is scored as the gain over a coin at the same seconds. All screening used found labels only. Three finalists each went once to judged and window.\n\nMain result (F2): keep the champion's entry seconds and change only the side to the 60-minute fade. At the champion's own seconds, using both sides' single-trade results from arena.run_day, the fade60 side beats a coin in all 6 split x day-type cells:\n- found normal +1.53 % a trade (t_day 2.71), found expiry +1.24 (t 0.91)\n- judged normal +1.68 (t 2.04), judged expiry +1.17 (t 3.03)\n- window normal +1.04 (t 0.03), window expiry +0.41 (t 0.24)\nThe champion's own momentum side beats a coin only in the window (Oct-Nov 2026). Arena account with the fade60 side, against the champion alone:\n- normal days: found +43.7 vs -410.4, judged +466.2 vs +169.9, window +206.3 vs +272.2\n- expiry days: found +253.6 vs -306.8, judged +301.4 vs -668.9, window -57.0 vs +95.7\nOver the three periods that is +2061 day-sum points (normal +684, expiry +1377), with the loss only in the most recent month. F2 replaces the champion's side; it does not add trades. Its pooled_gain is about 0 or negative only because it shares the champion's seconds and the champion wins the tie.\n\nF1 failed: trend-efficiency timing (er20 >= 0.25) plus the cheaper side in real IV (ATM put-minus-call IV against its within-day median). Found looked strong: normal +428.8 (3.33 trades a day, +1.30 a trade, pooled +549); expiry +460.2. Out of sample it lost: judged normal -121.8 (-0.66 a trade), judged expiry -652.1 (t -4.84), window +60.7 and +10.0. Breakdown out of sample:\n- The er20 timing still beats random minutes at the same trade rate on normal days, but by less: about +1.65 % a trade on found, +0.55 on judged, +0.3 on window. It fails on expiry (judged: coin at this timing -2.17 a trade vs random -1.12).\n- The IV-gap side lost to a coin on judged (-0.66 vs coin -0.12; the other side would have made +0.35) and won on window (+0.61 vs coin +0.14). Overall it did not hold.\n\nF3 failed: same timing with the 20-minute fade side on normal days. Judged -0.03 a trade (+86.2), window -0.26 (-36.9).\n\nOther findings:\n- The 'gamma rent / realised-vol expansion' timing inputs point the WRONG way on found. High realised variance or high gamma-per-theta gives worse side-averaged results (both sides get stopped out in chop). The inputs that help are trend efficiency and stretch.\n- Side rules are balanced (CE share about 0.5), so none is a constant direction in disguise.\n- Stale option bars are 0.4 % of rows, so prints are not driving any result.\n- multi_eval reproduces the cached champion exactly (175/245 trades, -410.4/-306.8 on found), so the mirrored scoring is sound.",
+   "variants_tried": 463,
+   "candidates": [
+    {
+     "name": "F2_champ_fade60 (normal days): champion timing, 60-minute fade side",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_timing_vs_side\\gen_champ_fade60.py",
+     "day_types": "normal",
+     "description": "Uses the champion's own entry seconds (gen_champion's 20-minute pullback), the champion's default ladder, and only changes the side. Buy the PE if the smoothed forward is above where it was 60 minutes ago, the CE if below (X['mom3600'] at the signal second). In the first hour, when there is no 60-minute move yet, it keeps the champion's side. No parameters were tuned beyond choosing this rule out of 13 side rules at the champion's found seconds.\n\nSide test at identical seconds (both sides via arena.run_day), fade60 vs coin vs champion side vs flip, % a trade:\n- found: 0.06 / -1.47 / -2.04 / -0.89\n- judged: 2.64 / 0.96 / 0.38 / 1.55\n- window: 3.10 / 2.06 / 5.77 / -1.65\n\nRandom null at the same trade rate (coin, random minutes), day_sum median (p95):\n- found -199.9 (133.2)\n- judged -131.5 (251.3)\n- window -1.6 (164.2)\n\nChampion alone (day_sum): found -410.4, judged 169.9, window 272.2.",
+     "found": {
+      "trades": 177,
+      "per_day": 1.97,
+      "winners": 33.9,
+      "per_trade": 0.3,
+      "day_sum": 43.7,
+      "t": 0.22,
+      "pooled_gain": -32.1
+     },
+     "judged": {
+      "trades": 238,
+      "per_day": 2.64,
+      "winners": 35.7,
+      "per_trade": 2.08,
+      "day_sum": 466.2,
+      "t": 1.74,
+      "pooled_gain": -23.5
+     },
+     "window": {
+      "trades": 52,
+      "per_day": 3.71,
+      "winners": 36.5,
+      "per_trade": 4.2,
+      "day_sum": 206.3,
+      "t": 1.42,
+      "pooled_gain": 0
+     },
+     "needs_captured_data": false,
+     "verdict": "Holds as a REPLACEMENT for the champion's normal-day side, not as an extra book; pooled_gain is about 0 because it trades the champion's own seconds. Against the champion alone: +454 on found, +296 on judged, -66 on window. On judged and window it clears the p95 of the random null at the same rate. Its side beats a coin at the same seconds on all three splits; the champion's side beats a coin only in the window (Oct-Nov 2026), and that is why F2 trails there. Recommend a shadow book: champion seconds, fade60 side, side by side with the champion. It adds no trades."
+    },
+    {
+     "name": "F2_champ_fade60 (expiry days): champion's expiry breakout seconds, 60-minute fade side",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_timing_vs_side\\gen_champ_fade60.py",
+     "day_types": "expiry",
+     "description": "Same file as the normal-day candidate. On expiry days it uses the champion's 10-minute breakout seconds (sig_exp) and the champion's expiry ladder, with the side chosen by the 60-minute fade.\n\nSide test at identical seconds, fade60 vs coin vs champion side, % a trade:\n- found: -0.22 / -1.46 / -2.38\n- judged: 0.13 / -1.04 / -1.32 (fade60 minus coin t_day 3.03)\n- window: 0.89 / 0.48 / 1.68\n\nChampion alone (day_sum): found -306.8, judged -668.9, window 95.7.\n\nRandom null at the same rate, day_sum median (p95):\n- found -526.8 (-30.7)\n- judged -344.0 (397.8)\n- window -33.1 (376.5)",
+     "found": {
+      "trades": 243,
+      "per_day": 10.57,
+      "winners": 28,
+      "per_trade": -0.48,
+      "day_sum": 253.6,
+      "t": 0.34,
+      "pooled_gain": -34.2
+     },
+     "judged": {
+      "trades": 428,
+      "per_day": 17.12,
+      "winners": 36.2,
+      "per_trade": 1.27,
+      "day_sum": 301.4,
+      "t": 0.78,
+      "pooled_gain": 107
+     },
+     "window": {
+      "trades": 84,
+      "per_day": 21,
+      "winners": 33.3,
+      "per_trade": 1.06,
+      "day_sum": -57,
+      "t": -0.73,
+      "pooled_gain": -4.3
+     },
+     "needs_captured_data": false,
+     "verdict": "Large improvement over the champion's losing expiry breakout on found (+560) and judged (+970). Worse on the window's 4 expiry days (-153), where the champion's momentum side won. Day-level t is low (0.3-0.8) because expiry results are lumpy. Side-vs-coin at the same seconds is positive in every split (t 3.03 on judged). Worth a shadow book next to the champion's expiry entry, not yet a replacement on 4 window days of evidence."
+    },
+    {
+     "name": "F1_er25_ivatm: trend-efficiency timing + cheaper-side-in-real-IV (REJECTED)",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_timing_vs_side\\gen_tvs_er25_ivatm.py",
+     "day_types": "normal+expiry (numbers shown: normal)",
+     "description": "Timing: enter every flat minute while er20 = |20-min move| / 15-s path length is >= 0.25. Side: the at-the-money put IV minus call IV from the broker's real 1-minute closes of bar m-1 (strictly before the decision minute), minus its expanding within-day median. Positive means buy the CE (the call is relatively cheap), otherwise the PE. Default ladders.\n\nExpiry rows: found 125 trades, +0.78 a trade, +460.2 (t 0.81); judged 224 trades, -2.70 a trade, -652.1 (t -4.84); window 33 trades, +0.77 a trade, +10.0.\n\nDecomposition on normal days, F1 / coin at the same entries / random timing at the same rate, % a trade:\n- judged: -0.66 / -0.12 / -0.65\n- window: +0.61 / +0.14 / +0.28",
+     "found": {
+      "trades": 300,
+      "per_day": 3.33,
+      "winners": 37,
+      "per_trade": 1.3,
+      "day_sum": 428.8,
+      "t": 1.21,
+      "pooled_gain": 549.2
+     },
+     "judged": {
+      "trades": 457,
+      "per_day": 5.08,
+      "winners": 33,
+      "per_trade": -0.66,
+      "day_sum": -121.8,
+      "t": -0.31,
+      "pooled_gain": -59.3
+     },
+     "window": {
+      "trades": 88,
+      "per_day": 6.29,
+      "winners": 36.4,
+      "per_trade": 0.61,
+      "day_sum": 60.7,
+      "t": 0.42,
+      "pooled_gain": 26.4
+     },
+     "needs_captured_data": true,
+     "verdict": "Rejected. It met the 'more trades' goal (3-6 a day on normal days, 5-9 on expiry), but the IV-gap side rule lost to a coin on judged, the largest out-of-sample split. The er20 timing kept a small normal-day edge over random minutes (+0.55 % a trade judged, +0.3 window, against +1.65 on found). On expiry the timing lost to random minutes (judged -652). The found result was selection (it ranked 95-99th percentile against a coin on found)."
+    }
+   ],
+   "harness_issues": [
+    "arena.pool (champion first on a tie) cannot score an idea that REPLACES the champion's side at the champion's own seconds: F2's pooled_gain is about 0 or negative by construction. Compare F2 alone with the champion alone instead (found -410.4 -> +43.7, judged 169.9 -> 466.2 on normal days).",
+    "Real-IV pricing interpolates each contract's IV between minute ends. An entry at 60m+60 therefore carries 1/60 of bar m+1's IV change (a tiny look-ahead in the entry price). IV-based features should read bar m-1, as mine do, so a noisy last print of the bar the entry is priced on can never be selected.",
+    "D['fwd'] is the future minus the day's basis, not the weekly options' forward. Call and put IVs solved at the same strike carry a carry artefact (ATM put-minus-call IV mean about -0.84 vol points on found). Pricing is unaffected because each contract is self-consistent, but any call-put IV-gap feature must be de-meaned within the day.",
+    "About 0.4 % of traded normal-day option bars have zero volume (stale prints carried forward by minute_grid). That is negligible here, but rules that pick contracts by real IV should check volume.",
+    "To save compute on the shared machine I scored several generators per session pass with a line-for-line mirror of arena.evaluate (multi_eval.py: arena.run_day, arena.stats, arena.pool). It is validated: the champion replica equals the cached champion exactly (175/245 trades, -410.4/-306.8 on found). Every variant was recorded with arena.record.",
+    "Label rows where only one side has a label were dropped in my screens, so the label simulation and the arena differ by a few trades (296 vs 300 on found normal). Exact per-trade matches were confirmed in p13 (label_match 0.00-0.02)."
+   ],
+   "ideas_for_round2": [
+    "Put the fade60 side on other entry triggers that have good timing but a losing momentum side: greeks_select gk_mom, gamma_rent rent_trend, fam.sig_brk breakouts, volnorm/calculus momentum triggers, sig_exp variants. Score each the p14 way: both sides at identical seconds, side vs coin vs momentum, then arena.",
+    "Build the pool on F2 instead of the champion: the champion's seconds with the fade60 side, plus the skeptic-confirmed fade books (orb_late, thrust_fade, fade3_tp20, xfade) as additive entries. That gives more trades on a base whose side already holds over 3 of 3 normal-day splits.",
+    "A slow regime switch for the side at the champion's seconds: fade60 by default, the champion's momentum side only in a trend regime (the window month, where momentum won by +3.7 % a trade). Candidates: the regime agent's HMM switch60, or multi-day trend persistence. Pre-register it and test on judged/window only once.",
+    "An exit ladder per side: fade-side trades currently ride the momentum ladder (40-point trail, 90-minute hold). Try the fixed-target reversion ladder from exits_fade (tp20, rt60) on F2's fade-side trades.",
+    "The er20 trend-efficiency timing kept a small normal-day edge over random minutes in every split (+1.65 / +0.55 / +0.3 % a trade). Pair it with the fade60 side and the reversion ladder, normal days only, before rejecting it outright. Do not use it on expiry days.",
+    "Drop the call-put real-IV gap and the OTM-skew side rules: they were selection on found and lost to a coin on judged.",
+    "Timing finding to pass on: high realised variance and high gamma rent per rupee of theta make the side-averaged result WORSE (chop stops out both sides). Low-vol compression and trend efficiency are better timing. Revisit squeeze-into-trend entries with a fade or neutral side."
+   ]
+  }
+ ],
+ [
+  "Refine:r2_iv_clock_greeks",
+  {
+   "theme": "r2_iv_clock_greeks",
+   "summary": "The IV clock is real, and it is what makes a greeks-based strike choice cut the vega bleed. But it is a small price lever. It does not add trades, and only one of three families gained out of sample (the champion's normal days, and not significantly).\n\nMEASURED ON FOUND (113 sessions; real ATM IV taken from the OTM put below and OTM call above, inverted on the harness's own forward and T):\n- Normal days: ln ATM IV falls about 5-10 % from 09:20 to 15:15 (dte1 -9 %, dte2 -10 %, dte3 -6 %, dte4 -5.5 %). The fall comes in the first hour and the last hour; midday is flat.\n- Expiry days: -5 % until about 12:45, then +12 % (median) to +27 % (mean) by the close. The intraday residual against the clock mean-reverts fast on normal days (kappa30 0.37-0.76) and not at all on expiry days.\n\nHARNESS LABELS (every second minute x side x dt, default ladder, real IV), with exact sequential delta/gamma/theta/vega/spread parts:\n- A random normal-day buy loses 1.1-1.5 % a trade: delta -0.1..-0.7, gamma +0.5..+0.65, theta -0.35..-0.43, vega -0.53 (CE) and -1.14 (PE). So the vega bleed is at least as large as theta, and puts bleed twice the vega of calls.\n- Expiry: -1.4 (PE) to -3.1 % (CE); theta -1.2..-1.35, vega -0.65..-0.84, gamma +0.7..+0.8. The 'tailwind' on expiry afternoons is the calendar-T artifact: the vega gain offsets the model theta, and net carry stays negative. The clock drift does not sort expiry labels at all.\n- On normal days the clock drift30 terciles sort the side-averaged label: -2.1 % (t -6.6) / -0.9 / -0.1. But the realised vega part only moves from -1.08 to -0.72, so most of the sort is directional. The IV-rich residual precedes losing puts (PE -3.3 %/trade, t -6.0).\n- Going deeper (dt 0.80 against 0.52) helps mostly in the headwind tercile (+1.1..+1.4 %) and is about zero in the tailwind tercile on dte 3-4.\n\nTHE RULE (wrap.with_dt 'cpd'): among strikes with model |delta| in [0.52, 0.85], take the one with the best per-delta expected carry over the hold:\n  carry = 0.5*gamma*v*H - theta*H + vega*sigma*E[dlnIV]\nusing the real IV at the last minute end, the realised variance of the last 30 minutes, and the clock drift plus residual reversion. It stays at the money unless the clock expects IV to fall, and then goes 150-300 points in the money.\n\nFOUND RESULTS (pooled gain = against the champion):\n- The rule cut the vega part for all three families: champion -0.81 to -0.47, orb_late -0.76 to -0.51, xfade -0.31 to -0.21. Theta fell slightly too. Day sums: champion normal -410.4 to -328.0 (+82.4; paired +0.50 %/trade, t 2.36), orb 149.4 to 164.5, xfade 405.0 to 421.3.\n- Ablation without the clock term does nothing: champion -411.1, xfade 408.0. So the IV clock, not theta per delta, drives the gain.\n- A tighter depth cap (0.75) still helps: -347.1.\n\nFILTERS (on found):\n- The clock veto (skip entries with drift30 < -0.03) helped orb (218.3 on 61 trades, against 149.4 on 84). It hurt xfade (382 against 405) and costs trades, so it was not pursued.\n- The 'deep only in headwind' dt switch (cdt) did not help anywhere.\n\nOUT OF SAMPLE (judged and window, once each, with round-1 controls):\n- F1, the champion with this strike rule on normal days, beat the champion on all three splits: found +82.4, judged +30.8, window +39.7. Day-difference t: 1.97 / 0.45 / 0.52. Winners up 1-1.6 points in every split. The window paired per-trade difference is -0.68 (t -1.1).\n- F3 (orb_late + rule) is neutral against its control: judged 232.5 against 235.7, window 59.1 against 58.3. The vega savings (-1.17 to -0.92 judged) are cancelled by lost delta and gamma leverage.\n- F2 (xfade + rule) is worse than its control on judged (122.0 against 164.8), with no vega to save (the vega part is -0.04 on judged).\n\nVerdict: F1 goes to a shadow book at most. The rule is a strike-choice improvement, not a source of new trades.",
+   "variants_tried": 20,
+   "candidates": [
+    {
+     "name": "F1_ch_gk: the champion's entries, strike by greeks and the IV clock on normal days",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_iv_clock_greeks\\gen_ch_gk.py",
+     "description": "The champion's own entries (work/gen_champion.py), unchanged on expiry days. On normal days the dt key picks, among strikes with model |delta| in [0.52, 0.85] and minute history, the strike that maximises the expected carry per unit delta over 30 minutes:\n  carry = 0.5*gamma*v*30 - theta*30 + vega*sigma*drift30\nwhere v is the realised per-minute variance of the forward over the last 30 minutes, and drift30 is the found-frozen IV clock for that dte and minute (clock_found.json) plus the mean-reversion of today's residual against it. Greeks use each contract's real IV at the last completed minute end.\n\nThe rule stays at the money unless the clock expects IV to fall (the open, the last hour, or IV rich against its same-minute norm); then it goes 150-300 points in the money. It changes the strike on about 40 % of trades.\n\nP&L parts per trade on found (champion base, then F1): delta -1.32 / -1.10, gamma +0.57 / +0.51, theta -0.28 / -0.23, vega -0.81 / -0.51, spread -0.22. F1 on judged: delta +0.83, gamma +0.51, theta -0.20, vega -0.43. F1 on window: delta +5.22, gamma +1.07, theta -0.21, vega -0.31.\n\npooled_gain here is F1's day_sum minus the champion's normal-day day_sum (F1 replaces the champion's strikes; arena's pool is meaningless for a champion modification). Paired with the champion's trades: found +0.50 %/trade (t 2.36, day-difference t 1.97, 31 days better against 7 worse); judged +0.20 (t 0.72, 22 better / 22 worse); window -0.68 (t -1.13, day_sum still +39.7).",
+     "day_types": "normal",
+     "needs_captured_data": true,
+     "found": {
+      "trades": 182,
+      "per_day": 2.02,
+      "winners": 30.2,
+      "per_trade": -1.49,
+      "day_sum": -328,
+      "t": -2.15,
+      "pooled_gain": 82.4
+     },
+     "judged": {
+      "trades": 242,
+      "per_day": 2.69,
+      "winners": 33.1,
+      "per_trade": 0.49,
+      "day_sum": 200.7,
+      "t": 0.64,
+      "pooled_gain": 30.8
+     },
+     "window": {
+      "trades": 56,
+      "per_day": 4,
+      "winners": 41.1,
+      "per_trade": 5.55,
+      "day_sum": 311.9,
+      "t": 1.82,
+      "pooled_gain": 39.7
+     },
+     "verdict": "Weak but consistent: shadow book only. It beats the champion's normal days on all three splits (+82 / +31 / +40 day_sum) and lifts winners by 1-1.6 points everywhere, but out of sample the t is only about 0.5 and the window's paired per-trade difference is negative.\n\nThe mechanism is confirmed: the vega bleed is cut from -0.81 to -0.47 on found, and the ablation without the clock term gives nothing (-411.1 against -410.4).\n\nIt adds no trades. It needs real 1-minute option bars, which the holdout year has in MYTHOS, so the run owner can test it on holdout. Not ready for the pool."
+    },
+    {
+     "name": "F3_orb_gk: orb_late with the IV-clock greeks strike",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_iv_clock_greeks\\gen_orb_gk.py",
+     "description": "Round-1 orb_late (fade late breaks of the 30- and 60-minute opening ranges, normal days, the champion's ladder) with the same cpd strike rule, H = 30.\n\nP&L parts per trade (control, then F3):\n- found: vega -0.76 / -0.53, theta -0.48 / -0.41, delta 2.64 / 2.48, gamma 0.60 / 0.51\n- judged: vega -1.17 / -0.92, theta -0.41 / -0.34, delta 3.74 / 3.52, gamma 0.77 / 0.64\n- window: vega -0.59 / -0.20, delta 5.46 / 5.16\n\nThe control on judged and window was the unchanged orb_late, run once in the same pass: judged 87 trades, 2.71 %/trade, 235.7, t 1.57, pooled +143.3; window 11 trades, 5.30, 58.3, pooled +43.2. Found base: 149.4, t 1.13, pooled +240.5.",
+     "day_types": "normal",
+     "needs_captured_data": true,
+     "found": {
+      "trades": 85,
+      "per_day": 0.94,
+      "winners": 44.7,
+      "per_trade": 1.94,
+      "day_sum": 164.5,
+      "t": 1.31,
+      "pooled_gain": 285
+     },
+     "judged": {
+      "trades": 87,
+      "per_day": 0.97,
+      "winners": 46,
+      "per_trade": 2.67,
+      "day_sum": 232.5,
+      "t": 1.63,
+      "pooled_gain": 149.9
+     },
+     "window": {
+      "trades": 11,
+      "per_day": 0.79,
+      "winners": 45.5,
+      "per_trade": 5.37,
+      "day_sum": 59.1,
+      "t": 0.9,
+      "pooled_gain": 42.8
+     },
+     "verdict": "Neutral, so reject the wrapper and keep orb_late as it is. The vega and theta savings are real in every split, but the lost delta and gamma leverage cancels them exactly for a family with a real directional edge. orb_late itself still adds to the champion on every split (pooled +143 judged, +43 window)."
+    },
+    {
+     "name": "F2_xf_gk: xfade with the IV-clock greeks strike",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_iv_clock_greeks\\gen_xf_gk.py",
+     "description": "Round-1 xfade (day-extreme break fade, normal days, its own exits: sl 10 %, trail 25, 20-minute clock) with the cpd strike rule, H = 15.\n\nP&L parts per trade (control, then F2):\n- found: vega -0.30 / -0.21, theta -0.14 / -0.11, delta 1.29 / 1.25\n- judged: vega -0.04 / -0.04, delta 0.37 / 0.30\n- window: delta -1.18 / -1.25\n\nControl (unchanged xfade): judged 482 trades, 0.24 %/trade, 164.8, t 0.72, pooled +172.0; window 73 trades, -1.23, -86.3, pooled -75.4. Found base: 405.0, t 1.99, pooled +663.9.",
+     "day_types": "normal",
+     "needs_captured_data": true,
+     "found": {
+      "trades": 412,
+      "per_day": 4.58,
+      "winners": 47.3,
+      "per_trade": 0.94,
+      "day_sum": 421.3,
+      "t": 2.24,
+      "pooled_gain": 673
+     },
+     "judged": {
+      "trades": 480,
+      "per_day": 5.33,
+      "winners": 42.1,
+      "per_trade": 0.15,
+      "day_sum": 122,
+      "t": 0.56,
+      "pooled_gain": 125.4
+     },
+     "window": {
+      "trades": 73,
+      "per_day": 5.21,
+      "winners": 27.4,
+      "per_trade": -1.27,
+      "day_sum": -89.3,
+      "t": -1.28,
+      "pooled_gain": -78.1
+     },
+     "verdict": "Rejected: worse than its own control on judged (-42.8 day_sum) and on window (-3). xfade's 15-minute holds carry almost no vega on judged, so the deeper strikes only cost leverage. xfade itself also loses on the window, as round 1 found."
+    }
+   ],
+   "ideas_for_round2": [
+    "Run F1 (the champion with the IV-clock strike) as a zero-new-trade shadow and test it on the holdout year. It is price-only plus real minute option bars, which arena can read from the MYTHOS store; the run owner should do this, since agents may not touch holdout.",
+    "Use the IV residual as a DIRECTION signal, not a price signal. At random normal-day minutes on found, PE buys lose 3.3 %/trade (t -6.0) when ATM IV is rich against its same-minute clock norm, and gain 1.2 % when it is cheap. The residual mean-reverts fast (kappa30 0.4-0.8) together with spot. Candidates: a CE-when-IV-rich-and-reverting entry, or putting puts behind an IV-not-rich gate.",
+    "gen_ivfade.py was written but NOT evaluated (out of budget). It fades 20-minute moves of 0.35 day-sigma or more (below the fade family's 0.6, so it adds trades) when the ATM IV residual is <= 0 and drift30 >= -0.03. Labels on found: CE fades of 0.35-0.5 sigma down-moves +4.0 %/trade (t 1.75), PE fades of rallies on expiry z60 0.35-0.5 +11 % (11 days).",
+    "Make the strike rule leverage-aware: maximise the expected return (delta x the family's own edge estimate + carry) / premium instead of carry per delta. Stay at the money for strong-edge signals (orb_late) and go deep only for weak-edge ones (the pullback). The plain cpd rule cancels itself on families with real edge.",
+    "Puts bleed about twice the vega of calls on normal days (-1.14 against -0.53 %/trade at random minutes, as the put skew decays intraday). For symmetric families, try a deeper strike for the put leg only.",
+    "Clock-based time exit: on normal days the last 45 minutes carry a vega crush of -1.1 to -3.7 % of premium per 30-60 minutes (all dte). Try force-closing normal-day holds at about 14:40, a clock-specific exit rather than a generic tighter exit.",
+    "Expiry days: the IV clock is useless for timing there; deeper strikes beat dt 0.52 at random minutes (+0.68 %/trade, t 5.3), but the champion with cpd on expiry was flat (-317.9 against -306.8). Do not pursue an expiry IV-tailwind entry; the afternoon IV rise is the calendar-T artifact and net carry stays negative."
+   ],
+   "harness_issues": [
+    "arena.realiv_series interpolates each contract's IV linearly between minute ends, so the price at second 60m+30 already uses half of minute m+1's close-implied IV. That puts up to 59 s of future IV into PRICING (not decisions). It is small and the same for every agent, but entries and exits inside a minute see some of the next close.",
+    "M.o_iv (s44_wxfeat) is the ATM-straddle approximation 100*(C+P)/(0.7979*F*sqrt(T)) at the nearest strike. It is biased when F sits off the strike, badly so on expiry afternoons where sigma*sqrt(T) is small. I used an OTM put/call inversion interpolated at F (ivlib.atm_iv_minutes) instead.",
+    "pick_strike measures |delta| on the day's MODEL IV (D['iv'] from rv20), so 'dt' cannot target a real-IV delta. On expiry, dt 0.52 and 0.65 often pick the same strike, whose real-IV delta is about 0.58. I mapped greeks-chosen strikes back to the model delta.",
+    "arena.pool is meaningless for a generator that MODIFIES the champion's own entries (the champion goes first on ties, so the variant's trades are dropped). A 'replace champion' mode is needed. For F1 I reported the gain against champ_day_sum.",
+    "Deepening the strike changes trade count and timing (182 against 175 champion trades on found; orb_cdt 73 against 84) because exits and the one-position chain shift, and because some deep contracts have no minute history (realiv returns None, so the signal is skipped silently).",
+    "Cost on the loaded machine: one context load plus 12 generators over 113 found sessions took 12 minutes; the per-minute label pass took 18 minutes. My total compute ran to about 55 minutes, over the 40-minute guide, because of the label pass. I made 15 found evaluations (one combined pass of 12 plus one of 3) and one judged+window pass of 3 finalists plus 2 controls."
+   ]
+  }
+ ],
+ [
+  "Refine:r2_four_year_proof",
+  {
+   "theme": "r2_four_year_proof",
+   "summary": "I ran 13 price-only generators, unchanged, on the 1-minute bars of 482 sessions before the holdout (30 Nov 2022 to 13 Nov 2024; 380 normal days, 102 expiry days), plus the champion as a reference. The port lives in r2_four_year_proof\\port.py. It turns each bar into a per-second path (open, then the nearer extreme, then the other extreme, then close, minus the basis). It feeds arena.run_day with the model option, the default ladders and each generator's own exits. Every signal is moved to its minute's last second, so no rule can see inside a bar before the bar closes.\n\nCalibration against the arena on the found split (113 sessions). Run through the same loop, the arena side matches arena.evaluate exactly; I checked this on 3 generators. On normal days the port was, trade-weighted, not more optimistic than the arena, so I applied the auditor's floor of 0.5 % a trade. Expiry days measured +1.7 % on only 23 days, and that is the haircut used there. Day-result correlation between the arena and the port on normal days: fade20 0.84, S60follow 0.91, xfade 0.71, orbfade 0.70, fade60 0.62, orb_late 0.54, S10fade 0.45, cusum 0.47, HMM 0.28. The CUSUM and HMM rules work on seconds or the exact minute path, so their four-year results are weak evidence.\n\nFour-year results, normal days, after the haircut (t, quarters positive):\n- fade20: +1.64 % a trade, t 1.14, 5/9\n- orbfade: +1.09, t 1.13, 5/9\n- fade60: +1.26, t 1.06, 5/9\n- fade3_ref (the three fades in one book): +0.74, t 0.91, 5/9\n- tod_S10fade: +0.32, t 0.16, 6/9\n- tod_minimal: t -0.43\n- xfade: t -0.99, 2/9\n- cusum_flip: t -0.96, 2/9\n- hmm_fadecalm: t -1.08, 2/9\n- orb_late: t -1.20, 2/9\n- tod_S60follow: t -1.23, 1/9\n- fade3 with the rt60 or tp20 exits: about -0.3\n- champion: t 0.04, break-even\n\nExpiry days: champion t -1.79; fade3 ref, rt60 and tp20 t 0.99 to 1.08, 6/9 quarters. Expiry pricing on the model is unreliable, so treat these with care.\n\nSo the only families that hold up are the three plain fades: fade20, fade60 and the first break of the 15-minute opening range, faded. All three are positive in 2023 and flat or negative in 2024. All the newer round-1 survivors (orb_late, xfade, HMM, CUSUM, the tod switch) fail before the holdout.\n\nPre-registered finalists (PREREG.txt): fade20, orbfade and fade60, normal days. Each went through arena.evaluate once. None is convincing in judged or window. Putting the arena splits together with the four-year port (574 normal sessions), each family's t is only 1.0 to 1.2, at about +0.9 to +1.0 % a trade and 0.6 to 1.0 trades a day.\n\nTime of day, before the holdout:\n- The 09:15-09:45 blackout does NOT hold on normal days. Only 3 of 9 entry kinds lose, and random entries make +0.68 % (t 0.9). On the found split 8 of 9 lose. On expiry days it does hold: 7 of 9 lose.\n- The 13:00-14:30 trend window does NOT hold on normal days. Following the 60-minute move lost 1.46 % a trade (t -1.23, 1/9 quarters); following the 20-minute move lost 1.33 % (t -1.37). Both lost in 2023 and in 2024.\n- The map flips between years. In 2023-24, fades worked 09:45-11:00: the 10-minute fade made +1.47 (t 1.82) and the 20-minute fade +1.55 (t 1.64), both 7/9 quarters. Fades lost hard 11:00-13:00: the 20-minute fade lost 2.69 % a trade (t -3.95, 0/9 quarters, both years). The found split showed fades paying in that same 11:00-13:00 slot.\n\nTime-of-day windows tuned on 2026 do not carry over to other years.\n\nDisclosure: I accidentally opened agents\\_finalists\\verdict.log, which holds the run owner's holdout rows for fA_orblate and fB_fade3x. I used nothing from it. The finalists came from the rule written down beforehand. For that reason I did not take fade3_rt60 on expiry days to the judged and window splits, even though it meets the same rule (t 1.08, 6/9 quarters).\n\nCompute: about 30 minutes, one process at a time, 3 arena.evaluate calls. 18 records are in r2_four_year_proof\\trials.jsonl.",
+   "variants_tried": 119,
+   "candidates": [
+    {
+     "name": "fade20 (lab1s.sig_fade 20 min / 0.6 day-sigma), normal days, default ladder",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_four_year_proof\\gen_fade20.py",
+     "description": "Buy against a 20-minute move of 0.6 day-sigmas, checked at each minute's last second, at most one per side per 20 minutes. Champion's normal-day ladder. Before the holdout, after the 0.5 % haircut, on 380 sessions: 241 trades (0.63 a day), 37.3 % winners, +1.64 % a trade, day_sum +475, t 1.14. 5 of 9 quarters positive (2022Q4 to 2024Q4: +15, +234, +111, +252, -62, -17, -54, +154, -158). By year: 2023 t 1.53, 2024 t -0.39. Pooled with the champion's port: +506. All 574 normal sessions together (arena splits plus the four-year port): +0.94 % a trade, t 1.00.",
+     "day_types": "normal",
+     "found": {
+      "trades": 44,
+      "per_day": 0.49,
+      "winners": 34.1,
+      "per_trade": 1.06,
+      "day_sum": 85.3,
+      "t": 0.53,
+      "pooled_gain": 91
+     },
+     "judged": {
+      "trades": 50,
+      "per_day": 0.56,
+      "winners": 30,
+      "per_trade": -1.32,
+      "day_sum": -42.8,
+      "t": -0.33,
+      "pooled_gain": -188.2
+     },
+     "window": {
+      "trades": 6,
+      "per_day": 0.43,
+      "winners": 0,
+      "per_trade": -9.41,
+      "day_sum": -54.4,
+      "t": -1.97,
+      "pooled_gain": -26.1
+     },
+     "needs_captured_data": false,
+     "verdict": "Weak positive, not proven. The four-year t of 1.14 comes from 2023; 2024 is flat to negative, and both judged and window lose. With a stricter haircut for fades (the found split shows the port up to 1.4 % a trade optimistic on fade books) the edge disappears. Do not promote on its own; at most a small add-on."
+    },
+    {
+     "name": "orbfade (fade the first break of the 15-minute opening range), normal days, default ladder",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_four_year_proof\\gen_orbfade.py",
+     "description": "The first per-second break of the 09:15-09:30 range, bought against, one a day (auditor gens.orbfade). Champion's normal-day ladder. Before the holdout, after the haircut, on 380 sessions: 380 trades (1.0 a day), 38.4 % winners, +1.09 % a trade, day_sum +415, t 1.13. 5 of 9 quarters positive (-19, +246, +40, -73, +136, -68, +176, -48, +25). By year: 2023 t 1.26, 2024 t 0.38. Pooled with the champion's port: +319. All 574 normal sessions together: +0.86 % a trade, t 1.17, the best combined t of the three. Arena-to-port day correlation on found: 0.70.",
+     "day_types": "normal",
+     "found": {
+      "trades": 89,
+      "per_day": 0.99,
+      "winners": 36,
+      "per_trade": 0.34,
+      "day_sum": 30.7,
+      "t": 0.23,
+      "pooled_gain": 53.7
+     },
+     "judged": {
+      "trades": 90,
+      "per_day": 1,
+      "winners": 41.1,
+      "per_trade": 1.27,
+      "day_sum": 113.9,
+      "t": 0.79,
+      "pooled_gain": 36.7
+     },
+     "window": {
+      "trades": 14,
+      "per_day": 1,
+      "winners": 21.4,
+      "per_trade": -4.94,
+      "day_sum": -69.2,
+      "t": -2.31,
+      "pooled_gain": -92.2
+     },
+     "needs_captured_data": false,
+     "verdict": "The most consistent of the three: positive in both pre-holdout years and in judged, one trade every day. But it lost badly in the 14-session window, and the combined t is only 1.17. The edge is plausible but not proven. If any fade goes into shadow, this is the one."
+    },
+    {
+     "name": "fade60 (lab1s.sig_fade 60 min / 0.7 day-sigma), normal days, default ladder",
+     "generator_path": "D:\\ApexOptions\\data\\research\\14nov\\agents\\r2_four_year_proof\\gen_fade60.py",
+     "description": "Buy against a 60-minute move of 0.7 day-sigmas, checked at each minute's end. Champion's normal-day ladder. Before the holdout, after the haircut, on 380 sessions: 288 trades (0.76 a day), 39.6 % winners, +1.26 % a trade, day_sum +368, t 1.06. 5 of 9 quarters positive (+23, +198, +150, +206, -25, -47, +32, -109, -60). By year: 2023 t 1.81, 2024 t -1.03. Pooled with the champion's port: +493. All 574 normal sessions together: +1.04 % a trade, t 1.05. On found the port ran 2.6 % a trade above the arena (unpaired); on matched trades the gap was 0.0.",
+     "day_types": "normal",
+     "found": {
+      "trades": 62,
+      "per_day": 0.69,
+      "winners": 30.6,
+      "per_trade": -0.99,
+      "day_sum": -69.4,
+      "t": -0.83,
+      "pooled_gain": -28.2
+     },
+     "judged": {
+      "trades": 59,
+      "per_day": 0.66,
+      "winners": 35.6,
+      "per_trade": 1.38,
+      "day_sum": 61.4,
+      "t": 0.44,
+      "pooled_gain": -63.9
+     },
+     "window": {
+      "trades": 9,
+      "per_day": 0.66,
+      "winners": 44.4,
+      "per_trade": 5.89,
+      "day_sum": 47.4,
+      "t": 0.96,
+      "pooled_gain": 42.9
+     },
+     "needs_captured_data": false,
+     "verdict": "Weak positive, not proven. Strong in 2023, negative in 2024 and on found, positive in judged and window. The combined t of 1.05 does not separate it from zero, and it gives up trades to the champion when pooled in judged. Evidence only, not a promotion."
+    }
+   ],
+   "harness_issues": [
+    "Holdout leakage risk in the shared tree: agents\\_finalists\\verdict.log holds the owner's holdout rows (fA_orblate, fB_fade3x), and any agent can read it. I opened it by accident, used nothing from it, and chose finalists by the rule in r2_four_year_proof\\PREREG.txt. Suggest moving holdout outputs out of agents\\.",
+    "The harness loads holdout-year data for every agent: lab1s.meta() unpickles all of h4.pkl, including 2024-11-14 to 2025-11-13, and arena.champion_trades() returns holdout-year champion trades that evaluate filters afterwards. I filtered by date and asserted that no pre-holdout trade is dated 2024-11-14 or later. A holdout-free meta and champion cache would make this impossible to get wrong.",
+    "Fidelity of the 1-minute port, measured on found normal days (arena vs port day correlation): fade20 0.84, S60follow 0.91, xfade 0.71, orbfade 0.70, fade60 0.62, orb_late 0.54, tod_minimal 0.62, S10fade 0.45, cusum_flip 0.47, champion 0.49, hmm_fadecalm 0.28. Rules that need seconds or the exact minute path (CUSUM on 15-s returns, the HMM on minute closes, the champion's 5-point resumption) cannot be ported faithfully, so their four-year results are weaker evidence.",
+    "Calibration noise: the port's per-trade gap to the arena on found normal days ranges from -4.1 (cusum) to +2.6 (fade60) and is negative trade-weighted, so I used the auditor's 0.5 % floor. Expiry measured +1.7 % on only 23 sessions. Pricing alone (model minus real IV on the same trades) averages about +0.2 % on normal days. Fade books in particular showed +1.4 % (fade3_ref); with that haircut every normal-day fade falls to t below 0.5.",
+    "Unmodelled differences before the holdout: the IV factor (1.32/1.27/1.22 x rv20) was fitted on later sessions, so 2023-24 IV/RV may differ. Point-based parameters (40-point trail, the champion's 40-point impulse, xfade's 2-point buffer and 25-point trail) are not scaled to the 2023 index level (about 18-19k against about 25k). Expiry days before 2025 were Thursdays."
+   ],
+   "ideas_for_round2": [
+    "Treat time of day as a regime, not a constant: a walk-forward switch that, each morning, signs each (trigger, time bucket) cell by its last 60-120 sessions on the four-year port, then trades only cells that are currently positive. The 11:00-13:00 fade went from t -3.95 (0/9 quarters) in 2023-24 to positive on found, so any fixed time-of-day map is unsafe. This can be tested causally over 480+ sessions.",
+    "Early-morning fade only: the 10- and 20-minute stretch fades in 09:45-11:00 were 7/9 quarters positive and positive in both years before the holdout (t 1.82 and 1.64). They were mixed on found. Run them through the arena as one minimal book, with no 11:00-13:00 fades.",
+    "Bound the port: rerun with a pessimistic within-bar path (adverse extreme first for the open position) and with point parameters scaled by index level or by em. Report the fades between the two bounds instead of one optimistic number.",
+    "Calibrate model IV for 2023-24 from the India VIX history (if a read-only copy exists outside the holdout) so the four-year expiry results, such as fade3 rt60/ref at t about 1.0 with 6/9 quarters, can be judged on prices that look like the real ones.",
+    "Meta-analyse the fades: a random-effects pooling of per-quarter means across the four-year port and the arena splits, to say how much of the roughly 1 % a trade is year-specific (2023) and how much is structural.",
+    "Since the champion's normal pattern breaks even over four years (t 0.04) and its expiry breakout loses (t -1.79), test the three-fade book (fade20, fade60, orbfade, default ladder, 2 trades a day) as a replacement pool member, not an add-on, in a pooled four-year account."
+   ]
+  }
+ ]
+]

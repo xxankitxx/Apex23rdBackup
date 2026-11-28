@@ -1,0 +1,6 @@
+J12 base {'trades': 33, 'per_trade': np.float64(2.54), 'day_sum': np.float64(56.2), 't': np.float64(0.36)}
+J12 d30 {'trades': 33, 'per_trade': np.float64(-0.96), 'day_sum': np.float64(-46.5), 't': np.float64(-0.41)}
+J12 d120 {'trades': 34, 'per_trade': np.float64(0.1), 'day_sum': np.float64(-18.6), 't': np.float64(-0.22)}
+J12 null uniform 5 seeds per_trade [np.float64(-1.34), np.float64(3.81), np.float64(6.28), np.float64(2.68), np.float64(-0.26)] mean 2.23 day_sum [np.float64(-77.2), np.float64(80.2), np.float64(236.4), np.float64(76.6), np.float64(-66.8)] mean 49.8
+J12 null200 pt_mean -0.93 pt_pctile 84.5 ds_mean -37.1 ds_pctile 80.5
+corr(idea mean ret, every-minute CE mean) on traded days: -0.03 30

@@ -1,0 +1,5 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+fade3_tp20,judged,normal,90,155,1.72,49.0,1.07,204.4,2.27,0.96,45,45,-64.1,74.6,246,375.8,36.2,333,209.0,40.2,-166.8
+fade3_tp20,judged,expiry,21,39,1.86,38.5,4.1,152.5,7.26,0.87,8,13,-28.2,111.9,0,0.0,,39,152.5,38.5,152.5
+fade3_tp20,window,normal,14,23,1.64,47.8,-1.47,-45.6,-3.26,-0.59,4,10,-35.9,44.9,55,272.2,40.0,64,194.3,40.6,-77.9
+fade3_tp20,window,expiry,4,6,1.5,50.0,8.41,62.5,15.63,0.75,1,3,-12.9,77.4,85,95.7,38.8,84,131.4,39.3,35.7

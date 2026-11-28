@@ -1,0 +1,22 @@
+{
+ "secs": 4352,
+ "info": {
+  "signals": 3648,
+  "sig_days": 193,
+  "idea_days": 193,
+  "days_seen": 246
+ },
+ "tries_mean": 6.961658031088083,
+ "tries_max": 60,
+ "triesT_mean": 6.9036269430051815,
+ "triesT_max": 60,
+ "sig_secs_q": [
+  303,
+  940,
+  2933,
+  7685,
+  14378,
+  20520,
+  22497
+ ]
+}

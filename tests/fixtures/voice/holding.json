@@ -61,5 +61,6 @@
   "I sell at the first of: bid 170.00 (my -15 % stop); forward back to 25,010 (28 pts away); 80 min more on the clock; 15:20.",
   "My profit floor arms once the bid is +15 % over my entry.",
   "Nothing says sell yet. I hold."
- ]
+ ],
+ "commentary": "I hold 6 lots of the 25000 CE (CALL), +5.0 % now, best +8.0 %. The account is following c20_9y; that book owns the entry and the active exit rules. This position has been held for 10.0 minutes. I sell at the first of: bid 170.00 (my -15 % stop); forward back to 25,010 (28 pts away); 80 min more on the clock; 15:20. My profit floor arms once the bid is +15 % over my entry. Nothing says sell yet. I hold. The nearest displayed exit condition is FWD_TRAIL; distance alone does not mean it has fired. Time in the trade is not, by itself, a new exit instruction. A modest gain is not secured unless an active exit rule protects it and the sale actually fills. The Forecast Lab describes a separate market view; the live Conductor does not read it. Heavyweight, sister-index and Greek observations are not additional entry permissions unless the owning book or its admitted rule explicitly uses them. No probability of profit is implied by this commentary."
 }

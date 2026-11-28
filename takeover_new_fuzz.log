@@ -1,0 +1,30 @@
+mode grid: 1000 days (seeds 1..1000), 5539 account trades, 0 day(s) differ
+kinds of difference: {}
+first differing seeds: []
+       31  ... with a junk bid under half the last price on the held option
+      198  ... with a stale quote on the held option
+      192  ... with no bid on the held option (sale at the last price)
+       12  ... with the bid above the last price on the held option
+     1070  a main-family and a filler book fire on one step
+     1000  days
+      287  engine event: handover
+      362  engine event: lost_priority
+     5240  engine event: occupied
+      462  engine event: pending
+     5641  engine event: rule_block
+      224  engine event: takeover
+      193  engine event: takeover_skipped
+     3507  filler trigger with the account flat
+     1048  main-family trigger during the filler's trade
+      249  main-family trigger on the filler's exit step
+      333  main-family trigger on the filler's fill step
+      199  main-family trigger one step after the filler's exit
+      405  main-family trigger while a main-family entry waits
+     1491  main-family trigger while the account holds a main-family trade
+      177  main-family trigger while the filler waits for its fill
+     5394  main-family trigger with the account flat
+     1557  several books fire on one step
+       39  take-over or hand-over with another trigger on the same step
+     5595  trigger with no delta in the photograph
+     4623  trigger with |delta| under 0.52
+      378  two main-family books fire on one step

@@ -1,0 +1,4 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+orb_late,found,normal,90,84,0.93,45.2,1.78,149.4,1.66,1.13,38,46,-16.4,54.2,182,-361.8,31.3,236,-119.6,36.0,242.2
+orb_late,judged,normal,90,87,0.97,48.3,5.37,467.5,5.19,2.19,42,45,-18.0,156.6,246,375.8,36.2,295,788.4,39.3,412.6
+orb_late,window,normal,14,11,0.79,45.5,5.3,58.3,4.16,0.88,5,6,-10.7,57.3,55,272.2,40.0,60,315.4,40.0,43.2

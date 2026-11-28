@@ -1,0 +1,43 @@
+
+A. the new pool against the old one is: NOT MET   (section 2 met: no)
+     better on 2 of the 6 days that differ, worse on 4 (the worse day's size 1.2; the two smallest sizes 1.2, 3.2) [no]
+     differences sum to -28.8, at least +30 [no]
+     without the best day -38.7, above zero [no]
+     worst day -21.6 against -5.9 [no]
+     trades 39 against 21 [yes]
+     share of losing trades 56 % against 52 % [no]
+
+B. the leader's own line: the main family under the stall-exit leader against the old pool
+     sum +95.3 against +119.3 (diff -24.0), better on 1, worse on 2 -> THE LEADER STAYS c20_9y   by day {'10-22': -11.6, '10-28': -12.9, '11-05': 0.4}
+     the candidate with c20_9y leading, by the twin: +115.2 against the old pool's twin +119.4: NOT MET (section 2 met: no)
+       better on 3 of the 6 days that differ, worse on 3 (the worse day's size 15.1; the two smallest sizes 3.7, 8.9) [no]
+       differences sum to -4.2, at least +30 [no]
+       without the best day -16.0, above zero [no]
+       worst day -21.5 against -5.9 [no]
+       trades 36 against 21 [yes]
+       share of losing trades 50 % against 52 % [yes]
+
+C. the placebo: every other shadow book in the filler's slot, no rule, take-over on; gain over the main family alone
+     105 placebo books: median gain +0.0, top-quarter line +26.2, best +71.0, share above zero 49 %
+     lvl_trail_re behind R-022: -5.0, rank 79 of 106 [top quarter: no]; on the four sessions it was not chosen on -25.3 against a placebo median of -0.3 [no]; without R-022 +26.2 [the rule does not lower it: no]
+     the filler counts as a finding: no
+     best placebo books: [('edge_gate_only', 71.0), ('t28_ivfall', 70.3), ('thr_sis', 66.7), ('t28_fill', 64.8), ('t28_cheap', 61.8), ('t28_req', 61.8), ('s03_recruit', 56.2), ('s01_ctl_cash', 53.2)]
+
+D. the shadow fillers, at the last price and at the ask and the bid (bar of section 2b; both must hold)
+     f1 spot_dc12_t12  rule R-028  last price: diff   +16.7 [yes], better 1 worse 0 [yes], its trades 12 on 1 days [no], winners 3 losers 9 [no] -> no
+                                     ask and bid: diff    +8.7 [yes], better 1 worse 0 [yes], its trades 12 on 1 days [no], winners 3 losers 9 [no] -> no     => stays a shadow
+     f2 orbfade        rule R-029  last price: diff    +0.0 [no], better 0 worse 0 [no], its trades 0 on 0 days [no], winners 0 losers 0 [no] -> no
+                                     ask and bid: diff    +0.0 [no], better 0 worse 0 [no], its trades 0 on 0 days [no], winners 0 losers 0 [no] -> no     => stays a shadow
+     f3 t28_fill       rule R-022  last price: diff   -15.0 [no], better 3 worse 3 [no], its trades 30 on 6 days [yes], winners 13 losers 17 [no] -> no
+                                     ask and bid: diff   -24.4 [no], better 2 worse 4 [no], its trades 30 on 6 days [yes], winners 13 losers 17 [no] -> no     => stays a shadow
+     f4 n02_ctl_mr     rule R-030  last price: diff   +30.9 [yes], better 5 worse 0 [yes], its trades 76 on 5 days [yes], winners 41 losers 35 [yes] -> pass
+                                     ask and bid: diff   +15.3 [yes], better 3 worse 2 [no], its trades 76 on 5 days [yes], winners 41 losers 35 [yes] -> no     => stays a shadow
+     f5 p02_top1       rule None   last price: diff    +3.1 [yes], better 2 worse 2 [no], its trades 31 on 4 days [yes], winners 16 losers 15 [yes] -> no
+                                     ask and bid: diff    +1.0 [yes], better 1 worse 3 [no], its trades 31 on 4 days [yes], winners 15 losers 16 [no] -> no     => stays a shadow
+     f6 n02_relax      rule R-031  last price: diff   +20.4 [yes], better 5 worse 1 [yes], its trades 12 on 6 days [yes], winners 10 losers 2 [yes] -> pass
+                                     ask and bid: diff   +18.7 [yes], better 5 worse 1 [yes], its trades 12 on 6 days [yes], winners 10 losers 2 [yes] -> pass     => GOES LIVE (if section 2 lets a filler tier trade)
+     f7 sq_expand      rule None   last price: diff    +0.0 [no], better 0 worse 0 [no], its trades 0 on 0 days [no], winners 0 losers 0 [no] -> no
+                                     ask and bid: diff    +0.0 [no], better 0 worse 0 [no], its trades 0 on 0 days [no], winners 0 losers 0 [no] -> no     => stays a shadow
+     f8 rev_fbreak     rule None   last price: diff    +0.0 [no], better 0 worse 0 [no], its trades 0 on 0 days [no], winners 0 losers 0 [no] -> no
+                                     ask and bid: diff    +0.0 [no], better 0 worse 0 [no], its trades 0 on 0 days [no], winners 0 losers 0 [no] -> no     => stays a shadow
+     for the record, the new pool with the live filler's trades at the ask and the bid: +77.8 against +90.3 at the last price

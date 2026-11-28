@@ -1,0 +1,11 @@
+C: 5 exit sets in 89 s
+C_X0                         n   6 days  3 win   1 ( 17%) mean  -2.0 sumtr   -11.8 daysum   -12.5 exbest   -23.3 up/dn 1/2 worst  -16.3 | 10-21:+11 11-04:-16 11-06:-7
+C_X1                         n   6 days  3 win   1 ( 17%) mean  -6.1 sumtr   -36.4 daysum   -36.8 exbest   -41.4 up/dn 1/2 worst  -25.5 | 10-21:+5 11-04:-26 11-06:-16
+C_X2                         n   6 days  3 win   3 ( 50%) mean  +2.1 sumtr   +12.8 daysum   +10.7 exbest    +2.4 up/dn 2/1 worst   -4.9 | 10-21:+8 11-04:-5 11-06:+7
+C_X3                         n   7 days  3 win   4 ( 57%) mean  +1.4 sumtr    +9.8 daysum    +9.3 exbest    -9.0 up/dn 1/2 worst   -8.7 | 10-21:-9 11-04:-0 11-06:+18
+C_X4                         n   5 days  3 win   2 ( 40%) mean  -6.4 sumtr   -31.8 daysum   -32.3 exbest   -40.4 up/dn 1/2 worst  -25.2 | 10-21:-25 11-04:-15 11-06:+8
+C_X0                         pooled: account  +928.6 (diff   -6.9, better 0, worse 1, p 1.00) took 1 on 1 days, 0 winners, their sum -10.1 | 11-04:-7
+C_X1                         pooled: account  +926.5 (diff   -9.0, better 0, worse 1, p 1.00) took 1 on 1 days, 0 winners, their sum -13.1 | 11-04:-9
+C_X2                         pooled: account  +928.6 (diff   -6.9, better 0, worse 1, p 1.00) took 1 on 1 days, 0 winners, their sum -10.1 | 11-04:-7
+C_X3                         pooled: account  +946.0 (diff  +10.4, better 1, worse 1, p 1.00) took 2 on 2 days, 1 winners, their sum -2.5 | 11-04:-7 11-06:+17
+C_X4                         pooled: account  +923.5 (diff  -12.0, better 0, worse 1, p 1.00) took 1 on 1 days, 0 winners, their sum -17.6 | 11-04:-12

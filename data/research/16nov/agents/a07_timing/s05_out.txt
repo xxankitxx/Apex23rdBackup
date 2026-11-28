@@ -1,0 +1,207 @@
+
+==== daystop: ====
+                                                cond               blk  acc_blk_sum  acc_p  sim_d  sim_exbest  sim_worst  better  worse  p_flip  c9_blk  c9_blk_sum   c9_p
+           daystop: after 1 losing trades | all days 75 (37W/38L, 10d)        351.4 0.6865 -583.7        91.0      -14.1     4.0    6.0  0.3180    63.0       443.0 0.7880
+             daystop: after 1 losing trades | expiry  59 (33W/26L, 4d)        329.0 0.7770 -570.4       104.2      -26.7     1.0    3.0  0.3960    48.0       412.8 0.8220
+             daystop: after 1 losing trades | normal   16 (4W/12L, 6d)         22.4 0.4010  -13.2       390.2      -36.3     3.0    3.0  0.9045    15.0        30.3 0.5165
+           daystop: after 2 losing trades | all days  55 (27W/28L, 9d)        345.9 0.9340 -588.9        85.7      -14.1     4.0    5.0  0.2230    42.0       314.8 0.7985
+             daystop: after 2 losing trades | expiry  46 (24W/22L, 4d)        288.6 0.9000 -539.4       135.2      -26.7     1.0    3.0  0.3960    35.0       336.5 0.8750
+             daystop: after 2 losing trades | normal     9 (3W/6L, 5d)         57.3 0.7730  -49.5       354.0      -36.3     3.0    2.0  0.6825     7.0       -21.7 0.4575
+           daystop: after 3 losing trades | all days  40 (20W/20L, 6d)        144.2 0.7220 -289.1       385.6      -23.5     4.0    2.0  0.5190    29.0       236.9 0.9475
+             daystop: after 3 losing trades | expiry  37 (19W/18L, 4d)        153.8 0.7890 -296.9       377.7      -26.7     2.0    2.0  0.5190    27.0       244.8 0.9380
+             daystop: after 3 losing trades | normal     3 (1W/2L, 2d)         -9.6 0.7375    7.9       411.4      -36.3     2.0    0.0  0.5185     2.0        -7.9 0.8955
+           daystop: after 4 losing trades | all days  32 (17W/15L, 4d)         97.6 0.6140  -45.8       357.7      -27.3     2.0    2.0  0.7575    20.0       115.6 0.7160
+             daystop: after 4 losing trades | expiry  31 (16W/15L, 3d)         96.6 0.5890  -45.2       358.3      -26.7     2.0    1.0  1.0000    19.0       114.7 0.6530
+             daystop: after 4 losing trades | normal     1 (1W/0L, 1d)          0.9 1.0000   -0.6       402.9      -36.3     0.0    1.0  1.0000     1.0         0.9 1.0000
+           daystop: after 5 losing trades | all days  23 (11W/12L, 3d)         66.4 0.5060   -4.1       399.4      -32.0     2.0    1.0  1.0000    17.0       143.2 0.8635
+             daystop: after 5 losing trades | expiry  23 (11W/12L, 3d)         66.4 0.5060   -4.1       399.4      -32.0     2.0    1.0  1.0000    17.0       143.2 0.8635
+           daystop: after 6 losing trades | all days    18 (9W/9L, 3d)         35.5 0.4085    3.7       407.2      -42.2     1.0    2.0  1.0000    14.0       160.8 0.9670
+             daystop: after 6 losing trades | expiry    18 (9W/9L, 3d)         35.5 0.4085    3.7       407.2      -42.2     1.0    2.0  1.0000    14.0       160.8 0.9670
+daystop: day result <= -10 % (compounded) | all days   18 (10W/8L, 5d)        129.8 0.9665  -65.6       337.9      -14.1     3.0    2.0  0.5140    16.0       141.0 0.9605
+  daystop: day result <= -10 % (compounded) | expiry    12 (8W/4L, 2d)         83.5 0.9395  -30.4       373.0      -26.7     1.0    1.0  1.0000    11.0        90.9 0.8845
+  daystop: day result <= -10 % (compounded) | normal     6 (2W/4L, 3d)         46.4 0.7505  -35.1       368.4      -36.3     2.0    1.0  1.0000     5.0        50.1 0.8340
+daystop: day result <= -15 % (compounded) | all days    11 (6W/5L, 5d)         64.0 0.8760  -87.1       316.4      -21.1     3.0    2.0  0.5140     9.0        31.8 0.7380
+  daystop: day result <= -15 % (compounded) | expiry     7 (4W/3L, 2d)          3.8 0.5175  -40.3       363.2      -26.7     1.0    1.0  1.0000     6.0        52.6 0.7495
+  daystop: day result <= -15 % (compounded) | normal     4 (2W/2L, 3d)         60.2 0.9170  -46.8       356.7      -36.3     2.0    1.0  1.0000     3.0       -20.7 0.5320
+daystop: day result <= -20 % (compounded) | all days     6 (4W/2L, 3d)          9.8 0.7740  -56.3       347.2      -32.0     2.0    1.0  1.0000     7.0        50.8 0.8530
+  daystop: day result <= -20 % (compounded) | expiry     4 (3W/1L, 2d)         17.7 0.7385  -61.8       341.7      -32.0     1.0    1.0  1.0000     5.0        58.7 0.8270
+  daystop: day result <= -20 % (compounded) | normal     2 (1W/1L, 1d)         -7.9 0.8955    5.6       409.1      -36.3     1.0    0.0  1.0000     2.0        -7.9 0.8955
+daystop: day result <= -25 % (compounded) | all days     3 (2W/1L, 2d)         -3.4 0.6945    3.6       407.1      -32.0     1.0    1.0  1.0000     5.0        74.3 0.9485
+  daystop: day result <= -25 % (compounded) | expiry     2 (1W/1L, 1d)         -4.4 0.5850    4.3       407.8      -32.0     1.0    0.0  1.0000     4.0        73.3 0.9240
+  daystop: day result <= -25 % (compounded) | normal     1 (1W/0L, 1d)          0.9 1.0000   -0.6       402.9      -36.3     0.0    1.0  1.0000     1.0         0.9 1.0000
+daystop: day result <= -30 % (compounded) | all days     2 (1W/1L, 1d)         -4.4 0.5850    4.3       407.8      -32.0     1.0    0.0  1.0000     2.0        26.6 0.7615
+  daystop: day result <= -30 % (compounded) | expiry     2 (1W/1L, 1d)         -4.4 0.5850    4.3       407.8      -32.0     1.0    0.0  1.0000     2.0        26.6 0.7615
+       daystop: 15 % below the day's peak | all days  25 (14W/11L, 7d)        129.0 0.8605  -99.2       304.3      -21.1     3.0    4.0  0.4070    17.0       145.9 0.9115
+         daystop: 15 % below the day's peak | expiry   20 (11W/9L, 3d)         55.0 0.5700  -38.4       365.1      -26.7     1.0    2.0  0.7590    13.0       152.8 0.9050
+         daystop: 15 % below the day's peak | normal     5 (3W/2L, 4d)         74.0 0.9275  -60.8       342.6      -36.3     2.0    2.0  0.6175     4.0        -7.0 0.6405
+       daystop: 20 % below the day's peak | all days    15 (9W/6L, 5d)         64.5 0.7370  -81.4       322.1      -32.0     2.0    3.0  0.2520    11.0       119.1 0.9325
+         daystop: 20 % below the day's peak | expiry    12 (7W/5L, 3d)         58.6 0.7145  -72.9       330.6      -32.0     1.0    2.0  0.4900     8.0       113.3 0.9115
+         daystop: 20 % below the day's peak | normal     3 (2W/1L, 2d)          5.8 0.7275   -8.5       395.0      -36.3     1.0    1.0  1.0000     3.0         5.8 0.7275
+       daystop: 25 % below the day's peak | all days    11 (6W/5L, 4d)         37.5 0.6565  -43.0       360.5      -32.0     1.0    3.0  0.3660     8.0       128.8 0.9725
+         daystop: 25 % below the day's peak | expiry    10 (5W/5L, 3d)         36.5 0.6295  -42.4       361.1      -32.0     1.0    2.0  0.4900     7.0       127.9 0.9665
+         daystop: 25 % below the day's peak | normal     1 (1W/0L, 1d)          0.9 1.0000   -0.6       402.9      -36.3     0.0    1.0  1.0000     1.0         0.9 1.0000
+       daystop: 30 % below the day's peak | all days     6 (3W/3L, 2d)         18.2 0.6110   12.2       415.7      -32.0     2.0    0.0  0.5165     3.0        77.1 0.9450
+         daystop: 30 % below the day's peak | expiry     6 (3W/3L, 2d)         18.2 0.6110   12.2       415.7      -32.0     2.0    0.0  0.5165     3.0        77.1 0.9450
+       daystop: 40 % below the day's peak | all days     3 (3W/0L, 2d)         65.0 0.9560  -18.2       385.3      -42.2     0.0    2.0  0.5165     0.0         0.0 1.0000
+         daystop: 40 % below the day's peak | expiry     3 (3W/0L, 2d)         65.0 0.9560  -18.2       385.3      -42.2     0.0    2.0  0.5165     0.0         0.0 1.0000
+    daystop: locked profit (day >= +30 %) | all days  36 (16W/20L, 7d)        102.8 0.0035 -601.6       233.7      -36.3     5.0    2.0  0.4775    31.0       285.0 0.1040
+      daystop: locked profit (day >= +30 %) | expiry  27 (11W/16L, 3d)         53.0 0.0420 -466.4       208.2      -36.3     2.0    1.0  1.0000    25.0       239.5 0.4655
+      daystop: locked profit (day >= +30 %) | normal     9 (5W/4L, 4d)         49.7 0.0250 -135.2       268.3      -36.3     3.0    1.0  1.0000     6.0        45.4 0.0605
+    daystop: locked profit (day >= +50 %) | all days  25 (15W/10L, 5d)        218.7 0.2265 -592.6       242.7      -36.3     3.0    2.0  0.4775    23.0       205.5 0.0945
+      daystop: locked profit (day >= +50 %) | expiry   19 (10W/9L, 3d)        146.5 0.5585 -421.3       253.3      -36.3     2.0    1.0  1.0000    18.0       148.3 0.3245
+      daystop: locked profit (day >= +50 %) | normal     6 (5W/1L, 2d)         72.2 0.1025 -171.3       232.2      -36.3     1.0    1.0  1.0000     5.0        57.2 0.1185
+   daystop: locked profit (day >= +100 %) | all days    13 (8W/5L, 4d)        143.1 0.2325 -371.8       430.7      -36.3     2.0    2.0  0.5960    10.0       150.5 0.3525
+     daystop: locked profit (day >= +100 %) | expiry     9 (4W/5L, 3d)         87.2 0.5185 -227.5       447.1      -36.3     2.0    1.0  1.0000     8.0       108.0 0.5440
+     daystop: locked profit (day >= +100 %) | normal     4 (4W/0L, 1d)         55.9 0.1870 -144.3       259.2      -36.3     0.0    1.0  1.0000     2.0        42.5 0.4950
+
+==== seq: ====
+                                                                  cond               blk  acc_blk_sum  acc_p  sim_d  sim_exbest  sim_worst  better  worse  p_flip  c9_blk  c9_blk_sum   c9_p
+           seq: any trade after the first (one trade a day) | all days 90 (46W/44L, 12d)        456.4 0.1240 -784.4        66.6      -14.1     5.0    7.0  0.1475    75.0       517.1 0.1725
+             seq: any trade after the first (one trade a day) | expiry  62 (33W/29L, 4d)        287.2 0.3155 -521.4       153.2      -26.7     2.0    2.0  0.6370    52.0       382.3 0.3845
+             seq: any trade after the first (one trade a day) | normal  28 (13W/15L, 8d)        169.1 0.1115 -263.1       140.4      -36.3     3.0    5.0  0.2460    23.0       134.8 0.1855
+                                    seq: max 2 trades a day | all days 78 (41W/37L, 12d)        472.5 0.5230 -801.3        17.7      -14.1     5.0    7.0  0.0850    63.0       453.8 0.3900
+                                      seq: max 2 trades a day | expiry  58 (32W/26L, 4d)        322.0 0.7295 -564.6       110.0      -26.7     1.0    3.0  0.3960    48.0       389.6 0.6550
+                                      seq: max 2 trades a day | normal   20 (9W/11L, 8d)        150.5 0.3260 -236.7       166.8      -36.3     4.0    4.0  0.2290    15.0        64.3 0.2540
+                                    seq: max 3 trades a day | all days 66 (35W/31L, 12d)        392.6 0.5270 -712.4        63.9      -21.1     7.0    5.0  0.1290    51.0       410.1 0.6700
+                                      seq: max 3 trades a day | expiry  54 (29W/25L, 4d)        306.3 0.7370 -549.0       125.6      -26.7     2.0    2.0  0.5190    44.0       399.0 0.8300
+                                      seq: max 3 trades a day | normal    12 (6W/6L, 8d)         86.3 0.3280 -163.4       240.1      -36.3     5.0    3.0  0.3915     7.0        11.1 0.3580
+                                    seq: max 4 trades a day | all days  54 (30W/24L, 7d)        330.4 0.6505 -632.6       128.3      -27.3     2.0    5.0  0.1865    41.0       349.2 0.7495
+                                      seq: max 4 trades a day | expiry  50 (27W/23L, 4d)        301.1 0.7905 -548.0       126.6      -26.7     1.0    3.0  0.3960    40.0       348.3 0.7160
+                                      seq: max 4 trades a day | normal     4 (3W/1L, 3d)         29.3 0.4590  -84.6       318.9      -36.3     1.0    2.0  0.7595     1.0         0.9 1.0000
+                                    seq: max 5 trades a day | all days  47 (25W/22L, 5d)        264.6 0.5915 -522.4       176.5      -26.7     2.0    3.0  0.3860    36.0       334.4 0.7655
+                                      seq: max 5 trades a day | expiry  46 (24W/22L, 4d)        257.2 0.6905 -498.1       176.5      -26.7     2.0    2.0  0.5190    36.0       334.4 0.7655
+                                      seq: max 5 trades a day | normal     1 (1W/0L, 1d)          7.3 0.3230  -24.3       379.2      -36.3     0.0    1.0  1.0000     0.0         0.0 1.0000
+                                    seq: max 6 trades a day | all days  42 (22W/20L, 4d)        249.0 0.7395 -491.7       182.9      -26.7     2.0    2.0  0.5190    32.0       362.5 0.9410
+                                      seq: max 6 trades a day | expiry  42 (22W/20L, 4d)        249.0 0.7395 -491.7       182.9      -26.7     2.0    2.0  0.5190    32.0       362.5 0.9410
+                                    seq: max 8 trades a day | all days  34 (18W/16L, 4d)        223.1 0.7780 -465.6       209.1      -26.7     2.0    2.0  0.5190    24.0       306.0 0.9400
+                                      seq: max 8 trades a day | expiry  34 (18W/16L, 4d)        223.1 0.7780 -465.6       209.1      -26.7     2.0    2.0  0.5190    24.0       306.0 0.9400
+                                   seq: max 10 trades a day | all days  26 (11W/15L, 4d)         42.8 0.1900 -196.5       478.1      -26.7     3.0    1.0  1.0000    17.0       143.4 0.6055
+                                     seq: max 10 trades a day | expiry  26 (11W/15L, 4d)         42.8 0.1900 -196.5       478.1      -26.7     3.0    1.0  1.0000    17.0       143.4 0.6055
+                                    seq: right after a loss | all days 42 (19W/23L, 10d)        115.4 0.4980 -583.7        91.0      -14.1     4.0    6.0  0.3180    34.0       239.8 0.8580
+                                      seq: right after a loss | expiry  28 (15W/13L, 4d)         88.2 0.4395 -570.4       104.2      -26.7     1.0    3.0  0.3960    21.0       204.7 0.8225
+                                      seq: right after a loss | normal   14 (4W/10L, 6d)         27.3 0.5485  -13.2       390.2      -36.3     3.0    3.0  0.9045    13.0        35.1 0.6655
+                         seq: right after a loss, same side | all days   17 (7W/10L, 8d)        -24.2 0.1615  -67.1       379.0      -36.2     6.0    2.0  0.5675    17.0        63.8 0.3650
+                           seq: right after a loss, same side | expiry    12 (7W/5L, 4d)          9.2 0.3870 -100.8       345.2      -36.2     2.0    2.0  0.5190    13.0        93.5 0.6220
+                           seq: right after a loss, same side | normal     5 (0W/5L, 4d)        -33.4 0.1240   33.7       437.2      -36.3     4.0    0.0  0.1225     4.0       -29.7 0.1310
+                     seq: right after a loss, opposite side | all days 25 (12W/13L, 10d)        139.6 0.8070 -433.1       241.5      -39.2     4.0    6.0  0.3335    17.0       176.0 0.9485
+                       seq: right after a loss, opposite side | expiry    16 (8W/8L, 4d)         78.9 0.5655 -390.1       284.5      -39.2     1.0    3.0  0.3965     8.0       111.2 0.8170
+                       seq: right after a loss, opposite side | normal     9 (4W/5L, 6d)         60.7 0.9160  -43.1       360.4      -36.3     3.0    3.0  0.7725     9.0        64.8 0.9185
+                          seq: right after a win, same side | all days   24 (15W/9L, 9d)        156.1 0.2185 -365.9       254.5      -37.0     3.0    6.0  0.1805    18.0       120.1 0.2525
+                            seq: right after a win, same side | expiry   16 (10W/6L, 4d)        117.7 0.5460 -269.2       351.2      -37.0     1.0    3.0  0.3965    14.0       123.8 0.4510
+                            seq: right after a win, same side | normal     8 (5W/3L, 5d)         38.4 0.1105  -96.7       306.8      -36.3     2.0    3.0  0.4890     4.0        -3.7 0.1085
+                      seq: right after a win, opposite side | all days  24 (12W/12L, 8d)        184.8 0.4340 -489.3       264.4      -26.7     3.0    5.0  0.2105    23.0       157.1 0.1140
+                        seq: right after a win, opposite side | expiry   18 (8W/10L, 4d)         81.4 0.4530 -389.7       284.9      -26.7     1.0    3.0  0.3960    17.0        53.7 0.1765
+                        seq: right after a win, opposite side | normal     6 (4W/2L, 4d)        103.4 0.4715  -99.6       303.9      -36.3     2.0    2.0  0.7465     6.0       103.4 0.2160
+                         seq: within 2 min of the last loss | all days     3 (2W/1L, 2d)         -2.3 0.4255  -18.0       385.5      -36.3     1.0    1.0  1.0000     0.0         0.0 1.0000
+                           seq: within 2 min of the last loss | expiry     3 (2W/1L, 2d)         -2.3 0.4255  -18.0       385.5      -36.3     1.0    1.0  1.0000     0.0         0.0 1.0000
+                         seq: within 2 min of the last exit | all days     4 (3W/1L, 3d)         41.8 0.6465 -209.0       385.5      -36.3     1.0    2.0  0.5190     1.0        44.0 0.9265
+                           seq: within 2 min of the last exit | expiry     4 (3W/1L, 3d)         41.8 0.6465 -209.0       385.5      -36.3     1.0    2.0  0.5190     1.0        44.0 0.9265
+                         seq: within 5 min of the last loss | all days    11 (7W/4L, 3d)         44.1 0.6500  -27.0       376.5      -26.7     1.0    2.0  0.4900     5.0        43.8 0.6205
+                           seq: within 5 min of the last loss | expiry    11 (7W/4L, 3d)         44.1 0.6500  -27.0       376.5      -26.7     1.0    2.0  0.4900     5.0        43.8 0.6205
+                         seq: within 5 min of the last exit | all days    18 (9W/9L, 6d)         42.1 0.1995  -82.9       438.5      -26.7     3.0    3.0  0.8085     9.0        64.0 0.3695
+                           seq: within 5 min of the last exit | expiry    16 (8W/8L, 4d)         45.7 0.3020  -86.5       434.9      -26.7     2.0    2.0  0.8750     9.0        64.0 0.3695
+                           seq: within 5 min of the last exit | normal     2 (1W/1L, 2d)         -3.6 0.0555    3.6       407.1      -36.3     1.0    1.0  1.0000     0.0         0.0 1.0000
+                        seq: within 10 min of the last loss | all days  20 (10W/10L, 4d)         35.2 0.5145   52.4       455.9      -24.8     3.0    1.0  0.2460    14.0        62.3 0.5580
+                          seq: within 10 min of the last loss | expiry   18 (10W/8L, 3d)         55.2 0.5625   35.8       439.3      -26.7     2.0    1.0  0.4885    12.0        82.3 0.5795
+                          seq: within 10 min of the last loss | normal     2 (0W/2L, 1d)        -20.0 0.1925   16.6       420.1      -36.3     1.0    0.0  1.0000     2.0       -20.0 0.1925
+                        seq: within 10 min of the last exit | all days  37 (19W/18L, 8d)        111.1 0.1010 -299.1       312.0      -29.4     3.0    5.0  0.1235    27.0       155.9 0.3445
+                          seq: within 10 min of the last exit | expiry  31 (16W/15L, 4d)        121.4 0.3130 -275.5       335.6      -29.4     1.0    3.0  0.2520    25.0       176.0 0.4025
+                          seq: within 10 min of the last exit | normal     6 (3W/3L, 4d)        -10.3 0.0015  -23.5       379.9      -36.3     2.0    2.0  0.8755     2.0       -20.0 0.1925
+                        seq: within 30 min of the last loss | all days  39 (18W/21L, 8d)        143.9 0.7075 -323.0       351.7      -23.5     5.0    3.0  0.4425    30.0       106.8 0.4130
+                          seq: within 30 min of the last loss | expiry  33 (17W/16L, 4d)        103.9 0.5110 -299.1       375.5      -26.7     2.0    2.0  0.7570    25.0       143.3 0.5080
+                          seq: within 30 min of the last loss | normal     6 (1W/5L, 4d)         39.9 0.8085  -23.9       379.6      -36.3     3.0    1.0  1.0000     5.0       -36.5 0.0785
+                        seq: within 30 min of the last exit | all days 67 (32W/35L, 11d)        270.4 0.1625 -556.4       161.9      -23.5     5.0    6.0  0.1155    53.0       263.1 0.1255
+                          seq: within 30 min of the last exit | expiry  55 (27W/28L, 4d)        227.0 0.3375 -494.5       180.1      -26.7     1.0    3.0  0.2520    46.0       305.9 0.3300
+                          seq: within 30 min of the last exit | normal    12 (5W/7L, 7d)         43.5 0.1815  -62.0       341.5      -36.3     4.0    3.0  0.4485     7.0       -42.8 0.0200
+                               seq: after 2 losses in a row | all days    17 (9W/8L, 7d)         68.9 0.7750  -89.7       313.8      -17.9     4.0    3.0  0.4315    13.0        59.5 0.7365
+                                 seq: after 2 losses in a row | expiry    11 (6W/5L, 3d)          5.0 0.4135  -37.3       366.2      -26.7     2.0    1.0  1.0000     8.0        76.6 0.7550
+                                 seq: after 2 losses in a row | normal     6 (3W/3L, 4d)         63.9 0.9120  -52.4       351.1      -36.3     2.0    2.0  0.6175     5.0       -17.0 0.5830
+                               seq: after 3 losses in a row | all days     6 (4W/2L, 4d)         -1.2 0.5745  -58.6       344.9      -42.2     2.0    2.0  0.7575     5.0        40.4 0.8465
+                                 seq: after 3 losses in a row | expiry     4 (3W/1L, 3d)          6.8 0.5425  -64.1       339.4      -42.2     1.0    2.0  0.7575     3.0        48.3 0.8115
+                                 seq: after 3 losses in a row | normal     2 (1W/1L, 1d)         -7.9 0.8955    5.6       409.1      -36.3     1.0    0.0  1.0000     2.0        -7.9 0.8955
+                               seq: after 4 losses in a row | all days     2 (2W/0L, 2d)          4.7 0.6300  -12.9       390.6      -36.3     0.0    2.0  0.4985     2.0        13.4 0.8540
+                                 seq: after 4 losses in a row | expiry     1 (1W/0L, 1d)          3.8 0.5945  -12.3       391.2      -36.3     0.0    1.0  1.0000     1.0        12.4 0.7390
+                                 seq: after 4 losses in a row | normal     1 (1W/0L, 1d)          0.9 1.0000   -0.6       402.9      -36.3     0.0    1.0  1.0000     1.0         0.9 1.0000
+              seq: 3rd or later trade on a day that is down | all days  26 (14W/12L, 7d)        123.8 0.9330 -592.6        82.0      -14.1     4.0    3.0  0.2900    24.0        61.7 0.6350
+                seq: 3rd or later trade on a day that is down | expiry   19 (12W/7L, 3d)         84.4 0.7885 -563.7       110.9      -26.7     1.0    2.0  0.5190    17.0       106.6 0.7050
+                seq: 3rd or later trade on a day that is down | normal     7 (2W/5L, 4d)         39.4 0.8440  -29.0       374.5      -36.3     3.0    1.0  1.0000     7.0       -44.9 0.2610
+                seq: 3rd or later trade on a day down 10 %+ | all days    16 (9W/7L, 5d)        126.6 0.9780  -70.9       332.5      -14.1     3.0    2.0  0.5140    14.0        53.1 0.8305
+                  seq: 3rd or later trade on a day down 10 %+ | expiry    11 (7W/4L, 2d)         76.5 0.9335  -32.6       370.9      -26.7     1.0    1.0  1.0000    10.0        83.9 0.8605
+                  seq: 3rd or later trade on a day down 10 %+ | normal     5 (2W/3L, 3d)         50.1 0.8780  -38.3       365.2      -36.3     2.0    1.0  1.0000     4.0       -30.8 0.3690
+              seq: 2nd or later trade on a day that is down | all days  30 (16W/14L, 7d)        126.6 0.9225 -591.5        83.2      -14.1     3.0    4.0  0.3085    28.0       148.8 0.9040
+                seq: 2nd or later trade on a day that is down | expiry   20 (13W/7L, 3d)         91.4 0.8090 -569.5       105.1      -26.7     1.0    2.0  0.5190    18.0       113.6 0.7180
+                seq: 2nd or later trade on a day that is down | normal    10 (3W/7L, 4d)         35.2 0.7915  -22.0       381.5      -36.3     2.0    2.0  0.8660    10.0        35.2 0.8405
+                    seq: this side already lost today (>=1) | all days  60 (30W/30L, 9d)        253.1 0.5170 -502.8       171.8      -14.1     7.0    2.0  0.6450    49.0       349.5 0.6935
+                      seq: this side already lost today (>=1) | expiry  51 (29W/22L, 4d)        307.5 0.8235 -553.4       121.2      -26.7     2.0    2.0  0.5190    41.0       400.2 0.9130
+                      seq: this side already lost today (>=1) | normal     9 (1W/8L, 5d)        -54.4 0.1150   50.6       454.1      -36.3     5.0    0.0  0.0620     8.0       -50.6 0.1420
+                    seq: this side already lost twice today | all days  34 (18W/16L, 5d)        123.8 0.7925  -72.0       331.5      -27.3     2.0    3.0  0.4335    23.0       133.1 0.7975
+                      seq: this side already lost twice today | expiry  32 (17W/15L, 3d)        125.8 0.7945  -74.3       329.2      -26.7     1.0    2.0  0.4900    21.0       135.2 0.7675
+                      seq: this side already lost twice today | normal     2 (1W/1L, 2d)         -2.1 0.6895    2.3       405.8      -36.3     1.0    1.0  1.0000     2.0        -2.1 0.6895
+                         seq: this side lost 3+ times today | all days  20 (10W/10L, 3d)         84.0 0.6515  -32.9       370.6      -29.9     2.0    1.0  1.0000    15.0       145.1 0.9020
+                           seq: this side lost 3+ times today | expiry  20 (10W/10L, 3d)         84.0 0.6515  -32.9       370.6      -29.9     2.0    1.0  1.0000    15.0       145.1 0.9020
+                  seq: the last LOSS today was on this side | all days  34 (18W/16L, 8d)        205.0 0.5965 -424.1       250.5      -43.0     5.0    3.0  0.5115    31.0       273.1 0.6940
+                    seq: the last LOSS today was on this side | expiry  28 (18W/10L, 4d)        241.3 0.8415 -460.7       213.9      -43.0     1.0    3.0  0.3960    26.0       305.7 0.8835
+                    seq: the last LOSS today was on this side | normal     6 (0W/6L, 4d)        -36.4 0.1045   36.6       440.1      -36.3     4.0    0.0  0.1225     5.0       -32.6 0.1275
+                      seq: the last trade on this side lost | all days  33 (12W/21L, 9d)        -55.0 0.0660 -502.8       171.8      -14.1     7.0    2.0  0.6450    26.0        31.9 0.1950
+                        seq: the last trade on this side lost | expiry  24 (11W/13L, 4d)         -0.6 0.1460 -553.4       121.2      -26.7     2.0    2.0  0.5190    18.0        82.6 0.3470
+                        seq: the last trade on this side lost | normal     9 (1W/8L, 5d)        -54.4 0.1150   50.6       454.1      -36.3     5.0    0.0  0.0620     8.0       -50.6 0.1420
+seq: whipsaw (last two lost, opposite sides, within 60 min) | all days     9 (3W/6L, 4d)        -56.1 0.1305   63.4       466.9      -24.6     4.0    0.0  0.1235     7.0       -20.0 0.4020
+  seq: whipsaw (last two lost, opposite sides, within 60 min) | expiry     6 (2W/4L, 3d)        -38.1 0.1195   48.6       452.1      -26.7     3.0    0.0  0.2475     4.0        -1.9 0.3810
+  seq: whipsaw (last two lost, opposite sides, within 60 min) | normal     3 (1W/2L, 1d)        -18.0 0.7005   14.8       418.3      -36.3     1.0    0.0  1.0000     3.0       -18.0 0.7005
+
+==== clock: ====
+                                 cond               blk  acc_blk_sum  acc_p  sim_d  sim_exbest  sim_worst  better  worse  p_flip  c9_blk  c9_blk_sum   c9_p
+       clock: first 15 min | all days     5 (3W/2L, 4d)         20.9 0.5125  -31.1       395.3      -36.4     1.0    3.0  0.3725     4.0        39.5 0.6215
+         clock: first 15 min | expiry     5 (3W/2L, 4d)         20.9 0.5125  -31.1       395.3      -36.4     1.0    3.0  0.3725     4.0        39.5 0.6215
+       clock: first 30 min | all days    10 (7W/3L, 6d)         77.6 0.6685   -9.6       345.7      -36.4     2.0    4.0  0.9000     9.0        96.2 0.7170
+         clock: first 30 min | expiry     8 (5W/3L, 4d)         27.1 0.3875   31.2       386.6      -36.4     2.0    2.0  0.7570     7.0        45.7 0.4265
+         clock: first 30 min | normal     2 (2W/0L, 2d)         50.4 1.0000  -40.8       362.7      -36.3     0.0    2.0  0.4975     2.0        50.4 1.0000
+       clock: first 45 min | all days    17 (9W/8L, 8d)        141.8 0.6690 -135.0       220.3      -28.2     4.0    4.0  0.6675    16.0       160.4 0.6160
+         clock: first 45 min | expiry    13 (6W/7L, 4d)         12.5 0.2440   54.8       410.2      -27.6     3.0    1.0  0.5165    12.0        31.1 0.2295
+         clock: first 45 min | normal     4 (3W/1L, 4d)        129.2 0.9325 -189.8       213.7      -36.3     1.0    3.0  0.3815     4.0       129.2 0.8730
+       clock: first 60 min | all days 21 (11W/10L, 10d)        133.8 0.6555 -157.6       235.6      -33.9     6.0    4.0  0.5635    20.0       152.4 0.5580
+         clock: first 60 min | expiry    15 (8W/7L, 4d)         28.2 0.2615   10.6       403.8      -33.9     3.0    1.0  0.7595    14.0        46.8 0.2080
+         clock: first 60 min | normal     6 (3W/3L, 6d)        105.6 0.9075 -168.2       235.3      -36.3     3.0    3.0  0.5400     6.0       105.6 0.8575
+clock: 12:00-13:30 (lunch) | all days 24 (14W/10L, 10d)        186.6 0.8705 -426.4       248.2      -32.3     6.0    4.0  0.4235    21.0       174.4 0.7585
+  clock: 12:00-13:30 (lunch) | expiry   17 (11W/6L, 4d)        178.7 0.9170 -428.9       245.7      -32.3     2.0    2.0  0.5190    15.0       189.9 0.9045
+  clock: 12:00-13:30 (lunch) | normal     7 (3W/4L, 6d)          7.9 0.5285    2.5       405.9      -36.3     4.0    2.0  0.9365     6.0       -15.5 0.4005
+        clock: 12:00-13:00 | all days    16 (7W/9L, 9d)         19.1 0.3640 -192.9       481.7      -28.2     5.0    4.0  0.7335    15.0        34.1 0.3330
+          clock: 12:00-13:00 | expiry    11 (5W/6L, 4d)         32.7 0.4305 -209.6       465.0      -28.2     2.0    2.0  0.7570    10.0        47.6 0.3810
+          clock: 12:00-13:00 | normal     5 (2W/3L, 5d)        -13.6 0.3950   16.7       420.1      -36.3     3.0    2.0  0.4975     5.0       -13.6 0.4755
+        clock: 13:30-14:30 | all days  18 (6W/12L, 10d)         -1.4 0.0440  -78.8       371.0      -26.7     6.0    4.0  0.5960    13.0        61.5 0.2080
+          clock: 13:30-14:30 | expiry    10 (2W/8L, 4d)        -84.1 0.0025   69.0       518.8      -26.7     3.0    1.0  0.4855     6.0       -18.4 0.0690
+          clock: 13:30-14:30 | normal     8 (4W/4L, 6d)         82.8 0.5130 -147.8       255.7      -36.3     3.0    3.0  0.3685     7.0        79.9 0.6495
+        clock: 14:00-14:30 | all days    11 (3W/8L, 8d)         -3.5 0.0905   -0.1       400.0      -26.7     5.0    3.0  1.0000     7.0        45.5 0.4975
+          clock: 14:00-14:30 | expiry     5 (0W/5L, 3d)        -66.5 0.0030   88.6       488.8      -26.7     3.0    0.0  0.2525     2.0       -14.7 0.0890
+          clock: 14:00-14:30 | normal     6 (3W/3L, 5d)         63.0 0.5705  -88.8       314.7      -36.3     2.0    3.0  0.4325     5.0        60.2 0.7875
+        clock: 11:00-12:00 | all days  19 (13W/6L, 10d)        190.4 0.7170 -127.8       180.6      -41.1     3.0    7.0  0.4415    17.0       178.6 0.7600
+          clock: 11:00-12:00 | expiry    11 (8W/3L, 4d)         98.3 0.7615  -12.5       295.9      -41.1     1.0    3.0  0.8775    11.0        98.3 0.6955
+          clock: 11:00-12:00 | normal     8 (5W/3L, 6d)         92.1 0.5780 -115.3       288.2      -36.3     2.0    4.0  0.3990     6.0        80.3 0.7500
+        clock: 10:00-11:00 | all days 20 (10W/10L, 11d)         43.2 0.1730 -257.1       358.8      -41.5     6.0    5.0  0.2850    19.0        24.5 0.0520
+          clock: 10:00-11:00 | expiry    11 (7W/4L, 4d)         63.7 0.4560 -221.7       394.1      -41.5     1.0    3.0  0.2545    11.0        41.2 0.2175
+          clock: 10:00-11:00 | normal     9 (3W/6L, 7d)        -20.5 0.0945  -35.4       368.1      -36.3     5.0    2.0  0.7150     8.0       -16.7 0.0240
+        clock: 13:00-14:00 | all days   15 (10W/5L, 8d)        169.6 0.8275 -432.2       256.5      -30.5     3.0    5.0  0.0610    12.0       156.3 0.6865
+          clock: 13:00-14:00 | expiry    11 (8W/3L, 4d)        128.4 0.8780 -353.2       321.4      -30.5     1.0    3.0  0.2520     9.0       138.5 0.8940
+          clock: 13:00-14:00 | normal     4 (2W/2L, 4d)         41.2 0.6290  -79.1       324.4      -36.3     2.0    2.0  0.4920     3.0        17.8 0.3835
+      clock: from 13:30 on | all days  23 (8W/15L, 11d)         54.6 0.1075 -280.1       428.4      -26.7     7.0    4.0  0.5435    15.0       139.5 0.4450
+        clock: from 13:30 on | expiry   14 (4W/10L, 4d)        -26.5 0.0740 -134.6       540.0      -26.7     3.0    1.0  1.0000     7.0        61.3 0.4395
+        clock: from 13:30 on | normal     9 (4W/5L, 7d)         81.1 0.4055 -145.5       258.0      -36.3     4.0    3.0  0.3865     8.0        78.2 0.5265
+      clock: from 14:00 on | all days  16 (5W/11L, 10d)         52.5 0.2405 -226.3       455.6      -26.7     6.0    4.0  0.6655     9.0       123.5 0.7180
+        clock: from 14:00 on | expiry     9 (2W/7L, 4d)         -8.8 0.1835 -139.8       534.8      -26.7     3.0    1.0  1.0000     3.0        65.0 0.7415
+        clock: from 14:00 on | normal     7 (3W/4L, 6d)         61.4 0.4505  -86.5       317.0      -36.3     3.0    3.0  0.4325     6.0        58.5 0.6520
+      clock: from 14:15 on | all days    11 (3W/8L, 8d)          7.0 0.1695 -209.9       472.0      -26.7     6.0    2.0  0.9115     5.0        61.4 0.6625
+        clock: from 14:15 on | expiry     7 (2W/5L, 4d)         22.0 0.4230 -206.5       468.1      -26.7     3.0    1.0  1.0000     2.0        79.3 0.8775
+        clock: from 14:15 on | normal     4 (1W/3L, 4d)        -15.0 0.0795   -3.5       400.0      -36.3     3.0    1.0  1.0000     3.0       -17.9 0.3100
+      clock: from 14:30 on | all days     5 (2W/3L, 5d)         56.0 0.6990 -232.2       442.5      -42.2     3.0    2.0  0.8775     2.0        78.0 0.7865
+        clock: from 14:30 on | expiry     4 (2W/2L, 4d)         57.7 0.8140 -234.4       440.2      -42.2     2.0    2.0  0.8775     1.0        79.7 1.0000
+        clock: from 14:30 on | normal     1 (0W/1L, 1d)         -1.7 0.8035    2.3       405.8      -36.3     1.0    0.0  1.0000     1.0        -1.7 0.7465
+  clock: mins_to_flat < 30 | all days     4 (2W/2L, 4d)         57.7 0.8140 -234.4       440.2      -42.2     2.0    2.0  0.8775     1.0        79.7 1.0000
+    clock: mins_to_flat < 30 | expiry     4 (2W/2L, 4d)         57.7 0.8140 -234.4       440.2      -42.2     2.0    2.0  0.8775     1.0        79.7 1.0000
+  clock: mins_to_flat < 45 | all days     7 (2W/5L, 4d)         22.0 0.4230 -206.5       468.1      -26.7     3.0    1.0  1.0000     2.0        79.3 0.8775
+    clock: mins_to_flat < 45 | expiry     7 (2W/5L, 4d)         22.0 0.4230 -206.5       468.1      -26.7     3.0    1.0  1.0000     2.0        79.3 0.8775
+  clock: mins_to_flat < 60 | all days    11 (2W/9L, 6d)        -23.3 0.1510 -127.8       546.8      -26.7     5.0    1.0  1.0000     5.0        50.6 0.5665
+    clock: mins_to_flat < 60 | expiry     9 (2W/7L, 4d)         -8.8 0.1835 -139.8       534.8      -26.7     3.0    1.0  1.0000     3.0        65.0 0.7415
+    clock: mins_to_flat < 60 | normal     2 (0W/2L, 2d)        -14.5 0.3845   12.0       415.5      -36.3     2.0    0.0  0.5085     2.0       -14.5 0.3750
+  clock: mins_to_flat < 90 | all days  21 (7W/14L, 10d)         34.9 0.1195 -221.0       477.9      -26.7     6.0    4.0  0.7125    13.0       119.8 0.5185
+    clock: mins_to_flat < 90 | expiry   14 (4W/10L, 4d)        -26.5 0.0740 -134.6       540.0      -26.7     3.0    1.0  1.0000     7.0        61.3 0.4395
+    clock: mins_to_flat < 90 | normal     7 (3W/4L, 6d)         61.4 0.4505  -86.5       317.0      -36.3     3.0    3.0  0.4325     6.0        58.5 0.6520

@@ -1,0 +1,45 @@
+ seed  split   days  trades  per_trade  day_sum     t
+   11  found normal      89      -4.56   -405.7 -3.75
+   11  found expiry      22      -3.00    -65.9 -0.73
+   11 judged normal      90      -2.17   -195.5 -1.48
+   11 judged expiry      25      -7.18   -179.5 -3.48
+   11 window normal      14      -6.08    -85.1 -3.01
+   11 window expiry       4     -11.09    -44.4 -6.68
+   23  found normal      89      -4.74   -421.6 -3.91
+   23  found expiry      22      -3.17    -69.6 -1.36
+   23 judged normal      89      -0.50    -44.6 -0.27
+   23 judged expiry      25      -9.08   -227.1 -5.35
+   23 window normal      14      -3.02    -42.3 -0.78
+   23 window expiry       4      16.69     66.8  0.80
+   37  found normal      89      -4.66   -414.7 -3.63
+   37  found expiry      22      -6.30   -138.6 -3.45
+   37 judged normal      90      -1.05    -94.3 -0.69
+   37 judged expiry      25      -5.31   -132.7 -2.17
+   37 window normal      14      -0.06     -0.8 -0.02
+   37 window expiry       4       6.68     26.7  1.10
+   41  found normal      89      -4.05   -360.7 -2.78
+   41  found expiry      22      -3.86    -85.0 -1.66
+   41 judged normal      90      -2.73   -245.6 -1.90
+   41 judged expiry      25      -7.83   -195.6 -3.25
+   41 window normal      14      -6.55    -91.7 -1.74
+   41 window expiry       4       2.44      9.7  0.30
+   53  found normal      89      -5.23   -465.4 -4.87
+   53  found expiry      22      -3.30    -72.7 -1.14
+   53 judged normal      90      -2.00   -180.2 -1.33
+   53 judged expiry      25      -7.50   -187.6 -3.19
+   53 window normal      14      -0.88    -12.3 -0.23
+   53 window expiry       4      23.40     93.6  1.35
+
+SHUFFLE NULL mean
+               per_trade  pt_sd  day_sum  ds_sd  ds_max
+split  days                                            
+found  expiry      -3.93   1.37   -86.36  30.07   -65.9
+       normal      -4.65   0.42  -413.62  37.45  -360.7
+judged expiry      -7.38   1.36  -184.50  34.12  -132.7
+       normal      -1.69   0.90  -152.04  81.11   -44.6
+window expiry       7.62  13.31    30.48  53.28    93.6
+       normal      -3.32   2.95   -46.44  41.26    -0.8
+found normal idea per_trade 0.34 boot 90% CI [-2.02  2.92] median trade -3.39
+found expiry idea per_trade 6.17 boot 90% CI [-1.59 14.99] median trade -0.38
+judged normal idea per_trade 1.27 boot 90% CI [-1.26  3.89] median trade -1.38
+judged expiry idea per_trade -7.81 boot 90% CI [-10.34  -5.07] median trade -10.49

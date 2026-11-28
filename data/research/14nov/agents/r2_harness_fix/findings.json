@@ -1,0 +1,2289 @@
+{
+ "data_state": {
+  "frozen_at": "2026-11-14 21:02:48",
+  "sig_file": [
+   250,
+   246
+  ],
+  "sig_now": [
+   400,
+   300
+  ],
+  "by_split": [
+   {
+    "split": "found",
+    "typ": "expiry",
+    "sessions": 23,
+    "rec": 0,
+    "fut1s": 23,
+    "has_wx": 23,
+    "feat": 23,
+    "in_eval": 23,
+    "realiv": 23,
+    "model": 0,
+    "skip": 0,
+    "strikes_min": 9.0,
+    "strikes_med": 13.0,
+    "days_fwd_below_kmin": 2,
+    "days_fwd_above_kmax": 2
+   },
+   {
+    "split": "found",
+    "typ": "normal",
+    "sessions": 90,
+    "rec": 0,
+    "fut1s": 90,
+    "has_wx": 90,
+    "feat": 90,
+    "in_eval": 90,
+    "realiv": 90,
+    "model": 0,
+    "skip": 0,
+    "strikes_min": 7.0,
+    "strikes_med": 13.0,
+    "days_fwd_below_kmin": 5,
+    "days_fwd_above_kmax": 1
+   },
+   {
+    "split": "holdout",
+    "typ": "expiry",
+    "sessions": 33,
+    "rec": 0,
+    "fut1s": 33,
+    "has_wx": 11,
+    "feat": 0,
+    "in_eval": 11,
+    "realiv": 11,
+    "model": 0,
+    "skip": 22,
+    "strikes_min": 10.0,
+    "strikes_med": 13.0,
+    "days_fwd_below_kmin": 0,
+    "days_fwd_above_kmax": 0
+   },
+   {
+    "split": "holdout",
+    "typ": "normal",
+    "sessions": 121,
+    "rec": 0,
+    "fut1s": 121,
+    "has_wx": 43,
+    "feat": 0,
+    "in_eval": 121,
+    "realiv": 43,
+    "model": 78,
+    "skip": 0,
+    "strikes_min": 2.0,
+    "strikes_med": 13.0,
+    "days_fwd_below_kmin": 1,
+    "days_fwd_above_kmax": 1
+   },
+   {
+    "split": "judged",
+    "typ": "expiry",
+    "sessions": 25,
+    "rec": 0,
+    "fut1s": 25,
+    "has_wx": 25,
+    "feat": 25,
+    "in_eval": 25,
+    "realiv": 25,
+    "model": 0,
+    "skip": 0,
+    "strikes_min": 13.0,
+    "strikes_med": 13.0,
+    "days_fwd_below_kmin": 1,
+    "days_fwd_above_kmax": 2
+   },
+   {
+    "split": "judged",
+    "typ": "normal",
+    "sessions": 90,
+    "rec": 0,
+    "fut1s": 90,
+    "has_wx": 90,
+    "feat": 90,
+    "in_eval": 90,
+    "realiv": 90,
+    "model": 0,
+    "skip": 0,
+    "strikes_min": 13.0,
+    "strikes_med": 13.0,
+    "days_fwd_below_kmin": 6,
+    "days_fwd_above_kmax": 5
+   },
+   {
+    "split": "window",
+    "typ": "expiry",
+    "sessions": 4,
+    "rec": 4,
+    "fut1s": 0,
+    "has_wx": 4,
+    "feat": 4,
+    "in_eval": 4,
+    "realiv": 4,
+    "model": 0,
+    "skip": 0,
+    "strikes_min": 13.0,
+    "strikes_med": 13.0,
+    "days_fwd_below_kmin": 0,
+    "days_fwd_above_kmax": 0
+   },
+   {
+    "split": "window",
+    "typ": "normal",
+    "sessions": 14,
+    "rec": 14,
+    "fut1s": 1,
+    "has_wx": 14,
+    "feat": 14,
+    "in_eval": 14,
+    "realiv": 14,
+    "model": 0,
+    "skip": 0,
+    "strikes_min": 13.0,
+    "strikes_med": 13.0,
+    "days_fwd_below_kmin": 2,
+    "days_fwd_above_kmax": 2
+   }
+  ],
+  "champion_cache": {
+   "cached": 1241,
+   "rerun": 1241,
+   "identical": 1241,
+   "only_cached": 0,
+   "only_rerun": 0,
+   "v2_mismatch_days": 0
+  },
+  "v2_equals_arena_run_day": true
+ },
+ "a_pool": {
+  "by_split": [
+   {
+    "split": "found",
+    "pooled_gain": 3102.5,
+    "prio_gain": 1744.4,
+    "null_pooled_gain_uni": -326.8,
+    "null_prio_gain_uni": -630.9,
+    "null_pooled_gain_jit": 673.6,
+    "null_prio_gain_jit": 388.0,
+    "champ_displaced": 211.0,
+    "champ_displaced_ret_sum": -351.1
+   },
+   {
+    "split": "judged",
+    "pooled_gain": 198.8,
+    "prio_gain": 166.8,
+    "null_pooled_gain_uni": -295.1,
+    "null_prio_gain_uni": -304.5,
+    "null_pooled_gain_jit": -39.7,
+    "null_prio_gain_jit": 111.5,
+    "champ_displaced": 263.0,
+    "champ_displaced_ret_sum": 490.0
+   },
+   {
+    "split": "window",
+    "pooled_gain": 252.7,
+    "prio_gain": 165.8,
+    "null_pooled_gain_uni": -340.0,
+    "null_prio_gain_uni": -74.3,
+    "null_pooled_gain_jit": 219.4,
+    "null_prio_gain_jit": 167.8,
+    "champ_displaced": 68.0,
+    "champ_displaced_ret_sum": 71.4
+   }
+  ]
+ },
+ "b_drops": {
+  "total": 368,
+  "table": [
+   {
+    "gen": "champion",
+    "split": "found",
+    "typ": "expiry",
+    "why": "no_minute_history",
+    "n": 13
+   },
+   {
+    "gen": "champion",
+    "split": "found",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 9
+   },
+   {
+    "gen": "champion",
+    "split": "judged",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 3
+   },
+   {
+    "gen": "champion",
+    "split": "window",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 1
+   },
+   {
+    "gen": "cusum_flip",
+    "split": "found",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 2
+   },
+   {
+    "gen": "cusum_flip",
+    "split": "judged",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 2
+   },
+   {
+    "gen": "cusum_flip",
+    "split": "window",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 2
+   },
+   {
+    "gen": "fade3_rt60",
+    "split": "found",
+    "typ": "expiry",
+    "why": "no_minute_history",
+    "n": 1
+   },
+   {
+    "gen": "fade3_rt60",
+    "split": "found",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 2
+   },
+   {
+    "gen": "fade3_rt60",
+    "split": "judged",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 3
+   },
+   {
+    "gen": "fade3_rt60",
+    "split": "window",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 1
+   },
+   {
+    "gen": "hmm_fadecalm",
+    "split": "found",
+    "typ": "expiry",
+    "why": "no_minute_history",
+    "n": 2
+   },
+   {
+    "gen": "hmm_fadecalm",
+    "split": "found",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 9
+   },
+   {
+    "gen": "hmm_fadecalm",
+    "split": "judged",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 8
+   },
+   {
+    "gen": "hmm_fadecalm",
+    "split": "window",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 3
+   },
+   {
+    "gen": "ml_A",
+    "split": "found",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 12
+   },
+   {
+    "gen": "ml_A",
+    "split": "judged",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 34
+   },
+   {
+    "gen": "ml_A",
+    "split": "window",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 14
+   },
+   {
+    "gen": "ml_A",
+    "split": "window",
+    "typ": "normal",
+    "why": "no_strike",
+    "n": 22
+   },
+   {
+    "gen": "orb_late",
+    "split": "found",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 1
+   },
+   {
+    "gen": "thrust",
+    "split": "found",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 2
+   },
+   {
+    "gen": "thrust",
+    "split": "judged",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 6
+   },
+   {
+    "gen": "thrust",
+    "split": "window",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 3
+   },
+   {
+    "gen": "thrust",
+    "split": "window",
+    "typ": "normal",
+    "why": "no_strike",
+    "n": 2
+   },
+   {
+    "gen": "xfade",
+    "split": "found",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 53
+   },
+   {
+    "gen": "xfade",
+    "split": "judged",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 109
+   },
+   {
+    "gen": "xfade",
+    "split": "window",
+    "typ": "normal",
+    "why": "no_minute_history",
+    "n": 49
+   }
+  ]
+ },
+ "c_meta": {
+  "pc_ph_pl_offset_mean": 57.7,
+  "pc_ph_pl_offset_max": 189.3,
+  "pc_ph_pl_offset_min": -23.8,
+  "gap_err_mean_abs": 18.9,
+  "gap_err_max_abs": 181.3,
+  "gap_err_days_gt_0p1em": 84,
+  "gap_err_days_gt_20pts": 67,
+  "gap_err_em_max": 1.48
+ },
+ "d_basis": {
+  "days": 246,
+  "non_rec": 228,
+  "sd_diff": 12.8,
+  "mean_abs_diff": 9.8,
+  "p95_abs": 26.2,
+  "max_abs": 45.3,
+  "days_abs_gt_25": 15,
+  "whole_vs_meta_max": 1.05
+ },
+ "d_parity": {
+  "by_rec": {
+   "false": {
+    "count": 227.0,
+    "mean": 14.5,
+    "std": 19.1,
+    "min": -39.1,
+    "25%": 1.4,
+    "50%": 11.8,
+    "75%": 27.5,
+    "max": 72.6
+   },
+   "true": {
+    "count": 18.0,
+    "mean": 8.5,
+    "std": 21.4,
+    "min": -17.2,
+    "25%": -6.8,
+    "50%": 3.2,
+    "75%": 14.1,
+    "max": 57.5
+   }
+  },
+  "by_dte": {
+   "0": {
+    "mean": 1.8,
+    "std": 6.7,
+    "size": 48
+   },
+   "1": {
+    "mean": 11.0,
+    "std": 16.1,
+    "size": 49
+   },
+   "2": {
+    "mean": 18.7,
+    "std": 18.5,
+    "size": 48
+   },
+   "3": {
+    "mean": 20.4,
+    "std": 21.1,
+    "size": 47
+   },
+   "4": {
+    "mean": 22.7,
+    "std": 23.3,
+    "size": 35
+   }
+  }
+ },
+ "e_iv": {
+  "per_trade": [
+   {
+    "mode": "zoh",
+    "gen": "ALL",
+    "typ": "expiry",
+    "follow": NaN,
+    "n": 1059,
+    "std_minus_mode": 1.346,
+    "same_K": 1.0,
+    "same_exit": 0.466
+   },
+   {
+    "mode": "zoh",
+    "gen": "ALL",
+    "typ": "normal",
+    "follow": NaN,
+    "n": 3254,
+    "std_minus_mode": 0.219,
+    "same_K": 1.0,
+    "same_exit": 0.801
+   },
+   {
+    "mode": "zoh",
+    "gen": "ALL",
+    "typ": "expiry",
+    "follow": false,
+    "n": 336,
+    "std_minus_mode": 1.254,
+    "same_K": 1.0,
+    "same_exit": 0.482
+   },
+   {
+    "mode": "zoh",
+    "gen": "ALL",
+    "typ": "expiry",
+    "follow": true,
+    "n": 723,
+    "std_minus_mode": 1.388,
+    "same_K": 1.0,
+    "same_exit": 0.459
+   },
+   {
+    "mode": "zoh",
+    "gen": "ALL",
+    "typ": "normal",
+    "follow": false,
+    "n": 2400,
+    "std_minus_mode": 0.175,
+    "same_K": 1.0,
+    "same_exit": 0.807
+   },
+   {
+    "mode": "zoh",
+    "gen": "ALL",
+    "typ": "normal",
+    "follow": true,
+    "n": 854,
+    "std_minus_mode": 0.342,
+    "same_K": 1.0,
+    "same_exit": 0.781
+   },
+   {
+    "mode": "pczoh",
+    "gen": "ALL",
+    "typ": "expiry",
+    "follow": NaN,
+    "n": 1041,
+    "std_minus_mode": 0.028,
+    "same_K": 1.0,
+    "same_exit": 0.428
+   },
+   {
+    "mode": "pczoh",
+    "gen": "ALL",
+    "typ": "normal",
+    "follow": NaN,
+    "n": 3234,
+    "std_minus_mode": -0.127,
+    "same_K": 1.0,
+    "same_exit": 0.754
+   },
+   {
+    "mode": "pczoh",
+    "gen": "ALL",
+    "typ": "expiry",
+    "follow": false,
+    "n": 334,
+    "std_minus_mode": 0.771,
+    "same_K": 1.0,
+    "same_exit": 0.386
+   },
+   {
+    "mode": "pczoh",
+    "gen": "ALL",
+    "typ": "expiry",
+    "follow": true,
+    "n": 707,
+    "std_minus_mode": -0.323,
+    "same_K": 1.0,
+    "same_exit": 0.448
+   },
+   {
+    "mode": "pczoh",
+    "gen": "ALL",
+    "typ": "normal",
+    "follow": false,
+    "n": 2385,
+    "std_minus_mode": -0.088,
+    "same_K": 1.0,
+    "same_exit": 0.757
+   },
+   {
+    "mode": "pczoh",
+    "gen": "ALL",
+    "typ": "normal",
+    "follow": true,
+    "n": 849,
+    "std_minus_mode": -0.237,
+    "same_K": 1.0,
+    "same_exit": 0.746
+   },
+   {
+    "mode": "bas",
+    "gen": "ALL",
+    "typ": "expiry",
+    "follow": NaN,
+    "n": 1048,
+    "std_minus_mode": 0.05,
+    "same_K": 0.828,
+    "same_exit": 0.698
+   },
+   {
+    "mode": "bas",
+    "gen": "ALL",
+    "typ": "normal",
+    "follow": NaN,
+    "n": 3262,
+    "std_minus_mode": 0.028,
+    "same_K": 0.826,
+    "same_exit": 0.917
+   },
+   {
+    "mode": "bas",
+    "gen": "ALL",
+    "typ": "expiry",
+    "follow": false,
+    "n": 334,
+    "std_minus_mode": -0.46,
+    "same_K": 0.862,
+    "same_exit": 0.683
+   },
+   {
+    "mode": "bas",
+    "gen": "ALL",
+    "typ": "expiry",
+    "follow": true,
+    "n": 714,
+    "std_minus_mode": 0.288,
+    "same_K": 0.812,
+    "same_exit": 0.704
+   },
+   {
+    "mode": "bas",
+    "gen": "ALL",
+    "typ": "normal",
+    "follow": false,
+    "n": 2402,
+    "std_minus_mode": 0.08,
+    "same_K": 0.82,
+    "same_exit": 0.916
+   },
+   {
+    "mode": "bas",
+    "gen": "ALL",
+    "typ": "normal",
+    "follow": true,
+    "n": 860,
+    "std_minus_mode": -0.116,
+    "same_K": 0.842,
+    "same_exit": 0.919
+   }
+  ],
+  "by_daytype": [
+   {
+    "days": "expiry",
+    "day_sum": 948.0,
+    "day_sum_zoh": 359.1,
+    "day_sum_pczoh": 1015.0,
+    "trades": 306,
+    "zoh_cost_per_trade": 1.92
+   },
+   {
+    "days": "normal",
+    "day_sum": 2875.5,
+    "day_sum_zoh": 2337.7,
+    "day_sum_pczoh": 3152.4,
+    "trades": 2805,
+    "zoh_cost_per_trade": 0.19
+   }
+  ]
+ },
+ "multiple_testing": {
+  "variants_logged": 4014,
+  "rows_logged": 6860,
+  "themes": 39,
+  "by_theme": {
+   "expiry": 952,
+   "exits_fade": 684,
+   "r2_fade_exits": 264,
+   "scalp": 211,
+   "r2_expiry_book": 206,
+   "sisters": 199,
+   "micro_1s": 195,
+   "heavyweights": 191,
+   "exits_trend": 138,
+   "r2_orb_late_plus": 108,
+   "levels": 83,
+   "ml_linear": 75,
+   "squeeze": 73,
+   "r2_xfade_two_sided": 62,
+   "vwap": 55,
+   "regime": 50,
+   "kalman_cp": 46,
+   "greeks_select": 44,
+   "calculus": 37,
+   "iv_dynamics": 35,
+   "r2_regime_pool": 35,
+   "dte": 32,
+   "gamma_rent": 31,
+   "r2_tod_fade_council": 31,
+   "meanrev": 30,
+   "failed_brk": 21,
+   "volnorm_mom": 21,
+   "tod_regimes": 18,
+   "opening": 14,
+   "auditor": 13,
+   "reentry": 11,
+   "oi_flow": 10,
+   "r2_skeptic_fixes": 9,
+   "gap": 7,
+   "r2_harness_fix": 7,
+   "trend_day": 6,
+   "ml_gbm": 5,
+   "ensemble": 4,
+   "_smoke": 1
+  },
+  "expected_max_t_under_null": {
+   "100": 2.53,
+   "300": 2.89,
+   "1000": 3.24,
+   "3000": 3.55,
+   "4014": 3.62
+  },
+  "bonferroni_one_sided_5pct": {
+   "30": 2.94,
+   "100": 3.29,
+   "300": 3.59,
+   "1000": 3.89,
+   "3000": 4.15,
+   "4014": 4.22
+  }
+ },
+ "tests": {
+  "t2_pool_displacement": {
+   "ok": true,
+   "idea_ret": 0.0,
+   "champion_ret": -10.0,
+   "pooled_gain": 10.0,
+   "kept": [
+    {
+     "i_in": 900,
+     "ret": 0.0
+    }
+   ]
+  },
+  "t1_iv_lookahead": {
+   "ok": true,
+   "day": "2026-06-10",
+   "K": 23300.0,
+   "second": "10:55:10",
+   "bumped": "minute 10:55 close +10%",
+   "arena_price_move_pct_49s_before": 1.795,
+   "zoh_move_pct": 0.0,
+   "zoh_move_pct_at_close": 10.0
+  },
+  "t7_hook": {
+   "ok": true,
+   "arena": [
+    "TIME",
+    5401
+   ],
+   "v2": [
+    "HOOK30",
+    31
+   ]
+  },
+  "t6_memo_key": {
+   "ok": true,
+   "note": "same key, different forward: memo returns the unshifted series",
+   "px_at_6000": [
+    222.03,
+    221.91
+   ],
+   "bytes_per_entry": 180008
+  },
+  "t3_drop_free": {
+   "ok": true,
+   "day": "2026-02-19",
+   "second": "12:44",
+   "first": [
+    "CE",
+    25500.0
+   ],
+   "second_sig": [
+    "PE",
+    25650.0
+   ],
+   "arena": [
+    [
+     "second",
+     "realiv",
+     -14.87
+    ]
+   ],
+   "fixed": [
+    [
+     "first",
+     "model_fb",
+     5.39
+    ]
+   ]
+  },
+  "t4_meta_coords": {
+   "ok": true,
+   "day": "2026-08-26",
+   "meta_pc_raw": 24332.6,
+   "pc_spot": 24318.1,
+   "fwd_09_16": 24338.7,
+   "gap_raw": 187.5,
+   "gap_spot": 23.7,
+   "em": 113.1,
+   "c_gap_raw": 1.658,
+   "c_gap_spot": 0.21
+  },
+  "t5_basis_strike": {
+   "ok": true,
+   "day": "2026-08-31",
+   "basis_whole_day": 189.3,
+   "basis_0920": 144.0,
+   "shift_pts": 45.3,
+   "K_CE_arena": 23950.0,
+   "K_CE_causal": 24000.0,
+   "K_PE_arena": 24000.0,
+   "K_PE_causal": 24050.0
+  },
+  "t8_meta_leak": {
+   "ok": true,
+   "round1_leaks": 0,
+   "round2_leaks": 5
+  }
+ },
+ "patch_check": {
+  "legacy_equals_arena": {
+   "fixed_legacy": 73,
+   "arena": 73,
+   "identical": true
+  },
+  "fixed_window": [
+   {
+    "idea": "xfade (fixed harness)",
+    "split": "window",
+    "days": "normal",
+    "sessions": 14,
+    "trades": 86,
+    "per_day": 6.14,
+    "winners": 26.7,
+    "per_trade": -1.1,
+    "day_sum": -88.5,
+    "mean_day": -6.32,
+    "t": -1.16,
+    "days_up": 5.0,
+    "days_down": 9.0,
+    "worst_day": -33.8,
+    "best_day": 24.8,
+    "champ_trades": 56,
+    "champ_day_sum": 329.8,
+    "champ_winners": 41.1,
+    "pooled_trades": 108,
+    "pooled_day_sum": 326.8,
+    "pooled_winners": 39.8,
+    "pooled_gain": -3.0,
+    "preempted": 10,
+    "pooled_gain_first": -62.3,
+    "null_gain": 41.8,
+    "null_sd": 86.0,
+    "gain_z": -0.52
+   },
+   {
+    "idea": "xfade (fixed harness)",
+    "split": "window",
+    "days": "expiry",
+    "sessions": 4,
+    "trades": 0,
+    "per_day": null,
+    "winners": null,
+    "per_trade": null,
+    "day_sum": null,
+    "mean_day": null,
+    "t": null,
+    "days_up": null,
+    "days_down": null,
+    "worst_day": null,
+    "best_day": null,
+    "champ_trades": 90,
+    "champ_day_sum": -82.2,
+    "champ_winners": 35.6,
+    "pooled_trades": 90,
+    "pooled_day_sum": -82.2,
+    "pooled_winners": 35.6,
+    "pooled_gain": 0.0,
+    "preempted": 0,
+    "pooled_gain_first": 0.0,
+    "null_gain": 0.0,
+    "null_sd": 0.0,
+    "gain_z": null
+   }
+  ],
+  "drops_fixed": {
+   "no_strike": 28
+  }
+ },
+ "leakcheck2": [
+  {
+   "gen": "heavyweights\\gen_narrowfade.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 2.0,
+   "static": {},
+   "secs": 20.0,
+   "detail": NaN
+  },
+  {
+   "gen": "heavyweights\\gen_bankrev.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 13.0,
+   "static": {},
+   "secs": 12.5,
+   "detail": NaN
+  },
+  {
+   "gen": "oi_flow\\gen_cwab_nf.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 26.0,
+   "static": {
+    "minute bars direct": [
+     "oi_lib.py:1"
+    ]
+   },
+   "secs": 7.3,
+   "detail": NaN
+  },
+  {
+   "gen": "ml_linear\\gen_B.py",
+   "src": "round1_unchecked",
+   "status": "ok, insensitive?",
+   "signals": 10.0,
+   "static": {},
+   "secs": 8.5,
+   "detail": NaN
+  },
+  {
+   "gen": "ml_linear\\gen_A.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 21.0,
+   "static": {},
+   "secs": 10.4,
+   "detail": NaN
+  },
+  {
+   "gen": "oi_flow\\gen_cwab_h1800.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 26.0,
+   "static": {},
+   "secs": 7.7,
+   "detail": NaN
+  },
+  {
+   "gen": "heavyweights\\gen_lead.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 319.0,
+   "static": {},
+   "secs": 13.3,
+   "detail": NaN
+  },
+  {
+   "gen": "oi_flow\\gen_cwab.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 26.0,
+   "static": {
+    "minute bars direct": [
+     "oi_lib.py:1"
+    ]
+   },
+   "secs": 7.4,
+   "detail": NaN
+  },
+  {
+   "gen": "expiry\\gen_mom.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 0.0,
+   "static": {},
+   "secs": 5.2,
+   "detail": NaN
+  },
+  {
+   "gen": "sisters\\gen_corr_follow.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 2.0,
+   "static": {
+    "minute bars direct": [
+     "gen_lib.py:2"
+    ]
+   },
+   "secs": 8.4,
+   "detail": NaN
+  },
+  {
+   "gen": "sisters\\gen_price_follow.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 2.0,
+   "static": {
+    "minute bars direct": [
+     "gen_lib.py:2"
+    ]
+   },
+   "secs": 8.3,
+   "detail": NaN
+  },
+  {
+   "gen": "sisters\\gen_broad_follow.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 2.0,
+   "static": {
+    "minute bars direct": [
+     "gen_lib.py:2"
+    ]
+   },
+   "secs": 8.0,
+   "detail": NaN
+  },
+  {
+   "gen": "regime\\gen_hmm_switch60.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 15.0,
+   "static": {},
+   "secs": 5.7,
+   "detail": NaN
+  },
+  {
+   "gen": "regime\\gen_hmm_switch.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 9.0,
+   "static": {},
+   "secs": 6.7,
+   "detail": NaN
+  },
+  {
+   "gen": "regime\\gen_hmm_fadecalm.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 9.0,
+   "static": {},
+   "secs": 6.7,
+   "detail": NaN
+  },
+  {
+   "gen": "oi_flow\\gen_base.py",
+   "src": "round1_unchecked",
+   "status": "error",
+   "signals": NaN,
+   "static": {
+    "minute bars direct": [
+     "oi_lib.py:1"
+    ]
+   },
+   "secs": NaN,
+   "detail": "AttributeError: module 'gen_gen_base' has no attribute 'signals'"
+  },
+  {
+   "gen": "ml_gbm\\gen_pxsym_short_q95_wf.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 8.0,
+   "static": {},
+   "secs": 51.2,
+   "detail": NaN
+  },
+  {
+   "gen": "ml_gbm\\gen_pxsym_short_q95.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 58.0,
+   "static": {},
+   "secs": 8.4,
+   "detail": NaN
+  },
+  {
+   "gen": "kalman_cp\\gen_cusum_flip_h55.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 9.0,
+   "static": {},
+   "secs": 5.8,
+   "detail": NaN
+  },
+  {
+   "gen": "kalman_cp\\gen_drift_reversal.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 8.0,
+   "static": {},
+   "secs": 6.7,
+   "detail": NaN
+  },
+  {
+   "gen": "kalman_cp\\gen_cusum_flip.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 5.0,
+   "static": {},
+   "secs": 6.3,
+   "detail": NaN
+  },
+  {
+   "gen": "ml_linear\\gen_ml.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 21.0,
+   "static": {
+    "feature file / labels": [
+     "cv.py:2"
+    ]
+   },
+   "secs": 9.6,
+   "detail": NaN
+  },
+  {
+   "gen": "gap\\gen_gapgo_tagged.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 6.0,
+   "static": {
+    "today's whole-day basis": [
+     "_genbase.py:4"
+    ]
+   },
+   "secs": 5.4,
+   "detail": NaN
+  },
+  {
+   "gen": "opening\\gen_orb_late.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 5.0,
+   "static": {},
+   "secs": 5.1,
+   "detail": NaN
+  },
+  {
+   "gen": "opening\\gen_qxf_n3.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 0.0,
+   "static": {},
+   "secs": 5.4,
+   "detail": NaN
+  },
+  {
+   "gen": "gamma_rent\\gen_exp_rent_wide.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 9.0,
+   "static": {},
+   "secs": 5.3,
+   "detail": NaN
+  },
+  {
+   "gen": "gamma_rent\\gen_fade60_rent.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 0.0,
+   "static": {},
+   "secs": 6.6,
+   "detail": NaN
+  },
+  {
+   "gen": "gamma_rent\\gen_rent_trend.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 245.0,
+   "static": {},
+   "secs": 5.9,
+   "detail": NaN
+  },
+  {
+   "gen": "gap\\gen_revgap_dips.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 6.0,
+   "static": {
+    "today's whole-day basis": [
+     "_genbase.py:4"
+    ]
+   },
+   "secs": 5.7,
+   "detail": NaN
+  },
+  {
+   "gen": "gap\\gen_revgap.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 3.0,
+   "static": {
+    "today's whole-day basis": [
+     "_genbase.py:4"
+    ]
+   },
+   "secs": 4.9,
+   "detail": NaN
+  },
+  {
+   "gen": "volnorm_mom\\gen_norm_toward_open.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 62.0,
+   "static": {},
+   "secs": 5.5,
+   "detail": NaN
+  },
+  {
+   "gen": "volnorm_mom\\gen_exp_zr900.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 6.0,
+   "static": {},
+   "secs": 5.5,
+   "detail": NaN
+  },
+  {
+   "gen": "meanrev\\gen_mr_exhaust.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 11.0,
+   "static": {},
+   "secs": 8.2,
+   "detail": NaN
+  },
+  {
+   "gen": "meanrev\\gen_mr_reentry.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 16.0,
+   "static": {},
+   "secs": 4.9,
+   "detail": NaN
+  },
+  {
+   "gen": "meanrev\\gen_mr_union.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 24.0,
+   "static": {},
+   "secs": 5.8,
+   "detail": NaN
+  },
+  {
+   "gen": "vwap\\gen_vband2_wide_g15.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 18.0,
+   "static": {
+    "recorded tape direct": [
+     "vwap_lib.py:1"
+    ]
+   },
+   "secs": 6.5,
+   "detail": NaN
+  },
+  {
+   "gen": "vwap\\gen_vband2_wide.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 14.0,
+   "static": {
+    "recorded tape direct": [
+     "vwap_lib.py:1"
+    ]
+   },
+   "secs": 5.9,
+   "detail": NaN
+  },
+  {
+   "gen": "vwap\\gen_vband2.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 14.0,
+   "static": {
+    "recorded tape direct": [
+     "vwap_lib.py:1"
+    ]
+   },
+   "secs": 5.3,
+   "detail": NaN
+  },
+  {
+   "gen": "tod_regimes\\gen_tod_union.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 43.0,
+   "static": {},
+   "secs": 7.4,
+   "detail": NaN
+  },
+  {
+   "gen": "tod_regimes\\gen_tod_minimal.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 27.0,
+   "static": {},
+   "secs": 5.3,
+   "detail": NaN
+  },
+  {
+   "gen": "opening\\gen_qxf.py",
+   "src": "round1_unchecked",
+   "status": "ok",
+   "signals": 15.0,
+   "static": {},
+   "secs": 5.7,
+   "detail": NaN
+  },
+  {
+   "gen": "squeeze\\gen_xfade.py",
+   "src": "finalist_recheck",
+   "status": "ok",
+   "signals": 101.0,
+   "static": {
+    "future rows (shift(-k) / [i+k])": [
+     "sqlib.py:1"
+    ]
+   },
+   "secs": 13.2,
+   "detail": NaN
+  },
+  {
+   "gen": "exits_fade\\gen_fade3_rt60.py",
+   "src": "finalist_recheck",
+   "status": "ok",
+   "signals": 11.0,
+   "static": {},
+   "secs": 5.1,
+   "detail": NaN
+  },
+  {
+   "gen": "heavyweights\\gen_thrust.py",
+   "src": "finalist_recheck",
+   "status": "ok",
+   "signals": 7.0,
+   "static": {},
+   "secs": 8.6,
+   "detail": NaN
+  },
+  {
+   "gen": "exits_fade\\gen_fade3_tp20.py",
+   "src": "finalist_recheck",
+   "status": "ok",
+   "signals": 11.0,
+   "static": {},
+   "secs": 5.6,
+   "detail": NaN
+  },
+  {
+   "gen": "calculus\\gen_mid_ignite.py",
+   "src": "newer_than_round1_run",
+   "status": "ok",
+   "signals": 41.0,
+   "static": {},
+   "secs": 9.6,
+   "detail": NaN
+  },
+  {
+   "gen": "trend_day\\gen_td_div.py",
+   "src": "newer_than_round1_run",
+   "status": "ok",
+   "signals": 131.0,
+   "static": {},
+   "secs": 5.7,
+   "detail": NaN
+  },
+  {
+   "gen": "trend_day\\gen_td_with.py",
+   "src": "newer_than_round1_run",
+   "status": "ok",
+   "signals": 119.0,
+   "static": {},
+   "secs": 7.0,
+   "detail": NaN
+  },
+  {
+   "gen": "greeks_select\\gen_gk_mom.py",
+   "src": "newer_than_round1_run",
+   "status": "ok, insensitive?",
+   "signals": 2.0,
+   "static": {},
+   "secs": 10.1,
+   "detail": NaN
+  },
+  {
+   "gen": "greeks_select\\gen_gk_mom_ng.py",
+   "src": "newer_than_round1_run",
+   "status": "ok, insensitive?",
+   "signals": 2.0,
+   "static": {},
+   "secs": 8.1,
+   "detail": NaN
+  },
+  {
+   "gen": "greeks_select\\gen_gk_expiry.py",
+   "src": "newer_than_round1_run",
+   "status": "ok, insensitive?",
+   "signals": 0.0,
+   "static": {},
+   "secs": 4.5,
+   "detail": NaN
+  },
+  {
+   "gen": "scalp\\gen_scalp_accel.py",
+   "src": "newer_than_round1_run",
+   "status": "ok",
+   "signals": 12.0,
+   "static": {},
+   "secs": 5.6,
+   "detail": NaN
+  },
+  {
+   "gen": "scalp\\gen_scalp_burst.py",
+   "src": "newer_than_round1_run",
+   "status": "ok",
+   "signals": 18.0,
+   "static": {},
+   "secs": 7.1,
+   "detail": NaN
+  },
+  {
+   "gen": "scalp\\gen_scalp_expfade.py",
+   "src": "newer_than_round1_run",
+   "status": "ok",
+   "signals": 3.0,
+   "static": {},
+   "secs": 6.1,
+   "detail": NaN
+  },
+  {
+   "gen": "scalp\\gen_ctrl_expiry_random.py",
+   "src": "newer_than_round1_run",
+   "status": "ok, insensitive?",
+   "signals": 96.0,
+   "static": {},
+   "secs": 5.2,
+   "detail": NaN
+  }
+ ],
+ "finalists": [
+  {
+   "idea": "orb_late",
+   "split": "found",
+   "days": "normal",
+   "trades": 84,
+   "per_day": 0.93,
+   "winners": 45.2,
+   "per_trade": 1.78,
+   "day_sum": 149.4,
+   "t": 1.13,
+   "null_day_sum_jit": -4.1,
+   "null_day_sum_uni": -83.7,
+   "pooled_gain": 240.5,
+   "null_pooled_gain_uni": -49.6,
+   "champ_displaced": 16.0,
+   "champ_displaced_ret_sum": -133.2,
+   "prio_gain": 99.3,
+   "null_prio_gain_jit": -46.3,
+   "null_prio_gain_uni": -37.5,
+   "prio_z_uni": 1.53,
+   "prio_preempted": 16.0,
+   "day_sum_zoh": 175.5,
+   "per_trade_zoh": 2.09,
+   "day_sum_pczoh": 197.6,
+   "trades_fixb": 85,
+   "day_sum_fixb": 162.7,
+   "day_sum_bas": 128.9
+  },
+  {
+   "idea": "orb_late",
+   "split": "judged",
+   "days": "normal",
+   "trades": 87,
+   "per_day": 0.97,
+   "winners": 44.8,
+   "per_trade": 2.71,
+   "day_sum": 235.7,
+   "t": 1.57,
+   "null_day_sum_jit": 77.0,
+   "null_day_sum_uni": -70.7,
+   "pooled_gain": 143.3,
+   "null_pooled_gain_uni": 28.0,
+   "champ_displaced": 16.0,
+   "champ_displaced_ret_sum": -78.4,
+   "prio_gain": 0.0,
+   "null_prio_gain_jit": -42.3,
+   "null_prio_gain_uni": -23.9,
+   "prio_z_uni": 0.21,
+   "prio_preempted": 15.0,
+   "day_sum_zoh": 276.6,
+   "per_trade_zoh": 3.18,
+   "day_sum_pczoh": 239.6,
+   "trades_fixb": 87,
+   "day_sum_fixb": 235.7,
+   "day_sum_bas": 226.9
+  },
+  {
+   "idea": "orb_late",
+   "split": "window",
+   "days": "normal",
+   "trades": 11,
+   "per_day": 0.79,
+   "winners": 45.5,
+   "per_trade": 5.3,
+   "day_sum": 58.3,
+   "t": 0.88,
+   "null_day_sum_jit": 156.5,
+   "null_day_sum_uni": -21.4,
+   "pooled_gain": 43.2,
+   "null_pooled_gain_uni": -13.5,
+   "champ_displaced": 2.0,
+   "champ_displaced_ret_sum": 31.5,
+   "prio_gain": 76.8,
+   "null_prio_gain_jit": 77.7,
+   "null_prio_gain_uni": -26.9,
+   "prio_z_uni": 2.86,
+   "prio_preempted": 2.0,
+   "day_sum_zoh": -1.1,
+   "per_trade_zoh": -0.1,
+   "day_sum_pczoh": 60.9,
+   "trades_fixb": 11,
+   "day_sum_fixb": 58.3,
+   "day_sum_bas": 58.3
+  },
+  {
+   "idea": "xfade",
+   "split": "found",
+   "days": "normal",
+   "trades": 410,
+   "per_day": 4.56,
+   "winners": 46.3,
+   "per_trade": 0.88,
+   "day_sum": 405.0,
+   "t": 1.99,
+   "null_day_sum_jit": 124.7,
+   "null_day_sum_uni": -193.2,
+   "pooled_gain": 663.9,
+   "null_pooled_gain_uni": -119.0,
+   "champ_displaced": 33.0,
+   "champ_displaced_ret_sum": -183.6,
+   "prio_gain": 364.5,
+   "null_prio_gain_jit": 82.4,
+   "null_prio_gain_uni": -210.1,
+   "prio_z_uni": 5.34,
+   "prio_preempted": 34.0,
+   "day_sum_zoh": 414.5,
+   "per_trade_zoh": 0.86,
+   "day_sum_pczoh": 455.7,
+   "trades_fixb": 427,
+   "day_sum_fixb": 428.2,
+   "day_sum_bas": 385.7
+  },
+  {
+   "idea": "xfade",
+   "split": "judged",
+   "days": "normal",
+   "trades": 482,
+   "per_day": 5.36,
+   "winners": 41.7,
+   "per_trade": 0.24,
+   "day_sum": 164.8,
+   "t": 0.72,
+   "null_day_sum_jit": 55.8,
+   "null_day_sum_uni": -114.0,
+   "pooled_gain": 172.0,
+   "null_pooled_gain_uni": -137.8,
+   "champ_displaced": 39.0,
+   "champ_displaced_ret_sum": 51.5,
+   "prio_gain": 100.9,
+   "null_prio_gain_jit": 4.9,
+   "null_prio_gain_uni": -168.3,
+   "prio_z_uni": 0.94,
+   "prio_preempted": 37.0,
+   "day_sum_zoh": 142.3,
+   "per_trade_zoh": 0.15,
+   "day_sum_pczoh": 184.0,
+   "trades_fixb": 510,
+   "day_sum_fixb": 215.0,
+   "day_sum_bas": 153.4
+  },
+  {
+   "idea": "xfade",
+   "split": "window",
+   "days": "normal",
+   "trades": 73,
+   "per_day": 5.21,
+   "winners": 27.4,
+   "per_trade": -1.23,
+   "day_sum": -86.3,
+   "t": -1.23,
+   "null_day_sum_jit": 79.4,
+   "null_day_sum_uni": -40.4,
+   "pooled_gain": -75.4,
+   "null_pooled_gain_uni": -27.4,
+   "champ_displaced": 10.0,
+   "champ_displaced_ret_sum": 112.4,
+   "prio_gain": -5.0,
+   "null_prio_gain_jit": -50.4,
+   "null_prio_gain_uni": -27.0,
+   "prio_z_uni": 0.31,
+   "prio_preempted": 9.0,
+   "day_sum_zoh": -87.0,
+   "per_trade_zoh": -1.21,
+   "day_sum_pczoh": -91.7,
+   "trades_fixb": 86,
+   "day_sum_fixb": -87.5,
+   "day_sum_bas": -86.3
+  },
+  {
+   "idea": "fade3_rt60",
+   "split": "found",
+   "days": "normal",
+   "trades": 158,
+   "per_day": 1.76,
+   "winners": 53.8,
+   "per_trade": 1.59,
+   "day_sum": 319.4,
+   "t": 1.45,
+   "null_day_sum_jit": 68.1,
+   "null_day_sum_uni": -40.6,
+   "pooled_gain": 272.5,
+   "null_pooled_gain_uni": 42.8,
+   "champ_displaced": 39.0,
+   "champ_displaced_ret_sum": -40.4,
+   "prio_gain": 170.1,
+   "null_prio_gain_jit": 2.6,
+   "null_prio_gain_uni": -26.4,
+   "prio_z_uni": 3.1,
+   "prio_preempted": 36.0,
+   "day_sum_zoh": 392.7,
+   "per_trade_zoh": 2.04,
+   "day_sum_pczoh": 289.9,
+   "trades_fixb": 160,
+   "day_sum_fixb": 332.9,
+   "day_sum_bas": 324.5
+  },
+  {
+   "idea": "fade3_rt60",
+   "split": "found",
+   "days": "expiry",
+   "trades": 47,
+   "per_day": 2.04,
+   "winners": 31.9,
+   "per_trade": 5.36,
+   "day_sum": 218.4,
+   "t": 1.41,
+   "null_day_sum_jit": 74.6,
+   "null_day_sum_uni": 6.2,
+   "pooled_gain": 103.2,
+   "null_pooled_gain_uni": 13.8,
+   "champ_displaced": 7.0,
+   "champ_displaced_ret_sum": 42.2,
+   "prio_gain": 101.9,
+   "null_prio_gain_jit": -13.5,
+   "null_prio_gain_uni": -109.2,
+   "prio_z_uni": 1.18,
+   "prio_preempted": 7.0,
+   "day_sum_zoh": 24.5,
+   "per_trade_zoh": 0.42,
+   "day_sum_pczoh": 171.7,
+   "trades_fixb": 48,
+   "day_sum_fixb": 226.9,
+   "day_sum_bas": 121.4
+  },
+  {
+   "idea": "fade3_rt60",
+   "split": "judged",
+   "days": "normal",
+   "trades": 153,
+   "per_day": 1.7,
+   "winners": 51.0,
+   "per_trade": 1.0,
+   "day_sum": 139.8,
+   "t": 0.78,
+   "null_day_sum_jit": -61.9,
+   "null_day_sum_uni": -50.0,
+   "pooled_gain": -254.3,
+   "null_pooled_gain_uni": -71.5,
+   "champ_displaced": 47.0,
+   "champ_displaced_ret_sum": 285.9,
+   "prio_gain": -24.6,
+   "null_prio_gain_jit": -111.4,
+   "null_prio_gain_uni": 58.7,
+   "prio_z_uni": -1.2,
+   "prio_preempted": 40.0,
+   "day_sum_zoh": 106.3,
+   "per_trade_zoh": 0.82,
+   "day_sum_pczoh": 162.7,
+   "trades_fixb": 156,
+   "day_sum_fixb": 176.7,
+   "day_sum_bas": 148.7
+  },
+  {
+   "idea": "fade3_rt60",
+   "split": "judged",
+   "days": "expiry",
+   "trades": 45,
+   "per_day": 1.8,
+   "winners": 35.6,
+   "per_trade": 2.23,
+   "day_sum": 95.5,
+   "t": 0.53,
+   "null_day_sum_jit": -78.1,
+   "null_day_sum_uni": 52.4,
+   "pooled_gain": 17.3,
+   "null_pooled_gain_uni": 21.4,
+   "champ_displaced": 10.0,
+   "champ_displaced_ret_sum": -49.5,
+   "prio_gain": 0.0,
+   "null_prio_gain_jit": -18.0,
+   "null_prio_gain_uni": 26.5,
+   "prio_z_uni": -0.51,
+   "prio_preempted": 8.0,
+   "day_sum_zoh": -35.0,
+   "per_trade_zoh": -0.54,
+   "day_sum_pczoh": 107.1,
+   "trades_fixb": 45,
+   "day_sum_fixb": 95.5,
+   "day_sum_bas": 96.4
+  },
+  {
+   "idea": "fade3_rt60",
+   "split": "window",
+   "days": "normal",
+   "trades": 23,
+   "per_day": 1.64,
+   "winners": 52.2,
+   "per_trade": -0.81,
+   "day_sum": -30.2,
+   "t": -0.42,
+   "null_day_sum_jit": 102.6,
+   "null_day_sum_uni": -110.0,
+   "pooled_gain": 4.6,
+   "null_pooled_gain_uni": -210.4,
+   "champ_displaced": 11.0,
+   "champ_displaced_ret_sum": 110.2,
+   "prio_gain": 35.4,
+   "null_prio_gain_jit": 82.2,
+   "null_prio_gain_uni": -67.7,
+   "prio_z_uni": 4.77,
+   "prio_preempted": 8.0,
+   "day_sum_zoh": -33.7,
+   "per_trade_zoh": -0.95,
+   "day_sum_pczoh": -39.1,
+   "trades_fixb": 24,
+   "day_sum_fixb": -37.1,
+   "day_sum_bas": -30.2
+  },
+  {
+   "idea": "fade3_rt60",
+   "split": "window",
+   "days": "expiry",
+   "trades": 6,
+   "per_day": 1.5,
+   "winners": 50.0,
+   "per_trade": 8.41,
+   "day_sum": 62.5,
+   "t": 0.75,
+   "null_day_sum_jit": -8.1,
+   "null_day_sum_uni": 4.1,
+   "pooled_gain": 35.7,
+   "null_pooled_gain_uni": 6.7,
+   "champ_displaced": 3.0,
+   "champ_displaced_ret_sum": -44.3,
+   "prio_gain": 19.2,
+   "null_prio_gain_jit": -10.4,
+   "null_prio_gain_uni": -1.7,
+   "prio_z_uni": 1.04,
+   "prio_preempted": 2.0,
+   "day_sum_zoh": 63.0,
+   "per_trade_zoh": 8.41,
+   "day_sum_pczoh": 65.7,
+   "trades_fixb": 6,
+   "day_sum_fixb": 62.5,
+   "day_sum_bas": 62.5
+  },
+  {
+   "idea": "hmm_fadecalm",
+   "split": "found",
+   "days": "normal",
+   "trades": 175,
+   "per_day": 1.94,
+   "winners": 42.9,
+   "per_trade": 2.45,
+   "day_sum": 450.2,
+   "t": 1.8,
+   "null_day_sum_jit": 133.0,
+   "null_day_sum_uni": -83.9,
+   "pooled_gain": 761.2,
+   "null_pooled_gain_uni": -18.5,
+   "champ_displaced": 38.0,
+   "champ_displaced_ret_sum": -128.2,
+   "prio_gain": 382.8,
+   "null_prio_gain_jit": 21.5,
+   "null_prio_gain_uni": -77.9,
+   "prio_z_uni": 8.68,
+   "prio_preempted": 38.0,
+   "day_sum_zoh": 323.5,
+   "per_trade_zoh": 1.72,
+   "day_sum_pczoh": 413.7,
+   "trades_fixb": 182,
+   "day_sum_fixb": 451.4,
+   "day_sum_bas": 454.3
+  },
+  {
+   "idea": "hmm_fadecalm",
+   "split": "found",
+   "days": "expiry",
+   "trades": 44,
+   "per_day": 1.91,
+   "winners": 45.5,
+   "per_trade": 8.93,
+   "day_sum": 407.5,
+   "t": 2.0,
+   "null_day_sum_jit": -115.3,
+   "null_day_sum_uni": -74.8,
+   "pooled_gain": 287.3,
+   "null_pooled_gain_uni": -19.9,
+   "champ_displaced": 10.0,
+   "champ_displaced_ret_sum": 53.9,
+   "prio_gain": 48.0,
+   "null_prio_gain_jit": -101.3,
+   "null_prio_gain_uni": -18.3,
+   "prio_z_uni": 0.39,
+   "prio_preempted": 9.0,
+   "day_sum_zoh": 363.8,
+   "per_trade_zoh": 8.19,
+   "day_sum_pczoh": 313.4,
+   "trades_fixb": 46,
+   "day_sum_fixb": 417.8,
+   "day_sum_bas": 351.8
+  },
+  {
+   "idea": "hmm_fadecalm",
+   "split": "judged",
+   "days": "normal",
+   "trades": 181,
+   "per_day": 2.01,
+   "winners": 30.4,
+   "per_trade": -0.71,
+   "day_sum": -99.8,
+   "t": -0.4,
+   "null_day_sum_jit": -117.9,
+   "null_day_sum_uni": -66.9,
+   "pooled_gain": 131.4,
+   "null_pooled_gain_uni": 22.9,
+   "champ_displaced": 34.0,
+   "champ_displaced_ret_sum": -21.6,
+   "prio_gain": 2.5,
+   "null_prio_gain_jit": -21.0,
+   "null_prio_gain_uni": 14.9,
+   "prio_z_uni": -0.17,
+   "prio_preempted": 32.0,
+   "day_sum_zoh": -119.0,
+   "per_trade_zoh": -0.74,
+   "day_sum_pczoh": 34.0,
+   "trades_fixb": 189,
+   "day_sum_fixb": -101.9,
+   "day_sum_bas": 12.0
+  },
+  {
+   "idea": "hmm_fadecalm",
+   "split": "judged",
+   "days": "expiry",
+   "trades": 73,
+   "per_day": 2.92,
+   "winners": 34.2,
+   "per_trade": 0.4,
+   "day_sum": 27.7,
+   "t": 0.16,
+   "null_day_sum_jit": 94.0,
+   "null_day_sum_uni": -105.7,
+   "pooled_gain": 25.7,
+   "null_pooled_gain_uni": -88.4,
+   "champ_displaced": 6.0,
+   "champ_displaced_ret_sum": -10.7,
+   "prio_gain": 19.8,
+   "null_prio_gain_jit": 63.6,
+   "null_prio_gain_uni": -38.9,
+   "prio_z_uni": 0.57,
+   "prio_preempted": 5.0,
+   "day_sum_zoh": -80.6,
+   "per_trade_zoh": -0.53,
+   "day_sum_pczoh": 3.9,
+   "trades_fixb": 73,
+   "day_sum_fixb": 27.7,
+   "day_sum_bas": 194.4
+  },
+  {
+   "idea": "hmm_fadecalm",
+   "split": "window",
+   "days": "normal",
+   "trades": 45,
+   "per_day": 3.21,
+   "winners": 35.6,
+   "per_trade": -1.02,
+   "day_sum": -61.5,
+   "t": -1.09,
+   "null_day_sum_jit": 16.3,
+   "null_day_sum_uni": -8.9,
+   "pooled_gain": 83.9,
+   "null_pooled_gain_uni": -96.0,
+   "champ_displaced": 11.0,
+   "champ_displaced_ret_sum": -34.4,
+   "prio_gain": 30.3,
+   "null_prio_gain_jit": 30.1,
+   "null_prio_gain_uni": -33.0,
+   "prio_z_uni": 3.01,
+   "prio_preempted": 10.0,
+   "day_sum_zoh": -66.5,
+   "per_trade_zoh": -1.12,
+   "day_sum_pczoh": -71.7,
+   "trades_fixb": 48,
+   "day_sum_fixb": -77.5,
+   "day_sum_bas": -61.5
+  },
+  {
+   "idea": "hmm_fadecalm",
+   "split": "window",
+   "days": "expiry",
+   "trades": 7,
+   "per_day": 1.75,
+   "winners": 14.3,
+   "per_trade": -11.02,
+   "day_sum": -75.5,
+   "t": -2.73,
+   "null_day_sum_jit": -20.0,
+   "null_day_sum_uni": 32.5,
+   "pooled_gain": 31.4,
+   "null_pooled_gain_uni": 25.0,
+   "champ_displaced": 2.0,
+   "champ_displaced_ret_sum": -25.8,
+   "prio_gain": -6.0,
+   "null_prio_gain_jit": 12.6,
+   "null_prio_gain_uni": 26.6,
+   "prio_z_uni": -0.42,
+   "prio_preempted": 1.0,
+   "day_sum_zoh": -78.6,
+   "per_trade_zoh": -11.42,
+   "day_sum_pczoh": -79.1,
+   "trades_fixb": 7,
+   "day_sum_fixb": -75.5,
+   "day_sum_bas": -75.5
+  },
+  {
+   "idea": "thrust",
+   "split": "found",
+   "days": "normal",
+   "trades": 72,
+   "per_day": 0.8,
+   "winners": 36.1,
+   "per_trade": 1.04,
+   "day_sum": 63.1,
+   "t": 0.61,
+   "null_day_sum_jit": 23.9,
+   "null_day_sum_uni": -43.6,
+   "pooled_gain": 181.3,
+   "null_pooled_gain_uni": -85.2,
+   "champ_displaced": 16.0,
+   "champ_displaced_ret_sum": -36.6,
+   "prio_gain": 93.3,
+   "null_prio_gain_jit": 39.4,
+   "null_prio_gain_uni": -80.0,
+   "prio_z_uni": 4.31,
+   "prio_preempted": 15.0,
+   "day_sum_zoh": 37.3,
+   "per_trade_zoh": 0.7,
+   "day_sum_pczoh": 78.7,
+   "trades_fixb": 74,
+   "day_sum_fixb": 53.7,
+   "day_sum_bas": 48.9
+  },
+  {
+   "idea": "thrust",
+   "split": "judged",
+   "days": "normal",
+   "trades": 106,
+   "per_day": 1.18,
+   "winners": 37.7,
+   "per_trade": 2.42,
+   "day_sum": 294.2,
+   "t": 1.32,
+   "null_day_sum_jit": 170.7,
+   "null_day_sum_uni": 153.7,
+   "pooled_gain": -83.9,
+   "null_pooled_gain_uni": -36.1,
+   "champ_displaced": 22.0,
+   "champ_displaced_ret_sum": 185.9,
+   "prio_gain": 17.4,
+   "null_prio_gain_jit": 80.6,
+   "null_prio_gain_uni": -12.9,
+   "prio_z_uni": 0.35,
+   "prio_preempted": 21.0,
+   "day_sum_zoh": 248.0,
+   "per_trade_zoh": 1.97,
+   "day_sum_pczoh": 335.8,
+   "trades_fixb": 112,
+   "day_sum_fixb": 257.9,
+   "day_sum_bas": 213.9
+  },
+  {
+   "idea": "thrust",
+   "split": "window",
+   "days": "normal",
+   "trades": 20,
+   "per_day": 1.43,
+   "winners": 60.0,
+   "per_trade": 4.83,
+   "day_sum": 95.4,
+   "t": 1.42,
+   "null_day_sum_jit": 15.4,
+   "null_day_sum_uni": 24.2,
+   "pooled_gain": 116.6,
+   "null_pooled_gain_uni": -2.6,
+   "champ_displaced": 6.0,
+   "champ_displaced_ret_sum": -42.8,
+   "prio_gain": 29.7,
+   "null_prio_gain_jit": 17.0,
+   "null_prio_gain_uni": 28.9,
+   "prio_z_uni": 0.01,
+   "prio_preempted": 5.0,
+   "day_sum_zoh": 93.6,
+   "per_trade_zoh": 4.74,
+   "day_sum_pczoh": 128.4,
+   "trades_fixb": 23,
+   "day_sum_fixb": 82.1,
+   "day_sum_bas": 95.4
+  },
+  {
+   "idea": "cusum_flip",
+   "split": "found",
+   "days": "normal",
+   "trades": 73,
+   "per_day": 0.81,
+   "winners": 43.8,
+   "per_trade": 4.23,
+   "day_sum": 320.3,
+   "t": 1.54,
+   "null_day_sum_jit": 235.7,
+   "null_day_sum_uni": -56.4,
+   "pooled_gain": 251.9,
+   "null_pooled_gain_uni": 9.0,
+   "champ_displaced": 16.0,
+   "champ_displaced_ret_sum": 8.3,
+   "prio_gain": 286.6,
+   "null_prio_gain_jit": 83.1,
+   "null_prio_gain_uni": 31.6,
+   "prio_z_uni": 6.34,
+   "prio_preempted": 16.0,
+   "day_sum_zoh": 327.1,
+   "per_trade_zoh": 4.31,
+   "day_sum_pczoh": 356.7,
+   "trades_fixb": 75,
+   "day_sum_fixb": 347.2,
+   "day_sum_bas": 330.3
+  },
+  {
+   "idea": "cusum_flip",
+   "split": "found",
+   "days": "expiry",
+   "trades": 20,
+   "per_day": 0.87,
+   "winners": 25.0,
+   "per_trade": 6.96,
+   "day_sum": 116.3,
+   "t": 0.91,
+   "null_day_sum_jit": 61.1,
+   "null_day_sum_uni": -52.8,
+   "pooled_gain": 20.6,
+   "null_pooled_gain_uni": -70.6,
+   "champ_displaced": 3.0,
+   "champ_displaced_ret_sum": -1.2,
+   "prio_gain": 26.6,
+   "null_prio_gain_jit": 23.3,
+   "null_prio_gain_uni": -83.3,
+   "prio_z_uni": 4.13,
+   "prio_preempted": 3.0,
+   "day_sum_zoh": 69.1,
+   "per_trade_zoh": 5.52,
+   "day_sum_pczoh": 179.9,
+   "trades_fixb": 20,
+   "day_sum_fixb": 116.3,
+   "day_sum_bas": 58.9
+  },
+  {
+   "idea": "cusum_flip",
+   "split": "judged",
+   "days": "normal",
+   "trades": 129,
+   "per_day": 1.43,
+   "winners": 40.3,
+   "per_trade": 1.18,
+   "day_sum": 134.3,
+   "t": 0.77,
+   "null_day_sum_jit": -46.0,
+   "null_day_sum_uni": 15.8,
+   "pooled_gain": -119.5,
+   "null_pooled_gain_uni": -36.6,
+   "champ_displaced": 27.0,
+   "champ_displaced_ret_sum": 207.8,
+   "prio_gain": -92.0,
+   "null_prio_gain_jit": -49.8,
+   "null_prio_gain_uni": -93.7,
+   "prio_z_uni": 0.01,
+   "prio_preempted": 27.0,
+   "day_sum_zoh": 95.6,
+   "per_trade_zoh": 0.86,
+   "day_sum_pczoh": 117.3,
+   "trades_fixb": 131,
+   "day_sum_fixb": 141.6,
+   "day_sum_bas": 131.0
+  },
+  {
+   "idea": "cusum_flip",
+   "split": "judged",
+   "days": "expiry",
+   "trades": 46,
+   "per_day": 1.84,
+   "winners": 32.6,
+   "per_trade": 2.36,
+   "day_sum": 106.2,
+   "t": 0.56,
+   "null_day_sum_jit": 112.9,
+   "null_day_sum_uni": 54.2,
+   "pooled_gain": 53.1,
+   "null_pooled_gain_uni": 166.0,
+   "champ_displaced": 6.0,
+   "champ_displaced_ret_sum": -31.1,
+   "prio_gain": 66.1,
+   "null_prio_gain_jit": 38.8,
+   "null_prio_gain_uni": 58.9,
+   "prio_z_uni": 0.1,
+   "prio_preempted": 6.0,
+   "day_sum_zoh": 57.0,
+   "per_trade_zoh": 1.65,
+   "day_sum_pczoh": 112.2,
+   "trades_fixb": 46,
+   "day_sum_fixb": 106.2,
+   "day_sum_bas": 129.2
+  },
+  {
+   "idea": "cusum_flip",
+   "split": "window",
+   "days": "normal",
+   "trades": 37,
+   "per_day": 2.64,
+   "winners": 40.5,
+   "per_trade": -1.06,
+   "day_sum": -46.6,
+   "t": -0.7,
+   "null_day_sum_jit": -59.3,
+   "null_day_sum_uni": 57.1,
+   "pooled_gain": 79.8,
+   "null_pooled_gain_uni": 8.0,
+   "champ_displaced": 9.0,
+   "champ_displaced_ret_sum": -64.3,
+   "prio_gain": 2.3,
+   "null_prio_gain_jit": -53.0,
+   "null_prio_gain_uni": 34.9,
+   "prio_z_uni": -0.47,
+   "prio_preempted": 10.0,
+   "day_sum_zoh": -54.2,
+   "per_trade_zoh": -1.19,
+   "day_sum_pczoh": -51.9,
+   "trades_fixb": 39,
+   "day_sum_fixb": -23.0,
+   "day_sum_bas": -46.6
+  },
+  {
+   "idea": "cusum_flip",
+   "split": "window",
+   "days": "expiry",
+   "trades": 18,
+   "per_day": 4.5,
+   "winners": 38.9,
+   "per_trade": 0.54,
+   "day_sum": -10.6,
+   "t": -0.34,
+   "null_day_sum_jit": 0.2,
+   "null_day_sum_uni": 38.5,
+   "pooled_gain": 59.3,
+   "null_pooled_gain_uni": -26.9,
+   "champ_displaced": 7.0,
+   "champ_displaced_ret_sum": -2.4,
+   "prio_gain": 45.6,
+   "null_prio_gain_jit": 42.7,
+   "null_prio_gain_uni": -23.1,
+   "prio_z_uni": 0.53,
+   "prio_preempted": 7.0,
+   "day_sum_zoh": -24.1,
+   "per_trade_zoh": -0.42,
+   "day_sum_pczoh": 140.2,
+   "trades_fixb": 18,
+   "day_sum_fixb": -10.6,
+   "day_sum_bas": -10.6
+  },
+  {
+   "idea": "ml_A",
+   "split": "found",
+   "days": "normal",
+   "trades": 183,
+   "per_day": 2.03,
+   "winners": 36.6,
+   "per_trade": 1.78,
+   "day_sum": 320.6,
+   "t": 1.31,
+   "null_day_sum_jit": 365.0,
+   "null_day_sum_uni": -52.2,
+   "pooled_gain": 320.1,
+   "null_pooled_gain_uni": -29.6,
+   "champ_displaced": 33.0,
+   "champ_displaced_ret_sum": 67.7,
+   "prio_gain": 171.3,
+   "null_prio_gain_jit": 296.8,
+   "null_prio_gain_uni": -19.8,
+   "prio_z_uni": 1.47,
+   "prio_preempted": 33.0,
+   "day_sum_zoh": 190.2,
+   "per_trade_zoh": 1.0,
+   "day_sum_pczoh": 273.2,
+   "trades_fixb": 187,
+   "day_sum_fixb": 330.1,
+   "day_sum_bas": 361.1
+  },
+  {
+   "idea": "ml_A",
+   "split": "judged",
+   "days": "normal",
+   "trades": 259,
+   "per_day": 2.88,
+   "winners": 35.9,
+   "per_trade": 1.14,
+   "day_sum": 231.3,
+   "t": 1.02,
+   "null_day_sum_jit": 280.1,
+   "null_day_sum_uni": -5.5,
+   "pooled_gain": 113.7,
+   "null_pooled_gain_uni": -163.0,
+   "champ_displaced": 56.0,
+   "champ_displaced_ret_sum": -49.8,
+   "prio_gain": 76.7,
+   "null_prio_gain_jit": 166.1,
+   "null_prio_gain_uni": -125.8,
+   "prio_z_uni": 0.69,
+   "prio_preempted": 54.0,
+   "day_sum_zoh": 64.4,
+   "per_trade_zoh": 0.47,
+   "day_sum_pczoh": 261.1,
+   "trades_fixb": 269,
+   "day_sum_fixb": 247.2,
+   "day_sum_bas": 212.5
+  },
+  {
+   "idea": "ml_A",
+   "split": "window",
+   "days": "normal",
+   "trades": 44,
+   "per_day": 3.14,
+   "winners": 15.9,
+   "per_trade": -4.25,
+   "day_sum": -181.9,
+   "t": -3.17,
+   "null_day_sum_jit": 96.4,
+   "null_day_sum_uni": -11.0,
+   "pooled_gain": -126.4,
+   "null_pooled_gain_uni": -2.9,
+   "champ_displaced": 7.0,
+   "champ_displaced_ret_sum": 31.3,
+   "prio_gain": -62.5,
+   "null_prio_gain_jit": 19.3,
+   "null_prio_gain_uni": 14.7,
+   "prio_z_uni": -0.53,
+   "prio_preempted": 7.0,
+   "day_sum_zoh": -188.4,
+   "per_trade_zoh": -4.43,
+   "day_sum_pczoh": -182.5,
+   "trades_fixb": 47,
+   "day_sum_fixb": -189.5,
+   "day_sum_bas": -181.9
+  }
+ ]
+}

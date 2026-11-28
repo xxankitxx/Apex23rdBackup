@@ -1,0 +1,49 @@
+own trades by regime label:
+               n  days   win  mean     sum
+w_regime                                  
+BREAKOUT      42    10  0.52  0.80   33.41
+COMPRESSION   64    13  0.58  1.66  106.50
+DIRECTIONAL  179    13  0.56  1.28  229.12
+EXHAUSTION    20    10  0.35 -2.61  -52.20
+RANGE         51    11  0.61  2.81  143.29
+UNCERTAIN     69    12  0.45 -0.78  -53.72
+WARMING       26    10  0.46 -0.67  -17.37
+  day  n_rc  win_rc  sum_rc  n_other  win_other  sum_other
+10-19    18    0.56    21.0       36       0.44      -35.8
+10-21     5    0.00   -49.8       21       0.67       65.5
+10-26    11    0.55     8.1       34       0.41      -48.8
+10-27    18    0.72    93.4       49       0.51       39.0
+10-29     6    0.83    40.0       12       0.50        6.8
+11-03     9    0.44    -4.3       35       0.49       -8.3
+11-04     3    0.67    10.7       19       0.58       20.1
+11-06     8    0.62    21.4       26       0.58       36.2
+11-09    19    0.74   103.0       50       0.52       41.3
+11-11     3    0.33   -10.0       10       0.50        5.5
+11-12     2    0.50    -5.7        9       0.22      -49.0
+11-13     6    0.50    11.8        7       0.71       31.8
+11-16     7    0.57    10.1       28       0.57       34.9
+days RC sum > 0: 9 ; days RC win rate > other: 8 of 13
+  first 6: RC n 67 win 0.57 mean +1.62 | other n 187 win 0.49 mean +0.10
+  last 7: RC n 48 win 0.62 mean +2.95 | other n 149 win 0.54 mean +0.81
+same entry with the 12-pt trail exit (spot_dc12_t12_first): {False: {'n': 303, 'win': 0.36, 'mean': 0.33, 'sum': 98.8}, True: {'n': 243, 'win': 0.37, 'mean': 0.03, 'sum': 6.96}}
+
+in the account:
+ft_prem10 | RNG/COMP                         sum   +965.0 noBest  +560.6 up 10 worst  -31.7 | d   +29.5 (noBestDiff   -42.4) b/w 8/5 p 0.869 dSimple  +106.7 | add  88 on 13d W52/L36 sum  +185.4 d+ 10 | lost c20 26 ( +56.4) last5 +127.0 
+     diff by day: 10-19 +44  10-21 -10  10-26 +9  10-27 -128  10-29 -10  11-03 +4  11-04 +5  11-06 -2  11-09 +72  11-11 -7  11-12 +4  11-13 +27  11-16 +21
+     owners: {'c20_9y': 61, 'c20_9s': 7, 'spot_ft_prem10': 88, 'c20_9t': 11, 'c20_9v': 1}
+ft_prem10 | COMPRESSION only                 sum   +886.1 noBest  +482.8 up  8 worst  -42.2 | d   -49.4 (noBestDiff  -141.1) b/w 6/7 p 0.712 dSimple   +32.4 | add  46 on 13d W23/L23 sum    -2.2 d+  6 | lost c20 16 ( -34.6) last5  +48.4 
+     diff by day: 10-19 +92  10-21 -10  10-26 -19  10-27 -129  10-29 -19  11-03 -6  11-04 +5  11-06 -1  11-09 +32  11-11 -7  11-12 +4  11-13 +6  11-16 +3
+     owners: {'c20_9y': 69, 'c20_9s': 9, 'spot_ft_prem10': 46, 'c20_9t': 8, 'c20_9v': 1}
+ft_prem10 | RANGE only                       sum   +895.7 noBest  +468.8 up  8 worst  -26.7 | d   -39.9 (noBestDiff   -67.4) b/w 5/3 p 0.894 dSimple   +31.1 | add  38 on  8d W25/L13 sum  +144.3 d+  7 | lost c20 10 ( +91.0) last5  +43.4 
+     diff by day: 10-19 -26  10-21 +0  10-26 +27  10-27 -105  10-29 +0  11-03 +12  11-04 +0  11-06 +20  11-09 -3  11-11 +0  11-12 +0  11-13 +28  11-16 +8
+     owners: {'c20_9y': 77, 'c20_9s': 7, 'spot_ft_prem10': 38, 'c20_9t': 11, 'c20_9v': 1}
+ft_prem10 | RNG/COMP & rv<1                  sum   +842.6 noBest  +454.0 up  8 worst  -34.5 | d   -92.9 (noBestDiff  -198.6) b/w 4/9 p 0.595 dSimple   -42.1 | add  54 on 13d W29/L25 sum   +50.6 d+  8 | lost c20 18 ( +71.0) last5  +17.9 
+     diff by day: 10-19 -29  10-21 -10  10-26 +106  10-27 -144  10-29 -19  11-03 +4  11-04 -8  11-06 -1  11-09 -20  11-11 -1  11-12 +4  11-13 +27  11-16 -2
+     owners: {'c20_9y': 69, 'c20_9s': 7, 'spot_ft_prem10': 54, 'c20_9t': 11, 'c20_9v': 1}
+t12 quiet + ft_prem10 RNG/COMP               sum  +1164.7 noBest  +837.2 up  9 worst  -49.7 | d  +229.2 (noBestDiff   -14.9) b/w 7/6 p 0.519 dSimple  +197.2 | add 159 on 13d W80/L79 sum  +322.8 d+  7 | lost c20 28 (+102.0) last5 +168.6 
+     diff by day: 10-19 +244  10-21 -28  10-26 +11  10-27 -204  10-29 +2  11-03 -14  11-04 -4  11-06 +64  11-09 +73  11-11 -8  11-12 -2  11-13 +18  11-16 +76
+     owners: {'c20_9y': 59, 'c20_9s': 7, 'spot_ft_prem10': 85, 'spot_dc12_t12': 74, 'c20_9t': 10, 'c20_9v': 1}
+ft_prem10 RNG/COMP + t12 quiet               sum  +1164.7 noBest  +837.2 up  9 worst  -49.7 | d  +229.2 (noBestDiff   -14.9) b/w 7/6 p 0.519 dSimple  +197.2 | add 159 on 13d W80/L79 sum  +322.8 d+  7 | lost c20 28 (+102.0) last5 +168.6 
+     diff by day: 10-19 +244  10-21 -28  10-26 +11  10-27 -204  10-29 +2  11-03 -14  11-04 -4  11-06 +64  11-09 +73  11-11 -8  11-12 -2  11-13 +18  11-16 +76
+     owners: {'c20_9y': 59, 'c20_9s': 7, 'spot_ft_prem10': 85, 'spot_dc12_t12': 74, 'c20_9t': 10, 'c20_9v': 1}
+veto on ['spot_ft_prem10']: blocks 336 of 451 trades (164 losers, 172 winners, sum +139.2 %, on 13 days); kept win rate 0.591 (all 0.532), kept mean 2.17 (all 0.86); shuffle p 0.082

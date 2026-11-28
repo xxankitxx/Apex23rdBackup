@@ -1,0 +1,54 @@
+16:30:01 starting research/nightly_all.py
+16:30:01 priority unchanged: SetPriorityClass refused
+16:30:03 days to run: 2026-11-20; steps: lab, hazard, label_parity, standard, reprice, straddle_clock; planned end 2026-11-20 16:34:51
+16:30:03 step lab for 2026-11-20
+16:30:03 converting 2026-11-20
+{"part": "2026-11-20", "rows": 22488, "packets": 3234869, "disorder": 0, "tape_end_marker": true, "tape_torn": false, "expiry": "2026-11-23", "expiry2": "2026-12-01", "strikes": 34, "strikes2": 18, "stocks": 14, "stock_futures": 14}
+16:30:53 collecting 2026-11-20
+2026-11-20 origins 4377 seconds 22488 iv rows 4496
+16:32:15 2026-11-20 P-candidate  offline: 5-min 80 % range score 68.25, caught 72.8 %, QLIKE raw 0.2037 corrected 0.1429
+16:32:15 2026-11-20 P-incumbent  offline: 5-min 80 % range score 68.25, caught 72.8 %, QLIKE raw 0.2037 corrected 0.1429
+16:32:15 2026-11-20 P-plain-cal  offline: 5-min 80 % range score 67.06, caught 79.0 %, QLIKE raw 0.1170 corrected 0.0934
+16:32:15 2026-11-20 P-clock      offline: 5-min 80 % range score 70.86, caught 83.8 %, QLIKE raw 0.1205 corrected 0.1099
+16:32:15 HELD-OUT CHECK (fitted through 2026-11-19, scored on 2026-11-20): passed: weights finite; its 80 % range caught 75 % on the unseen day
+16:32:15 fitting on 23 sessions through 2026-11-20
+16:32:33 DECISION 2026-11-20 (PR-003): tomorrow runs P-candidate; installed 13ed7045b295 (trained through 2026-11-20). the live trained layer lost to the plain clock on 2 of the last 5 days on the 5-minute 80 % range score
+16:32:34 step lab for 2026-11-20: ok, 151.0 s
+16:32:34 step hazard for 2026-11-20
+D:\ApexOptions\data\predict\nightly\hazard_2026-11-20_48667e998b7b.json
+16:35:40 step hazard for 2026-11-20: ok, 186.0 s
+16:35:40 step label_parity for 2026-11-20
+{"day": "2026-11-20", "live_samples": 6910, "with_outcome": 6894, "compared": 6750, "not_on_tape": 144, "fill_same": 5758, "fill_diff": 992}
+  horizon  30 s: same 5659, different 72 (1.26 %), kinds {'N->A': 20, 'N->T': 17, 'T->N': 4, 'A->N': 5, 'U->N': 18, 'N->U': 8}
+  horizon  60 s: same 5594, different 137 (2.39 %), kinds {'N->A': 37, 'N->T': 22, 'T->N': 20, 'A->T': 1, 'A->N': 9, 'U->N': 32, 'N->U': 16}
+  horizon 180 s: same 5512, different 219 (3.82 %), kinds {'N->A': 23, 'T->A': 6, 'A->T': 5, 'N->T': 34, 'T->N': 15, 'A->N': 21, 'U->A': 17, 'U->N': 47, 'U->T': 11, 'N->U': 35, 'A->U': 5}
+  horizon 300 s: same 5489, different 242 (4.22 %), kinds {'T->A': 10, 'A->T': 11, 'N->T': 22, 'N->A': 17, 'A->N': 8, 'T->N': 12, 'U->N': 30, 'U->A': 39, 'U->T': 37, 'N->U': 23, 'A->U': 23, 'T->U': 10}
+   {'kind': 'fill', 't': 1795146645, 'inst': '25400|CE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'first30', 't': 1795146675, 'inst': '25450|PE', 'live': 'N', 'offline': 'A', 'live_t_hit': 180.01080870628357, 'off_t_hit': 11.0}
+   {'kind': 'first60', 't': 1795146675, 'inst': '25450|PE', 'live': 'N', 'offline': 'A', 'live_t_hit': 180.01080870628357, 'off_t_hit': 11.0}
+   {'kind': 'first180', 't': 1795146675, 'inst': '25450|PE', 'live': 'N', 'offline': 'A', 'live_t_hit': 180.01080870628357, 'off_t_hit': 11.0}
+   {'kind': 'first30', 't': 1795146675, 'inst': '25500|PE', 'live': 'N', 'offline': 'A', 'live_t_hit': 257.01966381073, 'off_t_hit': 11.0}
+   {'kind': 'first60', 't': 1795146675, 'inst': '25500|PE', 'live': 'N', 'offline': 'A', 'live_t_hit': 257.01966381073, 'off_t_hit': 11.0}
+   {'kind': 'first180', 't': 1795146675, 'inst': '25500|PE', 'live': 'N', 'offline': 'A', 'live_t_hit': 257.01966381073, 'off_t_hit': 11.0}
+   {'kind': 'first300', 't': 1795146675, 'inst': '25500|PE', 'live': 'T', 'offline': 'A', 'live_t_hit': 257.01966381073, 'off_t_hit': 11.0}
+   {'kind': 'first30', 't': 1795146750, 'inst': '25450|CE', 'live': 'N', 'offline': 'T', 'live_t_hit': 102.02217769622803, 'off_t_hit': 28.0}
+   {'kind': 'first60', 't': 1795146750, 'inst': '25450|CE', 'live': 'N', 'offline': 'T', 'live_t_hit': 102.02217769622803, 'off_t_hit': 28.0}
+   {'kind': 'first180', 't': 1795146750, 'inst': '25450|PE', 'live': 'N', 'offline': 'A', 'live_t_hit': 180.0196921825409, 'off_t_hit': 106.0}
+   {'kind': 'first300', 't': 1795146750, 'inst': '25450|PE', 'live': 'T', 'offline': 'A', 'live_t_hit': 180.0196921825409, 'off_t_hit': 106.0}
+16:35:44 step label_parity for 2026-11-20: ok, 3.7 s
+16:35:44 step standard for 2026-11-20
+D:\ApexOptions\data\conductor\standard\2026-11-20.json
+16:35:57 step standard for 2026-11-20: ok, 13.4 s
+16:35:57 step reprice for 2026-11-20
+2026-11-20.npz 7s
+2+|900 naive mae 10.87 bias +0.01 | delta mae 2.36 bias +0.06 | calendar mae 2.16 bias +0.48 | trade384 mae 2.01 bias -0.01 | business mae 1.98 bias -0.78 | business_mny mae 1.94 bias -0.62 | business_beta mae 2.13 bias -0.81
+PR-004 NOT PASSED 15-min |bias|: business no worse than calendar on 0 of 1 sessions (0%; needs 67 %); expiry days, 15 min: no expiry-day checks
+IV noise (vol points, 5/15/30 min): {'3+': [0.166, 0.325, 0.493]}
+written data/forecast_lab/reprice_days/2026-11-20.json in 7.2 s
+16:36:06 step reprice for 2026-11-20: ok, 8.7 s
+16:36:06 step straddle_clock for 2026-11-20
+2026-11-20.npz 3+ factor +3.07 business k 8.041 [1s]
+NOT PASSED: no expiry-day parts
+written data/forecast_lab/straddle_days/2026-11-20.json in 0.7 s
+16:36:08 step straddle_clock for 2026-11-20: ok, 1.9 s
+16:36:08 finished with exit code 0

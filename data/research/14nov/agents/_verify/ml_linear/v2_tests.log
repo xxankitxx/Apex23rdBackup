@@ -1,0 +1,48 @@
+found done 431s
+judged done 1183s
+window done 1259s
+null trades needed 496 missed {'nullU_11': 0, 'nullU_23': 0, 'nullU_37': 0, 'nullU_41': 0, 'nullU_53': 0, 'nullB_11': 7, 'nullB_23': 5, 'nullB_37': 8, 'nullB_41': 4, 'nullB_53': 6}
+ variant  split days_type  sessions  trades  per_day  winners  per_trade  day_sum     t  pooled_gain  pe_share
+    idea  found    normal        90     183     2.03     36.6       1.78    320.6  1.31        322.4      39.3
+    idea judged    normal        90     269     2.99     39.0       2.04    462.6  1.61        351.6      34.2
+    idea window    normal        14      44     3.14     15.9      -4.25   -181.9 -3.17       -126.4      65.9
+ delay30  found    normal        90     186     2.07     37.6       1.71    331.1  1.34        298.1      39.2
+ delay30 judged    normal        90     273     3.03     35.9       1.58    366.4  1.27        239.3      32.6
+ delay30 window    normal        14      43     3.07     20.9      -3.81   -156.5 -2.49        -98.8      65.1
+delay120  found    normal        90     181     2.01     35.4       1.60    283.1  1.24        262.8      39.8
+delay120 judged    normal        90     272     3.02     34.9       1.51    369.5  1.14        212.7      33.1
+delay120 window    normal        14      41     2.93     19.5      -3.15   -127.9 -2.13        -72.6      65.9
+    flip  found    normal        90     168     1.87     30.4      -1.61   -262.8 -1.10       -361.3      60.7
+    flip judged    normal        90     246     2.73     36.2      -0.45   -175.0 -0.97          5.6      68.7
+    flip window    normal        14      34     2.43     41.2       6.10    219.9  1.61         15.2      35.3
+nullU_11  found    normal        90     183     2.03     23.0      -3.98   -725.1 -4.91       -509.6      39.3
+nullU_11 judged    normal        90     269     2.99     26.0      -2.82   -715.8 -3.60       -584.4      34.2
+nullU_11 window    normal        14      44     3.14     22.7      -5.18   -202.3 -2.70       -124.4      65.9
+nullB_11  found    normal        90     180     2.00     26.7      -2.54   -400.6 -2.07       -159.7      39.4
+nullB_11 judged    normal        90     266     2.96     24.8      -2.90   -803.4 -4.27       -729.0      34.2
+nullB_11 window    normal        14      43     3.07     16.3      -5.20   -209.2 -2.91       -279.0      67.4
+nullU_23  found    normal        90     183     2.03     25.7      -2.99   -552.8 -3.69       -245.1      39.3
+nullU_23 judged    normal        90     269     2.99     24.2      -3.34   -883.9 -4.93       -847.2      34.2
+nullU_23 window    normal        14      44     3.14     18.2      -5.07   -194.5 -2.29       -153.0      65.9
+nullB_23  found    normal        90     181     2.01     27.1      -1.66   -273.6 -1.26       -226.6      39.2
+nullB_23 judged    normal        90     266     2.96     25.2      -2.25   -535.3 -1.57       -653.3      34.2
+nullB_23 window    normal        14      44     3.14     13.6      -7.44   -300.7 -6.76       -386.0      65.9
+nullU_37  found    normal        90     183     2.03     28.4      -2.30   -390.1 -2.02       -159.5      39.3
+nullU_37 judged    normal        90     269     2.99     24.5      -2.71   -609.0 -2.81       -612.8      34.2
+nullU_37 window    normal        14      44     3.14     27.3      -3.33   -144.0 -2.03       -150.5      65.9
+nullB_37  found    normal        90     180     2.00     30.0      -1.13   -203.1 -0.96       -111.8      39.4
+nullB_37 judged    normal        90     264     2.93     22.7      -3.14   -822.5 -3.95       -825.7      34.5
+nullB_37 window    normal        14      44     3.14     13.6      -5.26   -219.7 -3.20       -197.3      65.9
+nullU_41  found    normal        90     183     2.03     29.0      -1.69   -244.5 -1.15        -49.7      39.3
+nullU_41 judged    normal        90     269     2.99     25.7      -2.71   -741.8 -4.27       -609.5      34.2
+nullU_41 window    normal        14      44     3.14     20.5      -3.05   -129.4 -1.88       -173.4      65.9
+nullB_41  found    normal        90     182     2.02     25.3      -2.60   -438.1 -2.19       -334.3      39.6
+nullB_41 judged    normal        90     266     2.96     25.6      -3.52   -877.5 -4.54       -840.9      34.2
+nullB_41 window    normal        14      44     3.14     20.5      -4.29   -165.3 -2.21       -230.6      65.9
+nullU_53  found    normal        90     183     2.03     28.4      -2.89   -517.9 -3.13       -328.6      39.3
+nullU_53 judged    normal        90     269     2.99     26.4      -3.54   -858.9 -4.44       -785.2      34.2
+nullU_53 window    normal        14      44     3.14     29.5      -2.62    -99.3 -1.05       -290.8      65.9
+nullB_53  found    normal        90     183     2.03     24.6      -3.52   -610.9 -3.58       -306.5      39.3
+nullB_53 judged    normal        90     264     2.93     25.8      -2.69   -657.6 -2.72       -878.6      34.5
+nullB_53 window    normal        14      43     3.07     20.9      -3.66   -151.9 -2.43       -138.3      67.4
+1328s

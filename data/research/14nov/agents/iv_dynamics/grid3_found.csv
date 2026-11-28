@@ -1,0 +1,4 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+g3 demand ZT0.35 A0.10 OR VP1.6,found,normal,90,173,1.92,40.5,1.79,257.9,2.87,1.12,35,40,-35.9,116.5,182,-361.8,31.3,306,-191.2,35.3,170.6
+g3 demand ZT0.40 A0.10 OR VP1.6,found,normal,90,136,1.51,42.6,2.49,295.8,3.29,1.42,32,32,-28.1,107.5,182,-361.8,31.3,280,-81.2,35.4,280.6
+g3 demand ZT0.40 A0.10 OR VP1.3,found,normal,90,142,1.58,40.8,2.38,292.3,3.25,1.36,30,37,-28.1,107.5,182,-361.8,31.3,286,-96.4,34.6,265.4

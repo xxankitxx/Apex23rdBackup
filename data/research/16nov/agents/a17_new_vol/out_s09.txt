@@ -1,0 +1,87 @@
+
+2026-10-19  live +21.8 %  with the book +21.8 %   (book alone +63.9 %)
+   book 09:25-09:26 PE 23150  +51.6 % PREM_TRAIL live account in a trade
+   book 09:35-09:39 CE 23000   +8.1 % TRAIL      live account in a trade
+
+2026-10-21  live +48.1 %  with the book +34.0 %   (book alone +60.2 %)
+   book 09:20-09:46 CE 23050   -1.6 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 09:56-10:16 PE 23100  +15.9 % FLOOR      live account FLAT  -> TAKEN by the pooled account
+   book 10:27-10:58 CE 22950   +0.3 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 11:04-11:08 CE 22950   -9.5 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 11:19-12:30 PE 23000  +69.3 % TRAIL      live account in a trade
+   book 12:44-12:56 PE 22800  -11.8 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 13:02-13:25 PE 22800   -4.1 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 14:53-15:20 CE 22650   +8.0 % FLAT       live account in a trade
+   c20 trade LOST to the book: 10:39:47-10:58:10 CE -3.8 % (c20_9s)
+   c20 trade LOST to the book: 13:16:29-13:58:13 PE -1.9 % (c20_9y)
+
+2026-10-26  live +260.9 %  with the book +180.4 %   (book alone +28.3 %)
+   book 09:19-09:28 PE 22550   +2.9 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 09:39-09:43 PE 22550  -12.1 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 09:53-10:01 CE 22550  +64.2 % TRAIL      live account in a trade
+   book 10:06-10:13 CE 22700   -0.4 % FLOOR      live account FLAT  -> TAKEN by the pooled account
+   book 10:21-10:40 PE 22750  +19.3 % FLOOR      live account FLAT  -> TAKEN by the pooled account
+   book 10:50-10:53 CE 22700  -14.4 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 14:18-14:54 PE 22800  -15.0 % SL         live account in a trade
+   c20 trade LOST to the book: 10:31:50-10:40:42 PE +18.2 % (c20_9y)
+
+2026-10-27  live +532.0 %  with the book +532.0 %   (book alone +0.0 %)
+
+2026-10-29  live +24.8 %  with the book +44.6 %   (book alone +56.5 %)
+   book 09:20-09:22 CE 22700   -9.4 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 09:37-09:43 CE 22700   -8.1 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 09:52-10:51 CE 22700  +34.8 % FLOOR      live account in a trade
+   book 12:58-14:28 CE 22800  +39.5 % FLOOR      live account FLAT  -> TAKEN by the pooled account
+   c20 trade LOST to the book: 12:59:58-13:34:06 PE -12.2 % (c20_9y)
+   c20 trade LOST to the book: 14:12:39-14:28:24 CE +13.8 % (c20_9y)
+
+2026-11-03  live -36.3 %  with the book -14.3 %   (book alone +36.4 %)
+   book 09:20-09:35 CE 23500  +36.4 % TIME       live account FLAT  -> TAKEN by the pooled account
+   c20 trade LOST to the book: 09:26:00-09:31:20 CE +0.6 % (c20_9y)
+
+2026-11-04  live -26.7 %  with the book -26.9 %   (book alone -9.9 %)
+   book 09:20-09:38 CE 23800   +5.8 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 09:44-09:57 CE 23900  -10.3 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 10:20-10:33 PE 23900   +1.1 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 10:34-10:43 CE 23800  -11.3 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 10:46-10:54 CE 23800   -4.9 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 10:57-11:10 PE 23850   +4.7 % TRAIL      live account in a trade  -> TAKEN by the pooled account
+   book 11:36-12:23 PE 23800   -1.8 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 12:28-12:33 CE 23750  -10.4 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 12:40-13:48 CE 23750  +20.6 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   c20 trade LOST to the book: 10:34:58-10:46:37 PE -2.7 % (c20_9y)
+   c20 trade LOST to the book: 10:54:25-10:59:10 CE -11.1 % (c20_9y)
+   c20 trade LOST to the book: 12:04:24-12:23:02 PE +0.9 % (c20_9y)
+
+2026-11-06  live +100.2 %  with the book +137.2 %   (book alone +12.5 %)
+   book 09:20-09:24 CE 24450   -8.1 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 09:31-09:38 CE 24450   +1.1 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 09:45-09:57 CE 24500  +15.8 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 10:01-10:08 PE 24650  -10.6 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 10:30-10:35 CE 24650  -11.4 % TRAIL      live account in a trade
+   book 10:37-10:48 PE 24700   -0.7 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 11:04-11:22 CE 24550   -6.7 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 12:15-12:55 CE 24650   -3.5 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 13:11-14:05 CE 24650  +47.6 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   c20 trade LOST to the book: 10:46:29-11:03:09 PE +5.5 % (c20_9y)
+   c20 trade LOST to the book: 11:05:12-11:23:40 PE +5.4 % (c20_9t)
+
+2026-11-09  live +43.2 %  with the book +23.7 %   (book alone -24.4 %)
+   book 09:19-09:22 PE 25000  -14.5 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 09:26-09:29 CE 24850  -11.6 % TRAIL      live account in a trade
+
+2026-11-11  live +9.0 %  with the book +8.4 %   (book alone -0.7 %)
+   book 09:34-09:53 CE 25350   -0.7 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+
+2026-11-12  live -4.0 %  with the book +14.7 %   (book alone +11.2 %)
+   book 09:19-10:10 CE 25250  +11.2 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   c20 trade LOST to the book: 10:08:22-10:11:10 CE -8.7 % (c20_9y)
+
+2026-11-13  live -23.5 %  with the book -26.2 %   (book alone +0.9 %)
+   book 09:20-09:25 PE 25150   -4.4 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 09:29-10:04 CE 25100  +18.2 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   book 10:17-10:34 PE 25250  -10.7 % TRAIL      live account FLAT  -> TAKEN by the pooled account
+   c20 trade LOST to the book: 09:41:19-10:04:17 CE +5.1 % (c20_9y)
+
+book trades entered while the live account was flat: 37, sum +65.8 %, mean +1.78
+book trades entered while the live account held a trade: 10, sum +202.7 %, mean +20.27

@@ -1,0 +1,69 @@
+{
+  "retest_fill_path": {
+    "helper_calls": 2,
+    "earned_floor": 2.0,
+    "pending": {
+      "reason": "BREAKEVEN (was +9.0 %, now +1.0 %, 30-s average)",
+      "since": 1795494640.0,
+      "trigger_px": 101.0
+    },
+    "still_held": true
+  },
+  "constant_fresh_price_timer": {
+    "gt_peak": 14.16,
+    "gt_peak_t": 1000.0,
+    "earned_floor_pct": 7.790697674418608,
+    "now": 1240.0,
+    "unrounded_gain": 14.164904862579286
+  },
+  "unobserved_gap_floor": 8.249999999999996,
+  "reason_at_1pct": "BREAKEVEN (was +9.0 %, now +1.0 %, 30-s average)",
+  "historical_normal_floor": {
+    "day": "2026-11-20",
+    "arm": 0.15,
+    "floor_after_stall": [
+      100.0,
+      "BE_LOCK"
+    ]
+  },
+  "new_live_fastlab_floor_at20pct": {
+    "live": [
+      102.0,
+      "BE_LOCK"
+    ],
+    "fastlab_sweet": 102.0
+  },
+  "follow_floor_fields": {
+    "earned_floor_pct": 8.25,
+    "gt_peak_t": 1795494480.0,
+    "pending": {
+      "reason": "STALL_LOCK",
+      "since": 1795494600.0
+    }
+  },
+  "published_hold_fields": {
+    "earned_floor_pct": 8.25,
+    "stall_s": 160,
+    "exit_pending": true,
+    "held_s": 40.0,
+    "level": "EXITING"
+  },
+  "rendered_hold_commentary": "Waiting for an account decision. The account is following t28_fwd; that book owns the entry and the active exit rules. This position has been held for 0.7 minutes. The earned exit threshold is +8.2 %. It will not be lowered during this position; the eventual fill may be below it. Stall timer: 160 s elapsed since peak. An exit condition has fired and a sale order is pending execution fill. Time in the trade is not, by itself, a new exit instruction. A modest gain is not secured unless an active exit rule protects it and the sale actually fills. The Forecast Lab describes a separate market view; the live Conductor does not read it. Heavyweight, sister-index and Greek observations are not additional entry permissions unless the owning book or its admitted rule explicitly uses them. No probability of profit is implied by this commentary.",
+  "floor_wording": "Waiting for an account decision. The account is following the owning book; that book owns the entry and the active exit rules. The earned exit threshold is +2.0 %. It will not be lowered during this position; the eventual fill may be below it. Time in the trade is not, by itself, a new exit instruction. A modest gain is not secured unless an active exit rule protects it and the sale actually fills. The Forecast Lab describes a separate market view; the live Conductor does not read it. Heavyweight, sister-index and Greek observations are not additional entry permissions unless the owning book or its admitted rule explicitly uses them. No probability of profit is implied by this commentary.",
+  "normal_session_ui_lead": "t28_fill",
+  "generic_simulator_policy_leak": {
+    "plain_live_admit": null,
+    "default_sim_trades": 1
+  },
+  "source_sha256": {
+    "apex/config.py": "8d6b53713e4ceab3a2b82e8fa628b945bbf8037470014eedf3a865705bcefa2e",
+    "apex/engine/paper.py": "d407a44a0387989c5c94df1aa2e545e4cef95b244b5c59c94e376e8fec404b58",
+    "apex/engine/conductor.py": "51cce50b69c854ff87d61ac12ac05bc3f48e3c29d211cfefa2fe4c682494f7d4",
+    "apex/engine/council/c20_9x.py": "19347e3875767656d0bcc50a1211af6b0d3ea554d80a3ffe19203fbc62c7b4c3",
+    "apex/engine/voice.py": "c07fc4c1c8f9a9c4083974e1fbdca9bbf9a4a4da14bc9df8fa07a4f6ebb175c5",
+    "apex/engine/decision_commentary.py": "dfd543a1cf4a051f9a2196ef7e11df274cd5310afbd33317d643920725d5f6e4",
+    "apex/conductor/account_sim.py": "673403fb00af2f28cbc385f4d89584a03c2856fc94baeec22c9ba672a2ae34a0",
+    "apex/fastlab.py": "12ec23bde28731ece3c01e0581b8a3fb144c70118f477c65e459e48a8c593458",
+    "docs/73_REGIME_ENSEMBLE_REPAIRS_21NOV.md": "0bf723b9f4c5244dfcbe87f6cfb37b59c9cc440af671050de37078a5ead26518"
+  }
+}

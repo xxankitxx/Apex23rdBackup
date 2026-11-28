@@ -552,6 +552,33 @@
    "first_test_day": "2026-11-17",
    "source": "20-agent investigation of 16 Nov (docs/65): frozen on 16 Nov before any sealed session had been seen; agent a14",
    "reason": "13 discovery sessions: behind the new pool with take-over, account +146.7 %, better on 8 days, worse on 3; 49 trades, 33 winners; two expiry-day afternoons (27 Oct, 9 Nov) carry +147 of it. The book as a whole loses (-37 % on 252 trades, -101 % at the quotes): a losing book rescued by a clock cut. Shadow."
+  },
+  {
+   "id": "R-032",
+   "name": "Live guard: veto counter-expansion trap entries on normal days",
+   "kind": "entry",
+   "family": "ALL x normal_day",
+   "block_any": [
+    [
+     {
+      "factor": "breadth_dir",
+      "op": "<",
+      "line": 0.35
+     },
+     {
+      "factor": "fmv300",
+      "op": "<",
+      "line": -15.0
+     }
+    ]
+   ],
+   "condition": "on a normal day, veto any entry where breadth_dir < 0.35 and 5-minute forward velocity fmv300 < -15.0 (market in active opposite expansion flush).",
+   "restricted_book": "adv_expand with this guard condition added",
+   "free_book": "the same representative without it",
+   "frozen": "2026-11-22",
+   "first_test_day": "2026-11-23",
+   "source": "100-agent council (DOC 85/86): eliminates counter-trend entrapment",
+   "reason": "Prevents buying into an opposite-direction explosive move."
   }
  ]
 }

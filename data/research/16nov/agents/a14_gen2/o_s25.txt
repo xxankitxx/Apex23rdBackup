@@ -1,0 +1,10 @@
+        days  trades  fill_delay  delay_p90  late  pos_in_quote  ret_ltp  ret_askbid
+src                                                                                 
+live       1      48       0.544      0.896   0.0         0.398      1.7       1.474
+replay    12     932       0.471      0.900   0.0         0.618      0.1      -0.029
+              trades  ret_ltp  ret_askbid    win
+src    rm                                       
+live   False      29    1.405       1.138  0.586
+       True       19    2.150       1.987  0.684
+replay False     647   -0.032      -0.177  0.479
+       True      285    0.401       0.308  0.540

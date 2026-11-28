@@ -1,0 +1,475 @@
+item,classes,why,agents_using,miss_9y
+v,HEALTH EMPTY,,1,0.0
+mins_open,,,14,0.0
+phase,EMPTY,,2,0.0
+weekday,DAY_LABEL,1.00 of variance between days,3,0.0
+dte,DAY_LABEL,1.00 of variance between days,13,0.0
+expiry_day,DAY_LABEL,1.00 of variance between days,10,0.0
+er60,WARMUP,missing on 0.32 of c20_9y's trades,8,0.318
+er_day,,,10,0.045
+dir60,WARMUP,missing on 0.32 of c20_9y's trades,8,0.318
+pos_in_range,,,7,0.0
+pos_dir,,,4,0.0
+give,WEAK_LIVE,"rank corr 0.88, same side 0.95",2,0.0
+range_on,NOT_LIVE,same value live and replay on 0.88 of matched trades,2,0.0
+or_late,EMPTY,,0,0.0
+dist_hi,,,4,0.0
+dist_lo,,,4,0.0
+or_pos,DAY_MOSTLY WARMUP,0.76 between days; missing on 0.18 of c20_9y's trades,1,0.182
+breadth_dir,,,3,0.0
+breadth_n,MACHINE EMPTY,,1,0.0
+wall_up,WARMUP,missing on 0.09 of c20_9y's trades,1,0.091
+wall_dn,WARMUP,missing on 0.27 of c20_9y's trades,1,0.273
+wall_room,WARMUP,missing on 0.23 of c20_9y's trades,4,0.227
+strad_chg5,WARMUP,missing on 0.15 of c20_9y's trades,2,0.148
+strad_excess,WARMUP,missing on 0.15 of c20_9y's trades,2,0.148
+strad_state,,,7,0.0
+strad_expanding,WARMUP,missing on 0.15 of c20_9y's trades,2,0.148
+speed15,WARMUP,missing on 0.07 of c20_9y's trades,5,0.068
+theta_be,DAY_MOSTLY,0.76 between days,1,0.0
+theta_ratio,WARMUP,missing on 0.07 of c20_9y's trades,1,0.068
+vix,DAY_LABEL,0.94 of variance between days,8,0.0
+vix_chg_open,DAY_LABEL,0.91 of variance between days,1,0.0
+vix_chg15,,,1,0.0
+day_before_expiry,DAY_LABEL,1.00 of variance between days,8,0.0
+after_break,DAY_LABEL,1.00 of variance between days,1,0.0
+event,EMPTY,,3,0.0
+hrs_to_expiry,DAY_LABEL,1.00 of variance between days,2,0.0
+mins_to_flat,,,1,0.0
+phase_bucket,,,7,0.0
+gap_pts,,,3,0.0
+gap_filled,DAY_LABEL,0.91 of variance between days,2,0.0
+or15_pos,,,1,0.045
+or30_pos,WARMUP,missing on 0.10 of c20_9y's trades,1,0.102
+er30,WARMUP,missing on 0.18 of c20_9y's trades,6,0.182
+new_highs,NOT_LIVE,"live-vs-replay rank corr 1.00, same side of the median 0.69",2,0.0
+new_lows,NOT_LIVE,"live-vs-replay rank corr 1.00, same side of the median 0.82",2,0.0
+vwap_ext,,,5,0.0
+to_pdh,DAY_MOSTLY,0.86 between days,1,0.0
+to_pdl,DAY_LABEL,0.91 of variance between days,1,0.0
+to_pdc,DAY_MOSTLY,0.81 between days,1,0.0
+hi_age_min,,,1,0.0
+lo_age_min,,,1,0.0
+mv5,WEAK_LIVE,"rank corr 0.89, same side 0.87",1,0.0
+mv10,,,0,0.0
+mv30,,,3,0.0
+mv60,,,6,0.0
+mv120,,,2,0.0
+mv300,,,7,0.0
+accel15,,,0,0.0
+imp_rng,,,1,0.011
+imp_with,,,1,0.011
+imp_age_min,,,2,0.011
+imp_depth,,,3,0.011
+swing_ahead,,,1,0.0
+swing_behind,,,1,0.0
+rv1,NOT_LIVE,"live-vs-replay rank corr 0.87, same side of the median 0.85",4,0.0
+rv5,WEAK_LIVE,"rank corr 0.94, same side 0.88",7,0.0
+rv15_spot,WEAK_LIVE,"rank corr 0.96, same side 0.90",4,0.0
+wmove10,,,1,0.0
+wmove30,,,1,0.0
+wmove60,,,2,0.0
+wmove60_bank,,,1,0.0
+wmove60_it,,,1,0.0
+wmove60_energy,,,1,0.0
+wmove60_other,,,1,0.0
+basket_gap,WEAK_LIVE,"rank corr 0.88, same side 0.90",1,0.0
+bn60,,,3,0.0
+bn300,,,2,0.0
+nifty60,,,1,0.0
+skew_atm,NOT_LIVE,"live-vs-replay rank corr 0.62, same side of the median 0.83",2,0.0
+term_atm,DAY_LABEL,0.95 of variance between days,2,0.0
+premium,DAY_MOSTLY,0.85 between days,7,0.0
+spread_pct,NOT_LIVE,"live-vs-replay rank corr 0.77, same side of the median 0.87",5,0.0
+quote_age,MACHINE NOT_LIVE,"live-vs-replay rank corr 0.39, same side of the median 0.64",2,0.0
+delta,SIDE,,10,0.0
+gamma,DAY_MOSTLY,0.79 between days,4,0.0
+theta_min,DAY_MOSTLY,0.78 between days,1,0.0
+theta_pct,,,7,0.0
+theta_be15,DAY_MOSTLY,0.76 between days,5,0.0
+vix_chg5,,,1,0.0
+vix_chg30,,,1,0.0
+n_today,BOOK_DAY,,5,0.0
+ret_today,WEAK_LIVE BOOK_DAY,"rank corr 0.89, same side 0.89",1,0.0
+streak,WEAK_LIVE BOOK_DAY,"rank corr 0.84, same side 0.92",4,0.0
+fut_age,MACHINE NOT_LIVE,"live-vs-replay rank corr 0.47, same side of the median 0.68",1,0.0
+spot_age,MACHINE NOT_LIVE,"live-vs-replay rank corr 0.14, same side of the median 0.54",1,0.0
+gaps_today,MACHINE NOT_LIVE,"live-vs-replay rank corr 0.93, same side of the median 0.84",1,0.0
+or45_pos,DAY_MOSTLY WARMUP,0.76 between days; missing on 0.18 of c20_9y's trades,1,0.182
+reversals60,WEAK_LIVE WARMUP,"rank corr 0.86, same side 0.86; missing on 0.32 of c20_9y's trades",2,0.318
+chop30,WARMUP,missing on 0.18 of c20_9y's trades,5,0.182
+chop60,WARMUP,missing on 0.32 of c20_9y's trades,1,0.318
+range_now,,,5,0.0
+range_vs_norm,CAL_MISSING,missing on 19 and 21 Oct,4,0.205
+rv5_vs_norm,WEAK_LIVE CAL_MISSING,"rank corr 0.94, same side 0.90; missing on 19 and 21 Oct",3,0.205
+norm_days,MACHINE DAY_LABEL CAL_MISSING,1.00 of variance between days; missing on 19 and 21 Oct,2,0.205
+fut_vol60,,,0,0.0
+fut_vol_vs_norm,CAL_MISSING,missing on 19 and 21 Oct,1,0.205
+hw_vol60,,,0,0.0
+hw_vol_vs_norm,CAL_MISSING,missing on 19 and 21 Oct,0,0.205
+vwap_side_min,,,0,0.0
+pcr,,,1,0.0
+pcr_chg30,,,1,0.0
+atm_iv_med,DAY_LABEL,0.93 of variance between days,1,0.0
+skew_chg5,NOT_LIVE,"live-vs-replay rank corr 0.37, same side of the median 0.70",2,0.0
+term_chg5,,,2,0.0
+accel30,,,0,0.0
+fmv60,,,1,0.0
+fmv300,,,1,0.0
+basis,DAY_MOSTLY,0.81 between days,2,0.0
+basis_chg60,NOT_LIVE,"live-vs-replay rank corr 0.80, same side of the median 0.84",1,0.0
+basis_chg300,,,0,0.0
+atm_iv_chg1,,,2,0.0
+atm_iv_chg5,,,3,0.0
+fn60,,,2,0.0
+fn300,,,1,0.0
+vol_ratio_with,,,0,0.0
+prem_ratio_with,,,0,0.0
+kv,,,2,0.0
+kvt,,,2,0.0
+bp_sig,,,1,0.0
+jump_z,NOT_LIVE,"live-vs-replay rank corr 0.58, same side of the median 0.75",1,0.0
+cusum,WEAK_LIVE,"rank corr 0.85, same side 0.95",1,0.0
+kyle_lambda,,,1,0.0
+e_basis_dev,,,1,0.0
+e_iv_atm,DAY_LABEL,0.95 of variance between days,2,0.0
+e_iv_chg5,,,1,0.011
+e_rv15,WEAK_LIVE,"rank corr 0.96, same side 0.90",1,0.0
+e_iv_rv,,,5,0.0
+e_fut_imb5,WEAK_LIVE,"rank corr 0.84, same side 0.90",1,0.0
+e_fut_tot_imb,,,0,0.0
+e_pcr,,,0,0.0
+e_fut_ofi60,,,1,0.0
+e_syn_dev,,,0,0.0
+e_fut_micro,WEAK_LIVE,"rank corr 0.80, same side 0.91",0,0.0
+e_v_min30,WEAK_LIVE,"rank corr 0.94, same side 0.88",0,0.0
+fut_spread,,,0,0.0
+rest_with_rs,WEAK_LIVE,"rank corr 0.89, same side 0.95",1,0.0
+rest_opp_rs,WEAK_LIVE,"rank corr 0.85, same side 0.94",1,0.0
+round_dist,,,1,0.0
+rest_round_rs,,,0,0.0
+fut_opp_q,NOT_LIVE,same value live and replay on 0.86 of matched trades,1,0.0
+fut_opp_o,NOT_LIVE,same value live and replay on 0.89 of matched trades,1,0.0
+fut_pulled,,,1,0.0
+fut_imb_o,,,1,0.0
+fut_imb_q,WEAK_LIVE,"rank corr 0.88, same side 0.93",1,0.0
+fut_imb_t_chg30,WEAK_LIVE,"rank corr 0.89, same side 0.92",1,0.0
+fut_lead,,,1,0.0
+agg_with_rs,,,0,0.0
+agg_net,,,1,0.0
+fut_vol_surge,,,1,0.0
+fut_ttq60,,,0,0.0
+absorb60,,,1,0.0
+hw_book_imb,,,1,0.0
+hw_book_imb_t,,,0,0.0
+hw_book_chg30,,,0,0.0
+hw_vol_surge,,,1,0.0
+ep_type,WARMUP,missing on 0.10 of c20_9y's trades,5,0.102
+ep_first,NOT_LIVE WARMUP,same value live and replay on 0.89 of matched trades; missing on 0.10 of c20_9y's trades,1,0.102
+ep_n_cross,WARMUP,missing on 0.10 of c20_9y's trades,1,0.102
+ep_max_s,WARMUP,missing on 0.10 of c20_9y's trades,0,0.102
+ep_age_s,WARMUP,missing on 0.10 of c20_9y's trades,1,0.102
+ep_with,WARMUP,missing on 0.10 of c20_9y's trades,4,0.102
+lead_s,WARMUP,missing on 0.29 of c20_9y's trades,2,0.295
+sync_dir,HEALTH,,1,0.0
+dom_z,,,1,0.0
+sigma15,,,1,0.0
+bank_z,,,1,0.0
+oi_own_chg5,,,1,0.011
+oi_other_chg5,,,1,0.011
+oi_net_help5,,,1,0.011
+oi_own_chg15,,,1,0.011
+oi_other_chg15,,,1,0.011
+oi_net_help15,,,1,0.011
+oi_own_chg30,,,1,0.034
+oi_other_chg30,,,1,0.034
+oi_net_help30,,,1,0.034
+oi_own_chg_open,,,0,0.0
+gex_regime,,,2,0.0
+gex_balance,,,1,0.0
+gex_flip_ahead,,,1,0.0
+gex_wall_ahead,,,3,0.0
+gex_wall_behind,,,1,0.0
+max_pain_dist,,,1,0.0
+svi_res,NOT_LIVE,"live-vs-replay rank corr 0.44, same side of the median 0.67",2,0.0
+vega,DAY_LABEL,0.99 of variance between days,2,0.0
+vanna,SIDE,,1,0.0
+vomma,,,1,0.0
+charm_min,SIDE,,1,0.0
+color_min,,,1,0.0
+speed_g,SIDE,,1,0.0
+zomma,,,1,0.0
+po_up1,,,1,0.0
+po_up5,,,1,0.0
+po_up15,,,1,0.0
+po_dn15,,,1,0.0
+po_ever,,,1,0.0
+po_a,DAY_LABEL,0.94 of variance between days,1,0.0
+po_b,DAY_LABEL,0.94 of variance between days,1,0.0
+iv_vs_med,,,9,0.0
+opt_iv_chg1,NOT_LIVE,"live-vs-replay rank corr 0.64, same side of the median 0.81",1,0.0
+opt_iv_chg5,,,3,0.0
+prem_chg1_pct,,,1,0.0
+opt_vol1,,,0,0.0
+opt_vol_chg1,,,0,0.0
+prem_resp1,NOT_LIVE,"live-vs-replay rank corr 0.66, same side of the median 0.80",1,0.011
+hk_buy,NOT_LIVE FITTED,"live-vs-replay rank corr 0.84, same side of the median 0.84",0,0.0
+hk_sell,WEAK_LIVE FITTED,"rank corr 0.90, same side 0.89",0,0.0
+hk_ratio,WEAK_LIVE FITTED,"rank corr 0.91, same side 0.86",1,0.0
+opt_book_imb,,,1,0.0
+opt_opp_q,NOT_LIVE,same value live and replay on 0.78 of matched trades,0,0.0
+opt_opp_o,NOT_LIVE,same value live and replay on 0.78 of matched trades,0,0.0
+opt_imb_chg30,,,1,0.0
+opt_lead,,,1,0.0
+opt_run,WEAK_LIVE,"rank corr 0.88, same side 0.91",0,0.0
+sl_room_up_pct,WEAK_LIVE REPLAY_DEF,"rank corr 0.86, same side 0.94",2,0.023
+sl_room_dn_pct,WEAK_LIVE REPLAY_DEF,"rank corr 0.85, same side 0.91",2,0.0
+sl_n_res,NOT_LIVE REPLAY_DEF,"live-vs-replay rank corr 0.36, same side of the median 1.00",1,0.0
+sl_n_sup,NOT_LIVE REPLAY_DEF,"live-vs-replay rank corr 0.68, same side of the median 1.00",1,0.0
+sl_next_res,NOT_LIVE REPLAY_DEF,same value live and replay on 0.89 of matched trades,1,0.023
+hmm_state,NOT_LIVE FITTED,"live-vs-replay rank corr 0.62, same side of the median 0.78",6,0.0
+hmm_run_min,NOT_LIVE FITTED,"live-vs-replay rank corr 0.29, same side of the median 0.73",0,0.0
+hmm_left_min,NOT_LIVE FITTED,"live-vs-replay rank corr 0.43, same side of the median 0.72",0,0.0
+hmm_p,NOT_LIVE FITTED,"live-vs-replay rank corr 0.17, same side of the median 0.54",1,0.0
+hmm_drift,NOT_LIVE FITTED,"live-vs-replay rank corr 0.73, same side of the median 0.85",1,0.0
+regime,NOT_LIVE,same value live and replay on 0.75 of matched trades,7,0.0
+regime_ext_pct,,,1,0.0
+regime_broke,,,1,0.0
+regime_with,,,9,0.0
+vwap_side_with,,,6,0.0
+adv_iv_late,,,0,0.0
+adv_room,,,0,0.0
+adv_coherence,WEAK_LIVE,same value on 0.93,0,0.0
+adv_force,,,0,0.0
+adv_episode,,,0,0.0
+adv_book,NOT_LIVE ENSEMBLE,same value live and replay on 0.85 of matched trades,0,0.0
+adv_premium,,,0,0.0
+adv_quiet,EMPTY,,0,0.0
+adv_bank,WEAK_LIVE,same value on 0.94,0,0.0
+adv_event,EMPTY,,0,0.0
+adv_gamma_leg,,,0,0.0
+adv_gex_room,,,0,0.0
+adv_regime,WEAK_LIVE,same value on 0.94,1,0.0
+adv_vetoes,WEAK_LIVE,"rank corr 0.86, same side 0.94",3,0.0
+force_verdict,,,0,0.0
+force_rho,WEAK_LIVE WARMUP,"rank corr 0.89, same side 0.96; missing on 0.66 of c20_9y's trades",0,0.659
+force_pi,NOT_LIVE WARMUP,"live-vs-replay rank corr 0.76, same side of the median 0.97; missing on 0.66 of c20_9y's trades",0,0.659
+force_with,WARMUP,missing on 0.66 of c20_9y's trades,2,0.659
+force_level_dist,WARMUP,missing on 0.66 of c20_9y's trades,0,0.659
+trig_str,EMPTY,,0,1.0
+trig_unit,EMPTY,,0,1.0
+trigger,,,0,0.0
+agree_same,ENSEMBLE,,3,0.0
+agree_other,NOT_LIVE ENSEMBLE,"live-vs-replay rank corr 0.36, same side of the median 0.99",1,0.0
+reconnects,HEALTH DAY_LABEL,0.91 of variance between days,1,0.0
+feed_state,MACHINE DAY_LABEL,1.00 of variance between days,1,0.0
+chain_age,MACHINE,,1,0.0
+depth_age_fut,MACHINE NOT_LIVE,"live-vs-replay rank corr 0.17, same side of the median 0.58",0,0.0
+n_hero_stale,MACHINE EMPTY,,0,0.0
+n_hero_wide,MACHINE,,0,0.0
+gap_s_today,MACHINE,,1,0.0
+pd_range,DAY_LABEL,1.00 of variance between days,1,0.0
+range_vs_pd,,,1,0.0
+inside_pd,,,1,0.0
+pd_close_pos,,,0,0.0
+pivot_dist,,,1,0.0
+piv_next_ahead,WARMUP,missing on 0.08 of c20_9y's trades,1,0.08
+strike50_ahead,,,1,0.0
+strike_pin,,,1,0.0
+bar5_body,,,0,0.0
+bar5_body_share,,,0,0.0
+bar5_wick_ahead,,,0,0.0
+bar1_body,,,0,0.0
+bar1_range_vs15,WARMUP,missing on 0.07 of c20_9y's trades,0,0.068
+run1_with,,,0,0.0
+with_share30,WEAK_LIVE WARMUP,"rank corr 0.91, same side 0.87; missing on 0.18 of c20_9y's trades",1,0.182
+hh_hl5,WARMUP,missing on 0.11 of c20_9y's trades,1,0.114
+pos5,,,0,0.0
+pos15,WARMUP,missing on 0.06 of c20_9y's trades,0,0.057
+pos60,WARMUP,missing on 0.25 of c20_9y's trades,0,0.25
+rsi14_1m,WARMUP,missing on 0.07 of c20_9y's trades,1,0.068
+rsi14_5m,WARMUP,missing on 0.31 of c20_9y's trades,0,0.307
+z20,WARMUP,missing on 0.11 of c20_9y's trades,1,0.114
+ma5_dist,,,0,0.011
+ma20_dist,WARMUP,missing on 0.11 of c20_9y's trades,0,0.114
+ma60_dist,WARMUP,missing on 0.31 of c20_9y's trades,0,0.307
+ma_stack,WARMUP,missing on 0.31 of c20_9y's trades,3,0.307
+ma20_slope,WARMUP,missing on 0.15 of c20_9y's trades,1,0.148
+range5,,,2,0.0
+range15,WARMUP,missing on 0.06 of c20_9y's trades,3,0.057
+range60,WARMUP,missing on 0.25 of c20_9y's trades,3,0.25
+squeeze,WARMUP,missing on 0.25 of c20_9y's trades,2,0.25
+atr1_15,WARMUP,missing on 0.07 of c20_9y's trades,3,0.068
+rv_ratio,NOT_LIVE,"live-vs-replay rank corr 0.79, same side of the median 0.81",6,0.0
+day_move,,,2,0.0
+day_move_share,,,1,0.0
+open_side_min,,,1,0.0
+ac1_30,WARMUP,missing on 0.18 of c20_9y's trades,0,0.182
+vr5_60,WARMUP,missing on 0.32 of c20_9y's trades,0,0.318
+max_adv1_15,WARMUP,missing on 0.07 of c20_9y's trades,0,0.068
+adv_bars15,WARMUP,missing on 0.07 of c20_9y's trades,0,0.068
+bn_minus_nifty60,,,1,0.0
+bn_minus_nifty300,,,1,0.0
+bn_corr30,WEAK_LIVE WARMUP,"rank corr 0.88, same side 0.88; missing on 0.19 of c20_9y's trades",1,0.193
+vix_day_pos,DAY_MOSTLY,0.76 between days,1,0.0
+vix_spot_same5,WARMUP,missing on 0.09 of c20_9y's trades,1,0.091
+breadth60_dir,,,1,0.0
+breadth900_dir,,,1,0.0
+breadth_net,,,1,0.0
+breadth_chg5,,,1,0.0
+hw_disp300,,,1,0.0
+hw_top3_share,,,1,0.0
+hw_n_with,,,1,0.0
+hw_at_ext30,,,1,0.0
+lead1_move60,,,1,0.0
+lead1_move300,,,1,0.0
+lead3_agree,,,1,0.0
+moneyness_pts,,,1,0.0
+moneyness_pct,,,1,0.0
+intrinsic,,,1,0.0
+extrinsic,DAY_LABEL,0.97 of variance between days,1,0.0
+extrinsic_pct,DAY_MOSTLY,0.81 between days,5,0.0
+gearing,DAY_MOSTLY,0.76 between days,5,0.0
+gamma_theta,DAY_LABEL,0.97 of variance between days,3,0.0
+gamma_1pct,DAY_MOSTLY,0.78 between days,1,0.0
+spread_be_pts,WEAK_LIVE,"rank corr 0.87, same side 0.94",1,0.0
+strad_now,DAY_LABEL,0.97 of variance between days,2,0.0
+strad_vs_open_pct,,,6,0.0
+range_vs_strad,DAY_MOSTLY,0.86 between days,8,0.0
+day_move_vs_strad,,,2,0.0
+prem_chg5_pct,,,6,0.0
+prem_chg15_pct,,,1,0.034
+prem_rv5,,,1,0.0
+opp_prem_chg1_pct,,,0,0.0
+opp_prem_chg5_pct,,,1,0.0
+opp_iv_chg1,NOT_LIVE,"live-vs-replay rank corr 0.79, same side of the median 0.85",1,0.0
+pair_chg1,,,0,0.0
+atm_iv_day_pos,WEAK_LIVE DAY_MOSTLY,"rank corr 0.91, same side 0.89; 0.81 between days",2,0.0
+iv_spot_corr15,WARMUP,missing on 0.07 of c20_9y's trades,2,0.068
+opt_iv_vs_atm,WEAK_LIVE,"rank corr 0.81, same side 0.87",1,0.0
+opt_ask_rs,NOT_LIVE,"live-vs-replay rank corr 0.72, same side of the median 0.87",0,0.0
+opt_ask5_rs,WEAK_LIVE,"rank corr 0.83, same side 0.90",0,0.023
+opt_bid5_rs,WEAK_LIVE,"rank corr 0.85, same side 0.91",0,0.023
+opt_depth_ratio,NOT_LIVE,"live-vs-replay rank corr 0.72, same side of the median 0.85",1,0.023
+own_oi,,,0,0.0
+own_vol_oi,,,0,0.0
+own_oi_share,,,1,0.0
+own_vs_opp_oi,,,1,0.0
+rr100,,,2,0.0
+fly100,WEAK_LIVE,"rank corr 0.82, same side 0.89",2,0.0
+fut_oi_chg5,,,1,0.011
+fut_oi_chg30,,,1,0.034
+fut_buildup,,,2,0.011
+fut_buildup_with,,,4,0.011
+fut_vol_accel,,,1,0.0
+hw_vol_accel,,,0,0.0
+band_vol_accel,WARMUP,missing on 0.06 of c20_9y's trades,0,0.057
+fut_vol300,,,0,0.0
+with_vol_share60,WEAK_LIVE,"rank corr 0.82, same side 0.86",1,0.0
+with_vol_share300,WEAK_LIVE,"rank corr 0.89, same side 0.88",1,0.0
+vwap_z,,,1,0.0
+vwap_cross_n,,,1,0.0
+vwap_stretch_share,,,0,0.0
+cp_vol_tilt60,WARMUP,missing on 0.09 of c20_9y's trades,1,0.091
+cp_vol_tilt_chg,WARMUP,missing on 0.15 of c20_9y's trades,1,0.148
+held_same,ENSEMBLE,,3,0.0
+held_other,ENSEMBLE,,1,0.0
+held_same_winning,WEAK_LIVE ENSEMBLE WARMUP,"rank corr 0.88, same side 0.90; missing on 0.14 of c20_9y's trades",0,0.136
+fam_n,ENSEMBLE,,0,0.0
+fam_busy,ENSEMBLE,,1,0.0
+fam_free,ENSEMBLE,,1,0.0
+all_n_today,ENSEMBLE,,1,0.0
+all_win_today,NOT_LIVE ENSEMBLE,"live-vs-replay rank corr 0.87, same side of the median 0.78",1,0.034
+all_last_same_s,WEAK_LIVE ENSEMBLE,"rank corr 0.85, same side 0.90",1,0.034
+all_last_same_won,NOT_LIVE ENSEMBLE,same value live and replay on 0.88 of matched trades,2,0.034
+all_last5_same_win,WEAK_LIVE ENSEMBLE,"rank corr 0.83, same side 0.89",2,0.045
+fires5_same,NOT_LIVE ENSEMBLE,"live-vs-replay rank corr 0.58, same side of the median 0.75",3,0.0
+fires5_other,NOT_LIVE ENSEMBLE,"live-vs-replay rank corr 0.59, same side of the median 0.77",1,0.0
+fires30_same,NOT_LIVE ENSEMBLE,"live-vs-replay rank corr 0.41, same side of the median 0.56",2,0.0
+fires30_other,NOT_LIVE ENSEMBLE,"live-vs-replay rank corr 0.42, same side of the median 0.55",2,0.0
+flip_n15,NOT_LIVE ENSEMBLE,"live-vs-replay rank corr 0.50, same side of the median 0.74",1,0.0
+last_fire_other_s,NOT_LIVE ENSEMBLE,"live-vs-replay rank corr 0.60, same side of the median 0.81",1,0.011
+n_same_side_today,BOOK_DAY,,1,0.0
+n_losses_today,BOOK_DAY,,2,0.0
+dd_today,WEAK_LIVE BOOK_DAY,"rank corr 0.91, same side 0.88",2,0.0
+eng_step_gap_s,HEALTH,,0,0.0
+eng_feed_age_s,HEALTH,,0,0.0
+eng_p50_ms,HEALTH,,0,0.0
+eng_p95_ms,HEALTH,,0,0.0
+eng_max_ms,HEALTH,,0,0.0
+eng_over300_n,HEALTH,,0,0.0
+save_lag_n,HEALTH,,0,0.0
+save_pending_s,HEALTH,,0,0.0
+save_last_ms,HEALTH,,0,0.0
+save_ok_age_s,HEALTH,,0,0.0
+save_errors_n,HEALTH EMPTY,,0,0.0
+save_fails_row_n,HEALTH EMPTY,,0,0.0
+sync_spot_age_s,HEALTH,,0,0.0
+sync_fut_age_s,HEALTH,,0,0.0
+sync_opt_age_s,HEALTH,,0,0.0
+sync_opp_age_s,HEALTH,,0,0.0
+sync_oldest_s,HEALTH,,0,0.0
+sync_newest_s,HEALTH,,0,0.0
+sync_spread_s,HEALTH,,0,0.0
+sync_n,HEALTH EMPTY,,0,0.0
+hw_fresh_w,MACHINE NOT_LIVE,"live-vs-replay rank corr 0.79, same side of the median 1.00",0,0.0
+hwf_fresh_w,MACHINE,,0,0.0
+hw_stale_top5_n,MACHINE NOT_LIVE,"live-vs-replay rank corr 0.78, same side of the median 0.99",0,0.0
+hw_stale_max_s,MACHINE NOT_LIVE,"live-vs-replay rank corr 0.75, same side of the median 0.83",0,0.0
+hw_cover60_w,MACHINE NOT_LIVE WARMUP,"live-vs-replay rank corr 0.71, same side of the median 1.00; missing on 0.07 of c20_9y's trades",0,0.068
+hw_cover300_w,MACHINE NOT_LIVE WARMUP,"live-vs-replay rank corr 0.68, same side of the median 1.00; missing on 0.23 of c20_9y's trades",0,0.227
+grp_cover_min300_w,MACHINE NOT_LIVE WARMUP,"live-vs-replay rank corr 0.68, same side of the median 1.00; missing on 0.23 of c20_9y's trades",0,0.227
+sign_out_share60,MACHINE WEAK_LIVE,"rank corr 0.90, same side 0.89",0,0.0
+sign_tick_share60,MACHINE WEAK_LIVE,"rank corr 0.84, same side 0.85",0,0.0
+sign_none_share60,MACHINE NOT_LIVE,"live-vs-replay rank corr 0.66, same side of the median 0.76",0,0.0
+sign_out_share300,MACHINE WEAK_LIVE,"rank corr 0.93, same side 0.87",0,0.0
+sign_none_share300,MACHINE NOT_LIVE,"live-vs-replay rank corr 0.71, same side of the median 0.76",0,0.0
+resp_beta10,MACHINE,,1,0.0
+resp_beta60,MACHINE WEAK_LIVE,"rank corr 0.95, same side 0.89",1,0.0
+resp_h_ratio,MACHINE,,1,0.0
+resp_resid_sd60_pts,MACHINE,,1,0.0
+resp_fit60_n,MACHINE,,0,0.0
+resp_clean_s,MACHINE,,0,0.0
+resp_ready,MACHINE,,0,0.0
+n02_cond,MACHINE NOT_LIVE WARMUP,"live-vs-replay rank corr 0.73, same side of the median 0.71; missing on 0.10 of c20_9y's trades",0,0.102
+n02_se_fast,MACHINE WARMUP,missing on 0.10 of c20_9y's trades,0,0.102
+n02_se_slow,MACHINE WARMUP,missing on 0.10 of c20_9y's trades,0,0.102
+n02_sum_sd,MACHINE,,0,0.0
+n02_ready,MACHINE,,0,0.0
+req_first,MACHINE EMPTY,,1,0.0
+req_retry_n,MACHINE EMPTY,,1,0.0
+req_cluster_s,MACHINE EMPTY,,0,0.0
+req_lapsed_n,MACHINE EMPTY,,0,0.0
+sig_age_s,MACHINE NOT_LIVE EMPTY,"live-vs-replay rank corr 0.45, same side of the median 0.97",0,1.0
+opt_path_s,MACHINE NOT_LIVE,"live-vs-replay rank corr 0.22, same side of the median 0.05",0,0.0
+opt_path_gap_n300,MACHINE,,0,0.0
+opt_path_gap_max_s,MACHINE,,0,0.0
+atm_switch_s,,,0,0.0
+atm_switch_n15,,,0,0.0
+opt_is_atm,,,0,0.0
+trig_print_age_s,MACHINE NOT_LIVE,"live-vs-replay rank corr 0.39, same side of the median 0.65",0,0.0
+trig_ltp_vs_mid_pts,MACHINE NOT_LIVE,"live-vs-replay rank corr 0.67, same side of the median 0.83",0,0.0
+trig_quote_ok,MACHINE,,0,0.0
+lin_schema,HEALTH EMPTY,,0,0.0
+lin_rule_hash,HEALTH,,0,0.0
+lin_art_cutoff,HEALTH EMPTY,,0,0.0
+lin_in_support,HEALTH EMPTY,,0,1.0
+lin_eff_n,HEALTH EMPTY,,0,1.0
+v5_missing,HEALTH,,1,0.0
+last_exit_s,BOOK_DAY WARMUP,missing on 0.15 of c20_9y's trades,1,0.148
+last_won,WEAK_LIVE BOOK_DAY WARMUP,same value on 0.92; missing on 0.15 of c20_9y's trades,1,0.148
+last_reason,NOT_LIVE BOOK_DAY WARMUP,same value live and replay on 0.83 of matched trades; missing on 0.15 of c20_9y's trades,1,0.148
+last_same_side,WEAK_LIVE BOOK_DAY WARMUP,same value on 0.94; missing on 0.15 of c20_9y's trades,1,0.148
+prem_pos15,,,1,0.034
+prem_off_hi15_pct,,,1,0.034
+last_ret_pct,WEAK_LIVE BOOK_DAY WARMUP,"rank corr 0.87, same side 0.91; missing on 0.15 of c20_9y's trades",1,0.148
+last_peak_pts,BOOK_DAY WARMUP,missing on 0.15 of c20_9y's trades,0,0.148
+last_hold_s,BOOK_DAY WARMUP,missing on 0.15 of c20_9y's trades,0,0.148
+same_key_as_last,BOOK_DAY WARMUP,missing on 0.15 of c20_9y's trades,0,0.148
+prem_vs_last_exit_pct,BOOK_DAY WARMUP,missing on 0.82 of c20_9y's trades,0,0.818
+prem_vs_last_entry_pct,BOOK_DAY WARMUP,missing on 0.82 of c20_9y's trades,0,0.818
+best_today,BOOK_DAY WARMUP,missing on 0.15 of c20_9y's trades,0,0.148
+worst_today,BOOK_DAY WARMUP,missing on 0.15 of c20_9y's trades,0,0.148
+ret_last3,WEAK_LIVE BOOK_DAY WARMUP,"rank corr 0.88, same side 0.89; missing on 0.15 of c20_9y's trades",0,0.148
+win_share_today,WEAK_LIVE BOOK_DAY WARMUP,"rank corr 0.87, same side 0.89; missing on 0.15 of c20_9y's trades",0,0.148
+since_last_loss_s,BOOK_DAY WARMUP,missing on 0.28 of c20_9y's trades,1,0.284

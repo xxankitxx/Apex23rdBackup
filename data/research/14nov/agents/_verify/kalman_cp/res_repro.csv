@@ -1,0 +1,7 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+F1_cusum_flip_rerun,found,normal,90,73,0.81,43.8,4.23,320.3,3.56,1.54,16,22,-49.6,110.2,182,-361.8,31.3,231,-114.3,33.3,247.5
+F1_cusum_flip_rerun,found,expiry,23,20,0.87,25.0,6.96,116.3,5.06,0.91,4,8,-29.2,95.0,181,-251.1,23.8,189,-249.5,23.3,1.6
+F1_cusum_flip_rerun,judged,normal,90,126,1.4,39.7,1.41,202.0,2.24,0.98,26,34,-37.4,108.1,246,375.8,36.2,331,440.1,37.2,64.3
+F1_cusum_flip_rerun,judged,expiry,6,5,0.83,0.0,-8.72,-43.0,-7.17,-2.18,0,4,-18.5,0.0,0,0.0,,5,-43.0,0.0,-43.0
+F1_cusum_flip_rerun,window,normal,14,37,2.64,40.5,-1.06,-46.6,-3.33,-0.7,5,8,-29.2,40.1,55,272.2,40.0,76,352.0,46.1,79.8
+F1_cusum_flip_rerun,window,expiry,4,18,4.5,38.9,0.54,-10.6,-2.66,-0.34,2,2,-24.6,11.9,85,95.7,38.8,85,155.0,37.6,59.3

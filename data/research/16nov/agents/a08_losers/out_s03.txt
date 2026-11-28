@@ -1,0 +1,728 @@
+
+=================== st15_c20_9y against c20_9y ===================
+c20_9y: 88 trades, sum +677.4 %, winners 47, losers 41   |   st15_c20_9y: 89 trades, sum +724.2 %, winners 51, losers 38
+set                    all  expiry  normal
+matched                 88      56      32
+changed                  8       0       8
+base_losers_changed      7       0       7
+on_losers             50.3     0.0    50.3
+losers_better/worse    7/0     0/0     7/0
+base_winners_changed     1       0       1
+on_winners            -6.7     0.0    -6.7
+winners_better/worse   0/1     0/0     0/1
+matched_net           43.6     0.0    43.6
+twin_only_n              1       0       1
+twin_only_sum          3.2     0.0     3.2
+twin_only_w/l          1/0     0/0     1/0
+base_only_n              0       0       0
+base_only_sum          0.0     0.0     0.0
+base_only_w/l          0/0     0/0     0/0
+book_total_diff       46.8     0.0    46.8
+  matched trades whose result changed:
+       day  time_in rr  entry  b_ret  t_ret  diff  b_reason t_reason  b_hold  t_hold  b_peak
+2026-10-21 13:16:29 PE  212.1   -1.9   -1.5   0.4 FWD_TRAIL    STALL  2504.0   901.0    11.8
+2026-10-29 11:15:48 PE  179.0  -11.8   -3.4   8.3 FWD_TRAIL    STALL  3197.0   901.0     1.6
+2026-10-29 12:59:58 PE  176.2  -12.2   -4.1   8.2 FWD_TRAIL    STALL  2048.0  1106.0     0.9
+2026-11-11 14:17:26 CE  263.2   -3.4    1.5   4.9 FWD_TRAIL    STALL  1678.0   901.0     6.6
+2026-11-12 11:49:21 PE  224.2   10.4    3.7  -6.7 FWD_TRAIL    STALL  1985.0   901.0    23.2
+2026-11-12 12:53:26 CE  211.6   -2.9    3.1   6.0 FWD_TRAIL    STALL  1390.0   901.0     8.7
+2026-11-13 12:36:27 PE  184.8   -7.7    3.4  11.1 FWD_TRAIL    STALL  2555.0   929.0     8.2
+2026-11-16 10:03:41 CE  111.5  -14.9   -3.6  11.3        SL    STALL  1211.0   901.0     4.6
+  trades only the twin took:
+       day  time_in rr  entry  ret_pct reason  hold_s  peak_pct
+2026-10-21 13:57:30 PE  188.0      3.2  STALL   901.0       6.3
+  sum of trade % by day (twin - base): 10-19 +0  10-21 +4  10-26 +0  10-27 +0  10-29 +17  11-03 +0  11-04 +0  11-06 +0  11-09 +0  11-11 +5  11-12 -1  11-13 +11  11-16 +11 | days better 5, worse 1
+
+=================== tp_c20_9y against c20_9y ===================
+c20_9y: 88 trades, sum +677.4 %, winners 47, losers 41   |   tp_c20_9y: 88 trades, sum +735.4 %, winners 47, losers 41
+set                    all  expiry  normal
+matched                 88      56      32
+changed                  6       6       0
+base_losers_changed      0       0       0
+on_losers              0.0     0.0     0.0
+losers_better/worse    0/0     0/0     0/0
+base_winners_changed     6       6       0
+on_winners            58.1    58.1     0.0
+winners_better/worse   5/1     5/1     0/0
+matched_net           58.1    58.1     0.0
+twin_only_n              0       0       0
+twin_only_sum          0.0     0.0     0.0
+twin_only_w/l          0/0     0/0     0/0
+base_only_n              0       0       0
+base_only_sum          0.0     0.0     0.0
+base_only_w/l          0/0     0/0     0/0
+book_total_diff       58.1    58.1     0.0
+  matched trades whose result changed:
+       day  time_in rr  entry  b_ret  t_ret  diff   b_reason t_reason  b_hold  t_hold  b_peak
+2026-10-19 09:25:34 PE  107.8   48.8   69.7  20.8 PREM_TRAIL       TP    61.0    56.0    71.4
+2026-10-27 12:31:47 CE   92.5   42.6   62.3  19.6   GIVEBACK       TP   836.0   686.0    64.5
+2026-10-27 13:08:53 PE   55.0   44.0   59.1  15.0   GIVEBACK       TP   883.0   838.0    67.3
+2026-10-27 14:36:18 CE   40.6   79.7   58.6 -21.1 PREM_TRAIL       TP   261.0   214.0   109.4
+2026-11-09 11:33:14 CE  112.0   61.1   63.7   2.6 PREM_TRAIL       TP   311.0   234.0    87.2
+2026-11-09 13:11:29 PE  104.0   41.4   62.5  21.1   GIVEBACK       TP   455.0   408.0    62.5
+  sum of trade % by day (twin - base): 10-19 +21  10-21 +0  10-26 +0  10-27 +14  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +24  11-11 +0  11-12 +0  11-13 +0  11-16 +0 | days better 3, worse 0
+
+=================== pgb_c20_9y against c20_9y ===================
+c20_9y: 88 trades, sum +677.4 %, winners 47, losers 41   |   pgb_c20_9y: 88 trades, sum +683.5 %, winners 47, losers 41
+set                   all  expiry  normal
+matched                88      56      32
+changed                 4       0       4
+base_losers_changed     0       0       0
+on_losers             0.0     0.0     0.0
+losers_better/worse   0/0     0/0     0/0
+base_winners_changed    4       0       4
+on_winners            6.2     0.0     6.2
+winners_better/worse  4/0     0/0     4/0
+matched_net           6.2     0.0     6.2
+twin_only_n             0       0       0
+twin_only_sum         0.0     0.0     0.0
+twin_only_w/l         0/0     0/0     0/0
+base_only_n             0       0       0
+base_only_sum         0.0     0.0     0.0
+base_only_w/l         0/0     0/0     0/0
+book_total_diff       6.2     0.0     6.2
+  matched trades whose result changed:
+       day  time_in rr  entry  b_ret  t_ret  diff  b_reason t_reason  b_hold  t_hold  b_peak
+2026-11-06 10:27:11 CE  203.8    9.5   10.6   1.0 FWD_TRAIL      PGB   506.0   375.0    22.3
+2026-11-06 10:46:29 PE  193.2    5.5    5.7   0.2 FWD_TRAIL      PGB  1000.0   992.0    19.2
+2026-11-11 12:18:45 PE  274.0    8.4   10.1   1.8 FWD_TRAIL      PGB  1867.0  1860.0    18.6
+2026-11-13 09:41:19 CE  176.0    5.1    8.2   3.2 FWD_TRAIL      PGB  1378.0  1365.0    20.5
+  sum of trade % by day (twin - base): 10-19 +0  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +1  11-09 +0  11-11 +2  11-12 +0  11-13 +3  11-16 +0 | days better 3, worse 0
+
+=================== pm_c20_9y against c20_9y ===================
+c20_9y: 88 trades, sum +677.4 %, winners 47, losers 41   |   pm_c20_9y: 81 trades, sum +616.1 %, winners 44, losers 37
+set                    all  expiry  normal
+matched                 81      49      32
+changed                  0       0       0
+base_losers_changed      0       0       0
+on_losers              0.0     0.0     0.0
+losers_better/worse    0/0     0/0     0/0
+base_winners_changed     0       0       0
+on_winners             0.0     0.0     0.0
+winners_better/worse   0/0     0/0     0/0
+matched_net            0.0     0.0     0.0
+twin_only_n              0       0       0
+twin_only_sum          0.0     0.0     0.0
+twin_only_w/l          0/0     0/0     0/0
+base_only_n              7       7       0
+base_only_sum         61.3    61.3     0.0
+base_only_w/l          3/4     3/4     0/0
+book_total_diff      -61.3   -61.3     0.0
+  trades only the base took:
+       day  time_in rr  entry  ret_pct     reason  hold_s  peak_pct
+2026-10-19 13:44:35 PE   70.0    -14.0         SL   300.0       8.3
+2026-10-27 13:57:45 PE   77.3      8.2       TIME   900.0      38.3
+2026-10-27 14:15:03 PE   69.0     -0.4    BE_LOCK   211.0      18.6
+2026-10-27 14:36:18 CE   40.6     79.7 PREM_TRAIL   261.0     109.4
+2026-11-09 13:31:53 CE   77.2     -0.8    BE_LOCK   342.0      26.1
+2026-11-09 13:46:30 CE   63.8      3.0  FWD_TRAIL   636.0      39.6
+2026-11-09 14:02:29 PE   88.2    -14.3         SL    65.0       2.5
+  sum of trade % by day (twin - base): 10-19 +14  10-21 +0  10-26 +0  10-27 -87  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +12  11-11 +0  11-12 +0  11-13 +0  11-16 +0 | days better 2, worse 1
+
+=================== fx_c20_9y against c20_9y ===================
+c20_9y: 88 trades, sum +677.4 %, winners 47, losers 41   |   fx_c20_9y: 142 trades, sum +455.6 %, winners 93, losers 49
+set                     all  expiry  normal
+matched                  84      52      32
+changed                  44      30      14
+base_losers_changed      12       7       5
+on_losers             126.2    78.2    48.0
+losers_better/worse    12/0     7/0     5/0
+base_winners_changed     32      23       9
+on_winners           -389.1  -274.7  -114.4
+winners_better/worse  13/19   10/13     3/6
+matched_net          -262.9  -196.5   -66.5
+twin_only_n              58      53       5
+twin_only_sum          12.1    32.7   -20.6
+twin_only_w/l         36/22   34/19     2/3
+base_only_n               4       4       0
+base_only_sum         -29.1   -29.1     0.0
+base_only_w/l           1/3     1/3     0/0
+book_total_diff      -221.7  -134.6   -87.1
+  matched trades whose result changed:
+       day  time_in rr  entry  b_ret  t_ret  diff                   b_reason                                                        t_reason  b_hold  t_hold  b_peak
+2026-10-27 09:28:07 CE  128.6    2.6   15.7  13.1                  FWD_TRAIL FORECAST EXIT (edge -0.111 below -0.056 after a gain of 18.5 %)   265.0   130.0    19.4
+2026-10-27 09:40:34 CE  114.8   -9.7    9.9  19.6                  FWD_TRAIL FORECAST EXIT (edge -0.129 below -0.056 after a gain of 12.2 %)   335.0   201.0    12.2
+2026-10-27 10:17:04 PE  123.6   26.3    4.5 -21.8                  FWD_TRAIL  FORECAST EXIT (edge -0.193 below -0.056 after a gain of 5.1 %)   289.0    11.0    51.8
+2026-10-27 10:34:07 CE   94.6   13.3    5.9  -7.4                       TIME FORECAST EXIT (edge -0.060 below -0.056 after a gain of 15.7 %)   900.0   273.0    18.9
+2026-10-27 11:29:35 CE   88.5    1.6    4.9   3.3                       TIME  FORECAST EXIT (edge -0.086 below -0.056 after a gain of 6.2 %)   900.0   102.0    11.5
+2026-10-27 12:31:47 CE   92.5   42.6    4.5 -38.1                   GIVEBACK  FORECAST EXIT (edge -0.071 below -0.056 after a gain of 5.3 %)   836.0   185.0    64.5
+2026-10-27 12:52:25 PE   78.7   33.1   10.3 -22.8                       TIME  FORECAST EXIT (edge -0.145 below -0.056 after a gain of 5.5 %)   900.0    35.0    49.6
+2026-10-27 13:08:53 PE   55.0   44.0    3.0 -41.0                   GIVEBACK  FORECAST EXIT (edge -0.108 below -0.056 after a gain of 9.9 %)   883.0    19.0    67.3
+2026-10-27 13:57:45 PE   77.3    8.2   18.1  10.0                       TIME FORECAST EXIT (edge -0.151 below -0.056 after a gain of 38.2 %)   900.0   551.0    38.3
+2026-10-27 14:15:03 PE   69.0   -0.4    7.4   7.8                    BE_LOCK  FORECAST EXIT (edge -0.117 below -0.056 after a gain of 8.4 %)   211.0    11.0    18.6
+2026-10-27 14:36:18 CE   40.6   79.7    6.9 -72.8                 PREM_TRAIL  FORECAST EXIT (edge -0.162 below -0.056 after a gain of 6.2 %)   261.0    18.0   109.4
+2026-10-29 09:43:44 CE  174.6   45.4    0.5 -44.8                  FWD_TRAIL  FORECAST EXIT (edge -0.065 below -0.050 after a gain of 6.0 %)  4087.0   232.0    61.7
+2026-10-29 14:12:39 CE  174.6   13.8   20.3   6.6                  RAMP_LOCK FORECAST EXIT (edge -0.056 below -0.050 after a gain of 28.3 %)   945.0   899.0    28.2
+2026-11-03 09:26:00 CE   94.4    0.6    6.8   6.2                    BE_LOCK  FORECAST EXIT (edge -0.078 below -0.051 after a gain of 7.7 %)   320.0    27.0    15.6
+2026-11-03 10:14:32 CE  105.8   10.4    4.4  -6.0                       TIME  FORECAST EXIT (edge -0.053 below -0.051 after a gain of 8.9 %)   900.0    64.0    14.6
+2026-11-03 11:04:32 PE   93.7    0.4    6.8   6.4                    BE_LOCK  FORECAST EXIT (edge -0.157 below -0.051 after a gain of 5.3 %)   129.0    18.0    17.8
+2026-11-03 12:10:34 PE   81.0   -0.6    8.5   9.0                    BE_LOCK  FORECAST EXIT (edge -0.184 below -0.051 after a gain of 7.1 %)   128.0     8.0    19.0
+2026-11-03 12:49:49 CE   90.4    6.4    5.8  -0.6                       TIME  FORECAST EXIT (edge -0.091 below -0.051 after a gain of 6.1 %)   900.0   367.0    19.2
+2026-11-03 13:16:51 CE   84.2    5.7    8.7   3.0                       TIME FORECAST EXIT (edge -0.058 below -0.051 after a gain of 12.0 %)   900.0   138.0    13.2
+2026-11-04 10:34:58 PE  224.1   -2.7    5.4   8.1                  FWD_TRAIL  FORECAST EXIT (edge -0.082 below -0.052 after a gain of 6.9 %)   699.0   120.0    10.4
+2026-11-04 12:04:24 PE  203.5    0.9    7.5   6.6                  FWD_TRAIL  FORECAST EXIT (edge -0.077 below -0.052 after a gain of 8.4 %)  1118.0   549.0    15.5
+2026-11-06 10:27:11 CE  203.8    9.5    6.7  -2.8                  FWD_TRAIL  FORECAST EXIT (edge -0.057 below -0.055 after a gain of 5.5 %)   506.0    66.0    22.3
+2026-11-06 10:46:29 PE  193.2    5.5    5.7   0.2                  FWD_TRAIL  FORECAST EXIT (edge -0.248 below -0.055 after a gain of 5.0 %)  1000.0   398.0    19.2
+2026-11-06 14:09:29 CE  190.6   71.6    5.9 -65.7 TIME (council forced flat)  FORECAST EXIT (edge -0.129 below -0.055 after a gain of 5.7 %)  4231.0   156.0    76.2
+2026-11-09 09:35:30 PE  142.0    7.0    7.7   0.8                  FWD_TRAIL  FORECAST EXIT (edge -0.119 below -0.056 after a gain of 6.0 %)   411.0   294.0    23.5
+2026-11-09 09:45:30 CE  152.6   -8.9   11.4  20.3                  FWD_TRAIL  FORECAST EXIT (edge -0.160 below -0.056 after a gain of 6.0 %)    98.0    41.0    11.4
+2026-11-09 09:55:08 PE  137.4   -5.2    6.9  12.2                  FWD_TRAIL  FORECAST EXIT (edge -0.134 below -0.056 after a gain of 6.6 %)   252.0    20.0     8.0
+2026-11-09 10:20:17 CE  139.2   -6.2   -0.1   6.1                  FWD_TRAIL  FORECAST EXIT (edge -0.057 below -0.056 after a gain of 9.6 %)   256.0   227.0    11.1
+2026-11-09 10:38:11 PE  115.8   12.4    6.9  -5.6                  FWD_TRAIL  FORECAST EXIT (edge -0.163 below -0.056 after a gain of 5.3 %)   455.0   156.0    33.8
+2026-11-09 11:33:14 CE  112.0   61.1    6.0 -55.1                 PREM_TRAIL  FORECAST EXIT (edge -0.071 below -0.056 after a gain of 8.5 %)   311.0    44.0    87.2
+2026-11-09 11:56:07 PE  125.4   19.7    7.1 -12.6                  FWD_TRAIL  FORECAST EXIT (edge -0.079 below -0.056 after a gain of 5.6 %)   531.0   221.0    42.4
+2026-11-09 12:16:33 PE  121.6   19.6   11.3  -8.3                       TIME FORECAST EXIT (edge -0.098 below -0.056 after a gain of 13.7 %)   900.0   421.0    23.4
+2026-11-09 12:39:44 CE   98.0    7.6    8.4   0.7                       TIME  FORECAST EXIT (edge -0.070 below -0.056 after a gain of 7.3 %)   900.0   664.0    14.6
+2026-11-09 13:02:07 CE   92.6    0.6    3.0   2.4                    BE_LOCK FORECAST EXIT (edge -0.081 below -0.056 after a gain of 19.6 %)    79.0    25.0    19.6
+2026-11-09 13:11:29 PE  104.0   41.4    6.1 -35.3                   GIVEBACK  FORECAST EXIT (edge -0.120 below -0.056 after a gain of 7.6 %)   455.0    37.0    62.5
+2026-11-09 13:31:53 CE   77.2   -0.8    2.5   3.4                    BE_LOCK  FORECAST EXIT (edge -0.072 below -0.056 after a gain of 5.2 %)   342.0    33.0    26.1
+2026-11-09 13:46:30 CE   63.8    3.0    9.9   7.0                  FWD_TRAIL FORECAST EXIT (edge -0.072 below -0.056 after a gain of 11.8 %)   636.0    86.0    39.6
+2026-11-11 12:18:45 PE  274.0    8.4    5.0  -3.3                  FWD_TRAIL  FORECAST EXIT (edge -0.071 below -0.057 after a gain of 5.0 %)  1867.0   356.0    18.6
+2026-11-11 14:17:26 CE  263.2   -3.4    5.4   8.8                  FWD_TRAIL  FORECAST EXIT (edge -0.066 below -0.057 after a gain of 5.1 %)  1678.0   848.0     6.6
+2026-11-12 11:49:21 PE  224.2   10.4    2.5  -7.8                  FWD_TRAIL  FORECAST EXIT (edge -0.061 below -0.058 after a gain of 5.4 %)  1985.0   737.0    23.2
+2026-11-12 12:53:26 CE  211.6   -2.9    6.6   9.5                  FWD_TRAIL  FORECAST EXIT (edge -0.084 below -0.058 after a gain of 6.3 %)  1390.0   993.0     8.7
+2026-11-12 13:45:24 CE  213.1   -3.0    5.5   8.5                  FWD_TRAIL  FORECAST EXIT (edge -0.077 below -0.058 after a gain of 5.2 %)   776.0   283.0     8.7
+2026-11-13 09:41:19 CE  176.0    5.1    1.9  -3.2                  FWD_TRAIL  FORECAST EXIT (edge -0.066 below -0.058 after a gain of 5.9 %)  1378.0   152.0    20.5
+2026-11-13 12:36:27 PE  184.8   -7.7    5.3  13.0                  FWD_TRAIL  FORECAST EXIT (edge -0.074 below -0.058 after a gain of 5.1 %)  2555.0   587.0     8.2
+  trades only the twin took:
+       day  time_in rr  entry  ret_pct                                                          reason  hold_s  peak_pct
+2026-10-27 09:43:58 CE  126.7    -18.5                                                              SL   128.0       0.5
+2026-10-27 10:00:55 CE  128.2      7.6 FORECAST EXIT (edge -0.116 below -0.056 after a gain of 12.1 %)    86.0      12.4
+2026-10-27 10:17:17 PE   92.2     14.6 FORECAST EXIT (edge -0.240 below -0.056 after a gain of 13.1 %)    81.0      14.6
+2026-10-27 10:18:40 PE  102.4      9.8 FORECAST EXIT (edge -0.113 below -0.056 after a gain of 10.2 %)   118.0      10.5
+2026-10-27 11:31:19 CE   92.0     -0.4  FORECAST EXIT (edge -0.100 below -0.056 after a gain of 7.2 %)   591.0       7.3
+2026-10-27 12:40:18 CE   75.0     24.4 FORECAST EXIT (edge -0.098 below -0.056 after a gain of 45.3 %)   314.0      45.7
+2026-10-27 12:53:02 PE   87.4      6.1  FORECAST EXIT (edge -0.136 below -0.056 after a gain of 5.2 %)   202.0       6.1
+2026-10-27 13:01:15 PE   63.2     16.2 FORECAST EXIT (edge -0.164 below -0.056 after a gain of 23.4 %)   254.0      23.6
+2026-10-27 13:09:14 PE   57.1     -6.5  FORECAST EXIT (edge -0.068 below -0.056 after a gain of 8.7 %)    32.0       9.0
+2026-10-27 13:23:07 PE   90.5    -15.8                                                              SL    32.0       1.6
+2026-10-27 14:16:46 PE   45.4    -15.1                                                              SL    85.0       3.1
+2026-10-27 14:36:38 CE   47.0     21.9 FORECAST EXIT (edge -0.092 below -0.056 after a gain of 30.6 %)   140.0      31.1
+2026-10-27 14:39:57 CE   37.2     12.9  FORECAST EXIT (edge -0.094 below -0.056 after a gain of 7.7 %)     6.0      12.9
+2026-10-29 09:58:11 CE  183.8      4.1  FORECAST EXIT (edge -0.051 below -0.050 after a gain of 5.9 %)   145.0       6.1
+2026-11-03 09:26:29 CE  101.2      5.7  FORECAST EXIT (edge -0.067 below -0.051 after a gain of 8.0 %)    86.0       7.9
+2026-11-03 09:27:57 CE  107.4    -15.9                                                              SL   718.0       1.6
+2026-11-03 11:04:52 PE  101.6      8.5  FORECAST EXIT (edge -0.206 below -0.051 after a gain of 8.3 %)    44.0       8.6
+2026-11-03 11:05:38 PE   74.0    -16.0                                                              SL    78.0       1.1
+2026-11-03 12:10:44 PE   84.8      8.2  FORECAST EXIT (edge -0.063 below -0.051 after a gain of 7.1 %)     6.0       8.2
+2026-11-03 12:10:52 PE   90.0    -16.1                                                              SL    36.0       1.1
+2026-11-04 12:18:30 PE  194.0    -11.6                                                       FWD_TRAIL   420.0       0.4
+2026-11-06 10:33:49 CE  201.1    -10.2                                                       FWD_TRAIL   228.0       2.9
+2026-11-06 11:05:12 PE  188.4      5.0  FORECAST EXIT (edge -0.137 below -0.055 after a gain of 5.1 %)   853.0       5.2
+2026-11-09 09:40:26 PE  152.8      6.0  FORECAST EXIT (edge -0.091 below -0.056 after a gain of 5.4 %)    30.0       6.0
+2026-11-09 09:40:58 PE  163.4      6.4  FORECAST EXIT (edge -0.141 below -0.056 after a gain of 5.5 %)     9.0       6.4
+2026-11-09 09:41:09 PE  136.8    -13.3                                                       FWD_TRAIL    72.0       2.3
+2026-11-09 09:46:13 CE  136.4    -17.0                                                              SL    47.0       0.0
+2026-11-09 09:55:30 PE  145.0    -10.2                                                       FWD_TRAIL   230.0       2.4
+2026-11-09 10:26:14 PE  124.6      6.6  FORECAST EXIT (edge -0.162 below -0.056 after a gain of 5.6 %)    26.0       6.6
+2026-11-09 10:26:42 PE  135.0      6.3  FORECAST EXIT (edge -0.204 below -0.056 after a gain of 5.7 %)   136.0       6.3
+2026-11-09 10:41:06 PE  127.6      7.4  FORECAST EXIT (edge -0.129 below -0.056 after a gain of 6.7 %)    43.0       7.4
+2026-11-09 10:41:51 PE  134.7      3.0  FORECAST EXIT (edge -0.197 below -0.056 after a gain of 5.1 %)    60.0       5.2
+2026-11-09 10:42:55 PE  106.5      8.0  FORECAST EXIT (edge -0.116 below -0.056 after a gain of 6.9 %)    12.0       8.0
+2026-11-09 10:43:09 PE  108.9      8.3  FORECAST EXIT (edge -0.177 below -0.056 after a gain of 5.5 %)    92.0       8.3
+2026-11-09 10:44:44 PE  116.8    -14.1                                                              SL    52.0       1.1
+2026-11-09 11:03:33 PE  124.8      4.4  FORECAST EXIT (edge -0.069 below -0.056 after a gain of 5.2 %)   166.0       5.7
+2026-11-09 11:06:52 PE   99.6    -14.8                                                              SL   361.0       4.4
+2026-11-09 11:15:09 CE  107.4      9.9  FORECAST EXIT (edge -0.092 below -0.056 after a gain of 6.1 %)     7.0       9.9
+2026-11-09 11:15:18 CE  123.4    -16.2                                                              SL    77.0       0.2
+2026-11-09 11:34:00 CE  123.9      8.2  FORECAST EXIT (edge -0.086 below -0.056 after a gain of 6.6 %)     6.0       8.2
+2026-11-09 11:34:08 CE  102.2      4.8  FORECAST EXIT (edge -0.141 below -0.056 after a gain of 5.6 %)     8.0       5.8
+2026-11-09 12:00:29 PE   97.2      8.7  FORECAST EXIT (edge -0.090 below -0.056 after a gain of 8.8 %)    36.0      11.1
+2026-11-09 12:01:07 PE  107.3      7.1  FORECAST EXIT (edge -0.065 below -0.056 after a gain of 9.9 %)    17.0      10.7
+2026-11-09 12:02:07 PE  116.8      6.9  FORECAST EXIT (edge -0.193 below -0.056 after a gain of 6.5 %)    44.0       6.9
+2026-11-09 12:02:53 PE  123.6      5.6  FORECAST EXIT (edge -0.215 below -0.056 after a gain of 6.3 %)    15.0       6.4
+2026-11-09 12:03:10 PE  132.6    -14.2                                                       FWD_TRAIL   108.0       4.3
+2026-11-09 12:29:10 PE  102.4      8.1  FORECAST EXIT (edge -0.062 below -0.056 after a gain of 7.2 %)   129.0       8.3
+2026-11-09 12:50:57 CE  107.4      4.3  FORECAST EXIT (edge -0.060 below -0.056 after a gain of 6.7 %)   434.0       6.4
+2026-11-09 13:12:08 PE  108.0      3.8  FORECAST EXIT (edge -0.061 below -0.056 after a gain of 8.7 %)    75.0       9.2
+2026-11-09 13:15:08 PE   86.1      7.7  FORECAST EXIT (edge -0.106 below -0.056 after a gain of 8.4 %)    56.0       8.6
+2026-11-09 13:16:06 PE   95.0      7.7  FORECAST EXIT (edge -0.144 below -0.056 after a gain of 7.7 %)    10.0       7.7
+2026-11-09 13:16:18 PE   98.7      2.8 FORECAST EXIT (edge -0.059 below -0.056 after a gain of 12.7 %)    38.0      13.4
+2026-11-09 13:17:05 PE   77.0      8.5  FORECAST EXIT (edge -0.171 below -0.056 after a gain of 6.9 %)     6.0       8.6
+2026-11-09 13:17:13 PE   82.8     -2.8  FORECAST EXIT (edge -0.062 below -0.056 after a gain of 8.4 %)    74.0       9.4
+2026-11-09 13:35:42 CE   95.0    -15.8                                                              SL    81.0       2.5
+2026-11-09 13:53:30 CE   85.0    -14.6                                                              SL   194.0       4.9
+2026-11-09 14:05:35 CE   83.2    -16.5                                                              SL    66.0       1.9
+2026-11-12 13:54:28 CE  218.6     -7.8                                                       FWD_TRAIL  2253.0       3.3
+  trades only the base took:
+       day  time_in rr  entry  ret_pct    reason  hold_s  peak_pct
+2026-11-09 10:27:17 PE  102.4    -14.6 FWD_TRAIL   178.0       4.9
+2026-11-09 10:56:20 CE  107.6    -14.4        SL   104.0       0.8
+2026-11-09 11:13:11 CE  116.0     14.2 FWD_TRAIL   218.0      38.9
+2026-11-09 14:02:29 PE   88.2    -14.3        SL    65.0       2.5
+  sum of trade % by day (twin - base): 10-19 +0  10-21 +0  10-26 +0  10-27 -93  10-29 -34  11-03 -8  11-04 +3  11-06 -74  11-09 -34  11-11 +6  11-12 +2  11-13 +10  11-16 +0 | days better 4, worse 5
+
+=================== fr_c20_9y against c20_9y ===================
+c20_9y: 88 trades, sum +677.4 %, winners 47, losers 41   |   fr_c20_9y: 88 trades, sum +672.9 %, winners 47, losers 41
+set                   all  expiry  normal
+matched                88      56      32
+changed                 5       5       0
+base_losers_changed     1       1       0
+on_losers            -2.5    -2.5     0.0
+losers_better/worse   0/1     0/1     0/0
+base_winners_changed    4       4       0
+on_winners           -1.9    -1.9     0.0
+winners_better/worse  3/1     3/1     0/0
+matched_net          -4.4    -4.4     0.0
+twin_only_n             0       0       0
+twin_only_sum         0.0     0.0     0.0
+twin_only_w/l         0/0     0/0     0/0
+base_only_n             0       0       0
+base_only_sum         0.0     0.0     0.0
+base_only_w/l         0/0     0/0     0/0
+book_total_diff      -4.4    -4.4     0.0
+  matched trades whose result changed:
+       day  time_in rr  entry  b_ret  t_ret  diff   b_reason   t_reason  b_hold  t_hold  b_peak
+2026-10-27 14:36:18 CE   40.6   79.7   62.3 -17.4 PREM_TRAIL PREM_TRAIL   261.0   265.0   109.4
+2026-11-03 11:37:00 CE   86.0    7.4   14.9   7.5       TIME       TIME   900.0   988.0    17.8
+2026-11-03 12:49:49 CE   90.4    6.4   10.7   4.3       TIME       TIME   900.0   937.0    19.2
+2026-11-09 13:46:30 CE   63.8    3.0    6.7   3.7  FWD_TRAIL       TIME   636.0   900.0    39.6
+2026-11-09 14:02:29 PE   88.2  -14.3  -16.8  -2.5         SL         SL    65.0   173.0     2.5
+  sum of trade % by day (twin - base): 10-19 +0  10-21 +0  10-26 +0  10-27 -17  10-29 +0  11-03 +12  11-04 +0  11-06 +0  11-09 +1  11-11 +0  11-12 +0  11-13 +0  11-16 +0 | days better 2, worse 1
+
+=================== rx_c20_9y against c20_9y ===================
+c20_9y: 88 trades, sum +677.4 %, winners 47, losers 41   |   rx_c20_9y: 88 trades, sum +677.4 %, winners 47, losers 41
+set                   all  expiry  normal
+matched                88      56      32
+changed                 0       0       0
+base_losers_changed     0       0       0
+on_losers             0.0     0.0     0.0
+losers_better/worse   0/0     0/0     0/0
+base_winners_changed    0       0       0
+on_winners            0.0     0.0     0.0
+winners_better/worse  0/0     0/0     0/0
+matched_net           0.0     0.0     0.0
+twin_only_n             0       0       0
+twin_only_sum         0.0     0.0     0.0
+twin_only_w/l         0/0     0/0     0/0
+base_only_n             0       0       0
+base_only_sum         0.0     0.0     0.0
+base_only_w/l         0/0     0/0     0/0
+book_total_diff       0.0     0.0     0.0
+  sum of trade % by day (twin - base): 10-19 +0  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +0  11-11 +0  11-12 +0  11-13 +0  11-16 +0 | days better 0, worse 0
+
+=================== lw_c20_9y against c20_9y ===================
+c20_9y: 88 trades, sum +677.4 %, winners 47, losers 41   |   lw_c20_9y: 88 trades, sum +677.4 %, winners 47, losers 41
+set                   all  expiry  normal
+matched                88      56      32
+changed                 0       0       0
+base_losers_changed     0       0       0
+on_losers             0.0     0.0     0.0
+losers_better/worse   0/0     0/0     0/0
+base_winners_changed    0       0       0
+on_winners            0.0     0.0     0.0
+winners_better/worse  0/0     0/0     0/0
+matched_net           0.0     0.0     0.0
+twin_only_n             0       0       0
+twin_only_sum         0.0     0.0     0.0
+twin_only_w/l         0/0     0/0     0/0
+base_only_n             0       0       0
+base_only_sum         0.0     0.0     0.0
+base_only_w/l         0/0     0/0     0/0
+book_total_diff       0.0     0.0     0.0
+  sum of trade % by day (twin - base): 10-19 +0  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +0  11-11 +0  11-12 +0  11-13 +0  11-16 +0 | days better 0, worse 0
+
+=================== c20_9t against c20_9x ===================
+c20_9x: 95 trades, sum +601.4 %, winners 48, losers 47   |   c20_9t: 108 trades, sum +333.7 %, winners 69, losers 39
+set                     all  expiry  normal
+matched                  83      51      32
+changed                  48      28      20
+base_losers_changed      11       5       6
+on_losers             103.1    53.9    49.2
+losers_better/worse    11/0     5/0     6/0
+base_winners_changed     37      23      14
+on_winners           -391.4  -166.6  -224.7
+winners_better/worse  11/26    8/15    3/11
+matched_net          -288.3  -112.7  -175.6
+twin_only_n              25      19       6
+twin_only_sum         -50.9   -72.8    21.9
+twin_only_w/l         13/12    9/10     4/2
+base_only_n              12      11       1
+base_only_sum         -71.5   -63.6    -7.9
+base_only_w/l           3/9     3/8     0/1
+book_total_diff      -267.7  -121.9  -145.8
+  matched trades whose result changed:
+       day  time_in rr  entry  b_ret  t_ret  diff                   b_reason   t_reason  b_hold  t_hold  b_peak
+2026-10-19 09:35:16 CE  149.2    8.9    7.7  -1.2                  FWD_TRAIL RENT_TRAIL   230.0    54.0    26.6
+2026-10-19 10:19:48 CE  111.6   -0.8    4.5   5.2                    BE_LOCK RENT_TRAIL   382.0   208.0    19.3
+2026-10-19 10:34:15 PE  107.4   24.0    6.9 -17.0                  FWD_TRAIL RENT_TRAIL   499.0   165.0    48.9
+2026-10-19 11:51:14 PE   98.8   20.0    3.7 -16.3                       TIME RENT_TRAIL   900.0   460.0    40.6
+2026-10-19 13:10:36 PE   72.8   50.5   18.7 -31.8                       TIME RENT_TRAIL   900.0   616.0    55.6
+2026-10-21 10:39:47 CE  188.0   -3.8    5.6   9.3                  FWD_TRAIL RENT_TRAIL  1103.0   194.0     9.9
+2026-10-21 11:15:11 PE  182.8   80.9   11.6 -69.3                  FWD_TRAIL RENT_TRAIL  4514.0   359.0    96.7
+2026-10-21 13:16:29 PE  212.1   -1.9    6.1   8.0                  FWD_TRAIL RENT_TRAIL  2504.0  1962.0    11.8
+2026-10-21 14:34:54 PE  193.0   -1.7    6.2   7.9                  FWD_TRAIL RENT_TRAIL  1475.0   796.0    11.4
+2026-10-26 10:31:50 PE  135.4   18.2    6.5 -11.8                  RAMP_LOCK RENT_TRAIL   532.0   320.0    34.7
+2026-10-26 11:20:00 PE  144.0   19.8    7.7 -12.1                  RAMP_LOCK RENT_TRAIL   986.0   420.0    35.8
+2026-10-26 13:42:13 CE  135.2   22.7    6.0 -16.7                  RAMP_LOCK RENT_TRAIL  1739.0   222.0    40.9
+2026-10-27 09:28:07 CE  128.6    2.6    7.3   4.7                  FWD_TRAIL RENT_TRAIL   265.0    82.0    19.4
+2026-10-27 10:00:37 CE  121.3    5.2    4.8  -0.5                  FWD_TRAIL RENT_TRAIL   366.0    22.0    25.3
+2026-10-27 10:17:04 PE  123.6   26.3    5.7 -20.6                  FWD_TRAIL RENT_TRAIL   289.0   139.0    51.8
+2026-10-27 10:34:07 CE   94.6   13.3    5.4  -7.9                       TIME RENT_TRAIL   900.0   307.0    18.9
+2026-10-27 11:29:35 CE   88.5    1.6    3.6   2.0                       TIME RENT_TRAIL   900.0   544.0    11.5
+2026-10-27 12:52:25 PE   78.7   33.1    6.5 -26.6                       TIME RENT_TRAIL   900.0   323.0    49.6
+2026-10-27 13:08:53 PE   55.0   44.0   20.4 -23.7                   GIVEBACK RENT_TRAIL   883.0   383.0    67.3
+2026-10-27 13:57:45 PE   77.3    8.2    4.4  -3.8                       TIME RENT_TRAIL   900.0   332.0    38.3
+2026-10-29 09:43:44 CE  174.6   45.4    8.6 -36.8                  FWD_TRAIL RENT_TRAIL  4087.0   772.0    61.7
+2026-10-29 14:12:39 CE  174.6   13.8   15.1   1.3                  RAMP_LOCK RENT_TRAIL   945.0   932.0    28.2
+2026-11-03 10:14:32 CE  105.8   10.4    4.7  -5.8                       TIME RENT_TRAIL   900.0    60.0    14.6
+2026-11-03 11:04:32 PE   93.7    0.4    5.9   5.4                    BE_LOCK RENT_TRAIL   129.0    51.0    17.8
+2026-11-03 11:37:00 CE   86.0    7.4    8.5   1.0                       TIME RENT_TRAIL   900.0   586.0    17.8
+2026-11-03 12:49:49 CE   90.4    6.4   10.7   4.3                       TIME RENT_TRAIL   900.0   619.0    19.2
+2026-11-03 13:16:51 CE   84.2    5.7    2.1  -3.6                       TIME RENT_TRAIL   900.0   156.0    13.2
+2026-11-03 14:24:49 PE   47.4  -15.1    3.7  18.8                         SL RENT_TRAIL   331.0   116.0    14.5
+2026-11-04 10:34:58 PE  224.1   -2.7    5.6   8.3                  FWD_TRAIL RENT_TRAIL   699.0   583.0    10.4
+2026-11-04 12:04:24 PE  203.5    0.9    9.3   8.4                  FWD_TRAIL RENT_TRAIL  1118.0   746.0    15.5
+2026-11-06 10:27:11 CE  203.8    9.5    6.3  -3.3                  FWD_TRAIL RENT_TRAIL   506.0    81.0    22.3
+2026-11-06 10:46:29 PE  193.2    5.5    4.6  -0.9                  FWD_TRAIL RENT_TRAIL  1000.0   423.0    19.2
+2026-11-06 14:09:29 CE  190.6   71.6    3.2 -68.4 TIME (council forced flat) RENT_TRAIL  4231.0   662.0    76.2
+2026-11-09 09:35:30 PE  142.0    7.0   12.3   5.4                  FWD_TRAIL RENT_TRAIL   411.0   396.0    23.5
+2026-11-09 09:45:30 CE  152.6   -8.9    4.7  13.6                  FWD_TRAIL RENT_TRAIL    98.0    51.0    11.4
+2026-11-09 10:20:17 CE  139.2   -6.2    3.8  10.0                  FWD_TRAIL RENT_TRAIL   256.0    80.0    11.1
+2026-11-09 11:13:11 CE  116.0   14.2   22.6   8.4                  FWD_TRAIL RENT_TRAIL   218.0   181.0    38.9
+2026-11-09 11:56:07 PE  125.4   19.7   10.4  -9.2                  FWD_TRAIL RENT_TRAIL   531.0   334.0    42.4
+2026-11-09 12:39:44 CE   98.0    7.6    6.0  -1.7                       TIME RENT_TRAIL   900.0   675.0    14.6
+2026-11-09 13:02:07 CE   92.6    0.6    5.5   4.9                    BE_LOCK RENT_TRAIL    79.0    75.0    19.6
+2026-11-09 13:11:29 PE  104.0   41.4    8.3 -33.1                   GIVEBACK RENT_TRAIL   455.0   115.0    62.5
+2026-11-09 13:31:53 CE   77.2   -0.8    5.4   6.3                    BE_LOCK RENT_TRAIL   342.0   152.0    26.1
+2026-11-11 12:18:45 PE  274.0    8.4    7.4  -1.0                  FWD_TRAIL RENT_TRAIL  1867.0   610.0    18.6
+2026-11-11 13:20:11 PE  279.8   23.4   13.4 -10.0                  FWD_TRAIL RENT_TRAIL  2273.0  1443.0    32.2
+2026-11-12 11:12:40 PE  223.5   10.7    5.1  -5.6                  FWD_TRAIL RENT_TRAIL  4185.0  1799.0    23.5
+2026-11-12 12:53:26 CE  211.6   -2.9    4.8   7.7                  FWD_TRAIL RENT_TRAIL  1390.0  1076.0     8.7
+2026-11-12 13:45:24 CE  213.1   -3.0    4.9   7.9                  FWD_TRAIL RENT_TRAIL   776.0   355.0     8.7
+2026-11-13 09:41:19 CE  176.0    5.1    6.5   1.4                  FWD_TRAIL RENT_TRAIL  1378.0   351.0    20.5
+  trades only the twin took:
+       day  time_in rr  entry  ret_pct     reason  hold_s  peak_pct
+2026-10-19 09:37:13 CE   99.4     -6.7  FWD_TRAIL   113.0      15.1
+2026-10-19 10:30:09 CE  105.2    -14.3  FWD_TRAIL    94.0       5.3
+2026-10-19 10:40:22 PE   96.6      1.4  FWD_TRAIL   132.0      26.6
+2026-10-19 12:04:19 PE   94.7    -11.0 RENT_TRAIL    99.0       6.7
+2026-10-19 12:26:31 CE   74.6    -15.0         SL   864.0       4.2
+2026-10-19 13:03:21 CE   65.1      3.8 RENT_TRAIL    22.0       8.8
+2026-10-19 13:23:29 PE   67.4      6.8 RENT_TRAIL   281.0      11.8
+2026-10-21 12:10:03 PE  200.8     15.6 RENT_TRAIL  1217.0      28.0
+2026-10-26 11:44:44 PE  136.6      6.0 RENT_TRAIL   344.0      10.4
+2026-10-26 14:17:43 CE  127.6      7.3 RENT_TRAIL  1860.0      11.3
+2026-10-27 13:01:16 PE   66.3      0.5 RENT_TRAIL   106.0      10.3
+2026-10-27 14:05:00 PE   62.6    -15.2         SL    44.0       8.9
+2026-10-27 14:16:46 PE   45.4    -15.1         SL    85.0       3.1
+2026-11-03 14:34:43 CE   61.0     10.7 RENT_TRAIL   109.0      18.2
+2026-11-06 11:05:12 PE  188.4      5.4 RENT_TRAIL  1108.0       7.1
+2026-11-09 10:26:14 PE  124.6      7.9 RENT_TRAIL    84.0      13.1
+2026-11-09 10:40:28 PE  118.2     10.2  FWD_TRAIL   318.0      31.2
+2026-11-09 12:02:50 PE  124.4     -8.6  FWD_TRAIL   128.0      11.2
+2026-11-09 12:16:41 PE  122.2      1.7 RENT_TRAIL   472.0      13.2
+2026-11-09 13:15:13 PE   85.6     17.4  FWD_TRAIL   245.0      47.9
+2026-11-09 13:35:45 CE   61.8    -16.6         SL    79.0       4.0
+2026-11-09 13:53:30 CE   85.0    -14.6         SL   194.0       4.9
+2026-11-09 14:05:35 CE   83.2    -16.5         SL    66.0       1.9
+2026-11-11 14:00:35 PE  264.9     -9.0  FWD_TRAIL   261.0       0.6
+2026-11-11 14:17:26 CE  263.2     -3.4  FWD_TRAIL  1678.0       6.6
+  trades only the base took:
+       day  time_in rr  entry  ret_pct    reason  hold_s  peak_pct
+2026-10-19 10:30:06 CE  105.6    -14.6        SL    94.0       4.9
+2026-10-19 12:16:20 PE   77.0    -15.6        SL    61.0       0.2
+2026-10-19 12:41:36 PE   73.8    -14.0        SL    81.0       0.8
+2026-10-19 12:50:10 PE   73.6    -15.6        SL   777.0      12.6
+2026-10-27 09:40:34 CE  114.8     -9.7 FWD_TRAIL   335.0      12.2
+2026-10-27 14:15:03 PE   69.0     -0.4   BE_LOCK   211.0      18.6
+2026-11-09 10:27:17 PE  102.4    -14.6 FWD_TRAIL   178.0       4.9
+2026-11-09 10:38:11 PE  115.8     12.4 FWD_TRAIL   455.0      33.8
+2026-11-09 12:16:33 PE  121.6     19.6      TIME   900.0      23.4
+2026-11-09 13:46:30 CE   63.8      3.0 FWD_TRAIL   636.0      39.6
+2026-11-09 14:02:29 PE   88.2    -14.3        SL    65.0       2.5
+2026-11-11 14:15:15 CE  245.7     -7.9 FWD_TRAIL   283.0       0.8
+  sum of trade % by day (twin - base): 10-19 -36  10-21 -28  10-26 -27  10-27 -96  10-29 -35  11-03 +31  11-04 +17  11-06 -67  11-09 -21  11-11 -16  11-12 +10  11-13 +1  11-16 +0 | days better 4, worse 8
+
+=================== c20_9v against c20_9x ===================
+c20_9x: 95 trades, sum +601.4 %, winners 48, losers 47   |   c20_9v: 95 trades, sum +625.7 %, winners 50, losers 45
+set                    all  expiry  normal
+matched                 95      62      33
+changed                  6       0       6
+base_losers_changed      2       0       2
+on_losers             19.8     0.0    19.8
+losers_better/worse    2/0     0/0     2/0
+base_winners_changed     4       0       4
+on_winners             4.5     0.0     4.5
+winners_better/worse   4/0     0/0     4/0
+matched_net           24.3     0.0    24.3
+twin_only_n              0       0       0
+twin_only_sum          0.0     0.0     0.0
+twin_only_w/l          0/0     0/0     0/0
+base_only_n              0       0       0
+base_only_sum          0.0     0.0     0.0
+base_only_w/l          0/0     0/0     0/0
+book_total_diff       24.3     0.0    24.3
+  matched trades whose result changed:
+       day  time_in rr  entry  b_ret  t_ret  diff  b_reason t_reason  b_hold  t_hold  b_peak
+2026-10-21 10:39:47 CE  188.0   -3.8    6.3  10.1 FWD_TRAIL LVL_BOOK  1103.0   437.0     9.9
+2026-10-21 14:34:54 PE  193.0   -1.7    8.1   9.7 FWD_TRAIL LVL_BOOK  1475.0   789.0    11.4
+2026-11-06 10:27:11 CE  203.8    9.5   10.6   1.0 FWD_TRAIL      PGB   506.0   375.0    22.3
+2026-11-06 10:46:29 PE  193.2    5.5    5.7   0.2 FWD_TRAIL      PGB  1000.0   992.0    19.2
+2026-11-11 12:18:45 PE  274.0    8.4    8.5   0.1 FWD_TRAIL LVL_BOOK  1867.0   597.0    18.6
+2026-11-13 09:41:19 CE  176.0    5.1    8.2   3.2 FWD_TRAIL      PGB  1378.0  1365.0    20.5
+  sum of trade % by day (twin - base): 10-19 +0  10-21 +20  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +1  11-09 +0  11-11 +0  11-12 +0  11-13 +3  11-16 +0 | days better 4, worse 0
+
+=================== c20_9e against c20_9x ===================
+c20_9x: 95 trades, sum +601.4 %, winners 48, losers 47   |   c20_9e: 123 trades, sum +442.4 %, winners 75, losers 48
+set                     all  expiry  normal
+matched                  91      58      33
+changed                  46      46       0
+base_losers_changed      13      13       0
+on_losers             148.5   148.5     0.0
+losers_better/worse    13/0    13/0     0/0
+base_winners_changed     33      33       0
+on_winners           -407.2  -407.2     0.0
+winners_better/worse   9/24    9/24     0/0
+matched_net          -258.7  -258.7     0.0
+twin_only_n              32      32       0
+twin_only_sum          55.6    55.6     0.0
+twin_only_w/l         21/11   21/11     0/0
+base_only_n               4       4       0
+base_only_sum         -44.1   -44.1     0.0
+base_only_w/l           0/4     0/4     0/0
+book_total_diff      -159.0  -159.0     0.0
+  matched trades whose result changed:
+       day  time_in rr  entry  b_ret  t_ret  diff   b_reason  t_reason  b_hold  t_hold  b_peak
+2026-10-19 09:25:34 PE  107.8   48.8   12.2 -36.6 PREM_TRAIL EXP_TRAIL    61.0    23.0    71.4
+2026-10-19 09:28:51 PE  131.8  -18.6    2.4  20.9  FWD_TRAIL EXP_TRAIL   145.0    14.0     7.7
+2026-10-19 09:35:16 CE  149.2    8.9    1.8  -7.1  FWD_TRAIL EXP_TRAIL   230.0    44.0    26.6
+2026-10-19 09:55:07 PE   99.8   29.3   25.7  -3.6  FWD_TRAIL EXP_TRAIL   342.0   145.0    56.9
+2026-10-19 10:19:48 CE  111.6   -0.8    3.4   4.2    BE_LOCK EXP_TRAIL   382.0   210.0    19.3
+2026-10-19 10:34:15 PE  107.4   24.0    6.9 -17.0  FWD_TRAIL EXP_TRAIL   499.0   165.0    48.9
+2026-10-19 11:34:58 PE   77.2   16.1    2.1 -14.0  FWD_TRAIL EXP_TRAIL   393.0    50.0    44.5
+2026-10-19 11:51:14 PE   98.8   20.0   -4.7 -24.7       TIME EXP_TRAIL   900.0   107.0    40.6
+2026-10-19 12:50:10 PE   73.6  -15.6    2.8  18.4         SL EXP_TRAIL   777.0   350.0    12.6
+2026-10-19 13:10:36 PE   72.8   50.5   21.4 -29.1       TIME EXP_TRAIL   900.0   578.0    55.6
+2026-10-19 13:44:35 PE   70.0  -14.0   -3.4  10.6         SL EXP_TRAIL   300.0   199.0     8.3
+2026-10-27 09:28:07 CE  128.6    2.6    9.0   6.4  FWD_TRAIL EXP_TRAIL   265.0    77.0    19.4
+2026-10-27 09:40:34 CE  114.8   -9.7    4.0  13.6  FWD_TRAIL EXP_TRAIL   335.0   214.0    12.2
+2026-10-27 10:00:37 CE  121.3    5.2    3.6  -1.6  FWD_TRAIL EXP_TRAIL   366.0    27.0    25.3
+2026-10-27 10:17:04 PE  123.6   26.3   -0.9 -27.2  FWD_TRAIL EXP_TRAIL   289.0    18.0    51.8
+2026-10-27 10:34:07 CE   94.6   13.3    7.7  -5.6       TIME EXP_TRAIL   900.0   249.0    18.9
+2026-10-27 11:29:35 CE   88.5    1.6    1.1  -0.6       TIME EXP_TRAIL   900.0   147.0    11.5
+2026-10-27 12:31:47 CE   92.5   42.6    8.2 -34.5   GIVEBACK EXP_TRAIL   836.0   405.0    64.5
+2026-10-27 12:52:25 PE   78.7   33.1    2.8 -30.3       TIME EXP_TRAIL   900.0    56.0    49.6
+2026-10-27 13:08:53 PE   55.0   44.0    1.1 -42.9   GIVEBACK EXP_TRAIL   883.0    35.0    67.3
+2026-10-27 13:57:45 PE   77.3    8.2   -1.9 -10.1       TIME EXP_TRAIL   900.0   227.0    38.3
+2026-10-27 14:15:03 PE   69.0   -0.4    8.3   8.7    BE_LOCK EXP_TRAIL   211.0    41.0    18.6
+2026-10-27 14:36:18 CE   40.6   79.7   26.2 -53.4 PREM_TRAIL EXP_TRAIL   261.0    87.0   109.4
+2026-11-03 09:26:00 CE   94.4    0.6    8.6   8.0    BE_LOCK EXP_TRAIL   320.0   134.0    15.6
+2026-11-03 10:14:32 CE  105.8   10.4    2.8  -7.7       TIME EXP_TRAIL   900.0    66.0    14.6
+2026-11-03 11:04:32 PE   93.7    0.4    5.9   5.4    BE_LOCK EXP_TRAIL   129.0    51.0    17.8
+2026-11-03 11:37:00 CE   86.0    7.4   10.0   2.6       TIME EXP_TRAIL   900.0   737.0    17.8
+2026-11-03 12:10:34 PE   81.0   -0.6    1.0   1.6    BE_LOCK EXP_TRAIL   128.0    26.0    19.0
+2026-11-03 12:29:01 CE   90.9  -16.1   -5.6  10.5         SL EXP_TRAIL   456.0   217.0     5.7
+2026-11-03 12:49:49 CE   90.4    6.4   11.9   5.5       TIME EXP_TRAIL   900.0   606.0    19.2
+2026-11-03 13:16:51 CE   84.2    5.7    1.4  -4.3       TIME EXP_TRAIL   900.0    61.0    13.2
+2026-11-03 14:24:49 PE   47.4  -15.1    0.3  15.4         SL EXP_TRAIL   331.0   193.0    14.5
+2026-11-09 09:35:30 PE  142.0    7.0   18.9  12.0  FWD_TRAIL EXP_TRAIL   411.0   350.0    23.5
+2026-11-09 09:45:30 CE  152.6   -8.9    7.2  16.1  FWD_TRAIL EXP_TRAIL    98.0    48.0    11.4
+2026-11-09 09:55:08 PE  137.4   -5.2    0.4   5.6  FWD_TRAIL EXP_TRAIL   252.0    50.0     8.0
+2026-11-09 10:20:17 CE  139.2   -6.2    3.8  10.0  FWD_TRAIL EXP_TRAIL   256.0    80.0    11.1
+2026-11-09 10:38:11 PE  115.8   12.4    5.3  -7.2  FWD_TRAIL EXP_TRAIL   455.0   183.0    33.8
+2026-11-09 11:13:11 CE  116.0   14.2   32.3  18.1  FWD_TRAIL EXP_TRAIL   218.0   134.0    38.9
+2026-11-09 11:33:14 CE  112.0   61.1   16.4 -44.7 PREM_TRAIL EXP_TRAIL   311.0    74.0    87.2
+2026-11-09 11:56:07 PE  125.4   19.7    2.0 -17.7  FWD_TRAIL EXP_TRAIL   531.0   231.0    42.4
+2026-11-09 12:16:33 PE  121.6   19.6    0.6 -19.0       TIME EXP_TRAIL   900.0   295.0    23.4
+2026-11-09 12:39:44 CE   98.0    7.6    4.9  -2.7       TIME EXP_TRAIL   900.0   710.0    14.6
+2026-11-09 13:02:07 CE   92.6    0.6    8.1   7.5    BE_LOCK EXP_TRAIL    79.0    16.0    19.6
+2026-11-09 13:11:29 PE  104.0   41.4   -0.9 -42.3   GIVEBACK EXP_TRAIL   455.0    53.0    62.5
+2026-11-09 13:46:30 CE   63.8    3.0   14.3  11.3  FWD_TRAIL EXP_TRAIL   636.0   126.0    39.6
+2026-11-09 14:30:40 PE   78.7  -16.6   -3.9  12.8         SL EXP_TRAIL   114.0    22.0     8.0
+  trades only the twin took:
+       day  time_in rr  entry  ret_pct    reason  hold_s  peak_pct
+2026-10-19 09:27:05 PE  105.8     11.6 EXP_TRAIL    14.0      21.0
+2026-10-19 09:37:07 CE  132.2      7.6 EXP_TRAIL    37.0      12.5
+2026-10-19 09:58:48 PE  102.6      7.2 EXP_TRAIL    37.0      16.9
+2026-10-19 10:40:19 PE   95.7     19.0 EXP_TRAIL   110.0      27.8
+2026-10-19 11:38:29 PE   93.5      9.4 EXP_TRAIL    92.0      16.6
+2026-10-19 11:56:44 PE  105.4     -2.8 EXP_TRAIL   130.0       6.7
+2026-10-19 12:04:19 PE   94.7     -9.7 EXP_TRAIL    96.0       6.7
+2026-10-19 13:03:21 CE   65.1     10.3 EXP_TRAIL    68.0      19.5
+2026-10-19 13:23:29 PE   67.4      1.4 EXP_TRAIL   109.0      11.8
+2026-10-19 14:02:58 CE   59.0     -5.6 EXP_TRAIL    41.0       8.6
+2026-10-27 10:18:39 PE  104.8     29.0 EXP_TRAIL   154.0      41.9
+2026-10-27 12:40:18 CE   75.0     22.7 EXP_TRAIL   158.0      31.9
+2026-10-27 13:01:15 PE   63.2      3.8 EXP_TRAIL    65.0      15.8
+2026-10-27 13:23:07 PE   90.5    -15.8        SL    32.0       1.6
+2026-10-27 14:04:59 PE   61.0      0.6 EXP_TRAIL    12.0      11.8
+2026-10-27 14:16:46 PE   45.4    -15.1        SL    85.0       3.1
+2026-10-27 14:39:57 CE   37.2      2.2 EXP_TRAIL    42.0      32.2
+2026-11-03 09:40:57 PE  101.2    -16.0        SL    80.0       0.3
+2026-11-03 14:34:43 CE   61.0     23.0 EXP_TRAIL   157.0      34.5
+2026-11-09 10:11:32 CE  136.4    -10.7 FWD_TRAIL    59.0       0.0
+2026-11-09 10:26:14 PE  124.6      7.9 EXP_TRAIL    84.0      13.1
+2026-11-09 10:42:27 PE  105.8      0.8 EXP_TRAIL    48.0       8.7
+2026-11-09 10:44:20 PE  111.6      1.2 EXP_TRAIL    34.0       6.0
+2026-11-09 11:03:33 PE  124.8      5.8 EXP_TRAIL   276.0      11.1
+2026-11-09 12:01:03 PE  105.8      3.8 EXP_TRAIL    26.0      12.2
+2026-11-09 12:02:50 PE  124.4      3.3 EXP_TRAIL    45.0      11.2
+2026-11-09 12:23:29 PE   95.2      1.7 EXP_TRAIL   366.0       8.8
+2026-11-09 13:13:21 PE   78.2     20.9 EXP_TRAIL   182.0      30.8
+2026-11-09 13:17:23 PE   84.8    -14.7        SL   101.0       6.8
+2026-11-09 13:35:42 CE   95.0    -15.8        SL    81.0       2.5
+2026-11-09 13:53:30 CE   85.0    -14.6        SL   194.0       4.9
+2026-11-09 14:05:35 CE   83.2    -16.5        SL    66.0       1.9
+  trades only the base took:
+       day  time_in rr  entry  ret_pct    reason  hold_s  peak_pct
+2026-11-09 10:27:17 PE  102.4    -14.6 FWD_TRAIL   178.0       4.9
+2026-11-09 10:56:20 CE  107.6    -14.4        SL   104.0       0.8
+2026-11-09 13:31:53 CE   77.2     -0.8   BE_LOCK   342.0      26.1
+2026-11-09 14:02:29 PE   88.2    -14.3        SL    65.0       2.5
+  sum of trade % by day (twin - base): 10-19 -30  10-21 +0  10-26 +0  10-27 -150  10-29 +0  11-03 +44  11-04 +0  11-06 +0  11-09 -23  11-11 +0  11-12 +0  11-13 +0  11-16 +0 | days better 1, worse 3
+
+=================== c20_9h against c20_9x ===================
+c20_9x: 95 trades, sum +601.4 %, winners 48, losers 47   |   c20_9h: 105 trades, sum +363.2 %, winners 54, losers 51
+set                     all  expiry  normal
+matched                  93      60      33
+changed                  26      26       0
+base_losers_changed       4       4       0
+on_losers              37.5    37.5     0.0
+losers_better/worse     4/0     4/0     0/0
+base_winners_changed     22      22       0
+on_winners           -146.2  -146.2     0.0
+winners_better/worse   15/7    15/7     0/0
+matched_net          -108.7  -108.7     0.0
+twin_only_n              12      12       0
+twin_only_sum         -99.7   -99.7     0.0
+twin_only_w/l           3/9     3/9     0/0
+base_only_n               2       2       0
+base_only_sum          29.7    29.7     0.0
+base_only_w/l           1/1     1/1     0/0
+book_total_diff      -238.2  -238.2     0.0
+  matched trades whose result changed:
+       day  time_in rr  entry  b_ret  t_ret  diff   b_reason  t_reason  b_hold  t_hold  b_peak
+2026-10-19 09:35:16 CE  149.2    8.9   10.4   1.5  FWD_TRAIL HALF_LOCK   230.0   224.0    26.6
+2026-10-19 09:55:07 PE   99.8   29.3   17.7 -11.6  FWD_TRAIL HALF_LOCK   342.0   168.0    56.9
+2026-10-19 10:19:48 CE  111.6   -0.8    9.1   9.9    BE_LOCK HALF_LOCK   382.0   271.0    19.3
+2026-10-19 11:34:58 PE   77.2   16.1   22.3   6.2  FWD_TRAIL HALF_LOCK   393.0   366.0    44.5
+2026-10-19 11:51:14 PE   98.8   20.0   22.2   2.1       TIME HALF_LOCK   900.0   884.0    40.6
+2026-10-19 13:10:36 PE   72.8   50.5   14.1 -36.3       TIME HALF_LOCK   900.0   623.0    55.6
+2026-10-27 09:28:07 CE  128.6    2.6    6.8   4.2  FWD_TRAIL HALF_LOCK   265.0   153.0    19.4
+2026-10-27 10:00:37 CE  121.3    5.2    8.7   3.4  FWD_TRAIL HALF_LOCK   366.0    82.0    25.3
+2026-10-27 10:34:07 CE   94.6   13.3    7.7  -5.6       TIME HALF_LOCK   900.0   249.0    18.9
+2026-10-27 12:52:25 PE   78.7   33.1    9.0 -24.1       TIME HALF_LOCK   900.0   298.0    49.6
+2026-10-27 13:57:45 PE   77.3    8.2   15.1   6.9       TIME HALF_LOCK   900.0   474.0    38.3
+2026-10-27 14:15:03 PE   69.0   -0.4    8.3   8.7    BE_LOCK HALF_LOCK   211.0    41.0    18.6
+2026-10-27 14:36:18 CE   40.6   79.7    2.8 -76.8 PREM_TRAIL HALF_LOCK   261.0    29.0   109.4
+2026-11-03 09:26:00 CE   94.4    0.6    7.0   6.4    BE_LOCK HALF_LOCK   320.0   139.0    15.6
+2026-11-03 11:04:32 PE   93.7    0.4    7.3   6.9    BE_LOCK HALF_LOCK   129.0    97.0    17.8
+2026-11-03 11:37:00 CE   86.0    7.4    8.5   1.0       TIME HALF_LOCK   900.0   749.0    17.8
+2026-11-03 12:10:34 PE   81.0   -0.6    5.9   6.5    BE_LOCK HALF_LOCK   128.0    96.0    19.0
+2026-11-03 12:49:49 CE   90.4    6.4    8.0   1.5       TIME HALF_LOCK   900.0   634.0    19.2
+2026-11-09 09:35:30 PE  142.0    7.0   12.0   5.0  FWD_TRAIL HALF_LOCK   411.0   401.0    23.5
+2026-11-09 10:38:11 PE  115.8   12.4   14.8   2.3  FWD_TRAIL HALF_LOCK   455.0   443.0    33.8
+2026-11-09 11:13:11 CE  116.0   14.2   15.8   1.6  FWD_TRAIL HALF_LOCK   218.0   207.0    38.9
+2026-11-09 11:33:14 CE  112.0   61.1   12.1 -49.0 PREM_TRAIL HALF_LOCK   311.0    79.0    87.2
+2026-11-09 11:56:07 PE  125.4   19.7   10.9  -8.8  FWD_TRAIL HALF_LOCK   531.0   335.0    42.4
+2026-11-09 13:02:07 CE   92.6    0.6    6.9   6.3    BE_LOCK HALF_LOCK    79.0    17.0    19.6
+2026-11-09 13:31:53 CE   77.2   -0.8   11.5  12.4    BE_LOCK HALF_LOCK   342.0   291.0    26.1
+2026-11-09 13:46:30 CE   63.8    3.0   13.5  10.6  FWD_TRAIL HALF_LOCK   636.0   150.0    39.6
+  trades only the twin took:
+       day  time_in rr  entry  ret_pct    reason  hold_s  peak_pct
+2026-10-19 09:58:55 PE  106.6    -10.5 FWD_TRAIL   114.0      12.4
+2026-10-19 13:23:29 PE   67.4      6.9 HALF_LOCK   410.0      16.7
+2026-10-27 13:01:15 PE   63.2      7.5 HALF_LOCK    61.0      15.8
+2026-10-27 13:03:16 PE   75.0    -14.3        SL   293.0       4.1
+2026-10-27 13:09:12 PE   56.6     12.9 HALF_LOCK    71.0      37.5
+2026-10-27 13:23:07 PE   90.5    -15.8        SL    32.0       1.6
+2026-10-27 14:16:46 PE   45.4    -15.1        SL    85.0       3.1
+2026-10-27 14:38:07 CE   55.0    -15.7        SL    75.0      12.0
+2026-11-03 09:40:57 PE  101.2    -16.0        SL    80.0       0.3
+2026-11-09 12:02:50 PE  124.4     -8.6 FWD_TRAIL   128.0      11.2
+2026-11-09 13:53:30 CE   85.0    -14.6        SL   194.0       4.9
+2026-11-09 14:05:35 CE   83.2    -16.5        SL    66.0       1.9
+  trades only the base took:
+       day  time_in rr  entry  ret_pct   reason  hold_s  peak_pct
+2026-10-27 13:08:53 PE   55.0     44.0 GIVEBACK   883.0      67.3
+2026-11-09 14:02:29 PE   88.2    -14.3       SL    65.0       2.5
+  sum of trade % by day (twin - base): 10-19 -32  10-21 +0  10-26 +0  10-27 -168  10-29 +0  11-03 +6  11-04 +0  11-06 +0  11-09 -45  11-11 +0  11-12 +0  11-13 +0  11-16 +0 | days better 1, worse 3
+
+=================== c20_9s against c20_9x ===================
+c20_9x: 95 trades, sum +601.4 %, winners 48, losers 47   |   c20_9s: 90 trades, sum +640.2 %, winners 48, losers 42
+set                    all  expiry  normal
+matched                 89      62      27
+changed                  0       0       0
+base_losers_changed      0       0       0
+on_losers              0.0     0.0     0.0
+losers_better/worse    0/0     0/0     0/0
+base_winners_changed     0       0       0
+on_winners             0.0     0.0     0.0
+winners_better/worse   0/0     0/0     0/0
+matched_net            0.0     0.0     0.0
+twin_only_n              1       0       1
+twin_only_sum         13.5     0.0    13.5
+twin_only_w/l          1/0     0/0     1/0
+base_only_n              6       0       6
+base_only_sum        -25.4     0.0   -25.4
+base_only_w/l          1/5     0/0     1/5
+book_total_diff       38.8     0.0    38.8
+  trades only the twin took:
+       day  time_in rr  entry  ret_pct    reason  hold_s  peak_pct
+2026-11-12 11:17:52 PE  218.2     13.5 FWD_TRAIL  3872.0      26.6
+  trades only the base took:
+       day  time_in rr  entry  ret_pct    reason  hold_s  peak_pct
+2026-10-21 14:34:54 PE  193.0     -1.7 FWD_TRAIL  1475.0      11.4
+2026-10-29 11:15:48 PE  179.0    -11.8 FWD_TRAIL  3197.0       1.6
+2026-10-29 12:59:58 PE  176.2    -12.2 FWD_TRAIL  2048.0       0.9
+2026-11-04 10:34:58 PE  224.1     -2.7 FWD_TRAIL   699.0      10.4
+2026-11-12 11:12:40 PE  223.5     10.7 FWD_TRAIL  4185.0      23.5
+2026-11-13 12:36:27 PE  184.8     -7.7 FWD_TRAIL  2555.0       8.2
+  sum of trade % by day (twin - base): 10-19 +0  10-21 +2  10-26 +0  10-27 +0  10-29 +24  11-03 +0  11-04 +3  11-06 +0  11-09 +0  11-11 +0  11-12 +3  11-13 +8  11-16 +0 | days better 5, worse 0
+
+=================== c20_9y against c20_9x ===================
+c20_9x: 95 trades, sum +601.4 %, winners 48, losers 47   |   c20_9y: 88 trades, sum +677.4 %, winners 47, losers 41
+set                    all  expiry  normal
+matched                 85      56      29
+changed                  0       0       0
+base_losers_changed      0       0       0
+on_losers              0.0     0.0     0.0
+losers_better/worse    0/0     0/0     0/0
+base_winners_changed     0       0       0
+on_winners             0.0     0.0     0.0
+winners_better/worse   0/0     0/0     0/0
+matched_net            0.0     0.0     0.0
+twin_only_n              3       0       3
+twin_only_sum         -2.1     0.0    -2.1
+twin_only_w/l          1/2     0/0     1/2
+base_only_n             10       6       4
+base_only_sum        -78.1  -100.6    22.5
+base_only_w/l          2/8     0/6     2/2
+book_total_diff       76.0   100.6   -24.6
+  trades only the twin took:
+       day  time_in rr  entry  ret_pct    reason  hold_s  peak_pct
+2026-11-11 14:00:35 PE  264.9     -9.0 FWD_TRAIL   261.0       0.6
+2026-11-11 14:17:26 CE  263.2     -3.4 FWD_TRAIL  1678.0       6.6
+2026-11-12 11:49:21 PE  224.2     10.4 FWD_TRAIL  1985.0      23.2
+  trades only the base took:
+       day  time_in rr  entry  ret_pct    reason  hold_s  peak_pct
+2026-10-19 09:28:51 PE  131.8    -18.6 FWD_TRAIL   145.0       7.7
+2026-10-19 14:33:20 CE   41.6    -16.1        SL    51.0       1.9
+2026-10-21 10:39:47 CE  188.0     -3.8 FWD_TRAIL  1103.0       9.9
+2026-11-03 13:54:06 PE   63.3    -13.9        SL    53.0       2.2
+2026-11-03 14:18:35 PE   48.2    -20.2        SL   138.0       3.5
+2026-11-03 14:24:49 PE   47.4    -15.1        SL   331.0      14.5
+2026-11-09 14:30:40 PE   78.7    -16.6        SL   114.0       8.0
+2026-11-11 13:20:11 PE  279.8     23.4 FWD_TRAIL  2273.0      32.2
+2026-11-11 14:15:15 CE  245.7     -7.9 FWD_TRAIL   283.0       0.8
+2026-11-12 11:12:40 PE  223.5     10.7 FWD_TRAIL  4185.0      23.5
+  sum of trade % by day (twin - base): 10-19 +35  10-21 +4  10-26 +0  10-27 +0  10-29 +0  11-03 +49  11-04 +0  11-06 +0  11-09 +17  11-11 -28  11-12 -0  11-13 +0  11-16 +0 | days better 4, worse 2
+
+
+=========== SUMMARY (all days) ===========
+       twin   base  matched  changed  base_losers_changed  on_losers  base_winners_changed  on_winners  matched_net  twin_only_n  twin_only_sum  base_only_n  base_only_sum  book_total_diff
+st15_c20_9y c20_9y       88        8                    7       50.3                     1        -6.7         43.6            1            3.2            0            0.0             46.8
+  tp_c20_9y c20_9y       88        6                    0        0.0                     6        58.1         58.1            0            0.0            0            0.0             58.1
+ pgb_c20_9y c20_9y       88        4                    0        0.0                     4         6.2          6.2            0            0.0            0            0.0              6.2
+  pm_c20_9y c20_9y       81        0                    0        0.0                     0         0.0          0.0            0            0.0            7           61.3            -61.3
+  fx_c20_9y c20_9y       84       44                   12      126.2                    32      -389.1       -262.9           58           12.1            4          -29.1           -221.7
+  fr_c20_9y c20_9y       88        5                    1       -2.5                     4        -1.9         -4.4            0            0.0            0            0.0             -4.4
+  rx_c20_9y c20_9y       88        0                    0        0.0                     0         0.0          0.0            0            0.0            0            0.0              0.0
+  lw_c20_9y c20_9y       88        0                    0        0.0                     0         0.0          0.0            0            0.0            0            0.0              0.0
+     c20_9t c20_9x       83       48                   11      103.1                    37      -391.4       -288.3           25          -50.9           12          -71.5           -267.7
+     c20_9v c20_9x       95        6                    2       19.8                     4         4.5         24.3            0            0.0            0            0.0             24.3
+     c20_9e c20_9x       91       46                   13      148.5                    33      -407.2       -258.7           32           55.6            4          -44.1           -159.0
+     c20_9h c20_9x       93       26                    4       37.5                    22      -146.2       -108.7           12          -99.7            2           29.7           -238.2
+     c20_9s c20_9x       89        0                    0        0.0                     0         0.0          0.0            1           13.5            6          -25.4             38.8
+     c20_9y c20_9x       85        0                    0        0.0                     0         0.0          0.0            3           -2.1           10          -78.1             76.0

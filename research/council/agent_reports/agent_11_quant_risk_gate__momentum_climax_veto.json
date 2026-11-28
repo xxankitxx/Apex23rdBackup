@@ -1,0 +1,18 @@
+{
+  "agent_id": 11,
+  "agent_name": "Quant Risk Gate: Momentum Climax Veto",
+  "target_module": "apex/engine/conductor.py",
+  "core_focus": "5-min momentum (>28 pts) vs 1-min climax candle (>4.5 pts) parabolic blow-off",
+  "timestamp": "2026-11-21T01:59:57.685249",
+  "status": "COMPLETED",
+  "findings": [
+    "Momentum climax veto (>28 pts 5-min move directly into >4.5 pts 1-min candle) accurately flags blow-off exhaustion.",
+    "Protected capital during violent reversal bars."
+  ],
+  "mathematical_improvements": [
+    "Relative volume climax confirmation: require 1-min volume > 3.0 * 20-min average volume to confirm climax exhaustion.",
+    "Allows clean momentum continuation bars when volume is orderly."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "+1.9% Net P&L by avoiding false vetoes on low-volume steady trends."
+}

@@ -1,0 +1,76 @@
+BASELINE (the live account):
+sum +935.5 %  (without best day +403.5)  days up 8/13  worst -36.3  trades 103  winners 54  losers 49  win rate 52%  expiry +560.7 normal +374.8
+  10-19 +22  10-21 +48  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+
+=== P1 arbitration: honour c20_9y's refusal ===
+sum +1055.8 %  (without best day +523.7)  days up 8/13  worst -26.7  trades 95  winners 53  losers 42  win rate 56%  expiry +689.7 normal +366.1
+  10-19 +78  10-21 +51  10-26 +261  10-27 +532  10-29 +25  11-03 +8  11-04 -27  11-06 +100  11-09 +71  11-11 -5  11-12 -2  11-13 -24  11-16 -14
+  owners: {'c20_9y': 86, 'c20_9t': 8, 'c20_9s': 1}
+new - old: sum +120.2, mean +9.25 a day, better on 5, worse on 1, same on 7; sign-flip p 0.156
+  10-19 +57  10-21 +3  10-26 +0  10-27 +0  10-29 +0  11-03 +44  11-04 +0  11-06 +0  11-09 +28  11-11 -14  11-12 +2  11-13 +0  11-16 +0
+   removed trades: {'n': 10, 'win': 2, 'lose': 8, 'sum': -78.1, 'mean': -7.81, 'days': 6, 'p': 0.0149}
+
+=== P2 admit t28_fill behind the pool, 10:15-13:30 only ===
+sum +1137.6 %  (without best day +595.3)  days up 10/13  worst -39.1  trades 159  winners 86  losers 73  win rate 54%  expiry +625.2 normal +512.4
+  10-19 +78  10-21 +77  10-26 +298  10-27 +542  10-29 +35  11-03 -39  11-04 -23  11-06 +102  11-09 +44  11-11 +18  11-12 -1  11-13 +5  11-16 +1
+  owners: {'c20_9y': 75, 't28_fill': 68, 'c20_9s': 8, 'c20_9t': 8}
+new - old: sum +202.1, mean +15.55 a day, better on 12, worse on 1, same on 0; sign-flip p 0.001
+  10-19 +56  10-21 +29  10-26 +37  10-27 +10  10-29 +10  11-03 -3  11-04 +4  11-06 +2  11-09 +1  11-11 +9  11-12 +3  11-13 +29  11-16 +15
+   t28_fill trades taken, winners, days, sum of their returns: (68, 38, 13, 278.73)
+   last five sessions: 67.7 against 10.6
+
+=== P3 admit spot_pb45 behind the pool, 10:15-13:30 only ===
+sum +1245.8 %  (without best day +713.7)  days up 8/13  worst -36.3  trades 105  winners 63  losers 42  win rate 60%  expiry +669.8 normal +576.0
+  10-19 +86  10-21 +87  10-26 +261  10-27 +532  10-29 +82  11-03 -36  11-04 -3  11-06 +158  11-09 +88  11-11 +21  11-12 -8  11-13 -16  11-16 -6
+  owners: {'c20_9y': 73, 'spot_pb45': 14, 'c20_9t': 10, 'c20_9s': 7, 'c20_9v': 1}
+new - old: sum +310.2, mean +23.86 a day, better on 9, worse on 1, same on 3; sign-flip p 0.004
+  10-19 +64  10-21 +39  10-26 +0  10-27 +0  10-29 +57  11-03 +0  11-04 +24  11-06 +57  11-09 +45  11-11 +12  11-12 -4  11-13 +8  11-16 +8
+   spot_pb45 trades taken, winners, days, sum of their returns: (14, 11, 10, 273.747)
+   last five sessions: 80.0
+
+=== P1 + P2 ===
+sum +1272.2 %  (without best day +729.8)  days up 10/13  worst -22.9  trades 152  winners 85  losers 67  win rate 56%  expiry +778.4 normal +493.8
+  10-19 +160  10-21 +77  10-26 +298  10-27 +542  10-29 +35  11-03 +4  11-04 -23  11-06 +102  11-09 +72  11-11 -1  11-12 -1  11-13 +5  11-16 +1
+  owners: {'c20_9y': 76, 't28_fill': 68, 'c20_9t': 8}
+new - old: sum +336.6, mean +25.89 a day, better on 12, worse on 1, same on 0; sign-flip p 0.003
+  10-19 +138  10-21 +29  10-26 +37  10-27 +10  10-29 +10  11-03 +40  11-04 +4  11-06 +2  11-09 +29  11-11 -10  11-12 +3  11-13 +29  11-16 +15
+   last five sessions: 77.2
+
+=== P1 + P2 + P3 (spot_pb45 ahead of t28_fill) ===
+sum +1477.4 %  (without best day +935.1)  days up 10/13  worst -22.9  trades 142  winners 80  losers 62  win rate 56%  expiry +933.3 normal +544.0
+  10-19 +270  10-21 +71  10-26 +298  10-27 +542  10-29 +35  11-03 +4  11-04 -23  11-06 +139  11-09 +117  11-11 +27  11-12 -4  11-13 +6  11-16 -5
+  owners: {'c20_9y': 70, 't28_fill': 51, 'spot_pb45': 11, 'c20_9t': 10}
+new - old: sum +541.8, mean +41.68 a day, better on 12, worse on 1, same on 0; sign-flip p 0.000
+  10-19 +248  10-21 +23  10-26 +37  10-27 +10  10-29 +10  11-03 +40  11-04 +4  11-06 +39  11-09 +74  11-11 +18  11-12 -0  11-13 +29  11-16 +10
+   last five sessions: 141.2
+   16 Nov trades: [('c20_9y', '10:03:41', 'CE', -14.9), ('t28_fill', '10:24:28', 'PE', 9.3), ('t28_fill', '10:47:32', 'PE', -7.4), ('spot_pb45', '11:05:13', 'PE', 10.5)]
+
+=== near-misses, with lab.veto_test on c20_9y's own trades (the official shuffle) and the account ===
+-- N1 expiry day 13:30-14:30
+veto on ['c20_9y']: blocks 6 of 88 trades (4 losers, 2 winners, sum -18.4 %, on 3 days); kept win rate 0.549 (all 0.534), kept mean 8.48 (all 7.7); shuffle p 0.067
+new - old: sum +69.0, mean +5.31 a day, better on 3, worse on 1, same on 9; sign-flip p 0.497
+  10-19 +20  10-21 +0  10-26 +0  10-27 -46  10-29 +0  11-03 +44  11-04 +0  11-06 +0  11-09 +52  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+-- N2 normal day, trade WITH the opening gap, gap not filled
+veto on ['c20_9y']: blocks 8 of 88 trades (8 losers, 0 winners, sum -65.7 %, on 5 days); kept win rate 0.588 (all 0.534), kept mean 9.29 (all 7.7); shuffle p 0.022
+new - old: sum +75.4, mean +5.80 a day, better on 5, worse on 0, same on 8; sign-flip p 0.059
+  10-19 +0  10-21 +23  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +0  11-11 +9  11-12 +13  11-13 +16  11-16 +14
+-- N3 no book closed a trade on this side for 600 s
+veto on ['c20_9y']: blocks 6 of 88 trades (5 losers, 1 winners, sum -49.4 %, on 5 days); kept win rate 0.561 (all 0.534), kept mean 8.86 (all 7.7); shuffle p 0.012
+new - old: sum +157.3, mean +12.10 a day, better on 4, worse on 1, same on 8; sign-flip p 0.190
+  10-19 +40  10-21 +0  10-26 +0  10-27 +95  10-29 +0  11-03 -6  11-04 +0  11-06 +0  11-09 +23  11-11 +0  11-12 +0  11-13 +5  11-16 +0
+-- N4 normal day, this side already lost today in the account (state of the account, not a photograph item)
+new - old: sum +50.6, mean +3.89 a day, better on 5, worse on 0, same on 8; sign-flip p 0.063
+  10-19 +0  10-21 +6  10-26 +0  10-27 +0  10-29 +16  11-03 +0  11-04 +14  11-06 +0  11-09 +0  11-11 +0  11-12 +6  11-13 +10  11-16 +0
+-- N5 whipsaw pause (the shadow conductor_wp60): last two lost on opposite sides, 60 min
+new - old: sum +63.4, mean +4.88 a day, better on 4, worse on 0, same on 9; sign-flip p 0.126
+  10-19 +8  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 +12  11-04 +15  11-06 +0  11-09 +29  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+-- day stop: no entry after two losing trades
+sum +346.6 %  (without best day +85.7)  days up 7/13  worst -14.1  trades 48  winners 27  losers 21  win rate 56%  expiry +21.3 normal +325.3
+  10-19 +11  10-21 -14  10-26 +261  10-27 +21  10-29 +11  11-03 +4  11-04 -13  11-06 +100  11-09 -14  11-11 +9  11-12 -1  11-13 -14  11-16 -14
+  owners: {'c20_9y': 40, 'c20_9s': 4, 'c20_9t': 3, 'c20_9v': 1}
+new - old: sum -588.9, mean -45.30 a day, better on 4, worse on 5, same on 4; sign-flip p 0.206
+  10-19 -11  10-21 -62  10-26 +0  10-27 -511  10-29 -14  11-03 +40  11-04 +14  11-06 +0  11-09 -57  11-11 +0  11-12 +3  11-13 +10  11-16 +0
+-- one trade a day
+new - old: sum -784.4, mean -60.34 a day, better on 5, worse on 7, same on 1; sign-flip p 0.141
+  10-19 +26  10-21 -59  10-26 -176  10-27 -530  10-29 +16  11-03 +37  11-04 +24  11-06 -91  11-09 -55  11-11 -2  11-12 -4  11-13 +28  11-16 +0

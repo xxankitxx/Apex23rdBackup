@@ -1,0 +1,11 @@
+         idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+F1_rent_trend window normal        14      27     1.93     55.6       5.37    152.6     10.90  1.16        6      -43.8          272.2           267.2         -5.0             73            45.2           40.0
+F1_rent_trend window expiry         4      22     5.50     27.3      -4.54    -99.8    -24.95 -2.45        0      -43.0           95.7             5.6        -90.1             98            34.7           38.8
+          idea  split   days  sessions  trades  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+F2_fade60_rent window normal        14       0          272.2           272.2          0.0             55            40.0           40.0
+F2_fade60_rent window expiry         4       0           95.7            95.7          0.0             85            38.8           38.8
+            idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+F3_exp_rent_wide window normal        14       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN          272.2           272.2          0.0             55            40.0           40.0
+F3_exp_rent_wide window expiry         4      13     3.25      0.0      -17.7   -165.8    -41.45 -2.45      0.0      -78.1           95.7            -5.6       -101.3             88            35.2           38.8
+  window 0 2026-10-19 1
+equivalence evaluate_many vs arena.evaluate (window, F1): True [['normal', 27, 152.6, 267.2], ['expiry', 22, -99.8, 5.6]] [['normal', 27, 152.6, 267.2], ['expiry', 22, -99.8, 5.6]]

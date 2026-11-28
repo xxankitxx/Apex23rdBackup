@@ -1,0 +1,31 @@
+
+=== ch ===
+CH-brk rent900>=1                  trades  47 on 11 days  win  45 %  mean  +5.71  day-sum  +234.8  w/o best  +170.9  up/down 8/3  worst  -24.4  [signals 74]
+   normal: 42 tr, day-sum +158.9, w/o best +98.8, up/down 6/2 | expiry: 5 tr, day-sum +75.9, up/down 2/1 | 10-19+64 10-21+60 10-26+28 10-27+0 10-29+56 11-03+36 11-04-10 11-06+12 11-09-24 11-11-1 11-12+11 11-13+1
+   pooled behind the live pool: account  +915.4 (w/o best  +383.3), vs live  -20.1, better 4 worse 6 same 3, p 0.88, took 38; 10-21-14 10-26-80 10-29+20 11-03+22 11-04-0 11-06+37 11-09-20 11-11-1 11-12+19 11-13-3
+   as a FILLER with take-over  : account  +928.5 (w/o best  +396.5), vs live   -7.0, better 3 worse 7 same 3, p 0.94, took 37, take-overs 12; 10-21-8 10-26-86 10-29-18 11-03+16 11-04-2 11-06+99 11-09-20 11-11-1 11-12+15 11-13-4
+CH-brk rent600>=1                  trades  47 on 11 days  win  45 %  mean  +5.10  day-sum  +193.4  w/o best  +129.4  up/down 7/4  worst   -9.1  [signals 72]
+   normal: 43 tr, day-sum +102.1, w/o best +58.7, up/down 5/3 | expiry: 4 tr, day-sum +91.3, up/down 2/1 | 10-19+64 10-21+34 10-26+15 10-27+0 10-29+4 11-03+36 11-04-7 11-06+43 11-09-9 11-11-0 11-12+15 11-13-2
+   pooled behind the live pool: account  +778.7 (w/o best  +246.7), vs live -156.8, better 4 worse 6 same 3, p 0.24, took 38; 10-21-24 10-26-117 10-29-14 11-03+22 11-04+5 11-06-33 11-09-11 11-11+0 11-12+22 11-13-6
+   as a FILLER with take-over  : account +1016.7 (w/o best  +484.6), vs live  +81.1, better 5 worse 5 same 3, p 0.80, took 36, take-overs 13; 10-21-6 10-26-117 10-29-21 11-03+16 11-04+4 11-06+205 11-09-11 11-11+0 11-12+17 11-13-7
+CH-brk rent1800>=1                 trades  38 on  9 days  win  34 %  mean  +3.10  day-sum   +77.7  w/o best   +30.0  up/down 6/3  worst  -21.6  [signals 64]
+   normal: 34 tr, day-sum +50.1, w/o best +2.4, up/down 5/2 | expiry: 4 tr, day-sum +27.6, up/down 1/1 | 10-19+39 10-21+22 10-26+48 10-27+0 10-29+11 11-03+0 11-04-22 11-06-19 11-09-12 11-11+0 11-12+8 11-13+2
+   pooled behind the live pool: account  +789.1 (w/o best  +257.0), vs live -146.5, better 2 worse 5 same 6, p 0.12, took 28; 10-21-24 10-26-80 10-29-19 11-04-6 11-06-39 11-12+16 11-13+6
+   as a FILLER with take-over  : account  +833.9 (w/o best  +301.8), vs live -101.7, better 3 worse 4 same 6, p 0.33, took 26, take-overs 9; 10-21-24 10-26-83 10-29-19 11-04-8 11-06+18 11-12+13 11-13+1
+CH-brk rent900>=0.75               trades  65 on 11 days  win  38 %  mean  +4.31  day-sum  +284.0  w/o best  +122.2  up/down 6/5  worst  -24.4  [signals 120]
+   normal: 59 tr, day-sum +110.2, w/o best +12.8, up/down 4/4 | expiry: 6 tr, day-sum +173.8, up/down 2/1 | 10-19+162 10-21+36 10-26+9 10-27+0 10-29+16 11-03+36 11-04-10 11-06+97 11-09-24 11-11-7 11-12-16 11-13-15
+   pooled behind the live pool: account  +804.1 (w/o best  +272.0), vs live -131.5, better 4 worse 6 same 3, p 0.13, took 53; 10-21-23 10-26-80 10-29-15 11-03+22 11-04+1 11-06+1 11-09-20 11-11-6 11-12-14 11-13+3
+   as a FILLER with take-over  : account  +901.3 (w/o best  +369.2), vs live  -34.3, better 2 worse 8 same 3, p 0.78, took 49, take-overs 16; 10-21-8 10-26-86 10-29-30 11-03+16 11-04-2 11-06+119 11-09-20 11-11-6 11-12-18 11-13-2
+CH-net15 rent900>=1                trades  49 on 10 days  win  33 %  mean  +1.44  day-sum   +55.1  w/o best   -32.6  up/down 4/6  worst  -29.7  [signals 87]
+   normal: 44 tr, day-sum +35.5, w/o best -52.2, up/down 3/5 | expiry: 5 tr, day-sum +19.6, up/down 1/1 | 10-19+41 10-21+40 10-26-27 10-27+0 10-29-11 11-03+0 11-04-30 11-06+88 11-09-21 11-11-7 11-12+8 11-13-25
+   pooled behind the live pool: account  +797.0 (w/o best  +265.0), vs live -138.5, better 2 worse 8 same 3, p 0.51, took 39; 10-19-8 10-21-35 10-26-154 10-29-16 11-04-17 11-06+106 11-09-13 11-11-0 11-12+16 11-13-16
+   as a FILLER with take-over  : account  +936.4 (w/o best  +404.3), vs live   +0.8, better 2 worse 8 same 3, p 1.00, took 38, take-overs 12; 10-19-10 10-21-15 10-26-105 10-29-26 11-04-17 11-06+191 11-09-13 11-11-0 11-12+14 11-13-16
+CH-net25 rent900>=1                trades  47 on 10 days  win  36 %  mean  +3.17  day-sum  +137.2  w/o best    +1.4  up/down 4/6  worst  -24.2  [signals 78]
+   normal: 42 tr, day-sum +24.7, w/o best -29.0, up/down 3/5 | expiry: 5 tr, day-sum +112.5, up/down 1/1 | 10-19+136 10-21+33 10-26-1 10-27+0 10-29-16 11-03+0 11-04-21 11-06+54 11-09-23 11-11-8 11-12+8 11-13-24
+   pooled behind the live pool: account  +828.6 (w/o best  +296.6), vs live -106.9, better 3 worse 7 same 3, p 0.67, took 36; 10-19+56 10-21-35 10-26-148 10-29-16 11-04-3 11-06+55 11-09-13 11-11-1 11-12+16 11-13-17
+   as a FILLER with take-over  : account  +874.0 (w/o best  +342.0), vs live  -61.5, better 3 worse 7 same 3, p 0.61, took 34, take-overs 13; 10-19+20 10-21-12 10-26-140 10-29-26 11-04-9 11-06+124 11-09-13 11-11-1 11-12+14 11-13-17
+CH-brk IV<=day median              trades 122 on 12 days  win  34 %  mean  +0.81  day-sum  +109.9  w/o best   -19.3  up/down 5/7  worst  -64.4  [signals 304]
+   normal: 81 tr, day-sum -5.2, w/o best -134.4, up/down 3/5 | expiry: 41 tr, day-sum +115.0, up/down 2/2 | 10-19+94 10-21-20 10-26-46 10-27+97 10-29+8 11-03-12 11-04-25 11-06+129 11-09-64 11-11-25 11-12-30 11-13+3
+   pooled behind the live pool: account  +541.0 (w/o best  +244.9), vs live -394.5, better 4 worse 8 same 1, p 0.22, took 91; 10-19+34 10-21-22 10-26-153 10-27-236 10-29-8 11-03-9 11-04-4 11-06+37 11-09-51 11-11-17 11-12+2 11-13+32
+   as a FILLER with take-over  : account  +587.8 (w/o best  +279.4), vs live -347.7, better 3 worse 9 same 1, p 0.28, took 88, take-overs 31; 10-19+46 10-21-22 10-26-157 10-27-224 10-29-22 11-03-13 11-04-11 11-06+99 11-09-35 11-11-26 11-12-2 11-13+18
+   [84 s]

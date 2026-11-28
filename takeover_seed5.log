@@ -1,0 +1,16 @@
+seed 5 mode grid dt 1.0 members [('M1', 'R-P', 1), ('M2', None, 1), ('F1', 'R-P', 2)] guards []
+ differs in: ['trades', 'capital']
+  step 0 t+0.0 fired [] filled [] closed [] account: [('flat', {'why': 'flat: no eligible trigger'})] -> None
+  step 60 t+60.0 fired [] filled [] closed [] account: [('flat', {'why': 'flat: no eligible trigger'})] -> None
+  step 68 t+68.0 fired ['F1'] filled [] closed [] account: [('owner', {'book': 'F1', 'why': 'made up F1'})] -> owner
+  step 69 t+69.0 fired [] filled ['F1'] closed [] account: [('entry', {'book': 'F1', 'why': 'made up F1'})] -> entry
+  step 72 t+72.0 fired ['M2'] filled [] closed [] account: [('takeover_wait', {'book': 'F1', 'to': 'M2', 'why': 'keep current trade until replacement fill'}), ('occupied', {'book': 'M2', 'by': 'F1'})] -> None
+  step 73 t+73.0 fired [] filled [] closed ['F1'] account: [('exit', {'book': 'F1', 'exit': 101.4}), ('flat', {'why': 'flat: no eligible trigger'})] -> exit
+  step 74 t+74.0 fired [] filled ['M2'] closed [] account: [] -> None
+  step 75 t+75.0 fired [] filled [] closed ['M2'] account: [] -> None
+ engine account: [('F1', 99.45, 101.4, 975)] capital 101901.25
+ twin account  : [('F1', 99.45, 101.4, 975), ('M2', 137.15, 135.55, 715)] capital 100757.25 counts {'occupied': 1}
+ twin log: [(72.0, 'takeover_wait', 'M2', None, '')]
+  book M1 []
+  book M2 [(72.0, 74.0, 75.0, '25100|CE', 137.15, 135.55, None)]
+  book F1 [(68.0, 69.0, 73.0, '24900|PE', 99.45, 101.4, None)]

@@ -1,0 +1,79 @@
+found 2026-05-12 7s
+found 2026-05-19 12s
+found 2026-05-26 17s
+found 2026-06-02 22s
+found 2026-06-09 27s
+found 2026-06-16 32s
+found 2026-06-23 37s
+found 2026-06-30 42s
+found 2026-07-07 44s
+found 2026-07-14 48s
+found 2026-07-28 51s
+found 2026-08-04 54s
+found 2026-08-25 58s
+found 2026-09-01 70s
+found 2026-09-08 77s
+found 2026-09-15 122s
+found 2026-09-22 131s
+found 2026-09-29 134s
+found 2026-10-13 137s
+judged 2025-11-18 141s
+judged 2025-11-25 145s
+judged 2025-12-02 148s
+judged 2025-12-09 154s
+judged 2025-12-16 156s
+judged 2025-12-23 159s
+judged 2025-12-30 163s
+judged 2026-01-06 166s
+judged 2026-01-13 179s
+judged 2026-01-20 183s
+judged 2026-01-27 192s
+judged 2026-02-03 203s
+judged 2026-03-02 208s
+judged 2026-03-10 213s
+judged 2026-03-17 215s
+judged 2026-03-24 221s
+judged 2026-03-30 227s
+judged 2026-04-28 229s
+judged 2026-05-05 233s
+ split    null  seeds  idea_per_trade  null_pt_mean  null_pt_sd  pt_z  pt_seeds_beaten  idea_day_sum  null_ds_mean  null_ds_sd  ds_z  ds_seeds_beaten
+ found overall     25            5.34         -0.67        1.36  4.41               25         324.2         -74.0        93.0  4.28               25
+ found  pertag     25            5.34         -0.37        1.92  2.98               24         324.2         -44.1       133.0  2.77               25
+judged overall     25            2.09         -1.87        2.26  1.75               24          79.8        -135.2       145.1  1.48               23
+judged  pertag     25            2.09         -0.76        2.17  1.32               25          79.8         -69.4       143.5  1.04               24
+repro
+                     count   mean     sum
+split  tag                               
+found  fb_or15          24   8.80  211.10
+       gk_mom            9  11.22  101.01
+       hmm_follow10     40   1.93   77.40
+judged fb_or15          28   3.10   86.93
+       gk_mom            9  15.31  137.80
+       hmm_follow10     38  -1.79  -67.87
+delay30
+                     count   mean     sum
+split  tag                               
+found  fb_or15          24   5.06  121.54
+       gk_mom            8  13.60  108.76
+       hmm_follow10     40   1.03   41.09
+judged fb_or15          29   0.46   13.20
+       gk_mom            9  -5.47  -49.26
+       hmm_follow10     40  -5.25 -210.04
+delay120
+                     count  mean     sum
+split  tag                              
+found  fb_or15          24 -1.64  -39.43
+       gk_mom           10  7.05   70.47
+       hmm_follow10     40  4.63  185.34
+judged fb_or15          29  6.54  189.60
+       gk_mom            9  8.94   80.42
+       hmm_follow10     38 -4.87 -185.03
+                count  mean     sum
+split  oi_exit                     
+found  False       67  5.90  395.41
+       True         6 -0.98   -5.90
+judged False       69  2.75  189.77
+       True         6 -5.48  -32.91
+window False        9  4.32   38.89
+       True         1 -5.13   -5.13
+done 243s

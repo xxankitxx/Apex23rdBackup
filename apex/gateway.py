@@ -52,7 +52,7 @@ T = None
 B = None
 LAST_STATE = b"{}"
 LAST_OK = None             # engine_ok_s (WP-2) scraped from the latest blob, for hb frames
-MAX_CONN = 4               # per websocket endpoint
+MAX_CONN = 16              # per websocket endpoint (supports multi-tab & fast reconnects)
 CONN = {"ticks": 0, "state": 0}
 HB_AFTER_S = 1.0           # /ws/state: heartbeat frame after this long without a new blob
 _OK_RE = re.compile(rb'"engine_ok_s":(null|-?[0-9.eE+-]+)')
@@ -241,7 +241,7 @@ async def _ticks_pump(ws: WebSocket):
         if t - last_hdr >= 1.0:
             last_hdr = t
             T.set("gateway_hb_ns", time.time_ns())
-        await asyncio.sleep(0.004)
+        await asyncio.sleep(0.02)
 
 
 @app.websocket("/ws/state")

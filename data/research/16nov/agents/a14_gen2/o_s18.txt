@@ -1,0 +1,10 @@
+n02_ctl_mr: range-mode trades sum +125.4 % at ask-bid (+155.0 at LTP); rotated patterns give a mean of +45.4, sd 65.3; share of rotations at least as good: 0.114 (10 days where the flag changes during the day)
+n02_relax: range-mode trades sum -13.5 % at ask-bid (+13.2 at LTP); rotated patterns give a mean of -52.7, sd 29.7; share of rotations at least as good: 0.100 (9 days where the flag changes during the day)
+n01_ctl_price: range-mode trades sum -136.8 % at ask-bid (-116.4 at LTP); rotated patterns give a mean of -67.1, sd 56.9; share of rotations at least as good: 0.886 (10 days where the flag changes during the day)
+
+book (range mode on)    sum   diff  diff_wo_best  better  worse      p  book_trades  book_days  book_wins
+          n02_ctl_mr 1412.1  476.5         235.1       8      2 0.0122          232         10        136
+           n02_relax  891.6  -44.0         -57.3       5      4 0.9408           73          9         41
+       n01_ctl_price  673.1 -262.4        -282.6       2      8 0.0638          198         10         87
+          n01_absorb  945.3    9.8          -1.7       1      1 1.0000            2          2          1
+         fade_switch  432.0 -503.5        -520.3       3      7 0.0792          163         10         82

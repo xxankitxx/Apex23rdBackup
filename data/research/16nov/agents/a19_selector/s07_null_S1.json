@@ -1,0 +1,16 @@
+{
+ "cells": "S1",
+ "baseline": 935.5,
+ "selector": 941.5,
+ "selector_diff": 6.0,
+ "n_draw": 60,
+ "null_mean_diff": 29.4,
+ "null_sd": 132.4,
+ "null_min_diff": -200.8,
+ "null_q25_diff": -60.7,
+ "null_median_diff": 16.8,
+ "null_q75_diff": 84.7,
+ "null_max_diff": 577.6,
+ "p_selector_vs_null": 0.508,
+ "null_share_above_baseline": 0.517
+}

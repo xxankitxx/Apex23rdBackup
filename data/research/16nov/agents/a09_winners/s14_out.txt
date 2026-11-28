@@ -1,0 +1,56 @@
+c20_9y expiry trades by er_day at the trigger (the trade itself, no sibling):
+        n  days  winners  sum_ret  mean_ret  sum_peak  runners_25  runners_40  med_peak
+hi                                                                                     
+False  31     4       21   422.34     13.62   1042.03          16          12     26.10
+True   25     4       12    -0.55     -0.02    420.32           5           2     12.57
+                   n  sum_ret  sum_peak  runners_40
+day        hi                                      
+2026-10-19 False   9    115.5     313.2           5
+           True    5     -8.7      77.4           1
+2026-10-27 False   9    208.6     386.6           4
+           True    4     23.5     100.8           1
+2026-11-03 False   1      0.6      15.6           0
+           True    8      0.3     109.6           0
+2026-11-09 False  12     97.6     326.7           3
+           True    8    -15.7     132.5           0
+
+== c20_9e: 48 expiry pairs on 4 days; mean(quick - 9y) when er_day >= 0.08 minus when < 0.08 = +15.80 % a trade; within-day permutation p (one-sided) = 0.001
+       pairs  quick_better  quick_worse   sum_d  mean_d  median_d
+hi                                                               
+False     25             4           16 -338.04  -13.52     -7.14
+True      23            13            7   52.38    2.28      2.56
+day   2026-10-19       2026-10-27       2026-11-03 2026-11-09      
+hi         False True       False True       True       False True 
+pairs        8.0   5.0        8.0   4.0        8.0        9.0   6.0
+sum_d      -62.3  -0.1     -168.2 -15.7       13.6     -107.6  54.6
+
+== c20_9t: 40 expiry pairs on 4 days; mean(quick - 9y) when er_day >= 0.08 minus when < 0.08 = +4.15 % a trade; within-day permutation p (one-sided) = 0.289
+       pairs  quick_better  quick_worse   sum_d  mean_d  median_d
+hi                                                               
+False     21             3            9 -100.49   -4.79       0.0
+True      19             8            5  -12.10   -0.64       0.0
+day   2026-10-19       2026-10-27       2026-11-03 2026-11-09      
+hi         False True       False True       True       False True 
+pairs        7.0   2.0        6.0   3.0        8.0        8.0   6.0
+sum_d      -29.3 -31.8      -38.2 -19.1        1.5      -32.9  37.3
+
+== c20_9h: 50 expiry pairs on 4 days; mean(quick - 9y) when er_day >= 0.08 minus when < 0.08 = +4.13 % a trade; within-day permutation p (one-sided) = 0.328
+       pairs  quick_better  quick_worse   sum_d  mean_d  median_d
+hi                                                               
+False     25             9            6 -111.29   -4.45       0.0
+True      25             8            1   -7.98   -0.32       0.0
+day   2026-10-19       2026-10-27       2026-11-03 2026-11-09      
+hi         False True       False True       True       False True 
+pairs        8.0   5.0        7.0   4.0        8.0       10.0   8.0
+sum_d        8.1 -36.3      -91.0   3.4       16.0      -28.5   9.0
+
+== fx_c20_9y: 48 expiry pairs on 4 days; mean(quick - 9y) when er_day >= 0.08 minus when < 0.08 = +12.21 % a trade; within-day permutation p (one-sided) = 0.011
+       pairs  quick_better  quick_worse   sum_d  mean_d  median_d
+hi                                                               
+False     26             6            9 -262.32  -10.09       0.0
+True      22            10            4   46.61    2.12       0.0
+day   2026-10-19       2026-10-27       2026-11-03 2026-11-09      
+hi         False True       False True       True       False True 
+pairs        8.0   5.0        8.0   4.0        8.0       10.0   5.0
+sum_d        0.0   0.0     -164.5   1.1       11.8      -97.9  33.7
+

@@ -1,0 +1,11 @@
+             idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+F3_cusum_flip_h55 judged normal        90     187     2.08     32.1      -0.12      7.9      0.09  0.03       27      -47.9          375.8           277.9        -97.9            370            33.5           36.2
+F3_cusum_flip_h55 judged expiry         5       8     1.60     25.0      -1.64    -12.8     -2.56 -0.20        1      -28.7            0.0           -12.8        -12.8              8            25.0            NaN
+F3_cusum_flip_h55 window normal        14      48     3.43     37.5      -0.62    -22.6     -1.62 -0.21        4      -24.6          272.2           400.6        128.4             80            45.0           40.0
+F3_cusum_flip_h55 window expiry         4      24     6.00     20.8      -4.48   -116.0    -29.00 -4.51        0      -40.1           95.7           118.9         23.2             87            35.6           38.8
+          ac1   sd15       em  ratio  flips
+split                                      
+found  -0.248  4.655  167.497  1.145  0.839
+judged -0.133  4.570  225.761  0.888  1.710
+window  0.009  4.881  238.115  0.796  3.429
+done final3

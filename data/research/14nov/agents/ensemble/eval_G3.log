@@ -1,0 +1,7 @@
+idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+  G3  found normal        90     258     2.87     48.8       3.21    879.3      9.77  3.07       52      -39.4         -361.8           388.0        749.8            349            41.3           31.3
+  G3  found expiry        23      82     3.57     35.4       4.83    461.8     20.08  1.29        9      -71.7         -251.1           142.7        393.8            204            26.5           23.8
+  G3 judged normal        90     302     3.36     38.4      -0.01     52.9      0.59  0.19       40      -73.5          375.8           105.8       -270.0            413            37.3           36.2
+  G3 judged expiry        23      91     3.96     26.4      -0.18   -184.4     -8.02 -1.24        6      -79.3            0.0          -184.4       -184.4             91            26.4            NaN
+  G3 window normal        14      59     4.21     32.2      -1.81   -130.7     -9.33 -2.08        4      -37.0          272.2           112.5       -159.7             79            35.4           40.0
+  G3 window expiry         4      22     5.50     13.6      -5.55    -27.0     -6.75 -0.16        2      -84.6           95.7           134.4         38.7             81            40.7           38.8

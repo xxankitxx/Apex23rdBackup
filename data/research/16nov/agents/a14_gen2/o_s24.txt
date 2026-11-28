@@ -1,0 +1,10 @@
+file fut_2026-11-23_x_0_2026-11-06.parquet  broker rows 14831  broker seconds with a print 14310 of 21900
+level difference broker - engine: median -0.25  5 % / 95 % [-6.2   5.65]
+broker shifted -10 s: corr of 5-s changes 0.025   broker shifted  -9 s: corr of 5-s changes 0.037   broker shifted  -8 s: corr of 5-s changes 0.047   
+broker shifted  -7 s: corr of 5-s changes 0.049   broker shifted  -6 s: corr of 5-s changes 0.050   broker shifted  -5 s: corr of 5-s changes 0.058   
+broker shifted  -4 s: corr of 5-s changes 0.058   broker shifted  -3 s: corr of 5-s changes 0.076   broker shifted  -2 s: corr of 5-s changes 0.158   
+broker shifted  -1 s: corr of 5-s changes 0.251   broker shifted  +0 s: corr of 5-s changes 0.330   broker shifted  +1 s: corr of 5-s changes 0.419   
+broker shifted  +2 s: corr of 5-s changes 0.480   broker shifted  +3 s: corr of 5-s changes 0.413   broker shifted  +4 s: corr of 5-s changes 0.313   
+broker shifted  +5 s: corr of 5-s changes 0.227   broker shifted  +6 s: corr of 5-s changes 0.132   broker shifted  +7 s: corr of 5-s changes 0.048   
+broker shifted  +8 s: corr of 5-s changes 0.029   broker shifted  +9 s: corr of 5-s changes 0.033   broker shifted +10 s: corr of 5-s changes 0.026   
+

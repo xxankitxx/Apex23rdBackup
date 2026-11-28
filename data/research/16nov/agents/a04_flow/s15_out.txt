@@ -1,0 +1,45 @@
+cut-off learned from earlier days (R2): 10-19 None  10-21 None  10-26 None  10-27 0.69  10-29 0.69  11-03 0.69  11-04 0.69  11-06 0.69  11-09 0.69  11-11 0.69  11-12 0.69  11-13 0.69  11-16 0.69
+   for reference, the flagged non-c20 mean return on ALL earlier days at each cut-off, by day:
+   before 10-27: >0.60: +1.20 (1099)  >0.63: +1.56 (880)  >0.66: +2.16 (718)  >0.69: -0.65 (508)  >0.72: +0.03 (327)  >0.75: +1.15 (109)  >0.78: +2.48 (74)
+   before 10-29: >0.60: +0.36 (1452)  >0.63: +1.03 (1117)  >0.66: +1.62 (879)  >0.69: -0.73 (620)  >0.72: +0.54 (368)  >0.75: +1.28 (122)  >0.78: +2.51 (83)
+   before 11-03: >0.60: +0.31 (1707)  >0.63: +0.84 (1337)  >0.66: +1.37 (1046)  >0.69: -0.67 (720)  >0.72: +0.38 (442)  >0.75: +0.81 (168)  >0.78: +3.06 (97)
+   before 11-04: >0.60: +0.24 (2013)  >0.63: +0.60 (1522)  >0.66: +1.04 (1167)  >0.69: -0.74 (806)  >0.72: +0.45 (477)  >0.75: +0.84 (182)  >0.78: +2.78 (109)
+   before 11-06: >0.60: +0.20 (2335)  >0.63: +0.50 (1806)  >0.66: +0.89 (1396)  >0.69: -0.66 (931)  >0.72: +0.47 (546)  >0.75: +0.85 (215)  >0.78: +2.14 (133)
+   before 11-09: >0.60: +0.12 (2599)  >0.63: +0.48 (1971)  >0.66: +0.88 (1515)  >0.69: -0.61 (1009)  >0.72: +0.39 (587)  >0.75: +0.67 (248)  >0.78: +1.80 (149)
+   before 11-11: >0.60: +0.29 (3302)  >0.63: +0.66 (2555)  >0.66: +0.59 (1956)  >0.69: -0.83 (1369)  >0.72: -0.18 (794)  >0.75: -0.69 (341)  >0.78: -0.13 (191)
+   before 11-12: >0.60: +0.26 (3563)  >0.63: +0.61 (2758)  >0.66: +0.57 (2098)  >0.69: -0.70 (1472)  >0.72: -0.14 (856)  >0.75: -0.63 (371)  >0.78: -0.05 (208)
+   before 11-13: >0.60: +0.18 (3845)  >0.63: +0.51 (2986)  >0.66: +0.51 (2241)  >0.69: -0.70 (1540)  >0.72: -0.20 (897)  >0.75: -0.63 (381)  >0.78: -0.02 (211)
+   before 11-16: >0.60: +0.08 (3992)  >0.63: +0.39 (3097)  >0.66: +0.37 (2327)  >0.69: -0.83 (1602)  >0.72: -0.43 (942)  >0.75: -1.04 (405)  >0.78: -0.04 (214)
+
+(a) live pool; simulator check 0.0000
+   walk-forward chase check on the five live books: account +902.1 (-33.5 vs live), w/o best day +356.0, days up 7/13, trades 94 (W 48, L 46), better 3 worse 2 same 8, first 7 sessions +17.0, last 6 -50.4
+   diff by day: 10-19 +0  10-21 +0  10-26 +0  10-27 +14  10-29 +0  11-03 -4  11-04 +7  11-06 +0  11-09 -53  11-11 +0  11-12 +2  11-13 +0  11-16 +0
+   c20_9y trades blocked 10 (6 W, sum +39.7) on 4 days
+
+(t28_gap) LIVE + t28_gap; simulator check 0.0000
+   blind: +1009.4 (+73.9 vs live)
+   check on the book only, fixed 0.69: +1065.1 (+129.6 vs live: better 6 worse 6; +55.7 vs blind: better 2 worse 1); t28_gap trades flagged 17 (4 W, sum -69.0); last 6 sessions vs live +18.9
+   check on the book only, walk-forward: +1077.8 (+142.2 vs live: better 6 worse 6; +68.3 vs blind: better 2 worse 0); t28_gap trades flagged 9 (1 W, sum -54.6); last 6 sessions vs live +18.9
+   check on every pool book, walk-forward: +1014.8 (+79.3 vs live: better 7 worse 6; +5.4 vs blind: better 4 worse 1); t28_gap trades flagged 9 (1 W, sum -54.6); last 6 sessions vs live +25.1
+
+(lvl_trail_re) LIVE + lvl_trail_re; simulator check 0.0000
+   blind: +1024.0 (+88.5 vs live)
+   check on the book only, fixed 0.69: +1079.8 (+144.2 vs live: better 6 worse 6; +55.7 vs blind: better 2 worse 1); lvl_trail_re trades flagged 17 (4 W, sum -69.0); last 6 sessions vs live +33.6
+   check on the book only, walk-forward: +1092.4 (+156.9 vs live: better 6 worse 6; +68.3 vs blind: better 2 worse 0); lvl_trail_re trades flagged 9 (1 W, sum -54.6); last 6 sessions vs live +33.6
+   check on every pool book, walk-forward: +1029.4 (+93.9 vs live: better 7 worse 6; +5.4 vs blind: better 4 worse 1); lvl_trail_re trades flagged 9 (1 W, sum -54.6); last 6 sessions vs live +39.8
+
+the bench's own numbers for the live pool, fixed cut-offs:
+--- block when w['with_vol_share300'] > 0.69
+veto on ['c20_9y']: blocks 14 of 88 trades (8 losers, 6 winners, sum -20.0 %, on 5 days); kept win rate 0.554 (all 0.534), kept mean 9.42 (all 7.7); shuffle p 0.037
+sum +1043.3 %  (without best day +497.2)  days up 7/13  worst -40.7  trades 88  winners 47  losers 41  win rate 53%  expiry +679.7 normal +363.6
+  10-19 +184  10-21 +48  10-26 +240  10-27 +546  10-29 +25  11-03 -41  11-04 -19  11-06 +100  11-09 -9  11-11 +9  11-12 -2  11-13 -24  11-16 -14
+  owners: {'c20_9y': 72, 'c20_9s': 9, 'c20_9t': 7}
+new - old: sum +107.8, mean +8.29 a day, better on 4, worse on 3, same on 6; sign-flip p 0.763
+  10-19 +162  10-21 +0  10-26 -21  10-27 +14  10-29 +0  11-03 -4  11-04 +7  11-06 +0  11-09 -52  11-11 +0  11-12 +2  11-13 +0  11-16 +0
+--- block when w['with_vol_share300'] > 0.72
+veto on ['c20_9y']: blocks 10 of 88 trades (6 losers, 4 winners, sum -62.1 %, on 5 days); kept win rate 0.551 (all 0.534), kept mean 9.48 (all 7.7); shuffle p 0.017
+sum +1041.2 %  (without best day +528.0)  days up 8/13  worst -40.7  trades 93  winners 50  losers 43  win rate 54%  expiry +677.7 normal +363.6
+  10-19 +142  10-21 +48  10-26 +240  10-27 +513  10-29 +25  11-03 -41  11-04 -19  11-06 +100  11-09 +63  11-11 +9  11-12 -2  11-13 -24  11-16 -14
+  owners: {'c20_9y': 76, 'c20_9s': 9, 'c20_9t': 8}
+new - old: sum +105.7, mean +8.13 a day, better on 4, worse on 3, same on 6; sign-flip p 0.620
+  10-19 +121  10-21 +0  10-26 -21  10-27 -19  10-29 +0  11-03 -4  11-04 +7  11-06 +0  11-09 +20  11-11 +0  11-12 +2  11-13 +0  11-16 +0

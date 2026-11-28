@@ -1,0 +1,23 @@
+found   normal  idea2 n 275 pt   1.36 ds   411.8 w 38.9 t 1.31 (phaseB pt 1.36 ds 411.8) | nullC pt   0.43 sd  0.82 [np.float64(-0.08), np.float64(1.56), np.float64(-0.6), np.float64(0.56), np.float64(0.73)]  ds   265.3 sd  409.2 [np.float64(238.6), np.float64(933.1), np.float64(-184.6), np.float64(204.9), np.float64(134.3)] w 33.8
+      fa_S10 idea pt   1.06 (n 238)  nullC pt mean  -0.36 [np.float64(-1.14), np.float64(0.55), np.float64(-0.84), np.float64(0.04), np.float64(-0.4)]
+      fo_S60 idea pt   3.34 (n 37)  nullC pt mean   5.51 [np.float64(6.74), np.float64(8.06), np.float64(0.88), np.float64(3.91), np.float64(7.97)]
+found   expiry  idea2 n 97 pt   4.09 ds   417.2 w 36.1 t 1.67 (phaseB pt 4.09 ds 417.2) | nullC pt  -2.19 sd  4.28 [np.float64(2.66), np.float64(-4.64), np.float64(-6.19), np.float64(-5.03), np.float64(2.26)]  ds  -149.3 sd  394.7 [np.float64(330.2), np.float64(-387.1), np.float64(-532.2), np.float64(-378.9), np.float64(221.3)] w 28.8
+      fa_S10 idea pt   3.42 (n 87)  nullC pt mean  -2.43 [np.float64(2.51), np.float64(-4.7), np.float64(-6.61), np.float64(-5.17), np.float64(1.84)]
+      fo_S60 idea pt   9.92 (n 10)  nullC pt mean  -0.13 [np.float64(3.97), np.float64(-4.09), np.float64(-2.57), np.float64(-3.84), np.float64(5.87)]
+judged  normal  idea2 n 291 pt   1.14 ds   250.9 w 36.1 t 0.82 (phaseB pt 1.14 ds 250.9) | nullC pt   1.69 sd  1.76 [np.float64(1.23), np.float64(-0.79), np.float64(1.51), np.float64(4.0), np.float64(2.5)]  ds   530.6 sd  624.5 [np.float64(329.3), np.float64(-298.0), np.float64(395.8), np.float64(1374.3), np.float64(851.4)] w 38.4
+      fa_S10 idea pt   1.33 (n 251)  nullC pt mean   1.69 [np.float64(1.02), np.float64(-0.17), np.float64(1.16), np.float64(3.97), np.float64(2.48)]
+      fo_S60 idea pt  -0.04 (n 40)  nullC pt mean   1.68 [np.float64(2.54), np.float64(-4.69), np.float64(3.7), np.float64(4.22), np.float64(2.64)]
+judged  expiry  idea2 n 5 pt  -7.28 ds   -35.9 w 0.0 t -2.31 (phaseB pt -7.75 ds -30.5) | nullC pt  -3.27 sd  7.50 [np.float64(1.88), np.float64(-12.7), np.float64(-4.84), np.float64(-7.05), np.float64(6.35)]  ds   -15.5 sd   36.8 [np.float64(9.3), np.float64(-60.8), np.float64(-23.6), np.float64(-35.0), np.float64(32.6)] w 24.0
+      fa_S10 idea pt  -7.46 (n 4)  nullC pt mean  -1.03 [np.float64(4.89), np.float64(-12.12), np.float64(-1.13), np.float64(-4.03), np.float64(7.25)]
+      fo_S60 idea pt  -6.56 (n 1)  nullC pt mean -12.24 [np.float64(-10.18), np.float64(-15.01), np.float64(-19.65), np.float64(-19.11), np.float64(2.75)]
+window  normal  idea2 n 63 pt  -1.26 ds   -93.1 w 30.2 t -1.28 (phaseB pt -1.26 ds -93.1) | nullC pt   1.23 sd  2.42 [np.float64(-2.41), np.float64(1.03), np.float64(0.87), np.float64(2.55), np.float64(4.12)]  ds    93.9 sd  197.1 [np.float64(-151.8), np.float64(31.5), np.float64(51.9), np.float64(150.6), np.float64(387.4)] w 36.5
+      fa_S10 idea pt  -1.39 (n 57)  nullC pt mean   0.71 [np.float64(-2.75), np.float64(0.55), np.float64(0.23), np.float64(1.75), np.float64(3.79)]
+      fo_S60 idea pt  -0.01 (n 6)  nullC pt mean   6.15 [np.float64(0.85), np.float64(5.53), np.float64(6.92), np.float64(10.2), np.float64(7.25)]
+window  expiry  idea2 n 20 pt  -7.30 ds  -132.2 w 25.0 t -5.04 (phaseB pt -7.3 ds -132.2) | nullC pt   0.48 sd  3.74 [np.float64(3.86), np.float64(-2.16), np.float64(3.51), np.float64(-4.66), np.float64(1.83)]  ds     3.1 sd   68.7 [np.float64(91.8), np.float64(-35.9), np.float64(30.9), np.float64(-89.1), np.float64(17.7)] w 37.0
+      fa_S10 idea pt  -7.42 (n 18)  nullC pt mean   1.33 [np.float64(4.68), np.float64(-2.24), np.float64(4.14), np.float64(-3.69), np.float64(3.75)]
+      fo_S60 idea pt  -6.21 (n 2)  nullC pt mean  -7.23 [np.float64(-3.54), np.float64(-1.43), np.float64(-2.2), np.float64(-13.43), np.float64(-15.54)]
+
+judged normal day_sum idea 250.9 d30 -43.7 diff -294.5
+worst 8 day diffs {'2026-01-22': -115.6, '2026-01-21': -59.6, '2026-01-19': -43.6, '2026-01-23': -37.7, '2026-01-16': -21.8, '2025-11-24': -19.8, '2025-12-08': -19.4, '2026-02-02': -16.5}
+best 5 {'2026-03-05': 6.3, '2025-11-21': 11.6, '2026-01-14': 14.0, '2025-12-05': 34.4, '2025-11-19': 67.7}
+diff without worst 5 days -16.3  days d30 worse: 32 better: 19

@@ -1,0 +1,83 @@
+
+2026-06-10 dte0=False dte=4: fwd max|diff| 0.0000  fs max|diff| 0.0000
+  fade signals: hand []  arena []  same=True
+  champion: hand 4 trades, arena 4
+    in 3929/3929 out 4865/4865 PE K 23400/23400 e 213.34/213.34 ret -7.63/-7.63 TRAIL/TRAIL
+    in 5147/5147 out 10548/10548 CE K 23300/23300 e 214.28/214.28 ret +11.30/+11.30 TIME/TIME
+    in 12848/12848 out 13567/13567 PE K 23400/23400 e 191.40/191.40 ret -11.11/-11.11 TRAIL/TRAIL
+    in 15349/15349 out 20750/20750 PE K 23450/23450 e 196.24/196.24 ret +46.70/+46.70 TIME/TIME
+    price series 23400 PE: max rel diff 4.92e-12
+  fade20: hand 0 trades, arena 0
+
+2026-07-22 dte0=False dte=4: fwd max|diff| 0.0000  fs max|diff| 0.0000
+  fade signals: hand []  arena []  same=True
+  champion: hand 2 trades, arena 2
+    in 4520/4520 out 6179/6179 PE K 24050/24050 e 189.96/189.96 ret -7.98/-7.98 TRAIL/TRAIL
+    in 11377/11377 out 12792/12792 PE K 24050/24050 e 199.98/199.98 ret -5.32/-5.32 TRAIL/TRAIL
+    price series 24050 PE: max rel diff 5.01e-12
+  fade20: hand 0 trades, arena 0
+
+2026-09-15 dte0=True dte=0: fwd max|diff| 0.0000  fs max|diff| 0.0000
+  fade signals: hand [(2459, 'CE'), (5519, 'CE'), (18059, 'CE')]  arena [(2459, 'CE'), (5519, 'CE'), (18059, 'CE')]  same=True
+  champion: hand 12 trades, arena 12
+    in 2093/2093 out 2905/2905 PE K 23450/23450 e 70.69/70.69 ret +35.41/+35.41 TRAIL/TRAIL
+    in 3347/3347 out 3472/3472 PE K 23400/23400 e 73.84/73.84 ret -16.19/-16.19 SL/SL
+    in 4491/4491 out 5392/5392 PE K 23400/23400 e 75.80/75.80 ret +9.42/+9.42 TIME/TIME
+    in 5523/5523 out 6418/6418 PE K 23350/23350 e 64.84/64.84 ret -11.88/-11.88 TRAIL/TRAIL
+    in 6839/6839 out 6983/6983 PE K 23350/23350 e 60.47/60.47 ret -6.02/-6.02 SL/SL
+    in 11789/11789 out 11874/11874 PE K 23350/23350 e 67.41/67.41 ret -3.52/-3.52 SL/SL
+    in 12907/12907 out 13394/13394 CE K 23300/23300 e 65.39/65.39 ret -7.89/-7.89 SL/SL
+    in 14190/14190 out 14245/14245 PE K 23300/23300 e 54.38/54.38 ret -3.45/-3.45 SL/SL
+    in 14533/14533 out 14676/14676 PE K 23300/23300 e 52.75/52.75 ret -15.14/-15.14 SL/SL
+    in 15398/15398 out 15683/15683 PE K 23300/23300 e 61.58/61.58 ret -15.28/-15.28 SL/SL
+    in 17697/17697 out 17869/17869 PE K 23300/23300 e 71.56/71.56 ret +5.46/+5.46 FLOOR/FLOOR
+    in 18031/18031 out 18068/18068 PE K 23250/23250 e 64.06/64.06 ret -0.72/-0.72 FLOOR/FLOOR
+    price series 23450 PE: max rel diff 9.81e-02
+  fade20: hand 3 trades, arena 3
+    in 2460/2460 out 2588/2588 CE K 23350/23350 e 91.84/91.84 ret -11.03/-11.03 SL/SL
+    in 5520/5520 out 6048/6048 CE K 23300/23300 e 82.86/82.86 ret -0.11/-0.11 TRAIL/TRAIL
+    in 18060/18060 out 18123/18123 CE K 23200/23200 e 51.75/51.75 ret +7.26/+7.26 FLOOR/FLOOR
+    price series 23350 CE: max rel diff 7.09e-12
+
+2026-08-25 dte0=True dte=0: fwd max|diff| 0.0000  fs max|diff| 0.0000
+  fade signals: hand [(22019, 'PE')]  arena [(22019, 'PE')]  same=True
+  champion: hand 5 trades, arena 5
+    in 279/279 out 607/607 CE K 24150/24150 e 59.72/59.72 ret -0.73/-0.73 FLOOR/FLOOR
+    in 2273/2273 out 2457/2457 PE K 24150/24150 e 36.38/36.38 ret -15.08/-15.08 SL/SL
+    in 9633/9633 out 9920/9920 CE K 24150/24150 e 61.09/61.09 ret -15.94/-15.94 SL/SL
+    in 16735/16735 out 16934/16934 CE K 24150/24150 e 36.72/36.72 ret +4.34/+4.34 FLOOR/FLOOR
+    in 19006/19006 out 19147/19147 CE K 24200/24200 e 38.73/38.73 ret -2.97/-2.97 FLOOR/FLOOR
+    price series 24150 CE: max rel diff 5.10e-12
+  fade20: hand 0 trades, arena 0
+
+2026-10-06 dte0=True dte=0: fwd max|diff| 0.0000  fs max|diff| 0.0000
+  fade signals: hand []  arena []  same=True
+  champion: hand 12 trades, arena 12
+    in 1151/1151 out 2052/2052 CE K 22550/22550 e 104.49/104.49 ret +8.52/+8.52 TIME/TIME
+    in 2405/2405 out 2756/2756 CE K 22650/22650 e 61.19/61.19 ret -1.77/-1.77 FLOOR/FLOOR
+    in 3289/3289 out 3494/3494 PE K 22650/22650 e 72.43/72.43 ret -11.89/-11.89 SL/SL
+    in 3631/3631 out 3928/3928 CE K 22650/22650 e 60.53/60.53 ret -16.15/-16.15 SL/SL
+    in 4988/4988 out 5858/5858 CE K 22650/22650 e 66.42/66.42 ret -16.84/-16.84 SL/SL
+    in 6635/6635 out 6755/6755 CE K 22650/22650 e 73.97/73.97 ret -15.26/-15.26 SL/SL
+    in 9019/9019 out 9353/9353 CE K 22700/22700 e 48.26/48.26 ret -12.79/-12.79 SL/SL
+    in 9474/9474 out 10036/10036 PE K 22700/22700 e 59.20/59.20 ret -13.19/-13.19 SL/SL
+    in 12241/12241 out 12406/12406 CE K 22700/22700 e 50.71/50.71 ret -16.03/-16.03 SL/SL
+    in 12554/12554 out 12857/12857 CE K 22700/22700 e 60.79/60.79 ret -16.70/-16.70 SL/SL
+    in 16128/16128 out 16544/16544 PE K 22750/22750 e 67.98/67.98 ret -15.17/-15.17 SL/SL
+    in 18738/18738 out 18767/18767 PE K 22700/22700 e 40.63/40.63 ret -1.00/-1.00 SL/SL
+    price series 22550 CE: max rel diff 1.11e-01
+  fade20: hand 0 trades, arena 0
+
+hand vs arena trade results: n 38 max |diff| 0.0 same exit reason 1.0
+
+prior close / high / low in ctx['meta'] vs the previous session's basis-adjusted forward (points):
+       pc_minus_prev_adj_close  prev_basis  today_basis  gap_raw  gap_adj
+count                     40.0        40.0         40.0     40.0     40.0
+mean                      47.2        47.2         55.6     59.2     50.8
+std                       45.9        45.9         47.8    212.9    210.4
+min                      -22.0       -22.0         -1.5   -173.9   -192.6
+25%                       13.5        13.5         12.3    -39.1    -37.0
+50%                       42.4        42.4         46.3     24.2     19.9
+75%                       69.1        69.1         80.5     60.9     52.6
+max                      164.0       164.0        178.3   1012.1    995.0
+sessions where raw gap and basis-adjusted gap differ by > 20 points: 9 of 40

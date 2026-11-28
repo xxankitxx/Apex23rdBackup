@@ -1,0 +1,10 @@
+idea,split,days,idea_day_sum,idea_t,champ_fresh_trades,champ_fresh_day_sum,champ_fresh_per_trade,pooled_fresh_day_sum,pooled_fresh_gain,pooled_fresh_trades,pooled_fresh_t
+F1_xmom,found,23,529.2,1.64,245,-306.8,-2.25,-179.5,127.3,250,-0.43
+F2_xmom_rv,found,23,554.0,1.98,245,-306.8,-2.25,-231.7,75.1,250,-0.56
+F3_xmom_orfade,found,23,805.7,2.26,245,-306.8,-2.25,-67.5,239.3,262,-0.15
+F1_xmom,judged,13,-20.6,-0.28,279,-484.1,-1.78,-365.1,119.0,279,-1.7
+F2_xmom_rv,judged,13,-14.4,-1.0,279,-484.1,-1.78,-484.1,0.0,279,-3.3
+F3_xmom_orfade,judged,13,-37.9,-0.38,279,-484.1,-1.78,-328.4,155.7,278,-1.38
+F1_xmom,window,4,-115.0,-2.72,85,95.7,1.68,122.6,26.9,85,0.57
+F2_xmom_rv,window,4,4.2,1.0,85,95.7,1.68,95.7,0.0,85,0.44
+F3_xmom_orfade,window,4,-113.0,-2.03,85,95.7,1.68,74.9,-20.8,85,0.48

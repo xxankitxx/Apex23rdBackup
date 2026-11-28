@@ -1,0 +1,56 @@
+single conditions written: 856; x 3 scopes = 2568; distinct non-empty masks: 2358  [16s]
+
+OBSERVED: conditions clearing the trade-level bar: 2 of 2358;  best z -3.20
+                                                 cond  blk   W   L    sum  mean  days     z    bar
+733                  fut_imb_o > -0.47305 (q15) [ALL]   74  35  39  400.8  5.42    13 -3.20  False
+744                    fut_imb_o > -0.333 (q33) [ALL]   58  24  34  254.4  4.39    13 -3.02  False
+2275            NAT mirror of pcr_chg30 against [EXP]   22   9  13  -23.6 -1.07     4 -2.75  False
+1834             pcr_chg30_with > -0.0325 (q50) [EXP]   25  11  14    3.9  0.16     4 -2.75  False
+734                  fut_imb_o > -0.47305 (q15) [EXP]   43  22  21  236.2  5.49     4 -2.70  False
+2274            NAT mirror of pcr_chg30 against [ALL]   37  14  23  -20.3 -0.55    12 -2.70  False
+2136                       fut_opp_q != HOLDING [EXP]   37  18  19   65.4  1.77     4 -2.64  False
+93            oi_own_chg30 < 1.84776e+06 (q67) [NORM]   29  11  18  114.1  3.94     9 -2.58  False
+1989  oi_own_minus_other5 > -1.03018e+06 (q25) [NORM]   28  11  17  129.1  4.61     8 -2.58  False
+1882                 basis_with < 21.8625 (q75) [ALL]   66  34  32  423.2  6.41    12 -2.49  False
+1737                 e_basis_dev > -2.825 (q25) [ALL]   66  33  33  310.0  4.70    13 -2.47  False
+1573                 fut_lead > -0.03595 (q15) [NORM]   27  10  17  135.3  5.01     9 -2.44  False
+1981    oi_own_minus_other5 > -1.5643e+06 (q15) [ALL]   74  37  37  379.2  5.12    13 -2.38  False
+738                  fut_imb_o > -0.39325 (q25) [ALL]   66  31  35  389.8  5.91    13 -2.38  False
+1987   oi_own_minus_other5 > -1.03018e+06 (q25) [ALL]   65  32  33  299.3  4.60    12 -2.37  False
+1690                  basis_chg60 > -4.13 (q15) [EXP]   49  27  22  234.3  4.78     4 -2.35  False
+746                   fut_imb_o > -0.333 (q33) [NORM]   26  11  15  136.7  5.26     9 -2.30  False
+1796                  pcr_with < 0.07858 (q67) [NORM]   19   6  13   72.0  3.79     8 -2.30  False
+901                        agg_net > 0.16 (q25) [EXP]   47  25  22  179.0  3.81     4 -2.28  False
+1738                 e_basis_dev > -2.825 (q25) [EXP]   42  22  20  153.6  3.66     4 -2.27  False
+1833             pcr_chg30_with > -0.0325 (q50) [ALL]   44  18  26   98.8  2.24    13 -2.25  False
+1137            with_vol_share60 > 0.8326 (q85) [ALL]   14   5   9  -81.3 -5.81     5 -2.25  False
+1579                 fut_lead > -0.01525 (q25) [NORM]   24   9  15  137.0  5.71     9 -2.21  False
+745                    fut_imb_o > -0.333 (q33) [EXP]   32  13  19  117.7  3.68     4 -2.20  False
+1138            with_vol_share60 > 0.8326 (q85) [EXP]   13   5   8  -71.3 -5.48     4 -2.19  False
+895                    agg_net > -0.00385 (q15) [EXP]   52  29  23  269.0  5.17     4 -2.18  False
+360         oi_own_chg_open < 1.06386e+07 (q85) [ALL]   74  37  37  433.3  5.86    13 -2.15  False
+2347                   NAT mirror of fut_lead<0 [ALL]   60  29  31  391.1  6.52    13 -2.15  False
+361         oi_own_chg_open < 1.06386e+07 (q85) [EXP]   42  23  19  177.8  4.23     4 -2.15  False
+1168          with_vol_share300 > 0.63458 (q67) [EXP]   25  11  14    6.0  0.24     4 -2.14  False
+1582                   fut_lead > 0.00668 (q33) [ALL]   59  29  30  391.7  6.64    13 -2.14  False
+601                 fut_oi_chg30 < 66352 (q85) [NORM]   26  11  15  205.4  7.90     9 -2.13  False
+1662                       basis < 17.725 (q50) [ALL]   44  23  21  264.5  6.01     7 -2.12  False
+1167          with_vol_share300 > 0.63458 (q67) [ALL]   29  12  17  -13.7 -0.47     7 -2.10  False
+1983   oi_own_minus_other5 > -1.5643e+06 (q15) [NORM]   30  12  18  159.5  5.32     9 -2.07  False
+133               oi_other_chg5 < 583500 (q67) [NORM]   29  12  17  174.4  6.02     8 -2.07  False
+1338            opt_depth_ratio > 0.59875 (q25) [EXP]   41  22  19  143.9  3.51     4 -2.02  False
+174          oi_other_chg15 > 1.72628e+06 (q67) [EXP]   26  12  14   56.5  2.17     4 -2.00  False
+1884                basis_with < 21.8625 (q75) [NORM]   20   8  12   65.7  3.28     8 -2.00  False
+1890                  basis_with < 36.28 (q85) [NORM]   24   9  15   32.1  1.34     9 -2.00  False
+
+CHANCE (2000 within-day shuffles of the returns, whole search repeated)  [24s]
+  conditions clearing the bar by chance: mean 10.4, median 10, 5 %..95 % 3..20;  observed 2  -> share of shuffles with at least as many: 0.991
+  best z by chance: median -3.10, 5 % -3.79;  observed -3.20  -> family-wise p 0.371
+  best z among bar-clearing conditions: observed -1.77  -> family-wise p 0.994
+  share of shuffles in which AT LEAST ONE condition clears the bar: 0.999
+
+bar-clearing conditions (2), exact shuffle p:
+                                           cond  blk  W   L   sum  mean  days     z   bar  p_shuffle
+1300         opt_imb_chg30 < 0.004 (q33) [NORM]   16  5  11 -13.5 -0.84     8 -1.77  True     0.0456
+2268  NAT mirror of fut_opp q&o REFILLING [ALL]   13  4   9 -40.1 -3.08     6 -1.68  True     0.0406
+[24s]

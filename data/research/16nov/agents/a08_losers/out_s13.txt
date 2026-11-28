@@ -1,0 +1,56 @@
+the account's NEXT trade, by what the previous one did:
+                   n  win_rate  mean_ret  sum_ret
+expiry prev_loss                                 
+False  False      14      0.64     10.13   141.85
+       True       14      0.29      1.95    27.26
+True   False      34      0.53      5.86   199.08
+       True       28      0.54      3.15    88.16
+
+after two straight losers:
+         n  win_rate  mean_ret  sum_ret  days
+expiry                                       
+False    6      0.50     10.65    63.89     4
+True    11      0.55      0.45     4.99     3
+
+after a loser, same side again / other side:
+                   n  win_rate  mean_ret  sum_ret
+expiry same_side                                 
+False  False       9      0.44      6.74    60.69
+       True        5      0.00     -6.69   -33.43
+True   False      16      0.50      4.93    78.91
+       True       12      0.58      0.77     9.25
+
+after a loser, by the gap to the next trigger:
+         n  win_rate  mean_ret  sum_ret
+gap                                    
+<2 min   4      0.50     -4.71   -18.83
+2-5      7      0.71      8.99    62.91
+5-15    13      0.38     -4.25   -55.22
+15-60   15      0.40      9.09   136.32
+>60      3      0.33     -3.26    -9.76
+
+loss-memory admissions on the live pool (baseline +935.5, 103 trades, 54 winners, 49 losers):
+                               admission   sum  wo_best  trades  win  lose  blocked   diff  better  worse      p  diff_wo_27oct
+               pause 5 min after a loser 908.5    376.5      96   49    47       35  -27.0       1      2 0.5011          -27.0
+              pause 10 min after a loser 987.9    455.9      89   49    40       69   52.4       3      1 0.2485           52.4
+              pause 15 min after a loser 873.9    384.4      82   42    40      105  -61.6       2      4 0.3778          -19.0
+              pause 30 min after a loser 612.6    351.7      73   40    33      143 -323.0       5      3 0.4336          -19.7
+  pause 15 min after two straight losers 923.6    391.6      94   49    45       44  -11.9       2      2 0.8767          -11.9
+  pause 30 min after two straight losers 845.3    313.3      89   47    42       70  -90.2       1      4 0.1874          -90.1
+no more trades after two straight losers 845.9    313.8      60   33    27      196  -89.7       4      3 0.4219          -89.7
+   same side locked 10 min after a loser 949.0    416.9      98   52    46       27   13.4       2      1 0.5051           13.4
+   same side locked 30 min after a loser 894.0    404.5      90   47    43       63  -41.5       3      2 0.5655            1.0
+                       day stop at -15 % 900.8    368.7      80   42    38      106  -34.7       2      1 1.0000          -34.8
+                       day stop at -25 % 939.2    407.1     100   52    48       10    3.6       1      1 1.0000            3.7
+
+the engine's recorded accounts (day %, from the trades' rupee results):
+                2026-10-19  2026-10-21  2026-10-26  2026-10-27  2026-10-29  2026-11-03  2026-11-04  2026-11-06  2026-11-09  2026-11-11  2026-11-12  2026-11-13  2026-11-16    sum  trades  winners
+book                                                                                                                                                                                              
+conductor             22.0        48.0       261.0       532.0        25.0       -36.0       -27.0       100.0        43.0         9.0        -4.0       -24.0       -14.0  936.0     103       54
+conductor_d1          22.0        48.0       -28.0       532.0        25.0       -36.0       -27.0       128.0        43.0         9.0        -4.0       -24.0       -35.0  653.0     137       60
+conductor_fd          22.0        24.0       222.0       532.0       -20.0       -36.0       -29.0        -7.0        43.0        17.0       -12.0       -24.0        44.0  777.0     113       55
+conductor_fo           0.0        -5.0       -20.0         0.0        -9.0         0.0        -6.0       -15.0         0.0         0.0         0.0         0.0         0.0  -56.0      10        2
+conductor_rt         -32.0        32.0       153.0       243.0        -4.0       -21.0       -15.0        20.0        41.0         2.0        15.0       -24.0       -14.0  396.0     114       71
+conductor_sl          61.0        54.0       261.0       342.0        40.0        -7.0       -13.0       100.0        45.0         9.0         2.0       -14.0       -14.0  867.0      69       41
+conductor_wp60        29.0        48.0       261.0       532.0        25.0       -25.0       -12.0       100.0        73.0         9.0        -4.0       -24.0       -14.0  999.0      86       47
+conductor_xs          22.0        48.0       261.0       532.0        25.0       -36.0       -27.0       100.0        43.0         9.0        -4.0       -24.0       -14.0  936.0     103       54

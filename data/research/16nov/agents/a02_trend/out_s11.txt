@@ -1,0 +1,194 @@
+
+=== vwap_ext ===
+  discovery, c20_9y normal-day pullbacks:
+    (   -inf,     -60]  n   4  winners  50%  mean  +4.36  sum   +17.4  days 4
+    (    -60,     -40]  n   1  winners   0%  mean  -3.00  sum    -3.0  days 1
+    (    -40,     -26]  n   4  winners  25%  mean  -3.00  sum   -12.0  days 3
+    (    -13,       0]  n   2  winners  50%  mean +16.57  sum   +33.1  days 1
+    (      0,      13]  n   2  winners  50%  mean +39.40  sum   +78.8  days 2
+    (     13,      26]  n   3  winners  33%  mean  -4.75  sum   -14.3  days 3
+    (     26,      40]  n   3  winners  67%  mean  +4.24  sum   +12.7  days 3
+    (     40,      60]  n   3  winners   0%  mean -10.53  sum   -31.6  days 3
+    (     60,     100]  n   5  winners  80%  mean +21.16  sum  +105.8  days 5
+    (    100,     inf]  n   5  winners  40%  mean +13.71  sum   +68.6  days 3
+  OUT OF SAMPLE, c20_9x pullbacks (135 sessions before the window):
+    (   -inf,     -60]  n  28  winners  36%  mean  -0.11  sum    -3.1  days 22
+    (    -60,     -40]  n  15  winners  20%  mean  -1.66  sum   -24.9  days 14
+    (    -40,     -26]  n  21  winners  19%  mean  -4.43  sum   -93.1  days 19
+    (    -26,     -13]  n  21  winners  57%  mean  +4.60  sum   +96.7  days 21
+    (    -13,       0]  n  38  winners  39%  mean  +2.80  sum  +106.3  days 32
+    (      0,      13]  n  46  winners  46%  mean  +2.86  sum  +131.8  days 39
+    (     13,      26]  n  54  winners  37%  mean  -0.28  sum   -15.0  days 46
+    (     26,      40]  n  39  winners  41%  mean  +3.05  sum  +118.8  days 36
+    (     40,      60]  n  44  winners  32%  mean  -3.02  sum  -133.1  days 35
+    (     60,     100]  n  53  winners  42%  mean  +2.37  sum  +125.8  days 41
+    (    100,     inf]  n  33  winners  36%  mean  -1.66  sum   -54.7  days 27
+    missing            n   1  winners 100%  mean  +1.24  sum    +1.2
+  discovery, c20_9y expiry-day breakouts:
+    (    -60,     -40]  n   4  winners  50%  mean  +4.67  sum   +18.7  days 3
+    (    -40,     -26]  n   4  winners  50%  mean +19.89  sum   +79.6  days 2
+    (    -26,     -13]  n   5  winners  80%  mean +13.34  sum   +66.7  days 3
+    (    -13,       0]  n   5  winners  40%  mean  -0.50  sum    -2.5  days 2
+    (      0,      13]  n   5  winners  60%  mean  +7.13  sum   +35.6  days 2
+    (     13,      26]  n   7  winners  71%  mean +14.25  sum   +99.7  days 2
+    (     26,      40]  n   6  winners  67%  mean  +7.28  sum   +43.7  days 4
+    (     40,      60]  n  12  winners  67%  mean  +5.30  sum   +63.6  days 4
+    (     60,     100]  n   3  winners  67%  mean  +8.46  sum   +25.4  days 3
+    (    100,     inf]  n   5  winners  20%  mean  -1.74  sum    -8.7  days 1
+
+=== vwap_z ===
+  discovery, c20_9y normal-day pullbacks:
+    (   -inf,      -2]  n   1  winners 100%  mean  +5.54  sum    +5.5  days 1
+    (     -2,    -1.5]  n   1  winners   0%  mean  -3.42  sum    -3.4  days 1
+    (   -1.5,      -1]  n   3  winners  33%  mean  +1.18  sum    +3.5  days 3
+    (     -1,    -0.5]  n   4  winners   0%  mean  -8.81  sum   -35.3  days 3
+    (   -0.5,       0]  n   2  winners 100%  mean +32.58  sum   +65.2  days 2
+    (      0,     0.5]  n   1  winners 100%  mean +90.99  sum   +91.0  days 1
+    (    0.5,       1]  n   6  winners  33%  mean  -3.14  sum   -18.8  days 6
+    (      1,     1.5]  n   5  winners  60%  mean +17.17  sum   +85.9  days 4
+    (    1.5,       2]  n   1  winners 100%  mean  +0.93  sum    +0.9  days 1
+    (      2,       3]  n   4  winners   0%  mean  -6.29  sum   -25.2  days 3
+    (      3,     inf]  n   4  winners  75%  mean +21.56  sum   +86.2  days 3
+  OUT OF SAMPLE, c20_9x pullbacks (135 sessions before the window):
+    (   -inf,      -2]  n  18  winners  39%  mean  -0.41  sum    -7.4  days 13
+    (     -2,    -1.5]  n  13  winners  23%  mean  -2.47  sum   -32.2  days 13
+    (   -1.5,      -1]  n  20  winners  30%  mean  +0.76  sum   +15.2  days 18
+    (     -1,    -0.5]  n  32  winners  34%  mean  -0.19  sum    -6.2  days 30
+    (   -0.5,       0]  n  40  winners  42%  mean  +2.81  sum  +112.5  days 35
+    (      0,     0.5]  n  44  winners  43%  mean  +1.99  sum   +87.5  days 35
+    (    0.5,       1]  n  41  winners  37%  mean  -0.21  sum    -8.4  days 32
+    (      1,     1.5]  n  45  winners  49%  mean  +2.97  sum  +133.6  days 36
+    (    1.5,       2]  n  52  winners  33%  mean  +0.31  sum   +16.2  days 43
+    (      2,       3]  n  58  winners  34%  mean  -0.80  sum   -46.4  days 48
+    (      3,     inf]  n  29  winners  41%  mean  -0.31  sum    -8.9  days 23
+    missing            n   1  winners 100%  mean  +1.24  sum    +1.2
+  discovery, c20_9y expiry-day breakouts:
+    (   -inf,      -2]  n   2  winners  50%  mean  -0.06  sum    -0.1  days 1
+    (     -2,    -1.5]  n   2  winners 100%  mean +23.64  sum   +47.3  days 2
+    (   -1.5,      -1]  n   1  winners   0%  mean -14.30  sum   -14.3  days 1
+    (     -1,    -0.5]  n   7  winners  57%  mean +14.95  sum  +104.7  days 2
+    (   -0.5,       0]  n   6  winners  50%  mean  +4.15  sum   +24.9  days 2
+    (      0,     0.5]  n   6  winners  83%  mean +10.34  sum   +62.0  days 2
+    (    0.5,       1]  n   4  winners  50%  mean  +9.47  sum   +37.9  days 3
+    (      1,     1.5]  n   6  winners  50%  mean  +5.56  sum   +33.3  days 3
+    (    1.5,       2]  n   4  winners  75%  mean +23.22  sum   +92.9  days 3
+    (      2,       3]  n  12  winners  50%  mean  +3.55  sum   +42.6  days 4
+    (      3,     inf]  n   6  winners  67%  mean  -1.57  sum    -9.4  days 1
+
+=== reversals60 ===
+  discovery, c20_9y normal-day pullbacks:
+    (   -inf,      24]  n   5  winners  20%  mean  -4.47  sum   -22.3  days 3
+    (     24,      26]  n   4  winners  50%  mean  +4.38  sum   +17.5  days 4
+    (     26,      28]  n   6  winners  33%  mean  -1.38  sum    -8.3  days 4
+    (     28,      30]  n   4  winners  75%  mean +39.99  sum  +160.0  days 3
+    (     30,      32]  n   3  winners  33%  mean  -1.75  sum    -5.2  days 3
+    (     32,      34]  n   1  winners 100%  mean  +5.54  sum    +5.5  days 1
+    (     34,     inf]  n   1  winners   0%  mean -12.23  sum   -12.2  days 1
+    missing            n   8  winners  50%  mean +15.08  sum  +120.7
+  OUT OF SAMPLE, c20_9x pullbacks (135 sessions before the window):
+    (   -inf,      24]  n  24  winners  54%  mean  +4.44  sum  +106.5  days 19
+    (     24,      26]  n  33  winners  21%  mean  -5.54  sum  -182.7  days 24
+    (     26,      28]  n  54  winners  43%  mean  +1.87  sum  +100.7  days 43
+    (     28,      30]  n  62  winners  42%  mean  +2.63  sum  +163.3  days 52
+    (     30,      32]  n  60  winners  40%  mean  +1.29  sum   +77.3  days 48
+    (     32,      34]  n  52  winners  33%  mean  -2.21  sum  -115.0  days 44
+    (     34,     inf]  n  43  winners  30%  mean  -3.01  sum  -129.5  days 36
+    missing            n  65  winners  42%  mean  +3.63  sum  +236.0
+  discovery, c20_9y expiry-day breakouts:
+    (   -inf,      24]  n   6  winners  67%  mean +18.44  sum  +110.7  days 3
+    (     24,      26]  n   3  winners  33%  mean  -4.20  sum   -12.6  days 2
+    (     26,      28]  n   6  winners  50%  mean  +7.14  sum   +42.9  days 4
+    (     28,      30]  n   6  winners  67%  mean  +1.22  sum    +7.3  days 3
+    (     30,      32]  n   9  winners  78%  mean +12.14  sum  +109.3  days 4
+    (     32,      34]  n   4  winners  50%  mean  -0.22  sum    -0.9  days 2
+    (     34,     inf]  n   2  winners  50%  mean  +5.00  sum   +10.0  days 1
+    missing            n  20  winners  55%  mean  +7.76  sum  +155.1
+
+=== pos_dir ===
+  discovery, c20_9y normal-day pullbacks:
+    (   -inf,     0.2]  n   4  winners  25%  mean  -2.30  sum    -9.2  days 3
+    (    0.2,     0.4]  n   2  winners 100%  mean +12.67  sum   +25.3  days 2
+    (    0.4,     0.6]  n   9  winners  33%  mean  +7.88  sum   +70.9  days 4
+    (    0.6,     0.8]  n   6  winners  50%  mean  +2.76  sum   +16.6  days 5
+    (    0.8,     0.9]  n   7  winners  57%  mean +21.49  sum  +150.4  days 5
+    (    0.9,    0.96]  n   4  winners  25%  mean  +0.38  sum    +1.5  days 3
+  OUT OF SAMPLE, c20_9x pullbacks (135 sessions before the window):
+    (   -inf,     0.2]  n  22  winners  41%  mean  +1.06  sum   +23.4  days 17
+    (    0.2,     0.4]  n  72  winners  33%  mean  +0.68  sum   +48.7  days 52
+    (    0.4,     0.6]  n  73  winners  45%  mean  +3.52  sum  +257.2  days 55
+    (    0.6,     0.8]  n 107  winners  40%  mean  +0.69  sum   +73.8  days 75
+    (    0.8,     0.9]  n  80  winners  34%  mean  -0.82  sum   -65.3  days 62
+    (    0.9,    0.96]  n  25  winners  36%  mean  -0.60  sum   -14.9  days 23
+    (   0.96,     inf]  n  14  winners  36%  mean  -4.73  sum   -66.3  days 13
+  discovery, c20_9y expiry-day breakouts:
+    (   -inf,     0.2]  n   3  winners  67%  mean  +4.69  sum   +14.1  days 2
+    (    0.2,     0.4]  n  13  winners  46%  mean  +7.97  sum  +103.6  days 3
+    (    0.4,     0.6]  n   9  winners  67%  mean +15.11  sum  +135.9  days 3
+    (    0.6,     0.8]  n  10  winners  70%  mean +10.43  sum  +104.3  days 3
+    (    0.8,     0.9]  n   6  winners  67%  mean  +8.60  sum   +51.6  days 3
+    (    0.9,    0.96]  n   5  winners  80%  mean +14.23  sum   +71.1  days 4
+    (   0.96,     inf]  n  10  winners  40%  mean  -5.89  sum   -58.9  days 3
+
+=== give ===
+  discovery, c20_9y normal-day pullbacks:
+    (   -inf,    0.05]  n   1  winners   0%  mean  -1.91  sum    -1.9  days 1
+    (   0.05,     0.1]  n   3  winners  33%  mean  +1.14  sum    +3.4  days 3
+    (    0.1,     0.2]  n  11  winners  45%  mean +12.84  sum  +141.2  days 6
+    (    0.2,     0.3]  n   3  winners  33%  mean  -7.20  sum   -21.6  days 3
+    (    0.3,     0.5]  n   6  winners  67%  mean +11.67  sum   +70.0  days 5
+    (    0.5,     inf]  n   8  winners  38%  mean  +8.05  sum   +64.4  days 4
+  OUT OF SAMPLE, c20_9x pullbacks (135 sessions before the window):
+    (   -inf,    0.05]  n  16  winners  44%  mean  -2.61  sum   -41.7  days 15
+    (   0.05,     0.1]  n  25  winners  28%  mean  -2.35  sum   -58.7  days 23
+    (    0.1,     0.2]  n  96  winners  36%  mean  -0.06  sum    -5.5  days 65
+    (    0.2,     0.3]  n  79  winners  32%  mean  -0.34  sum   -26.8  days 57
+    (    0.3,     0.5]  n 119  winners  41%  mean  +2.14  sum  +254.2  days 79
+    (    0.5,     inf]  n  58  winners  47%  mean  +2.33  sum  +135.2  days 44
+  discovery, c20_9y expiry-day breakouts:
+    (   -inf,    0.05]  n  12  winners  42%  mean  -1.51  sum   -18.1  days 3
+    (   0.05,     0.1]  n   3  winners 100%  mean +10.11  sum   +30.3  days 2
+    (    0.1,     0.2]  n   8  winners  62%  mean  +2.10  sum   +16.8  days 3
+    (    0.2,     0.3]  n   9  winners  67%  mean +20.56  sum  +185.0  days 3
+    (    0.3,     0.5]  n  11  winners  55%  mean  +2.10  sum   +23.1  days 2
+    (    0.5,     inf]  n  13  winners  62%  mean +14.20  sum  +184.6  days 3
+
+=== thresholds around the lead: w[vwap_ext] < T (normal days) ===
+  T  -10: discovery 10 (3W) sum   -9.8 | OOS c20_9x n  90 win 0.34 mean -0.25 kept +0.92 sum   -22.3 p 0.248 h1 +0.71 h2 -1.91 | st15 n  95 mean -1.99 sum  -189.2 p 0.015
+  T  -15: discovery  9 (3W) sum   +2.4 | OOS c20_9x n  79 win 0.32 mean -1.01 kept +1.07 sum   -79.6 p 0.136 h1 -0.59 h2 -1.69 | st15 n  84 mean -2.84 sum  -238.8 p 0.002
+  T  -20: discovery  9 (3W) sum   +2.4 | OOS c20_9x n  70 win 0.29 mean -1.72 kept +1.17 sum  -120.4 p 0.063 h1 -0.98 h2 -2.98 | st15 n  75 mean -2.76 sum  -206.7 p 0.003
+  T  -26: discovery  8 (2W) sum  -17.4 | OOS c20_9x n  64 win 0.27 mean -1.89 kept +1.15 sum  -121.1 p 0.062 h1 -1.06 h2 -3.19 | st15 n  69 mean -2.95 sum  -203.6 p 0.006
+  T  -30: discovery  6 (2W) sum   +2.6 | OOS c20_9x n  54 win 0.30 mean -1.14 kept +0.94 sum   -61.4 p 0.181 h1 +0.95 h2 -3.94 | st15 n  59 mean -2.48 sum  -146.3 p 0.029
+  T  -35: discovery  6 (2W) sum   +2.6 | OOS c20_9x n  49 win 0.31 mean -0.90 kept +0.87 sum   -44.2 p 0.233 h1 +1.43 h2 -3.77 | st15 n  54 mean -2.45 sum  -132.1 p 0.043
+  T  -40: discovery  5 (2W) sum  +14.4 | OOS c20_9x n  43 win 0.30 mean -0.65 kept +0.81 sum   -28.0 p 0.278 h1 +1.98 h2 -3.98 | st15 n  48 mean -2.41 sum  -115.9 p 0.043
+  T  -50: discovery  4 (2W) sum  +17.4 | OOS c20_9x n  37 win 0.35 mean +0.38 kept +0.68 sum   +14.1 p 0.455 h1 +2.94 h2 -2.97 | st15 n  40 mean -1.52 sum   -60.7 p 0.145
+  T  -60: discovery  4 (2W) sum  +17.4 | OOS c20_9x n  28 win 0.36 mean -0.11 kept +0.71 sum    -3.1 p 0.372 h1 +2.04 h2 -2.26 | st15 n  30 mean -1.74 sum   -52.1 p 0.186
+
+=== the out-of-sample lead by quarter: w[vwap_ext] < -26 ===
+  2025Q4: all  33 mean -2.13 | blocked  6 mean -10.57 sum   -63.4 | kept mean -0.26
+  2026Q1: all 140 mean +2.36 | blocked 24 mean  +2.50 sum   +60.0 | kept mean +2.34
+  2026Q2: all 151 mean -0.46 | blocked 25 mean  -2.24 sum   -56.1 | kept mean -0.11
+  2026Q3: all  41 mean -0.51 | blocked  4 mean  -8.31 sum   -33.2 | kept mean +0.33
+  2026Q4: all  28 mean +3.11 | blocked  5 mean  -5.68 sum   -28.4 | kept mean +5.02
+
+=== is it only a time-of-day effect? w[vwap_ext] < -26 by hour of entry (out of sample) ===
+  minutes   0- 60: all  65 mean +3.63 | blocked  0 mean   +nan | kept  65 mean +3.63
+  minutes  60-120: all  77 mean -1.75 | blocked 11 mean  +1.37 | kept  66 mean -2.27
+  minutes 120-180: all  66 mean +1.10 | blocked  8 mean  -2.91 | kept  58 mean +1.66
+  minutes 180-240: all  64 mean +0.75 | blocked 11 mean  -2.36 | kept  53 mean +1.40
+  minutes 240-400: all 121 mean +0.28 | blocked 34 mean  -2.56 | kept  87 mean +1.39
+
+=== by side (out of sample) ===
+  CE: all 180 mean +0.55 | blocked 28 mean  -0.25 | kept mean +0.70
+  PE: all 213 mean +0.74 | blocked 36 mean  -3.17 | kept mean +1.53
+
+=== exits of the blocked against the kept (out of sample) ===
+col_0               blocked  kept
+why                              
+BE_LOCK                0.08  0.04
+FWD_TRAIL              0.59  0.67
+GIVEBACK               0.05  0.02
+RAMP_LOCK              0.05  0.11
+SL                     0.17  0.09
+TIME                   0.03  0.05
+TIME (forced flat)     0.03  0.03
+peak gain of the trade, median: blocked 5.4%, kept 8.0%

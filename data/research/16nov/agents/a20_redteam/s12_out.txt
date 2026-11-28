@@ -1,0 +1,116 @@
+baseline by day: {'10-19': np.float64(21.8), '10-21': np.float64(48.1), '10-26': np.float64(260.9), '10-27': np.float64(532.0), '10-29': np.float64(24.8), '11-03': np.float64(-36.3), '11-04': np.float64(-26.7), '11-06': np.float64(100.2), '11-09': np.float64(43.2), '11-11': np.float64(9.0), '11-12': np.float64(-4.0), '11-13': np.float64(-23.5), '11-16': np.float64(-14.1)}
+
+1. DAY LABELS: items with >= 90 % of their variance between days: 23
+   ['w_weekday', 'w_dte', 'w_expiry_day', 'w_vix', 'w_vix_chg_open', 'w_day_before_expiry', 'w_after_break', 'w_hrs_to_expiry', 'w_gap_filled', 'w_to_pdl', 'w_term_atm', 'w_norm_days', 'w_atm_iv_med', 'w_e_iv_atm', 'w_vega', 'w_po_a', 'w_po_b', 'w_reconnects', 'w_feed_state', 'w_pd_range', 'w_extrinsic', 'w_gamma_theta', 'w_strad_now']
+   distinct sets of whole days that a day-label threshold can refuse: 187; sets that RAISE the account: 12 (0.06); sets better on 3+ days and worse on none: 1
+ days_refused  gain  better  worse  p_signflip  n_conditions                 example                                           which
+            3  73.8       3      0      0.2500             1     w_pd_range < 236.05                               11-03,11-13,11-16
+            4  52.0       3      1      0.3750             1     w_pd_range < 278.45                         10-19,11-03,11-13,11-16
+            2  50.3       2      0      0.5000             1      w_pd_range < 227.9                                     11-03,11-16
+            1  36.3       1      0      1.0000             4 w_hrs_to_expiry < 3.714                                           11-03
+            6  31.2       4      2      0.6250             1      w_pd_range < 329.2             10-19,10-29,11-03,11-12,11-13,11-16
+            5  27.3       3      2      0.6875             1     w_pd_range < 323.05                   10-19,10-29,11-03,11-13,11-16
+            1  23.5       1      0      1.0000             1       w_to_pdl > -103.9                                           11-13
+            3  21.6       2      1      0.7500             4           w_po_a > 35.2                               11-04,11-11,11-12
+            6  20.7       4      2      0.7812             1        w_gap_filled < 1             10-21,11-03,11-11,11-12,11-13,11-16
+            1  14.1       1      0      1.0000             1        w_feed_state < 6                                           11-16
+            8   9.8       5      3      0.9062             1      w_pd_range < 333.4 10-19,10-21,10-29,11-03,11-04,11-12,11-13,11-16
+            7   5.9       4      3      0.9219             1           w_vix < 16.85       10-19,10-21,10-29,11-03,11-04,11-13,11-16
+   in the scan of s07 (8-30 of c20_9y's trades blocked): day-label conditions 573 , of which improve the account 66 , pass every clause of the bar 0
+   shuffle p of the day-label conditions that improve the account: median 0.278
+
+2. THE ONE TRADE OF 16 NOV: c20_9y trades that day: 1  result [-14.9]
+   conditions in the scan that block it: 2408 of 13273 (0.18); among conditions passing the whole bar: 14 of 50
+   passing the whole bar and still improving the account without 16 Nov: 50; still better on more days than worse without 16 Nov: 50
+
+3. TIME CLUSTERING: consecutive c20_9y trades of a day, 75 pairs: correlation of the results (day mean removed) -0.219 (shuffled order: mean -0.168, 95 % range [-0.359, +0.033], share >= observed 0.686); same outcome win/loss 0.520 (shuffled 0.532, share >= observed 0.657)
+
+4. MISSING: items missing on 5 % or more of c20_9y's 88 trades: 85 (lab.veto_test lets these trades pass; lab.photo_admit refuses them)
+   [('trig_str', 1.0), ('trig_unit', 1.0), ('sig_age_s', 1.0), ('prem_vs_last_exit_pct', 0.82), ('prem_vs_last_entry_pct', 0.82), ('force_rho', 0.66), ('force_pi', 0.66), ('force_with', 0.66), ('force_level_dist', 0.66), ('dir60', 0.32), ('chop60', 0.32), ('vr5_60', 0.32), ('er60', 0.32), ('reversals60', 0.32), ('ma60_dist', 0.31), ('rsi14_5m', 0.31), ('ma_stack', 0.31), ('lead_s', 0.29), ('since_last_loss_s', 0.28), ('wall_dn', 0.27), ('pos60', 0.25), ('squeeze', 0.25), ('range60', 0.25), ('hw_cover300_w', 0.23), ('grp_cover_min300_w', 0.23), ('wall_room', 0.23), ('hw_vol_vs_norm', 0.2), ('norm_days', 0.2), ('range_vs_norm', 0.2), ('rv5_vs_norm', 0.2), ('fut_vol_vs_norm', 0.2), ('bn_corr30', 0.19), ('or_pos', 0.18), ('er30', 0.18), ('chop30', 0.18), ('ac1_30', 0.18), ('or45_pos', 0.18), ('with_share30', 0.18), ('best_today', 0.15), ('ret_last3', 0.15), ('worst_today', 0.15), ('strad_excess', 0.15), ('strad_chg5', 0.15), ('strad_expanding', 0.15), ('same_key_as_last', 0.15), ('ma20_slope', 0.15), ('last_peak_pts', 0.15), ('last_ret_pct', 0.15), ('cp_vol_tilt_chg', 0.15), ('last_same_side', 0.15), ('last_exit_s', 0.15), ('last_won', 0.15), ('last_reason', 0.15), ('win_share_today', 0.15), ('last_hold_s', 0.15), ('held_same_winning', 0.14), ('hh_hl5', 0.11), ('ma20_dist', 0.11), ('z20', 0.11), ('n02_se_fast', 0.1), ('or30_pos', 0.1), ('n02_se_slow', 0.1), ('n02_cond', 0.1), ('ep_max_s', 0.1), ('ep_n_cross', 0.1), ('ep_with', 0.1), ('ep_age_s', 0.1), ('ep_type', 0.1), ('ep_first', 0.1), ('vix_spot_same5', 0.09), ('cp_vol_tilt60', 0.09), ('wall_up', 0.09), ('piv_next_ahead', 0.08), ('theta_ratio', 0.07), ('speed15', 0.07), ('bar1_range_vs15', 0.07), ('atr1_15', 0.07), ('iv_spot_corr15', 0.07), ('hw_cover60_w', 0.07), ('rsi14_1m', 0.07), ('adv_bars15', 0.07), ('max_adv1_15', 0.07), ('pos15', 0.06), ('range15', 0.06), ('band_vol_accel', 0.06)]
+   what the account loses or gains when a missing value alone refuses the trade (photo_admit's behaviour):
+                  item  missing_9y  missing_sum_ret  missing_wins  account_if_refused  mins_open_median_when_missing
+              trig_str          88            677.4            47              -935.5                          139.0
+             trig_unit          88            677.4            47              -935.5                          139.0
+             sig_age_s          88            677.4            47              -935.5                          139.0
+ prem_vs_last_exit_pct          72            585.3            37              -908.3                          129.0
+prem_vs_last_entry_pct          72            585.3            37              -908.3                          129.0
+             force_rho          58            460.5            29              -707.0                          129.0
+              force_pi          58            460.5            29              -707.0                          129.0
+            force_with          58            460.5            29              -707.0                          129.0
+      force_level_dist          58            460.5            29              -707.0                          129.0
+               wall_dn          24            277.6            14              -601.6                          133.0
+              rsi14_5m          27            251.5            14              -516.1                           37.0
+                chop60          28            275.8            15              -501.7                           39.0
+                vr5_60          28            275.8            15              -501.7                           39.0
+                  er60          28            275.8            15              -501.7                           39.0
+           reversals60          28            275.8            15              -501.7                           39.0
+                 dir60          28            275.8            15              -501.7                           39.0
+             ma60_dist          27            265.3            14              -495.3                           37.0
+              ma_stack          27            265.3            14              -495.3                           37.0
+        vix_spot_same5           8            138.5             7              -484.0                          168.0
+         hw_cover300_w          20            182.6            12              -456.0                          147.0
+    grp_cover_min300_w          20            182.6            12              -456.0                          147.0
+               squeeze          22            224.4            12              -436.4                           32.0
+                 pos60          22            224.4            12              -436.4                           32.0
+               range60          22            224.4            12              -436.4                           32.0
+     held_same_winning          12            137.2             6              -375.5                          149.0
+       strad_expanding          13            125.1             8              -360.4                          118.0
+            strad_chg5          13            125.1             8              -360.4                          118.0
+          strad_excess          13            125.1             8              -360.4                          118.0
+     since_last_loss_s          25            234.4            14              -301.1                           49.0
+                lead_s          26             39.0            11              -276.7                          199.0
+             wall_room          20            105.4            11              -266.3                          134.0
+             ret_last3          13            160.3             8              -239.6                           32.0
+          last_ret_pct          13            160.3             8              -239.6                           32.0
+           last_hold_s          13            160.3             8              -239.6                           32.0
+           last_reason          13            160.3             8              -239.6                           32.0
+       win_share_today          13            160.3             8              -239.6                           32.0
+           last_exit_s          13            160.3             8              -239.6                           32.0
+              last_won          13            160.3             8              -239.6                           32.0
+         last_peak_pts          13            160.3             8              -239.6                           32.0
+            best_today          13            160.3             8              -239.6                           32.0
+        last_same_side          13            160.3             8              -239.6                           32.0
+      same_key_as_last          13            160.3             8              -239.6                           32.0
+           worst_today          13            160.3             8              -239.6                           32.0
+            ma20_slope          13             85.0             8              -225.3                           33.0
+                   z20          10             18.7             5              -183.7                           41.0
+             ma20_dist          10             18.7             5              -183.7                           41.0
+                or_pos          16            160.4             9              -135.0                           28.0
+              or45_pos          16            160.4             9              -135.0                           28.0
+             bn_corr30          17            126.7            11              -122.4                           29.0
+                ac1_30          16            125.8            10              -117.4                           28.0
+                  er30          16            125.8            10              -117.4                           28.0
+                chop30          16            125.8            10              -117.4                           28.0
+          with_share30          16            125.8            10              -117.4                           28.0
+        band_vol_accel           5            -23.8             1               -84.5                          270.0
+        hw_vol_vs_norm          18            172.0             8               -69.8                          130.0
+           rv5_vs_norm          18            172.0             8               -69.8                          130.0
+       fut_vol_vs_norm          18            172.0             8               -69.8                          130.0
+             norm_days          18            172.0             8               -69.8                          130.0
+         range_vs_norm          18            172.0             8               -69.8                          130.0
+       cp_vol_tilt_chg          13             35.7             6               -60.3                          142.0
+         cp_vol_tilt60           8             -3.2             4               -55.4                          110.0
+            ep_n_cross           9             32.7             4               -31.6                          207.0
+              ep_max_s           9             32.7             4               -31.6                          207.0
+               ep_type           9             32.7             4               -31.6                          207.0
+              ep_first           9             32.7             4               -31.6                          207.0
+              ep_age_s           9             32.7             4               -31.6                          207.0
+               ep_with           9             32.7             4               -31.6                          207.0
+               range15           5             31.8             3               -26.0                           12.0
+                 pos15           5             31.8             3               -26.0                           12.0
+                hh_hl5          10             51.3             7               -20.0                           20.0
+              or30_pos           9             96.2             7                -9.6                           20.0
+              rsi14_1m           6             16.2             3                -6.7                           13.0
+            adv_bars15           6             16.2             3                -6.7                           13.0
+           max_adv1_15           6             16.2             3                -6.7                           13.0
+       bar1_range_vs15           6             16.2             3                -6.7                           13.0
+               atr1_15           6             16.2             3                -6.7                           13.0
+        iv_spot_corr15           6             16.2             3                -6.7                           13.0
+               speed15           6             16.2             3                -6.7                           13.0
+           theta_ratio           6             16.2             3                -6.7                           13.0
+          hw_cover60_w           6             14.9             3                -5.7                          169.0
+        piv_next_ahead           7              1.0             5                -5.0                          142.0
+              n02_cond           9             -6.6             3                25.5                          140.0
+           n02_se_fast           9             -6.6             3                25.5                          140.0
+           n02_se_slow           9             -6.6             3                25.5                          140.0
+               wall_up           8             -3.7             3               102.1                          211.0

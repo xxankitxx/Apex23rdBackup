@@ -1,0 +1,72 @@
+[5 classes x 12 sessions in 136s]
+v1 vr unchanged by the base-class additions: True
+v1 h1 unchanged by the base-class additions: True
+nh2            trades  14 on  7 days (3 up)  winners   5 ( 36 %)  mean  +2.74  trade-sum   +38.4  day-sum   +48.6  w/o best   -35.4  worst day  -27.1  normal   +63.1 expiry   -14.4 (6 tr)
+    by day: 10-19 -27  10-21 -22  10-26 -15  10-27 -2  10-29 +16  11-03 +15  11-06 +84
+  pooled behind the live pool: account +959.3 (live alone +935.5), diff +23.7, better 3 worse 1 same 9, p 0.633; w/o best day +427.2; took 8 of the book's trades (3 winners) on 4 days; account trades 107 (55 W / 52 L)
+    diff by day: 10-21 -27  10-29 +4  11-03 +6  11-06 +42
+    2026-10-19 12:04-12:07 PE 23000 96.0->81.5  -15.1 % peak  +7.3  SL         | nh2 new day low (stood 155 min), day -225
+    2026-10-19 12:54-13:02 PE 22950 77.3->65.4  -15.4 % peak  +7.1  SL         | nh2 new day low (stood 33 min), day -269
+    2026-10-19 13:18-13:21 PE 22950 82.8->84.0   +1.4 % peak +15.2  BE         | nh2 new day low (stood 20 min), day -282
+    2026-10-21 13:14-13:25 PE 22750 194.8->171.9  -11.8 % peak  -0.2  FWD_TRAIL  | nh2 new day low (stood 50 min), day -292
+    2026-10-21 13:41-13:58 PE 22750 193.4->181.1   -6.4 % peak  +7.3  FWD_TRAIL  | nh2 new day low (stood 27 min), day -294
+    2026-10-21 14:19-14:59 PE 22750 200.7->189.6   -5.5 % peak  +7.0  FWD_TRAIL  | nh2 new day low (stood 30 min), day -321
+    2026-10-26 14:09-14:11 CE 22750 122.3->103.8  -15.1 % peak  -0.2  SL         | nh2 new day high (stood 240 min), day +226
+    2026-10-27 12:42-12:45 CE 22800 61.5->60.1   -2.3 % peak +19.7  BE         | nh2 new day high (stood 158 min), day +124
+    2026-10-29 13:53-14:28 CE 22850 169.4->196.7  +16.1 % peak +32.2  GIVEBACK   | nh2 new day high (stood 202 min), day +228
+    2026-11-03 13:08-13:20 CE 23650 70.7->81.7  +15.6 % peak +33.5  GIVEBACK   | nh2 new day high (stood 63 min), day +221
+    2026-11-03 13:34-13:43 CE 23700 57.2->57.0   -0.5 % peak +16.4  BE         | nh2 new day high (stood 15 min), day +254
+    2026-11-06 12:26-12:55 CE 24650 184.1->162.2  -11.9 % peak  +2.1  FWD_TRAIL  | nh2 new day high (stood 116 min), day +260
+    2026-11-06 13:12-14:06 CE 24650 185.0->258.3  +39.6 % peak +58.9  FWD_TRAIL  | nh2 new day high (stood 45 min), day +273
+    2026-11-06 14:30-15:20 CE 24800 193.0->288.8  +49.6 % peak +54.1  TIME (forced flat) | nh2 new day high (stood 27 min), day +429
+
+l22            trades  14 on  7 days (3 up)  winners   6 ( 43 %)  mean  +0.16  trade-sum    +2.3  day-sum    +3.9  w/o best   -28.2  worst day  -27.1  normal    -1.0 expiry    +5.0 (5 tr)
+    by day: 10-19 -27  10-21 -22  10-26 -15  10-29 +16  11-03 +32  11-06 +26  11-13 -6
+  pooled behind the live pool: account +963.5 (live alone +935.5), diff +27.9, better 4 worse 1 same 8, p 0.571; w/o best day +431.4; took 8 of the book's trades (3 winners) on 5 days; account trades 106 (55 W / 51 L)
+    diff by day: 10-21 -27  10-29 +4  11-03 +6  11-06 +42  11-13 +4
+    2026-10-19 12:04-12:07 PE 23000 96.0->81.5  -15.1 % peak  +7.3  SL         | l22 second leg down: leg 222, pause 155 min, gave back 51
+    2026-10-19 12:54-13:02 PE 22950 77.3->65.4  -15.4 % peak  +7.1  SL         | l22 second leg down: leg 268, pause 33 min, gave back 32
+    2026-10-19 13:18-13:21 PE 22950 82.8->84.0   +1.4 % peak +15.2  BE         | l22 second leg down: leg 281, pause 20 min, gave back 53
+    2026-10-21 13:14-13:25 PE 22750 194.8->171.9  -11.8 % peak  -0.2  FWD_TRAIL  | l22 second leg down: leg 415, pause 50 min, gave back 71
+    2026-10-21 13:41-13:58 PE 22750 193.4->181.1   -6.4 % peak  +7.3  FWD_TRAIL  | l22 second leg down: leg 418, pause 27 min, gave back 40
+    2026-10-21 14:19-14:59 PE 22750 200.7->189.6   -5.5 % peak  +7.0  FWD_TRAIL  | l22 second leg down: leg 444, pause 30 min, gave back 52
+    2026-10-26 14:09-14:11 CE 22750 122.3->103.8  -15.1 % peak  -0.2  SL         | l22 second leg up: leg 340, pause 240 min, gave back 84
+    2026-10-29 13:53-14:28 CE 22850 169.4->196.7  +16.1 % peak +32.2  GIVEBACK   | l22 second leg up: leg 251, pause 202 min, gave back 26
+    2026-11-03 11:46-12:01 CE 23600 96.6->110.3  +14.3 % peak +20.0  TIME       | l22 second leg up: leg 201, pause 70 min, gave back 57
+    2026-11-03 13:08-13:20 CE 23650 70.7->81.7  +15.6 % peak +33.5  GIVEBACK   | l22 second leg up: leg 228, pause 63 min, gave back 43
+    2026-11-06 10:28-10:35 CE 24600 189.5->193.8   +2.3 % peak +14.5  FWD_TRAIL  | l22 second leg up: leg 303, pause 34 min, gave back 49
+    2026-11-06 12:26-12:55 CE 24650 184.1->162.2  -11.9 % peak  +2.1  FWD_TRAIL  | l22 second leg up: leg 348, pause 116 min, gave back 102
+    2026-11-06 13:12-14:06 CE 24650 185.0->258.3  +39.6 % peak +58.9  FWD_TRAIL  | l22 second leg up: leg 362, pause 45 min, gave back 64
+    2026-11-13 10:34-10:57 CE 25200 180.8->170.1   -5.9 % peak  +9.2  FWD_TRAIL  | l22 second leg up: leg 161, pause 37 min, gave back 48
+
+sq2            trades  26 on 12 days (6 up)  winners  12 ( 46 %)  mean  +7.36  trade-sum  +191.3  day-sum  +216.5  w/o best   +51.3  worst day  -21.8  normal   +40.7 expiry  +175.8 (10 tr)
+    by day: 10-19 +165  10-21 +15  10-26 -3  10-27 +39  10-29 +27  11-03 -18  11-04 +14  11-06 +26  11-09 -10  11-11 -22  11-12 -10  11-13 -7
+  pooled behind the live pool: account +987.3 (live alone +935.5), diff +51.8, better 4 worse 6 same 3, p 0.856; w/o best day +488.1; took 20 of the book's trades (8 winners) on 10 days; account trades 114 (56 W / 58 L)
+    diff by day: 10-19 +162  10-26 -75  10-27 -33  11-03 -12  11-04 +10  11-06 +37  11-09 -13  11-11 -20  11-12 -9  11-13 +4
+    2026-10-19 10:36-10:42 PE 23150 118.1->138.8  +17.5 % peak +35.1  GIVEBACK   | sq2 box 57 pts (typical 123) broken, day -109
+    2026-10-19 11:24-11:39 PE 23100 79.2->141.6  +78.7 % peak +84.4  TIME       | sq2 box 22 pts (typical 87) broken, day -118
+    2026-10-19 11:56-12:05 PE 23050 105.6->122.3  +15.8 % peak +35.2  GIVEBACK   | sq2 box 32 pts (typical 72) broken, day -204
+    2026-10-19 12:41-12:56 PE 22950 69.8->76.1   +9.0 % peak +16.0  TIME       | sq2 box 20 pts (typical 56) broken, day -256
+    2026-10-21 11:56-12:30 PE 22900 215.9->251.7  +16.6 % peak +33.4  FWD_TRAIL  | sq2 box 25 pts (typical 67) broken, day -186
+    2026-10-21 13:37-13:58 PE 22800 210.9->208.1   -1.4 % peak +12.1  FWD_TRAIL  | sq2 box 23 pts (typical 58) broken, day -278
+    2026-10-26 13:36-13:42 CE 22700 117.7->99.8  -15.2 % peak  +4.9  SL         | sq2 box 23 pts (typical 60) broken, day +157
+    2026-10-26 14:06-14:11 CE 22700 116.6->133.4  +14.4 % peak +32.2  GIVEBACK   | sq2 box 29 pts (typical 53) broken, day +171
+    2026-10-27 10:49-11:00 CE 22700 113.3->98.6  -13.1 % peak  +9.7  FWD_TRAIL  | sq2 box 40 pts (typical 69) broken, day +75
+    2026-10-27 11:29-11:44 CE 22700 88.6->88.8   +0.2 % peak +11.3  TIME       | sq2 box 30 pts (typical 59) broken, day +53
+    2026-10-27 12:31-12:46 CE 22700 85.1->136.1  +60.1 % peak +77.1  TIME       | sq2 box 21 pts (typical 44) broken, day +64
+    2026-10-29 11:16-12:42 CE 22800 185.7->172.2   -7.2 % peak  +7.8  FWD_TRAIL  | sq2 box 34 pts (typical 58) broken, day +185
+    2026-10-29 13:23-14:53 CE 22800 181.5->249.2  +37.3 % peak +42.8  TIME       | sq2 box 17 pts (typical 31) broken, day +196
+    2026-11-03 11:01-11:04 CE 23600 91.0->74.6  -18.0 % peak  +1.4  SL         | sq2 box 16 pts (typical 30) broken, day +181
+    2026-11-03 13:34-13:43 CE 23700 57.2->57.0   -0.5 % peak +16.4  BE         | sq2 box 18 pts (typical 36) broken, day +254
+    2026-11-04 13:05-13:48 CE 23750 212.7->242.9  +14.2 % peak +29.1  FWD_TRAIL  | sq2 box 31 pts (typical 52) broken, day +172
+    2026-11-06 10:19-10:35 CE 24600 184.4->193.8   +5.1 % peak +17.7  FWD_TRAIL  | sq2 box 42 pts (typical 98) broken, day +196
+    2026-11-06 11:37-11:52 CE 24550 206.1->184.6  -10.4 % peak  +1.0  FWD_TRAIL  | sq2 box 34 pts (typical 79) broken, day +188
+    2026-11-06 11:59-12:03 CE 24550 205.0->182.8  -10.8 % peak  +0.7  FWD_TRAIL  | sq2 box 41 pts (typical 77) broken, day +187
+    2026-11-06 13:10-14:06 CE 24650 172.4->258.3  +49.8 % peak +70.6  FWD_TRAIL  | sq2 box 37 pts (typical 70) broken, day +247
+    2026-11-09 11:04-11:13 PE 24950 127.4->114.2  -10.3 % peak  +8.9  FWD_TRAIL  | sq2 box 45 pts (typical 76) broken, day -184
+    2026-11-11 10:18-10:27 CE 25350 263.0->240.6   -8.5 % peak  -0.3  FWD_TRAIL  | sq2 box 39 pts (typical 84) broken, day +90
+    2026-11-11 10:56-11:29 CE 25350 261.9->247.6   -5.4 % peak  +2.0  FWD_TRAIL  | sq2 box 23 pts (typical 60) broken, day +95
+    2026-11-11 11:50-12:11 CE 25350 269.4->243.4   -9.7 % peak  -0.2  FWD_TRAIL  | sq2 box 17 pts (typical 44) broken, day +116
+    2026-11-12 14:27-14:32 CE 25200 222.7->200.4  -10.0 % peak  +1.4  FWD_TRAIL  | sq2 box 19 pts (typical 43) broken, day +134
+    2026-11-13 14:03-14:30 PE 25150 169.5->157.9   -6.9 % peak  +8.3  FWD_TRAIL  | sq2 box 18 pts (typical 36) broken, day -96
+

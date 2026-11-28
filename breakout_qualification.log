@@ -1,0 +1,6 @@
+D:\ApexOptions\apex\fastlab.py:204: RuntimeWarning: All-NaN slice encountered
+  rough = np.nanmedian(syn, axis=1)
+D:\ApexOptions\apex\fastlab.py:206: RuntimeWarning: All-NaN slice encountered
+  fwd = np.nanmedian(np.where(near, syn, np.nan), axis=1)
+2026-11-16 trades 2 seconds 25.24
+2026-11-17 trades 1 seconds 24.7

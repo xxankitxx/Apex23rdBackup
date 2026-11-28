@@ -1,0 +1,7 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+FOUNDRERUN_vband2,found,normal,90,173,1.92,39.3,2.26,409.2,4.55,1.79,37,45,-40.1,104.3,182,-361.8,31.3,292,86.5,36.3,448.3
+FOUNDRERUN_vband2,found,expiry,22,51,2.32,39.2,1.94,117.1,5.32,0.63,8,11,-29.0,128.5,181,-251.1,23.8,205,-357.1,24.9,-106.0
+FOUNDRERUN_vband2_wide,found,normal,90,158,1.76,44.3,3.37,557.0,6.19,2.27,40,42,-40.1,104.3,182,-361.8,31.3,267,390.6,40.8,752.4
+FOUNDRERUN_vband2_wide,found,expiry,22,51,2.32,39.2,1.94,117.1,5.32,0.63,8,11,-29.0,128.5,181,-251.1,23.8,205,-357.1,24.9,-106.0
+FOUNDRERUN_vband2_wide_g15,found,normal,90,173,1.92,43.9,2.81,526.1,5.85,2.03,40,42,-42.3,104.3,182,-361.8,31.3,275,408.9,41.5,770.7
+FOUNDRERUN_vband2_wide_g15,found,expiry,22,65,2.95,35.4,1.09,97.7,4.44,0.51,10,9,-48.0,128.5,181,-251.1,23.8,219,-417.8,24.7,-166.7

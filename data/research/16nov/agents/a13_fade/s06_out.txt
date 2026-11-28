@@ -1,0 +1,101 @@
+diff of the account sum against the live account (+935.5), by idle threshold in minutes; cells: diff / extra trades taken / better-worse days
+book                              0               15               30               45               60               75               90              120              150              180
+thr_sis                 -49/ 36/1-2      -34/ 14/1-2      -60/ 10/1-2      +82/  6/3-0     +181/  4/3-0     +181/  4/3-0       -5/  4/1-2      -12/  1/0-1      -11/  1/0-1      -11/  1/0-1
+thr_hw                  -99/ 39/1-2      +10/ 13/2-1     -122/  9/2-1       -6/  7/2-1     +195/  5/3-0     +195/  4/3-0      +69/  4/2-1      +11/  2/1-1      +11/  2/1-1      +16/  1/1-0
+orbfade                  +7/  7/3-4       +7/  7/3-4      +62/  2/2-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0
+fade20                   -2/  3/1-1       +2/  2/1-1       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0
+fade60                 -150/  5/0-3     -101/  3/1-1     -107/  2/0-1     -107/  2/0-1     -107/  2/0-1      -81/  1/0-1      -81/  1/0-1      -81/  1/0-1      -81/  1/0-1       +0/  0/0-0
+fade3x                  +16/  2/1-1       -0/  1/0-1       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0
+fade60x                 +17/  1/1-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0       +0/  0/0-0
+fade_switch            -780/510/4-9     -339/103/7-6      -24/ 42/4-7       -4/ 24/4-4      +26/ 14/4-3       -9/ 10/3-3      -14/  6/3-2      +18/  4/3-1       -6/  3/0-3       -7/  2/0-2
+fade_switch_r002       -725/340/6-7     -313/ 88/6-7       -4/ 37/4-7       -4/ 21/3-4      +17/ 13/4-3      -30/  8/2-3      +23/  6/4-1      +18/  4/3-1       -8/  3/0-3       -3/  1/0-1
+straddle_spike         -328/ 32/0-7      -60/  7/0-5      -36/  5/0-4      -36/  5/0-4      -29/  4/0-3      -29/  4/0-3      -11/  3/0-2      -14/  2/0-2       -9/  1/0-1       -9/  1/0-1
+premium_momentum      -746/191/2-11    -421/ 51/2-10     -304/ 25/3-8     -125/ 12/3-3      -14/  7/2-3      -21/  6/1-4       +7/  6/2-3      +21/  3/2-1      -81/  3/1-2       -8/  1/0-1
+
+groups under ONE gate
+thr_sis+thr_hw                             -282/ 42/1-2   -192/ 18/1-2   -188/ 11/1-2     +4/  7/2-1   +213/  5/3-0   +212/  4/3-0    +27/  4/2-1    -17/  2/0-2    -16/  2/0-2    -11/  1/0-1
+council non-pullback (thr_sis, thr_hw, o   -324/ 50/4-6   -240/ 24/3-6    -70/ 12/3-1     +4/  7/2-1   +213/  5/3-0   +212/  4/3-0    +27/  4/2-1    -17/  2/0-2    -16/  2/0-2    -11/  1/0-1
+all council fades+thrusts (7)              -349/ 56/3-7   -306/ 26/2-7    -70/ 12/3-1    -72/  7/2-1   +132/  6/3-0   +212/  4/3-0    +27/  4/2-1    -93/  2/0-2    -91/  2/0-2    -11/  1/0-1
+orbfade+fade3x                              +24/  9/4-5     +7/  8/3-5    +62/  2/2-0     +0/  0/0-0     +0/  0/0-0     +0/  0/0-0     +0/  0/0-0     +0/  0/0-0     +0/  0/0-0     +0/  0/0-0
+variants in this script: 150
+
+detail of the interesting cells
+
+('thr_sis', 60): diff +181.2 (w/o best day +75.3), better 3, worse 0, p 0.24, extra 4 (W 3) on 3 days, c20 trades 103
+   by day: {'10-26': 56.1, '11-06': 105.9, '11-16': 19.2}
+   10-26 thr_sis   13:09:44 -> 13:30:01 CE 22600  +15.6 %  COUNCIL RAMP_LOCK
+   11-06 thr_sis   13:00:07 -> 14:05:34 CE 24650  +55.2 %  COUNCIL FWD_TRAIL
+   11-16 thr_sis   11:48:45 -> 12:14:56 CE 25200  +42.6 %  COUNCIL GIVEBACK
+   11-16 thr_sis   13:36:48 -> 13:53:24 CE 25200  -12.9 %  COUNCIL FWD_TRAIL
+
+('thr_hw', 60): diff +195.4 (w/o best day +71.9), better 3, worse 0, p 0.24, extra 5 (W 4) on 3 days, c20 trades 103
+   by day: {'10-26': 69.7, '11-06': 123.5, '11-16': 2.1}
+   10-26 thr_hw    13:08:59 -> 13:30:01 CE 22600  +19.3 %  COUNCIL RAMP_LOCK
+   11-06 thr_hw    12:58:42 -> 14:05:34 CE 24650  +58.6 %  COUNCIL FWD_TRAIL
+   11-16 thr_hw    12:01:12 -> 12:10:03 PE 25300  -15.7 %  COUNCIL SL
+   11-16 thr_hw    13:43:55 -> 13:57:03 PE 25300  +20.8 %  COUNCIL RAMP_LOCK
+   11-16 thr_hw    14:58:07 -> 15:20:00 CE 25200   +0.1 %  TIME (council forced flat)
+
+('thr_sis+thr_hw', 60): diff +212.6 (w/o best day +89.1), better 3, worse 0, p 0.24, extra 5 (W 4) on 3 days, c20 trades 103
+   by day: {'10-26': 69.7, '11-06': 123.5, '11-16': 19.3}
+   10-26 thr_hw    13:08:59 -> 13:30:01 CE 22600  +19.3 %  COUNCIL RAMP_LOCK
+   11-06 thr_hw    12:58:42 -> 14:05:34 CE 24650  +58.6 %  COUNCIL FWD_TRAIL
+   11-16 thr_sis   11:48:45 -> 12:14:56 CE 25200  +42.6 %  COUNCIL GIVEBACK
+   11-16 thr_sis   13:36:48 -> 13:53:24 CE 25200  -12.9 %  COUNCIL FWD_TRAIL
+   11-16 thr_hw    14:58:07 -> 15:20:00 CE 25200   +0.1 %  TIME (council forced flat)
+
+('thr_sis+thr_hw', 45): diff +3.8 (w/o best day -8.5), better 2, worse 1, p 0.75, extra 7 (W 4) on 3 days, c20 trades 101
+   by day: {'10-26': 1.0, '11-06': -9.5, '11-16': 12.3}
+   10-26 thr_hw    12:45:04 -> 13:06:42 CE 22600   +0.4 %  COUNCIL BE_LOCK
+   11-06 thr_hw    10:00:11 -> 10:35:37 CE 24550   +9.1 %  COUNCIL FWD_TRAIL
+   11-06 thr_hw    12:15:06 -> 12:55:44 CE 24650   -3.6 %  COUNCIL FWD_TRAIL
+   11-06 thr_hw    14:07:41 -> 15:20:00 CE 24800  +66.0 %  TIME (council forced flat)
+   11-16 thr_sis   11:48:45 -> 12:14:56 CE 25200  +42.6 %  COUNCIL GIVEBACK
+   11-16 thr_sis   13:36:48 -> 13:53:24 CE 25200  -12.9 %  COUNCIL FWD_TRAIL
+   11-16 thr_sis   14:40:18 -> 15:20:00 PE 25250   -6.9 %  TIME (council forced flat)
+
+('thr_sis+thr_hw', 75): diff +212.5 (w/o best day +89.0), better 3, worse 0, p 0.24, extra 4 (W 3) on 3 days, c20 trades 103
+   by day: {'10-26': 69.7, '11-06': 123.5, '11-16': 19.2}
+   10-26 thr_hw    13:08:59 -> 13:30:01 CE 22600  +19.3 %  COUNCIL RAMP_LOCK
+   11-06 thr_hw    12:58:42 -> 14:05:34 CE 24650  +58.6 %  COUNCIL FWD_TRAIL
+   11-16 thr_sis   11:48:45 -> 12:14:56 CE 25200  +42.6 %  COUNCIL GIVEBACK
+   11-16 thr_sis   13:36:48 -> 13:53:24 CE 25200  -12.9 %  COUNCIL FWD_TRAIL
+
+('thr_sis+thr_hw', 90): diff +27.4 (w/o best day -96.1), better 2, worse 1, p 0.75, extra 4 (W 2) on 3 days, c20 trades 102
+   by day: {'10-26': -98.1, '11-06': 123.5, '11-16': 2.0}
+   10-26 thr_sis   13:31:16 -> 13:43:09 CE 22650  -11.1 %  COUNCIL FWD_TRAIL
+   11-06 thr_hw    12:58:42 -> 14:05:34 CE 24650  +58.6 %  COUNCIL FWD_TRAIL
+   11-16 thr_hw    12:01:12 -> 12:10:03 PE 25300  -15.7 %  COUNCIL SL
+   11-16 thr_hw    13:43:55 -> 13:57:03 PE 25300  +20.8 %  COUNCIL RAMP_LOCK
+
+('council non-pullback (thr_sis, thr_hw, orbfade, fade3x)', 60): diff +212.6 (w/o best day +89.1), better 3, worse 0, p 0.24, extra 5 (W 4) on 3 days, c20 trades 103
+   by day: {'10-26': 69.7, '11-06': 123.5, '11-16': 19.3}
+   10-26 thr_hw    13:08:59 -> 13:30:01 CE 22600  +19.3 %  COUNCIL RAMP_LOCK
+   11-06 thr_hw    12:58:42 -> 14:05:34 CE 24650  +58.6 %  COUNCIL FWD_TRAIL
+   11-16 thr_sis   11:48:45 -> 12:14:56 CE 25200  +42.6 %  COUNCIL GIVEBACK
+   11-16 thr_sis   13:36:48 -> 13:53:24 CE 25200  -12.9 %  COUNCIL FWD_TRAIL
+   11-16 thr_hw    14:58:07 -> 15:20:00 CE 25200   +0.1 %  TIME (council forced flat)
+
+('all council fades+thrusts (7)', 60): diff +131.8 (w/o best day +62.1), better 3, worse 0, p 0.24, extra 6 (W 4) on 3 days, c20 trades 102
+   by day: {'10-26': 69.7, '11-06': 42.7, '11-16': 19.3}
+   10-26 thr_hw    13:08:59 -> 13:30:01 CE 22600  +19.3 %  COUNCIL RAMP_LOCK
+   11-06 fade60    10:16:00 -> 10:28:45 PE 24650  -14.8 %  COUNCIL FWD_TRAIL
+   11-06 thr_hw    12:58:42 -> 14:05:34 CE 24650  +58.6 %  COUNCIL FWD_TRAIL
+   11-16 thr_sis   11:48:45 -> 12:14:56 CE 25200  +42.6 %  COUNCIL GIVEBACK
+   11-16 thr_sis   13:36:48 -> 13:53:24 CE 25200  -12.9 %  COUNCIL FWD_TRAIL
+   11-16 thr_hw    14:58:07 -> 15:20:00 CE 25200   +0.1 %  TIME (council forced flat)
+
+('orbfade', 0): diff +7.4 (w/o best day -51.0), better 3, worse 4, p 0.90, extra 7 (W 3) on 7 days, c20 trades 101
+   by day: {'10-21': -15.9, '10-29': -38.5, '11-04': 3.2, '11-06': -0.3, '11-11': 8.0, '11-12': -7.6, '11-16': 58.4}
+   10-21 orbfade   09:32:00 -> 09:36:08 PE 23150   -7.5 %  COUNCIL FWD_TRAIL
+   10-29 orbfade   09:40:00 -> 09:52:23 PE 22800   -2.4 %  COUNCIL FWD_TRAIL
+   11-04 orbfade   09:54:00 -> 10:06:05 PE 24000   +4.2 %  COUNCIL FWD_TRAIL
+   11-06 orbfade   09:37:00 -> 09:43:41 PE 24600   -0.4 %  COUNCIL FWD_TRAIL
+   11-11 orbfade   09:39:00 -> 10:18:08 PE 25500   +4.3 %  COUNCIL FWD_TRAIL
+   11-12 orbfade   09:34:00 -> 09:53:05 PE 25400   -7.6 %  COUNCIL FWD_TRAIL
+   11-16 orbfade   09:47:00 -> 10:59:24 PE 25350  +45.1 %  COUNCIL GIVEBACK
+
+('orbfade', 30): diff +61.6 (w/o best day +3.2), better 2, worse 0, p 0.50, extra 2 (W 2) on 2 days, c20 trades 102
+   by day: {'11-04': 3.2, '11-16': 58.4}
+   11-04 orbfade   09:54:00 -> 10:06:05 PE 24000   +4.2 %  COUNCIL FWD_TRAIL
+   11-16 orbfade   09:47:00 -> 10:59:24 PE 25350  +45.1 %  COUNCIL GIVEBACK

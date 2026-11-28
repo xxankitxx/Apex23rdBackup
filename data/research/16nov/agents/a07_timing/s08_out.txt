@@ -1,0 +1,123 @@
+trades read 17853 days 914 last day 2026-10-16 | spot days 971 last 2026-10-16
+variants: {('closes', False): 193, ('closes', True): 732, ('exp_brk', False): 266, ('exp_brk', True): 1821, ('exp_brk_scaled', False): 295, ('exp_brk_scaled', True): 2152, ('hl', False): 385, ('hl', True): 1586, ('hl_pb0.4', False): 512, ('hl_pb0.4', True): 2214, ('hl_pb0.4_scaled', False): 545, ('hl_pb0.4_scaled', True): 2547, ('hl_scaled', False): 413, ('hl_scaled', True): 1832, ('hl_v35', False): 441, ('hl_v35', True): 1919}
+days with a gap value: 967
+
+===== variant hl, model option, normal days before 2026-10-19: 1586 trades on 559 days, mean -0.12 %, winners 33 % =====
+H1  with the gap    n   755 mean +0.14 win 34 %
+    against the gap n   831 mean -0.35 win 32 %   Welch t (with - against) +0.59
+    day-bootstrap: diff +0.50, 95 % interval [-1.15, +2.15], share of resamples with diff >= 0: 0.710
+H2  with the gap & NOT filled  n   370 mean -0.12 win 34 %  | all the rest n 1216 mean -0.12  Welch t -0.00
+    day-bootstrap: diff -0.00, 95 % interval [-1.79, +1.90], share >= 0: 0.496
+    four cells (with/against x filled):
+                   n  mean   win
+with_gap filled                 
+False    False   392  0.63  0.34
+         True    439 -1.23  0.30
+True     False   370 -0.12  0.34
+         True    385  0.40  0.34
+    |gap| >= 20 pts: with n 628 mean +0.16 | against n 700 mean -0.09 | t +0.27
+    by year (mean ret with / against, n):
+year  n_with  mean_with  n_agst  mean_agst  diff  n_with_unf  mean_with_unf
+2022       6       2.57       9       5.00 -2.43           2           5.48
+2023      73       1.13     109      -1.27  2.40          39           2.34
+2024     259       0.95     280      -0.30  1.25          98           0.05
+2025     212       0.38     218       0.10  0.28          93           0.38
+2026     205      -1.55     215      -0.64 -0.91         138          -1.35
+
+===== variant hl_scaled, model option, normal days before 2026-10-19: 1832 trades on 620 days, mean +0.10 %, winners 33 % =====
+H1  with the gap    n   876 mean -0.05 win 34 %
+    against the gap n   956 mean +0.25 win 33 %   Welch t (with - against) -0.37
+    day-bootstrap: diff -0.30, 95 % interval [-1.85, +1.23], share of resamples with diff >= 0: 0.348
+H2  with the gap & NOT filled  n   418 mean -0.42 win 34 %  | all the rest n 1414 mean +0.26  Welch t -0.77
+    day-bootstrap: diff -0.68, 95 % interval [-2.36, +1.02], share >= 0: 0.216
+    four cells (with/against x filled):
+                   n  mean   win
+with_gap filled                 
+False    False   452  0.81  0.35
+         True    504 -0.26  0.32
+True     False   418 -0.42  0.34
+         True    458  0.29  0.34
+    |gap| >= 20 pts: with n 735 mean -0.13 | against n 806 mean +0.40 | t -0.61
+    by year (mean ret with / against, n):
+year  n_with  mean_with  n_agst  mean_agst  diff  n_with_unf  mean_with_unf
+2022      21       2.20      22       0.44  1.77           6           6.15
+2023     146      -0.30     178       0.03 -0.34          71           0.17
+2024     281       0.36     298       0.92 -0.56         103          -1.04
+2025     219       0.75     236       0.08  0.67          96           0.88
+2026     209      -1.50     222      -0.33 -1.17         142          -1.43
+
+===== variant hl, REAL option bars, normal days before 2026-10-19: 385 trades on 105 days, mean -0.64 %, winners 28 % =====
+H1  with the gap    n   183 mean -1.80 win 28 %
+    against the gap n   202 mean +0.40 win 29 %   Welch t (with - against) -1.27
+    day-bootstrap: diff -2.21, 95 % interval [-5.62, +1.29], share of resamples with diff >= 0: 0.112
+H2  with the gap & NOT filled  n    79 mean -1.14 win 32 %  | all the rest n 306 mean -0.51  Welch t -0.32
+    day-bootstrap: diff -0.63, 95 % interval [-4.41, +3.21], share >= 0: 0.383
+    four cells (with/against x filled):
+                   n  mean   win
+with_gap filled                 
+False    False    94  3.07  0.39
+         True    108 -1.91  0.19
+True     False    79 -1.14  0.32
+         True    104 -2.30  0.25
+    |gap| >= 20 pts: with n 154 mean -0.86 | against n 169 mean +1.48 | t -1.19
+    by year (mean ret with / against, n):
+year  n_with  mean_with  n_agst  mean_agst  diff  n_with_unf  mean_with_unf
+2024      44      -3.28      52      -1.91 -1.38          20          -1.60
+2025     139      -1.33     150       1.21 -2.54          59          -0.99
+
+===== variant closes, model option, normal days before 2026-10-19: 732 trades on 395 days, mean +0.62 %, winners 34 % =====
+H1  with the gap    n   348 mean +0.34 win 32 %
+    against the gap n   384 mean +0.87 win 35 %   Welch t (with - against) -0.41
+    day-bootstrap: diff -0.53, 95 % interval [-3.21, +2.15], share of resamples with diff >= 0: 0.349
+H2  with the gap & NOT filled  n   172 mean +0.86 win 33 %  | all the rest n 560 mean +0.55  Welch t +0.21
+    day-bootstrap: diff +0.31, 95 % interval [-2.46, +3.09], share >= 0: 0.589
+    four cells (with/against x filled):
+                   n  mean   win
+with_gap filled                 
+False    False   198  0.76  0.35
+         True    186  0.99  0.35
+True     False   172  0.86  0.33
+         True    176 -0.16  0.32
+    |gap| >= 20 pts: with n 289 mean +0.67 | against n 325 mean +0.42 | t +0.17
+    by year (mean ret with / against, n):
+year  n_with  mean_with  n_agst  mean_agst  diff  n_with_unf  mean_with_unf
+2022       2      -5.19       4      -7.60  2.41           1         -10.27
+2023      26       5.55      38      -0.13  5.67          15           9.79
+2024     111       1.22     128       1.25 -0.03          35           0.53
+2025     108      -0.78     112       1.89 -2.67          52          -1.40
+2026     101      -0.66     102      -0.03 -0.63          69           0.94
+
+===== the last quarter before the recorded window (2026-07-01 .. 2026-10-16), variant hl, model =====
+with n 51 mean -2.85 | against n 50 mean -1.71 | t -0.38
+by month:
+             n         mean      
+with_gap False True   False True 
+ym                               
+2026-07     23    20  -0.39 -7.84
+2026-08      2     4  -3.29 -2.19
+2026-09     10     9 -12.37 -1.27
+2026-10     15    18   3.59  1.76
+
+===== the underlying alone, normal AND expiry days before the window: spot move in the direction of the gap =====
+all days, by clock (points in the direction of the gap; t-stat of the mean):
+                n  fwd30   t30  fwd_close  tclose
+at    filled                                     
+10:00 False   589  -0.86 -0.54      -1.83   -0.36
+      True    378   0.29  0.14      -9.26   -1.46
+11:00 False   516   0.57  0.40       0.14    0.03
+      True    451  -0.67 -0.42     -11.38   -2.24
+12:00 False   482  -0.59 -0.33       0.15    0.04
+      True    485  -0.25 -0.15      -8.26   -1.89
+13:00 False   448   0.78  0.54      -1.29   -0.34
+      True    519   0.82  0.61      -3.49   -1.00
+|gap| >= 20 pts:
+                n  fwd30   t30  fwd_close  tclose
+at    filled                                     
+10:00 False   555  -1.19 -0.72      -2.17   -0.41
+      True    222   0.82  0.29      -5.92   -0.64
+11:00 False   489   0.53  0.36       0.35    0.07
+      True    288  -2.12 -1.00     -11.57   -1.67
+12:00 False   461  -0.33 -0.18      -0.64   -0.15
+      True    316  -0.59 -0.26      -7.07   -1.22
+13:00 False   429   1.34  0.94      -1.81   -0.46
+      True    348   0.37  0.20      -2.01   -0.44

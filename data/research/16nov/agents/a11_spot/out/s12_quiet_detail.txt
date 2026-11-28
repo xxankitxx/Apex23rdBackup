@@ -1,0 +1,48 @@
+thresholds in the account (book behind the live pool):
+t12 | rv_ratio < 0.8                         sum  +1116.5 noBest  +521.6 up  9 worst  -36.3 | d  +180.9 (noBestDiff  +116.2) b/w 7/5 p 0.021 dSimple  +108.6 | add  28 on 12d W17/L11 sum  +108.9 d+  8 | lost c20  3 (  +0.3) last5  +39.4 BAR
+     added win rate 0.61; account win rate 0.539 (base 0.524); account losers 59 (base 49), winners 69 (base 54)
+     own-trade shuffle: blocks 219 (L 140 W 79, sum +68.7) kept 41 win 0.585 mean 4.93 p 0.0028
+t12 | rv_ratio < 0.9                         sum  +1130.4 noBest  +535.6 up  9 worst  -37.3 | d  +194.9 (noBestDiff  +130.2) b/w 8/5 p 0.085 dSimple  +133.2 | add  52 on 13d W26/L26 sum  +133.6 d+  8 | lost c20  3 (  +0.3) last5  +61.2 BAR
+     added win rate 0.50; account win rate 0.513 (base 0.524); account losers 74 (base 49), winners 78 (base 54)
+     own-trade shuffle: blocks 177 (L 113 W 64, sum +23.8) kept 83 win 0.47 mean 2.98 p 0.0012
+t12 | rv_ratio < 1.0                         sum  +1046.7 noBest  +580.7 up  9 worst  -45.5 | d  +111.2 (noBestDiff   +26.4) b/w 8/5 p 0.476 dSimple  +116.7 | add  89 on 13d W41/L48 sum  +178.1 d+  9 | lost c20  4 ( +61.4) last5  +55.2 BAR
+     added win rate 0.46; account win rate 0.489 (base 0.524); account losers 96 (base 49), winners 92 (base 54)
+     own-trade shuffle: blocks 118 (L 80 W 38, sum -49.2) kept 142 win 0.458 mean 2.25 p 0.0032
+
+added trades: 89; winners 41 avg +8.35 %, losers 48 avg -3.42 %, worst -15.5 %, best +38.7 %, median hold 2.6 min, total hold 305 min over 13 days
+              n   win  mean     sum
+clock                              
+1_morning    41  0.44  1.20   49.17
+2_midday     27  0.52  3.74  100.94
+3_afternoon  21  0.43  1.33   27.98
+day  10-19  10-21  10-26  10-27  10-29  11-03  11-04  11-06  11-09  11-11  11-12  11-13  11-16
+n     3.00   5.00  11.00   6.00   6.00   4.00   9.00  10.00   5.00   5.00   6.00   8.00  11.00
+win   1.00   0.20   0.27   0.67   0.50   0.25   0.44   0.70   0.40   0.40   0.33   0.38   0.55
+sum  40.22  -5.54  -2.05   7.61   7.22 -16.29   6.80  30.04  59.12   0.25  -6.22   8.10  48.81
+     n   win  mean     sum
+rr                        
+CE  48  0.52  3.51  168.48
+PE  41  0.39  0.23    9.60
+{'TRAIL': 86, 'STOP': 2, 'LOCK ': 1}
+
+c20 trades displaced:
+   10-19 c20_9y 12:16:20 ret -15.6 %
+   10-27 c20_9y 09:28:07 ret +2.6 %
+   10-27 c20_9y 10:34:07 ret +13.3 %
+   11-09 c20_9y 11:33:14 ret +61.1 %
+c20 trades gained (taken now, not before):
+
+day table: base -> new
+   10-19  base   +21.8 (18 tr)  new  +106.4 (20 tr,  3 retest)
+   10-21  base   +48.1 ( 5 tr)  new   +30.9 (10 tr,  5 retest)
+   10-26  base  +260.9 ( 6 tr)  new  +258.6 (17 tr, 11 retest)
+   10-27  base  +532.0 (13 tr)  new  +466.0 (17 tr,  6 retest)
+   10-29  base   +24.8 ( 4 tr)  new   +33.3 (10 tr,  6 retest)
+   11-03  base   -36.3 (13 tr)  new   -45.5 (17 tr,  4 retest)
+   11-04  base   -26.7 ( 5 tr)  new   -22.0 (14 tr,  9 retest)
+   11-06  base  +100.2 ( 4 tr)  new  +163.8 (14 tr, 10 retest)
+   11-09  base   +43.2 (22 tr)  new   +44.0 (26 tr,  5 retest)
+   11-11  base    +9.0 ( 4 tr)  new    +9.1 ( 9 tr,  5 retest)
+   11-12  base    -4.0 ( 4 tr)  new    -9.1 (10 tr,  6 retest)
+   11-13  base   -23.5 ( 4 tr)  new   -19.9 (12 tr,  8 retest)
+   11-16  base   -14.1 ( 1 tr)  new   +31.1 (12 tr, 11 retest)

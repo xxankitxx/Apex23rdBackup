@@ -1,0 +1,9 @@
+t28_fill: 99 own trades 10:15-13:30; |delta| min 0.522, 5 % 0.532, median 0.618; below 0.52: 0; missing 0; premium median 158; hold median 4.9 min, max 74 min
+    why bought: {'spot 23074.1 came back': 1, 'spot 23059.9 came back': 1, 'spot 23070.6 came back': 1, 'spot 23049.5 came back': 1, 'spot 22980.5 came back': 1, 'spot 22977.8 came back': 1}
+    why sold:   {'TRAIL': 27, 'TARGET (filler premium': 22, 'STOP (filler premium -': 20, 'STOP (premium -10.1 %,': 6, 'TRAIL (locked +18 % at': 5, 'STOP (premium -10.0 %,': 2}
+spot_pb45: 24 own trades 10:15-13:30; |delta| min 0.524, 5 % 0.526, median 0.562; below 0.52: 0; missing 0; premium median 181; hold median 49.5 min, max 213 min
+    why bought: {'PE: 118-pt impulse 231': 1, 'PE: 103-pt impulse 231': 1, 'PE: 131-pt impulse 230': 1, 'PE: 131-pt impulse 228': 1, 'CE: 183-pt impulse 225': 1, 'CE: 98-pt impulse 2270': 1}
+    why sold:   {'STOP (impulse origin 2': 10, 'LOCK (145.50 fell 10.7': 1, 'LOCK (172.50 fell 10.4': 1, 'TARGET (22791.8) (lock': 1, 'LOCK (240.25 fell 10.5': 1, 'LOCK (242.75 fell 10.1': 1}
+c20_9y: 53 own trades 10:15-13:30; |delta| min 0.523, 5 % 0.536, median 0.630; below 0.52: 0; missing 0; premium median 112; hold median 8.9 min, max 75 min
+    why bought: {'COUNCIL EXP brk v=-20': 10, 'COUNCIL EXP brk v=+20': 7, 'COUNCIL EXP brk v=+21': 5, 'COUNCIL EXP brk v=-21': 2, 'COUNCIL NORM pb v=-22': 2, 'COUNCIL NORM pb v=-71': 2}
+    why sold:   {'COUNCIL FWD_TRAIL': 25, 'COUNCIL TIME': 10, 'COUNCIL SL': 8, 'COUNCIL BE_LOCK': 4, 'COUNCIL GIVEBACK': 3, 'COUNCIL RAMP_LOCK': 2}

@@ -1,0 +1,44 @@
+--- rivals ---
+R0 baseline: the c20 pool only                 sum   +935.5  ex-best  +403.5  up  8/13  worst  -36.3  tr 103  W  54 L  49  | vs base    +0.0  better  0 worse  0  p 1.000  non-c20 tr 0  last5  +10.6
+R1 every candidate, always (30 books)          sum   +408.1  ex-best  +213.9  up  7/13  worst  -42.8  tr 956  W 460 L 495  | vs base  -527.4  better  7 worse  6  p 0.407  non-c20 tr 932  last5  +57.3
+R2 every book, always (106 books)              sum   +820.7  ex-best  +132.9  up  6/13  worst  -43.6  tr 1022  W 478 L 542  | vs base  -114.9  better  5 worse  8  p 0.903  non-c20 tr 1000  last5  +92.6
+R3 c20_9y alone                                sum  +1000.3  ex-best  +468.3  up  7/13  worst  -26.7  tr  88  W  47 L  41  | vs base   +64.8  better  4 worse  4  p 0.602  non-c20 tr 0  last5  +10.4
+--- the primary definition ---
+V01 PRIMARY S1/T1/book/add                     sum   +941.5  ex-best  +409.4  up  9/13  worst  -48.6  tr 351  W 165 L 186  | vs base    +5.9  better  3 worse  4  p 0.984  non-c20 tr 269  last5  +24.1
+--- one choice changed at a time: the cells ---
+V cells S0()/T1/book/add                       sum   +413.5  ex-best  +152.6  up  9/13  worst  -44.3  tr 543  W 254 L 288  | vs base  -522.1  better  3 worse  7  p 0.315  non-c20 tr 482  last5   -9.5
+V cells S2('exp', 'er')/T1/book/add            sum  +1002.0  ex-best  +470.0  up  9/13  worst  -36.3  tr 524  W 251 L 271  | vs base   +66.5  better  5 worse  2  p 0.577  non-c20 tr 431  last5  +22.8
+V cells S3('tod', 'rw')/T1/book/add            sum   +243.7  ex-best   -17.2  up  7/13  worst  -49.4  tr 496  W 226 L 268  | vs base  -691.8  better  5 worse  5  p 0.256  non-c20 tr 432  last5  -23.9
+V cells S4('exp', 'tod', 'er')/T1/book/add     sum  +1077.0  ex-best  +545.0  up 10/13  worst  -36.3  tr 304  W 158 L 145  | vs base  +141.5  better  6 worse  1  p 0.271  non-c20 tr 208  last5 +193.1
+V cells S5('exp', 'tod', 'er', 'rw')/T1/book/add sum   +943.8  ex-best  +411.7  up 10/13  worst  -36.3  tr 308  W 148 L 159  | vs base    +8.2  better  3 worse  4  p 0.968  non-c20 tr 210  last5  +56.2
+--- the test ---
+V test T2 [n>=8,d>=4,mean>0,medday>0]          sum   +785.9  ex-best  +253.8  up  7/13  worst  -37.8  tr 291  W 126 L 165  | vs base  -149.7  better  0 worse  5  p 0.060  non-c20 tr 197  last5  -70.9
+V test T3 [n>=3,d>=2,mean>0]                   sum   +788.9  ex-best  +256.9  up  7/13  worst  -54.2  tr 496  W 224 L 271  | vs base  -146.6  better  4 worse  5  p 0.441  non-c20 tr 427  last5  -70.4
+V test T4 [n>=5,d>=3,mean>0,medday>0,wr>=0.5]  sum   +894.1  ex-best  +362.1  up  9/13  worst  -56.0  tr 276  W 142 L 134  | vs base   -41.4  better  3 worse  4  p 0.736  non-c20 tr 193  last5  -10.5
+--- the evidence ---
+V evidence = signal group                      sum   +937.4  ex-best  +405.4  up  8/13  worst  -60.0  tr 421  W 189 L 232  | vs base    +1.9  better  3 worse  4  p 1.000  non-c20 tr 338  last5 +100.9
+V evidence = book, last 5 sessions only        sum   +963.0  ex-best  +431.0  up 10/13  worst  -36.3  tr 310  W 151 L 158  | vs base   +27.5  better  4 worse  2  p 0.778  non-c20 tr 218  last5  +22.1
+--- the mode ---
+V mode addveto (c20 refused where it FAILS)    sum  +1031.1  ex-best  +499.0  up  9/13  worst  -48.6  tr 351  W 166 L 185  | vs base   +95.5  better  3 worse  4  p 0.782  non-c20 tr 271  last5 +113.7
+V mode pure (c20 must PASS too)                sum   +186.7  ex-best   -88.8  up  3/13  worst  -48.6  tr 316  W 143 L 173  | vs base  -748.8  better  4 worse  9  p 0.291  non-c20 tr 299  last5 +182.8
+V mode pure, S0 (whole-book record)            sum    +82.7  ex-best   +29.0  up  6/13  worst  -44.3  tr 514  W 239 L 274  | vs base  -852.8  better  3 worse 10  p 0.066  non-c20 tr 482  last5   -9.5
+V mode addveto, evidence group                 sum  +1054.1  ex-best  +522.1  up  8/13  worst  -60.0  tr 434  W 196 L 238  | vs base  +118.6  better  3 worse  4  p 0.737  non-c20 tr 358  last5 +217.6
+--- the candidate list ---
+V every book as candidate (106)                sum   +962.5  ex-best  +430.4  up  9/13  worst  -38.4  tr 336  W 153 L 183  | vs base   +26.9  better  4 worse  3  p 0.846  non-c20 tr 256  last5  +43.8
+V placebo: c20 + the 10 control books          sum   +918.0  ex-best  +386.0  up  8/13  worst  -36.3  tr 458  W 236 L 221  | vs base   -17.5  better  3 worse  4  p 0.688  non-c20 tr 367  last5  -16.9
+  (rival) c20 + the 10 controls, always        sum   -211.6  ex-best  -244.3  up  5/13  worst  -68.1  tr 1352  W 627 L 724  | vs base -1147.1  better  3 worse 10  p 0.006  non-c20 tr 1314  last5 -136.3
+--- the selector as a veto on the c20 pool only (members = the five c20 books) ---
+V c20 veto S1('exp', 'tod')/T1/book            sum   +996.7  ex-best  +464.7  up  8/13  worst  -36.3  tr 101  W  54 L  47  | vs base   +61.2  better  1 worse  0  p 1.000  non-c20 tr 0  last5  +71.8
+V c20 veto S2('exp', 'er')/T1/book             sum   +991.7  ex-best  +459.7  up  8/13  worst  -36.3  tr 103  W  56 L  47  | vs base   +56.2  better  1 worse  0  p 1.000  non-c20 tr 0  last5  +66.8
+V c20 veto S3('tod', 'rw')/T1/book             sum   +996.7  ex-best  +464.7  up  8/13  worst  -36.3  tr 101  W  54 L  47  | vs base   +61.2  better  1 worse  0  p 1.000  non-c20 tr 0  last5  +71.8
+V c20 veto S4('exp', 'tod', 'er')/T1/book      sum   +929.5  ex-best  +397.5  up  8/13  worst  -36.3  tr 102  W  53 L  49  | vs base    -6.0  better  0 worse  1  p 1.000  non-c20 tr 0  last5  +10.6
+V c20 veto S5('exp', 'tod', 'er', 'rw')/T1/book sum   +929.5  ex-best  +397.5  up  8/13  worst  -36.3  tr 102  W  53 L  49  | vs base    -6.0  better  0 worse  1  p 1.000  non-c20 tr 0  last5  +10.6
+V c20 veto S1/T1/group                         sum  +1002.4  ex-best  +470.3  up  7/13  worst  -36.3  tr  96  W  51 L  45  | vs base   +66.8  better  1 worse  1  p 1.000  non-c20 tr 0  last5  +77.5
+V c20 veto S1/T3/book                          sum   +935.5  ex-best  +403.5  up  8/13  worst  -36.3  tr 103  W  54 L  49  | vs base    +0.0  better  0 worse  0  p 1.000  non-c20 tr 0  last5  +10.6
+
+29 account runs, 403 s
+
+primary, day by day (selector - baseline):
+new - old: sum +5.9, mean +0.46 a day, better on 3, worse on 4, same on 6; sign-flip p 0.984
+  10-19 +0  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +61  11-06 -68  11-09 +93  11-11 -41  11-12 -35  11-13 -25  11-16 +22
+primary: who owned the trades: {'c20_9y': 66, 'c20_9s': 8, 'c20_9t': 7, 'spot_ft_prem10': 89, 's03_recruit': 71, 'fade_switch': 64, 'spot_dual': 2, 'spot_dc12_t12': 10, 'lvl_trail_re': 11, 'n06_lead': 1, 'n02_relax': 4, 't28_fill': 1, 'p02_clock': 7, 'c20_9v': 1, 'n01_absorb': 1, 'p05_adaptive': 6, 'spot_orb45': 1, 'p02_top1': 1}

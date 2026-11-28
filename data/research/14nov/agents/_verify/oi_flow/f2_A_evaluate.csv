@@ -1,0 +1,4 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+verify FINAL2,found,expiry,23,69,3.0,37.7,11.81,618.3,26.88,3.25,13,5,-35.1,122.0,181,-251.1,23.8,230,126.6,26.5,377.7
+verify FINAL2,judged,expiry,16,46,2.88,30.4,-0.79,-56.0,-3.5,-0.34,3,9,-44.7,126.7,0,0.0,,46,-56.0,30.4,-56.0
+verify FINAL2,window,expiry,4,16,4.0,6.2,-12.95,-131.8,-32.96,-2.01,0,4,-82.2,-15.8,85,95.7,38.8,94,38.9,36.2,-56.8

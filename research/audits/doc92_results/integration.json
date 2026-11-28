@@ -1,0 +1,53 @@
+{
+  "adapter_persistence": {
+    "persistent_book_has_floor": true,
+    "second_strategy_position_has_floor": true,
+    "persistent_state": {}
+  },
+  "signal_without_any_heavyweights": [
+    "CE",
+    "AEI 68 (Stage 3 Ignition, coil+bnf+break)"
+  ],
+  "real_context_keys_conviction": {
+    "score": 65.0,
+    "tier": "SUPER-RUNNER",
+    "badge": "SUPER-RUNNER CANDIDATE",
+    "badge_class": "cv-super",
+    "p_10": 78.0,
+    "p_20": 68.0,
+    "p_30": 38.0,
+    "expected_peak": 25.0,
+    "directive": "HOLD FOR RUNNER (+20% to +30%)",
+    "guidance_detail": "Do NOT scalp early at +10%! Setup has institutional headroom & momentum. Wide 70% leash active; 240s stall cushion. Let the runner compound.",
+    "holding_horizon": "10 to 25 minutes (Patience for expansion)",
+    "trail_elasticity": "Wide Leash (70% giveback tolerance \u00b7 240s stall window)",
+    "scratch_rule": "Early cushion arms at +4.5% gain (+0.5% scratch floor) \u00b7 Breakeven arms at +8.0% (+2.0% floor)",
+    "explanation": {
+      "thesis": "Entered Long 25000 CE at \u20b9100.00. Trigger: audit. Initial impulse range: 80.0 pts. Market regime: DIRECTIONAL. Option delta: 0.55.",
+      "headroom": "Next key structural level is 50.0 pts away (0.20% headroom). Nearby resistance/support ceiling overhead \u2014 expect friction and potential stall.",
+      "order_flow": "Order flow depth skew is +0.00 (Even liquidity distribution). Delta momentum is aligned with CE direction.",
+      "holding_plan": "1. INITIAL RISK: Hard stop at -15.0% (\u20b985.00).\n2. EARLY CUSHION: At +4.5% gain (\u20b9104.50), floor locks +0.5% (\u20b9100.50).\n3. PROFIT LOCK: At +8.0% gain (\u20b9108.00), floor ratchets to +2.0% (\u20b9102.00).\n4. Target Strategy: HOLD FOR RUNNER (+20% to +30%). Expected peak: ~25.0%. Horizon: 10 to 25 minutes (Patience for expansion)."
+    }
+  },
+  "actual_book_exit_configs": {
+    "t28_fill": {
+      "fill_stop": 7.0,
+      "fill_tgt": 10.0,
+      "prem_hard_stop": 10.0,
+      "gt_arm_pct": 20.0,
+      "gt_keep": 0.8,
+      "stall_time_s": 120,
+      "runner_keep_pct": null
+    },
+    "t28_fwd": {
+      "fill_stop": null,
+      "fill_tgt": null,
+      "prem_hard_stop": 10.0,
+      "gt_arm_pct": 20.0,
+      "gt_keep": 0.8,
+      "stall_time_s": 120,
+      "runner_keep_pct": null
+    }
+  },
+  "guard_on_expiry": null
+}

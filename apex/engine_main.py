@@ -10,6 +10,7 @@ At the close (or a date change): save books, write the trades CSV, record the
 day for learning, run the learning loop, start the new day with its decisions.
 """
 import bisect
+import gc
 import json
 import math
 import os
@@ -57,6 +58,7 @@ from .feed_core import Registry
 from .table import StateBlob, Table, clean, FEED_STATES
 
 EXIT_SAVE_MIN_S = 10.0     # 13 Nov: least time between two exit-state saves (trail / best moved, no trade)
+SHADOW_SAVE_MIN_S = 5.0    # coalesce research shadow book trade saves while keeping priority books immediate (0s)
 PUBLISH_EVERY_S = 0.5      # 13 Nov: the dashboard's state, twice a second (was 4 times; display only, ~650 s CPU a day)
 START_RETRY_S = 30.0       # 15 Nov: a day that failed to start is retried this often; the engine does not trade meanwhile
 END_DAY_TRIES, END_DAY_RETRY_S = 5, 30.0   # 15 Nov: the close (save, record) is retried when a part of it fails
@@ -171,6 +173,9 @@ def fnum(x, nd=2):
 class Engine:
     def __init__(self, table: Table, blob: StateBlob, mode: str):
         self.t, self.blob, self.mode = table, blob, mode
+        if hasattr(gc, "set_threshold"):
+            gc.set_threshold(3000, 15, 30)
+        self._health_cache = None
         self.m = Market()
         self.flow = Flow(config.MAX_ROWS)
         self.pressure = Pressure()
@@ -224,6 +229,8 @@ class Engine:
         self.engine_ok_s = None              # C-08: market time of the last step that completed
         self._exit_sig = None                # C-11: open-position exit state as last saved
         self._exit_sig_t = None
+        self._shadow_dirty = False           # research shadow trade changed since last save
+        self._shadow_save_t = None
         self._dec_cls = None                 # C-34: last champion reason class written to the tape
         self._dec_n = 0
         self.atm_iv_interp = None            # O-1 observer: ATM IV interpolated at F (never a trigger input)
@@ -620,12 +627,12 @@ class Engine:
         fid = self.fut_id if self.fut_id is not None else self.spot_id
         rn = int(snap["recv_ns"][fid]) if fid is not None else 0
         fut_age = (now_ns - rn) / 1e9 if rn else None
-        fpx0 = float(snap["ltp"][fid]) if fid is not None and snap["ltp"][fid] > 0 else None
+        fpx0 = float(snap["ltp"][fid]) if fid is not None and snap["ltp"][fid] > 0 else (float(fut) if np.isfinite(fut) else None)
         if fpx0 and in_session(self.now_dt):
-            fh = float(snap["high"][fid]) if snap["high"][fid] > 0 else fpx0
-            fl = float(snap["low"][fid]) if snap["low"][fid] > 0 else fpx0
-            self._day_hi = max(self._day_hi or fh, fh, fpx0)
-            self._day_lo = min(self._day_lo or fl, fl, fpx0)
+            fh = float(snap["high"][fid]) if (fid is not None and snap["high"][fid] > 0) else fpx0
+            fl = float(snap["low"][fid]) if (fid is not None and snap["low"][fid] > 0) else fpx0
+            self._day_hi = max(self._day_hi if self._day_hi is not None else fh, fh, fpx0)
+            self._day_lo = min(self._day_lo if self._day_lo is not None else fl, fl, fpx0)
         step_gap = (now_s - self._last_step_s) if self._last_step_s else 0.0
         self._last_step_s = now_s
         self.step_gap = step_gap
@@ -967,13 +974,14 @@ class Engine:
         for ex, mid, F, T in parts:
             n = len(mid)
             for j, i in enumerate(ex["ids_int"], j0):
-                g_new = {"iv": rnd(ivl[j], 2) if isf(ivl[j]) else None,
-                         "delta": rnd(dl[j], 3) if isf(dl[j]) else None,
-                         "theta_min": rnd(tl[j], 4) if isf(tl[j]) else None,
-                         "vega": rnd(vl[j], 2) if isf(vl[j]) else None,
-                         "gamma": rnd(gl[j], 5) if isf(gl[j]) else None}
-                if greek.get(i) != g_new:           # T02: same values -> same dict object (option_rows cache key)
-                    greek[i] = g_new
+                iv_v = rnd(ivl[j], 2) if isf(ivl[j]) else None
+                dl_v = rnd(dl[j], 3) if isf(dl[j]) else None
+                tl_v = rnd(tl[j], 4) if isf(tl[j]) else None
+                vl_v = rnd(vl[j], 2) if isf(vl[j]) else None
+                gl_v = rnd(gl[j], 5) if isf(gl[j]) else None
+                cur = greek.get(i)
+                if cur is None or cur["iv"] != iv_v or cur["delta"] != dl_v or cur["theta_min"] != tl_v or cur["vega"] != vl_v or cur["gamma"] != gl_v:
+                    greek[i] = {"iv": iv_v, "delta": dl_v, "theta_min": tl_v, "vega": vl_v, "gamma": gl_v}
             if ex["exp"] == self.w0:
                 K, strikes = ex["K"], ex["strikes"]
                 iv = iv_all[j0:j0 + n]
@@ -1022,6 +1030,16 @@ class Engine:
             if lt > 1e9 and now - lt > config.HERO_FROZEN_S:
                 out["frozen"].append(f"{int(k)} {rr} {int((now - lt) // 60)} min")
         return out
+
+    def _health_published(self, snap):
+        """Throttle full option-chain ltt scan for dashboard publishing to ~1 Hz while keeping data_health pure."""
+        key = (int(self.now_s or 0.0), getattr(self, "w0", None), int(self.t.c("feed_sync")), getattr(self, "reg_version", -1))
+        c = getattr(self, "_health_cache", None)
+        if c is not None and c[0] == key:
+            return c[1]
+        res = self.data_health(snap)
+        self._health_cache = (key, res)
+        return res
 
     def _weather_feed(self, now_s, snap):
         """Stage 2: the heavyweights' last prices and VIX (with its own arrival stamp) into the photograph's histories."""
@@ -1754,9 +1772,13 @@ class Engine:
                 return (self.atm_iv - v) * 100
         return None
 
+    def _is_priority_book(self, name):
+        return name in (self.champion, "RAW", conductor_mod.BOOK, "conductor_rg")
+
     # ── books ──────────────────────────────────────────────────────────────
     def run_books(self, ctx):
         changed = False
+        pri_changed = False
         fctx = None
         pc, ph = time.perf_counter, self._ph
         tb = pc()
@@ -1778,7 +1800,11 @@ class Engine:
                 bctx = fctx
             if b.p.get("council"):                     # 30 Oct (D-145): council strategy books (apex/engine/council)
                 try:
-                    changed = self._council(name, b, bctx) or changed
+                    c_ch = self._council(name, b, bctx)
+                    if c_ch:
+                        changed = True
+                        if self._is_priority_book(name):
+                            pri_changed = True
                 except Exception:
                     self._fault(f"council {name}")
                 if self.missed is not None:          # 7 Nov: observer only (docs/29)
@@ -1793,14 +1819,21 @@ class Engine:
                 continue                               # no entry decision on a book whose exit check faulted
             if t:
                 changed = True
+                if self._is_priority_book(name):
+                    pri_changed = True
                 if name == self.champion:
                     audio.play("win" if t["pnl_pts"] > 0 else "loss")
+                    self._safe("publish exit", self.publish)
                 if name in (self.champion, "RAW"):
                     tag = "EXIT" if name == self.champion else "RAW-EXIT"
                     self.ev(tag, f"{t['rr']} {t['strike']:.0f} {t['lots']} lots · {t['entry']:.2f} → {t['exit']:.2f} "
                                  f"= {t['pnl_pts']:+.2f} pts / ₹{t['pnl_rs']:+,.0f} · {t['reason']} · capital ₹{b.capital:,.0f}")
             try:
-                changed = self._entry(name, b, bctx) or changed
+                e_ch = self._entry(name, b, bctx)
+                if e_ch:
+                    changed = True
+                    if self._is_priority_book(name):
+                        pri_changed = True
             except Exception:
                 self._fault(f"entry {name}")
             if self.missed is not None:              # 7 Nov: observer only (docs/29)
@@ -1810,12 +1843,17 @@ class Engine:
         if self.conductor is not None:
             tc = pc()
             try:
-                changed = self._conductor_step(ctx) or changed
+                if self._conductor_step(ctx):
+                    changed = True
+                    pri_changed = True
             except Exception:
                 self._fault("conductor")
             for sn, sc in (getattr(self, "shadow_conductors", None) or {}).items():   # 13 Nov: shadows, own accounts
                 try:
-                    changed = (sc.step(self.books[sn], self.books, ctx) is not None) or changed
+                    if sc.step(self.books[sn], self.books, ctx) is not None:
+                        changed = True
+                        if self._is_priority_book(sn):
+                            pri_changed = True
                 except Exception:
                     self._fault(f"conductor {sn}")
             self._ph_add("conductor", pc() - tc)
@@ -1826,19 +1864,31 @@ class Engine:
         if self.missed is not None:
             self._safe("missed advance", lambda: self.missed.advance(self, ctx))
         sig = self._exit_signature()
-        if changed:
+        now_s = ctx["now_s"]
+        if pri_changed:
             ts = pc()
             paper.save_books_async(self.books, self.day)     # 9 Nov: the disk write no longer holds the step
             self._ph_add("save books (trade)", pc() - ts)
-            self._exit_sig, self._exit_sig_t = sig, ctx["now_s"]
-        elif sig != self._exit_sig and (self._exit_sig_t is None or ctx["now_s"] - self._exit_sig_t >= EXIT_SAVE_MIN_S) \
+            self._exit_sig, self._exit_sig_t = sig, now_s
+            self._shadow_dirty, self._shadow_save_t = False, now_s
+        elif changed or getattr(self, "_shadow_dirty", False):
+            if changed:
+                self._shadow_dirty = True
+            if config.REPLAY_FAST or self._shadow_save_t is None or now_s - self._shadow_save_t >= SHADOW_SAVE_MIN_S:
+                ts = pc()
+                paper.save_books_async(self.books, self.day)
+                self._ph_add("save books (shadow)", pc() - ts)
+                self._exit_sig, self._exit_sig_t = sig, now_s
+                self._shadow_dirty, self._shadow_save_t = False, now_s
+        elif sig != self._exit_sig and (self._exit_sig_t is None or now_s - self._exit_sig_t >= EXIT_SAVE_MIN_S) \
                 and not config.REPLAY_FAST:
             # C-11: an armed trail, a new best or a committed exit must survive a restart. 13 Nov: at most one such
             # save every EXIT_SAVE_MIN_S (was 1 s): the books file is 14-17 MB by the afternoon and 12 Nov rewrote it
             # about 4,700 times (Defender scanning each copy). Entries and exits still save at once.
             # T02: not in a --fast replay (never restarted; the books are saved on every trade and at the stop)
             if self._safe("save exit state", lambda: paper.save_books_async(self.books, self.day) or True, False):
-                self._exit_sig, self._exit_sig_t = sig, ctx["now_s"]
+                self._exit_sig, self._exit_sig_t = sig, now_s
+                self._shadow_dirty, self._shadow_save_t = False, now_s
         self._safe("decision tape", lambda: self._tape_decision(ctx))
         if getattr(self, "commentary", None) is not None:
             self._safe("commentary", lambda: self.commentary.update(ctx, self))   # observer: never a decision
@@ -1858,12 +1908,14 @@ class Engine:
         if kind == "entry":
             if champ:
                 audio.play("entry")
+                self._safe("publish entry", self.publish)
             self.ev("ENTRY" if champ else "COND-ENTRY",
                     f"BUY {x['lots']} lots NIFTY {x['strike']:.0f} {x['rr']} ({x['expiry']}) @ {x['entry']:.2f} · "
                     f"{x.get('why')} · via {x.get('src')}" + (f" [{x['rule']}]" if x.get("rule") else ""))
         elif kind == "exit":
             if champ:
                 audio.play("win" if x["pnl_pts"] > 0 else "loss")
+                self._safe("publish exit", self.publish)
             self.ev("EXIT" if champ else "COND-EXIT",
                     f"{x['rr']} {x['strike']:.0f} {x['lots']} lots · {x['entry']:.2f} → {x['exit']:.2f} "
                     f"= {x['pnl_pts']:+.2f} pts / ₹{x['pnl_rs']:+,.0f} · {x['reason']} · via {x.get('src')} · capital ₹{cb.capital:,.0f}")
@@ -2001,6 +2053,7 @@ class Engine:
                 return False
         if name == self.champion:
             audio.play("entry")
+            self._safe("publish entry", self.publish)
         if name in (self.champion, "RAW"):
             tag = "ENTRY" if name == self.champion else "RAW-ENTRY"
             self.ev(tag, f"BUY {pos['lots']} lots NIFTY {pos['strike']:.0f} {pos['rr']} "
@@ -2027,6 +2080,7 @@ class Engine:
             t = b.trades[-1]
             if champ:
                 audio.play("win" if t["pnl_pts"] > 0 else "loss")
+                self._safe("publish exit", self.publish)
             self.ev("EXIT" if champ else "RAW-EXIT",
                     f"{t['rr']} {t['strike']:.0f} {t['lots']} lots · {t['entry']:.2f} → {t['exit']:.2f} "
                     f"= {t['pnl_pts']:+.2f} pts / ₹{t['pnl_rs']:+,.0f} · {t['reason']} · capital ₹{b.capital:,.0f}")
@@ -2034,6 +2088,7 @@ class Engine:
             pos = b.pos
             if champ:
                 audio.play("entry")
+                self._safe("publish entry", self.publish)
                 self.last_reason = pos.get("why") or "council entry"
             self.ev("ENTRY" if champ else "RAW-ENTRY",
                     f"BUY {pos['lots']} lots NIFTY {pos['strike']:.0f} {pos['rr']} "
@@ -2216,6 +2271,15 @@ class Engine:
                        "agg": fnum(self.flow.agg_b[i] - self.flow.agg_s[i], 0),
                        "fut_oi_chg": fnum(float(snap["oi"][fid]) - oi5.get(fid, np.nan), 0) if fid is not None else None})
         champ = self.books.get(self.champion)
+        cb = self.books.get(conductor_mod.BOOK)
+        pos_pending = None
+        if champ and not champ.pos:
+            pe = champ.ctl.get("pending_entry")
+            if pe:
+                pos_pending = {"key": pe.get("key"), "time": pe.get("time"), "why": pe.get("why"), "book": self.champion}
+            elif cb and cb.ctl.get("owner"):
+                own = cb.ctl["owner"]
+                pos_pending = {"key": own.get("key"), "time": own.get("time"), "why": own.get("why"), "book": own.get("book")}
         pos = None
         if champ and champ.pos:
             p = champ.pos
@@ -2223,8 +2287,13 @@ class Engine:
             if o and o["id"] != p["id"]:
                 p["id"] = o["id"]                   # follow the contract if its row moved
             last = (o or {}).get("ltp") or p.get("last") or p["entry"]
+            peak_pts = max(p.get("peak_pts", 0.0), round(last - p["entry"], 2))
+            best_prem = max(p.get("best_prem", p["entry"]), p["entry"] + peak_pts, last)
+            p["peak_pts"] = peak_pts
+            p["best_prem"] = best_prem
             pos = dict(p, last=last, pnl_pts=round(last - p["entry"], 2),
                        pnl_rs=round((last - p["entry"]) * p["qty"], 0),
+                       peak_pts=peak_pts, best_prem=best_prem,
                        g=self.greek.get(p["id"], {}))
             pos.pop("advisors", None)
             # display-only extras for the dashboard (nothing below feeds a decision)
@@ -2246,12 +2315,18 @@ class Engine:
                        ret_pct=fnum(100.0 * (last - p["entry"]) / p["entry"], 2) if p["entry"] else None,
                        time_exit=(p.get("rules") or {}).get("flat_at") if council else
                                  "%02d:%02d" % (config.ZERO_DTE_FLATTEN if zero_dte else config.FLATTEN_AT))
+            if pos.get("conviction"):
+                try:
+                    from .engine.trade_conviction import get_live_holding_status
+                    pos["live_status"] = get_live_holding_status(pos, last)
+                except Exception:
+                    pass
         state = {
             "mode": self.mode, "now": self.now_dt.strftime("%Y-%m-%d %H:%M:%S"),
             "phase": config.session_phase(self.now_dt), "cas_test": bool(getattr(config, "CAS_TEST", False)),
             "entry_window": "%02d:%02d-%02d:%02d" % (config.SUPPRESS_UNTIL + config.LAST_ENTRY),
             "feed": FEED_STATES.get(int(self.t.c("feed_state")), "?"),
-            "health": self._safe("health", lambda: self.data_health(snap), None),
+            "health": self._safe("health", lambda: self._health_published(snap), None),
             "hot_p50": fnum(self.t.c("hot_p50_us"), 1), "hot_p99": fnum(self.t.c("hot_p99_us"), 1),
             "msgs_s": fnum(self.t.c("msgs_per_s"), 0), "rest_today": int(self.t.c("rest_today")),
             "reconnects": int(self.t.c("reconnects")), "loop_ms": fnum(self.loop_ms, 1),
@@ -2301,11 +2376,11 @@ class Engine:
             "spot_prev": fnum(snap["close"][self.spot_id], 2) if self.spot_id is not None and snap["close"][self.spot_id] > 0 else None,
             "vix_prev": None,
             "flatten_at": "%02d:%02d" % config.FLATTEN_AT, "lock_pct": config.LOCK_PCT, "lock_trail_pct": config.LOCK_TRAIL_PCT,
-            "book": champ.stats() if champ else None, "pos": pos,
+            "book": champ.stats() if champ else None, "pos": pos, "pos_pending": pos_pending,
             "trades": [{k: t.get(k) for k in ("time_in", "time_out", "rr", "strike", "lots", "entry", "exit",
                                               "pnl_pts", "pnl_rs", "reason", "capital_after", "ep_type",
                                               "spot_in", "best_spot", "qty", "hold_s", "ret_pct", "entry_bid", "entry_ask",
-                                              "lock_armed", "fill_delay_s", "fill_slip")}
+                                              "lock_armed", "fill_delay_s", "fill_slip", "conviction")}
                        for t in (champ.trades[-25:] if champ else [])][::-1],
             "events": list(self.events)[:60],
         }

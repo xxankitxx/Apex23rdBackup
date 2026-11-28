@@ -1,0 +1,41 @@
+found idea pass 103s
+found null pass 281s
+judged idea pass 367s
+judged null pass 497s
+window idea pass 508s
+window null pass 530s
+      variant  split  trades  per_day  winners  per_trade  day_sum     t  best_day  realiv_share
+         idea  found      70     0.78     52.9       3.34    228.6  1.91      57.6         100.0
+         idea judged      58     0.64     46.6       1.94    104.6  0.99      51.9          22.4
+         idea window       8     0.57     37.5       6.84     54.6  0.90      57.3         100.0
+      delay30  found      70     0.78     48.6       3.28    223.0  1.83      67.1         100.0
+      delay30 judged      57     0.63     43.9       1.35     67.9  0.65      50.8          22.8
+      delay30 window       8     0.57     37.5       5.42     42.7  0.68      58.2         100.0
+      delay60  found      70     0.78     47.1       2.94    208.2  1.62      71.0         100.0
+      delay60 judged      57     0.63     47.4       1.17     59.0  0.58      49.7          22.8
+      delay60 window       8     0.57     37.5       5.10     39.2  0.62      58.5         100.0
+     delay120  found      73     0.81     43.8       1.62    116.0  0.89      80.3         100.0
+     delay120 judged      60     0.67     41.7       1.07     55.5  0.52      43.5          21.7
+     delay120 window       8     0.57     25.0      -3.12    -27.0 -1.64       0.0         100.0
+   idea_model  found      71     0.79     53.5       4.08    318.8  1.58     166.2           0.0
+   idea_model judged      58     0.64     46.6       1.81     97.7  0.94      51.9           0.0
+   idea_model window       8     0.57     37.5       5.63     44.2  0.96      41.6           0.0
+delay30_model  found      70     0.78     54.3       3.74    290.6  1.50     154.7           0.0
+delay30_model judged      57     0.63     43.9       1.25     62.4  0.61      50.8           0.0
+delay30_model window       8     0.57     37.5       4.54     35.1  0.74      42.2           0.0
+found  nullA5 n=5 trades~66.8 per_trade mean -1.17 sd 1.24 max 0.59 | day_sum mean -79.7 sd 85.1 max 41.7 | idea pt 3.34 ds 228.6 beats pt 5/5 ds 5/5 z_pt 3.65 z_ds 3.62
+found  nullA  n=45 trades~67.4 per_trade mean -1.06 sd 1.91 max 4.43 | day_sum mean -71.4 sd 130.6 max 309.4 | idea pt 3.34 ds 228.6 beats pt 44/45 ds 44/45 z_pt 2.30 z_ds 2.30
+found  nullB  n=20 trades~67.7 per_trade mean -0.31 sd 1.53 max 2.37 | day_sum mean -20.2 sd 105.2 max 164.6 | idea pt 3.34 ds 228.6 beats pt 20/20 ds 20/20 z_pt 2.38 z_ds 2.36
+found  nullC  n=20 trades~61.0 per_trade mean -0.51 sd 1.73 max 2.47 | day_sum mean -31.1 sd 105.0 max 139.5 | idea pt 3.34 ds 228.6 beats pt 20/20 ds 20/20 z_pt 2.23 z_ds 2.47
+   5 fixed seeds: [{'seed': '11', 'trades': 69, 'per_trade': -2.26, 'day_sum': -163.6}, {'seed': '23', 'trades': 68, 'per_trade': 0.59, 'day_sum': 41.7}, {'seed': '37', 'trades': 66, 'per_trade': -1.84, 'day_sum': -122.8}, {'seed': '41', 'trades': 65, 'per_trade': -2.01, 'day_sum': -128.5}, {'seed': '53', 'trades': 66, 'per_trade': -0.35, 'day_sum': -25.2}]
+judged nullA5 n=5 trades~55.2 per_trade mean -2.44 sd 1.35 max -0.40 | day_sum mean -136.4 sd 77.4 max -21.4 | idea pt 1.94 ds 104.6 beats pt 5/5 ds 5/5 z_pt 3.23 z_ds 3.11
+judged nullA  n=45 trades~55.7 per_trade mean -3.49 sd 1.17 max -0.40 | day_sum mean -193.4 sd 64.5 max -21.4 | idea pt 1.94 ds 104.6 beats pt 45/45 ds 45/45 z_pt 4.65 z_ds 4.62
+judged nullB  n=20 trades~55.9 per_trade mean -0.25 sd 1.72 max 2.86 | day_sum mean -15.9 sd 94.4 max 166.8 | idea pt 1.94 ds 104.6 beats pt 17/20 ds 17/20 z_pt 1.28 z_ds 1.28
+judged nullC  n=20 trades~53.4 per_trade mean -0.66 sd 1.90 max 3.62 | day_sum mean -35.0 sd 97.9 max 196.4 | idea pt 1.94 ds 104.6 beats pt 18/20 ds 18/20 z_pt 1.37 z_ds 1.43
+   5 fixed seeds: [{'seed': '11', 'trades': 53, 'per_trade': -2.12, 'day_sum': -118.7}, {'seed': '23', 'trades': 55, 'per_trade': -0.4, 'day_sum': -21.4}, {'seed': '37', 'trades': 54, 'per_trade': -2.34, 'day_sum': -126.1}, {'seed': '41', 'trades': 58, 'per_trade': -3.46, 'day_sum': -200.6}, {'seed': '53', 'trades': 56, 'per_trade': -3.86, 'day_sum': -215.0}]
+window nullA5 n=5 trades~7.2 per_trade mean 4.89 sd 6.80 max 15.27 | day_sum mean 36.7 sd 53.3 max 121.9 | idea pt 6.84 ds 54.6 beats pt 3/5 ds 4/5 z_pt 0.29 z_ds 0.34
+window nullA  n=45 trades~7.4 per_trade mean 0.62 sd 5.92 max 17.08 | day_sum mean 3.2 sd 44.1 max 136.2 | idea pt 6.84 ds 54.6 beats pt 37/45 ds 40/45 z_pt 1.05 z_ds 1.17
+window nullB  n=20 trades~7.6 per_trade mean -1.06 sd 4.52 max 8.48 | day_sum mean -7.3 sd 35.0 max 67.9 | idea pt 6.84 ds 54.6 beats pt 18/20 ds 18/20 z_pt 1.75 z_ds 1.77
+window nullC  n=20 trades~7.0 per_trade mean 0.75 sd 5.68 max 12.46 | day_sum mean 3.8 sd 40.1 max 93.1 | idea pt 6.84 ds 54.6 beats pt 16/20 ds 18/20 z_pt 1.07 z_ds 1.27
+   5 fixed seeds: [{'seed': '11', 'trades': 8, 'per_trade': 15.27, 'day_sum': 121.9}, {'seed': '23', 'trades': 7, 'per_trade': 6.95, 'day_sum': 48.2}, {'seed': '37', 'trades': 6, 'per_trade': 4.5, 'day_sum': 28.3}, {'seed': '41', 'trades': 7, 'per_trade': -0.99, 'day_sum': -6.1}, {'seed': '53', 'trades': 8, 'per_trade': -1.28, 'day_sum': -8.8}]
+562s

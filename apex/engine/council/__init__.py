@@ -43,6 +43,7 @@ class LiveDay:
         self.T = self.t_open + np.arange(N_ROWS, dtype=float)
         self.hm = 555.0 + np.arange(N_ROWS, dtype=float) / 60.0
         self.fwd = np.full(N_ROWS, np.nan)
+        self.fwd_fresh = np.zeros(N_ROWS, dtype=bool)
         self.spot = np.full(N_ROWS, np.nan)
         self.fut = np.full(N_ROWS, np.nan)
         # 14 Nov (docs/57): the sister indices and the heavyweights, one row a second, for the pre-expiry thrust books
@@ -86,8 +87,10 @@ class LiveDay:
             except Exception:
                 pass
         F, ft = getattr(eng, "fwd", None), getattr(eng, "_fwd_t", None)
+        self.fwd_fresh[i] = False
         if F is not None and ft is not None and np.isfinite(F) and ctx["now_s"] - ft <= 2.0:
             self.fwd[i] = float(F)
+            self.fwd_fresh[i] = 0 <= ctx["now_s"] - ft <= 2.0 and not (ctx.get("blackout") or {}).get("on", False)
         if ctx.get("spot"):
             self.spot[i] = float(ctx["spot"])
         if ctx.get("fut"):
@@ -250,6 +253,9 @@ class Adapter:
                     "peak_bid": self._peak,                    # the kit's pos field (the premium exits read it)
                     "st": p.setdefault("st", {})}              # 1 Nov (c20_9v): a strategy's own per-position state,
                                                                # saved with the book so it survives a restart
+            for k in ("earned_floor_val", "earned_floor_kind", "pb_i", "earned_floor_pct", "earned_floor_peak", "earned_floor_reason"):
+                if k in p:
+                    spos[k] = p[k]
             if book.p.get("fc_exit"):                       # 10 Nov (docs/41, P04): the forecast-exit twin
                 from .. import pred as _pred
                 fx = _pred.held_exit(ctx, p, self._peak)
@@ -262,6 +268,9 @@ class Adapter:
                     return paper.request_exit(book, ctx, hx, o) is not None
         act = self.strat.on_second(i, D, spos)
         if spos is not None and book.pos:
+            for k in ("earned_floor_val", "earned_floor_kind", "pb_i", "earned_floor_pct", "earned_floor_peak", "earned_floor_reason"):
+                if k in spos:
+                    book.pos[k] = spos[k]
             try:
                 book.pos["rules"] = self._rules(i, D, book.pos, spos)   # dashboard only (3 Nov): the real exit rules
             except Exception:
@@ -357,9 +366,11 @@ class Adapter:
             elif g >= x["BE_ARM"]:
                 fl, kind = e * (1.0 + x["BE_LOCK"]), "BE_LOCK"
         ramp = "ramp" in parts and not D.dte0 and r.get("R_ARM") is not None
+        be_arm_val = x.get("BE_ARM") if x.get("BE_ARM") is not None else x.get("be")
+        gb_arm_val = x.get("GB_ARM") if x.get("GB_ARM") is not None else x.get("gb")
         v.update(floor_px=fl, floor_kind=kind,
-                 be_arm_pct=(100.0 * r["R_ARM"]) if ramp else ((100.0 * x["BE_ARM"]) if x.get("BE_ARM") is not None else None),
-                 gb_arm_pct=None if ramp else ((100.0 * x["GB_ARM"]) if x.get("GB_ARM") is not None else None),
+                 be_arm_pct=(100.0 * r["R_ARM"]) if ramp else ((100.0 * be_arm_val) if be_arm_val is not None else None),
+                 gb_arm_pct=None if ramp else ((100.0 * gb_arm_val) if gb_arm_val is not None else None),
                  pt_arm_pct=(100.0 * r["PT_PA"]) if (pt_on and r.get("PT_PA") is not None) else None,
                  pt_armed=pt_arm,
                  pt_peak=float(spk) if pt_arm else None,

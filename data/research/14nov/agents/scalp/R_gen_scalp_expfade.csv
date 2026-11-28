@@ -1,0 +1,4 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+gen_scalp_expfade,found,expiry,23,258,11.22,58.9,0.8,197.3,8.58,1.34,13,9,-38.4,89.6,245,-306.8,24.5,364,132.1,36.8,438.9
+gen_scalp_expfade,judged,expiry,25,314,12.56,61.1,0.19,78.0,3.12,0.44,11,11,-55.6,136.0,438,-668.9,32.0,541,-827.2,37.3,-158.3
+gen_scalp_expfade,window,expiry,4,52,13.0,53.8,-1.85,-97.1,-24.27,-2.61,0,4,-51.6,-11.9,85,95.7,38.8,105,114.9,40.0,19.2

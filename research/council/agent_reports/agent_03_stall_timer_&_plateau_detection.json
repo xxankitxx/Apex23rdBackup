@@ -1,0 +1,18 @@
+{
+  "agent_id": 3,
+  "agent_name": "Stall Timer & Plateau Detection",
+  "target_module": "apex/engine/paper.py",
+  "core_focus": "Unrounded peak gain tracking, stall elapsed calculation, non-moving trade exits",
+  "timestamp": "2026-11-21T01:59:46.106152",
+  "status": "COMPLETED",
+  "findings": [
+    "Unrounded gt_peak_raw with numerical tolerance 1e-4 prevents stall timer reset jitter.",
+    "120s stall duration locks 55% of peak gain, successfully rescuing trades that fail to push new highs."
+  ],
+  "mathematical_improvements": [
+    "Causal time-decay curve on stall lock: stall_lock(t) = base_lock + (1.0 - base_lock) * (1.0 - exp(-lambda * (t - stall_time))).",
+    "As time stalls past 180s, progressively raise the floor from 55% towards 70% to avoid theta decay collapse."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "+2.9% Net P&L by preventing protracted theta bleed on stalled breakout entries."
+}

@@ -646,6 +646,20 @@ def save_state(lab, path=None, prev=None):
     return write_atomic(path, json.dumps(clean(lab.to_json()), allow_nan=False, default=_plain), fsutil.DEFAULT_BUDGET_S)
 
 
+def save_morning_state(lab, now=None, directory=None):
+    """Preserve the first pre-open loaded state; never label a midday restart morning."""
+    now = now or datetime.now(config.IST)
+    if now.strftime('%H:%M:%S') >= '09:15:00':
+        return 'morning state not captured: startup was after market open'
+    path = os.path.join(directory or STATE_DIR, f'state_morning_{now.date().isoformat()}.json')
+    if os.path.exists(path):
+        return 'morning state already preserved'
+    state = clean(lab.to_json())
+    state['_capture'] = {'at': now.isoformat(), 'basis': 'first pre-open startup, before checkpoint restore'}
+    ok = write_atomic(path, json.dumps(state, allow_nan=False, default=_plain), fsutil.DEFAULT_BUDGET_S)
+    return 'morning state preserved' if ok else 'morning state NOT saved: ' + str(_W.last_err)
+
+
 def _plain(o):
     """json default for the saved state: arrays and numpy numbers as plain lists and numbers."""
     if isinstance(o, np.ndarray):
@@ -772,6 +786,7 @@ def main():
         for path, ver, sday in keep:
             log(copy_aside(path, ver, sday, day))
         lab = lab0                                       # only now may a save replace state.json (never a half-started lab)
+        log(save_morning_state(lab))
         if hasattr(lab, "restore_checkpoint"):           # PKG-09: same-day intraday checkpoint
             ck = read_json(CHECKPOINT)
             if isinstance(ck, dict) and ck.get("ok", True) is not False:

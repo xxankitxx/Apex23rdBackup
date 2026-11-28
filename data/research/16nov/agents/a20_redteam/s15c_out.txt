@@ -1,0 +1,35 @@
+items compared: 439 ; |AUC - 0.5| inside books: median 0.009  95th pct 0.033  max 0.051
+pooled over all trades: median 0.009  95th pct 0.027  max 0.051
+
+the 15 that separate best inside books:
+             item     n   auc  auc_in_book  books  health  between  dist  dist_pooled
+        charm_min 16557 0.548        0.551     40   False    0.000 0.051        0.048
+with_vol_share300 16557 0.462        0.449     40   False    0.036 0.051        0.038
+          speed_g 16557 0.453        0.452     40   False    0.003 0.048        0.047
+    all_win_today 16357 0.470        0.453     40   False    0.385 0.047        0.030
+         rsi14_1m 15869 0.473        0.456     40   False    0.036 0.044        0.027
+     pd_close_pos 16557 0.541        0.543     40   False    0.016 0.043        0.041
+   breadth900_dir 16555 0.477        0.458     40   False    0.025 0.042        0.023
+        chain_age 16557 0.523        0.541     40   False    0.014 0.041        0.023
+            delta 16557 0.541        0.541     40   False    0.011 0.041        0.041
+     regime_broke 16557 0.532        0.539     40   False    0.062 0.039        0.032
+  fut_imb_t_chg30 16554 0.518        0.539     40   False    0.004 0.039        0.018
+         trig_str  3991 0.551        0.539     16   False    0.411 0.039        0.051
+       strike_pin 16557 0.524        0.536     40   False    0.014 0.036        0.024
+          accel30 16549 0.510        0.536     40   False    0.006 0.036        0.010
+            vanna 16557 0.462        0.464     40   False    0.011 0.036        0.038
+
+the 12 that separate best pooled:
+             item     n   auc  auc_in_book  books  health  between  dist  dist_pooled
+         trig_str  3991 0.551        0.539     16   False    0.411 0.039        0.051
+        charm_min 16557 0.548        0.551     40   False    0.000 0.051        0.048
+          speed_g 16557 0.453        0.452     40   False    0.003 0.048        0.047
+     pd_close_pos 16557 0.541        0.543     40   False    0.016 0.043        0.041
+            delta 16557 0.541        0.541     40   False    0.011 0.041        0.041
+     opt_book_imb 16557 0.539        0.527     40   False    0.370 0.027        0.039
+            vanna 16557 0.462        0.464     40   False    0.011 0.036        0.038
+with_vol_share300 16557 0.462        0.449     40   False    0.036 0.051        0.038
+   sl_room_dn_pct 16485 0.537        0.534     40   False    0.070 0.034        0.037
+       force_with  5247 0.466        0.483     29   False    0.044 0.017        0.034
+     regime_broke 16557 0.532        0.539     40   False    0.062 0.039        0.032
+      opp_iv_chg1 16555 0.469        0.469     40   False    0.010 0.031        0.031

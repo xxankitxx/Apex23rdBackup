@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "unique_scenarios": true,
+    "entry_after_delay": true,
+    "entry_wait_bounded": true,
+    "exit_after_horizon": true,
+    "exit_wait_bounded": true,
+    "positive_prices": true
+  },
+  "outcomes": 75548,
+  "report_words": 7058,
+  "scope": "Timing and output integrity only; not alpha, live execution or account validation."
+}

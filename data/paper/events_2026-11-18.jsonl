@@ -1,0 +1,125 @@
+{"t": "08:35:34", "k": "SYSTEM", "x": "day 2026-11-18 \u00b7 champion conductor \u00b7 gates none \u00b7 capital \u20b9100,000", "mkt_t": 1794971134.2789059}
+{"t": "09:26:28", "k": "SYSTEM", "x": "engine slow: median step 170 ms in the last minute (285 steps); most time in books 28 %, greeks 21 %", "mkt_t": 1794974188.0522702}
+{"t": "09:32:27", "k": "SYSTEM", "x": "engine slow: median step 210 ms in the last minute (230 steps); most time in books 27 %, greeks 19 %", "mkt_t": 1794974547.994585}
+{"t": "09:37:28", "k": "SYSTEM", "x": "engine slow: median step 211 ms in the last minute (240 steps); most time in books 21 %, greeks 21 %", "mkt_t": 1794974848.0833116}
+{"t": "09:42:33", "k": "SHIFT", "x": "ATM rolled 25300 \u2192 25200: straddle 363.4 \u2192 358.5 (spot settled at the new strike)", "mkt_t": 1794975153.6649106}
+{"t": "09:43:27", "k": "SYSTEM", "x": "engine slow: median step 236 ms in the last minute (210 steps); most time in books 24 %, greeks 21 %", "mkt_t": 1794975207.8675117}
+{"t": "09:45:05", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1794975305.1542182}
+{"t": "09:45:25", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 3 s); entries resume", "mkt_t": 1794975325.887979}
+{"t": "09:48:27", "k": "SYSTEM", "x": "engine slow: median step 218 ms in the last minute (246 steps); most time in greeks 23 %, books 20 %", "mkt_t": 1794975507.9067793}
+{"t": "09:53:27", "k": "SYSTEM", "x": "engine slow: median step 242 ms in the last minute (215 steps); most time in greeks 22 %, books 21 %", "mkt_t": 1794975807.8868718}
+{"t": "09:53:58", "k": "SHIFT", "x": "ATM rolled 25200 \u2192 25300: straddle 359.4 \u2192 355.9 (spot settled at the new strike)", "mkt_t": 1794975838.7307663}
+{"t": "09:58:28", "k": "SYSTEM", "x": "engine slow: median step 327 ms in the last minute (146 steps); most time in books 37 %, greeks 17 %", "mkt_t": 1794976108.0148675}
+{"t": "10:04:27", "k": "SYSTEM", "x": "engine slow: median step 284 ms in the last minute (191 steps); most time in books 23 %, greeks 20 %", "mkt_t": 1794976467.980936}
+{"t": "10:07:06", "k": "RAW-ENTRY", "x": "BUY 7 lots NIFTY 25250 CE (2026-11-23) @ 193.65 \u00b7 COUNCIL NORM pb v=+57", "mkt_t": 1794976626.097652}
+{"t": "10:07:06", "k": "ENTRY", "x": "BUY 7 lots NIFTY 25250 CE (2026-11-23) @ 193.65 \u00b7 COUNCIL NORM pb v=+57 \u00b7 via c20_9y", "mkt_t": 1794976626.097652}
+{"t": "10:09:27", "k": "SYSTEM", "x": "engine slow: median step 323 ms in the last minute (165 steps); most time in books 29 %, greeks 18 %", "mkt_t": 1794976767.9557362}
+{"t": "10:15:27", "k": "SYSTEM", "x": "engine slow: median step 358 ms in the last minute (145 steps); most time in books 31 %, greeks 16 %", "mkt_t": 1794977127.7079892}
+{"t": "10:16:02", "k": "RAW-EXIT", "x": "CE 25250 7 lots \u00b7 193.65 \u2192 183.35 = -10.30 pts / \u20b9-4,686 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b995,314", "mkt_t": 1794977162.3552353}
+{"t": "10:16:02", "k": "EXIT", "x": "CE 25250 7 lots \u00b7 193.65 \u2192 183.35 = -10.30 pts / \u20b9-4,686 \u00b7 COUNCIL FWD_TRAIL \u00b7 via c20_9y \u00b7 capital \u20b995,314", "mkt_t": 1794977162.3552353}
+{"t": "10:21:28", "k": "SYSTEM", "x": "engine slow: median step 293 ms in the last minute (179 steps); most time in books 21 %, greeks 20 %", "mkt_t": 1794977488.0602257}
+{"t": "10:27:20", "k": "SHIFT", "x": "ATM rolled 25300 \u2192 25250: straddle 354.0 \u2192 351.4 (spot settled at the new strike)", "mkt_t": 1794977840.8694265}
+{"t": "10:27:27", "k": "SYSTEM", "x": "engine slow: median step 249 ms in the last minute (207 steps); most time in greeks 21 %, books 20 %", "mkt_t": 1794977847.0282407}
+{"t": "10:28:42", "k": "RAW-ENTRY", "x": "BUY 7 lots NIFTY 25300 PE (2026-11-23) @ 196.60 \u00b7 COUNCIL NORM pb v=-23", "mkt_t": 1794977922.3527358}
+{"t": "10:28:42", "k": "ENTRY", "x": "BUY 7 lots NIFTY 25300 PE (2026-11-23) @ 196.60 \u00b7 COUNCIL NORM pb v=-23 \u00b7 via c20_9y", "mkt_t": 1794977922.3527358}
+{"t": "10:30:37", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1794978037.4003177}
+{"t": "10:30:58", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 3 s); entries resume", "mkt_t": 1794978058.3919156}
+{"t": "10:32:27", "k": "SYSTEM", "x": "engine slow: median step 303 ms in the last minute (184 steps); most time in books 26 %, greeks 19 %", "mkt_t": 1794978147.924447}
+{"t": "10:38:28", "k": "SYSTEM", "x": "engine slow: median step 327 ms in the last minute (163 steps); most time in books 29 %, greeks 17 %", "mkt_t": 1794978508.0716076}
+{"t": "10:44:27", "k": "SYSTEM", "x": "engine slow: median step 388 ms in the last minute (136 steps); most time in books 23 %, greeks 16 %", "mkt_t": 1794978867.9667547}
+{"t": "10:50:28", "k": "SYSTEM", "x": "engine slow: median step 343 ms in the last minute (170 steps); most time in books 25 %, greeks 18 %", "mkt_t": 1794979228.0361466}
+{"t": "10:56:27", "k": "SYSTEM", "x": "engine slow: median step 336 ms in the last minute (167 steps); most time in books 27 %, greeks 17 %", "mkt_t": 1794979587.877021}
+{"t": "11:01:28", "k": "SYSTEM", "x": "engine slow: median step 345 ms in the last minute (182 steps); most time in books 24 %, greeks 19 %", "mkt_t": 1794979888.067946}
+{"t": "11:07:28", "k": "SYSTEM", "x": "engine slow: median step 401 ms in the last minute (140 steps); most time in books 26 %, greeks 17 %", "mkt_t": 1794980248.0480525}
+{"t": "11:12:59", "k": "RAW-EXIT", "x": "PE 25300 7 lots \u00b7 196.60 \u2192 193.15 = -3.45 pts / \u20b9-1,570 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b993,744", "mkt_t": 1794980579.562869}
+{"t": "11:12:59", "k": "EXIT", "x": "PE 25300 7 lots \u00b7 196.60 \u2192 193.15 = -3.45 pts / \u20b9-1,570 \u00b7 COUNCIL FWD_TRAIL \u00b7 via c20_9y \u00b7 capital \u20b993,744", "mkt_t": 1794980579.562869}
+{"t": "11:13:28", "k": "SYSTEM", "x": "engine slow: median step 281 ms in the last minute (175 steps); most time in books 25 %, greeks 16 %", "mkt_t": 1794980608.0391521}
+{"t": "11:33:22", "k": "RAW-ENTRY", "x": "BUY 7 lots NIFTY 25200 CE (2026-11-23) @ 202.40 \u00b7 COUNCIL NORM pb v=+2", "mkt_t": 1794981802.103474}
+{"t": "11:33:22", "k": "ENTRY", "x": "BUY 7 lots NIFTY 25200 CE (2026-11-23) @ 202.40 \u00b7 COUNCIL NORM pb v=+2 \u00b7 via c20_9y", "mkt_t": 1794981802.103474}
+{"t": "11:55:40", "k": "RAW-EXIT", "x": "CE 25200 7 lots \u00b7 202.40 \u2192 190.75 = -11.65 pts / \u20b9-5,301 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b988,443", "mkt_t": 1794983140.0341861}
+{"t": "11:55:40", "k": "EXIT", "x": "CE 25200 7 lots \u00b7 202.40 \u2192 190.75 = -11.65 pts / \u20b9-5,301 \u00b7 COUNCIL FWD_TRAIL \u00b7 via c20_9y \u00b7 capital \u20b988,443", "mkt_t": 1794983140.0341861}
+{"t": "12:11:42", "k": "RAW-ENTRY", "x": "BUY 6 lots NIFTY 25300 PE (2026-11-23) @ 201.95 \u00b7 COUNCIL NORM pb v=-15", "mkt_t": 1794984102.17258}
+{"t": "12:11:42", "k": "ENTRY", "x": "BUY 6 lots NIFTY 25300 PE (2026-11-23) @ 201.95 \u00b7 COUNCIL NORM pb v=-15 \u00b7 via c20_9y", "mkt_t": 1794984102.17258}
+{"t": "12:17:20", "k": "RAW-EXIT", "x": "PE 25300 6 lots \u00b7 201.95 \u2192 180.10 = -21.85 pts / \u20b9-8,522 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b979,922", "mkt_t": 1794984440.1703506}
+{"t": "12:17:20", "k": "EXIT", "x": "PE 25300 6 lots \u00b7 201.95 \u2192 180.10 = -21.85 pts / \u20b9-8,522 \u00b7 COUNCIL FWD_TRAIL \u00b7 via c20_9y \u00b7 capital \u20b979,922", "mkt_t": 1794984440.1703506}
+{"t": "12:30:28", "k": "SYSTEM", "x": "engine slow: median step 160 ms in the last minute (264 steps); most time in books 23 %, greeks 17 %", "mkt_t": 1794985228.0808773}
+{"t": "12:35:28", "k": "SYSTEM", "x": "engine slow: median step 210 ms in the last minute (254 steps); most time in greeks 20 %, books 18 %", "mkt_t": 1794985528.047271}
+{"t": "12:40:59", "k": "SHIFT", "x": "ATM rolled 25250 \u2192 25200: straddle 349.3 \u2192 345.4 (spot settled at the new strike)", "mkt_t": 1794985859.119538}
+{"t": "12:41:27", "k": "SYSTEM", "x": "engine slow: median step 192 ms in the last minute (250 steps); most time in greeks 19 %, books 18 %", "mkt_t": 1794985887.9940877}
+{"t": "12:45:05", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1794986105.4837418}
+{"t": "12:45:26", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 3 s); entries resume", "mkt_t": 1794986126.0958798}
+{"t": "12:47:28", "k": "SYSTEM", "x": "engine slow: median step 225 ms in the last minute (240 steps); most time in greeks 20 %, books 19 %", "mkt_t": 1794986248.0474803}
+{"t": "12:53:27", "k": "SYSTEM", "x": "engine slow: median step 217 ms in the last minute (235 steps); most time in greeks 19 %, books 19 %", "mkt_t": 1794986607.9416208}
+{"t": "12:58:28", "k": "SYSTEM", "x": "engine slow: median step 341 ms in the last minute (162 steps); most time in greeks 19 %, books 18 %", "mkt_t": 1794986908.0995522}
+{"t": "12:59:12", "k": "RAW-ENTRY", "x": "BUY 6 lots NIFTY 25250 PE (2026-11-23) @ 193.75 \u00b7 COUNCIL NORM pb v=+15", "mkt_t": 1794986952.1987548}
+{"t": "12:59:12", "k": "ENTRY", "x": "BUY 6 lots NIFTY 25250 PE (2026-11-23) @ 193.75 \u00b7 COUNCIL NORM pb v=+15 \u00b7 via c20_9y", "mkt_t": 1794986952.1987548}
+{"t": "13:03:27", "k": "SYSTEM", "x": "engine slow: median step 457 ms in the last minute (130 steps); most time in books 26 %, greeks 15 %", "mkt_t": 1794987207.9749534}
+{"t": "13:08:28", "k": "SYSTEM", "x": "engine slow: median step 301 ms in the last minute (166 steps); most time in books 28 %, greeks 15 %", "mkt_t": 1794987508.025084}
+{"t": "13:14:27", "k": "SYSTEM", "x": "engine slow: median step 383 ms in the last minute (154 steps); most time in books 24 %, greeks 16 %", "mkt_t": 1794987867.7251668}
+{"t": "13:16:56", "k": "RAW-EXIT", "x": "PE 25250 6 lots \u00b7 193.75 \u2192 203.35 = +9.60 pts / \u20b9+3,744 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b983,666", "mkt_t": 1794988016.7498007}
+{"t": "13:16:56", "k": "EXIT", "x": "PE 25250 6 lots \u00b7 193.75 \u2192 203.35 = +9.60 pts / \u20b9+3,744 \u00b7 COUNCIL FWD_TRAIL \u00b7 via c20_9y \u00b7 capital \u20b983,666", "mkt_t": 1794988016.7498007}
+{"t": "13:18:27", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 10 s", "mkt_t": 1794988107.0226521}
+{"t": "13:19:28", "k": "SYSTEM", "x": "engine slow: median step 365 ms in the last minute (144 steps); most time in books 22 %, greeks 17 %", "mkt_t": 1794988168.0679662}
+{"t": "13:24:28", "k": "SYSTEM", "x": "engine slow: median step 310 ms in the last minute (179 steps); most time in books 21 %, greeks 17 %", "mkt_t": 1794988468.0310094}
+{"t": "13:26:48", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1794988608.6877723}
+{"t": "13:27:25", "k": "GAP", "x": "data back after 37 s (feed stale: futures quote 20 s old); entries resume", "mkt_t": 1794988645.6790166}
+{"t": "13:28:34", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1794988714.9440162}
+{"t": "13:29:41", "k": "GAP", "x": "data back after 67 s (feed stale: futures quote 50 s old); entries resume", "mkt_t": 1794988781.694926}
+{"t": "13:37:14", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1794989234.7450879}
+{"t": "13:38:04", "k": "GAP", "x": "data back after 50 s (feed stale: futures quote 33 s old); entries resume", "mkt_t": 1794989284.7847302}
+{"t": "13:39:05", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1794989345.1575894}
+{"t": "13:40:10", "k": "GAP", "x": "data back after 66 s (feed stale: futures quote 49 s old); entries resume", "mkt_t": 1794989410.9095993}
+{"t": "13:41:28", "k": "SYSTEM", "x": "engine slow: median step 201 ms in the last minute (233 steps); most time in books 23 %, greeks 19 %", "mkt_t": 1794989488.0826964}
+{"t": "13:45:19", "k": "RAW-ENTRY", "x": "BUY 6 lots NIFTY 25200 PE (2026-11-23) @ 184.25 \u00b7 COUNCIL NORM pb v=-17", "mkt_t": 1794989719.6096659}
+{"t": "13:45:19", "k": "ENTRY", "x": "BUY 6 lots NIFTY 25200 PE (2026-11-23) @ 184.25 \u00b7 COUNCIL NORM pb v=-17 \u00b7 via c20_9y", "mkt_t": 1794989719.6096659}
+{"t": "13:47:28", "k": "SYSTEM", "x": "engine slow: median step 157 ms in the last minute (287 steps); most time in books 22 %, greeks 17 %", "mkt_t": 1794989848.0023253}
+{"t": "13:51:51", "k": "RAW-EXIT", "x": "PE 25200 6 lots \u00b7 184.25 \u2192 169.10 = -15.15 pts / \u20b9-5,908 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b977,757", "mkt_t": 1794990111.0864644}
+{"t": "13:51:51", "k": "EXIT", "x": "PE 25200 6 lots \u00b7 184.25 \u2192 169.10 = -15.15 pts / \u20b9-5,908 \u00b7 COUNCIL FWD_TRAIL \u00b7 via c20_9y \u00b7 capital \u20b977,757", "mkt_t": 1794990111.0864644}
+{"t": "13:53:27", "k": "SYSTEM", "x": "engine slow: median step 185 ms in the last minute (243 steps); most time in books 17 %, greeks 16 %", "mkt_t": 1794990207.669557}
+{"t": "13:59:27", "k": "SYSTEM", "x": "engine slow: median step 210 ms in the last minute (224 steps); most time in books 21 %, greeks 18 %", "mkt_t": 1794990567.9877539}
+{"t": "14:03:48", "k": "SHIFT", "x": "ATM rolled 25200 \u2192 25250: straddle 335.9 \u2192 334.6 (spot settled at the new strike)", "mkt_t": 1794990828.3135195}
+{"t": "14:05:27", "k": "SYSTEM", "x": "engine slow: median step 189 ms in the last minute (267 steps); most time in greeks 19 %, books 18 %", "mkt_t": 1794990927.9257965}
+{"t": "14:10:28", "k": "SYSTEM", "x": "engine slow: median step 241 ms in the last minute (198 steps); most time in books 20 %, greeks 18 %", "mkt_t": 1794991228.0615366}
+{"t": "14:16:27", "k": "SYSTEM", "x": "engine slow: median step 305 ms in the last minute (176 steps); most time in books 21 %, greeks 19 %", "mkt_t": 1794991587.6589246}
+{"t": "14:19:27", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 6 s", "mkt_t": 1794991767.7286553}
+{"t": "14:21:28", "k": "SYSTEM", "x": "engine slow: median step 239 ms in the last minute (218 steps); most time in greeks 19 %, books 19 %", "mkt_t": 1794991888.070741}
+{"t": "14:27:28", "k": "SYSTEM", "x": "engine slow: median step 345 ms in the last minute (162 steps); most time in greeks 19 %, books 18 %", "mkt_t": 1794992248.0112033}
+{"t": "14:30:27", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 21 s", "mkt_t": 1794992427.8536928}
+{"t": "14:33:27", "k": "SYSTEM", "x": "engine slow: median step 207 ms in the last minute (244 steps); most time in books 19 %, greeks 19 %", "mkt_t": 1794992607.844802}
+{"t": "14:39:27", "k": "SYSTEM", "x": "engine slow: median step 346 ms in the last minute (154 steps); most time in books 24 %, greeks 17 %", "mkt_t": 1794992967.5503025}
+{"t": "14:39:27", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 13 s", "mkt_t": 1794992967.5503025}
+{"t": "14:44:27", "k": "SYSTEM", "x": "engine slow: median step 393 ms in the last minute (138 steps); most time in books 22 %, greeks 17 %", "mkt_t": 1794993267.9747663}
+{"t": "14:50:27", "k": "SYSTEM", "x": "engine slow: median step 369 ms in the last minute (150 steps); most time in books 20 %, greeks 17 %", "mkt_t": 1794993627.9858317}
+{"t": "14:53:27", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 13 s", "mkt_t": 1794993807.4442768}
+{"t": "14:56:28", "k": "SYSTEM", "x": "engine slow: median step 365 ms in the last minute (137 steps); most time in books 25 %, greeks 17 %", "mkt_t": 1794993988.036051}
+{"t": "15:02:27", "k": "SYSTEM", "x": "engine slow: median step 293 ms in the last minute (179 steps); most time in greeks 19 %, books 18 %", "mkt_t": 1794994347.815214}
+{"t": "15:02:27", "k": "SYSTEM", "x": "books save is behind: 2 save(s) not on disk for 21 s", "mkt_t": 1794994347.815214}
+{"t": "15:07:28", "k": "SYSTEM", "x": "engine slow: median step 266 ms in the last minute (198 steps); most time in greeks 20 %, books 15 %", "mkt_t": 1794994648.0330431}
+{"t": "15:13:28", "k": "SYSTEM", "x": "engine slow: median step 187 ms in the last minute (255 steps); most time in greeks 20 %, books 14 %", "mkt_t": 1794995008.037053}
+{"t": "15:16:14", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 75 s while the future moved +6", "mkt_t": 1794995174.890188}
+{"t": "15:16:31", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1794995191.7851343}
+{"t": "15:16:57", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 117 s while the future moved +6", "mkt_t": 1794995217.6109474}
+{"t": "15:17:04", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1794995224.321876}
+{"t": "15:17:22", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 142 s while the future moved +7", "mkt_t": 1794995242.1118333}
+{"t": "15:17:25", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1794995245.7090776}
+{"t": "15:18:27", "k": "SYSTEM", "x": "engine slow: median step 166 ms in the last minute (288 steps); most time in greeks 21 %, pre-books 14 %", "mkt_t": 1794995307.9504406}
+{"t": "15:19:22", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 262 s while the future moved +7", "mkt_t": 1794995362.5327153}
+{"t": "15:20:01", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1794995401.7103844}
+{"t": "15:20:02", "k": "DATA", "x": "NIFTY index not trusted: spot 25327.1 is -108 pts off its usual spread to the future", "mkt_t": 1794995402.7818775}
+{"t": "15:20:45", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1794995445.8804252}
+{"t": "15:23:28", "k": "SYSTEM", "x": "engine slow: median step 175 ms in the last minute (282 steps); most time in greeks 22 %, market 13 %", "mkt_t": 1794995608.0335057}
+{"t": "15:29:27", "k": "SYSTEM", "x": "engine slow: median step 178 ms in the last minute (271 steps); most time in greeks 21 %, pre-books 14 %", "mkt_t": 1794995967.996277}
+{"t": "15:30:01", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 73 s while the future moved -6", "mkt_t": 1794996001.4114208}
+{"t": "15:30:03", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1794996003.458635}
+{"t": "15:30:13", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 85 s while the future moved -6", "mkt_t": 1794996013.2586207}
+{"t": "15:30:51", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1794996051.2555661}
+{"t": "15:31:06", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 138 s while the future moved -7", "mkt_t": 1794996066.395257}
+{"t": "15:31:40", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1794996100.9969654}
+{"t": "15:31:42", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 175 s while the future moved -6", "mkt_t": 1794996102.8768792}
+{"t": "15:39:15", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1794996555.507541}
+{"t": "15:39:18", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 631 s while the future moved -12", "mkt_t": 1794996558.918763}
+{"t": "15:39:27", "k": "SYSTEM", "x": "engine slow: median step 151 ms in the last minute (328 steps); most time in greeks 23 %, market 16 %", "mkt_t": 1794996567.8031695}
+{"t": "15:40:00", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1794996600.0543091}
+{"t": "15:41:00", "k": "LEARN", "x": "2026-11-18: champion next session conductor, gates none, status COLLECTING", "mkt_t": 1794996660.086834}
+{"t": "15:42:39", "k": "GAP", "x": "data gap: engine paused 99 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1794996759.5169203}
+{"t": "15:42:59", "k": "GAP", "x": "data back after 20 s (engine paused 99 s); entries resume", "mkt_t": 1794996779.796487}

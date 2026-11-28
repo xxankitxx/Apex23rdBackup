@@ -1,0 +1,57 @@
+1. threshold scan, pool + thr_sis + thr_hw
+idle>=40                                       sum   +959.0 diff   +23.5 (w/o best day   -29.4) better 1 worse 2 p 1.00 | acct trades 108 W55 L53 c20 101 | extra 7 (W 3, 3 days, own sum +60)
+        diff by day: 10-26 +53  11-06 -10  11-16 -20
+idle>=45                                       sum   +939.4 diff    +3.8 (w/o best day    -8.5) better 2 worse 1 p 0.75 | acct trades 108 W56 L52 c20 101 | extra 7 (W 4, 3 days, own sum +94)
+        diff by day: 10-26 +1  11-06 -10  11-16 +12
+idle>=50                                       sum   +946.8 diff   +11.3 (w/o best day    -8.0) better 2 worse 1 p 0.75 | acct trades 108 W57 L51 c20 102 | extra 6 (W 4, 3 days, own sum +92)
+        diff by day: 10-26 +1  11-06 -9  11-16 +19
+idle>=55                                       sum  +1148.1 diff  +212.6 (w/o best day   +89.1) better 3 worse 0 p 0.25 | acct trades 108 W58 L50 c20 103 | extra 5 (W 4, 3 days, own sum +108)
+        diff by day: 10-26 +70  11-06 +124  11-16 +19
+idle>=60                                       sum  +1148.1 diff  +212.6 (w/o best day   +89.1) better 3 worse 0 p 0.25 | acct trades 108 W58 L50 c20 103 | extra 5 (W 4, 3 days, own sum +108)
+        diff by day: 10-26 +70  11-06 +124  11-16 +19
+idle>=65                                       sum  +1148.0 diff  +212.5 (w/o best day   +89.0) better 3 worse 0 p 0.25 | acct trades 107 W57 L50 c20 103 | extra 4 (W 3, 3 days, own sum +108)
+        diff by day: 10-26 +70  11-06 +124  11-16 +19
+idle>=70                                       sum  +1148.0 diff  +212.5 (w/o best day   +89.0) better 3 worse 0 p 0.25 | acct trades 107 W57 L50 c20 103 | extra 4 (W 3, 3 days, own sum +108)
+        diff by day: 10-26 +70  11-06 +124  11-16 +19
+idle>=75                                       sum  +1148.0 diff  +212.5 (w/o best day   +89.0) better 3 worse 0 p 0.25 | acct trades 107 W57 L50 c20 103 | extra 4 (W 3, 3 days, own sum +108)
+        diff by day: 10-26 +70  11-06 +124  11-16 +19
+idle>=80                                       sum   +980.1 diff   +44.6 (w/o best day   -78.9) better 2 worse 1 p 0.75 | acct trades 106 W55 L51 c20 102 | extra 4 (W 2, 3 days, own sum +77)
+        diff by day: 10-26 -98  11-06 +124  11-16 +19
+idle>=85                                       sum   +939.3 diff    +3.8 (w/o best day  -119.7) better 1 worse 2 p 1.00 | acct trades 106 W54 L52 c20 102 | extra 4 (W 1, 3 days, own sum +19)
+        diff by day: 10-26 -98  11-06 +124  11-16 -22
+idle>=90                                       sum   +963.0 diff   +27.4 (w/o best day   -96.1) better 2 worse 1 p 0.75 | acct trades 106 W55 L51 c20 102 | extra 4 (W 2, 3 days, own sum +53)
+        diff by day: 10-26 -98  11-06 +124  11-16 +2
+idle>=100                                      sum   +842.5 diff   -93.1 (w/o best day  -103.3) better 1 worse 2 p 0.75 | acct trades 104 W54 L50 c20 101 | extra 3 (W 2, 3 days, own sum +68)
+        diff by day: 10-26 -98  11-06 -5  11-16 +10
+variants: 12
+
+2. N = 60 through lab.compare (20,000 sign flips) and lab.summary
+new - old: sum +212.6, mean +16.35 a day, better on 3, worse on 0, same on 10; sign-flip p 0.245
+  10-19 +0  10-21 +0  10-26 +70  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +124  11-09 +0  11-11 +0  11-12 +0  11-13 +0  11-16 +19
+sum +1148.1 %  (without best day +616.1)  days up 9/13  worst -36.3  trades 108  winners 58  losers 50  win rate 54%  expiry +560.7 normal +587.4
+  10-19 +22  10-21 +48  10-26 +331  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +224  11-09 +43  11-11 +9  11-12 -4  11-13 -24  11-16 +5
+  owners: {'c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'thr_hw': 3, 'thr_sis': 2, 'c20_9v': 1}
+   admitted thrust trades per day: {'2026-10-26': 1, '2026-11-06': 1, '2026-11-16': 3}
+
+3. each book alone and the order
+thr_sis behind, idle>=60                       sum  +1116.8 diff  +181.2 (w/o best day   +75.3) better 3 worse 0 p 0.25 | acct trades 107 W57 L50 c20 103 | extra 4 (W 3, 3 days, own sum +100)
+        diff by day: 10-26 +56  11-06 +106  11-16 +19
+thr_hw behind, idle>=60                        sum  +1130.9 diff  +195.4 (w/o best day   +71.9) better 3 worse 0 p 0.25 | acct trades 108 W58 L50 c20 103 | extra 5 (W 4, 3 days, own sum +83)
+        diff by day: 10-26 +70  11-06 +124  11-16 +2
+thr_hw, thr_sis behind, idle>=60               sum  +1148.1 diff  +212.6 (w/o best day   +89.1) better 3 worse 0 p 0.25 | acct trades 108 W58 L50 c20 103 | extra 5 (W 4, 3 days, own sum +108)
+        diff by day: 10-26 +70  11-06 +124  11-16 +19
+thr_sis, thr_hw IN FRONT, idle>=60             sum  +1148.1 diff  +212.6 (w/o best day   +89.1) better 3 worse 0 p 0.25 | acct trades 108 W58 L50 c20 103 | extra 5 (W 4, 3 days, own sum +108)
+        diff by day: 10-26 +70  11-06 +124  11-16 +19
+
+4. randomisation: same count per day, random thrust triggers that arrive while the live account is flat
+   2026-10-26: thrust triggers in flat time 27 of 35; to pick 1
+   2026-11-06: thrust triggers in flat time 20 of 25; to pick 1
+   2026-11-16: thrust triggers in flat time 23 of 25; to pick 3
+   observed diff +212.6; random picks: median -22.1, 5 % -116.3, 95 % +101.7, share of random picks >= observed: 0.001; share of random picks > 0: 0.40
+
+5. the admitted triggers: a few photograph items
+   10-26 thr_hw 13:08:59 CE +19.3 %: mins_open=233.97, er_day=0.0562, dir60=1, regime=COMPRESSION, regime_with=False, vwap_side_with=True, fut_buildup=SHORT-BUILD, fut_buildup_with=False, day_move=103.0, pos_dir=0.6733, prem_chg5_pct=-3.52, iv_vs_med=-1.71, theta_pct=0.0962, range60=67.7, fires30_same=31, fires30_other=36, last_fire_other_s=361, bn60=0.036, fn60=0.0, wmove60=5.54
+   11-06 thr_hw 12:58:42 CE +58.6 %: mins_open=223.68, er_day=0.1263, dir60=1, regime=UNCERTAIN, regime_with=False, vwap_side_with=True, fut_buildup=SHORT-BUILD, fut_buildup_with=False, day_move=181.2, pos_dir=0.9172, prem_chg5_pct=-2.47, iv_vs_med=-0.95, theta_pct=0.0404, range60=130.55, fires30_same=32, fires30_other=31, last_fire_other_s=42, bn60=0.038, fn60=0.0, wmove60=5.79
+   11-16 thr_sis 11:48:45 CE +42.6 %: mins_open=153.73, er_day=0.0534, dir60=1, regime=DIRECTIONAL, regime_with=False, vwap_side_with=False, fut_buildup=SHORT-BUILD, fut_buildup_with=False, day_move=10.65, pos_dir=0.1443, prem_chg5_pct=-10.31, iv_vs_med=-0.83, theta_pct=0.1035, range60=49.65, fires30_same=19, fires30_other=33, last_fire_other_s=12, bn60=0.024, fn60=0.0, wmove60=4.37
+   11-16 thr_sis 13:36:48 CE -12.9 %: mins_open=261.78, er_day=0.0307, dir60=-1, regime=DIRECTIONAL, regime_with=False, vwap_side_with=False, fut_buildup=LONG-UNWIND, fut_buildup_with=False, day_move=34.15, pos_dir=0.3133, prem_chg5_pct=-9.28, iv_vs_med=-0.75, theta_pct=0.0927, range60=43.4, fires30_same=10, fires30_other=36, last_fire_other_s=7, bn60=0.039, fn60=0.0, wmove60=3.37
+   11-16 thr_hw 14:58:07 CE +0.1 %: mins_open=343.1, er_day=0.0095, dir60=1, regime=DIRECTIONAL, regime_with=True, vwap_side_with=False, fut_buildup=LONG-BUILD, fut_buildup_with=True, day_move=22.4, pos_dir=0.3286, prem_chg5_pct=5.41, iv_vs_med=0.22, theta_pct=0.1035, range60=65.25, fires30_same=28, fires30_other=24, last_fire_other_s=143, bn60=0.037, fn60=0.0, wmove60=5.07

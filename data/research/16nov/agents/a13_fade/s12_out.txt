@@ -1,0 +1,165 @@
+rows 4375 days 446 2024-11-14 2026-10-16
+                        n  days   win  mean      sum
+gen          split                                  
+champ_fade60 found    451    91  27.3 -2.01  -905.04
+             holdout  806   190  33.4 -0.72  -578.52
+             judged   686    96  33.7  0.70   477.18
+champion     found    450    91  23.1 -3.32 -1493.13
+             holdout  786   190  34.6  0.55   434.84
+             judged   690    96  30.0 -1.38  -954.75
+fade3x       found     48    23  41.7  2.29   110.16
+             holdout   60    31  25.0 -2.50  -150.18
+             judged    46    25  28.3 -0.71   -32.65
+orb_late     found     85    85  42.4  1.48   125.45
+             holdout  180   180  32.2 -0.99  -178.32
+             judged    87    87  42.5  2.65   230.72
+      i_in  i_out side      K           e           x        ret    why       peak  hold_s         day    tag  dte   price  minute  split       gen   dte0
+3869  7620   8614   CE  24250  213.834747  212.749664  -0.507440  FLOOR  15.264844     994  2026-05-07  orb30    3  realiv     126  found  orb_late  False
+3870  4560   6685   PE  24300  185.904053  186.017166   0.060845  TRAIL  12.115617    2125  2026-05-08  orb60    2  realiv      75  found  orb_late  False
+3871  3840   8162   CE  23800  152.446960  190.429581  24.915302  FLOOR  41.763213    4322  2026-05-11  orb30    1  realiv      63  found  orb_late  False
+3872  4380   4795   PE  23550  248.250641  239.731750  -3.431568  TRAIL   8.894022     415  2026-05-13  orb30    4  realiv      72  found  orb_late  False
+3873  5640   6302   CE  23400  227.423325  214.076431  -5.868744  TRAIL   4.508724     662  2026-05-14  orb60    3  realiv      93  found  orb_late  False
+       i_in  i_out side      K          e           x        ret         why       peak  hold_s         day  tag  dte     price  minute  split     gen  dte0
+4221    960   1480   CE  23600  83.855469   85.149559   1.543239       FLOOR  23.411625     520  2026-05-12  orb    0    realiv      15  found  fade3x  True
+4222    960   1287   PE  23800  95.807457  160.566254  67.592648  PREM_TRAIL  86.827132     327  2026-05-19  orb    0    realiv      15  found  fade3x  True
+4223   1380   1762   PE  24100  60.600422   65.627266   8.295064       FLOOR  20.863976     382  2026-05-26  orb    0  model_fb      22  found  fade3x  True
+4224   1260   1740   PE  23350  89.649757   89.656898   0.007966       FLOOR  15.434745     480  2026-06-02  orb    0    realiv      20  found  fade3x  True
+4225  12720  12722   PE  23500  97.817589   86.117035 -11.961605          SL   0.000000       2  2026-06-02  f20    0    realiv     211  found  fade3x  True
+dte values: [np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4)]  price: <ArrowStringArray>
+['realiv', 'model_fb', 'model']
+Length: 3, dtype: str
+
+=== orb_late (normal days): by split x days to expiry (H1)
+               n  days   win  mean     sum     t
+split   dteb                                    
+found   d1    24    24  33.3  1.23   29.47  0.29
+        d2-3  44    44  45.5  2.71  119.43  1.19
+        d4+   17    17  47.1 -1.38  -23.45 -0.56
+holdout d1    48    48  33.3 -0.69  -32.97 -0.30
+        d2-3  96    96  35.4 -0.01   -1.33 -0.01
+        d4+   36    36  22.2 -4.00 -144.02 -2.24
+judged  d1    25    25  40.0  1.91   47.75  0.52
+        d2-3  46    46  39.1  2.50  115.10  0.99
+        d4+   16    16  56.2  4.24   67.86  1.32
+        n  days   win  mean     sum     t
+dteb                                     
+d1     97    97  35.1  0.46   44.25  0.25
+d2-3  186   186  38.7  1.25  233.21  1.13
+d4+    69    69  36.2 -1.44  -99.60 -1.05
+      n  days   win  mean     sum     t
+dte                                    
+1    97    97  35.1  0.46   44.25  0.25
+2    92    92  38.0  2.01  184.87  1.14
+3    94    94  39.4  0.51   48.33  0.38
+4    69    69  36.2 -1.44  -99.60 -1.05
+
+=== orb_late: by entry time (H2)
+             n  days   win  mean     sum     t
+hh                                            
+1000-1015   44    44  25.0 -1.31  -57.84 -0.60
+1015-1045  179   179  36.3 -0.44  -79.11 -0.43
+1045-1145   81    81  46.9  3.34  270.35  1.92
+later       48    48  35.4  0.93   44.45  0.33
+                    n  days   win  mean     sum     t
+split   hh                                           
+found   1000-1015   8     8   0.0 -7.85  -62.80 -4.01
+        1015-1045  51    51  45.1  1.05   53.43  0.58
+        1045-1145  16    16  56.2  4.31   68.90  1.32
+        later      10    10  40.0  6.59   65.92  0.64
+holdout 1000-1015  23    23  26.1 -0.83  -19.19 -0.24
+        1015-1045  86    86  26.7 -2.76 -237.47 -1.95
+        1045-1145  42    42  45.2  2.01   84.34  0.98
+        later      29    29  34.5 -0.21   -6.01 -0.08
+judged  1000-1015  13    13  38.5  1.86   24.14  0.51
+        1015-1045  42    42  45.2  2.50  104.94  1.03
+        1045-1145  23    23  43.5  5.09  117.11  1.17
+        later       9     9  33.3 -1.72  -15.47 -0.37
+
+=== orb_late: by side (H3)
+               n  days   win  mean     sum     t
+split   side                                    
+found   CE    35    35  48.6  3.86  134.95  1.17
+        PE    50    50  38.0 -0.19   -9.50 -0.10
+holdout CE    82    82  34.1 -0.05   -4.45 -0.04
+        PE    98    98  30.6 -1.77 -173.87 -1.25
+judged  CE    47    47  46.8  3.10  145.51  1.31
+        PE    40    40  37.5  2.13   85.20  0.78
+
+=== orb_late: by its own last 5 trades (earlier days only) (H5)
+            n  days   win  mean    sum     t
+hot                                         
+last5<=0  171   171  37.4  0.39  66.07  0.33
+last5>0   176   176  36.4  0.47  83.03  0.41
+na          5     5  60.0  5.75  28.74  1.26
+                   n  days   win  mean     sum     t
+split   hot                                         
+found   last5<=0  34    34  32.4  0.71   24.17  0.25
+        last5>0   51    51  49.0  1.99  101.28  0.91
+holdout last5<=0  99    99  33.3 -0.88  -87.34 -0.60
+        last5>0   76    76  28.9 -1.58 -119.72 -1.03
+        na         5     5  60.0  5.75   28.74  1.26
+judged  last5<=0  38    38  52.6  3.40  129.25  1.38
+        last5>0   49    49  34.7  2.07  101.47  0.82
+
+=== orb_late: by the champion's last 5 normal days (H6)
+                          n  days   win  mean     sum     t
+champ_state                                                
+champion last5 days<=0  166   166  39.8  1.67  277.37  1.33
+champion last5 days>0   112   112  33.9 -0.48  -54.22 -0.36
+na                       74    74  36.5 -0.61  -45.30 -0.37
+                                 n  days   win  mean     sum     t
+split   champ_state                                               
+found   champion last5 days<=0  49    49  46.9  2.47  121.00  0.98
+        champion last5 days>0   16    16  50.0  3.61   57.80  1.04
+        na                      20    20  25.0 -2.67  -53.35 -0.93
+holdout champion last5 days<=0  74    74  33.8 -0.52  -38.63 -0.31
+        champion last5 days>0   71    71  25.4 -2.60 -184.71 -1.76
+        na                      35    35  42.9  1.29   45.03  0.50
+judged  champion last5 days<=0  43    43  41.9  4.54  195.01  1.78
+        champion last5 days>0   25    25  48.0  2.91   72.68  0.79
+        na                      19    19  36.8 -1.95  -36.97 -0.63
+
+=== fade3x (expiry days): tags {'orb': 78, 'f60': 40, 'f20': 36}
+       n  days   win  mean    sum     t
+kind                                   
+f20   36    22  36.1  0.94  33.82  0.24
+f60   40    31  25.0 -0.97 -38.75 -0.27
+orb   78    78  32.1 -0.87 -67.74 -0.39
+               n  days   win   mean     sum     t
+split   kind                                     
+found   f20   13     6  30.8  -4.13  -53.70 -0.87
+        f60   12     9  41.7   0.19    2.30  0.03
+        orb   23    23  47.8   7.02  161.56  1.37
+holdout f20   13    10  38.5   5.74   74.56  0.70
+        f60   16    13   0.0 -11.48 -183.73 -6.14
+        orb   31    31  32.3  -1.32  -41.01 -0.36
+judged  f20   10     6  40.0   1.30   12.96  0.17
+        f60   12     9  41.7  11.89  142.67  1.44
+        orb   24    24  16.7  -7.85 -188.29 -4.49
+            n  days   win  mean     sum     t
+hh                                           
+<=1000     79    72  34.2 -0.44  -35.02 -0.19
+1000-1045  27    23  29.6  6.20  167.50  1.14
+1045-1145  16    13  12.5 -4.89  -78.21 -1.29
+1145-1315  15    11  20.0 -5.67  -84.99 -1.33
+later      17    12  47.1 -2.47  -41.95 -0.49
+               n  days   win   mean     sum     t
+split   side                                     
+found   CE    27    15  37.0  -3.83 -103.52 -1.42
+        PE    21    13  47.6  10.18  213.68  1.61
+holdout CE    24    16  20.8  -2.01  -48.26 -0.44
+        PE    36    21  27.8  -2.83 -101.92 -0.84
+judged  CE    22    15  13.6  -6.71 -147.54 -1.74
+        PE    24    16  41.7   4.79  114.90  1.08
+
+expiry_switch.json: 83 expiry days; other keys: []
+   2026-09-08 {'champ': -15.592, 'fade': -0.704, 'src': 'research'}
+   2026-09-15 {'champ': -31.777, 'fade': -11.752, 'src': 'research'}
+   2026-09-22 {'champ': 21.676, 'fade': 17.487, 'src': 'research'}
+   2026-09-29 {'champ': -69.579, 'fade': -26.225, 'src': 'research'}
+   2026-10-06 {'champ': -81.077, 'fade': -13.783, 'src': 'research'}
+   2026-10-13 {'champ': -5.409, 'fade': 42.318, 'src': 'research'}
+   2026-10-19 {'champ': 6.21, 'fade': -0.938, 'src': 'research'}
+   2026-10-27 {'champ': 42.182, 'fade': -13.455, 'src': 'research'}
+   2026-11-03 {'champ': -66.768, 'fade': -2.037, 'src': 'research'}
+   2026-11-09 {'champ': -63.779, 'fade': 79.478, 'src': 'research'}

@@ -1,0 +1,32 @@
+--- rivals (fillers at tier 2, take-over on) ---
+R0 baseline: the c20 pool only                 sum   +935.5  ex-best  +403.5  up  8/13  worst  -36.3  tr 103  W  54 L  49  | vs base    +0.0  better  0 worse  0  p 1.000  non-c20 tr 0  take-overs 0  last5  +10.6  diff w/o 16 Nov    +0.0
+R1 every candidate a filler, always (25)       sum   +566.1  ex-best  +265.4  up  6/13  worst  -58.1  tr 952  W 438 L 513  | vs base  -369.5  better  7 worse  6  p 0.285  non-c20 tr 850  take-overs 75  last5   +5.4  diff w/o 16 Nov  -381.0
+R2 every book a filler, always (101)           sum   +421.2  ex-best  +208.3  up  8/13  worst  -47.2  tr 1017  W 451 L 565  | vs base  -514.3  better  3 worse 10  p 0.404  non-c20 tr 916  take-overs 76  last5  +49.0  diff w/o 16 Nov  -579.9
+--- the primary definition ---
+V01 PRIMARY S1/T1/book/add                     sum   +978.2  ex-best  +446.1  up  8/13  worst  -36.3  tr 390  W 176 L 213  | vs base   +42.6  better  4 worse  3  p 0.798  non-c20 tr 287  take-overs 23  last5  +62.7  diff w/o 16 Nov   +20.9
+--- the cells ---
+V cells S0()/T1/book/add                       sum   +626.8  ex-best  +325.3  up  8/13  worst  -65.9  tr 591  W 271 L 318  | vs base  -308.7  better  4 worse  6  p 0.166  non-c20 tr 489  take-overs 44  last5  -21.9  diff w/o 16 Nov  -352.1
+V cells S2('exp', 'er')/T1/book/add            sum  +1015.0  ex-best  +483.0  up  8/13  worst  -36.3  tr 516  W 239 L 275  | vs base   +79.5  better  5 worse  2  p 0.500  non-c20 tr 413  take-overs 10  last5  +15.1  diff w/o 16 Nov    +6.5
+V cells S3('tod', 'rw')/T1/book/add            sum   +488.9  ex-best  +228.0  up  8/13  worst  -56.9  tr 507  W 232 L 273  | vs base  -446.6  better  5 worse  5  p 0.250  non-c20 tr 405  take-overs 38  last5  -43.6  diff w/o 16 Nov  -450.5
+V cells S4('exp', 'tod', 'er')/T1/book/add     sum  +1063.0  ex-best  +530.9  up  9/13  worst  -36.3  tr 299  W 151 L 147  | vs base  +127.5  better  6 worse  1  p 0.255  non-c20 tr 196  take-overs 8  last5 +152.0  diff w/o 16 Nov   +54.2
+V cells S5('exp', 'tod', 'er', 'rw')/T1/book/add sum   +967.4  ex-best  +435.4  up 10/13  worst  -36.3  tr 304  W 144 L 159  | vs base   +31.9  better  3 worse  4  p 0.683  non-c20 tr 201  take-overs 6  last5  +51.4  diff w/o 16 Nov   -16.5
+--- the test ---
+V test T2 [n>=8,d>=4,mean>0,medday>0]          sum   +843.2  ex-best  +311.2  up  7/13  worst  -36.3  tr 324  W 136 L 187  | vs base   -92.3  better  1 worse  4  p 0.189  non-c20 tr 221  take-overs 11  last5  -52.3  diff w/o 16 Nov   -89.9
+V test T3 [n>=3,d>=2,mean>0]                   sum   +813.4  ex-best  +281.4  up  6/13  worst  -67.8  tr 502  W 226 L 275  | vs base  -122.1  better  3 worse  6  p 0.119  non-c20 tr 400  take-overs 34  last5  -70.5  diff w/o 16 Nov  -126.5
+V test T4 [n>=5,d>=3,mean>0,medday>0,wr>=0.5]  sum   +923.3  ex-best  +391.3  up  8/13  worst  -36.3  tr 285  W 140 L 145  | vs base   -12.2  better  4 worse  3  p 0.894  non-c20 tr 182  take-overs 22  last5  +39.6  diff w/o 16 Nov   -42.2
+--- the evidence ---
+V evidence = signal group                      sum  +1048.0  ex-best  +516.0  up  8/13  worst  -36.3  tr 442  W 196 L 245  | vs base  +112.5  better  3 worse  4  p 0.503  non-c20 tr 339  take-overs 18  last5 +152.9  diff w/o 16 Nov   +34.2
+V evidence = book, last 5 sessions only        sum   +927.2  ex-best  +395.2  up  9/13  worst  -38.1  tr 323  W 151 L 171  | vs base    -8.3  better  3 worse  3  p 0.907  non-c20 tr 220  take-overs 12  last5   +9.3  diff w/o 16 Nov   -44.4
+--- the mode ---
+V mode addveto (c20 refused where it FAILS)    sum  +1067.5  ex-best  +535.5  up  8/13  worst  -36.3  tr 390  W 177 L 212  | vs base  +132.0  better  4 worse  3  p 0.780  non-c20 tr 289  take-overs 23  last5 +152.0  diff w/o 16 Nov  +110.3
+--- the candidate list ---
+V every book as candidate (101)                sum   +991.6  ex-best  +459.6  up  8/13  worst  -36.3  tr 369  W 169 L 199  | vs base   +56.1  better  4 worse  3  p 0.646  non-c20 tr 266  take-overs 25  last5  +89.3  diff w/o 16 Nov   +18.0
+V placebo: the 10 control books as fillers     sum   +910.6  ex-best  +378.6  up  8/13  worst  -49.3  tr 445  W 224 L 220  | vs base   -24.9  better  3 worse  4  p 0.752  non-c20 tr 342  take-overs 14  last5  -44.2  diff w/o 16 Nov   -28.5
+  (rival) the 10 controls as fillers, always   sum   +120.4  ex-best   +21.6  up  8/13  worst  -68.8  tr 1148  W 544 L 603  | vs base  -815.1  better  3 worse 10  p 0.070  non-c20 tr 1046  take-overs 65  last5  -17.1  diff w/o 16 Nov  -803.6
+
+18 account runs, 296 s
+
+primary with take-over, day by day (selector - baseline):
+new - old: sum +42.6, mean +3.28 a day, better on 4, worse on 3, same on 6; sign-flip p 0.798
+  10-19 +0  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +20  11-06 -29  11-09 +92  11-11 -42  11-12 -29  11-13 +9  11-16 +22
+13 selector variants: diff vs baseline min -447, median +32, max +132; above zero 7; more days better than worse 6

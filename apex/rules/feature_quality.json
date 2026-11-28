@@ -1,0 +1,1064 @@
+{
+  "version": 1,
+  "effective_from": "2026-11-18",
+  "source": "data\\research\\16nov\\agents\\a20_redteam\\throw_out_list.csv",
+  "blocked": {
+    "v": {
+      "flags": [
+        "HEALTH",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "phase": {
+      "flags": [
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "weekday": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "1.00 of variance between days"
+    },
+    "dte": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "1.00 of variance between days"
+    },
+    "expiry_day": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "1.00 of variance between days"
+    },
+    "range_on": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "same value live and replay on 0.88 of matched trades"
+    },
+    "or_late": {
+      "flags": [
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "breadth_n": {
+      "flags": [
+        "MACHINE",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "vix": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "0.94 of variance between days"
+    },
+    "vix_chg_open": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "0.91 of variance between days"
+    },
+    "day_before_expiry": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "1.00 of variance between days"
+    },
+    "after_break": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "1.00 of variance between days"
+    },
+    "event": {
+      "flags": [
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "hrs_to_expiry": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "1.00 of variance between days"
+    },
+    "gap_filled": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "0.91 of variance between days"
+    },
+    "new_highs": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 1.00, same side of the median 0.69"
+    },
+    "new_lows": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 1.00, same side of the median 0.82"
+    },
+    "to_pdl": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "0.91 of variance between days"
+    },
+    "rv1": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.87, same side of the median 0.85"
+    },
+    "skew_atm": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.62, same side of the median 0.83"
+    },
+    "term_atm": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "0.95 of variance between days"
+    },
+    "spread_pct": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.77, same side of the median 0.87"
+    },
+    "quote_age": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.39, same side of the median 0.64"
+    },
+    "fut_age": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.47, same side of the median 0.68"
+    },
+    "spot_age": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.14, same side of the median 0.54"
+    },
+    "gaps_today": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.93, same side of the median 0.84"
+    },
+    "norm_days": {
+      "flags": [
+        "MACHINE",
+        "DAY_LABEL",
+        "CAL_MISSING"
+      ],
+      "reason": "1.00 of variance between days; missing on 19 and 21 Oct"
+    },
+    "atm_iv_med": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "0.93 of variance between days"
+    },
+    "skew_chg5": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.37, same side of the median 0.70"
+    },
+    "basis_chg60": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.80, same side of the median 0.84"
+    },
+    "jump_z": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.58, same side of the median 0.75"
+    },
+    "e_iv_atm": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "0.95 of variance between days"
+    },
+    "fut_opp_q": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "same value live and replay on 0.86 of matched trades"
+    },
+    "fut_opp_o": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "same value live and replay on 0.89 of matched trades"
+    },
+    "ep_first": {
+      "flags": [
+        "NOT_LIVE",
+        "WARMUP"
+      ],
+      "reason": "same value live and replay on 0.89 of matched trades; missing on 0.10 of c20_9y's trades"
+    },
+    "sync_dir": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "svi_res": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.44, same side of the median 0.67"
+    },
+    "vega": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "0.99 of variance between days"
+    },
+    "po_a": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "0.94 of variance between days"
+    },
+    "po_b": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "0.94 of variance between days"
+    },
+    "opt_iv_chg1": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.64, same side of the median 0.81"
+    },
+    "prem_resp1": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.66, same side of the median 0.80"
+    },
+    "hk_buy": {
+      "flags": [
+        "NOT_LIVE",
+        "FITTED"
+      ],
+      "reason": "live-vs-replay rank corr 0.84, same side of the median 0.84"
+    },
+    "opt_opp_q": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "same value live and replay on 0.78 of matched trades"
+    },
+    "opt_opp_o": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "same value live and replay on 0.78 of matched trades"
+    },
+    "sl_room_up_pct": {
+      "flags": [
+        "WEAK_LIVE",
+        "REPLAY_DEF"
+      ],
+      "reason": "rank corr 0.86, same side 0.94"
+    },
+    "sl_room_dn_pct": {
+      "flags": [
+        "WEAK_LIVE",
+        "REPLAY_DEF"
+      ],
+      "reason": "rank corr 0.85, same side 0.91"
+    },
+    "sl_n_res": {
+      "flags": [
+        "NOT_LIVE",
+        "REPLAY_DEF"
+      ],
+      "reason": "live-vs-replay rank corr 0.36, same side of the median 1.00"
+    },
+    "sl_n_sup": {
+      "flags": [
+        "NOT_LIVE",
+        "REPLAY_DEF"
+      ],
+      "reason": "live-vs-replay rank corr 0.68, same side of the median 1.00"
+    },
+    "sl_next_res": {
+      "flags": [
+        "NOT_LIVE",
+        "REPLAY_DEF"
+      ],
+      "reason": "same value live and replay on 0.89 of matched trades"
+    },
+    "hmm_state": {
+      "flags": [
+        "NOT_LIVE",
+        "FITTED"
+      ],
+      "reason": "live-vs-replay rank corr 0.62, same side of the median 0.78"
+    },
+    "hmm_run_min": {
+      "flags": [
+        "NOT_LIVE",
+        "FITTED"
+      ],
+      "reason": "live-vs-replay rank corr 0.29, same side of the median 0.73"
+    },
+    "hmm_left_min": {
+      "flags": [
+        "NOT_LIVE",
+        "FITTED"
+      ],
+      "reason": "live-vs-replay rank corr 0.43, same side of the median 0.72"
+    },
+    "hmm_p": {
+      "flags": [
+        "NOT_LIVE",
+        "FITTED"
+      ],
+      "reason": "live-vs-replay rank corr 0.17, same side of the median 0.54"
+    },
+    "hmm_drift": {
+      "flags": [
+        "NOT_LIVE",
+        "FITTED"
+      ],
+      "reason": "live-vs-replay rank corr 0.73, same side of the median 0.85"
+    },
+    "regime": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "same value live and replay on 0.75 of matched trades"
+    },
+    "adv_book": {
+      "flags": [
+        "NOT_LIVE",
+        "ENSEMBLE"
+      ],
+      "reason": "same value live and replay on 0.85 of matched trades"
+    },
+    "adv_quiet": {
+      "flags": [
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "adv_event": {
+      "flags": [
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "force_pi": {
+      "flags": [
+        "NOT_LIVE",
+        "WARMUP"
+      ],
+      "reason": "live-vs-replay rank corr 0.76, same side of the median 0.97; missing on 0.66 of c20_9y's trades"
+    },
+    "trig_str": {
+      "flags": [
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "trig_unit": {
+      "flags": [
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "agree_same": {
+      "flags": [
+        "ENSEMBLE"
+      ],
+      "reason": ""
+    },
+    "agree_other": {
+      "flags": [
+        "NOT_LIVE",
+        "ENSEMBLE"
+      ],
+      "reason": "live-vs-replay rank corr 0.36, same side of the median 0.99"
+    },
+    "reconnects": {
+      "flags": [
+        "HEALTH",
+        "DAY_LABEL"
+      ],
+      "reason": "0.91 of variance between days"
+    },
+    "feed_state": {
+      "flags": [
+        "MACHINE",
+        "DAY_LABEL"
+      ],
+      "reason": "1.00 of variance between days"
+    },
+    "chain_age": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "depth_age_fut": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.17, same side of the median 0.58"
+    },
+    "n_hero_stale": {
+      "flags": [
+        "MACHINE",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "n_hero_wide": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "gap_s_today": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "pd_range": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "1.00 of variance between days"
+    },
+    "rv_ratio": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.79, same side of the median 0.81"
+    },
+    "extrinsic": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "0.97 of variance between days"
+    },
+    "gamma_theta": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "0.97 of variance between days"
+    },
+    "strad_now": {
+      "flags": [
+        "DAY_LABEL"
+      ],
+      "reason": "0.97 of variance between days"
+    },
+    "opp_iv_chg1": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.79, same side of the median 0.85"
+    },
+    "opt_ask_rs": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.72, same side of the median 0.87"
+    },
+    "opt_depth_ratio": {
+      "flags": [
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.72, same side of the median 0.85"
+    },
+    "held_same": {
+      "flags": [
+        "ENSEMBLE"
+      ],
+      "reason": ""
+    },
+    "held_other": {
+      "flags": [
+        "ENSEMBLE"
+      ],
+      "reason": ""
+    },
+    "held_same_winning": {
+      "flags": [
+        "WEAK_LIVE",
+        "ENSEMBLE",
+        "WARMUP"
+      ],
+      "reason": "rank corr 0.88, same side 0.90; missing on 0.14 of c20_9y's trades"
+    },
+    "fam_n": {
+      "flags": [
+        "ENSEMBLE"
+      ],
+      "reason": ""
+    },
+    "fam_busy": {
+      "flags": [
+        "ENSEMBLE"
+      ],
+      "reason": ""
+    },
+    "fam_free": {
+      "flags": [
+        "ENSEMBLE"
+      ],
+      "reason": ""
+    },
+    "all_n_today": {
+      "flags": [
+        "ENSEMBLE"
+      ],
+      "reason": ""
+    },
+    "all_win_today": {
+      "flags": [
+        "NOT_LIVE",
+        "ENSEMBLE"
+      ],
+      "reason": "live-vs-replay rank corr 0.87, same side of the median 0.78"
+    },
+    "all_last_same_s": {
+      "flags": [
+        "WEAK_LIVE",
+        "ENSEMBLE"
+      ],
+      "reason": "rank corr 0.85, same side 0.90"
+    },
+    "all_last_same_won": {
+      "flags": [
+        "NOT_LIVE",
+        "ENSEMBLE"
+      ],
+      "reason": "same value live and replay on 0.88 of matched trades"
+    },
+    "all_last5_same_win": {
+      "flags": [
+        "WEAK_LIVE",
+        "ENSEMBLE"
+      ],
+      "reason": "rank corr 0.83, same side 0.89"
+    },
+    "fires5_same": {
+      "flags": [
+        "NOT_LIVE",
+        "ENSEMBLE"
+      ],
+      "reason": "live-vs-replay rank corr 0.58, same side of the median 0.75"
+    },
+    "fires5_other": {
+      "flags": [
+        "NOT_LIVE",
+        "ENSEMBLE"
+      ],
+      "reason": "live-vs-replay rank corr 0.59, same side of the median 0.77"
+    },
+    "fires30_same": {
+      "flags": [
+        "NOT_LIVE",
+        "ENSEMBLE"
+      ],
+      "reason": "live-vs-replay rank corr 0.41, same side of the median 0.56"
+    },
+    "fires30_other": {
+      "flags": [
+        "NOT_LIVE",
+        "ENSEMBLE"
+      ],
+      "reason": "live-vs-replay rank corr 0.42, same side of the median 0.55"
+    },
+    "flip_n15": {
+      "flags": [
+        "NOT_LIVE",
+        "ENSEMBLE"
+      ],
+      "reason": "live-vs-replay rank corr 0.50, same side of the median 0.74"
+    },
+    "last_fire_other_s": {
+      "flags": [
+        "NOT_LIVE",
+        "ENSEMBLE"
+      ],
+      "reason": "live-vs-replay rank corr 0.60, same side of the median 0.81"
+    },
+    "eng_step_gap_s": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "eng_feed_age_s": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "eng_p50_ms": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "eng_p95_ms": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "eng_max_ms": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "eng_over300_n": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "save_lag_n": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "save_pending_s": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "save_last_ms": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "save_ok_age_s": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "save_errors_n": {
+      "flags": [
+        "HEALTH",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "save_fails_row_n": {
+      "flags": [
+        "HEALTH",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "sync_spot_age_s": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "sync_fut_age_s": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "sync_opt_age_s": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "sync_opp_age_s": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "sync_oldest_s": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "sync_newest_s": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "sync_spread_s": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "sync_n": {
+      "flags": [
+        "HEALTH",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "hw_fresh_w": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.79, same side of the median 1.00"
+    },
+    "hwf_fresh_w": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "hw_stale_top5_n": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.78, same side of the median 0.99"
+    },
+    "hw_stale_max_s": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.75, same side of the median 0.83"
+    },
+    "hw_cover60_w": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE",
+        "WARMUP"
+      ],
+      "reason": "live-vs-replay rank corr 0.71, same side of the median 1.00; missing on 0.07 of c20_9y's trades"
+    },
+    "hw_cover300_w": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE",
+        "WARMUP"
+      ],
+      "reason": "live-vs-replay rank corr 0.68, same side of the median 1.00; missing on 0.23 of c20_9y's trades"
+    },
+    "grp_cover_min300_w": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE",
+        "WARMUP"
+      ],
+      "reason": "live-vs-replay rank corr 0.68, same side of the median 1.00; missing on 0.23 of c20_9y's trades"
+    },
+    "sign_out_share60": {
+      "flags": [
+        "MACHINE",
+        "WEAK_LIVE"
+      ],
+      "reason": "rank corr 0.90, same side 0.89"
+    },
+    "sign_tick_share60": {
+      "flags": [
+        "MACHINE",
+        "WEAK_LIVE"
+      ],
+      "reason": "rank corr 0.84, same side 0.85"
+    },
+    "sign_none_share60": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.66, same side of the median 0.76"
+    },
+    "sign_out_share300": {
+      "flags": [
+        "MACHINE",
+        "WEAK_LIVE"
+      ],
+      "reason": "rank corr 0.93, same side 0.87"
+    },
+    "sign_none_share300": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.71, same side of the median 0.76"
+    },
+    "resp_beta10": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "resp_beta60": {
+      "flags": [
+        "MACHINE",
+        "WEAK_LIVE"
+      ],
+      "reason": "rank corr 0.95, same side 0.89"
+    },
+    "resp_h_ratio": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "resp_resid_sd60_pts": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "resp_fit60_n": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "resp_clean_s": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "resp_ready": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "n02_cond": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE",
+        "WARMUP"
+      ],
+      "reason": "live-vs-replay rank corr 0.73, same side of the median 0.71; missing on 0.10 of c20_9y's trades"
+    },
+    "n02_se_fast": {
+      "flags": [
+        "MACHINE",
+        "WARMUP"
+      ],
+      "reason": "missing on 0.10 of c20_9y's trades"
+    },
+    "n02_se_slow": {
+      "flags": [
+        "MACHINE",
+        "WARMUP"
+      ],
+      "reason": "missing on 0.10 of c20_9y's trades"
+    },
+    "n02_sum_sd": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "n02_ready": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "req_first": {
+      "flags": [
+        "MACHINE",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "req_retry_n": {
+      "flags": [
+        "MACHINE",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "req_cluster_s": {
+      "flags": [
+        "MACHINE",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "req_lapsed_n": {
+      "flags": [
+        "MACHINE",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "sig_age_s": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE",
+        "EMPTY"
+      ],
+      "reason": "live-vs-replay rank corr 0.45, same side of the median 0.97"
+    },
+    "opt_path_s": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.22, same side of the median 0.05"
+    },
+    "opt_path_gap_n300": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "opt_path_gap_max_s": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "trig_print_age_s": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.39, same side of the median 0.65"
+    },
+    "trig_ltp_vs_mid_pts": {
+      "flags": [
+        "MACHINE",
+        "NOT_LIVE"
+      ],
+      "reason": "live-vs-replay rank corr 0.67, same side of the median 0.83"
+    },
+    "trig_quote_ok": {
+      "flags": [
+        "MACHINE"
+      ],
+      "reason": ""
+    },
+    "lin_schema": {
+      "flags": [
+        "HEALTH",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "lin_rule_hash": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "lin_art_cutoff": {
+      "flags": [
+        "HEALTH",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "lin_in_support": {
+      "flags": [
+        "HEALTH",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "lin_eff_n": {
+      "flags": [
+        "HEALTH",
+        "EMPTY"
+      ],
+      "reason": ""
+    },
+    "v5_missing": {
+      "flags": [
+        "HEALTH"
+      ],
+      "reason": ""
+    },
+    "last_reason": {
+      "flags": [
+        "NOT_LIVE",
+        "BOOK_DAY",
+        "WARMUP"
+      ],
+      "reason": "same value live and replay on 0.83 of matched trades; missing on 0.15 of c20_9y's trades"
+    }
+  },
+  "grandfathered": {
+    "R-001": "f0d8955e216bb4d8a4fa0359d1895a75c97f4c658bdcbe36cbdf27b91faf6b1c",
+    "R-002": "943ce885c9f2aa3f5bac66bc026f612e0785790047fab699640a40af6959281f",
+    "R-003": "dde1b90b1e02dd32a9c8deac0559104968128ceb05d451548d5487958fba6ec2",
+    "R-004": "1988313116f327f297ca71a1f4d52e7efa5e1fcfaa998abb1f7db789381284cd",
+    "R-005": "49b1276d8e507758f94f3b98084bfc5afe9853a7c63431e66549fbe03066dd2a",
+    "R-006": "0c0402430c5e39fde47f2ee50b9de61b19b6d8811b069449e459b9b1747db2f4",
+    "R-007": "991eef238477410edebca47583b60bf4db52011014ca4c9883efab21793a49d8",
+    "R-008": "3a6d4cb9920bd9b7ab751c360df1700801221e4b54352e5663fd4ea1039f6d22",
+    "R-009": "9813cbf59776671e78f91862c12ef2e3fbb033d236bbe812d341dff94530196a",
+    "R-010": "7600be07a0518465997c64cd3fe4bcb14774164e9d414c976b3fada26b7022a9",
+    "R-011": "6e24389163f2b522781efef842675d4f1a27a86615cd93107f3b8e2773ce6815",
+    "R-012": "501d4b0a4b7a2b219f4de1c48731de988750be1c98f24140093c3b288936763a",
+    "R-013": "9d361860b4bd1506d310e03965fc4f12b8d147833843cfe8b9341723503fdb8b",
+    "R-014": "07ad1a162a92c934e8f8f59098d4228395c55c49224c11cf3d9fe5def92cbb80",
+    "R-015": "a3a1bf94ed2fc4263bc865019f05e7bff4a47f0086867b5cdc50916dec79d938",
+    "R-016": "1d5b846ce26684d325cc43e900fbf4faf3279854c7dd0fbd41ee8e2ae5f50e4c",
+    "R-017": "d863d7b0ddd9b8c2707bc61fe8d324372816e1d8a7fe67f8a2b3a97247a791c4",
+    "R-018": "6b211412f8d0bafe1e0c8f9250e9a06724a2829a069997da5a6c70040e762fca",
+    "R-019": "6c017cd2ef22c2fc4610e8bc342f7cd94a235e230755dbd9f4ad612a52b924f2",
+    "R-020": "6aa84b7c96396ddb340f012dfdf4b0504fa30453eea3b5ccfb24523a28734654",
+    "R-021": "dca33b7be23d6548490c7309ccfdab34ad9cf7207f8862b413ad40c1c3564dd3",
+    "R-022": "64cf0fa50a6af40c267ce50fed655fcfad35ce7d10c3f76dd4de96a9aeddf132",
+    "R-023": "92cb1d4d87efc292925f306dfe27660c8a729190a0f6ce5dc23d58ae0fbf3341",
+    "R-024": "a723f32035956a1abedb2b5ce7de9455de6432511ab10b4b6c149102478983ef",
+    "R-025": "8698e9ed4da3220fcae331109ed5ef987e1c06f36bc80935af64928390a794fc",
+    "R-026": "c7e752de553df1234864e27b5efb3a281129912661412c9e4ee356b40c3e78fc",
+    "R-027": "26932e7b306c584e8f227d780ca2e6e163ac847633b73e1aa2a29e754d605358",
+    "R-028": "84ed41d4b85ef382de089063e37d24ca51e72867f470b33e38e1dfdc3b8ec64d",
+    "R-029": "fcf415171f987da74c3fb1f4dca5b25317eeab8e71138a3c77a1711e7b0d8cc8",
+    "R-030": "77e5bea4a8cff550daae5d29bfce0128314e756b85498193cf93d1b37e0d2e0c",
+    "R-031": "8a63c79d04a423b00ab00209e300f73bb80642fe7926213ec8ef6b97f0b07330"
+  }
+}

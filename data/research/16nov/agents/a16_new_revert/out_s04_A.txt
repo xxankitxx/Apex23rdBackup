@@ -1,0 +1,11 @@
+A: 5 exit sets in 63 s
+A_X0                         n   7 days  4 win   2 ( 29%) mean  +0.6 sumtr    +4.5 daysum    +3.8 exbest    -9.3 up/dn 2/2 worst  -11.5 | 10-21:-11 11-06:+9 11-11:-7 11-13:+13
+A_X1                         n   6 days  4 win   4 ( 67%) mean  +6.6 sumtr   +39.7 daysum   +41.0 exbest    +4.4 up/dn 2/2 worst   -3.7 | 10-21:-4 11-06:+9 11-11:-1 11-13:+37
+A_X2                         n   6 days  4 win   2 ( 33%) mean  -0.4 sumtr    -2.6 daysum    -3.2 exbest   -10.8 up/dn 2/2 worst  -13.0 | 10-21:-13 11-06:+8 11-11:-3 11-13:+6
+A_X3                         n   7 days  4 win   3 ( 43%) mean  -0.3 sumtr    -2.2 daysum    -3.3 exbest    -9.5 up/dn 1/3 worst   -5.2 | 10-21:-5 11-06:-3 11-11:+6 11-13:-1
+A_X4                         n   5 days  4 win   3 ( 60%) mean  +4.6 sumtr   +22.9 daysum   +24.9 exbest    -5.8 up/dn 2/2 worst  -12.7 | 10-21:-13 11-06:+8 11-11:-1 11-13:+31
+A_X0                         pooled: account  +946.9 (diff  +11.4, better 2, worse 2, p 1.00) took 5 on 4 days, 2 winners, their sum +12.9 | 10-21:-8 11-06:+20 11-11:-20 11-13:+19
+A_X1                         pooled: account +1029.1 (diff  +93.5, better 3, worse 0, p 0.25) took 4 on 3 days, 4 winners, their sum +54.3 | 10-21:+19 11-06:+20 11-13:+56
+A_X2                         pooled: account  +957.0 (diff  +21.5, better 2, worse 1, p 0.50) took 4 on 3 days, 2 winners, their sum +6.7 | 10-21:-9 11-06:+17 11-13:+13
+A_X3                         pooled: account  +921.2 (diff  -14.3, better 1, worse 3, p 0.62) took 5 on 4 days, 2 winners, their sum -5.8 | 10-21:-2 11-06:-4 11-11:-18 11-13:+10
+A_X4                         pooled: account +1002.9 (diff  +67.4, better 2, worse 0, p 0.50) took 3 on 2 days, 3 winners, their sum +36.3 | 11-06:+17 11-13:+50

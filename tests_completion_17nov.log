@@ -1,0 +1,74 @@
+.......................................F............F................... [  8%]
+.................................x.............x........................ [ 17%]
+........................................................................ [ 25%]
+........................................................................ [ 34%]
+........................................................................ [ 42%]
+........................................................................ [ 51%]
+........................................................................ [ 60%]
+........................................................................ [ 68%]
+........................................................................ [ 77%]
+........................................................................ [ 85%]
+.......................................x................................ [ 94%]
+...ssssssss...........F.....x.................                           [100%]
+================================== FAILURES ===================================
+_______________________________ test_registered _______________________________
+
+    def test_registered():
+>       assert config.validate() == [] and len(config.VARIANTS) == 143       # +19 on 16 Nov (docs/65): conductor_v1 / m / ts / alt, ts_c20_9y, four guard accounts, eight shadow fillers, two new entry books; +1 long-wait expiry twin lw_c20_9y (15 Nov, docs/64); +1 three-fade expiry book, +1 expiry-switch shadow Conductor (15 Nov, docs/60); +1 opening-range fade, +1 fade-only shadow Conductor; +2 fade books, +1 shadow Conductor (14 Nov night, docs/58); +2 thrust books, +1 stall twin, +1 shadow Conductor (14 Nov, docs/57); +3 c20_9y exit twins, +2 shadow Conductors (13 Nov, docs/56); +1 re-entry twin (11 Nov, docs/49); +2 forecast twins of c20_9y, +4 forecast shadows (10 Nov, docs/41); +4 third-batch books (10 Nov, docs/39); +8 second-generation books (9 Nov, docs/37); 67 + c20_9e, c20_9h (3 Nov), c20_9s (3 Nov night), c20_9y (4 Nov) + 14 restricted (7 Nov; spot_pb45_r003 off 8 Nov) + conductor (8 Nov)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ([] == []
+E         
+E         Use -v to get more diff and 144 == 143)
+E        +  where 144 = len({'m1.5_s0.4': {'m_star': 1.5, 's_star': 0.4, 'L_star': 3.0, 'd_star': 12.0}, 'm1.5_s0.5': {'m_star': 1.5, 's_star': 0....: 0.6, 'L_star': 3.0, 'd_star': 12.0}, 'm2.0_s0.4': {'m_star': 2.0, 's_star': 0.4, 'L_star': 3.0, 'd_star': 12.0}, ...})
+E        +    where {'m1.5_s0.4': {'m_star': 1.5, 's_star': 0.4, 'L_star': 3.0, 'd_star': 12.0}, 'm1.5_s0.5': {'m_star': 1.5, 's_star': 0....: 0.6, 'L_star': 3.0, 'd_star': 12.0}, 'm2.0_s0.4': {'m_star': 2.0, 's_star': 0.4, 'L_star': 3.0, 'd_star': 12.0}, ...} = config.VARIANTS
+
+tests\test_c13_team.py:42: AssertionError
+______________ test_cards_survive_an_hour_of_junk_fast_and_taped ______________
+
+    def test_cards_survive_an_hour_of_junk_fast_and_taped():
+        d = tempfile.mkdtemp()
+        b = ideas.Board("2026-10-29", out_dir=d)
+        _run(b, 3600, junk=True)
+        b.close()
+        for s in b.slots:
+>           assert not s.off, (s.name, s.off)
+E           AssertionError: ('move_clock', 'switched off: too slow (41 ms)')
+E           assert not 'switched off: too slow (41 ms)'
+E            +  where 'switched off: too slow (41 ms)' = <apex.engine.ideas._Slot object at 0x0000029127B4A710>.off
+
+tests\test_c14_ideas.py:60: AssertionError
+_______________________ test_registry_values_unchanged ________________________
+
+    def test_registry_values_unchanged():
+        """WP-6 must not move a number (D-033): the registry is exactly the baseline one."""
+        assert config.TRIGGER == {"m_star": 2.0, "s_star": 0.50, "L_star": 3.0, "d_star": 12.0}
+>       assert len(config.VARIANTS) == 143 and config.IV_RISE_CAP == 1.5     # +19 on 16 Nov (docs/65) +lw_c20_9y (15 Nov, docs/64) +fade3x +conductor_xs (15 Nov, docs/60) +1 re-entry twin (11 Nov, docs/49) +2 forecast twins of c20_9y, +4 forecast shadows (10 Nov, docs/41); +4 third-batch books (10 Nov, docs/39) +8 second-generation books (9 Nov, docs/37) +conductor (8 Nov) +14 restricted books (7 Nov, docs/31; spot_pb45_r003 off 8 Nov) +c20_9e +c20_9h +c20_9s +c20_9y shadows (3-4 Nov) +ivinterp +novol +trend +2 spot (D-116) +d20 +tvfast (D-118) +fade_switch (D-121) +spot nolock (D-127) +spot first-touch twin (D-131) +pullback book (D-134) +dual shadow (D-137) +4 council-9 books (D-141) +4 buyer-edge books +3 gain-trail books (27 Oct) +4 re-entry/breakeven twins (27 Oct night) +c20_9v (D-148)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert (144 == 143)
+E        +  where 144 = len({'m1.5_s0.4': {'m_star': 1.5, 's_star': 0.4, 'L_star': 3.0, 'd_star': 12.0}, 'm1.5_s0.5': {'m_star': 1.5, 's_star': 0....: 0.6, 'L_star': 3.0, 'd_star': 12.0}, 'm2.0_s0.4': {'m_star': 2.0, 's_star': 0.4, 'L_star': 3.0, 'd_star': 12.0}, ...})
+E        +    where {'m1.5_s0.4': {'m_star': 1.5, 's_star': 0.4, 'L_star': 3.0, 'd_star': 12.0}, 'm1.5_s0.5': {'m_star': 1.5, 's_star': 0....: 0.6, 'L_star': 3.0, 'd_star': 12.0}, 'm2.0_s0.4': {'m_star': 2.0, 's_star': 0.4, 'L_star': 3.0, 'd_star': 12.0}, ...} = config.VARIANTS
+
+tests\test_wp6.py:264: AssertionError
+============================== warnings summary ===============================
+tests/test_c5_cmt_entry.py::test_extend_facts_never_raises_and_is_fast
+  C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\_pytest\python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_c5_cmt_entry.py::test_extend_facts_never_raises_and_is_fast returned <class 'float'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+tests/test_c5_cmt_entry.py::test_selector_end_to_end
+  C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\_pytest\python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_c5_cmt_entry.py::test_selector_end_to_end returned <class 'list'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+tests/test_fastlab_15nov.py::test_a_short_look_back_is_not_read_across_a_gap
+  D:\ApexOptions\apex\fastlab.py:581: RuntimeWarning: divide by zero encountered in divide
+    u = np.clip((fs - K[j]) / (K[j + 1] - K[j]), 0, 1)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_c13_team.py::test_registered - AssertionError: assert ([] =...
+FAILED tests/test_c14_ideas.py::test_cards_survive_an_hour_of_junk_fast_and_taped
+FAILED tests/test_wp6.py::test_registry_values_unchanged - AssertionError: as...
+3 failed, 823 passed, 8 skipped, 4 xfailed, 3 warnings in 693.29s (0:11:33)

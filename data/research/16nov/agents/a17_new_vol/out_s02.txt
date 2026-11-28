@@ -1,0 +1,81 @@
+grid: 15752 blind buys, 12 sessions, every 30 s, both sides, champion ladder
+
+== a blind buy ==
+all                                            n 15752 days 12  mean  -0.16  win   33 %  day-mean  -0.17 (t -0.29, 5/12 up, w/o best  -0.53)
+normal days (dte >= 1)                         n 10660 days  8  mean  -0.32  win   33 %  day-mean  -0.34 (t -0.43, 3/8 up, w/o best  -0.94)
+expiry days                                    n  5092 days  4  mean  +0.17  win   35 %  day-mean  +0.18 (t +0.22, 2/4 up, w/o best  -0.35)
+day before expiry (dte 1)                      n  2710 days  2  mean  +0.39  win   31 %  day-mean  +0.40 (t  +nan, 1/2 up, w/o best  -3.04)
+far days (dte >= 2)                            n  7950 days  6  mean  -0.56  win   33 %  day-mean  -0.59 (t -0.99, 2/6 up, w/o best  -1.02)
+
+   by session:
+   2026-10-19 dte 0  CE mean  -5.69  PE mean  +4.81  med iv  31.5  med rent900  0.20  med req  20.8 pts  med theta10  5.2 %  med gam25 0.065  med spread 0.25 %
+   2026-10-21 dte 4  CE mean  -5.80  PE mean  +8.87  med iv  14.5  med rent900  1.03  med req  36.5 pts  med theta10  0.2 %  med gam25 0.023  med spread 0.22 %
+   2026-10-26 dte 1  CE mean  +0.38  PE mean  -6.45  med iv  22.9  med rent900  0.62  med req  26.7 pts  med theta10  1.0 %  med gam25 0.034  med spread 0.22 %
+   2026-10-27 dte 0  CE mean  +2.29  PE mean  +1.28  med iv  32.1  med rent900  0.17  med req  20.8 pts  med theta10  5.4 %  med gam25 0.071  med spread 0.24 %
+   2026-10-29 dte 3  CE mean  +7.13  PE mean  -5.81  med iv  13.8  med rent900  0.62  med req  31.8 pts  med theta10  0.2 %  med gam25 0.026  med spread 0.22 %
+   2026-11-03 dte 0  CE mean  +1.38  PE mean  -5.12  med iv  27.9  med rent900  0.13  med req  19.4 pts  med theta10  5.4 %  med gam25 0.070  med spread 0.26 %
+   2026-11-04 dte 3  CE mean  +0.94  PE mean  -2.63  med iv  15.8  med rent900  0.69  med req  37.8 pts  med theta10  0.2 %  med gam25 0.022  med spread 0.22 %
+   2026-11-06 dte 1  CE mean +13.68  PE mean  -6.01  med iv  18.0  med rent900  0.76  med req  35.5 pts  med theta10  0.4 %  med gam25 0.024  med spread 0.22 %
+   2026-11-09 dte 0  CE mean  +3.95  PE mean  -1.43  med iv  35.9  med rent900  0.26  med req  25.7 pts  med theta10  5.4 %  med gam25 0.053  med spread 0.25 %
+   2026-11-11 dte 4  CE mean  -4.19  PE mean  +2.62  med iv  17.8  med rent900  0.53  med req  49.1 pts  med theta10  0.2 %  med gam25 0.017  med spread 0.22 %
+   2026-11-12 dte 3  CE mean  -3.79  PE mean  -0.91  med iv  16.2  med rent900  0.58  med req  41.2 pts  med theta10  0.2 %  med gam25 0.020  med spread 0.22 %
+   2026-11-13 dte 2  CE mean  -3.54  PE mean  -0.00  med iv  13.8  med rent900  0.66  med req  32.0 pts  med theta10  0.3 %  med gam25 0.027  med spread 0.23 %
+
+== option-side medians by day type ==
+far     ask  200.9  delta 0.54  gamma 0.00091  theta/min 0.046  iv  15.3  rv_ann900  12.7  iv/rv 1.24  rent900 0.65  req10  37.2  |m600| med  17.5  rng600 med  36.4
+d1      ask  166.3  delta 0.55  gamma 0.00115  theta/min 0.120  iv  19.8  rv_ann900  16.5  iv/rv 1.19  rent900 0.71  req10  31.3  |m600| med  21.7  rng600 med  46.3
+expiry  ask   89.5  delta 0.65  gamma 0.00259  theta/min 0.487  iv  31.9  rv_ann900  12.9  iv/rv 2.47  rent900 0.16  req10  21.0  |m600| med  18.4  rng600 med  36.6
+
+== plain direction triggers (state, not edge), ladder exits ==
+-- normal --
+new 5-min high/low in the direction (b300>0)   n   772 days  8  mean  +0.39  win   34 %  day-mean  +0.43 (t +0.33, 4/8 up, w/o best  -0.31)
+new 10-min high/low (b600>0)                   n   505 days  8  mean  +1.28  win   36 %  day-mean  +1.23 (t +0.68, 3/8 up, w/o best  -0.00)
+new 20-min high/low (b1200>0)                  n   357 days  8  mean  +1.21  win   36 %  day-mean  +0.82 (t +0.41, 3/8 up, w/o best  -0.61)
+new 30-min high/low (b1800>0)                  n   280 days  8  mean  +2.03  win   38 %  day-mean  +1.49 (t +0.62, 3/8 up, w/o best  -0.46)
+new 60-min high/low (b3600>0)                  n   204 days  8  mean  +2.72  win   41 %  day-mean  +1.22 (t +0.50, 4/8 up, w/o best  -0.32)
+5-min move >= 10 pts (m300>=10)                n  3127 days  8  mean  +0.50  win   35 %  day-mean  +0.63 (t +0.51, 4/8 up, w/o best  -0.13)
+5-min move >= 20 pts                           n  1613 days  8  mean  +0.57  win   35 %  day-mean  +0.65 (t +0.43, 3/8 up, w/o best  -0.28)
+10-min move >= 15 pts                          n  3014 days  8  mean  +1.50  win   36 %  day-mean  +1.46 (t +1.02, 3/8 up, w/o best  +0.71)
+10-min move >= 25 pts                          n  1907 days  8  mean  +1.76  win   37 %  day-mean  +1.92 (t +1.12, 4/8 up, w/o best  +0.86)
+10-min move >= 40 pts                          n   869 days  8  mean  +1.84  win   38 %  day-mean  +1.87 (t +0.86, 4/8 up, w/o best  +0.21)
+AGAINST a 10-min move >= 25 (m600<=-25)        n  1907 days  8  mean  -1.71  win   28 %  day-mean  -2.03 (t -2.72, 1/8 up, w/o best  -2.45)
+AGAINST a 20-min move >= 40 (m1200<=-40)       n  1607 days  8  mean  -2.59  win   27 %  day-mean  -2.84 (t -3.28, 1/8 up, w/o best  -3.39)
+-- expiry --
+new 5-min high/low in the direction (b300>0)   n   302 days  4  mean  +0.95  win   37 %  day-mean  +0.83 (t +0.39, 2/4 up, w/o best  -0.67)
+new 10-min high/low (b600>0)                   n   207 days  4  mean  +1.20  win   37 %  day-mean  +1.15 (t +0.60, 3/4 up, w/o best  +0.14)
+new 20-min high/low (b1200>0)                  n   132 days  4  mean  -1.63  win   28 %  day-mean  -1.59 (t -1.11, 2/4 up, w/o best  -2.50)
+new 30-min high/low (b1800>0)                  n   103 days  4  mean  -3.89  win   21 %  day-mean  -3.86 (t -3.40, 0/4 up, w/o best  -4.91)
+new 60-min high/low (b3600>0)                  n    55 days  4  mean  -5.19  win   16 %  day-mean  -4.84 (t -1.59, 1/4 up, w/o best  -7.67)
+5-min move >= 10 pts (m300>=10)                n  1418 days  4  mean  +2.83  win   38 %  day-mean  +2.38 (t +1.03, 3/4 up, w/o best  +1.03)
+5-min move >= 20 pts                           n   729 days  4  mean  +1.90  win   35 %  day-mean  +1.35 (t +0.79, 3/4 up, w/o best  +0.32)
+10-min move >= 15 pts                          n  1463 days  4  mean  +1.95  win   36 %  day-mean  +1.50 (t +0.60, 3/4 up, w/o best  -0.28)
+10-min move >= 25 pts                          n   869 days  4  mean  +1.57  win   33 %  day-mean  +0.70 (t +0.26, 2/4 up, w/o best  -1.35)
+10-min move >= 40 pts                          n   401 days  4  mean  -2.59  win   25 %  day-mean  -3.62 (t -2.38, 0/4 up, w/o best  -4.39)
+AGAINST a 10-min move >= 25 (m600<=-25)        n   869 days  4  mean  +0.15  win   35 %  day-mean  +0.12 (t +0.21, 2/4 up, w/o best  -0.25)
+AGAINST a 20-min move >= 40 (m1200<=-40)       n   713 days  4  mean  +1.03  win   37 %  day-mean  +1.21 (t +1.72, 3/4 up, w/o best  +0.68)
+-- d1 --
+new 5-min high/low in the direction (b300>0)   n   189 days  2  mean  +1.01  win   33 %  day-mean  +0.73 (t  +nan, 1/2 up, w/o best  -4.07)
+new 10-min high/low (b600>0)                   n   122 days  2  mean  +2.15  win   34 %  day-mean  +1.44 (t  +nan, 1/2 up, w/o best  -4.03)
+new 20-min high/low (b1200>0)                  n    90 days  2  mean  +3.11  win   38 %  day-mean  +2.36 (t  +nan, 1/2 up, w/o best  -3.24)
+new 30-min high/low (b1800>0)                  n    71 days  2  mean  +5.00  win   41 %  day-mean  +3.95 (t  +nan, 1/2 up, w/o best  -0.43)
+new 60-min high/low (b3600>0)                  n    59 days  2  mean  +7.08  win   47 %  day-mean  +5.51 (t  +nan, 2/2 up, w/o best  +1.81)
+5-min move >= 10 pts (m300>=10)                n   879 days  2  mean  +0.38  win   34 %  day-mean  +0.44 (t  +nan, 1/2 up, w/o best  -3.80)
+5-min move >= 20 pts                           n   508 days  2  mean  +0.67  win   34 %  day-mean  +0.85 (t  +nan, 1/2 up, w/o best  -3.87)
+10-min move >= 15 pts                          n   844 days  2  mean  +2.32  win   36 %  day-mean  +2.28 (t  +nan, 1/2 up, w/o best  -2.17)
+10-min move >= 25 pts                          n   582 days  2  mean  +1.96  win   34 %  day-mean  +1.99 (t  +nan, 1/2 up, w/o best  -2.56)
+10-min move >= 40 pts                          n   303 days  2  mean  +2.02  win   33 %  day-mean  +2.03 (t  +nan, 1/2 up, w/o best  -2.61)
+AGAINST a 10-min move >= 25 (m600<=-25)        n   582 days  2  mean  -1.66  win   24 %  day-mean  -1.65 (t  +nan, 0/2 up, w/o best  -3.27)
+AGAINST a 20-min move >= 40 (m1200<=-40)       n   526 days  2  mean  -3.83  win   21 %  day-mean  -3.85 (t  +nan, 0/2 up, w/o best  -4.20)
+-- far --
+new 5-min high/low in the direction (b300>0)   n   583 days  6  mean  +0.19  win   35 %  day-mean  +0.33 (t +0.25, 3/6 up, w/o best  -0.72)
+new 10-min high/low (b600>0)                   n   383 days  6  mean  +1.01  win   37 %  day-mean  +1.16 (t +0.57, 2/6 up, w/o best  -0.58)
+new 20-min high/low (b1200>0)                  n   267 days  6  mean  +0.58  win   35 %  day-mean  +0.30 (t +0.13, 2/6 up, w/o best  -1.80)
+new 30-min high/low (b1800>0)                  n   209 days  6  mean  +1.02  win   37 %  day-mean  +0.67 (t +0.22, 2/6 up, w/o best  -2.22)
+new 60-min high/low (b3600>0)                  n   145 days  6  mean  +0.95  win   38 %  day-mean  -0.20 (t -0.07, 2/6 up, w/o best  -2.66)
+5-min move >= 10 pts (m300>=10)                n  2248 days  6  mean  +0.55  win   35 %  day-mean  +0.70 (t +0.53, 3/6 up, w/o best  -0.36)
+5-min move >= 20 pts                           n  1105 days  6  mean  +0.53  win   36 %  day-mean  +0.58 (t +0.35, 2/6 up, w/o best  -0.73)
+10-min move >= 15 pts                          n  2170 days  6  mean  +1.18  win   36 %  day-mean  +1.19 (t +0.75, 2/6 up, w/o best  +0.11)
+10-min move >= 25 pts                          n  1325 days  6  mean  +1.67  win   38 %  day-mean  +1.90 (t +0.93, 3/6 up, w/o best  +0.40)
+10-min move >= 40 pts                          n   566 days  6  mean  +1.75  win   41 %  day-mean  +1.81 (t +0.67, 3/6 up, w/o best  -0.52)
+AGAINST a 10-min move >= 25 (m600<=-25)        n  1325 days  6  mean  -1.73  win   30 %  day-mean  -2.15 (t -2.34, 1/6 up, w/o best  -2.77)
+AGAINST a 20-min move >= 40 (m1200<=-40)       n  1081 days  6  mean  -1.98  win   29 %  day-mean  -2.51 (t -2.20, 1/6 up, w/o best  -3.21)

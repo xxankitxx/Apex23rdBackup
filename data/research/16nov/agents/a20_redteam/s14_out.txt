@@ -1,0 +1,69 @@
+R-021 | {'block_any': [[{'factor': 'expiry_day', 'op': '>=', 'line': 0.5}]]}
+R-022 | {'allow_all': [{'factor': 'vwap_side_with', 'op': '>=', 'line': 0.5}]}
+R-023 | {'block_any': [[{'factor': 'expiry_day', 'op': '<', 'line': 0.5}, {'factor': 'room_lvl_x', 'op': '<', 'line': 0.6}]]}
+R-024 | {'block_any': [[{'factor': 'room_ext_x', 'op': '<', 'line': 0.5}]]}
+R-025 | {'block_any': [[{'factor': 'delta', 'op': '<', 'line': 0.0}, {'factor': 'vix_chg5', 'op': '<', 'line': -0.0199}]]}
+R-026 | {'block_any': [[{'factor': 'prem_rv5', 'op': '<', 'line': 1.3401}]]}
+R-027 | {'block_any': [[{'factor': 'expiry_day', 'op': '<', 'line': 0.5}, {'factor': 'hmm_p', 'op': '<', 'line': 0.8}]]}
+R-028 | {'allow_all': [{'factor': 'rv_ratio', 'op': '<', 'line': 1.0}], 'block_any': [[{'factor': 'expiry_day', 'op': '<', 'line': 0.5}, {'factor': 'day_before_expiry', 'op': '<', 'line': 0.5}]]}
+R-029 | {'allow_all': [{'factor': 'acct_idle_min', 'op': '>=', 'line': 30.0}]}
+R-030 | {'allow_all': [{'factor': 'range_on', 'op': '>=', 'line': 0.5}]}
+R-031 | {'allow_all': [{'factor': 'mins_open', 'op': '>=', 'line': 255.0}]}
+
+1. each register rule as a VETO on today's five-book pool, 13 discovery sessions
+ rule  blocks_9y  days  blk_sum  blk_wins  p_shuffle  acc_diff  better  worse  wo_best  normal_days  wo_16nov  chance_redeals_with_a_better_veto  real_scan_conditions_better
+R-021         56     4    421.8        33     1.0000    -560.7       1      3   -597.0          0.0    -560.7                              1.000                        12370
+R-022         29    10    198.0        14     0.3536    -463.1       7      4   -507.4       -103.4    -463.1                              1.000                        11007
+R-023          9     6    -74.5         1     0.0114      49.5       5      2     14.4         49.5      49.5                              1.000                          328
+R-024         11     4    -63.2         4     0.0014     147.0       4      0     26.3          7.6     147.0                              1.000                           52
+R-025         20    10   -131.5         4     0.0002     253.5       9      3    144.3         22.6     253.5                              0.689                            1
+R-026         22     8   -102.0         5     0.0048      87.6       6      2     58.8         87.6      73.6                              1.000                          164
+R-027         12     7    -50.6         3     0.0298      20.5       6      1      0.8         20.5       6.4                              1.000                          624
+R-028         48    12    303.4        21     0.6112    -616.9       6      6   -647.2       -210.2    -631.0                              1.000                        12785
+R-030         56    13    437.6        28     0.3028    -749.3       5      8   -798.4       -307.9    -763.3                              1.000                        13203
+R-031         73    13    537.8        41     0.5502    -861.6       5      8   -888.2       -291.8    -875.6                              1.000                        13260
+   (chance_redeals_with_a_better_veto: share of the s08 re-deals, where no item knows anything, in which the single-item search finds a veto that raises the account by at least as much)
+
+2. the same verdict live as in the replay? matched trades of 9, 11, 12, 13 Nov (same book, same contract, triggers within 5 s)
+   matched pairs: 2419  of which the trigger second is the same (within 0.5 s): 1665
+ rule           trades  pairs  refused_replay  refused_live  same_verdict  of_replay_refusals_also_refused_live  of_live_refusals_also_refused_replay
+R-021        all books   2419             363           363         1.000                                 1.000                                 1.000
+R-021       c20 family    194              97            97         1.000                                 1.000                                 1.000
+R-021 lvl + t28 + spot    574             131           131         1.000                                 1.000                                 1.000
+R-021 same second only   1665             219           219         1.000                                 1.000                                 1.000
+R-022        all books   2419            1063          1065         0.998                                 0.998                                 0.996
+R-022       c20 family    194              49            49         1.000                                 1.000                                 1.000
+R-022 lvl + t28 + spot    574             169           169         1.000                                 1.000                                 1.000
+R-022 same second only   1665             737           738         0.997                                 0.997                                 0.996
+R-023        all books   2419             476           485         0.993                                 0.992                                 0.973
+R-023       c20 family    194              22            22         1.000                                 1.000                                 1.000
+R-023 lvl + t28 + spot    574             115           114         0.998                                 0.991                                 1.000
+R-023 same second only   1665             345           348         0.995                                 0.991                                 0.983
+R-024        all books   2419             253           255         0.993                                 0.968                                 0.961
+R-024       c20 family    194               1             8         0.964                                 1.000                                 0.125
+R-024 lvl + t28 + spot    574              84            79         0.991                                 0.940                                 1.000
+R-024 same second only   1665             186           181         0.993                                 0.957                                 0.983
+R-025        all books   2419             579           578         1.000                                 0.998                                 1.000
+R-025       c20 family    194              71            71         1.000                                 1.000                                 1.000
+R-025 lvl + t28 + spot    574             146           146         1.000                                 1.000                                 1.000
+R-025 same second only   1665             385           384         0.999                                 0.997                                 1.000
+R-026        all books   2419            1880          1886         0.986                                 0.993                                 0.989
+R-026       c20 family    194              97            97         1.000                                 1.000                                 1.000
+R-026 lvl + t28 + spot    574             388           388         1.000                                 1.000                                 1.000
+R-026 same second only   1665            1303          1309         0.983                                 0.992                                 0.987
+R-027        all books   2419             747           675         0.666                                 0.411                                 0.455
+R-027       c20 family    194              52            46         0.742                                 0.462                                 0.522
+R-027 lvl + t28 + spot    574             163           118         0.688                                 0.313                                 0.432
+R-027 same second only   1665             525           472         0.653                                 0.400                                 0.445
+R-028        all books   2419            2187          2197         0.988                                 0.995                                 0.991
+R-028       c20 family    194             126           134         0.959                                 1.000                                 0.940
+R-028 lvl + t28 + spot    574             488           490         0.990                                 0.996                                 0.992
+R-028 same second only   1665            1479          1480         0.991                                 0.995                                 0.995
+R-030        all books   2419            1490          1658         0.874                                 0.954                                 0.857
+R-030       c20 family    194             142           142         1.000                                 1.000                                 1.000
+R-030 lvl + t28 + spot    574             421           461         0.882                                 0.967                                 0.883
+R-030 same second only   1665            1021          1136         0.870                                 0.950                                 0.854
+R-031        all books   2419            1703          1703         1.000                                 1.000                                 1.000
+R-031       c20 family    194             159           159         1.000                                 1.000                                 1.000
+R-031 lvl + t28 + spot    574             406           406         1.000                                 1.000                                 1.000
+R-031 same second only   1665            1158          1158         1.000                                 1.000                                 1.000

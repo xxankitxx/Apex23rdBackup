@@ -1,0 +1,160 @@
+{
+  "totals": {
+    "guard": {
+      "n": 183,
+      "wins": 92,
+      "gross": 498904.25,
+      "posthoc_net": 400202.52,
+      "cost_debited_net": 409074.01,
+      "qty_changes": 60,
+      "gross_green": 12,
+      "net_green": 8,
+      "net_red": 8
+    },
+    "no_guard": {
+      "n": 190,
+      "wins": 98,
+      "gross": 532129.0,
+      "posthoc_net": 429218.82,
+      "cost_debited_net": 436511.11,
+      "qty_changes": 62,
+      "gross_green": 12,
+      "net_green": 9,
+      "net_red": 7
+    }
+  },
+  "below70": [
+    {
+      "label": "guard",
+      "day": "2026-11-23",
+      "time": "09:37:11",
+      "aei": 68,
+      "pnl": 19376.5
+    },
+    {
+      "label": "guard",
+      "day": "2026-11-23",
+      "time": "09:47:47",
+      "aei": 68,
+      "pnl": -18252.0
+    },
+    {
+      "label": "guard",
+      "day": "2026-11-23",
+      "time": "10:20:51",
+      "aei": 68,
+      "pnl": -8008.0
+    },
+    {
+      "label": "guard",
+      "day": "2026-11-23",
+      "time": "11:03:06",
+      "aei": 68,
+      "pnl": -9191.0
+    },
+    {
+      "label": "guard",
+      "day": "2026-11-23",
+      "time": "11:20:56",
+      "aei": 68,
+      "pnl": -8417.5
+    },
+    {
+      "label": "guard",
+      "day": "2026-11-23",
+      "time": "11:24:54",
+      "aei": 68,
+      "pnl": -6903.0
+    },
+    {
+      "label": "guard",
+      "day": "2026-11-23",
+      "time": "12:00:06",
+      "aei": 68,
+      "pnl": -15801.5
+    },
+    {
+      "label": "guard",
+      "day": "2026-11-23",
+      "time": "12:52:31",
+      "aei": 67,
+      "pnl": -136.5
+    },
+    {
+      "label": "no_guard",
+      "day": "2026-11-23",
+      "time": "09:37:11",
+      "aei": 68,
+      "pnl": 19376.5
+    },
+    {
+      "label": "no_guard",
+      "day": "2026-11-23",
+      "time": "09:47:47",
+      "aei": 68,
+      "pnl": -18252.0
+    },
+    {
+      "label": "no_guard",
+      "day": "2026-11-23",
+      "time": "10:20:51",
+      "aei": 68,
+      "pnl": -8008.0
+    },
+    {
+      "label": "no_guard",
+      "day": "2026-11-23",
+      "time": "11:03:06",
+      "aei": 68,
+      "pnl": -9191.0
+    },
+    {
+      "label": "no_guard",
+      "day": "2026-11-23",
+      "time": "11:20:56",
+      "aei": 68,
+      "pnl": -8417.5
+    },
+    {
+      "label": "no_guard",
+      "day": "2026-11-23",
+      "time": "11:24:54",
+      "aei": 68,
+      "pnl": -6903.0
+    },
+    {
+      "label": "no_guard",
+      "day": "2026-11-23",
+      "time": "12:00:06",
+      "aei": 68,
+      "pnl": -15801.5
+    },
+    {
+      "label": "no_guard",
+      "day": "2026-11-23",
+      "time": "12:52:31",
+      "aei": 67,
+      "pnl": -136.5
+    }
+  ],
+  "flow": {
+    "fut_ofi60": {
+      "-0.8": 64.7,
+      "0.8": 64.7
+    },
+    "fut_tot_imb": {
+      "-0.8": 77.6,
+      "0.8": 49.1
+    }
+  },
+  "gate": {
+    "None": null,
+    "0": null,
+    "0.001": "regime: quant veto (chop noise sieve: ER60 0.001 < 0.08 for breakout adv_expand)",
+    "0.08": null
+  },
+  "source_trade_count": 427,
+  "fractional_entries": 427
+}
+Hash matches 43 / 43 expiry mismatches 0
+Synthetic stale fallback: 100.0 2 all missing ok: True fractional baseline: 1 2.6

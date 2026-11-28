@@ -1,0 +1,37 @@
+
+=== REAL photographs: 2317 random picks (a random book with 20+ trades on 6+ days, a random item, a random cut) ===
+   account gain over today's account (13 days): quantiles {0.05: -443.6, 0.25: -92.0, 0.5: -8.2, 0.75: 38.6, 0.9: 105.3, 0.95: 141.6, 0.99: 238.3, 1.0: 552.3}
+   share that raise the account 0.359; share that pass the brief's admission bar 0.120; share where the scenario beats admitting the same book with no scenario 0.500 (median change +0.1)
+   chance of passing docs/65's bar on six normal days 0.267; with one-sided sign-flip p <= 0.05 0.012
+   best 1 % (gain >= +238.3): median gain +291.8; better/worse days median 6/4; without the best day median +87.0; pass the admission bar 0.62; trades taken median 108
+   an agent who tries  20 random book-scenario picks: best gain median  +162.9, 95th pct  +331.1; finds at least one passing the admission bar with probability 0.916
+   an agent who tries  50 random book-scenario picks: best gain median  +212.0, 95th pct  +455.5; finds at least one passing the admission bar with probability 0.998
+   an agent who tries 100 random book-scenario picks: best gain median  +274.5, 95th pct  +474.4; finds at least one passing the admission bar with probability 1.000
+   an agent who tries 200 random book-scenario picks: best gain median  +311.5, 95th pct  +552.3; finds at least one passing the admission bar with probability 1.000
+   an agent who tries 500 random book-scenario picks: best gain median  +421.5, 95th pct  +552.3; finds at least one passing the admission bar with probability 1.000
+   by family: share passing the bar {'apex': {'size': 26, 'mean': 0.038}, 'c20': {'size': 129, 'mean': 0.0}, 'c20_twin': {'size': 222, 'mean': 0.0}, 'control': {'size': 83, 'mean': 0.048}, 'edge': {'size': 93, 'mean': 0.129}, 'fade_old': {'size': 62, 'mean': 0.032}, 'gen2_n': {'size': 233, 'mean': 0.086}, 'gen2_p': {'size': 140, 'mean': 0.229}, 'gen2_s': {'size': 122, 'mean': 0.107}, 'lvl': {'size': 178, 'mean': 0.258}, 'spot': {'size': 356, 'mean': 0.126}, 'straddle': {'size': 25, 'mean': 0.0}, 't28': {'size': 582, 'mean': 0.177}, 'v1_grid': {'size': 66, 'mean': 0.0}}
+   top 10 real picks:
+             book               col op                   val  admitted_own  sum_diff  better  worse  wo_best  taken  taken_days  normal_diff  last5_diff   bar
+       n02_ctl_mr    w_own_oi_share  <    0.1233314439184259           545     552.3       6      7    -55.7    382          13        -22.8        79.0 False
+       n02_ctl_mr        w_ep_age_s  <     190.4789515493295           744     474.4       8      5    229.8    574          13         63.2       110.3  True
+       n02_ctl_mr      w_wmove60_it  <                 -0.57           402     455.5       6      7     87.3    293          13        112.8         8.6 False
+       n02_ctl_mr   w_max_pain_dist  <    36.610188431999156           653     421.5       6      7    103.3    480          13        129.7        85.7 False
+       n02_ctl_mr       w_pcr_chg30  <  0.060249885815172884           608     369.8       9      4    120.5    456          13         98.9       137.7  True
+edge_bracket_only      w_basket_gap  <    -2.530313934068665            30     358.3       6      3     86.8     14           9         31.1        78.1  True
+      s03_recruit       w_quote_age  <                  0.34           536     331.1       7      6    -24.4    370          13        -32.8        -8.3 False
+          t28_tt8         w_agg_net  >  -0.33716835667303413            58     312.2       9      1    215.3     31          10        158.1        48.6  True
+         t28_st20 w_cp_vol_tilt_chg  > -0.049480590243672185            57     311.5       8      3    224.7     31          11        121.1        64.0  True
+       n02_ctl_mr   w_hrs_to_expiry  <    125.86925090778306           782     303.8       7      4     99.2    582          11         99.0       132.6  True
+
+=== CHANCE (scenario flags re-dealt among the book's own trades inside each day): 2313 random picks (a random book with 20+ trades on 6+ days, a random item, a random cut) ===
+   account gain over today's account (13 days): quantiles {0.05: -386.9, 0.25: -89.4, 0.5: -5.0, 0.75: 34.7, 0.9: 110.6, 0.95: 152.1, 0.99: 224.2, 1.0: 680.6}
+   share that raise the account 0.353; share that pass the brief's admission bar 0.121; share where the scenario beats admitting the same book with no scenario 0.478 (median change +0.0)
+   chance of passing docs/65's bar on six normal days 0.271; with one-sided sign-flip p <= 0.05 0.011
+   best 1 % (gain >= +224.2): median gain +258.1; better/worse days median 7/4; without the best day median +114.5; pass the admission bar 0.67; trades taken median 124
+   an agent who tries  20 random book-scenario picks: best gain median  +182.1, 95th pct  +384.5; finds at least one passing the admission bar with probability 0.926
+   an agent who tries  50 random book-scenario picks: best gain median  +214.5, 95th pct  +449.8; finds at least one passing the admission bar with probability 0.999
+   an agent who tries 100 random book-scenario picks: best gain median  +243.7, 95th pct  +454.8; finds at least one passing the admission bar with probability 1.000
+   an agent who tries 200 random book-scenario picks: best gain median  +343.9, 95th pct  +680.6; finds at least one passing the admission bar with probability 1.000
+   an agent who tries 500 random book-scenario picks: best gain median  +434.2, 95th pct  +680.6; finds at least one passing the admission bar with probability 1.000
+
+unconditional, for reference (s10 A): share of 111 books raising the account 0.369 ; passing the admission bar 0.072 ; gain quantiles {0.5: -14.4, 0.9: 101.3, 0.95: 111.2, 0.99: 189.2, 1.0: 244.4}

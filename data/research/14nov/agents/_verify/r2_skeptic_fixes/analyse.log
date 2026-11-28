@@ -1,0 +1,83 @@
+ split   days  sessions  trades  per_day  winners  per_trade  day_sum     t  pooled_gain  champ_day_sum  pooled_day_sum
+ found normal        90     138     1.53     44.2       2.65    333.6  1.91        265.7         -410.4          -144.7
+ found expiry        23       0      NaN      NaN        NaN      NaN   NaN          0.0         -306.8          -306.8
+judged normal        90     284     3.16     33.1       0.30     42.5  0.16         77.5          169.9           247.4
+judged expiry        25       0      NaN      NaN        NaN      NaN   NaN          0.0         -668.9          -668.9
+window normal        14       7     0.50     42.9      -4.08    -28.0 -1.27          0.0          272.2           272.2
+window expiry         4       0      NaN      NaN        NaN      NaN   NaN          0.0           95.7            95.7
+base == evaluate trades: True
+
+== found (90 normal days)
+  base   {'trades': 138, 'per_day': 1.53, 'winners': np.float64(44.2), 'per_trade': np.float64(2.65), 'day_sum': np.float64(333.6), 't': np.float64(1.91)}
+  d30    {'trades': 136, 'per_day': 1.51, 'winners': np.float64(41.9), 'per_trade': np.float64(2.72), 'day_sum': np.float64(361.1), 't': np.float64(1.92)}
+  d120   {'trades': 136, 'per_day': 1.51, 'winners': np.float64(43.4), 'per_trade': np.float64(2.59), 'day_sum': np.float64(333.0), 't': np.float64(1.83)}
+  nullU {'per_trade_mean': np.float64(-2.01), 'per_trade_sd': np.float64(1.12), 'day_sum_mean': np.float64(-261.8), 'day_sum_sd': np.float64(176.3), 'trades_mean': np.float64(138.0), 'ce_share': 0.493, 'per_trade': [np.float64(-1.98), np.float64(-2.54), np.float64(-1.87), np.float64(-3.35), np.float64(-0.3)], 'day_sum': [np.float64(-263.7), np.float64(-344.0), np.float64(-263.2), np.float64(-457.7), np.float64(19.6)]}
+  nullT {'per_trade_mean': np.float64(-2.4), 'per_trade_sd': np.float64(1.39), 'day_sum_mean': np.float64(-318.8), 'day_sum_sd': np.float64(196.0), 'trades_mean': np.float64(138.0), 'ce_share': 0.497, 'per_trade': [np.float64(-0.39), np.float64(-1.87), np.float64(-4.13), np.float64(-3.01), np.float64(-2.61)], 'day_sum': [np.float64(-54.2), np.float64(-217.9), np.float64(-578.3), np.float64(-388.3), np.float64(-355.3)]}
+  idea CE share 0.5  per-trade SE 1.44
+  idea vs nullU: per-trade gap 4.66, z (idea SE) 3.24
+  idea vs nullT: per-trade gap 5.05, z (idea SE) 3.51
+
+== judged (90 normal days)
+  base   {'trades': 284, 'per_day': 3.16, 'winners': np.float64(33.1), 'per_trade': np.float64(0.3), 'day_sum': np.float64(42.5), 't': np.float64(0.16)}
+  d30    {'trades': 285, 'per_day': 3.17, 'winners': np.float64(35.8), 'per_trade': np.float64(0.79), 'day_sum': np.float64(179.7), 't': np.float64(0.67)}
+  d120   {'trades': 281, 'per_day': 3.12, 'winners': np.float64(35.2), 'per_trade': np.float64(0.82), 'day_sum': np.float64(162.2), 't': np.float64(0.62)}
+  nullU {'per_trade_mean': np.float64(-1.21), 'per_trade_sd': np.float64(0.84), 'day_sum_mean': np.float64(-336.9), 'day_sum_sd': np.float64(246.9), 'trades_mean': np.float64(284.0), 'ce_share': 0.508, 'per_trade': [np.float64(-0.32), np.float64(-0.87), np.float64(-1.84), np.float64(-0.68), np.float64(-2.33)], 'day_sum': [np.float64(-94.9), np.float64(-187.5), np.float64(-537.3), np.float64(-203.8), np.float64(-661.2)]}
+  nullT {'per_trade_mean': np.float64(-1.67), 'per_trade_sd': np.float64(0.76), 'day_sum_mean': np.float64(-464.2), 'day_sum_sd': np.float64(210.8), 'trades_mean': np.float64(284.0), 'ce_share': 0.506, 'per_trade': [np.float64(-2.05), np.float64(-2.47), np.float64(-1.41), np.float64(-0.48), np.float64(-1.93)], 'day_sum': [np.float64(-545.3), np.float64(-666.7), np.float64(-468.3), np.float64(-109.7), np.float64(-530.9)]}
+  idea CE share 0.511  per-trade SE 1.0
+  idea vs nullU: per-trade gap 1.51, z (idea SE) 1.51
+  idea vs nullT: per-trade gap 1.97, z (idea SE) 1.97
+
+== window (14 normal days)
+  base   {'trades': 7, 'per_day': 0.5, 'winners': np.float64(42.9), 'per_trade': np.float64(-4.08), 'day_sum': np.float64(-28.0), 't': np.float64(-1.27)}
+  d30    {'trades': 7, 'per_day': 0.5, 'winners': np.float64(42.9), 'per_trade': np.float64(-3.8), 'day_sum': np.float64(-25.8), 't': np.float64(-1.09)}
+  d120   {'trades': 7, 'per_day': 0.5, 'winners': np.float64(28.6), 'per_trade': np.float64(-4.32), 'day_sum': np.float64(-29.7), 't': np.float64(-1.49)}
+  nullU {'per_trade_mean': np.float64(-2.33), 'per_trade_sd': np.float64(4.0), 'day_sum_mean': np.float64(-16.9), 'day_sum_sd': np.float64(27.5), 'trades_mean': np.float64(7.0), 'ce_share': 0.571, 'per_trade': [np.float64(-4.95), np.float64(2.19), np.float64(-1.55), np.float64(-7.7), np.float64(0.36)], 'day_sum': [np.float64(-34.8), np.float64(15.8), np.float64(-15.6), np.float64(-52.5), np.float64(2.4)]}
+  nullT {'per_trade_mean': np.float64(-3.43), 'per_trade_sd': np.float64(2.67), 'day_sum_mean': np.float64(-24.7), 'day_sum_sd': np.float64(17.2), 'trades_mean': np.float64(7.0), 'ce_share': 0.543, 'per_trade': [np.float64(-0.49), np.float64(-6.48), np.float64(-1.74), np.float64(-6.02), np.float64(-2.41)], 'day_sum': [np.float64(-8.1), np.float64(-44.2), np.float64(-12.1), np.float64(-42.4), np.float64(-16.9)]}
+  idea CE share 0.571  per-trade SE 2.68
+  idea vs nullU: per-trade gap -1.75, z (idea SE) -0.65
+  idea vs nullT: per-trade gap -0.65, z (idea SE) -0.24
+
+concentration: total day_sum found+judged 376.2  without top-5 -10.4  share 102.8
+ top-5 trades:
+        day  split side  i_in        ret   why
+2026-01-12 judged   CE  8410 121.311580 TRAIL
+2026-06-12  found   CE 12550  92.132151  TIME
+2026-02-16 judged   CE 16930  76.785446  FLAT
+2026-03-16 judged   CE  6130  72.873258 TRAIL
+2026-05-29  found   PE 19210  55.292348 FLOOR
+ sum of top-5 rets / total day_sum 111.2
+ found: day_sum 333.6  without its top-5 55.6
+ judged: day_sum 42.5  without its top-5 -303.1
+
+by split / side:
+              count  mean     sum
+split  side                     
+found  CE       69  3.91  269.68
+       PE       69  1.40   96.32
+judged CE      145  0.98  141.99
+       PE      139 -0.42  -58.19
+window CE        4 -6.57  -26.26
+       PE        3 -0.77   -2.30
+exit reasons:
+               count   mean
+split  why                
+found  FLAT       8  11.51
+       FLOOR     26  12.05
+       SL        11 -14.96
+       TIME      22  20.17
+       TRAIL     71  -4.48
+judged FLAT      12   9.83
+       FLOOR     52  14.68
+       SL        37 -15.22
+       TIME      19   6.79
+       TRAIL    164  -2.21
+window TRAIL      7  -4.08
+by entry hour (found+judged):
+    count  mean
+h             
+0    142  0.04
+1     81  2.12
+2     49  5.01
+3     49  0.93
+4     51 -0.73
+5     50  0.36

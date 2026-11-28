@@ -1,0 +1,33 @@
+one-call form == day-typed form: 1252.1
+
+pool (c20 side only, no filler)                       10-19  10-21  10-26  10-27  10-29  11-03  11-04  11-06  11-09  11-11  11-12  11-13  11-16 |     sum  noBest up   n  W  L | vs base  b  w     p
+live pool today (baseline)                              +22    +48   +261   +532    +25    -36    -27   +100    +43     +9     -4    -24    -14 |  +935.5  +403.5  8 103 54 49 |    +0.0  0  0 1.000
+c20_9y alone                                           +100    +51   +217   +532    +25     -2    -27    +94    +57     -5     -4    -24    -14 | +1000.3  +468.3  7  88 47 41 |   +64.8  4  4 0.602
+c20_9t first, then the other four                       -32    +32   +153   +243     -4    -21    -15    +20    +41     +2    +15    -24    -14 |  +395.6  +152.8  7 114 71 43 |  -539.9  3  9 0.051
+live pool + R-021 (siblings normal days only)          +100    +48   +261   +532    +25     -2    -27   +100    +57     +9     -4    -24    -14 | +1061.2  +529.1  8  93 51 42 |  +125.7  3  0 0.253
+ts_c20_9y alone                                        +129    +56   +217   +603    +48     -2    -27    +94    +84     -1     -5    -16     -3 | +1180.1  +576.8  7  89 51 38 |  +244.5  8  4 0.108
+ts + four siblings, no day rule                         +39    +53   +261   +603    +48    -36    -27   +100    +65     +9     +2    -16     -3 | +1099.1  +495.8  9 104 57 47 |  +163.6  8  0 0.008
+ts + four siblings (R-021)                             +129    +53   +261   +603    +48     -2    -27   +100    +84     +9     +2    -16     -3 | +1242.8  +639.5  9  94 54 40 |  +307.3  9  0 0.004
+st15 + four siblings (R-021) [pool.json 17 Nov rows]   +100    +53   +261   +532    +48     -2    -27   +100    +57     +9     +2    -16     -3 | +1114.4  +582.4  9  94 54 40 |  +178.9  8  0 0.008
+PROPOSAL: ts, then c20_9t on normal days               +129    +61   +261   +603    +48     -2    -27   +100    +84    +12     +0    -16     -3 | +1252.1  +648.8  9  95 57 38 |  +316.6 10  0 0.002
+
+ts alone against c20_9y alone (the exits that own the shared entries):
+new - old: sum +179.8, mean +13.83 a day, better on 8, worse on 1, same on 4; sign-flip p 0.009
+  10-19 +30  10-21 +5  10-26 +0  10-27 +71  10-29 +24  11-03 +0  11-04 +0  11-06 +0  11-09 +27  11-11 +4  11-12 -0  11-13 +8  11-16 +11
+c20_9t first against the baseline:
+new - old: sum -539.9, mean -41.53 a day, better on 3, worse on 9, same on 1; sign-flip p 0.051
+  10-19 -54  10-21 -16  10-26 -108  10-27 -289  10-29 -29  11-03 +16  11-04 +12  11-06 -80  11-09 -2  11-11 -7  11-12 +19  11-13 -0  11-16 +0
+ts + 9t on normal days only, against ts + 9t on both day types:
+new - old: sum +129.6, mean +9.97 a day, better on 3, worse on 0, same on 10; sign-flip p 0.253
+  10-19 +90  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 +20  11-04 +0  11-06 +0  11-09 +19  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+proposal against the 17 Nov rows of pool.json (c20 side):
+new - old: sum +137.7, mean +10.59 a day, better on 5, worse on 1, same on 7; sign-flip p 0.063
+  10-19 +30  10-21 +8  10-26 +0  10-27 +71  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +27  11-11 +3  11-12 -2  11-13 +0  11-16 +0
+
+the proposal's trades copied from c20_9t:
+   2026-10-21 10:39:47 -> 10:43:01 22950|CE +5.6 %  [COUNCIL NORM pb v=+26] -> [COUNCIL RENT_TRAIL]
+   2026-10-26 11:44:44 -> 11:50:28 22650|PE +6.0 %  [COUNCIL NORM pb v=-41] -> [COUNCIL RENT_TRAIL]
+   2026-10-26 14:17:43 -> 14:48:43 22700|CE +7.3 %  [COUNCIL NORM pb v=+36] -> [COUNCIL RENT_TRAIL]
+   2026-11-06 11:05:12 -> 11:23:40 24650|PE +5.4 %  [COUNCIL NORM pb v=+18] -> [COUNCIL RENT_TRAIL]
+   2026-11-11 13:20:11 -> 13:44:14 25400|PE +13.4 %  [COUNCIL NORM pb v=+1] -> [COUNCIL RENT_TRAIL]
+   2026-11-12 11:12:40 -> 11:42:39 25350|PE +5.1 %  [COUNCIL NORM pb v=-35] -> [COUNCIL RENT_TRAIL]

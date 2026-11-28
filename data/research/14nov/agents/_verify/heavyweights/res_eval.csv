@@ -1,0 +1,7 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+thrust_fade_N_W5_B0.6_A,found,normal,90,72,0.8,36.1,1.04,63.1,0.7,0.61,17.0,18.0,-36.4,52.3,182,-361.8,31.3,226,-182.1,33.6,179.7
+thrust_fade_N_W5_B0.6_A,found,expiry,23,0,,,,,,,,,,,181,-251.1,23.8,181,-251.1,23.8,0.0
+thrust_fade_N_W5_B0.6_A,judged,normal,90,74,0.82,39.2,2.4,203.7,2.26,1.04,17.0,20.0,-22.3,167.3,246,375.8,36.2,283,199.5,33.2,-176.3
+thrust_fade_N_W5_B0.6_A,judged,expiry,14,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0
+thrust_fade_N_W5_B0.6_A,window,normal,14,0,,,,,,,,,,,55,272.2,40.0,55,272.2,40.0,0.0
+thrust_fade_N_W5_B0.6_A,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0

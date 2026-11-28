@@ -1,0 +1,3 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+gen_revgap,found,normal,90,23,0.26,56.5,4.25,97.8,1.09,1.62,13.0,10.0,-16.4,40.3,182,-361.8,31.3,205,-278.0,34.1,83.8
+gen_revgap,found,expiry,22,0,,,,,,,,,,,181,-251.1,23.8,181,-251.1,23.8,0.0

@@ -1,0 +1,102 @@
+R-021 in register: True  R-022: True
+
+P0  ts + 9t(R-021)                                   [no filler]
+   sum  +1252.1  noBest  +648.8  up  9/13  worst  -26.7  n  95  W 57  L 38  exp  +814.7  norm  +437.4  last5  +77.4   take-overs 0
+   10-19 +129  10-21 +61  10-26 +261  10-27 +603  10-29 +48  11-03 -2  11-04 -27  11-06 +100  11-09 +84  11-11 +12  11-12 +0  11-13 -16  11-16 -3
+   owners: {'ts_c20_9y': 89, 'c20_9t': 6}
+new - old: sum +316.6, mean +24.35 a day, better on 10, worse on 0, same on 3; sign-flip p 0.002
+  10-19 +108  10-21 +13  10-26 +0  10-27 +71  10-29 +24  11-03 +34  11-04 +0  11-06 +0  11-09 +41  11-11 +3  11-12 +4  11-13 +8  11-16 +11
+
+P1  ts + 9t(R-021, tier 1) + filler(tier 2)
+   sum  +1643.5  noBest +1159.2  up 10/13  worst  -20.8  n 128  W 77  L 50  exp +1076.3  norm  +567.2  last5 +261.7   take-overs 8
+   10-19 +338  10-21 +97  10-26 +310  10-27 +484  10-29 +48  11-03 +1  11-04 -21  11-06 +124  11-09 +254  11-11 +17  11-12 +0  11-13 -7  11-16 -2
+   owners: {'ts_c20_9y': 89, 'lvl_trail_re': 33, 'c20_9t': 6}
+new - old: sum +708.0, mean +54.46 a day, better on 12, worse on 1, same on 0; sign-flip p 0.017
+  10-19 +316  10-21 +49  10-26 +49  10-27 -48  10-29 +24  11-03 +37  11-04 +6  11-06 +24  11-09 +210  11-11 +8  11-12 +4  11-13 +16  11-16 +12
+
+P2  ts + 9t(R-021, tier 2) + filler(tier 2), 9t ahead
+   sum  +1643.2  noBest +1158.9  up 10/13  worst  -20.8  n 127  W 76  L 50  exp +1076.3  norm  +567.0  last5 +261.7   take-overs 8
+   10-19 +338  10-21 +97  10-26 +310  10-27 +484  10-29 +48  11-03 +1  11-04 -21  11-06 +124  11-09 +254  11-11 +17  11-12 +0  11-13 -7  11-16 -2
+   owners: {'ts_c20_9y': 89, 'lvl_trail_re': 33, 'c20_9t': 5}
+new - old: sum +707.7, mean +54.44 a day, better on 12, worse on 1, same on 0; sign-flip p 0.017
+  10-19 +316  10-21 +49  10-26 +49  10-27 -48  10-29 +24  11-03 +37  11-04 +6  11-06 +24  11-09 +210  11-11 +8  11-12 +4  11-13 +16  11-16 +12
+
+P3  ts + 9s,9v,9x,9t (R-021, tier 1) + filler           [17 Nov draft, ts leading]
+   sum  +1626.7  noBest +1142.4  up 10/13  worst  -20.8  n 127  W 74  L 52  exp +1076.3  norm  +550.4  last5 +263.9   take-overs 8
+   10-19 +338  10-21 +78  10-26 +310  10-27 +484  10-29 +48  11-03 +1  11-04 -21  11-06 +124  11-09 +254  11-11 +18  11-12 +2  11-13 -7  11-16 -2
+   owners: {'ts_c20_9y': 87, 'lvl_trail_re': 33, 'c20_9s': 3, 'c20_9t': 3, 'c20_9v': 1}
+new - old: sum +691.1, mean +53.17 a day, better on 12, worse on 1, same on 0; sign-flip p 0.018
+  10-19 +316  10-21 +30  10-26 +49  10-27 -48  10-29 +24  11-03 +37  11-04 +6  11-06 +24  11-09 +210  11-11 +9  11-12 +6  11-13 +16  11-16 +12
+
+P4  st15 + 9s,9v,9x,9t (R-021, tier 1) + filler         [17 Nov draft as in pool.json]
+   sum  +1511.2  noBest +1039.6  up 10/13  worst  -20.8  n 126  W 74  L 51  exp  +960.8  norm  +550.4  last5 +213.3   take-overs 8
+   10-19 +286  10-21 +78  10-26 +310  10-27 +472  10-29 +48  11-03 +1  11-04 -21  11-06 +124  11-09 +203  11-11 +18  11-12 +2  11-13 -7  11-16 -2
+   owners: {'st15_c20_9y': 87, 'lvl_trail_re': 32, 'c20_9s': 3, 'c20_9t': 3, 'c20_9v': 1}
+new - old: sum +575.7, mean +44.28 a day, better on 12, worse on 1, same on 0; sign-flip p 0.033
+  10-19 +264  10-21 +30  10-26 +49  10-27 -60  10-29 +24  11-03 +37  11-04 +6  11-06 +24  11-09 +160  11-11 +9  11-12 +6  11-13 +16  11-16 +12
+
+P5  ts alone + filler
+   sum  +1557.7  noBest +1073.4  up  9/13  worst  -20.8  n 124  W 72  L 51  exp +1076.3  norm  +481.5  last5 +243.7   take-overs 8
+   10-19 +338  10-21 +97  10-26 +248  10-27 +484  10-29 +48  11-03 +1  11-04 -21  11-06 +119  11-09 +254  11-11 +4  11-12 -5  11-13 -7  11-16 -2
+   owners: {'ts_c20_9y': 89, 'lvl_trail_re': 35}
+new - old: sum +622.2, mean +47.86 a day, better on 9, worse on 4, same on 0; sign-flip p 0.071
+  10-19 +316  10-21 +49  10-26 -13  10-27 -48  10-29 +24  11-03 +37  11-04 +6  11-06 +18  11-09 +210  11-11 -5  11-12 -1  11-13 +16  11-16 +12
+
+P6  ts + 9s,9v,9x,9t (R-021)                          [no filler]
+   sum  +1242.8  noBest  +639.5  up  9/13  worst  -26.7  n  94  W 54  L 40  exp  +814.7  norm  +428.0  last5  +76.2   take-overs 0
+   10-19 +129  10-21 +53  10-26 +261  10-27 +603  10-29 +48  11-03 -2  11-04 -27  11-06 +100  11-09 +84  11-11 +9  11-12 +2  11-13 -16  11-16 -3
+   owners: {'ts_c20_9y': 87, 'c20_9s': 3, 'c20_9t': 3, 'c20_9v': 1}
+new - old: sum +307.3, mean +23.63 a day, better on 9, worse on 0, same on 4; sign-flip p 0.004
+  10-19 +108  10-21 +5  10-26 +0  10-27 +71  10-29 +24  11-03 +34  11-04 +0  11-06 +0  11-09 +41  11-11 +0  11-12 +6  11-13 +8  11-16 +11
+
+P1 against P0 (what the filler adds next to the proposed c20 side):
+new - old: sum +391.4, mean +30.11 a day, better on 10, worse on 1, same on 2; sign-flip p 0.232
+  10-19 +208  10-21 +36  10-26 +49  10-27 -119  10-29 +0  11-03 +3  11-04 +6  11-06 +24  11-09 +169  11-11 +6  11-12 +0  11-13 +9  11-16 +1
+P2 against P1 (9t in tier 2 instead of tier 1):
+new - old: sum -0.3, mean -0.02 a day, better on 0, worse on 1, same on 12; sign-flip p 1.000
+  10-19 +0  10-21 -0  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +0  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+P1 against P3 (9t alone against the four siblings, filler present):
+new - old: sum +16.8, mean +1.29 a day, better on 1, worse on 2, same on 10; sign-flip p 1.000
+  10-19 +0  10-21 +19  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +0  11-11 -1  11-12 -2  11-13 +0  11-16 +0
+P3 against P4 (ts leading instead of st15, the rest as drafted):
+new - old: sum +115.5, mean +8.88 a day, better on 3, worse on 0, same on 10; sign-flip p 0.252
+  10-19 +52  10-21 +0  10-26 +0  10-27 +13  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +51  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+
+take-overs in P1 (filler trade cut short by a tier-1 trigger):
+   2026-10-19 11:31:13 lvl_trail_re 23100|PE cut at +24.2 % (its own exit: +20.4 %) by ts_c20_9y, whose trade made +16.1 %
+   2026-10-19 12:08:03 lvl_trail_re 23050|PE cut at +39.1 % (its own exit: +28.3 %) by ts_c20_9y, whose trade made -15.6 %
+   2026-10-21 10:35:14 lvl_trail_re 23050|PE cut at +5.0 % (its own exit: +33.2 %) by c20_9t, whose trade made +5.6 %
+   2026-10-27 09:28:03 lvl_trail_re 22600|CE cut at -0.1 % (its own exit: +6.9 %) by ts_c20_9y, whose trade made +2.6 %
+   2026-10-29 10:58:29 lvl_trail_re 22800|CE cut at +0.0 % (its own exit: +6.7 %) by ts_c20_9y, whose trade made -3.4 %
+   2026-11-04 10:50:58 lvl_trail_re 23900|PE cut at +7.7 % (its own exit: +24.4 %) by ts_c20_9y, whose trade made -11.1 %
+   2026-11-06 14:08:58 lvl_trail_re 24750|CE cut at +2.3 % (its own exit: +22.5 %) by ts_c20_9y, whose trade made +71.6 %
+   2026-11-09 11:31:12 lvl_trail_re 24850|CE cut at +22.4 % (its own exit: +38.7 %) by ts_c20_9y, whose trade made +63.7 %
+
+(c') unanimity on the leader ALONE: ts trades only if c20_9s fired the same second on the same contract (or is holding)
+   ts alone            : sum  +1180.1  noBest  +576.8  up  7/13  worst  -26.7  n  89  W 51  L 38  exp  +814.7  norm  +365.3  last5  +60.1
+   ts alone + unanimity: sum  +1203.2  noBest  +599.8  up  8/13  worst  -24.3  n  83  W 50  L 33  exp  +814.7  norm  +388.4  last5  +66.9
+new - old: sum +23.1, mean +1.78 a day, better on 4, worse on 1, same on 8; sign-flip p 0.249
+  10-19 +0  10-21 +2  10-26 +0  10-27 +0  10-29 +12  11-03 +0  11-04 +2  11-06 +0  11-09 +0  11-11 +10  11-12 +0  11-13 -3  11-16 +0
+   leader trades refused: 6 winners 1 sum -17.5 [('2026-10-21', '14:34:54', -1.658), ('2026-10-29', '11:15:48', -3.435), ('2026-10-29', '12:59:58', -4.057), ('2026-11-04', '10:34:58', -2.722), ('2026-11-11', '14:00:35', -9.022), ('2026-11-13', '12:36:27', 3.383)]
+
+
+================ s11 ================
+(1) ts + 9t(R-021) + filler, take-over ON : sum  +1643.5  noBest +1159.2  up 10/13  worst  -20.8  n 128  W 77  L 50  exp +1076.3  norm  +567.2  last5 +261.7
+    ts + 9t(R-021) + filler, take-over OFF: sum  +1446.0  noBest  +950.1  up 11/13  worst   -7.0  n 120  W 74  L 46  exp  +948.4  norm  +497.6  last5 +157.3
+    ON - OFF:
+new - old: sum +197.5, mean +15.19 a day, better on 4, worse on 3, same on 6; sign-flip p 0.167
+  10-19 +35  10-21 +44  10-26 +0  10-27 -12  10-29 -15  11-03 +0  11-04 -22  11-06 +62  11-09 +104  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+    occupied counts without the take-over: {'10-19': 14, '10-21': 5, '10-26': 4, '10-27': 13, '10-29': 2, '11-03': 4, '11-04': 2, '11-06': 3, '11-09': 21, '11-11': 2, '11-12': 1, '11-13': 1, '11-16': 1}
+
+(3) c20_9t on normal days, filler present: [ts, 9t(R-021), filler] against [ts, filler]
+new - old: sum +85.8, mean +6.60 a day, better on 5, worse on 0, same on 8; sign-flip p 0.062
+  10-19 +0  10-21 +0  10-26 +62  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +6  11-09 +0  11-11 +13  11-12 +5  11-13 +0  11-16 +0
+
+(2) unanimity with c20_9s on the leader's own trades: shuffle test (same number refused at random inside each day, 5,000 times)
+    refused 2026-10-21 14:34:54 22750|PE -1.7 %  [COUNCIL NORM pb v=+8] -> [COUNCIL FWD_TRAIL]
+    refused 2026-10-29 11:15:48 22900|PE -3.4 %  [COUNCIL NORM pb v=-22] -> [COUNCIL STALL]
+    refused 2026-10-29 12:59:58 22900|PE -4.1 %  [COUNCIL NORM pb v=-27] -> [COUNCIL STALL]
+    refused 2026-11-04 10:34:58 23900|PE -2.7 %  [COUNCIL NORM pb v=-71] -> [COUNCIL FWD_TRAIL]
+    refused 2026-11-11 14:00:35 25300|PE -9.0 %  [COUNCIL NORM pb v=+26] -> [COUNCIL FWD_TRAIL]
+    refused 2026-11-13 12:36:27 25200|PE +3.4 %  [COUNCIL NORM pb v=-42] -> [COUNCIL STALL]
+    refused 6 of 89 leader trades in its own book, sum -17.5 %; shuffle p 0.117

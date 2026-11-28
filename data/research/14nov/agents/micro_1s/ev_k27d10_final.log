@@ -1,0 +1,5 @@
+                idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+gen_pushfade_k27_d10 judged normal        90     284     3.16     33.1       0.47     93.1      1.03  0.33     33.0      -36.4          375.8           476.2        100.4            437            34.8           36.2
+gen_pushfade_k27_d10 judged expiry        22       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN            0.0             0.0          0.0              0             NaN            NaN
+gen_pushfade_k27_d10 window normal        14       7     0.50     42.9      -4.08    -28.0     -2.00 -1.27      2.0      -13.9          272.2           272.2          0.0             58            43.1           40.0
+gen_pushfade_k27_d10 window expiry         4       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN           95.7            95.7          0.0             85            38.8           38.8

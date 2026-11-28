@@ -1,0 +1,7 @@
+      idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+fade3_tp20  found normal        90     159     1.77     50.9       1.22    247.2      2.75  1.18       45      -57.2         -361.8          -112.1        249.7            290            40.7           31.3
+fade3_tp20  found expiry        23      47     2.04     31.9       5.36    218.4      9.50  1.41       10      -35.5         -251.1           -54.8        196.3            203            25.1           23.8
+fade3_tp20 judged normal        90     155     1.72     48.4       0.89    170.9      1.90  0.82       45      -64.1          375.8           200.1       -175.7            333            39.9           36.2
+fade3_tp20 judged expiry        24      44     1.83     36.4       2.60    109.5      4.56  0.61        9      -28.4            0.0           109.5        109.5             44            36.4            NaN
+fade3_tp20 window normal        14      23     1.64     47.8      -1.47    -45.6     -3.26 -0.59        4      -35.9          272.2           194.3        -77.9             64            40.6           40.0
+fade3_tp20 window expiry         4       6     1.50     50.0       8.41     62.5     15.63  0.75        1      -12.9           95.7           131.4         35.7             84            39.3           38.8

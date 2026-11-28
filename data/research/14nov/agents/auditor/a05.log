@@ -1,0 +1,267 @@
+=== every generator, harness as is (real-IV where bars exist), pooled with the CACHED champion ===
+       idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain
+     ce0930  found normal        90      89     0.99     29.2      -1.24   -110.3 -0.80       26      -16.4         -361.8          -528.0       -166.2
+     ce0930  found expiry        23      23     1.00     17.4      -7.64   -175.7 -2.77        4      -17.9         -251.1          -410.7       -159.6
+     ce0930 judged normal        90      90     1.00     27.8      -2.12   -190.8 -1.42       25      -16.4          375.8           139.3       -236.5
+     ce0930 judged expiry        20      20     1.00     30.0       5.27    105.4  0.87        6      -17.5            0.0           105.4        105.4
+     ce0930 window normal        14      14     1.00     42.9      -0.32     -4.4 -0.11        6      -13.7          272.2           248.2        -24.0
+     ce0930 window expiry         4       4     1.00     25.0       7.76     31.0  0.36        1      -14.8           95.7            87.7         -8.0
+     pe0930  found normal        90      89     0.99     25.8      -2.71   -240.9 -2.09       23      -17.5         -361.8          -572.8       -211.0
+     pe0930  found expiry        23      22     0.96     31.8       3.12     68.7  0.67        7      -18.9         -251.1          -186.9         64.2
+     pe0930 judged normal        90      90     1.00     46.7       2.26    203.0  1.41       42      -16.8          375.8           548.9        173.1
+     pe0930 judged expiry        20      20     1.00     40.0       0.46      9.2  0.11        8      -17.5            0.0             9.2          9.2
+     pe0930 window normal        14      14     1.00     21.4      -6.02    -84.2 -3.53        3      -15.5          272.2           179.5        -92.7
+     pe0930 window expiry         4       4     1.00     25.0      -4.79    -19.2 -0.97        1      -15.4           95.7            92.9         -2.8
+   coin0930  found normal        90      89     0.99     30.3      -1.44   -127.9 -1.06       27      -16.4         -361.8          -460.1        -98.3
+   coin0930  found expiry        23      22     0.96     27.3       0.27      5.9  0.05        6      -18.9         -251.1          -246.8          4.3
+   coin0930 judged normal        90      90     1.00     37.8      -0.26    -23.2 -0.18       34      -16.8          375.8           393.8         18.0
+   coin0930 judged expiry        20      20     1.00     40.0       3.29     65.9  0.66        8      -17.5            0.0            65.9         65.9
+   coin0930 window normal        14      14     1.00     35.7      -3.74    -52.4 -1.46        5      -15.5          272.2           206.0        -66.2
+   coin0930 window expiry         4       4     1.00     25.0       9.28     37.1  0.44        1      -14.8           95.7            87.7         -8.0
+      rand4  found normal        90     252     2.80     30.6      -2.49   -609.9 -3.01       31      -49.8         -361.8          -796.5       -434.7
+      rand4  found expiry        23      83     3.61     27.7      -1.95   -179.8 -1.34       10      -45.6         -251.1          -492.7       -241.6
+      rand4 judged normal        90     261     2.90     30.7      -0.62   -176.1 -0.76       34      -47.6          375.8           331.1        -44.7
+      rand4 judged expiry        20      74     3.70     23.0      -2.53   -159.3 -0.84        7      -53.2            0.0          -159.3       -159.3
+      rand4 window normal        14      33     2.36     33.3       2.91    106.7  0.77        6      -21.7          272.2           358.7         86.5
+      rand4 window expiry         4      16     4.00     25.0      -2.82    -45.4 -0.56        1      -47.6           95.7           145.1         49.4
+     always  found normal        90     936    10.40     32.6      -1.18  -1256.4 -3.89       29      -78.6         -361.8         -1198.0       -836.2
+     always  found expiry        23     952    41.39     26.8      -2.40  -1533.8 -8.39        2      -99.4         -251.1         -1525.3      -1274.2
+     always judged normal        90    1168    12.98     36.0      -0.15   -310.1 -0.71       37      -83.9          375.8          -202.0       -577.8
+     always judged expiry        20     849    42.45     29.2      -0.58   -615.8 -1.23        2      -98.5            0.0          -615.8       -615.8
+     always window normal        14     205    14.64     37.1       0.37    -13.5 -0.08        4      -57.2          272.2            78.8       -193.4
+     always window expiry         4     165    41.25     30.3      -0.57   -239.1 -6.37        0      -84.0           95.7          -254.9       -350.6
+champ_rside  found normal        90     176     1.96     30.7      -0.52    -69.6 -0.31       24      -43.7         -361.8          -362.3         -0.5
+champ_rside  found expiry        23     254    11.04     24.4      -2.15   -497.8 -1.56        4      -81.8         -251.1          -388.2       -137.1
+champ_rside judged normal        90     237     2.63     35.9       1.83    386.4  1.45       34      -40.0          375.8           350.7        -25.1
+champ_rside judged expiry        20     380    19.00     28.9      -0.99   -573.8 -2.69        5      -79.3            0.0          -573.8       -573.8
+champ_rside window normal        14      54     3.86     35.2       3.16    150.4  1.17        7      -31.0          272.2           277.0          4.8
+champ_rside window expiry         4      87    21.75     39.1       2.65     82.2  0.57        1      -23.6           95.7            95.7          0.0
+ champ_flip  found normal        90     180     2.00     30.6      -0.53   -112.4 -0.70       27      -51.1         -361.8          -413.6        -51.8
+ champ_flip  found expiry        23     246    10.70     28.9      -0.26    -64.7 -0.13        4      -60.1         -251.1          -361.8       -110.7
+ champ_flip judged normal        90     232     2.58     39.7       1.47    292.3  1.44       35      -42.3          375.8           360.7        -15.1
+ champ_flip judged expiry        20     377    18.85     33.7       0.43   -182.9 -0.85        8      -84.9            0.0          -182.9       -182.9
+ champ_flip window normal        14      56     4.00     26.8      -1.14    -79.1 -0.84        5      -41.9          272.2           277.0          4.8
+ champ_flip window expiry         4      88    22.00     26.1      -0.46   -110.5 -1.22        1      -81.5           95.7            73.3        -22.4
+   champion  found normal        90     175     1.94     28.6      -2.05   -410.4 -2.54       20      -38.9         -361.8          -361.8          0.0
+   champion  found expiry        23     245    10.65     24.5      -2.25   -306.8 -0.77        7      -84.5         -251.1          -306.8        -55.7
+   champion judged normal        90     242     2.69     33.5       0.49    199.3  0.59       30      -49.9          375.8           375.8          0.0
+   champion judged expiry        20     384    19.20     32.8      -1.20   -521.1 -2.19        5      -90.8            0.0          -521.1       -521.1
+   champion window normal        14      55     3.93     40.0       5.14    272.2  1.66       10      -29.4          272.2           272.2          0.0
+   champion window expiry         4      85    21.25     38.8       1.68     95.7  0.44        2      -60.9           95.7            95.7          0.0
+     fade20  found normal        90      44     0.49     34.1       1.06     85.3  0.53        9      -26.9         -361.8          -266.4         95.4
+     fade20  found expiry        23      15     0.65     20.0      -4.94    -70.1 -1.03        1      -27.6         -251.1          -381.5       -130.4
+     fade20 judged normal        90      50     0.56     30.0      -1.55    -57.6 -0.47       10      -40.6          375.8           117.9       -257.9
+     fade20 judged expiry        20      11     0.55     27.3       2.35     17.9  0.25        2      -27.8            0.0            17.9         17.9
+     fade20 window normal        14       6     0.43      0.0      -9.41    -54.4 -1.97        0      -23.9          272.2           246.1        -26.1
+     fade20 window expiry         4       2     0.50     50.0      17.82     35.6  1.00        1       -0.0           95.7           117.9         22.2
+     fade60  found normal        90      62     0.69     30.6      -0.99    -69.4 -0.83       16      -29.3         -361.8          -402.2        -40.4
+     fade60  found expiry        23      14     0.61     35.7       0.91     13.4  0.21        4      -24.4         -251.1          -311.3        -60.2
+     fade60 judged normal        90      59     0.66     32.2       1.10     45.7  0.33       12      -21.2          375.8           304.4        -71.4
+     fade60 judged expiry        20      13     0.65     69.2      15.49    213.8  1.64        7      -15.1            0.0           213.8        213.8
+     fade60 window normal        14       9     0.64     44.4       5.89     47.4  0.96        4      -14.0          272.2           315.1         42.9
+     fade60 window expiry         4       1     0.25    100.0       4.30      4.3  1.00        1        0.0           95.7            95.7          0.0
+    orbfade  found normal        90      89     0.99     36.0       0.34     30.7  0.23       32      -18.6         -361.8          -327.1         34.7
+    orbfade  found expiry        23      22     0.96     36.4       6.17    135.7  1.19        8      -16.2         -251.1          -121.8        129.3
+    orbfade judged normal        90      90     1.00     38.9       1.36    122.7  0.85       35      -19.0          375.8           445.9         70.1
+    orbfade judged expiry        20      20     1.00     15.0      -7.25   -145.0 -3.78        3      -17.0            0.0          -145.0       -145.0
+    orbfade window normal        14      14     1.00     21.4      -4.94    -69.2 -2.31        3      -15.7          272.2           180.0        -92.2
+    orbfade window expiry         4       4     1.00     75.0       1.64      6.6  0.32        3      -13.3           95.7           105.2          9.5
+
+=== pooled gain with the cached champion vs a FRESH champion (rebuilt on today's data) ===
+       idea  split   days  champ_cached  champ_fresh  champ_tr_cached  champ_tr_fresh  gain_cached  gain_fresh
+     ce0930  found normal        -361.8       -410.4              182             175       -166.2      -162.3
+     ce0930  found expiry        -251.1       -306.8              181             245       -159.6      -120.6
+     ce0930 judged normal         375.8        199.3              246             242       -236.5      -245.6
+     ce0930 judged expiry           0.0       -521.1                0             384        105.4       -22.3
+     ce0930 window normal         272.2        272.2               55              55        -24.0       -24.0
+     ce0930 window expiry          95.7         95.7               85              85         -8.0        -8.0
+     pe0930  found normal        -361.8       -410.4              182             175       -211.0      -198.4
+     pe0930  found expiry        -251.1       -306.8              181             245         64.2       -10.6
+     pe0930 judged normal         375.8        199.3              246             242        173.1       114.3
+     pe0930 judged expiry           0.0       -521.1                0             384          9.2        -8.4
+     pe0930 window normal         272.2        272.2               55              55        -92.7       -92.7
+     pe0930 window expiry          95.7         95.7               85              85         -2.8        -2.8
+   coin0930  found normal        -361.8       -410.4              182             175        -98.3       -90.5
+   coin0930  found expiry        -251.1       -306.8              181             245          4.3       -77.6
+   coin0930 judged normal         375.8        199.3              246             242         18.0       -30.9
+   coin0930 judged expiry           0.0       -521.1                0             384         65.9       -17.5
+   coin0930 window normal         272.2        272.2               55              55        -66.2       -66.2
+   coin0930 window expiry          95.7         95.7               85              85         -8.0        -8.0
+      rand4  found normal        -361.8       -410.4              182             175       -434.7      -422.0
+      rand4  found expiry        -251.1       -306.8              181             245       -241.6       -96.6
+      rand4 judged normal         375.8        199.3              246             242        -44.7        -3.2
+      rand4 judged expiry           0.0       -521.1                0             384       -159.3      -137.5
+      rand4 window normal         272.2        272.2               55              55         86.5        86.5
+      rand4 window expiry          95.7         95.7               85              85         49.4        49.4
+     always  found normal        -361.8       -410.4              182             175       -836.2      -804.1
+     always  found expiry        -251.1       -306.8              181             245      -1274.2     -1234.7
+     always judged normal         375.8        199.3              246             242       -577.8      -365.3
+     always judged expiry           0.0       -521.1                0             384       -615.8        71.7
+     always window normal         272.2        272.2               55              55       -193.4      -193.4
+     always window expiry          95.7         95.7               85              85       -350.6      -350.6
+champ_rside  found normal        -361.8       -410.4              182             175         -0.5        19.1
+champ_rside  found expiry        -251.1       -306.8              181             245       -137.1        -5.9
+champ_rside judged normal         375.8        199.3              246             242        -25.1       -39.6
+champ_rside judged expiry           0.0       -521.1                0             384       -573.8        61.2
+champ_rside window normal         272.2        272.2               55              55          4.8         4.8
+champ_rside window expiry          95.7         95.7               85              85          0.0         0.0
+ champ_flip  found normal        -361.8       -410.4              182             175        -51.8       -32.2
+ champ_flip  found expiry        -251.1       -306.8              181             245       -110.7       -27.9
+ champ_flip judged normal         375.8        199.3              246             242        -15.1       -28.2
+ champ_flip judged expiry           0.0       -521.1                0             384       -182.9       -26.1
+ champ_flip window normal         272.2        272.2               55              55          4.8         4.8
+ champ_flip window expiry          95.7         95.7               85              85        -22.4       -22.4
+   champion  found normal        -361.8       -410.4              182             175          0.0         0.0
+   champion  found expiry        -251.1       -306.8              181             245        -55.7         0.0
+   champion judged normal         375.8        199.3              246             242          0.0         0.0
+   champion judged expiry           0.0       -521.1                0             384       -521.1         0.0
+   champion window normal         272.2        272.2               55              55          0.0         0.0
+   champion window expiry          95.7         95.7               85              85          0.0         0.0
+     fade20  found normal        -361.8       -410.4              182             175         95.4        91.0
+     fade20  found expiry        -251.1       -306.8              181             245       -130.4      -154.6
+     fade20 judged normal         375.8        199.3              246             242       -257.9      -191.0
+     fade20 judged expiry           0.0       -521.1                0             384         17.9        20.6
+     fade20 window normal         272.2        272.2               55              55        -26.1       -26.1
+     fade20 window expiry          95.7         95.7               85              85         22.2        22.2
+     fade60  found normal        -361.8       -410.4              182             175        -40.4       -28.2
+     fade60  found expiry        -251.1       -306.8              181             245        -60.2       -75.1
+     fade60 judged normal         375.8        199.3              246             242        -71.4       -66.7
+     fade60 judged expiry           0.0       -521.1                0             384        213.8        28.8
+     fade60 window normal         272.2        272.2               55              55         42.9        42.9
+     fade60 window expiry          95.7         95.7               85              85          0.0         0.0
+    orbfade  found normal        -361.8       -410.4              182             175         34.7        53.7
+    orbfade  found expiry        -251.1       -306.8              181             245        129.3        44.3
+    orbfade judged normal         375.8        199.3              246             242         70.1        32.9
+    orbfade judged expiry           0.0       -521.1                0             384       -145.0       -50.6
+    orbfade window normal         272.2        272.2               55              55        -92.2       -92.2
+    orbfade window expiry          95.7         95.7               85              85          9.5         9.5
+
+=== real-IV vs model pricing (same generator, same days) ===
+       idea  split   days  tr_real  pt_real  ds_real  tr_model  pt_model  ds_model  tr_fill  pt_fill  ds_fill
+     ce0930  found normal       89    -1.24   -110.3        90     -0.08      -6.9       90    -1.39   -125.5
+     ce0930  found expiry       23    -7.64   -175.7        23     -4.78    -110.0       23    -7.64   -175.7
+     ce0930 judged normal       90    -2.12   -190.8        90     -1.96    -176.5       73    -2.05   -149.8
+     ce0930 judged expiry       20     5.27    105.4        20      7.85     157.0       20     5.27    105.4
+     ce0930 window normal       14    -0.32     -4.4        14      0.47       6.5       14    -0.32     -4.4
+     ce0930 window expiry        4     7.76     31.0         4     16.86      67.4        4     7.76     31.0
+     pe0930  found normal       89    -2.71   -240.9        90     -1.68    -151.6       90    -2.63   -236.8
+     pe0930  found expiry       22     3.12     68.7        23      3.11      71.5       23     3.39     78.1
+     pe0930 judged normal       90     2.26    203.0        90      0.70      62.8       73     3.24    236.6
+     pe0930 judged expiry       20     0.46      9.2        20     -1.30     -26.0       20     0.46      9.2
+     pe0930 window normal       14    -6.02    -84.2        14     -3.64     -51.0       14    -6.02    -84.2
+     pe0930 window expiry        4    -4.79    -19.2         4     -3.23     -12.9        4    -4.79    -19.2
+   coin0930  found normal       89    -1.44   -127.9        90      0.13      11.8       90    -1.59   -143.1
+   coin0930  found expiry       22     0.27      5.9        23      3.37      77.5       23     0.67     15.3
+   coin0930 judged normal       90    -0.26    -23.2        90     -0.75     -67.8       73    -0.24    -17.2
+   coin0930 judged expiry       20     3.29     65.9        20      1.62      32.4       20     3.29     65.9
+   coin0930 window normal       14    -3.74    -52.4        14     -1.84     -25.8       14    -3.74    -52.4
+   coin0930 window expiry        4     9.28     37.1         4     20.80      83.2        4     9.28     37.1
+      rand4  found normal      252    -2.49   -609.9       258     -0.69    -232.4      257    -2.35   -588.4
+      rand4  found expiry       83    -1.95   -179.8        89     -0.01      55.5       85    -1.13    -58.9
+      rand4 judged normal      261    -0.62   -176.1       259     -0.28    -115.9      211    -1.11   -236.7
+      rand4 judged expiry       74    -2.53   -159.3        74     -3.32    -205.6       74    -2.53   -159.3
+      rand4 window normal       33     2.91    106.7        38      3.09     110.4       37     3.72    141.7
+      rand4 window expiry       16    -2.82    -45.4        16     -6.36     -88.6       16    -2.82    -45.4
+     always  found normal      936    -1.18  -1256.4       989     -0.90    -745.1      945    -1.11  -1201.4
+     always  found expiry      952    -2.40  -1533.8      1307     -1.99   -1678.2      967    -2.50  -1554.9
+     always judged normal     1168    -0.15   -310.1      1158      0.55    1105.4      999    -0.34   -389.5
+     always judged expiry      849    -0.58   -615.8      1079     -1.46   -1394.7      849    -0.58   -615.8
+     always window normal      205     0.37    -13.5       193      2.61     506.6      209     0.42    -29.1
+     always window expiry      165    -0.57   -239.1       213      0.59    -165.2      165    -0.57   -239.1
+champ_rside  found normal      176    -0.52    -69.6       180      0.81     167.2      181    -0.51    -58.1
+champ_rside  found expiry      254    -2.15   -497.8       286     -3.00    -712.2      262    -2.63   -568.3
+champ_rside judged normal      237     1.83    386.4       241      1.37     262.4      211     1.83    363.2
+champ_rside judged expiry      380    -0.99   -573.8       429     -2.04    -920.3      380    -0.99   -573.8
+champ_rside window normal       54     3.16    150.4        55      2.67     126.7       55     2.94    142.1
+champ_rside window expiry       87     2.65     82.2        99      2.05     -50.3       87     2.65     82.2
+ champ_flip  found normal      180    -0.53   -112.4       184      0.16      14.2      183    -0.57   -121.3
+ champ_flip  found expiry      246    -0.26    -64.7       279      0.27    -115.6      255    -0.57   -108.7
+ champ_flip judged normal      232     1.47    292.3       238      0.82     148.6      207     1.23    200.6
+ champ_flip judged expiry      377     0.43   -182.9       421     -1.28    -400.9      377     0.43   -182.9
+ champ_flip window normal       56    -1.14    -79.1        61     -1.69    -107.6       61    -1.47   -105.7
+ champ_flip window expiry       88    -0.46   -110.5        99     -0.00     -95.7       88    -0.46   -110.5
+   champion  found normal      175    -2.05   -410.4       182     -0.64    -172.7      184    -1.93   -400.3
+   champion  found expiry      245    -2.25   -306.8       281     -3.31    -867.2      254    -2.51   -349.1
+   champion judged normal      242     0.49    199.3       246      0.93     375.8      216     0.76    216.0
+   champion judged expiry      384    -1.20   -521.1       423     -1.50    -635.8      384    -1.20   -521.1
+   champion window normal       55     5.14    272.2        55      5.84     339.9       56     6.01    329.8
+   champion window expiry       85     1.68     95.7        96      1.15     -38.0       85     1.68     95.7
+     fade20  found normal       44     1.06     85.3        47     -0.34      -4.5       46     1.19     90.0
+     fade20  found expiry       15    -4.94    -70.1        15     -0.22       4.1       15    -4.94    -70.1
+     fade20 judged normal       50    -1.55    -57.6        51      0.59      43.3       40    -1.35    -48.3
+     fade20 judged expiry       11     2.35     17.9        13     -7.71     -93.7       11     2.35     17.9
+     fade20 window normal        6    -9.41    -54.4         6     -7.63     -44.7        6    -9.41    -54.4
+     fade20 window expiry        2    17.82     35.6         2     21.58      43.2        2    17.82     35.6
+     fade60  found normal       62    -0.99    -69.4        62      2.08     128.2       63    -0.58    -46.7
+     fade60  found expiry       14     0.91     13.4        14     -2.62     -29.2       14     0.91     13.4
+     fade60 judged normal       59     1.10     45.7        61      1.77      91.3       46    -0.14    -19.0
+     fade60 judged expiry       13    15.49    213.8        13     16.92     200.2       13    15.49    213.8
+     fade60 window normal        9     5.89     47.4        10      4.57      44.9       10     5.47     48.9
+     fade60 window expiry        1     4.30      4.3         1     56.93      56.9        1     4.30      4.3
+    orbfade  found normal       89     0.34     30.7        90     -0.15     -13.7       90     0.21     19.3
+    orbfade  found expiry       22     6.17    135.7        23     12.49     287.3       23     5.11    117.5
+    orbfade judged normal       90     1.36    122.7        90      2.88     259.2       73     1.57    114.3
+    orbfade judged expiry       20    -7.25   -145.0        20     -5.85    -116.9       20    -7.25   -145.0
+    orbfade window normal       14    -4.94    -69.2        14     -3.20     -44.8       14    -4.94    -69.2
+    orbfade window expiry        4     1.64      6.6         4     -1.54      -6.2        4     1.64      6.6
+
+=== signals the harness DROPS for a missing contract (13 strikes downloaded a day), priced on the model ===
+                    size   mean  <lambda_0>
+gen         typ                            
+always      expiry    35  -1.24        0.20
+            normal    33   1.50        0.42
+ce0930      normal     1 -15.17        0.00
+champ_flip  expiry     9  -9.05        0.22
+            normal    14  -2.18        0.36
+champ_rside expiry     9  -8.72        0.22
+            normal    11  -2.28        0.27
+champion    expiry     9  -7.79        0.00
+            normal    13   3.71        0.38
+coin0930    expiry     1   9.39        1.00
+            normal     1 -15.17        0.00
+fade20      normal     3  11.63        0.67
+fade60      normal     4   3.98        0.50
+orbfade     expiry     1 -18.28        0.00
+            normal     1 -11.36        0.00
+pe0930      expiry     1   9.39        1.00
+            normal     1   4.08        1.00
+rand4       expiry     2  33.27        0.50
+            normal     9   7.22        0.56
+all fill-mode trades per gen: share dropped {'always': 0.016, 'ce0930': 0.004, 'champ_flip': 0.02, 'champ_rside': 0.017, 'champion': 0.019, 'coin0930': 0.009, 'fade20': 0.025, 'fade60': 0.027, 'orbfade': 0.009, 'pe0930': 0.009, 'rand4': 0.016}
+
+=== arena.pool() approximation vs an exact merged stream (fresh champion, current data) ===
+   idea  split   days  pool_trades  pool_day_sum  exact_trades  exact_day_sum
+ fade20  found normal          212        -319.4           212         -319.4
+ fade20  found expiry          251        -461.4           251         -461.4
+ fade20 judged normal          276           8.3           278          -14.0
+ fade20 judged expiry          385        -500.5           385         -500.5
+ fade20 window normal           58         246.1            58          246.1
+ fade20 window expiry           85         117.9            85          117.9
+ fade60  found normal          220        -438.6           220         -438.6
+ fade60  found expiry          250        -381.9           252         -421.2
+ fade60 judged normal          281         132.6           281          132.6
+ fade60 judged expiry          389        -492.3           389         -492.3
+ fade60 window normal           58         315.1            59          307.6
+ fade60 window expiry           85          95.7            85           95.7
+orbfade  found normal          247        -356.7           249         -366.2
+orbfade  found expiry          255        -262.5           255         -262.5
+orbfade judged normal          313         232.2           313          250.3
+orbfade judged expiry          385        -571.7           386         -584.5
+orbfade window normal           65         180.0            67          200.2
+orbfade window expiry           85         105.2            85          105.2
+  rand4  found normal          353        -832.4           358         -837.5
+  rand4  found expiry          310        -403.4           313         -416.3
+  rand4 judged normal          414         196.1           424          153.0
+  rand4 judged expiry          423        -658.6           429         -694.8
+  rand4 window normal           72         358.7            72          395.2
+  rand4 window expiry           87         145.1            88          144.5
+
+=== champion entries: |delta| on the real IV (the harness enforces 0.52 on the model IV) ===
+          n  below_052  min_real  med_real  iv_ratio_med
+typ                                                     
+expiry  714         14  0.470238  0.611160           NaN
+normal  443         21  0.508378  0.545242           NaN
+        count  mean   std   min   25%   50%   75%   max
+typ                                                    
+expiry  714.0  1.63  0.72  0.47  1.20  1.47  1.84  6.10
+normal  443.0  0.98  0.35  0.43  0.73  0.90  1.17  2.84

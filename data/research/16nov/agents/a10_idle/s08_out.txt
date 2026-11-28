@@ -1,0 +1,52 @@
+family books: 20
+   item regime_with: present on 100 of 100 lvl_trail_re trades
+   item er_day: present on 94 of 100 lvl_trail_re trades
+   item vwap_side_with: present on 100 of 100 lvl_trail_re trades
+   item theta_be15: present on 100 of 100 lvl_trail_re trades
+   item delta: present on 100 of 100 lvl_trail_re trades
+C0 always done 16.9
+C1 expiry days only done 17.7
+C2 normal days only done 18.7
+C3 trigger before 11:30 done 19.3
+C4 trigger 11:30-13:30 done 19.9
+C5 trigger from 13:30 done 20.5
+C6 trigger 09:45-14:30 done 21.2
+C7 account idle >= 15 min done 21.9
+C8 account idle >= 30 min done 22.6
+C9 last trade not a same-side loss done 23.3
+C10 regime_with is True done 24.0
+C11 er_day >= 0.20 done 24.5
+C12 vwap_side_with is True done 25.3
+C13 normal days or expiry before 13:30 done 26.4
+C14 theta_be15 <= 3 (pts of spot to pay 15 min of theta) done 27.1
+                                                    cond mode  books  median_diff    min   max  pos  clear_bar         med_book med_bw  med_wo_best  med_fn  med_fdays  med_fsum  med_disp  med_last5
+                                               C0 always pool      8        106.5   72.3 191.3    8          5         t28_fill    8/5         12.1      57         12     267.4     186.7       74.4
+                                     C1 expiry days only pool      8         67.5   51.6  67.5    8          0        t28_dur20    2/2        -31.1      35          4     145.6      77.5       48.4
+                                 C10 regime_with is True pool      8         -7.0  -28.4  -7.0    0          0          t28_gap    2/2        -55.4      34          4     117.2      93.1       48.4
+                                      C11 er_day >= 0.20 pool      8        -33.7  -71.9 -32.8    0          0         t28_mh15    0/3        -33.7       5          3     -21.6       0.0      -11.0
+                              C12 vwap_side_with is True pool      8        158.0  130.8 325.8    8          8          t28_gap    9/3         83.7      32         12     290.2     155.5       71.5
+                  C13 normal days or expiry before 13:30 pool      8        130.2  102.7 221.7    8          8         t28_fill    8/5         65.9      46         12     238.0     186.7       18.6
+C14 theta_be15 <= 3 (pts of spot to pay 15 min of theta) pool      8         15.4   -0.2  40.4    7          0        t28_dur20    5/2        -10.6      20          8     112.9     109.2       24.1
+                                     C2 normal days only pool      8         43.7    4.8 123.8    8          3           t28_ts    4/4         -0.9      22          8     121.8     109.2       24.1
+                                 C3 trigger before 11:30 pool      8         66.7  -40.9 127.1    7          7           t28_ts    7/5         27.0      25         12      98.7      70.2       28.6
+                                  C4 trigger 11:30-13:30 pool      8        127.4   93.7 227.9    8          8           t28_ts    6/3         66.9      16          9     120.4      49.4       -1.7
+                                   C5 trigger from 13:30 pool      8        -99.6 -109.8 -85.3    0          0        t28_dur20    2/4       -152.9      15          7      44.2      71.6       57.1
+                                  C6 trigger 09:45-14:30 pool      8         37.1    7.7 107.3    8          1          t28_tt8    8/4        -29.7      47         12     232.1     188.4       80.0
+                               C7 account idle >= 15 min pool      8        -61.8  -89.2 121.8    1          0         t28_mh15    4/6       -108.5      24         10      68.5      98.2       19.8
+                               C8 account idle >= 30 min pool      8       -101.4 -130.1 177.2    1          1           t28_ts    3/6       -113.7      17          9      59.1      98.7        6.1
+                      C9 last trade not a same-side loss pool      8          7.4 -108.1  98.3    5          0     lvl_trail_re    4/7        -41.8      50         11     176.0     172.9       21.6
+                                               C0 always  pre     20        216.2 -116.6 358.1   18         14     lvl_trail_rx    8/4        101.6      56         12     180.6       0.0      134.7
+                                     C1 expiry days only  pre     20        169.6 -231.1 215.3   18          0     lvl_trail_re    2/2         47.7      35          4     125.2       0.0      119.7
+                                 C10 regime_with is True  pre     20        102.8 -283.3 185.8   17          1 lvl_trail_rx_c10    2/2        -16.9      34          4      86.0       0.0      119.7
+                                      C11 er_day >= 0.20  pre     20        -33.7  -71.9 -22.7    0          0 lvl_trail_rx_c10    0/3        -33.7       5          3     -21.6       0.0      -11.0
+                              C12 vwap_side_with is True  pre     20        272.4  -64.0 374.3   19         18     lvl_trail_rx   10/1        156.1      32         12     205.7       0.0      136.3
+                  C13 normal days or expiry before 13:30  pre     20        227.0   36.0 366.6   20         18      t28_bidpile    9/3        142.3      45         12     151.4       0.0       63.1
+C14 theta_be15 <= 3 (pts of spot to pay 15 min of theta)  pre     20         41.1    9.4  89.0   20         18      t28_bidpile    6/2         21.7      19          8      53.1       0.0       17.0
+                                     C2 normal days only  pre     20         53.9   22.2 184.3   20         18     lvl_trail_rx    6/2         29.2      21          8      62.8       0.0       17.0
+                                 C3 trigger before 11:30  pre     20         43.5  -64.6 125.4   19          9        lvl_trail    7/5         -2.2      25         12      41.8       0.0       25.0
+                                  C4 trigger 11:30-13:30  pre     20        192.6   62.2 282.8   20         19     lvl_trail_re    7/2        121.6      16          9     120.9       0.0       54.1
+                                   C5 trigger from 13:30  pre     20        -41.2 -186.9  -2.6    0          0        t28_dur20    3/3        -94.5      15          7      13.8       0.0       40.9
+                                  C6 trigger 09:45-14:30  pre     20        182.1  -62.8 295.8   18         15          t28_gap   10/2         38.2      46         12     148.6       0.0      148.9
+                               C7 account idle >= 15 min  pre     20         16.8  -64.7 150.3   13          4     lvl_trail_re    5/5        -36.9      23         10      29.4       0.0       19.8
+                               C8 account idle >= 30 min  pre     20        -15.9  -85.3 190.4    5          1     lvl_trail_re    5/4        -72.3      17          9      18.8       0.0        6.1
+                      C9 last trade not a same-side loss  pre     20        141.8  -49.9 262.5   19         15        t28_cheap    8/3         54.7      47         11     132.9       0.0       68.8

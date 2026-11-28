@@ -1,0 +1,79 @@
+=== (a) the day's range so far at the trigger (points) ===
+  OUT OF SAMPLE c20_9x:
+    (  -inf,    100]  n  48  winners  44%  mean  -0.42  sum   -20.1  days 36
+    (   100,    125]  n  45  winners  33%  mean  +0.31  sum   +13.9  days 34
+    (   125,    150]  n  48  winners  40%  mean  +2.10  sum  +100.9  days 37
+    (   150,    175]  n  57  winners  32%  mean  -0.02  sum    -1.1  days 35
+    (   175,    200]  n  52  winners  31%  mean  -0.52  sum   -27.2  days 31
+    (   200,    250]  n  59  winners  39%  mean  -0.34  sum   -20.1  days 32
+    (   250,    300]  n  35  winners  46%  mean  +1.84  sum   +64.2  days 24
+    (   300,    inf]  n  49  winners  45%  mean  +2.99  sum  +146.3  days 23
+  discovery c20_9y normal days (photograph: w_range_now, spot):
+    (   100,    125]  n   2  winners 100%  mean +25.22  sum   +50.4  days 2
+    (   125,    150]  n   4  winners  50%  mean +18.05  sum   +72.2  days 4
+    (   150,    175]  n   2  winners   0%  mean -10.13  sum   -20.3  days 1
+    (   175,    200]  n   2  winners  50%  mean +34.07  sum   +68.1  days 2
+    (   200,    250]  n  12  winners  25%  mean  -3.87  sum   -46.4  days 3
+    (   250,    300]  n   3  winners  33%  mean  -0.97  sum    -2.9  days 2
+    (   300,    inf]  n   7  winners  71%  mean +19.19  sum  +134.4  days 3
+  range_now < 100: OOS n  46 on  35d win 0.41 mean -1.15 (kept +0.89) sum   -52.9 p 0.133 halves -0.28 vs +1.04, -2.09 vs +0.71 | discovery 0 (0W) sum +0.0 on 0d
+  range_now < 110: OOS n  66 on  49d win 0.42 mean +0.61 (kept +0.66) sum   +40.3 p 0.477 halves +1.42 vs +0.80, -0.15 vs +0.48 | discovery 0 (0W) sum +0.0 on 0d
+  range_now < 125: OOS n  93 on  63d win 0.39 mean -0.07 (kept +0.88) sum    -6.3 p 0.299 halves +0.06 vs +1.12, -0.20 vs +0.56 | discovery 2 (2W) sum +50.4 on 2d
+  range_now < 140: OOS n 123 on  79d win 0.39 mean +1.02 (kept +0.48) sum  +126.0 p 0.623 halves +1.45 vs +0.67, +0.59 vs +0.23 | discovery 5 (3W) sum +114.3 on 5d
+  range_now < 150: OOS n 139 on  89d win 0.39 mean +0.65 (kept +0.65) sum   +90.6 p 0.489 halves +1.43 vs +0.64, -0.12 vs +0.67 | discovery 6 (4W) sum +122.7 on 6d
+  range_now < 175: OOS n 198 on 106d win 0.37 mean +0.47 (kept +0.84) sum   +93.5 p 0.401 halves +0.35 vs +1.43, +0.61 vs +0.09 | discovery 8 (4W) sum +102.4 on 6d
+  OUT OF SAMPLE: range_now / sqrt(mins_open):
+    (  -inf,      9]  n  37  winners  38%  mean  -1.87  sum   -69.3  days 29
+    (     9,     11]  n  49  winners  39%  mean  +1.94  sum   +95.1  days 38
+    (    11,     13]  n  53  winners  40%  mean  -1.06  sum   -56.0  days 42
+    (    13,     15]  n  57  winners  33%  mean  -0.02  sum    -1.1  days 46
+    (    15,     18]  n  84  winners  37%  mean  +1.28  sum  +107.2  days 53
+    (    18,     22]  n  63  winners  40%  mean  +0.52  sum   +32.9  days 43
+    (    22,    inf]  n  50  winners  42%  mean  +2.96  sum  +147.8  days 25
+  discovery: range_now / sqrt(mins_open):
+    (     9,     11]  n   2  winners  50%  mean  -2.22  sum    -4.4  days 2
+    (    11,     13]  n   1  winners   0%  mean  -7.69  sum    -7.7  days 1
+    (    13,     15]  n   4  winners  25%  mean  -1.22  sum    -4.9  days 3
+    (    15,     18]  n   4  winners  25%  mean +14.10  sum   +56.4  days 4
+    (    18,     22]  n   9  winners  56%  mean +13.85  sum  +124.7  days 5
+    (    22,    inf]  n  12  winners  50%  mean  +7.62  sum   +91.5  days 6
+  discovery w_range_vs_norm available on 28 of 32
+  discovery c20_9y normal days: w_range_vs_norm:
+    (   0.6,    0.8]  n   4  winners  25%  mean  -6.09  sum   -24.4  days 3
+    (   0.8,    1.0]  n  10  winners  50%  mean +13.50  sum  +135.0  days 6
+    (   1.0,    1.3]  n   8  winners  25%  mean  -4.53  sum   -36.3  days 3
+    (   1.3,    inf]  n   6  winners  83%  mean +19.34  sum  +116.0  days 3
+
+=== (b) the day's net move as a share of its range, signed by the trade (day_move_share) ===
+  OUT OF SAMPLE c20_9x:
+    (  -inf,   -0.6]  n  36  winners  31%  mean  -2.14  sum   -77.2  days 24
+    (  -0.6,   -0.4]  n  32  winners  34%  mean  +0.40  sum   +12.9  days 27
+    (  -0.4,   -0.2]  n  45  winners  42%  mean  +3.54  sum  +159.5  days 39
+    (  -0.2,      0]  n  45  winners  40%  mean  +1.34  sum   +60.1  days 41
+    (     0,    0.2]  n  47  winners  34%  mean  +0.54  sum   +25.5  days 39
+    (   0.2,    0.4]  n  57  winners  37%  mean  -0.87  sum   -49.4  days 39
+    (   0.4,    0.6]  n  51  winners  31%  mean  -1.08  sum   -55.0  days 44
+    (   0.6,    inf]  n  80  winners  48%  mean  +2.25  sum  +180.2  days 56
+  discovery c20_9y normal days:
+    (  -inf,   -0.6]  n   2  winners   0%  mean -12.01  sum   -24.0  days 1
+    (  -0.6,   -0.4]  n   5  winners  60%  mean  +5.60  sum   +28.0  days 5
+    (  -0.4,   -0.2]  n   4  winners  75%  mean +26.45  sum  +105.8  days 3
+    (  -0.2,      0]  n   2  winners 100%  mean  +4.65  sum    +9.3  days 2
+    (     0,    0.2]  n   1  winners   0%  mean -12.57  sum   -12.6  days 1
+    (   0.2,    0.4]  n   5  winners  40%  mean +22.30  sum  +111.5  days 4
+    (   0.4,    0.6]  n   6  winners  33%  mean  -1.30  sum    -7.8  days 6
+    (   0.6,    inf]  n   7  winners  29%  mean  +6.48  sum   +45.4  days 6
+  discovery c20_9y expiry days:
+    (  -inf,   -0.6]  n   7  winners  43%  mean  -0.78  sum    -5.5  days 1
+    (  -0.6,   -0.4]  n   6  winners  67%  mean +13.69  sum   +82.1  days 3
+    (  -0.4,   -0.2]  n   3  winners  33%  mean  +3.66  sum   +11.0  days 2
+    (  -0.2,      0]  n   4  winners  75%  mean +29.51  sum  +118.0  days 2
+    (     0,    0.2]  n   3  winners  67%  mean  +7.06  sum   +21.2  days 2
+    (   0.2,    0.4]  n   9  winners  67%  mean  +2.71  sum   +24.4  days 4
+    (   0.4,    0.6]  n  10  winners  70%  mean +10.71  sum  +107.1  days 4
+    (   0.6,    inf]  n  14  winners  50%  mean  +4.53  sum   +63.4  days 3
+  day_move_share < -0.3: OOS n  94 on  66d win 0.37 mean +1.06 (kept +0.52) sum   +99.9 p 0.630 halves +1.42 vs +0.73, +0.64 vs +0.27 | discovery 10 (6W) sum +119.8
+  day_move_share < -0.4: OOS n  68 on  46d win 0.32 mean -0.94 (kept +0.99) sum   -64.2 p 0.165 halves -1.51 vs +1.39, -0.27 vs +0.49 | discovery 7 (3W) sum +4.0
+  day_move_share < -0.5: OOS n  54 on  38d win 0.31 mean -1.30 (kept +0.96) sum   -70.2 p 0.146 halves -1.37 vs +1.24, -1.22 vs +0.62 | discovery 2 (0W) sum -24.0
+  day_move_share < -0.6: OOS n  36 on  24d win 0.31 mean -2.14 (kept +0.94) sum   -77.2 p 0.072 halves -3.28 vs +1.34, -0.55 vs +0.44 | discovery 2 (0W) sum -24.0
+  day_move_share < -0.7: OOS n  19 on  15d win 0.42 mean +0.63 (kept +0.65) sum   +12.0 p 0.479 halves -0.65 vs +0.98, +2.39 vs +0.26 | discovery 1 (0W) sum -11.8

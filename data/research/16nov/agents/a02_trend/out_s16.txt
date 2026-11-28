@@ -1,0 +1,39 @@
+expiry sessions before the window: 48 (2025-11-18 to 2026-10-13); breakout signals taken one at a time: 601 (12.5 a day); futures points captured: mean +2.07, median -2.06, winners 45%, sum +1243; days up 28/48
+(for scale: on the 4 recorded expiry sessions c20_9y took 56 trades, 59 % winners)
+
+veto asked of the proxy (points; 'p' = day-clustered bootstrap that the blocked are not worse than the kept):
+  X1 pos_dir > 0.96 (breakout at the day's extreme)       n 163 on 46d  winners 0.45 (kept 0.44)  mean  +1.47 (kept  +2.29)  sum  +240.0  p 0.372 | halves +0.00 vs +3.49, +3.24 vs +0.05
+     pos_dir > 0.9                                        n 215 on 47d  winners 0.46 (kept 0.44)  mean  +1.71 (kept  +2.27)  sum  +367.8  p 0.406 | halves +0.54 vs +3.64, +3.14 vs -0.44
+  X4 give < 0.05 (nothing given back)                     n 166 on 45d  winners 0.46 (kept 0.44)  mean  +1.63 (kept  +2.24)  sum  +270.8  p 0.390 | halves +0.36 vs +3.41, +3.21 vs +0.06
+  X3 regime_ext_pct > 94 (VWAP stretch at its day's top)  n 190 on 47d  winners 0.44 (kept 0.45)  mean  +1.63 (kept  +2.27)  sum  +310.1  p 0.398 | halves +1.78 vs +3.00, +1.46 vs +0.86
+     vwap_z > 2.3                                         n 181 on 46d  winners 0.46 (kept 0.44)  mean  +2.17 (kept  +2.03)  sum  +392.0  p 0.533 | halves +1.59 vs +3.06, +2.90 vs +0.10
+  X5 er_day > 0.09 (trending day)                         n 234 on 42d  winners 0.49 (kept 0.42)  mean  +2.77 (kept  +1.62)  sum  +649.2  p 0.726 | halves +5.42 vs +1.21, -0.48 vs +2.44
+     er_day > 0.15                                        n 101 on 31d  winners 0.48 (kept 0.44)  mean  +1.36 (kept  +2.21)  sum  +137.8  p 0.361 | halves +6.71 vs +1.95, -5.29 vs +2.67
+  X6 with_share30 < 0.47                                  n 157 on 43d  winners 0.44 (kept 0.45)  mean  +1.54 (kept  +2.26)  sum  +241.1  p 0.345 | halves +4.08 vs +2.13, -3.19 vs +2.46
+     vwap_cross_n low third                               n 197 on 38d  winners 0.50 (kept 0.42)  mean  +4.73 (kept  +0.77)  sum  +931.4  p 0.995 | halves +5.95 vs +0.95, +2.45 vs +0.49
+     imp_depth < 0.53                                     n 450 on 48d  winners 0.44 (kept 0.46)  mean  +2.16 (kept  +1.78)  sum  +974.0  p 0.544 | halves +2.61 vs +2.86, +1.39 vs +0.33
+     ma20_slope < 0 (20-min average sloping against)      n 208 on 41d  winners 0.46 (kept 0.44)  mean  +2.93 (kept  +1.61)  sum  +609.6  p 0.708 | halves +3.91 vs +1.91, +0.88 vs +1.18
+     vwap_ext < -26 (far on the wrong side of VWAP)       n 105 on 29d  winners 0.43 (kept 0.45)  mean  +2.72 (kept  +1.93)  sum  +285.4  p 0.625 | halves +3.43 vs +2.45, +0.32 vs +1.18
+     vwap_side_with == False                              n 167 on 39d  winners 0.44 (kept 0.45)  mean  +2.92 (kept  +1.74)  sum  +487.7  p 0.696 | halves +4.66 vs +1.72, -1.52 vs +1.77
+     day_move_share < 0 (against the day's move)          n 210 on 46d  winners 0.45 (kept 0.45)  mean  +3.53 (kept  +1.29)  sum  +740.5  p 0.792 | halves +7.47 vs -0.08, -3.73 vs +3.42
+     dir60 == -1                                          n 144 on 36d  winners 0.42 (kept 0.45)  mean  +1.68 (kept  +2.19)  sum  +242.6  p 0.390 | halves +3.17 vs +2.49, -1.38 vs +1.73
+     reversals60 > 30                                     n 212 on 44d  winners 0.46 (kept 0.44)  mean  +1.81 (kept  +2.21)  sum  +384.2  p 0.429 | halves +1.94 vs +2.99, +1.66 vs +0.66
+     er60 < 0.05                                          n  98 on 33d  winners 0.46 (kept 0.44)  mean  +1.26 (kept  +2.23)  sum  +123.1  p 0.344 | halves +4.40 vs +2.29, -5.22 vs +2.12
+     mins_open < 60                                       n 154 on 47d  winners 0.48 (kept 0.43)  mean  +3.99 (kept  +1.41)  sum  +613.7  p 0.904 | halves +5.16 vs +1.78, +1.93 vs +0.81
+     mins_open > 255 (after 13:30)                        n 137 on 42d  winners 0.44 (kept 0.45)  mean  +1.38 (kept  +2.27)  sum  +189.2  p 0.346 | halves -0.57 vs +3.67, +4.99 vs +0.04
+
+pos_dir bins (points):
+   (0.00, 0.20]  n  30  winners  53%  mean  +8.99
+   (0.20, 0.40]  n 117  winners  44%  mean  +2.05
+   (0.40, 0.60]  n  72  winners  39%  mean  +2.29
+   (0.60, 0.80]  n 106  winners  45%  mean  +2.32
+   (0.80, 0.90]  n  61  winners  43%  mean  -0.74
+   (0.90, 0.96]  n  52  winners  48%  mean  +2.46
+   (0.96, 1.01]  n 163  winners  45%  mean  +1.47
+er_day bins (points):
+   (0.00, 0.03]  n 134  winners  42%  mean  +1.77
+   (0.03, 0.06]  n 103  winners  42%  mean  +0.25
+   (0.06, 0.09]  n  76  winners  41%  mean  +0.40
+   (0.09, 0.15]  n 133  winners  50%  mean  +3.85
+   (0.15, 0.25]  n  61  winners  44%  mean  -0.44
+   (0.25, 1.00]  n  40  winners  52%  mean  +4.11

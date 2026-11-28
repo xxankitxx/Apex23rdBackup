@@ -1,0 +1,5 @@
+{"xf_mr06": {"gen": "D:/ApexOptions/data/research/14nov/agents/r2_fade_exits/gen_xf_mr06.py", "normal": [["xf", "R45mr06"]], "expiry": null},
+ "fadebook_mr06": {"gen": "D:/ApexOptions/data/research/14nov/agents/r2_fade_exits/gen_fadebook_mr06.py",
+                   "normal": [["xf", "R45mr06"], ["ol", "R45mr06"], ["hm", "R45mr06"], ["th", "R45mr06"]], "expiry": [["hm", "EC3"]]},
+ "fadebook_perstream": {"gen": "D:/ApexOptions/data/research/14nov/agents/r2_fade_exits/gen_fadebook_perstream.py",
+                   "normal": [["xf", "R45mr06"], ["ol", "R45mf12h"], ["hm", "CH"], ["th", "R45mr18"]], "expiry": [["hm", "EC3"]]}}

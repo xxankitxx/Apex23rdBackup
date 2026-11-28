@@ -1,0 +1,76 @@
+a. the 60 most-used items: missing share of the pool books' trades by day; last minute of the session at which the item is ever missing (all books);
+   share of variance between days; live-vs-replay rank correlation and 'same side of the median' on matched trades (s04)
+             item  agents  miss  19o  21o  26o  27o  29o  03n  04n  06n  09n  11n  12n  13n  16n  missing_until_min  between  rank_corr  same_side  equal
+        mins_open      14  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.015      1.000      1.000  0.678
+              dte      13  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    1.000      1.000      1.000  1.000
+           er_day      10  0.05   11    0    0    8    0    9    0    0    5    0    0    0    0               15.0    0.262      0.988      0.972  0.020
+            delta      10  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.011      1.000      0.997  0.736
+        iv_vs_med       9  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.239      0.993      0.983  0.391
+      regime_with       9  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0              335.0    0.076        NaN        NaN  0.960
+       expiry_day      10  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    1.000        NaN        NaN  1.000
+day_before_expiry       8  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    1.000        NaN        NaN  1.000
+              vix       8  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.945      1.000      0.996  0.988
+   range_vs_strad       8  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.860      0.998      0.998  0.153
+            dir60       8  0.32   56   21   50   45   28   26    0    0   19    0   25   47  100              321.0    0.001      0.992      1.000  0.994
+             er60       8  0.32   56   21   50   45   28   26    0    0   19    0   25   47  100              321.0    0.167      0.998      0.988  0.009
+           regime       7  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN      NaN        NaN        NaN  0.747
+      strad_state       7  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN      NaN        NaN        NaN  0.954
+          premium       7  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.851      1.000      0.998  0.635
+        theta_pct       7  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.535      1.000      0.998  0.662
+              rv5       7  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.239      0.936      0.884  0.007
+            mv300       7  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.090      0.998      0.986  0.035
+     pos_in_range       7  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.531      0.999      0.985  0.016
+     phase_bucket       7  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN      NaN        NaN        NaN  1.000
+         rv_ratio       6  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.007      0.794      0.806  0.004
+   vwap_side_with       6  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.006        NaN        NaN  0.998
+        hmm_state       6  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.122      0.616      0.775  0.668
+    prem_chg5_pct       6  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.133      0.999      0.997  0.566
+             er30       6  0.18   31    0   23   23   28   17    0    0    9    0    0   47  100              290.0    0.026      0.996      0.974  0.006
+             mv60       6  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.053      0.987      0.970  0.041
+strad_vs_open_pct       6  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.714      0.999      0.995  0.322
+          gearing       5  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.762      1.000      0.998  0.638
+          speed15       5  0.07   16    0    0    8    0    9    0    0    5    0    0   21    0              274.0    0.202      0.989      0.951  0.003
+         vwap_ext       5  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.014      0.999      0.999  0.260
+       spread_pct       5  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.068      0.773      0.870  0.756
+          e_iv_rv       5  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.630      0.926      0.912  0.039
+       theta_be15       5  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.762      0.997      0.992  0.821
+          n_today       5  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.041      0.996      0.989  0.576
+           chop30       5  0.18   31    0   23   23   28   17    0    0    9    0    0   47  100              290.0    0.003      0.996      0.974  0.020
+    extrinsic_pct       5  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.809      0.999      0.994  0.569
+          ep_type       5  0.10   17   17    0    0    0   17   21    0    4    0    0   47    0              356.0      NaN        NaN        NaN  0.978
+ fut_buildup_with       4  0.01    5    0    0    0    0    0    0    0    0    0    0    0    0              352.0    0.082        NaN        NaN  0.993
+          ep_with       4  0.10   17   17    0    0    0   17   21    0    4    0    0   47    0              356.0    0.036        NaN        NaN  0.981
+          dist_hi       4  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.511      0.999      0.995  0.057
+          dist_lo       4  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.657      0.998      0.981  0.008
+           streak       4  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.004      0.842      0.919  0.775
+        wall_room       4  0.24   51    0   23   24    0   24   21   38   19    0    0    0  100              345.0    0.166      0.990      0.995  0.144
+            gamma       4  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.787      0.998      0.995  0.865
+        range_now       5  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.485      0.968      1.000  0.000
+      opt_iv_chg5       3  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.023      0.903      0.905  0.352
+       agree_same       3  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.087      0.979      0.989  0.950
+      breadth_dir       3  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.078      0.987      0.974  0.763
+      atm_iv_chg5       3  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.045      0.987      0.974  0.599
+      gamma_theta       3  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.972      0.998      1.000  0.675
+        imp_depth       3  0.01    0    0    0    0    0    0    0    0    0    0    0   21    0              223.0    0.032      0.957      0.981  0.012
+         ma_stack       3  0.30   56   21   50   45   28   17    0    0   19    0   25   47  100              321.0    0.060      0.993      0.996  0.981
+      fires5_same       3  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.077      0.580      0.747  0.253
+   gex_wall_ahead       3  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.390      0.996      0.996  0.608
+        held_same       3  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.026      0.910      0.924  0.494
+             bn60       3  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.041      0.971      0.961  0.668
+             mv30       3  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.018      0.982      0.967  0.035
+          pos_dir       4  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.013      0.999      0.991  0.016
+    range_vs_norm       4  0.22  100  100    0    0    0    0    0    0    0    0    0    0    0              328.0    0.694      0.994      0.965  0.043
+        rv15_spot       4  0.00    0    0    0    0    0    0    0    0    0    0    0    0    0                NaN    0.167      0.957      0.897  0.012
+
+b. the photograph's premium against the price at the trigger and at the fill (all books):
+   premium == trigger_ltp on 1.0000 of 16557 trades;  premium == entry on 0.0342; fill after trigger: median 0.50 s, 99th pct 1.50 s, max 3.10 s
+   mins_open against the trigger clock: largest gap 0.020 min; against the fill clock: 0.065 min
+   fill-time columns do move with the outcome (c20_9y, 88 trades): corr(entry - trigger_ltp, ret_pct) +0.028; corr(fill_delay_s, ret_pct) +0.011
+   all books: corr(fill slip %, ret_pct) +0.002; winners' share when the fill is above the trigger price 0.485 (n 7675), at it 0.436 (n 566), below it 0.476 (n 8316)
+
+d. columns of lab.trades() that are not photograph items:
+   known at the TRIGGER : day, expiry_day, book, family, key, strike, rr, expiry, trigger_t, why, ep_type, trigger_ltp, dte_in, and every w_* item
+   known only at the FILL (up to 3 s later; up to 10 s with the late-look rule): entry, t_in, time_in, sod_in, delta_in, iv_in, entry_bid, entry_ask, fill_delay_s, fill_slip, fut_in, spot_in, late_entry, lots, qty
+   the FUTURE: exit, t_out, time_out, ret_pct, ret_pct_mid, pnl_rs, pnl_pts, win, reason, hold_s, peak_pts, worst_pts, exit_bid, exit_ask, fut_out, stale_exit
+   delta_in against the photograph's delta: equal on 0.600; |difference| > 0.02 on 0.011; photograph |delta| >= 0.52 but fill |delta| < 0.52 (or the reverse) on 0.001 of 16557 trades
+   books whose name ends in #cf (counterfactuals): 0

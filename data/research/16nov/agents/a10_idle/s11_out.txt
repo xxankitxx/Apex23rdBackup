@@ -1,0 +1,17 @@
+lvl_trail_re: 96 trades, 0 without a cache quote at entry or exit. recorded entry minus cache mid: median -0.17 %, median abs 0.33 %, 90th pct abs 1.97 %; inside bid-ask (+-0.5) 55/96. exit: median -0.11 %, median abs 0.24 %, 90th 1.94 %; inside 68/96
+t28_fill: 157 trades, 0 without a cache quote at entry or exit. recorded entry minus cache mid: median -0.15 %, median abs 0.31 %, 90th pct abs 1.57 %; inside bid-ask (+-0.5) 90/157. exit: median -0.09 %, median abs 0.21 %, 90th 1.59 %; inside 110/157
+c20_9y: 87 trades, 0 without a cache quote at entry or exit. recorded entry minus cache mid: median +0.09 %, median abs 0.14 %, 90th pct abs 0.91 %; inside bid-ask (+-0.5) 71/87. exit: median -0.04 %, median abs 0.19 %, 90th 0.99 %; inside 63/87
+
+every cut of filler lvl_trail_re under the preempt rule (own = what the book's own exit made later):
+  2026-10-19 11:31 PE 23100 entry 88.8 cut at 11:34 bid 110.2 = +24.2 % (own exit +20.4 %)  -> c20 c20_9y PE 23050 +16.1 %
+  2026-10-19 12:08 PE 23050 entry 110.6 cut at 12:16 bid 152.1 = +37.5 % (own exit +28.3 %)  -> c20 c20_9y PE 22950 -15.6 %
+  2026-10-21 10:35 PE 23050 entry 190.2 cut at 10:39 bid 199.7 = +5.0 % (own exit +33.2 %)  -> c20 c20_9s CE 22950 -3.8 %
+  2026-10-27 09:28 CE 22600 entry 162.0 cut at 09:28 bid 163.1 = +0.6 % (own exit +6.9 %)  -> c20 c20_9y CE 22650 +2.6 %
+  2026-10-27 10:33 CE 22650 entry 118.7 cut at 10:34 bid 128.1 = +7.9 % (own exit +16.4 %)  -> c20 c20_9y CE 22700 +13.3 %
+  2026-10-29 10:58 CE 22800 entry 178.8 cut at 11:15 bid 178.8 = +0.0 % (own exit +6.7 %)  -> c20 c20_9y PE 22900 -11.8 %
+  2026-10-29 12:59 PE 22900 entry 173.2 cut at 12:59 bid 175.7 = +1.4 % (own exit -10.1 %)  -> c20 c20_9y PE 22900 -12.2 %
+  2026-11-04 10:50 PE 23900 entry 202.1 cut at 10:54 bid 216.6 = +7.2 % (own exit +24.4 %)  -> c20 c20_9y CE 23800 -11.1 %
+  2026-11-06 14:08 CE 24750 entry 185.4 cut at 14:09 bid 190.4 = +2.7 % (own exit +22.5 %)  -> c20 c20_9y CE 24750 +71.6 %
+  2026-11-09 11:31 CE 24850 entry 121.2 cut at 11:33 bid 148.2 = +22.4 % (own exit +38.7 %)  -> c20 c20_9y CE 24900 +61.1 %
+  cut trades: sold for +108.9 % in all; their own exits made +187.5 %
+no_price cases: {}

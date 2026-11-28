@@ -1,0 +1,94 @@
+
+2026-11-09 lvl_trail_re: live 5 trades, replay 21 trades
+   (9 Nov: only the counts; the live engine froze at noon)
+
+2026-11-09 c20_9y: live 12 trades, replay 20 trades
+   (9 Nov: only the counts; the live engine froze at noon)
+
+2026-11-09 st15_c20_9y: live 0 trades, replay 20 trades
+   replay trig  in 09:26:56 out 09:29:49 24850|CE   entry  176.80 exit  154.65 ret  -12.5  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL EXP brk v=+34
+   replay trig  in 09:35:30 out 09:42:21 25000|PE   entry  142.00 exit  151.90 ret   +7.0  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL EXP brk v=-22
+   replay trig  in 09:45:30 out 09:47:08 24850|CE   entry  152.65 exit  139.05 ret   -8.9  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL EXP brk v=+47
+   replay trig  in 09:55:08 out 09:59:20 25000|PE   entry  137.40 exit  130.20 ret   -5.2  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL EXP brk v=-25
+   replay trig  in 10:20:17 out 10:24:33 24850|CE   entry  139.25 exit  130.65 ret   -6.2  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL EXP brk v=+20
+   replay trig  in 10:27:17 out 10:30:15 24950|PE   entry  102.45 exit   87.50 ret  -14.6  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL EXP brk v=-32
+   replay trig  in 10:38:11 out 10:45:46 24950|PE   entry  115.85 exit  130.25 ret  +12.4  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL EXP brk v=-24
+   replay trig  in 10:56:20 out 10:58:04 24850|CE   entry  107.55 exit   92.10 ret  -14.4  COUNCIL SL             vwap_side_with False  why COUNCIL EXP brk v=+20
+   replay trig  in 11:13:11 out 11:16:49 24800|CE   entry  115.95 exit  132.40 ret  +14.2  COUNCIL FWD_TRAIL      vwap_side_with False  why COUNCIL EXP brk v=+24
+   replay trig  in 11:33:14 out 11:38:25 24900|CE   entry  112.05 exit  180.50 ret  +61.1  COUNCIL PREM_TRAIL     vwap_side_with True  why COUNCIL EXP brk v=+20
+   replay trig  in 11:44:20 out 11:44:54 25050|PE   entry  113.30 exit   97.10 ret  -14.3  COUNCIL SL             vwap_side_with False  why COUNCIL EXP brk v=-45
+   replay trig  in 11:51:29 out 11:53:40 25050|PE   entry  118.50 exit  102.55 ret  -13.5  COUNCIL FWD_TRAIL      vwap_side_with False  why COUNCIL EXP brk v=-27
+   replay trig  in 11:56:07 out 12:04:58 25050|PE   entry  125.40 exit  150.10 ret  +19.7  COUNCIL FWD_TRAIL      vwap_side_with False  why COUNCIL EXP brk v=-24
+   replay trig  in 12:16:33 out 12:31:33 25000|PE   entry  121.60 exit  145.45 ret  +19.6  COUNCIL TIME           vwap_side_with True  why COUNCIL EXP brk v=-27
+   replay trig  in 12:39:44 out 12:54:44 24850|CE   entry   98.05 exit  105.55 ret   +7.6  COUNCIL TIME           vwap_side_with False  why COUNCIL EXP brk v=+21
+   replay trig  in 13:02:07 out 13:03:26 24900|CE   entry   92.60 exit   93.15 ret   +0.6  COUNCIL BE_LOCK        vwap_side_with True  why COUNCIL EXP brk v=+21
+   replay trig  in 13:11:29 out 13:19:04 25000|PE   entry  103.95 exit  147.00 ret  +41.4  COUNCIL GIVEBACK       vwap_side_with True  why COUNCIL EXP brk v=-22
+   replay trig  in 13:31:53 out 13:37:35 24850|CE   entry   77.20 exit   76.55 ret   -0.8  COUNCIL BE_LOCK        vwap_side_with False  why COUNCIL EXP brk v=+20
+   replay trig  in 13:46:30 out 13:57:06 24900|CE   entry   63.85 exit   65.75 ret   +3.0  COUNCIL FWD_TRAIL      vwap_side_with False  why COUNCIL EXP brk v=+21
+   replay trig  in 14:02:29 out 14:03:34 25000|PE   entry   88.15 exit   75.55 ret  -14.3  COUNCIL SL             vwap_side_with False  why COUNCIL EXP brk v=-20
+
+2026-11-11 lvl_trail_re: live 5 trades, replay 5 trades
+   live   trig 09:25:32 in 09:25:33 out 09:37:39 25300|CE   entry  270.15 exit  302.40 ret  +11.9  BOOK at 25400 25400.0  vwap_side_with False  why CE: 128-pt impulse 25267.9 -> 25396.2 pu
+   live   trig 10:00:09 in 10:00:10 out 11:18:28 25350|CE   entry  248.10 exit  260.55 ret   +5.0  BOOK at 25400 25400.0  vwap_side_with False  why CE: 132-pt impulse 25290.2 -> 25422.2 pu
+   live   trig 13:20:00 in 13:20:01 out 13:25:02 25400|PE   entry  275.60 exit  288.75 ret   +4.8  BOOK at OR LOW 25267.9 vwap_side_with True  why PE: 60-pt impulse 25326.0 -> 25265.8 pul
+   live   trig 14:02:11 in 14:02:12 out 14:23:11 25350|PE   entry  279.60 exit  292.00 ret   +4.4  BOOK at 25200 25200.0  vwap_side_with True  why PE: 133-pt impulse 25295.7 -> 25163.1 pu
+   live   trig 14:23:11 in 14:23:12 out 14:57:08 25200|CE   entry  257.50 exit  233.20 ret   -9.4  STOP (impulse origin 2 vwap_side_with False  why CE: 98-pt impulse 25163.1 -> 25260.8 pul
+   replay trig  in 09:25:20 out 09:37:39 25300|CE   entry  270.00 exit  302.40 ret  +12.0  BOOK at 25400 25400.0  vwap_side_with False  why CE: 122-pt impulse 25273.9 -> 25396.2 pu
+   replay trig  in 09:58:42 out 11:18:29 25300|CE   entry  271.05 exit  287.70 ret   +6.1  BOOK at 25400 25400.0  vwap_side_with False  why CE: 148-pt impulse 25273.9 -> 25422.0 pu
+   replay trig  in 12:56:45 out 13:00:21 25400|PE   entry  263.50 exit  275.25 ret   +4.5  BOOK at 25300 25300.0  vwap_side_with True  why PE: 89-pt impulse 25358.2 -> 25269.7 pul
+   replay trig  in 14:02:11 out 14:23:12 25350|PE   entry  278.90 exit  291.00 ret   +4.3  BOOK at 25200 25200.0  vwap_side_with True  why PE: 133-pt impulse 25296.4 -> 25163.0 pu
+   replay trig  in 14:23:13 out 14:57:08 25200|CE   entry  256.30 exit  233.20 ret   -9.0  STOP (impulse origin 2 vwap_side_with False  why CE: 98-pt impulse 25163.0 -> 25261.5 pul
+
+2026-11-11 c20_9y: live 3 trades, replay 3 trades
+   live   trig 12:18:44 in 12:18:45 out 12:49:52 25450|PE   entry  274.00 exit  296.90 ret   +8.4  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=-45
+   live   trig 14:00:35 in 14:00:36 out 14:04:56 25300|PE   entry  265.85 exit  241.00 ret   -9.3  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=+27
+   live   trig 14:17:25 in 14:17:26 out 14:45:24 25200|CE   entry  263.25 exit  254.25 ret   -3.4  COUNCIL FWD_TRAIL      vwap_side_with False  why COUNCIL NORM pb v=+46
+   replay trig  in 12:18:45 out 12:49:52 25450|PE   entry  274.00 exit  296.90 ret   +8.4  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=-44
+   replay trig  in 14:00:35 out 14:04:56 25300|PE   entry  264.90 exit  241.00 ret   -9.0  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=+26
+   replay trig  in 14:17:26 out 14:45:24 25200|CE   entry  263.25 exit  254.25 ret   -3.4  COUNCIL FWD_TRAIL      vwap_side_with False  why COUNCIL NORM pb v=+46
+
+2026-11-11 st15_c20_9y: live 0 trades, replay 3 trades
+   replay trig  in 12:18:45 out 12:49:52 25450|PE   entry  274.00 exit  296.90 ret   +8.4  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=-44
+   replay trig  in 14:00:35 out 14:04:56 25300|PE   entry  264.90 exit  241.00 ret   -9.0  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=+26
+   replay trig  in 14:17:26 out 14:32:27 25200|CE   entry  263.25 exit  267.20 ret   +1.5  COUNCIL STALL          vwap_side_with False  why COUNCIL NORM pb v=+46
+
+2026-11-12 lvl_trail_re: live 1 trades, replay 1 trades
+   live   trig 10:10:19 in 10:10:21 out 11:05:01 25300|CE   entry  235.35 exit  213.05 ret   -9.5  STOP (premium -10.2 %, vwap_side_with True  why CE: 76-pt impulse 25303.5 -> 25379.2 pul
+   replay trig  in 10:10:16 out 11:05:58 25300|CE   entry  234.50 exit  210.00 ret  -10.4  STOP (premium -10.4 %, vwap_side_with True  why CE: 76-pt impulse 25303.4 -> 25379.9 pul
+
+2026-11-12 c20_9y: live 3 trades, replay 4 trades
+   live   trig 11:49:20 in 11:49:21 out 12:22:26 25350|PE   entry  224.15 exit  247.35 ret  +10.3  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=+10
+   live   trig 12:53:25 in 12:53:26 out 13:16:36 25200|CE   entry  211.55 exit  205.35 ret   -2.9  COUNCIL FWD_TRAIL      vwap_side_with False  why COUNCIL NORM pb v=+18
+   live   trig 13:45:23 in 13:45:24 out 13:58:19 25200|CE   entry  213.10 exit  206.85 ret   -2.9  COUNCIL FWD_TRAIL      vwap_side_with False  why COUNCIL NORM pb v=+26
+   replay trig  in 10:08:22 out 10:11:10 25350|CE   entry  223.60 exit  204.15 ret   -8.7  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=+36
+   replay trig  in 11:49:21 out 12:22:26 25350|PE   entry  224.15 exit  247.35 ret  +10.3  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=+10
+   replay trig  in 12:53:26 out 13:16:36 25200|CE   entry  211.55 exit  205.35 ret   -2.9  COUNCIL FWD_TRAIL      vwap_side_with False  why COUNCIL NORM pb v=+18
+   replay trig  in 13:45:24 out 13:58:20 25200|CE   entry  213.10 exit  206.70 ret   -3.0  COUNCIL FWD_TRAIL      vwap_side_with False  why COUNCIL NORM pb v=+27
+
+2026-11-12 st15_c20_9y: live 0 trades, replay 4 trades
+   replay trig  in 10:08:22 out 10:11:10 25350|CE   entry  223.60 exit  204.15 ret   -8.7  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=+36
+   replay trig  in 11:49:21 out 12:04:22 25350|PE   entry  224.15 exit  232.40 ret   +3.7  COUNCIL STALL          vwap_side_with True  why COUNCIL NORM pb v=+10
+   replay trig  in 12:53:26 out 13:08:27 25200|CE   entry  211.55 exit  218.10 ret   +3.1  COUNCIL STALL          vwap_side_with False  why COUNCIL NORM pb v=+18
+   replay trig  in 13:45:24 out 13:58:20 25200|CE   entry  213.10 exit  206.70 ret   -3.0  COUNCIL FWD_TRAIL      vwap_side_with False  why COUNCIL NORM pb v=+27
+
+2026-11-13 lvl_trail_re: live 2 trades, replay 3 trades
+   live   trig 09:30:40 in 09:30:42 out 09:36:02 25200|PE   entry  205.55 exit  185.80 ret   -9.6  STOP (premium -10.1 %, vwap_side_with False  why PE: 117-pt impulse 25194.3 -> 25077.6 pu
+   live   trig 10:19:24 in 10:19:25 out 10:35:45 25150|CE   entry  182.70 exit  203.60 ret  +11.4  BOOK at DAY HIGH 25228 vwap_side_with True  why CE: 84-pt impulse 25144.8 -> 25228.8 pul
+   replay trig  in 09:33:27 out 09:36:37 25200|PE   entry  198.05 exit  176.40 ret  -10.9  STOP (premium -10.9 %, vwap_side_with False  why PE: 119-pt impulse 25197.8 -> 25078.8 pu
+   replay trig  in 10:19:32 out 10:35:44 25150|CE   entry  183.25 exit  204.50 ret  +11.6  BOOK at DAY HIGH 25228 vwap_side_with True  why CE: 82-pt impulse 25147.0 -> 25228.8 pul
+   replay trig  in 10:57:21 out 11:05:28 25200|CE   entry  172.00 exit  155.25 ret   -9.7  STOP (premium -10.1 %, vwap_side_with True  why CE: 67-pt impulse 25178.0 -> 25245.1 pul
+
+2026-11-13 c20_9y: live 3 trades, replay 4 trades
+   live   trig 10:53:34 in 10:53:36 out 11:03:27 25200|CE   entry  182.05 exit  159.55 ret  -12.4  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=+22
+   live   trig 12:36:26 in 12:36:27 out 13:19:02 25200|PE   entry  184.10 exit  170.95 ret   -7.1  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=-42
+   live   trig 14:29:45 in 14:29:47 out 14:33:17 25150|PE   entry  166.90 exit  146.20 ret  -12.4  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=-3
+   replay trig  in 09:41:19 out 10:04:17 25150|CE   entry  176.00 exit  184.95 ret   +5.1  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=+74
+   replay trig  in 10:53:35 out 11:03:28 25200|CE   entry  182.50 exit  159.55 ret  -12.6  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=+22
+   replay trig  in 12:36:27 out 13:19:02 25200|PE   entry  184.75 exit  170.55 ret   -7.7  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=-42
+   replay trig  in 14:29:46 out 14:33:17 25150|PE   entry  167.65 exit  146.20 ret  -12.8  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=-3
+
+2026-11-13 st15_c20_9y: live 0 trades, replay 4 trades
+   replay trig  in 09:41:19 out 10:04:17 25150|CE   entry  176.00 exit  184.95 ret   +5.1  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=+74
+   replay trig  in 10:53:35 out 11:03:28 25200|CE   entry  182.50 exit  159.55 ret  -12.6  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=+22
+   replay trig  in 12:36:27 out 12:51:56 25200|PE   entry  184.75 exit  191.00 ret   +3.4  COUNCIL STALL          vwap_side_with True  why COUNCIL NORM pb v=-42
+   replay trig  in 14:29:46 out 14:33:17 25150|PE   entry  167.65 exit  146.20 ret  -12.8  COUNCIL FWD_TRAIL      vwap_side_with True  why COUNCIL NORM pb v=-3

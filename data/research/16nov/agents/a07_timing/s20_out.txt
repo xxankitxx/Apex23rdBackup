@@ -1,0 +1,64 @@
+
+== scenario far: cleared 35 of 392; by placement: {'aft': 4, 'any': 24, 'h1': 1, 'mid': 6} ==
+   share of books that raise the account, by placement: {'aft': 0.54, 'any': 0.49, 'h1': 0.41, 'mid': 0.7}
+           book family place scen  taken  tdays  wins  own_ret   sum  exbest  better  worse
+   spot_dual_rg   spot   mid  far      7      5     6    148.7 139.2    82.1       5      0
+      spot_dual   spot   mid  far      8      6     6    139.1 135.5    78.4       5      1
+      spot_pb45   spot   mid  far      8      6     6    139.1 135.5    78.4       5      1
+        t28_tt8    t28   any  far     14      5    11     59.3 110.3    65.3       4      1
+         t28_ts    t28   any  far     13      5    10    106.5 105.0    60.0       3      2
+       t28_fill    t28   mid  far     26      6    16    121.3  84.4    55.3       6      0
+        t28_tt8    t28   mid  far      9      5     7     42.0  83.5    55.2       5      0
+edge_gate_trail   edge   any  far     11      5     9    100.8  98.5    53.4       3      2
+       t28_mh15    t28   any  far     14      5    10     54.8  92.3    53.3       5      0
+       t28_mh15    t28   mid  far     10      5     7     42.5  75.0    45.3       5      0
+       t28_fill    t28   any  far     45      6    24    113.2 105.0    45.1       5      1
+edge_gate_trail   edge   mid  far      7      5     6     83.6  71.8    43.5       4      1
+
+== scenario before_exp: cleared 0 of 392; by placement: {} ==
+   share of books that raise the account, by placement: {'aft': 0.08, 'any': 0.15, 'h1': 0.19, 'mid': 0.62}
+           book family place       scen  taken  tdays  wins  own_ret   sum  exbest  better  worse
+    s03_recruit gen2_s   mid before_exp    142      3    61     43.3  73.6    37.8       3      0
+        thr_sis thrust   mid before_exp     18      3     9     92.5 107.7    35.0       2      1
+   lvl_trail_be    lvl   mid before_exp      7      3     4     35.4  53.5    31.4       3      0
+      t28_dur20    t28   mid before_exp      5      3     4     55.0 138.2    31.3       3      0
+lvl_trail_rx_be    lvl   mid before_exp      6      3     4     45.1  92.7    31.3       3      0
+        t28_tt8    t28   mid before_exp      6      3     4     32.9  69.3    24.8       3      0
+    s03_recruit gen2_s   any before_exp    217      3    89     23.3  35.7    22.7       3      0
+     t28_ivfall    t28   mid before_exp      5      2     3     32.1  82.4    21.1       2      0
+         t28_ts    t28   mid before_exp      5      3     3     30.9  40.9    19.8       3      0
+     t28_gap_ts    t28   mid before_exp      5      3     3     30.9  40.9    19.8       3      0
+   lvl_trail_rx    lvl   mid before_exp      5      3     3     30.9  40.9    19.8       3      0
+      t28_cheap    t28   mid before_exp      5      3     3     30.9  40.9    19.8       3      0
+
+== scenario expiry: cleared 0 of 392; by placement: {} ==
+   share of books that raise the account, by placement: {'aft': 0.16, 'any': 0.46, 'h1': 0.64, 'mid': 0.48}
+          book family place   scen  taken  tdays  wins  own_ret   sum  exbest  better  worse
+    n02_ctl_mr gen2_n   aft expiry     47      4    25     48.2 199.8    95.5       3      1
+      p02_top1 gen2_p   any expiry     41      3    27     87.9 153.4    77.0       3      0
+   p02_ctl_mom gen2_p   aft expiry     19      3    14     65.4 225.3    73.6       2      1
+      p02_top1 gen2_p   aft expiry     17      3    14     71.8 166.0    66.2       3      0
+     spot_pb45   spot   mid expiry      3      2     3     91.2 109.1    45.1       2      0
+spot_pb45_r002   spot   mid expiry      3      2     3     91.2 109.1    45.1       2      0
+     n02_relax gen2_n   aft expiry      8      4     6     29.8  90.3    35.1       3      1
+ edge_breakout   edge   any expiry      4      3     2     22.3 217.3    23.7       2      1
+     apex_edge   apex   any expiry      4      3     2     22.3 217.3    23.7       2      1
+     apex_edge   apex    h1 expiry      4      3     2     22.3 217.3    23.7       2      1
+ edge_breakout   edge    h1 expiry      4      3     2     22.3 217.3    23.7       2      1
+     p02_clock gen2_p    h1 expiry     16      3    10     31.0  79.2    18.2       3      0
+
+== far days, by family and placement: books raising the account / books (median change) ==
+place           aft         any          h1         mid
+family                                                 
+apex            NaN   0/1 (-48)   0/1 (-24)   0/1 (-10)
+control     2/3 (6)   1/3 (-10)     2/3 (1)    0/3 (-9)
+edge        1/2 (5)    3/4 (43)    3/4 (14)    3/4 (36)
+fade            NaN    0/3 (-4)   0/2 (-33)     1/2 (0)
+fade_old   2/2 (10)   0/2 (-50)     1/2 (1)   0/2 (-54)
+gen2_n      5/9 (4)   3/9 (-30)   0/7 (-14)    3/9 (-3)
+gen2_p     1/4 (-1)     2/4 (4)    2/4 (-6)    4/4 (10)
+gen2_s      3/4 (1)   0/4 (-11)   1/4 (-14)    1/4 (-6)
+lvl        0/6 (-9)    6/6 (86)    6/6 (25)    6/6 (72)
+spot       6/12 (2)   7/13 (14)   3/13 (-8)   7/13 (23)
+t28       6/14 (-6)  15/15 (72)  15/15 (14)  15/15 (72)
+v1_grid   13/16 (8)   4/19 (-7)  0/19 (-16)   15/16 (1)

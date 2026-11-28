@@ -1,0 +1,18 @@
+  20 sessions, 90s
+  40 sessions, 170s
+  60 sessions, 260s
+  80 sessions, 339s
+done 6 variants x 90 sessions in 425s
+variant                                      typ     trd    /d  win%  per_tr  daysum     t  up pool_gain
+mid_ignite_v2_a1_def                         normal  379  4.21  35.4    0.01   -22.4 -0.07  34      45.4
+mid_ignite_v2_a1_h2700                       normal  455  5.06  39.6   -0.71  -294.4 -1.01  32    -277.7
+mid_v40_2_alln_def                           normal  326  3.62  31.3   -0.40  -165.1 -0.61  34     -16.9
+mid_ke15_fade_fx                             normal  295  3.28  46.8   -0.21   -74.1 -0.33  41      68.6
+mid_spring0_x02_fx                           normal  229  2.54  41.9   -0.70  -143.6 -0.68  35     293.0
+mid_fade20_z04_fx                            normal   81  0.90  42.0    0.64    62.2  0.41  22      51.7
+mid_ignite_v2_a1_def CE/PE {'count': {'CE': 208, 'PE': 171}, 'mean': {'CE': 0.22, 'PE': -0.25}}
+mid_ignite_v2_a1_h2700 CE/PE {'count': {'CE': 250, 'PE': 205}, 'mean': {'CE': -0.66, 'PE': -0.77}}
+mid_v40_2_alln_def CE/PE {'count': {'CE': 160, 'PE': 166}, 'mean': {'CE': -1.23, 'PE': 0.4}}
+mid_ke15_fade_fx CE/PE {'count': {'CE': 148, 'PE': 147}, 'mean': {'CE': 0.27, 'PE': -0.68}}
+mid_spring0_x02_fx CE/PE {'count': {'CE': 110, 'PE': 119}, 'mean': {'CE': -1.62, 'PE': 0.15}}
+mid_fade20_z04_fx CE/PE {'count': {'CE': 41, 'PE': 40}, 'mean': {'CE': 0.45, 'PE': 0.83}}

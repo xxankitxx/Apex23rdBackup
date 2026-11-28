@@ -1,0 +1,83 @@
+bank rows 4669 {('expiry', 'f3rt'): 51, ('expiry', 'f3tp'): 51, ('expiry', 'hmm'): 44, ('expiry', 's10'): 162, ('expiry', 's10tp'): 162, ('expiry', 's60f'): 35, ('normal', 'f3rt'): 200, ('normal', 'f3tp'): 200, ('normal', 'hmm'): 216, ('normal', 'orbL'): 108, ('normal', 'orbLtp'): 108, ('normal', 'pb'): 214, ('normal', 's10'): 718, ('normal', 's10tp'): 718, ('normal', 's60f'): 183, ('normal', 'thr'): 76, ('normal', 'xf'): 1423}
+alone normal ('orbL', '10:15', '13:30')               tr   84 pd  0.93 pt   1.78 ds   149.4 t  1.13 pg   240.5 neutral   117.5
+alone normal ('f3rt', '09:45', '14:15')               tr   86 pd  0.96 pt   1.68 ds   149.5 t  1.00 pg   209.7 neutral   157.6
+alone normal ('thr', '09:45', '14:15')                tr   63 pd  0.70 pt   0.76 ds    36.1 t  0.37 pg   146.6 neutral    88.2
+alone normal ('s10', '09:45', '13:00')                tr  238 pd  2.64 pt   1.06 ds   273.0 t  1.06 pg   619.1 neutral   401.5
+alone normal ('xf', '09:45', '14:15')                 tr  305 pd  3.39 pt   1.17 ds   391.6 t  2.33 pg   599.9 neutral   418.1
+alone normal ('s60f', '13:00', '14:30')               tr   48 pd  0.53 pt   3.66 ds   164.1 t  0.98 pg   179.8 neutral   160.7
+alone normal ('pb', '09:15', '15:00')                 tr  175 pd  1.94 pt  -2.05 ds  -410.4 t -2.54 pg     0.0 neutral     0.0
+alone normal ('hmm', '09:45', '13:00')                tr  106 pd  1.18 pt   3.47 ds   366.4 t  2.02 pg   469.9 neutral   437.6
+alone expiry ('f3rt', '09:45', '14:15')               tr   26 pd  1.13 pt   2.26 ds    46.5 t  0.39 pg   -11.0 neutral    52.7
+alone expiry ('s10', '09:45', '13:00')                tr   87 pd  3.78 pt   3.42 ds   305.6 t  1.30 pg    20.9 neutral   188.3
+alone expiry ('s60f', '13:00', '14:30')               tr   11 pd  0.48 pt   7.44 ds   171.5 t  0.70 pg   -10.1 neutral   171.5
+alone expiry ('hmm', '09:45', '13:00')                tr   31 pd  1.35 pt  11.88 ds   384.5 t  2.03 pg   301.0 neutral   283.5
+idea   days  sessions  trades  per_day  winners  per_trade  day_sum    t    h1   h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+  S0 normal        90     417     4.63     41.5       0.23    149.4 0.54 102.5 46.9       41      -54.2        451.9         313.7               67         -116.8
+  S0 expiry        23     100     4.35     35.0       3.70    296.3 1.45 206.8 89.5       12      -55.1        154.3         241.4               19          111.8
+    normal {'f3rt': [30, np.float64(-2.07)], 'orbL': [27, np.float64(3.04)], 's10': [157, np.float64(0.31)], 'thr': [24, np.float64(-4.33)], 'xf': [179, np.float64(0.73)]}
+    expiry {'f3rt': [20, np.float64(4.39)], 's10': [80, np.float64(3.53)]}
+  idea   days  sessions  trades  per_day  winners  per_trade  day_sum    t    h1    h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+pm_off normal        90     361     4.01     42.7       0.69    306.0 1.12 221.3  84.7       42      -44.5        564.7         430.8               60         -120.8
+pm_off expiry        23      93     4.04     35.5       4.54    335.3 1.71 206.8 128.5       12      -48.7        233.8         282.8               19          111.8
+    normal {'f3rt': [20, np.float64(1.84)], 'orbL': [27, np.float64(3.04)], 's10': [157, np.float64(0.31)], 'thr': [14, np.float64(-3.41)], 'xf': [143, np.float64(0.9)]}
+    expiry {'f3rt': [13, np.float64(10.76)], 's10': [80, np.float64(3.53)]}
+   idea   days  sessions  trades  per_day  winners  per_trade  day_sum    t    h1    h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+pm_s60f normal        90     399     4.43     41.6       0.70    341.7 1.05 378.9 -37.2       41      -44.5        579.0         433.5               64         -112.2
+pm_s60f expiry        23     103     4.48     35.0       5.06    436.6 1.94 176.9 259.6       12      -48.7        167.4         387.8               22          166.2
+    normal {'f3rt': [20, np.float64(1.84)], 'orbL': [27, np.float64(3.04)], 's10': [157, np.float64(0.31)], 's60f': [38, np.float64(0.76)], 'thr': [14, np.float64(-3.41)], 'xf': [143, np.float64(0.9)]}
+    expiry {'f3rt': [13, np.float64(10.76)], 's10': [80, np.float64(3.53)], 's60f': [10, np.float64(9.92)]}
+ idea   days  sessions  trades  per_day  winners  per_trade  day_sum    t    h1    h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+pm_pb normal        90     404     4.49     40.1       0.16    152.3 0.53 138.8  13.5       39      -60.4        586.1         449.8               61         -121.3
+pm_pb expiry        23      93     4.04     35.5       4.54    335.3 1.71 206.8 128.5       12      -48.7        233.8         282.8               19          111.8
+    normal {'f3rt': [20, np.float64(1.84)], 'orbL': [27, np.float64(3.04)], 'pb': [43, np.float64(-4.31)], 's10': [157, np.float64(0.31)], 'thr': [14, np.float64(-3.41)], 'xf': [143, np.float64(0.9)]}
+    expiry {'f3rt': [13, np.float64(10.76)], 's10': [80, np.float64(3.53)]}
+          idea   days  sessions  trades  per_day  winners  per_trade  day_sum    t    h1    h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+pm_trend_first normal        90     436     4.84     40.8       0.15    152.6 0.50 131.5  21.1       41      -59.8        461.2         304.8               65         -131.5
+pm_trend_first expiry        23     106     4.61     34.0       4.63    391.9 1.85 176.9 214.9       12      -48.7         82.1         333.1               22          166.2
+    normal {'f3rt': [26, np.float64(-1.13)], 'orbL': [27, np.float64(3.04)], 's10': [157, np.float64(0.31)], 's60f': [25, np.float64(-1.0)], 'thr': [23, np.float64(-5.89)], 'xf': [178, np.float64(0.7)]}
+    expiry {'f3rt': [16, np.float64(6.83)], 's10': [80, np.float64(3.53)], 's60f': [10, np.float64(9.92)]}
+idea   days  sessions  trades  per_day  winners  per_trade  day_sum    t    h1   h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+f3tp normal        90     416     4.62     41.3       0.18    128.1 0.46  98.6 29.6       41      -54.2        408.6         291.7               66         -106.1
+f3tp expiry        23     100     4.35     35.0       3.70    296.3 1.45 206.8 89.5       12      -55.1        154.3         241.4               19          111.8
+    normal {'f3tp': [30, np.float64(-2.96)], 'orbL': [26, np.float64(2.86)], 's10': [156, np.float64(0.34)], 'thr': [24, np.float64(-4.33)], 'xf': [180, np.float64(0.78)]}
+    expiry {'f3tp': [20, np.float64(4.39)], 's10': [80, np.float64(3.53)]}
+       idea   days  sessions  trades  per_day  winners  per_trade  day_sum    t    h1    h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+tp_s10_orbL normal        90     406     4.51     49.5       0.54    261.7 0.86 136.8 124.9       40      -45.0        548.1         465.5               70          -94.0
+tp_s10_orbL expiry        23      98     4.26     30.6       2.84    179.3 0.90 193.8 -14.6        8      -57.0         68.8         154.2               20          115.6
+    normal {'f3rt': [29, np.float64(-1.81)], 'orbLtp': [25, np.float64(1.64)], 's10tp': [143, np.float64(1.32)], 'thr': [24, np.float64(-3.71)], 'xf': [185, np.float64(0.7)]}
+    expiry {'f3rt': [20, np.float64(4.39)], 's10tp': [78, np.float64(2.45)]}
+   idea   days  sessions  trades  per_day  winners  per_trade  day_sum    t    h1    h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+end1330 normal        90     383     4.26     42.6       0.69    314.3 1.14 192.9 121.3       43      -45.4        571.3         450.0               62         -102.1
+end1330 expiry        23      95     4.13     34.7       4.10    313.9 1.55 206.8 107.1       12      -50.7        218.9         269.9               19          111.8
+    normal {'f3rt': [24, np.float64(2.58)], 'orbL': [27, np.float64(3.04)], 's10': [157, np.float64(0.31)], 'thr': [18, np.float64(-2.23)], 'xf': [157, np.float64(0.72)]}
+    expiry {'f3rt': [15, np.float64(7.12)], 's10': [80, np.float64(3.53)]}
+   idea   days  sessions  trades  per_day  winners  per_trade  day_sum    t    h1   h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+end1445 normal        90     440     4.89     42.0       0.15    129.4 0.46  80.5 48.9       41      -65.3        410.8         293.6               69          -93.6
+end1445 expiry        23     103     4.48     35.9       3.68    302.9 1.49 206.8 96.1       11      -55.1        154.3         241.4               19          111.8
+    normal {'f3rt': [33, np.float64(-1.76)], 'orbL': [27, np.float64(3.04)], 's10': [157, np.float64(0.31)], 'thr': [29, np.float64(-4.17)], 'xf': [194, np.float64(0.59)]}
+    expiry {'f3rt': [23, np.float64(4.21)], 's10': [80, np.float64(3.53)]}
+     idea   days  sessions  trades  per_day  winners  per_trade  day_sum    t    h1    h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+start0930 normal        90     468     5.20     41.7       0.10     51.1 0.19  97.6 -46.4       45      -53.9        386.4         199.7               78         -168.4
+start0930 expiry        23     121     5.26     34.7       4.43    411.5 2.00 345.3  66.2       13      -62.1        231.4         332.0               20           96.7
+    normal {'f3rt': [60, np.float64(1.05)], 'orbL': [25, np.float64(2.68)], 's10': [169, np.float64(-0.78)], 'thr': [25, np.float64(-3.86)], 'xf': [189, np.float64(0.76)]}
+    expiry {'f3rt': [37, np.float64(6.52)], 's10': [84, np.float64(3.52)]}
+     idea   days  sessions  trades  per_day  winners  per_trade  day_sum     t    h1     h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+start1000 normal        90     376     4.18     39.4      -0.55   -163.9 -0.67 -24.0 -139.9       38      -54.2        104.5         -24.6               62          -93.6
+start1000 expiry        23      90     3.91     35.6       4.60    330.0  1.71 169.2  160.8       12      -47.0        139.6         216.0               18          112.7
+    normal {'f3rt': [30, np.float64(-4.1)], 'orbL': [26, np.float64(3.41)], 's10': [148, np.float64(-1.3)], 'thr': [22, np.float64(-4.08)], 'xf': [150, np.float64(0.72)]}
+    expiry {'f3rt': [19, np.float64(4.32)], 's10': [71, np.float64(4.67)]}
+    idea   days  sessions  trades  per_day  winners  per_trade  day_sum    t    h1    h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+dedupe10 normal        90     387     4.30     42.1       0.52    215.9 0.83  76.0 139.9       42      -51.0        505.3         376.4               63          -98.8
+dedupe10 expiry        23      95     4.13     36.8       4.50    383.4 1.66 266.8 116.6       12      -48.7        316.1         312.1               18          110.0
+    normal {'f3rt': [22, np.float64(-1.35)], 'orbL': [22, np.float64(4.84)], 's10': [158, np.float64(0.61)], 'thr': [25, np.float64(-3.1)], 'xf': [160, np.float64(0.66)]}
+    expiry {'f3rt': [15, np.float64(10.73)], 's10': [80, np.float64(3.34)]}
+       idea   days  sessions  trades  per_day  winners  per_trade  day_sum    t    h1    h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+hmm_for_s10 normal        90     391     4.34     45.0       0.40    193.6 0.76 102.7  90.9       42      -50.4        464.4         350.3               58          -88.2
+hmm_for_s10 expiry        23      54     2.35     40.7       8.27    426.6 2.01 170.7 256.0        9      -37.8        271.7         375.5               15          127.4
+    normal {'f3rt': [47, np.float64(-0.78)], 'hmm': [64, np.float64(1.29)], 'orbL': [33, np.float64(1.34)], 'thr': [34, np.float64(-3.09)], 'xf': [213, np.float64(0.8)]}
+    expiry {'f3rt': [24, np.float64(3.08)], 'hmm': [30, np.float64(12.43)]}
+    idea   days  sessions  trades  per_day  winners  per_trade  day_sum    t    h1   h2  days_up  worst_day  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+prio_rev normal        90     418     4.64     41.6       0.28    176.2 0.63 132.5 43.7       42      -53.0        474.3         338.6               67         -116.8
+prio_rev expiry        23     100     4.35     35.0       3.70    296.3 1.45 206.8 89.5       12      -55.1        154.3         241.4               19          111.8
+    normal {'f3rt': [30, np.float64(-1.08)], 'orbL': [18, np.float64(2.23)], 's10': [167, np.float64(0.67)], 'thr': [22, np.float64(-5.46)], 'xf': [181, np.float64(0.65)]}
+    expiry {'f3rt': [17, np.float64(2.45)], 's10': [83, np.float64(3.96)]}

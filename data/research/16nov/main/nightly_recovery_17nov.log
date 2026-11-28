@@ -1,0 +1,118 @@
+00:13:39 priority unchanged: SetPriorityClass refused
+00:13:40 days to run: 2026-11-12, 2026-11-13, 2026-11-16; steps: lab, label_parity, reprice, straddle_clock; planned end 2026-11-17 01:58:40
+00:13:40 step lab for 2026-11-12
+00:13:41 collecting 2026-11-12
+2026-11-12 origins 4375 seconds 22483 iv rows 4495
+00:14:50 2026-11-12 P-candidate  offline: 5-min 80 % range score 62.06, caught 89.8 %, QLIKE raw 0.1480 corrected 0.1752
+00:14:50 2026-11-12 P-incumbent  offline: 5-min 80 % range score 62.06, caught 89.8 %, QLIKE raw 0.1480 corrected 0.1752
+00:14:50 2026-11-12 P-plain-cal  offline: 5-min 80 % range score 63.03, caught 87.5 %, QLIKE raw 0.1915 corrected 0.1991
+00:14:50 2026-11-12 P-clock      offline: 5-min 80 % range score 74.15, caught 89.4 %, QLIKE raw 0.3248 corrected 0.3112
+00:14:50 HELD-OUT CHECK (fitted through 2026-11-11, scored on 2026-11-12): passed: weights finite; its 80 % range caught 92 % on the unseen day
+00:14:50 fitting on 17 sessions through 2026-11-12
+00:15:13 DECISION 2026-11-12 (PR-003): tomorrow runs P-candidate; installed 1378591fdc61 (trained through 2026-11-12). the live trained layer lost to the plain clock on 0 of the last 1 days on the 5-minute 80 % range score
+00:15:14 step lab for 2026-11-12: ok, 93.7 s
+00:15:14 step label_parity for 2026-11-12
+{"day": "2026-11-12", "live_samples": 7241, "with_outcome": 7157, "compared": 7065, "not_on_tape": 92, "fill_same": 6421, "fill_diff": 644}
+  horizon  30 s: same 6368, different 25 (0.39 %), kinds {'N->A': 2, 'U->N': 15, 'N->U': 8}
+  horizon  60 s: same 6325, different 68 (1.06 %), kinds {'N->A': 7, 'N->T': 4, 'U->N': 35, 'T->N': 1, 'U->T': 2, 'A->N': 3, 'N->U': 16}
+  horizon 180 s: same 6179, different 214 (3.35 %), kinds {'N->T': 14, 'T->N': 11, 'A->N': 8, 'N->A': 16, 'U->N': 70, 'U->T': 29, 'U->A': 19, 'N->U': 47}
+  horizon 300 s: same 6084, different 309 (4.83 %), kinds {'N->T': 16, 'A->N': 12, 'N->A': 18, 'T->N': 11, 'U->N': 65, 'U->A': 55, 'U->T': 51, 'T->A': 1, 'N->U': 80}
+   {'kind': 'fill', 't': 1794455445, 'inst': '25250|CE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'first30', 't': 1794455520, 'inst': '25300|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 30.019508600234985, 'off_t_hit': 30.0}
+   {'kind': 'first60', 't': 1794455760, 'inst': '25350|PE', 'live': 'N', 'offline': 'A', 'live_t_hit': 60.0195996761322, 'off_t_hit': 60.0}
+   {'kind': 'first60', 't': 1794455925, 'inst': '25350|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 60.01349377632141, 'off_t_hit': 60.0}
+   {'kind': 'fill', 't': 1794455940, 'inst': '25400|CE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'fill', 't': 1794455940, 'inst': '25400|PE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'first180', 't': 1794456540, 'inst': '25350|CE', 'live': 'N', 'offline': 'T', 'live_t_hit': 180.0004460811615, 'off_t_hit': 180.0}
+   {'kind': 'first180', 't': 1794458460, 'inst': '25350|PE', 'live': 'N', 'offline': 'T', 'live_t_hit': None, 'off_t_hit': 61.0}
+   {'kind': 'first300', 't': 1794458460, 'inst': '25350|PE', 'live': 'N', 'offline': 'T', 'live_t_hit': None, 'off_t_hit': 61.0}
+   {'kind': 'first300', 't': 1794458505, 'inst': '25350|CE', 'live': 'N', 'offline': 'T', 'live_t_hit': None, 'off_t_hit': 251.0}
+   {'kind': 'first180', 't': 1794458535, 'inst': '25350|CE', 'live': 'T', 'offline': 'N', 'live_t_hit': 175.00791454315186, 'off_t_hit': 214.0}
+   {'kind': 'first300', 't': 1794458670, 'inst': '25350|PE', 'live': 'A', 'offline': 'N', 'live_t_hit': 276.1448929309845, 'off_t_hit': None}
+00:15:21 step label_parity for 2026-11-12: ok, 7.1 s
+00:15:21 step reprice for 2026-11-12
+usage: reprice_study.py [-h] [--days [DAYS ...]] [--out OUT] [--ds DS]
+reprice_study.py: error: unrecognized arguments: 2026-11-12
+00:15:25 step reprice for 2026-11-12: fail (exit code 2), 3.3 s
+00:15:25 step straddle_clock for 2026-11-12
+usage: straddle_clock.py [-h] [--days [DAYS ...]] [--out OUT] [--ds DS]
+straddle_clock.py: error: unrecognized arguments: 2026-11-12
+00:15:28 step straddle_clock for 2026-11-12: fail (exit code 2), 3.4 s
+00:15:28 step lab for 2026-11-13
+00:15:30 collecting 2026-11-13
+2026-11-13 origins 3742 seconds 19302 iv rows 3862
+00:16:58 2026-11-13 P-candidate  offline: 5-min 80 % range score 62.62, caught 87.1 %, QLIKE raw 0.2321 corrected 0.2660
+00:16:58 2026-11-13 P-incumbent  offline: 5-min 80 % range score 62.62, caught 87.1 %, QLIKE raw 0.2321 corrected 0.2660
+00:16:58 2026-11-13 P-plain-cal  offline: 5-min 80 % range score 68.55, caught 89.0 %, QLIKE raw 0.3069 corrected 0.3633
+00:16:58 2026-11-13 P-clock      offline: 5-min 80 % range score 90.25, caught 90.4 %, QLIKE raw 0.5324 corrected 0.4852
+00:16:58 HELD-OUT CHECK (fitted through 2026-11-12, scored on 2026-11-13): passed: weights finite; its 80 % range caught 88 % on the unseen day
+00:16:58 fitting on 18 sessions through 2026-11-13
+00:17:21 DECISION 2026-11-13 (PR-003): tomorrow runs P-candidate; installed c1f960658b23 (trained through 2026-11-13). the live trained layer lost to the plain clock on 0 of the last 2 days on the 5-minute 80 % range score
+00:17:22 step lab for 2026-11-13: ok, 113.6 s
+00:17:22 step label_parity for 2026-11-13
+{"day": "2026-11-13", "live_samples": 5665, "with_outcome": 5583, "compared": 5537, "not_on_tape": 46, "fill_same": 4723, "fill_diff": 814}
+  horizon  30 s: same 4677, different 39 (0.83 %), kinds {'N->T': 7, 'N->A': 8, 'T->N': 2, 'A->N': 1, 'U->N': 21}
+  horizon  60 s: same 4633, different 83 (1.76 %), kinds {'A->N': 5, 'T->N': 6, 'N->T': 12, 'N->A': 13, 'U->N': 47}
+  horizon 180 s: same 4535, different 181 (3.84 %), kinds {'T->A': 3, 'N->A': 14, 'A->N': 13, 'N->T': 16, 'T->N': 6, 'U->N': 95, 'U->A': 17, 'U->T': 17}
+  horizon 300 s: same 4493, different 223 (4.73 %), kinds {'T->A': 4, 'A->T': 2, 'N->T': 12, 'N->A': 12, 'A->N': 7, 'U->N': 108, 'T->N': 9, 'U->A': 33, 'U->T': 36}
+   {'kind': 'first60', 't': 1794541830, 'inst': '25100|CE', 'live': 'A', 'offline': 'N', 'live_t_hit': 32.02174925804138, 'off_t_hit': 94.0}
+   {'kind': 'first180', 't': 1794541890, 'inst': '25050|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 168.2571096420288, 'off_t_hit': 75.0}
+   {'kind': 'first300', 't': 1794541890, 'inst': '25050|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 168.2571096420288, 'off_t_hit': 75.0}
+   {'kind': 'fill', 't': 1794541905, 'inst': '25050|CE', 'live': 'L', 'offline': 'ok'}
+   {'kind': 'fill', 't': 1794541920, 'inst': '25050|CE', 'live': 'L', 'offline': 'ok'}
+   {'kind': 'fill', 't': 1794541950, 'inst': '25100|CE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'first60', 't': 1794542070, 'inst': '25100|CE', 'live': 'T', 'offline': 'N', 'live_t_hit': 51.95301604270935, 'off_t_hit': 124.0}
+   {'kind': 'first180', 't': 1794542370, 'inst': '25150|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 232.01871538162231, 'off_t_hit': 130.0}
+   {'kind': 'first300', 't': 1794542370, 'inst': '25150|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 232.01871538162231, 'off_t_hit': 130.0}
+   {'kind': 'first180', 't': 1794542370, 'inst': '25100|CE', 'live': 'A', 'offline': 'N', 'live_t_hit': 127.97495341300964, 'off_t_hit': 256.0}
+   {'kind': 'first300', 't': 1794542370, 'inst': '25100|CE', 'live': 'A', 'offline': 'T', 'live_t_hit': 127.97495341300964, 'off_t_hit': 256.0}
+   {'kind': 'first180', 't': 1794542400, 'inst': '25150|PE', 'live': 'N', 'offline': 'T', 'live_t_hit': 202.03724455833435, 'off_t_hit': 100.0}
+00:17:30 step label_parity for 2026-11-13: ok, 7.9 s
+00:17:30 step reprice for 2026-11-13
+usage: reprice_study.py [-h] [--days [DAYS ...]] [--out OUT] [--ds DS]
+reprice_study.py: error: unrecognized arguments: 2026-11-13
+00:17:34 step reprice for 2026-11-13: fail (exit code 2), 3.9 s
+00:17:34 step straddle_clock for 2026-11-13
+usage: straddle_clock.py [-h] [--days [DAYS ...]] [--out OUT] [--ds DS]
+straddle_clock.py: error: unrecognized arguments: 2026-11-13
+00:17:38 step straddle_clock for 2026-11-13: fail (exit code 2), 3.6 s
+00:17:38 step lab for 2026-11-16
+00:17:39 converting 2026-11-16
+{"part": "2026-11-16", "rows": 22431, "packets": 3326094, "disorder": 0, "tape_end_marker": true, "tape_torn": false, "expiry": "2026-11-17", "expiry2": "2026-11-23", "strikes": 29, "strikes2": 13, "stocks": 14, "stock_futures": 14}
+00:19:09 collecting 2026-11-16
+2026-11-16 origins 4367 seconds 22431 iv rows 4486
+00:20:09 2026-11-16 P-candidate  offline: 5-min 80 % range score 50.17, caught 77.7 %, QLIKE raw 0.2052 corrected 0.1703
+00:20:09 2026-11-16 P-incumbent  offline: 5-min 80 % range score 50.17, caught 77.7 %, QLIKE raw 0.2052 corrected 0.1703
+00:20:09 2026-11-16 P-plain-cal  offline: 5-min 80 % range score 50.83, caught 78.8 %, QLIKE raw 0.2032 corrected 0.1688
+00:20:09 2026-11-16 P-clock      offline: 5-min 80 % range score 50.53, caught 84.8 %, QLIKE raw 0.1903 corrected 0.1902
+00:20:09 HELD-OUT CHECK (fitted through 2026-11-13, scored on 2026-11-16): passed: weights finite; its 80 % range caught 77 % on the unseen day
+00:20:09 fitting on 19 sessions through 2026-11-16
+00:20:24 DECISION 2026-11-16 (PR-003): tomorrow runs P-candidate; installed 6bbe3b108ecb (trained through 2026-11-16). the live trained layer lost to the plain clock on 0 of the last 3 days on the 5-minute 80 % range score
+00:20:24 step lab for 2026-11-16: ok, 166.3 s
+00:20:24 step label_parity for 2026-11-16
+{"day": "2026-11-16", "live_samples": 7809, "with_outcome": 7724, "compared": 7594, "not_on_tape": 130, "fill_same": 6436, "fill_diff": 1158}
+  horizon  30 s: same 6347, different 78 (1.21 %), kinds {'A->N': 10, 'N->A': 22, 'T->N': 11, 'N->T': 25, 'T->U': 1, 'N->U': 9}
+  horizon  60 s: same 6269, different 156 (2.43 %), kinds {'A->N': 29, 'N->A': 44, 'N->T': 40, 'T->N': 29, 'T->U': 5, 'N->U': 7, 'A->U': 2}
+  horizon 180 s: same 6262, different 163 (2.54 %), kinds {'T->A': 14, 'N->A': 32, 'N->T': 41, 'A->N': 20, 'A->T': 4, 'A->U': 8, 'T->U': 9, 'U->T': 1, 'U->A': 2, 'T->N': 32}
+  horizon 300 s: same 6271, different 154 (2.40 %), kinds {'T->A': 30, 'N->T': 25, 'N->A': 26, 'A->T': 14, 'A->U': 10, 'T->U': 10, 'U->T': 2, 'U->A': 2, 'A->N': 20, 'T->N': 15}
+   {'kind': 'first30', 't': 1794801030, 'inst': '25350|PE', 'live': 'A', 'offline': 'N', 'live_t_hit': 10.941176414489746, 'off_t_hit': 67.0}
+   {'kind': 'first60', 't': 1794801030, 'inst': '25350|PE', 'live': 'A', 'offline': 'N', 'live_t_hit': 10.941176414489746, 'off_t_hit': 67.0}
+   {'kind': 'first30', 't': 1794801045, 'inst': '25300|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 14.0}
+   {'kind': 'first60', 't': 1794801045, 'inst': '25300|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 14.0}
+   {'kind': 'first180', 't': 1794801045, 'inst': '25300|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 14.0}
+   {'kind': 'first300', 't': 1794801045, 'inst': '25300|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 14.0}
+   {'kind': 'first30', 't': 1794801045, 'inst': '25250|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 19.0}
+   {'kind': 'first60', 't': 1794801045, 'inst': '25250|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 19.0}
+   {'kind': 'first180', 't': 1794801045, 'inst': '25250|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 19.0}
+   {'kind': 'first300', 't': 1794801045, 'inst': '25250|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 63.31039643287659, 'off_t_hit': 19.0}
+   {'kind': 'first60', 't': 1794801210, 'inst': '25150|CE', 'live': 'N', 'offline': 'T', 'live_t_hit': 60.092408895492554, 'off_t_hit': 60.0}
+   {'kind': 'first60', 't': 1794801225, 'inst': '25200|CE', 'live': 'T', 'offline': 'N', 'live_t_hit': 42.01399087905884, 'off_t_hit': 173.0}
+00:20:30 step label_parity for 2026-11-16: ok, 5.8 s
+00:20:30 step reprice for 2026-11-16
+usage: reprice_study.py [-h] [--days [DAYS ...]] [--out OUT] [--ds DS]
+reprice_study.py: error: unrecognized arguments: 2026-11-16
+00:20:32 step reprice for 2026-11-16: fail (exit code 2), 2.5 s
+00:20:33 step straddle_clock for 2026-11-16
+usage: straddle_clock.py [-h] [--days [DAYS ...]] [--out OUT] [--ds DS]
+straddle_clock.py: error: unrecognized arguments: 2026-11-16
+00:20:35 step straddle_clock for 2026-11-16: fail (exit code 2), 2.4 s

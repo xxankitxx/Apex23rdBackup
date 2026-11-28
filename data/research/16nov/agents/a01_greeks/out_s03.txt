@@ -1,0 +1,122 @@
+lab.account seconds: 14.4
+sum +935.5 %  (without best day +403.5)  days up 8/13  worst -36.3  trades 103  winners 54  losers 49  win rate 52%  expiry +560.7 normal +374.8
+  10-19 +22  10-21 +48  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+
+five-book pool: trades 476 distinct (day, trigger minute, contract): 120
+n_books
+1    23
+2     2
+3     2
+4    22
+5    71
+Name: count, dtype: int64
+
+live account trades: 103 winners 54 sum ret 616.6
+owner_book
+c20_9y    85
+c20_9s     9
+c20_9t     8
+c20_9v     1
+Name: count, dtype: int64
+        n   win  mean     sum
+exp                          
+False  37  0.49  7.83  289.89
+True   66  0.55  4.95  326.74
+
+live account, expiry days: medians, winners against losers
+res                    loser   winner  n_w  n_l
+w_delta_abs            0.645    0.655   36   30
+w_premium             88.700   97.100   36   30
+iv_in                 34.280   31.660   36   30
+w_theta_pct            0.576    0.485   36   30
+m_theta15_pct          8.638    7.268   36   30
+w_gearing            181.015  159.080   36   30
+w_speed15              6.653    6.140   36   30
+m_x10_15              28.127   25.042   36   30
+m_z10_15               0.870    0.792   36   30
+m_p10_15               0.384    0.428   36   30
+m_xstop               20.140   24.007   36   30
+m_zstop5               0.978    1.168   36   30
+m_iv_rv_own            2.757    3.024   36   30
+w_e_iv_rv              2.895    2.825   36   30
+w_iv_vs_med            1.865    0.265   36   30
+w_opt_iv_chg5          0.005    0.115   36   30
+w_prem_chg5_pct       21.405   16.240   36   30
+w_prem_off_hi15_pct    2.295    2.160   36   30
+w_prem_resp1           0.969    0.997   36   30
+m_edge15_pct          -7.988   -6.504   36   30
+m_gamma_rent           0.148    0.167   36   30
+hit10                  0.000    1.000   36   30
+stopped                1.000    0.000   36   30
+
+live account, normal days: medians, winners against losers
+res                    loser   winner  n_w  n_l
+w_delta_abs            0.547    0.550   18   19
+w_premium            201.450  179.450   18   19
+iv_in                 15.800   18.135   18   19
+w_theta_pct            0.022    0.035   18   19
+m_theta15_pct          0.324    0.526   18   19
+w_gearing             64.180   71.165   18   19
+w_speed15              5.878    8.172   18   19
+m_x10_15              38.552   35.185   18   19
+m_z10_15               1.255    0.874   18   19
+m_p10_15               0.210    0.382   18   19
+m_xstop               59.468   53.306   18   19
+m_zstop5               3.340    2.294   18   19
+m_iv_rv_own            1.569    1.597   18   19
+w_e_iv_rv              1.590    1.595   18   19
+w_iv_vs_med           -0.290   -0.280   18   19
+w_opt_iv_chg5         -0.050   -0.065   18   19
+w_prem_chg5_pct       -4.690   -4.670   18   19
+w_prem_off_hi15_pct    8.080   10.110   18   19
+w_prem_resp1           0.942    1.043   18   19
+m_edge15_pct          -0.361   -0.356   18   19
+m_gamma_rent           0.511    0.627   18   19
+hit10                  0.000    1.000   18   19
+stopped                0.000    0.000   18   19
+
+day level (live account):
+             n  wins  dte      iv     prem  theta15     x10  speed15    z10    p10  iv_rv  hit10  stopped  acct_day_pct
+day                                                                                                                    
+2026-10-19  18     8    0  31.240   85.600    7.718  24.160    7.233  0.690  0.490  2.525  0.500    0.444          21.8
+2026-10-21   5     1    6  14.130  192.050    0.286  36.069    6.927  1.059  0.290  1.377  0.600    0.000          48.1
+2026-10-26   6     6    1  22.990  136.275    1.442  28.637    8.422  0.700  0.484  1.585  1.000    0.000         260.9
+2026-10-27  13    10    0  31.790   88.200    7.227  25.243    6.226  0.771  0.441  2.946  0.923    0.077         532.0
+2026-10-29   4     2    5  13.575  176.425    0.321  32.312    5.722  1.167  0.244  1.281  0.500    0.000          24.8
+2026-11-03  13     7    0  28.830   86.550    8.295  22.849    5.004  0.990  0.322  2.831  0.692    0.308         -36.3
+2026-11-04   5     1    5  16.080  214.400    0.324  39.143    6.623  1.203  0.229  1.911  0.400    0.000         -26.7
+2026-11-06   4     4    3  18.260  192.650    0.550  37.105    8.875  0.844  0.399  1.568  0.750    0.000         100.2
+2026-11-09  22    11    0  35.425  113.550    7.576  30.663    8.273  0.759  0.448  3.105  0.636    0.227          43.2
+2026-11-11   4     2    6  17.930  270.125    0.284  50.651    6.433  1.630  0.103  1.783  0.500    0.000           9.0
+2026-11-12   4     1    5  16.285  218.250    0.345  41.498    5.125  1.669  0.099  1.830  0.250    0.000          -4.0
+2026-11-13   4     1    4  14.385  178.650    0.404  34.033    5.627  1.271  0.204  1.678  0.250    0.000         -23.5
+2026-11-16   1     0    1  17.380  110.850    1.509  23.845    5.330  0.922  0.357  1.484  0.000    1.000         -14.1
+day-level Spearman z10      vs account day result, all 13: rho -0.54  p 0.055
+day-level Spearman z10      vs account day result, 9 normal: rho -0.62  p 0.077
+day-level Spearman p10      vs account day result, all 13: rho +0.54  p 0.055
+day-level Spearman p10      vs account day result, 9 normal: rho +0.62  p 0.077
+day-level Spearman speed15  vs account day result, all 13: rho +0.66  p 0.014
+day-level Spearman speed15  vs account day result, 9 normal: rho +0.65  p 0.058
+day-level Spearman iv_rv    vs account day result, all 13: rho -0.12  p 0.707
+day-level Spearman iv_rv    vs account day result, 9 normal: rho -0.52  p 0.154
+day-level Spearman theta15  vs account day result, all 13: rho -0.01  p 0.986
+day-level Spearman theta15  vs account day result, 9 normal: rho +0.05  p 0.898
+day-level Spearman iv       vs account day result, all 13: rho +0.30  p 0.316
+day-level Spearman iv       vs account day result, 9 normal: rho +0.38  p 0.308
+
+calibration of w_po_up15 on c20_9y (hit10 = the premium did reach +10 % while held):
+                  n  model  hit10    win  mean_ret
+b                                                 
+(-0.001, 0.886]  22  0.429  0.682  0.545    15.480
+(0.886, 0.994]   22  0.957  0.545  0.500     4.610
+(0.994, 0.999]   22  0.998  0.500  0.409     3.815
+(0.999, 1.0]     22  1.000  0.909  0.682     6.884
+
+calibration of m_p10_15 on c20_9y (hit10 = the premium did reach +10 % while held):
+                  n  model  hit10    win  mean_ret
+b                                                 
+(0.00586, 0.23]  21  0.138  0.524  0.381     4.390
+(0.23, 0.362]    20  0.305  0.550  0.500     0.657
+(0.362, 0.493]   20  0.422  0.800  0.600    13.938
+(0.493, 0.812]   21  0.592  0.762  0.667    13.194

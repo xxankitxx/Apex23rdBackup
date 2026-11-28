@@ -1,0 +1,29 @@
+{
+  "dayReset": "H 25550.00  ·  L 25500.00",
+  "registryChange": "H 27000.00  ·  L 25500.00",
+  "statuses": [
+    {
+      "ret": 5,
+      "tag": "CUSHION ZONE (+4.5%+)",
+      "tone": "cyan",
+      "msg": "Crossed +4.5% gain. Early cushion armed."
+    },
+    {
+      "ret": 10,
+      "tag": "BREAKEVEN ZONE (+8.0%+)",
+      "tone": "cyan",
+      "msg": "Crossed +8.0% gain. Breakeven ratchet armed."
+    },
+    {
+      "ret": 21,
+      "tag": "TARGET MET (+20%+)",
+      "tone": "green",
+      "msg": "Target achieved at +21.0%! Running on locked trail."
+    }
+  ],
+  "beLock": {
+    "tag": "CUSHION ZONE (+4.5%+)",
+    "tone": "cyan",
+    "msg": "Crossed +4.5% gain. Early cushion armed."
+  }
+}

@@ -1,0 +1,32 @@
+{'side lock on normal days': "family tape, last 12, min 3 (= the engine's rule), normal days", 'sum': 986.1, 'normal': 425.4, 'trades': 94, 'win': 53, 'lose': 41, 'diff': 50.6, 'better': 5, 'worse': 0, 'p': 0.0633, 'by_day': '10-21:+6 10-29:+16 11-04:+14 11-12:+6 11-13:+10'}
+{'side lock on normal days': 'last 12, min 2', 'sum': 986.1, 'normal': 425.4, 'trades': 94, 'win': 53, 'lose': 41, 'diff': 50.6, 'better': 5, 'worse': 0, 'p': 0.0633, 'by_day': '10-21:+6 10-29:+16 11-04:+14 11-12:+6 11-13:+10'}
+{'side lock on normal days': 'last 12, min 4', 'sum': 986.1, 'normal': 425.4, 'trades': 94, 'win': 53, 'lose': 41, 'diff': 50.6, 'better': 5, 'worse': 0, 'p': 0.0633, 'by_day': '10-21:+6 10-29:+16 11-04:+14 11-12:+6 11-13:+10'}
+{'side lock on normal days': 'last 12, min 5', 'sum': 986.1, 'normal': 425.4, 'trades': 94, 'win': 53, 'lose': 41, 'diff': 50.6, 'better': 5, 'worse': 0, 'p': 0.0633, 'by_day': '10-21:+6 10-29:+16 11-04:+14 11-12:+6 11-13:+10'}
+{'side lock on normal days': 'last 6, min 3', 'sum': 986.1, 'normal': 425.4, 'trades': 94, 'win': 53, 'lose': 41, 'diff': 50.6, 'better': 5, 'worse': 0, 'p': 0.0633, 'by_day': '10-21:+6 10-29:+16 11-04:+14 11-12:+6 11-13:+10'}
+{'side lock on normal days': 'last 20, min 3', 'sum': 983.6, 'normal': 422.9, 'trades': 95, 'win': 53, 'lose': 42, 'diff': 48.1, 'better': 5, 'worse': 0, 'p': 0.0633, 'by_day': '10-21:+3 10-29:+16 11-04:+14 11-12:+6 11-13:+10'}
+{'side lock on normal days': "account's own trades only, min 1", 'sum': 983.6, 'normal': 422.9, 'trades': 95, 'win': 53, 'lose': 42, 'diff': 48.1, 'better': 5, 'worse': 0, 'p': 0.0633, 'by_day': '10-21:+3 10-29:+16 11-04:+14 11-12:+6 11-13:+10'}
+{'side lock on normal days': "account's own trades only, min 2", 'sum': 937.8, 'normal': 377.1, 'trades': 101, 'win': 53, 'lose': 48, 'diff': 2.3, 'better': 1, 'worse': 1, 'p': 1.0, 'by_day': '11-04:-1 11-12:+3'}
+
+                                      side lock on normal days   sum  normal  trades  win  lose  diff  better  worse      p                                          by_day
+family tape, last 12, min 3 (= the engine's rule), normal days 986.1   425.4      94   53    41  50.6       5      0 0.0633 10-21:+6 10-29:+16 11-04:+14 11-12:+6 11-13:+10
+                                                last 12, min 2 986.1   425.4      94   53    41  50.6       5      0 0.0633 10-21:+6 10-29:+16 11-04:+14 11-12:+6 11-13:+10
+                                                last 12, min 4 986.1   425.4      94   53    41  50.6       5      0 0.0633 10-21:+6 10-29:+16 11-04:+14 11-12:+6 11-13:+10
+                                                last 12, min 5 986.1   425.4      94   53    41  50.6       5      0 0.0633 10-21:+6 10-29:+16 11-04:+14 11-12:+6 11-13:+10
+                                                 last 6, min 3 986.1   425.4      94   53    41  50.6       5      0 0.0633 10-21:+6 10-29:+16 11-04:+14 11-12:+6 11-13:+10
+                                                last 20, min 3 983.6   422.9      95   53    42  48.1       5      0 0.0633 10-21:+3 10-29:+16 11-04:+14 11-12:+6 11-13:+10
+                              account's own trades only, min 1 983.6   422.9      95   53    42  48.1       5      0 0.0633 10-21:+3 10-29:+16 11-04:+14 11-12:+6 11-13:+10
+                              account's own trades only, min 2 937.8   377.1     101   53    48   2.3       1      1 1.0000                               11-04:-1 11-12:+3
+
+--- account trades that differ under the engine's side lock on normal days ---
+  2026-10-21 10:39:47 CE REFUSED: c20_9s -3.8 (FWD_TRAIL)  side lock CE: 0 won, 12 lost
+  2026-10-21 14:34:54 PE REFUSED: c20_9y -1.7 (FWD_TRAIL)  side lock PE: 2 won, 10 lost
+  2026-10-29 12:59:58 PE REFUSED: c20_9y -12.2 (FWD_TRAIL)  side lock PE: 0 won, 11 lost
+  2026-11-04 11:11:10 PE REFUSED: c20_9y -10.1 (FWD_TRAIL)  side lock PE: 2 won, 9 lost
+  2026-11-04 11:27:55 CE REFUSED: c20_9y -8.9 (FWD_TRAIL)  side lock CE: 0 won, 12 lost
+  2026-11-04 12:04:24 PE REFUSED: c20_9y +0.9 (FWD_TRAIL)  side lock PE: 0 won, 12 lost
+  2026-11-12 12:53:26 CE REFUSED: c20_9y -2.9 (FWD_TRAIL)  side lock CE: 0 won, 12 lost
+  2026-11-12 13:45:24 CE REFUSED: c20_9y -3.0 (FWD_TRAIL)  side lock CE: 2 won, 10 lost
+  2026-11-13 14:29:46 PE REFUSED: c20_9y -12.8 (FWD_TRAIL)  side lock PE: 1 won, 9 lost
+
+shuffle test of the refused trades against the account's own trades (same number at random inside each day):
+veto on ['conductor']: blocks 9 of 103 trades (8 losers, 1 winners, sum -54.4 %, on 5 days); kept win rate 0.564 (all 0.524), kept mean 7.14 (all 5.99); shuffle p 0.121

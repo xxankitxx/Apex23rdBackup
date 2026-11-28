@@ -1,0 +1,19 @@
+  idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+vband2 judged normal        90     170     1.89     36.5      -0.66   -133.4     -1.48 -0.88     30.0      -34.5          375.8            99.0       -276.8            361            34.9           36.2
+vband2 judged expiry         0       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN            0.0             0.0          0.0              0             NaN            NaN
+vband2 window normal        14      27     1.93     18.5      -3.07    -87.5     -6.25 -1.44      2.0      -28.3          272.2           162.4       -109.8             68            32.4           40.0
+vband2 window expiry         4       5     1.25      0.0     -12.08    -55.7    -13.92 -1.71      0.0      -31.2           95.7            86.7         -9.0             86            38.4           38.8
+vband2 84s
+       idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+vband2_wide judged normal        90     160     1.78     40.0      -0.27    -27.2     -0.30 -0.14     34.0      -44.9          375.8           193.8       -182.0            326            36.8           36.2
+vband2_wide judged expiry         0       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN            0.0             0.0          0.0              0             NaN            NaN
+vband2_wide window normal        14      24     1.71     25.0      -4.00   -103.9     -7.42 -1.66      4.0      -39.7          272.2           143.2       -129.0             62            33.9           40.0
+vband2_wide window expiry         4       5     1.25      0.0     -12.08    -55.7    -13.92 -1.71      0.0      -31.2           95.7            86.7         -9.0             86            38.4           38.8
+vband2_wide 87s
+           idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+vband2_wide_g15 judged normal        90     171     1.90     38.0      -0.80   -108.2     -1.20 -0.54     33.0      -44.7          375.8           -33.1       -408.9            334            36.8           36.2
+vband2_wide_g15 judged expiry         0       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN            0.0             0.0          0.0              0             NaN            NaN
+vband2_wide_g15 window normal        14      29     2.07     31.0      -2.67    -85.1     -6.08 -1.20      5.0      -39.6          272.2           175.2        -97.0             64            35.9           40.0
+vband2_wide_g15 window expiry         4       5     1.25      0.0     -12.08    -55.7    -13.92 -1.71      0.0      -31.2           95.7            86.7         -9.0             86            38.4           38.8
+vband2_wide_g15 89s
+done

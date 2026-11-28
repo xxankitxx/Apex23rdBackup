@@ -1,0 +1,133 @@
+  var  split   days  sessions  trades  per_day  winners  per_trade  day_sum     t  days_up  days_down
+ idea  found normal        90     275     3.06     38.9       1.36    411.8  1.31       31         48
+ idea  found expiry        23      97     4.22     36.1       4.09    417.2  1.67       11         10
+ idea judged normal        90     291     3.23     36.1       1.14    250.9  0.82       27         43
+ idea judged expiry         3       4     1.33      0.0      -7.75    -30.5 -1.94        0          2
+ idea window normal        14      63     4.50     30.2      -1.26    -93.1 -1.28        5          9
+ idea window expiry         4      20     5.00     25.0      -7.30   -132.2 -5.04        0          4
+  d30  found normal        90     275     3.06     40.4       1.40    399.2  1.31       35         44
+  d30  found expiry        23      97     4.22     33.0       2.72    336.5  1.16       10         11
+  d30 judged normal        90     295     3.28     35.3       0.36    -43.7 -0.18       28         42
+  d30 judged expiry         3       4     1.33      0.0     -12.24    -46.2 -1.81        0          2
+  d30 window normal        14      64     4.57     29.7      -1.65   -110.4 -1.30        4         10
+  d30 window expiry         4      19     4.75     21.1      -3.00    -67.9 -2.69        1          3
+ d120  found normal        90     287     3.19     37.6       0.57    133.8  0.50       33         46
+ d120  found expiry        23      99     4.30     33.3       2.38    355.1  1.00        7         14
+ d120 judged normal        90     293     3.26     36.9       0.65    161.6  0.55       34         36
+ d120 judged expiry         3       4     1.33      0.0     -12.46    -45.6 -1.60        0          2
+ d120 window normal        14      63     4.50     27.0      -1.89   -113.5 -1.35        4         10
+ d120 window expiry         4      19     4.75     31.6      -0.82    -34.7 -0.63        1          3
+ind11  found normal        90     275     3.06     30.9      -0.73    -29.6 -0.08       28         51
+ind11  found expiry        23      97     4.22     27.8      -3.98   -331.5 -2.18        3         18
+ind11 judged normal        90     291     3.23     37.8       0.81    250.0  0.74       26         44
+ind11 judged expiry         3       4     1.33     50.0      18.20     72.2  0.75        1          1
+ind11 window normal        14      63     4.50     27.0       0.20    -40.3 -0.60        7          7
+ind11 window expiry         4      20     5.00     35.0      -2.67    -59.1 -1.47        1          3
+ind23  found normal        90     275     3.06     28.0      -1.71   -215.0 -0.37       19         60
+ind23  found expiry        23      97     4.22     40.2       0.60    225.7  0.54        6         15
+ind23 judged normal        90     291     3.23     36.4       0.56    261.8  0.64       26         44
+ind23 judged expiry         3       4     1.33     50.0      11.62     35.8  0.63        1          1
+ind23 window normal        14      63     4.50     22.2      -1.95   -135.0 -1.40        4         10
+ind23 window expiry         4      20     5.00     45.0       5.43    106.1  0.83        2          2
+ind37  found normal        90     275     3.06     33.8       0.22    701.7  0.67       26         53
+ind37  found expiry        23      97     4.22     17.5      -5.43   -521.1 -5.62        1         20
+ind37 judged normal        90     291     3.23     34.0       0.21     -9.3 -0.03       27         43
+ind37 judged expiry         3       4     1.33     25.0      -5.53    -18.3 -0.45        1          1
+ind37 window normal        14      63     4.50     41.3       0.09     13.1  0.10        6          8
+ind37 window expiry         4      20     5.00     25.0       0.67     -3.5 -0.04        1          3
+ind51  found normal        90     275     3.06     29.5      -0.86   -298.9 -1.24       27         52
+ind51  found expiry        23      97     4.22     25.8      -3.34   -312.1 -2.54        4         17
+ind51 judged normal        90     291     3.23     37.8       0.19    148.3  0.41       26         44
+ind51 judged expiry         3       4     1.33     75.0      16.64     59.7  1.80        2          0
+ind51 window normal        14      63     4.50     33.3      -0.46    -68.1 -0.87        5          9
+ind51 window expiry         4      20     5.00     30.0       0.62     -2.9 -0.03        2          2
+ind73  found normal        90     275     3.06     25.5      -1.52   -367.4 -1.16       21         58
+ind73  found expiry        23      97     4.22     34.0      -0.85   -117.5 -0.82        6         15
+ind73 judged normal        90     291     3.23     35.7       0.08     75.5  0.21       25         45
+ind73 judged expiry         3       4     1.33     50.0      12.19     48.0  1.26        2          0
+ind73 window normal        14      63     4.50     31.7      -0.64    -46.3 -0.41        4         10
+ind73 window expiry         4      20     5.00     45.0       6.49    117.0  1.09        2          2
+seq11  found normal        90     275     3.06     24.0      -3.90   -971.7 -4.32       20         59
+seq11  found expiry        23      97     4.22     34.0       0.81      0.8  0.01       11         10
+seq11 judged normal        90     287     3.19     28.6      -2.68   -787.5 -3.98       18         52
+seq11 judged expiry         3       4     1.33     25.0      -6.99    -20.5 -0.37        1          1
+seq11 window normal        14      62     4.43     30.6      -1.94   -104.3 -0.91        5          9
+seq11 window expiry         4      20     5.00     35.0      -5.46   -100.2 -1.49        1          3
+seq23  found normal        90     274     3.04     26.3      -2.91   -752.9 -2.80       16         63
+seq23  found expiry        23      97     4.22     32.0      -0.44    -41.3 -0.23        6         15
+seq23 judged normal        90     286     3.18     25.5      -3.36   -854.0 -3.31       16         54
+seq23 judged expiry         3       4     1.33     25.0       1.96     -1.8 -1.45        0          2
+seq23 window normal        14      63     4.50     20.6      -2.49   -174.1 -2.12        5          9
+seq23 window expiry         4      20     5.00     15.0      -8.15   -139.5 -3.01        0          4
+seq37  found normal        90     274     3.04     23.7      -3.27   -783.6 -2.84       19         60
+seq37  found expiry        23      95     4.13     25.3      -4.68   -389.2 -3.06        4         17
+seq37 judged normal        90     290     3.22     26.6      -3.11   -908.8 -4.28       19         51
+seq37 judged expiry         3       4     1.33     75.0      13.18     47.9  1.01        2          0
+seq37 window normal        14      63     4.50     22.2      -3.57   -235.5 -2.96        3         11
+seq37 window expiry         4      20     5.00     25.0      -1.74    -35.2 -0.57        2          2
+seq51  found normal        90     273     3.03     26.4      -3.59   -844.6 -3.06       17         62
+seq51  found expiry        23      97     4.22     21.6      -5.72   -472.3 -3.63        4         17
+seq51 judged normal        90     286     3.18     24.8      -3.68  -1080.2 -6.10       12         58
+seq51 judged expiry         3       4     1.33      0.0     -11.63    -41.8 -1.36        0          2
+seq51 window normal        14      62     4.43     24.2      -4.05   -257.6 -4.50        1         13
+seq51 window expiry         4      20     5.00     20.0      -4.02    -90.1 -2.57        0          4
+seq73  found normal        90     274     3.04     25.5      -2.95   -742.1 -2.76       21         58
+seq73  found expiry        23      97     4.22     27.8      -1.13   -179.9 -1.51        6         15
+seq73 judged normal        90     285     3.17     25.6      -2.77   -821.2 -4.26       15         55
+seq73 judged expiry         3       4     1.33      0.0      -8.06    -32.1 -2.00        0          2
+seq73 window normal        14      63     4.50     17.5      -3.30   -213.0 -2.85        4         10
+seq73 window expiry         4      20     5.00     30.0      -2.02    -56.5 -1.86        1          3
+
+NULL SUMMARY (mean / sd over 5 seeds) vs idea
+ind  found   normal  null trades  275.0  per_trade  -0.92 (sd  0.76)  day_sum   -41.8 (sd  434.5)  winners  29.5  | idea per_trade   1.36 day_sum   411.8
+ind  found   expiry  null trades   97.0  per_trade  -2.60 (sd  2.44)  day_sum  -211.3 (sd  283.0)  winners  29.1  | idea per_trade   4.09 day_sum   417.2
+ind  judged  normal  null trades  291.0  per_trade   0.37 (sd  0.30)  day_sum   145.3 (sd  115.5)  winners  36.3  | idea per_trade   1.14 day_sum   250.9
+ind  judged  expiry  null trades    4.0  per_trade  10.62 (sd  9.46)  day_sum    39.5 (sd   35.0)  winners  50.0  | idea per_trade  -7.75 day_sum   -30.5
+ind  window  normal  null trades   63.0  per_trade  -0.55 (sd  0.86)  day_sum   -55.3 (sd   53.6)  winners  31.1  | idea per_trade  -1.26 day_sum   -93.1
+ind  window  expiry  null trades   20.0  per_trade   2.11 (sd  3.79)  day_sum    31.5 (sd   76.6)  winners  36.0  | idea per_trade  -7.30 day_sum  -132.2
+seq  found   normal  null trades  274.0  per_trade  -3.32 (sd  0.42)  day_sum  -819.0 (sd   94.2)  winners  25.2  | idea per_trade   1.36 day_sum   411.8
+seq  found   expiry  null trades   96.6  per_trade  -2.23 (sd  2.82)  day_sum  -216.4 (sd  208.9)  winners  28.1  | idea per_trade   4.09 day_sum   417.2
+seq  judged  normal  null trades  286.8  per_trade  -3.12 (sd  0.41)  day_sum  -890.3 (sd  115.2)  winners  26.2  | idea per_trade   1.14 day_sum   250.9
+seq  judged  expiry  null trades    4.0  per_trade  -2.31 (sd 10.00)  day_sum    -9.7 (sd   35.5)  winners  25.0  | idea per_trade  -7.75 day_sum   -30.5
+seq  window  normal  null trades   62.6  per_trade  -3.07 (sd  0.85)  day_sum  -196.9 (sd   60.3)  winners  23.0  | idea per_trade  -1.26 day_sum   -93.1
+seq  window  expiry  null trades   20.0  per_trade  -4.28 (sd  2.65)  day_sum   -84.3 (sd   40.4)  winners  25.0  | idea per_trade  -7.30 day_sum  -132.2
+
+IDEA by regime tag
+found normal fa_S10 {'trades': 238, 'winners': np.float64(39.1), 'per_trade': np.float64(1.06), 'day_sum': np.float64(273.0), 't': np.float64(1.06)}
+found normal fo_S60 {'trades': 37, 'winners': np.float64(37.8), 'per_trade': np.float64(3.34), 'day_sum': np.float64(120.6), 't': np.float64(0.74)}
+found expiry fa_S10 {'trades': 87, 'winners': np.float64(36.8), 'per_trade': np.float64(3.42), 'day_sum': np.float64(305.6), 't': np.float64(1.3)}
+found expiry fo_S60 {'trades': 10, 'winners': np.float64(30.0), 'per_trade': np.float64(9.92), 'day_sum': np.float64(188.8), 't': np.float64(0.77)}
+judged normal fa_S10 {'trades': 251, 'winners': np.float64(35.9), 'per_trade': np.float64(1.33), 'day_sum': np.float64(320.8), 't': np.float64(0.95)}
+judged normal fo_S60 {'trades': 40, 'winners': np.float64(37.5), 'per_trade': np.float64(-0.04), 'day_sum': np.float64(-13.9), 't': np.float64(-0.15)}
+judged expiry fa_S10 {'trades': 3, 'winners': np.float64(0.0), 'per_trade': np.float64(-8.15), 'day_sum': np.float64(-24.4), 't': np.float64(-1.61)}
+judged expiry fo_S60 {'trades': 1, 'winners': np.float64(0.0), 'per_trade': np.float64(-6.56), 'day_sum': np.float64(-6.6), 't': np.float64(-1.0)}
+window normal fa_S10 {'trades': 57, 'winners': np.float64(29.8), 'per_trade': np.float64(-1.39), 'day_sum': np.float64(-85.0), 't': np.float64(-1.07)}
+window normal fo_S60 {'trades': 6, 'winners': np.float64(33.3), 'per_trade': np.float64(-0.01), 'day_sum': np.float64(-0.0), 't': np.float64(-0.0)}
+window expiry fa_S10 {'trades': 18, 'winners': np.float64(22.2), 'per_trade': np.float64(-7.42), 'day_sum': np.float64(-124.0), 't': np.float64(-5.52)}
+window expiry fo_S60 {'trades': 2, 'winners': np.float64(50.0), 'per_trade': np.float64(-6.21), 'day_sum': np.float64(-12.4), 't': np.float64(-0.76)}
+ind found normal fa_S10 null per_trade mean -2.86 [np.float64(-1.83), np.float64(-4.31), np.float64(-2.0), np.float64(-2.34), np.float64(-3.83)]
+ind found normal fo_S60 null per_trade mean 11.56 [np.float64(6.35), np.float64(14.96), np.float64(14.52), np.float64(8.62), np.float64(13.34)]
+ind judged normal fa_S10 null per_trade mean -0.81 [np.float64(-0.48), np.float64(-1.02), np.float64(-0.62), np.float64(-0.83), np.float64(-1.09)]
+ind judged normal fo_S60 null per_trade mean 7.77 [np.float64(8.93), np.float64(10.5), np.float64(5.43), np.float64(6.6), np.float64(7.41)]
+seq found normal fa_S10 null per_trade mean -5.14 [np.float64(-5.97), np.float64(-4.77), np.float64(-5.28), np.float64(-5.52), np.float64(-4.15)]
+seq found normal fo_S60 null per_trade mean 8.3 [np.float64(9.44), np.float64(8.98), np.float64(9.65), np.float64(8.68), np.float64(4.75)]
+seq judged normal fa_S10 null per_trade mean -4.38 [np.float64(-4.18), np.float64(-4.8), np.float64(-4.01), np.float64(-4.95), np.float64(-3.95)]
+seq judged normal fo_S60 null per_trade mean 4.64 [np.float64(6.56), np.float64(5.52), np.float64(2.53), np.float64(4.1), np.float64(4.47)]
+
+CONCENTRATION normal found+judged: total day_sum 662.7; without the 5 best trades 160.2; share 75.8 %; sum of 5 best rets 601.9 (90.8 % of total); top5 = [172.6, 154.4, 121.6, 83.0, 70.3]
+            day     tag side   i_in         ret    why   price
+465  2026-02-02  fa_S10   CE   7740  172.580853  TRAIL   model
+389  2026-01-12  fa_S10   CE   8340  154.432934  TRAIL   model
+83   2026-06-12  fo_S60   CE  15540  121.592734   TIME  realiv
+439  2026-01-23  fa_S10   PE  12660   82.998551  TRAIL   model
+108  2026-07-15  fa_S10   PE   8340   70.314175  TRAIL  realiv
+
+CONCENTRATION all found+judged: total day_sum 1079.9; without the 5 best trades 525.0; share 51.4 %; sum of 5 best rets 641.5 (59.4 % of total); top5 = [172.6, 154.4, 121.6, 109.1, 83.8]
+            day     tag side   i_in         ret         why   price
+562  2026-02-02  fa_S10   CE   7740  172.580853       TRAIL   model
+486  2026-01-12  fa_S10   CE   8340  154.432934       TRAIL   model
+103  2026-06-12  fo_S60   CE  15540  121.592734        TIME  realiv
+59   2026-06-02  fa_S10   CE   3660  109.069276  PREM_TRAIL  realiv
+294  2026-09-29  fa_S10   CE   6660   83.786973  PREM_TRAIL  realiv
+
+phase A trades 749 phase B idea trades 750 ret sum A 839.98 B 847.72

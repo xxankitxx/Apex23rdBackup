@@ -1,0 +1,50 @@
+trades 453 day_sum found+judged 811.7 top5 [172.6, 150.9, 103.3, 63.9, 56.9] sum 547.5 share% (sum) 67.4 | without top5 324.6 share% (removal) 60.0
+       day  split side   tag  i_in        ret   why  price
+2026-02-02 judged   CE ml_B2  7740 172.580853 TRAIL  model
+2026-01-12 judged   CE ml_B3  8280 150.879587 TRAIL  model
+2026-06-12  found   CE ml_B4 15480 103.264691  TIME realiv
+2026-02-25 judged   PE ml_B2  7260  63.900380  TIME realiv
+2026-06-24  found   CE ml_B1  2220  56.863292  TIME realiv
+without top10: day_sum 86.4
+without top20: day_sum -372.8
+           sum  count
+day                  
+2025-11  -68.1      9
+2025-12   79.8     17
+2026-01   86.7     16
+2026-02  195.1     16
+2026-03   97.7     14
+2026-04   72.5     16
+2026-05  -20.9     15
+2026-06  273.1     16
+2026-07  197.1     19
+2026-08   60.6     17
+2026-09  -25.8     16
+2026-10 -219.6     16
+2026-11  -98.3      7
+        count  mean  <lambda_0>
+price                          
+model     141  2.26       40.43
+realiv    129  2.06       37.98
+              count   mean
+split  tag                
+found  ml_B1     48   0.77
+       ml_B2     26   2.94
+       ml_B3     68   1.87
+       ml_B4     41   2.07
+judged ml_B1     64   2.12
+       ml_B2     53   1.88
+       ml_B3    100   0.99
+       ml_B4     53   4.72
+window ml_B1     15  -4.68
+       ml_B2      2 -12.26
+       ml_B3     21  -3.62
+       ml_B4      6  -2.72
+             count  mean
+split  side             
+found  CE      111  2.51
+       PE       72  0.64
+judged CE      178  3.15
+       PE       92  0.25
+window CE       15 -6.01
+       PE       29 -3.34

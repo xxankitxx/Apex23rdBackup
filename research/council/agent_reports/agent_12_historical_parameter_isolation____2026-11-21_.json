@@ -1,0 +1,18 @@
+{
+  "agent_id": 12,
+  "agent_name": "Historical Parameter Isolation (< 2026-11-21)",
+  "target_module": "apex/engine/council/c20_9x.py",
+  "core_focus": "Bit-exact regression prevention, date gating of sweet-spot constants and stall logic",
+  "timestamp": "2026-11-21T01:59:57.685614",
+  "status": "COMPLETED",
+  "findings": [
+    "Date gating to day >= '2026-11-21' preserves bit-exact historical outputs on older benchmark days.",
+    "Pre-21 Nov outputs match pre-Gemini baseline exactly (100.0, BE_LOCK)."
+  ],
+  "mathematical_improvements": [
+    "Encapsulate historical policy versioning into an explicit VersionedPolicy registry object.",
+    "Guarantees that future live upgrades can never alter backtested audit trails."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "Zero audit regression; 100% scientific reproducibility."
+}

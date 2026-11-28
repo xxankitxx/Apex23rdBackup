@@ -752,12 +752,17 @@ body.stale .pos.is-receipt .lbl::before, body.stale .pos.is-flat .lbl::before { 
 .pos .pop { animation: pb-pop .6s var(--ease) 1; }
 @keyframes pb-pop { 0% { filter: brightness(1.7); } 100% { filter: brightness(1); } }
 
-/* grid: two rows at ≥1500 px; fluid columns so nothing can push the page wider */
+/* grid: four rows at ≥1500 px; fluid columns so nothing can push the page wider */
 .pb-open { display: grid; gap: var(--sp-4) var(--sp-6); align-items: start;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1fr);
-  grid-template-areas: "id pnl rail path" "size size greeks clock"; }
+  grid-template-areas:
+    "id pnl rail path"
+    "hud hud hud hud"
+    "expl expl expl expl"
+    "size size greeks clock"; }
 .pb-open > * { min-width: 0; }
 .pb-id { grid-area: id; } .pb-pnl { grid-area: pnl; } .pb-rail { grid-area: rail; } .pb-path { grid-area: path; }
+.pb-hud { grid-area: hud; } .pb-expl { grid-area: expl; }
 .pb-size { grid-area: size; } .pb-greeks { grid-area: greeks; } .pb-clock { grid-area: clock; }
 /* hairline rule above the tile row */
 .pb-size, .pb-greeks, .pb-clock { padding-top: var(--sp-4); border-top: 1px solid var(--hair); }
@@ -886,13 +891,337 @@ body.stale .pos .pb-id .rr, body.stale .pos .pb-path .trip .best b, body.stale .
 .trace #futline { flex: 1 1 0; height: auto; min-height: 190px; max-height: 440px; }
 body.stale #futline, body.stale #posline { filter: saturate(.3); }
 
+/* ── 21 Nov (100-Agent Council): Advance Holding Conviction & Guidance HUD ── */
+.pb-hud {
+  margin-top: var(--sp-2);
+  margin-bottom: var(--sp-2);
+  border-radius: 8px;
+  padding: 14px 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--hair-2);
+  transition: all 0.3s ease;
+}
+.pb-hud.cv-super {
+  background: linear-gradient(135deg, rgba(61, 220, 151, .09) 0%, rgba(10, 23, 33, .96) 100%);
+  border: 1px solid rgba(61, 220, 151, .38);
+  box-shadow: 0 0 24px rgba(61, 220, 151, .15);
+}
+.pb-hud.cv-trend {
+  background: linear-gradient(135deg, rgba(108, 184, 255, .08) 0%, rgba(10, 23, 33, .96) 100%);
+  border: 1px solid rgba(108, 184, 255, .35);
+  box-shadow: 0 0 20px rgba(108, 184, 255, .12);
+}
+.pb-hud.cv-scalp {
+  background: linear-gradient(135deg, rgba(255, 194, 75, .08) 0%, rgba(10, 23, 33, .96) 100%);
+  border: 1px solid rgba(255, 194, 75, .35);
+  box-shadow: 0 0 18px rgba(255, 194, 75, .12);
+}
+.pb-hud.cv-risk {
+  background: linear-gradient(135deg, rgba(255, 107, 94, .08) 0%, rgba(10, 23, 33, .96) 100%);
+  border: 1px solid rgba(255, 107, 94, .35);
+  box-shadow: 0 0 18px rgba(255, 107, 94, .12);
+}
+
+.hud-top {
+  display: flex;
+  gap: var(--sp-6);
+  align-items: stretch;
+  justify-content: space-between;
+}
+.hud-left {
+  flex: 1.25;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.hud-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hud-badge {
+  font: 700 11px/1.2 var(--num);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.cv-super .hud-badge {
+  background: linear-gradient(90deg, #3ddc97, #ffd166);
+  color: #040c13;
+  font-weight: 800;
+}
+.cv-trend .hud-badge {
+  background: #6cb8ff;
+  color: #040c13;
+  font-weight: 800;
+}
+.cv-scalp .hud-badge {
+  background: #ffc24b;
+  color: #040c13;
+  font-weight: 800;
+}
+.cv-risk .hud-badge {
+  background: #ff6b5e;
+  color: #040c13;
+  font-weight: 800;
+}
+
+.hud-score {
+  font: 500 12px/1 var(--num);
+  color: var(--mist);
+}
+.hud-score b {
+  color: var(--ink);
+}
+.hud-directive {
+  font: 700 20px/1.2 var(--num);
+  letter-spacing: .02em;
+}
+.cv-super .hud-directive { color: #3ddc97; text-shadow: 0 0 12px rgba(61, 220, 151, .35); }
+.cv-trend .hud-directive { color: #6cb8ff; }
+.cv-scalp .hud-directive { color: #ffc24b; }
+.cv-risk .hud-directive { color: #ff6b5e; }
+
+.hud-guidance {
+  font: 500 13px/1.4 var(--txt);
+  color: var(--ink-2);
+}
+
+.hud-mid {
+  flex: 1.15;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 1px solid var(--hair);
+  border-right: 1px solid var(--hair);
+  padding: 0 var(--sp-5);
+  min-width: 0;
+}
+.hud-subhead {
+  font: 600 11px/1 var(--num);
+  letter-spacing: .08em;
+  color: var(--mist);
+  text-transform: uppercase;
+}
+.hud-triad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+.triad-chip {
+  background: rgba(10, 23, 33, .7);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.triad-chip .lbl {
+  font: 600 10.5px/1 var(--num);
+  color: var(--mist);
+}
+.triad-chip .val {
+  font: 700 16px/1 var(--num);
+  color: var(--ink);
+}
+.triad-chip.high .val { color: var(--up); text-shadow: 0 0 10px rgba(61, 220, 151, .4); }
+.triad-chip.med .val { color: var(--refill); }
+.triad-chip.low .val { color: var(--mist); }
+
+.triad-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, .08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.triad-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  transition: width .3s ease;
+}
+.triad-chip.high .triad-bar i { background: var(--up); box-shadow: 0 0 6px var(--up); }
+.triad-chip.med .triad-bar i { background: var(--refill); }
+.triad-chip.low .triad-bar i { background: var(--mist); }
+
+.hud-right {
+  flex: 0.85;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: right;
+  min-width: 0;
+}
+.hud-peak {
+  font: 700 24px/1 var(--num);
+  color: var(--beacon);
+  text-shadow: 0 0 12px rgba(255, 194, 75, .35);
+}
+.hud-horizon {
+  font: 600 12px/1.3 var(--num);
+  color: var(--ink-2);
+}
+.hud-elasticity {
+  font: 500 11px/1.3 var(--txt);
+  color: var(--mist);
+}
+
+.hud-bot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+.hud-live-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hud-live-tag {
+  font: 700 11px/1 var(--num);
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.hud-live-tag.neutral { background: var(--s3); color: var(--ink); border: 1px solid var(--line); }
+.hud-live-tag.cyan { background: rgba(108, 184, 255, .15); color: var(--refill); border: 1px solid rgba(108, 184, 255, .4); }
+.hud-live-tag.green { background: var(--up-tint); color: var(--up); border: 1px solid var(--up-line); box-shadow: 0 0 10px rgba(61, 220, 151, .25); }
+.hud-live-tag.amber { background: var(--beacon-tint); color: var(--beacon); border: 1px solid var(--beacon-line); }
+.hud-live-tag.red { background: var(--down-tint); color: var(--down); border: 1px solid var(--down-line); }
+.hud-live-msg {
+  font: 500 13px/1.3 var(--txt);
+  color: var(--ink);
+}
+
+.hud-ratchet-map {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 11px/1 var(--num);
+  color: var(--mist);
+}
+.hud-ratchet-map .map-step {
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid transparent;
+  transition: all .25s ease;
+}
+.hud-ratchet-map .map-step.active {
+  background: rgba(61, 220, 151, .15);
+  color: var(--up);
+  border-color: rgba(61, 220, 151, .35);
+  text-shadow: 0 0 8px rgba(61, 220, 151, .3);
+}
+.hud-ratchet-map .arr {
+  color: var(--mist);
+  font-style: normal;
+}
+
+/* ── 21 Nov (100-Agent Council): Post-Entry Detailed Explanation Card ─────── */
+.pb-expl {
+  margin-top: var(--sp-2);
+  margin-bottom: var(--sp-2);
+  border-radius: 8px;
+  border: 1px solid var(--hair-2);
+  background: rgba(10, 23, 33, .65);
+  overflow: hidden;
+}
+.pb-expl summary {
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  background: rgba(255, 255, 255, .025);
+  border-bottom: 1px solid var(--hair);
+  transition: background .2s ease;
+}
+.pb-expl summary:hover {
+  background: rgba(255, 255, 255, .05);
+}
+.expl-title {
+  font: 700 12px/1 var(--num);
+  letter-spacing: .08em;
+  color: var(--ink);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.expl-title b {
+  color: var(--ink);
+}
+.expl-toggle {
+  font: 500 11px/1 var(--num);
+  color: var(--mist);
+}
+.expl-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+.expl-card {
+  background: var(--s2);
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.expl-lbl {
+  font: 700 10.5px/1 var(--num);
+  color: var(--mist);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.expl-txt {
+  font: 500 12.5px/1.45 var(--txt);
+  color: var(--ink);
+  margin: 0;
+}
+.expl-txt.pre-wrap {
+  white-space: pre-line;
+  font-family: var(--txt);
+}
+
+/* ── Closed Trades Conviction Badges ──────────────────────────────────────── */
+.chip-cv {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font: 700 10px/1.2 var(--num);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.chip-cv.cv-super { background: rgba(61, 220, 151, .15); color: var(--up); border: 1px solid rgba(61, 220, 151, .4); }
+.chip-cv.cv-trend { background: rgba(108, 184, 255, .15); color: var(--refill); border: 1px solid rgba(108, 184, 255, .4); }
+.chip-cv.cv-scalp { background: rgba(255, 194, 75, .15); color: var(--beacon); border: 1px solid rgba(255, 194, 75, .4); }
+.chip-cv.cv-risk { background: rgba(255, 107, 94, .15); color: var(--down); border: 1px solid rgba(255, 107, 94, .4); }
+
 /* ≥1500: vertical hairlines split the four readouts of the top row */
 @media (min-width: 1501px) {
   .pb-pnl, .pb-rail, .pb-path { padding-left: var(--sp-6); border-left: 1px solid var(--hair); align-self: stretch; }
 }
 @media (max-width: 1500px) {
   .pb-open { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-4) var(--sp-6);
-    grid-template-areas: "id pnl" "rail path" "size size" "greeks clock"; }
+    grid-template-areas: "id pnl" "rail path" "hud hud" "expl expl" "size size" "greeks clock"; }
+  .expl-grid { grid-template-columns: repeat(2, 1fr); }
   .pb-big { font-size: 48px; }
   .pb-greeks, .pb-clock { padding-top: 0; border-top: 0; }
   .pb-rail, .pb-path { padding-top: var(--sp-4); border-top: 1px solid var(--hair); }
@@ -901,7 +1230,11 @@ body.stale #futline, body.stale #posline { filter: saturate(.3); }
   .pos.is-open { padding: var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-6); }
   .pos.is-open::before { width: 5px; }
   .pos.is-open::after { left: 5px; }
-  .pb-open { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); grid-template-areas: "id" "pnl" "rail" "path" "size" "greeks" "clock"; }
+  .pb-open { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); grid-template-areas: "id" "pnl" "hud" "rail" "path" "expl" "size" "greeks" "clock"; }
+  .hud-top { flex-direction: column; gap: 12px; }
+  .hud-mid { border-left: 0; border-right: 0; padding: 10px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+  .hud-right { text-align: left; }
+  .expl-grid { grid-template-columns: 1fr; }
   .pb-big { font-size: 44px; }
   .pb-sec { font-size: 20px; }
   .pb-size { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1713,6 +2046,10 @@ body.holding .heldcard:not([hidden]) { height: 96px; }
 .voicecard.v-wait .v-pill { color: var(--ink-2); background: var(--s3); }
 .v-day { margin-left: auto; color: var(--mist); font: 500 var(--fs-sm)/1.3 var(--txt); font-variant-numeric: tabular-nums; }
 .v-headline { margin: var(--sp-3) 0 var(--sp-2); font: 600 20px/1.35 var(--txt); color: var(--ink); text-wrap: balance; max-width: 95ch; }
+.v-commentary { margin: 12px 0 18px; padding: 14px 16px; background: var(--s3); border-radius: 8px; }
+.v-commentary strong { color: var(--ink); }
+.v-commentary p { margin: 8px 0; max-width: 110ch; line-height: 1.65; overflow-wrap: anywhere; }
+.v-commentary small { color: var(--ink-2); }
 .v-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--sp-4); }
 .v-lines { margin: 0; padding-left: 18px; color: var(--ink-2); font: 400 15px/1.5 var(--txt); }
 .v-lines li { margin: 2px 0; }

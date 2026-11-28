@@ -1,0 +1,352 @@
+[
+ {
+  "gen": "greeks_select\\gen_gk_expiry.py",
+  "src": "fresh_modules",
+  "status": "ok",
+  "signals": 0,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 0,
+    "changed": false
+   },
+   {
+    "day": "2026-08-24",
+    "late": 0,
+    "changed": false
+   },
+   {
+    "day": "2026-06-16",
+    "late": 1,
+    "changed": true
+   }
+  ],
+  "secs": 11.7
+ },
+ {
+  "gen": "greeks_select\\gen_gk_mom.py",
+  "src": "fresh_modules",
+  "status": "ok",
+  "signals": 2,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 0,
+    "changed": true
+   },
+   {
+    "day": "2026-08-24",
+    "late": 1,
+    "changed": true
+   },
+   {
+    "day": "2026-06-16",
+    "late": 1,
+    "changed": true
+   }
+  ],
+  "secs": 11.0
+ },
+ {
+  "gen": "greeks_select\\gen_gk_mom_ng.py",
+  "src": "fresh_modules",
+  "status": "ok",
+  "signals": 2,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 0,
+    "changed": true
+   },
+   {
+    "day": "2026-08-24",
+    "late": 1,
+    "changed": true
+   },
+   {
+    "day": "2026-06-16",
+    "late": 1,
+    "changed": true
+   }
+  ],
+  "secs": 12.7
+ },
+ {
+  "gen": "oi_flow\\gen_cwab.py",
+  "src": "fresh_modules",
+  "status": "ok",
+  "signals": 26,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 0,
+    "changed": false
+   },
+   {
+    "day": "2026-08-24",
+    "late": 0,
+    "changed": false
+   },
+   {
+    "day": "2026-06-16",
+    "late": 19,
+    "changed": true
+   }
+  ],
+  "secs": 11.6
+ },
+ {
+  "gen": "oi_flow\\gen_cwab_h1800.py",
+  "src": "fresh_modules",
+  "status": "ok",
+  "signals": 26,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 0,
+    "changed": false
+   },
+   {
+    "day": "2026-08-24",
+    "late": 0,
+    "changed": false
+   },
+   {
+    "day": "2026-06-16",
+    "late": 19,
+    "changed": true
+   }
+  ],
+  "secs": 10.3
+ },
+ {
+  "gen": "oi_flow\\gen_cwab_nf.py",
+  "src": "fresh_modules",
+  "status": "ok",
+  "signals": 26,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 0,
+    "changed": false
+   },
+   {
+    "day": "2026-08-24",
+    "late": 0,
+    "changed": false
+   },
+   {
+    "day": "2026-06-16",
+    "late": 16,
+    "changed": true
+   }
+  ],
+  "secs": 11.2
+ },
+ {
+  "gen": "oi_flow\\gen_cwab_nf_h1800.py",
+  "src": "fresh_modules",
+  "status": "ok",
+  "signals": 26,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 0,
+    "changed": false
+   },
+   {
+    "day": "2026-08-24",
+    "late": 0,
+    "changed": false
+   },
+   {
+    "day": "2026-06-16",
+    "late": 16,
+    "changed": true
+   }
+  ],
+  "secs": 11.3
+ },
+ {
+  "gen": "scalp\\gen_scalp_accel.py",
+  "src": "fresh_modules",
+  "status": "ok",
+  "signals": 12,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 5,
+    "changed": true
+   },
+   {
+    "day": "2026-08-24",
+    "late": 2,
+    "changed": true
+   },
+   {
+    "day": "2026-06-16",
+    "late": 0,
+    "changed": false
+   }
+  ],
+  "secs": 9.0
+ },
+ {
+  "gen": "scalp\\gen_scalp_burst.py",
+  "src": "fresh_modules",
+  "status": "ok",
+  "signals": 18,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 8,
+    "changed": true
+   },
+   {
+    "day": "2026-08-24",
+    "late": 3,
+    "changed": true
+   },
+   {
+    "day": "2026-06-16",
+    "late": 0,
+    "changed": false
+   }
+  ],
+  "secs": 9.2
+ },
+ {
+  "gen": "scalp\\gen_scalp_expfade.py",
+  "src": "fresh_modules",
+  "status": "ok",
+  "signals": 3,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 0,
+    "changed": false
+   },
+   {
+    "day": "2026-08-24",
+    "late": 0,
+    "changed": false
+   },
+   {
+    "day": "2026-06-16",
+    "late": 1,
+    "changed": true
+   }
+  ],
+  "secs": 9.8
+ },
+ {
+  "gen": "vwap\\gen_vband2.py",
+  "src": "fresh_modules",
+  "status": "ok",
+  "signals": 14,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 1,
+    "changed": true
+   },
+   {
+    "day": "2026-08-24",
+    "late": 2,
+    "changed": true
+   },
+   {
+    "day": "2026-06-16",
+    "late": 4,
+    "changed": true
+   }
+  ],
+  "secs": 10.7
+ },
+ {
+  "gen": "vwap\\gen_vband2_wide.py",
+  "src": "fresh_modules",
+  "status": "ok",
+  "signals": 14,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 1,
+    "changed": true
+   },
+   {
+    "day": "2026-08-24",
+    "late": 2,
+    "changed": true
+   },
+   {
+    "day": "2026-06-16",
+    "late": 4,
+    "changed": true
+   }
+  ],
+  "secs": 10.6
+ },
+ {
+  "gen": "vwap\\gen_vband2_wide_g15.py",
+  "src": "fresh_modules",
+  "status": "ok",
+  "signals": 18,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 1,
+    "changed": true
+   },
+   {
+    "day": "2026-08-24",
+    "late": 3,
+    "changed": true
+   },
+   {
+    "day": "2026-06-16",
+    "late": 5,
+    "changed": true
+   }
+  ],
+  "secs": 11.5
+ },
+ {
+  "gen": "ml_linear\\gen_B.py",
+  "src": "fresh_modules",
+  "status": "ok, insensitive?",
+  "signals": 10,
+  "leaks": [],
+  "sensitivity": [
+   {
+    "day": "2026-06-04",
+    "late": 5,
+    "changed": false
+   },
+   {
+    "day": "2026-08-24",
+    "late": 0,
+    "changed": false
+   },
+   {
+    "day": "2026-06-16",
+    "late": 0,
+    "changed": false
+   }
+  ],
+  "secs": 11.2
+ }
+]

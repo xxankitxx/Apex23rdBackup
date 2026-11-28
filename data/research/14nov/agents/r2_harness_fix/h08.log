@@ -1,0 +1,27 @@
+{
+ "days": 66,
+ "signals_raw": 1844,
+ "signals_spot": 1511,
+ "signals_changed": 451,
+ "found": {
+  "days": 37,
+  "raw_trades": 79,
+  "raw_day_sum": 95.9,
+  "spot_trades": 76,
+  "spot_day_sum": 132.9
+ },
+ "judged": {
+  "days": 25,
+  "raw_trades": 80,
+  "raw_day_sum": 60.2,
+  "spot_trades": 72,
+  "spot_day_sum": 24.6
+ },
+ "window": {
+  "days": 4,
+  "raw_trades": 18,
+  "raw_day_sum": -13.7,
+  "spot_trades": 18,
+  "spot_day_sum": -6.7
+ }
+}

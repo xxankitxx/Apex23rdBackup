@@ -1,0 +1,76 @@
+                         book family council  account shadow_policy   twin  gen  rules  control  in_live_pool                                                                 params
+19              spot_dc12_t12   spot     NaN    False           NaN  False  NaN    NaN    False         False   {"spot_dc": 720, "spot_trail": 12.0, "swing": true, "cooldown_s": 0}
+20        spot_dc12_t12_first   spot     NaN    False           NaN  False  NaN    NaN    False         False   {"spot_dc": 720, "spot_trail": 12.0, "swing": true, "cooldown_s": 0}
+21         spot_dc12_t12_1130   spot     NaN    False           NaN  False  NaN    NaN    False         False   {"spot_dc": 720, "spot_trail": 12.0, "swing": true, "cooldown_s": 0}
+22       spot_dc12_t12_nolock   spot     NaN    False           NaN  False  NaN    NaN    False         False   {"spot_dc": 720, "spot_trail": 12.0, "swing": true, "cooldown_s": 0}
+23                  spot_pb45   spot     NaN    False           NaN  False  NaN    NaN    False         False  {"spot_dc": 720, "spot_trail": 12.0, "swing": false, "cooldown_s": 0}
+24                  spot_dual   spot     NaN    False           NaN  False  NaN    NaN    False         False   {"spot_dc": 720, "spot_trail": 12.0, "swing": true, "cooldown_s": 0}
+25               spot_dual_rg   spot     NaN    False           NaN  False  NaN    NaN    False         False   {"spot_dc": 720, "spot_trail": 12.0, "swing": true, "cooldown_s": 0}
+26              spot_dual_lvl   spot     NaN    False           NaN  False  NaN    NaN    False         False   {"spot_dc": 720, "spot_trail": 12.0, "swing": true, "cooldown_s": 0}
+27             spot_ft_prem10   spot     NaN    False           NaN  False  NaN    NaN    False         False   {"spot_dc": 720, "spot_trail": 12.0, "swing": true, "cooldown_s": 0}
+28                 spot_orb45   spot     NaN    False           NaN  False  NaN    NaN    False         False  {"spot_dc": 720, "spot_trail": 12.0, "swing": false, "cooldown_s": 0}
+88         spot_dc12_t12_r002   spot     NaN    False           NaN  False  NaN  R-002    False         False   {"spot_dc": 720, "spot_trail": 12.0, "swing": true, "cooldown_s": 0}
+89             spot_pb45_r002   spot     NaN    False           NaN  False  NaN  R-002    False         False  {"spot_dc": 720, "spot_trail": 12.0, "swing": false, "cooldown_s": 0}
+90            spot_orb45_r002   spot     NaN    False           NaN  False  NaN  R-002    False         False  {"spot_dc": 720, "spot_trail": 12.0, "swing": false, "cooldown_s": 0}
+95   spot_dc12_t12_first_r003   spot     NaN    False           NaN  False  NaN  R-003    False         False   {"spot_dc": 720, "spot_trail": 12.0, "swing": true, "cooldown_s": 0}
+96            spot_orb45_r003   spot     NaN    False           NaN  False  NaN  R-003    False         False  {"spot_dc": 720, "spot_trail": 12.0, "swing": false, "cooldown_s": 0}
+100           spot_orb45_r005   spot     NaN    False           NaN  False  NaN  R-005    False         False  {"spot_dc": 720, "spot_trail": 12.0, "swing": false, "cooldown_s": 0}
+spot trades 2758 books 16
+                            n  days   win   mean     sum    med     hold
+book                                                                    
+spot_ft_prem10            451    13  0.53   0.86  389.02   8.90   168.20
+spot_dc12_t12_nolock      260    13  0.40   1.19  309.22  -1.42   128.90
+spot_dual                 106    13  0.49   2.82  298.42  -0.53   185.85
+spot_dual_rg              102    13  0.49   2.76  281.48  -0.53   160.40
+spot_dc12_t12             260    13  0.40   1.04  270.92  -1.42   128.90
+spot_dual_lvl             107    13  0.50   1.99  212.40  -0.36   178.10
+spot_dc12_t12_1130        209    13  0.39   0.96  200.22  -1.19   139.10
+spot_dc12_t12_r002         86     7  0.44   1.76  151.62  -1.78   116.15
+spot_dc12_t12_first       546    13  0.37   0.19  105.76  -1.47   125.85
+spot_dc12_t12_first_r003  524    13  0.36   0.13   66.99  -1.52   122.99
+spot_orb45_r002             5     4  1.00  13.31   66.55  12.06   268.80
+spot_pb45                  45    13  0.62   1.43   64.40   7.93  1726.10
+spot_orb45                 14    12  0.71   1.68   23.54   9.91  1512.10
+spot_orb45_r005            14    12  0.71   1.68   23.54   9.91  1512.10
+spot_orb45_r003            12    10  0.75   1.32   15.79   9.91  1512.10
+spot_pb45_r002             17     4  0.65  -5.21  -88.63   7.93   951.00
+
+day result % of own Rs 1,00,000 account (pnl_rs/1000):
+day                       10-19  10-21  10-26  10-27  10-29  11-03  11-04  11-06  11-09  11-11  11-12  11-13  11-16    SUM  up  noBest
+book                                                                                                                                  
+spot_ft_prem10            -38.0    2.0  -45.0  138.0   43.0  -31.0   17.0   41.0  193.0  -11.0  -44.0   40.0   29.0  334.0   8   141.0
+spot_dc12_t12_nolock      121.0   -2.0   22.0   43.0    2.0  -36.0   21.0   50.0   53.0    6.0  -25.0   -4.0   40.0  291.0   9   170.0
+spot_dual                 131.0   55.0   -6.0    4.0   21.0  -36.0   47.0   14.0   60.0   35.0  -20.0  -16.0   -9.0  280.0   8   149.0
+spot_dc12_t12             131.0   -2.0   22.0    4.0    2.0  -36.0   21.0   50.0   60.0    6.0  -25.0   -4.0   40.0  269.0   9   138.0
+spot_dual_rg              131.0   55.0   -6.0    4.0   21.0  -36.0   19.0   14.0   60.0   35.0  -12.0  -16.0   -9.0  260.0   8   129.0
+spot_dual_lvl             137.0   36.0  -20.0   10.0    2.0  -36.0   19.0   14.0   66.0   16.0  -12.0  -15.0  -10.0  207.0   8    70.0
+spot_dc12_t12_1130         84.0   -2.0   22.0   18.0    2.0   -6.0   21.0   50.0  -11.0    6.0  -25.0   -4.0   40.0  195.0   8   111.0
+spot_dc12_t12_r002        131.0    4.0    0.0    4.0    0.0  -36.0    0.0    6.0   60.0   -5.0    0.0    0.0    0.0  164.0   5    33.0
+spot_pb45                 102.0   55.0   -6.0  -90.0   21.0   33.0   47.0   14.0  -47.0   35.0  -20.0  -16.0   -9.0  119.0   7    17.0
+spot_dc12_t12_first        90.0  -24.0  -14.0  116.0  -27.0  -56.0   -0.0   32.0   50.0   -6.0  -28.0   -4.0  -24.0  105.0   4   -11.0
+spot_orb45_r002            19.0    0.0    0.0   30.0    0.0   11.0    0.0    0.0    5.0    0.0    0.0    0.0    0.0   65.0   4    35.0
+spot_orb45                 19.0   10.0   18.0   30.0   15.0   11.0    0.0    9.0    5.0   17.0  -33.0  -58.0  -12.0   31.0   9     1.0
+spot_orb45_r005            19.0   10.0   18.0   30.0   15.0   11.0    0.0    9.0    5.0   17.0  -33.0  -58.0  -12.0   31.0   9     1.0
+spot_orb45_r003            19.0   10.0    0.0   30.0   15.0   11.0    0.0    9.0    5.0   17.0  -33.0  -58.0    0.0   25.0   8    -5.0
+spot_dc12_t12_first_r003   72.0  -15.0  -16.0   62.0  -15.0  -41.0  -15.0   32.0   16.0  -11.0  -24.0   -5.0  -25.0   15.0   4   -57.0
+spot_pb45_r002            102.0    0.0    0.0  -90.0    0.0   33.0    0.0    0.0  -47.0    0.0    0.0    0.0    0.0   -2.0   2  -104.0
+
+trades per day:
+day                       10-19  10-21  10-26  10-27  10-29  11-03  11-04  11-06  11-09  11-11  11-12  11-13  11-16
+book                                                                                                               
+spot_dc12_t12                17     22     22     20     16     14     20     24     27     21     18     19     20
+spot_dc12_t12_1130            5     22     22      8     16      6     20     24      8     21     18     19     20
+spot_dc12_t12_first          32     54     51     38     43     34     44     47     47     47     38     26     45
+spot_dc12_t12_first_r003     32     49     50     38     39     29     44     44     47     47     35     25     45
+spot_dc12_t12_nolock         17     22     22     20     16     14     20     24     27     21     18     19     20
+spot_dc12_t12_r002           17      5      0     20      0     14      0      1     27      2      0      0      0
+spot_dual                    17      4      3     20      2     14      4      4     27      3      2      3      3
+spot_dual_lvl                18      5      3     20      3     14      1      4     27      5      1      3      3
+spot_dual_rg                 17      4      3     20      2     14      1      4     27      3      1      3      3
+spot_ft_prem10               54     26     45     67     18     44     22     34     69     13     11     13     35
+spot_orb45                    1      1      1      2      1      1      0      1      1      1      1      2      1
+spot_orb45_r002               1      0      0      2      0      1      0      0      1      0      0      0      0
+spot_orb45_r003               1      1      0      2      1      1      0      1      1      1      1      2      0
+spot_orb45_r005               1      1      1      2      1      1      0      1      1      1      1      2      1
+spot_pb45                     6      4      3      4      2      3      4      4      4      3      2      3      3
+spot_pb45_r002                6      0      0      4      0      3      0      0      4      0      0      0      0

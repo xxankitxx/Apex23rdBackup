@@ -1,0 +1,99 @@
+mode pend,norefire: 500 days (seeds 1..500), 2564 account trades, 0 day(s) differ
+kinds of difference: {}
+first differing seeds: []
+       83  ... on the very step the filler's exit was requested
+      109  ... while the filler's own exit is in flight
+       19  ... with a junk bid under half the last price on the held option
+       95  ... with a stale quote on the held option
+      106  ... with no bid on the held option (sale at the last price)
+        9  ... with the bid above the last price on the held option
+      465  a main-family and a filler book fire on one step
+     5868  book exit requested, waits for its print
+      500  days
+      126  engine event: handover
+      163  engine event: lost_priority
+     2697  engine event: occupied
+      224  engine event: pending
+     2611  engine event: rule_block
+      103  engine event: takeover
+       96  engine event: takeover_skipped
+     1654  filler trigger with the account flat
+      562  main-family trigger during the filler's trade
+      103  main-family trigger on the filler's exit step
+      154  main-family trigger on the filler's fill step
+       85  main-family trigger one step after the filler's exit
+      200  main-family trigger while a main-family entry waits
+      688  main-family trigger while the account holds a main-family trade
+       77  main-family trigger while the filler waits for its fill
+     2545  main-family trigger with the account flat
+      662  several books fire on one step
+       15  take-over or hand-over with another trigger on the same step
+     2619  trigger with no delta in the photograph
+     2214  trigger with |delta| under 0.52
+      147  two main-family books fire on one step
+mode jit,norefire: 500 days (seeds 1..500), 2545 account trades, 0 day(s) differ
+kinds of difference: {}
+first differing seeds: []
+       77  ... on the very step the filler's exit was requested
+       97  ... while the filler's own exit is in flight
+       22  ... with a junk bid under half the last price on the held option
+       84  ... with a stale quote on the held option
+       99  ... with no bid on the held option (sale at the last price)
+       12  ... with the bid above the last price on the held option
+      443  a main-family and a filler book fire on one step
+     5661  book exit requested, waits for its print
+      500  days
+      120  engine event: handover
+      154  engine event: lost_priority
+     2747  engine event: occupied
+      203  engine event: pending
+     2333  engine event: rule_block
+      113  engine event: takeover
+       84  engine event: takeover_skipped
+     1584  filler trigger with the account flat
+      570  main-family trigger during the filler's trade
+       78  main-family trigger on the filler's exit step
+      128  main-family trigger on the filler's fill step
+       65  main-family trigger one step after the filler's exit
+      202  main-family trigger while a main-family entry waits
+      684  main-family trigger while the account holds a main-family trade
+       73  main-family trigger while the filler waits for its fill
+     2430  main-family trigger with the account flat
+      642  several books fire on one step
+       15  take-over or hand-over with another trigger on the same step
+     2542  trigger with no delta in the photograph
+     2119  trigger with |delta| under 0.52
+      130  two main-family books fire on one step
+mode pend,norefire,wp: 500 days (seeds 1..500), 2103 account trades, 0 day(s) differ
+kinds of difference: {}
+first differing seeds: []
+       73  ... on the very step the filler's exit was requested
+       95  ... while the filler's own exit is in flight
+       18  ... with a junk bid under half the last price on the held option
+       81  ... with a stale quote on the held option
+       89  ... with no bid on the held option (sale at the last price)
+        6  ... with the bid above the last price on the held option
+      465  a main-family and a filler book fire on one step
+     5868  book exit requested, waits for its print
+      500  days
+      104  engine event: handover
+      139  engine event: lost_priority
+     2235  engine event: occupied
+      180  engine event: pending
+     3608  engine event: rule_block
+       95  engine event: takeover
+       83  engine event: takeover_skipped
+     1930  filler trigger with the account flat
+      485  main-family trigger during the filler's trade
+       91  main-family trigger on the filler's exit step
+      127  main-family trigger on the filler's fill step
+       72  main-family trigger one step after the filler's exit
+      163  main-family trigger while a main-family entry waits
+      579  main-family trigger while the account holds a main-family trade
+       61  main-family trigger while the filler waits for its fill
+     2836  main-family trigger with the account flat
+      662  several books fire on one step
+       11  take-over or hand-over with another trigger on the same step
+     2619  trigger with no delta in the photograph
+     2214  trigger with |delta| under 0.52
+      147  two main-family books fire on one step

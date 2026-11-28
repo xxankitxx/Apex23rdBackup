@@ -1,0 +1,98 @@
+conditions 13273 items 392 events 123 pool rows 476 load s 7.3
+vectorised simulator vs scalar on 300 conditions: largest day difference (points) 0.0010000000000331966
+event-level photograph instead of each book's own: sum_diff identical on 0.969 of conditions; corr 0.9977
+seconds 128.3
+
+all 13273 conditions. Account improvement (points, 13 days): quantiles
+{0.01: -708.6, 0.05: -590.7, 0.25: -410.8, 0.5: -274.6, 0.75: -131.8, 0.9: -25.2, 0.95: 17.6, 0.99: 102.0, 0.999: 202.0, 1.0: 259.1}
+share that improve the account at all: 0.069
+shuffle p: share <= 0.05: 0.0362  <= 0.01: 0.0061  min 0.0
+pass every clause of the bar: 50 conditions on 16 items
+pass the bar without the shuffle clause: 146 on 45 items
+
+RANDOM VETO = a random item, then a random threshold (200,000 draws)
+account improvement quantiles: {0.05: -585.5, 0.25: -409.6, 0.5: -271.7, 0.75: -128.0, 0.9: -18.5, 0.95: 26.6, 0.99: 110.0, 0.999: 194.3}
+share improving the account: 0.077  share passing the whole bar: 0.0052
+best 1 % by account improvement (>= +110.0): improvement median +132.6, max +259.1; shuffle p median 0.0774, 90th pct 0.1424, share p<=0.05 0.398; days better median 5, worse median 2; sign-flip p median 0.488; pass bar 0.147
+best 1 % by shuffle p (<= 0.0132): account improvement median -34.8, 10th pct -306.1
+  best of   20 random vetoes: account improvement median +41.3, 95th pct +178.0; smallest shuffle p median 0.0428
+  best of   50 random vetoes: account improvement median +99.8, 95th pct +192.3; smallest shuffle p median 0.0200
+  best of  100 random vetoes: account improvement median +114.2, 95th pct +244.8; smallest shuffle p median 0.0106
+  best of  200 random vetoes: account improvement median +164.8, 95th pct +248.7; smallest shuffle p median 0.0062
+  best of  500 random vetoes: account improvement median +192.3, 95th pct +248.7; smallest shuffle p median 0.0036
+  best of 1000 random vetoes: account improvement median +223.0, 95th pct +249.8; smallest shuffle p median 0.0018
+
+the 25 best by account improvement:
+                 col op    val  k  ndays  blk_sum  blk_wins      z  p_shuffle  acc_sum_diff  better  worse  p_signflip  acc_wo_best   pre   bar
+w_sign_none_share300  < 0.0212 17     10   -120.5         5 -2.140     0.0056         259.1       9      1    0.003906        176.1  True  True
+  w_with_vol_share60  >  0.833 12      5    -67.3         4 -1.998     0.0168         249.8       5      1    0.125000        137.1  True  True
+ w_with_vol_share300  >  0.633 30      8     -3.3        13 -1.963     0.0228         248.7       7      2    0.375000         65.0 False False
+ w_with_vol_share300  >  0.634 29      7    -13.7        12 -2.098     0.0126         248.7       7      2    0.375000         65.0 False False
+  w_with_vol_share60  >  0.825 14      5    -81.3         5 -2.247     0.0078         248.6       5      1    0.125000        135.9 False False
+w_sign_none_share300  <  0.021 16     10   -104.5         5 -1.900     0.0154         247.3       8      2    0.007812        164.3  True  True
+ w_with_vol_share300  >  0.636 28      6    -11.8        12 -2.090     0.0140         246.1       6      2    0.382812         62.3 False False
+    w_atm_iv_day_pos  >  0.876 12      2    -43.3         6 -1.828     0.0328         244.8       3      0    0.250000         58.0 False False
+w_sign_none_share300  < 0.0195 13      8    -98.2         3 -1.776     0.0096         239.7       9      0    0.003906        156.7  True  True
+w_sign_none_share300  < 0.0197 14      9    -93.1         4 -1.543     0.0308         235.0       9      1    0.003906        152.0  True  True
+w_sign_none_share300  < 0.0204 15      9    -90.5         5 -1.678     0.0256         223.0       8      2    0.007812        140.0  True  True
+  w_with_vol_share60  >  0.839 11      5    -53.0         4 -1.754     0.0338         221.2       5      1    0.125000        108.5 False False
+  w_with_vol_share60  >  0.823 15      5    -61.7         6 -1.964     0.0222         210.2       5      1    0.125000         97.5 False False
+  w_with_vol_share60  >  0.814 16      5    -60.1         7 -2.086     0.0144         204.9       5      1    0.125000         92.2 False False
+             w_rr100  <   -0.3 27      4    -12.7         9 -2.559     0.0050         194.4       3      1    0.500000          0.7  True  True
+             w_rr100  <  -0.24 29      6    -24.5        10 -2.490     0.0060         194.3       4      2    0.500000          0.6 False False
+             w_rr100  <  -0.29 28      5    -11.7        10 -2.399     0.0086         193.8       3      2    0.500000          0.1 False False
+        w_ep_n_cross  <    8.0 16      9    -35.6         5 -1.775     0.0358         192.3       6      4    0.195312         84.6  True  True
+    w_atm_iv_day_pos  >  0.893  9      2    -38.6         4 -1.610     0.0536         190.2       3      0    0.250000         67.8 False False
+  w_with_vol_share60  >  0.845  9      5    -43.8         3 -1.559     0.0558         188.4       5      1    0.093750        111.9  True False
+        w_ep_n_cross  <    7.0 13      8    -56.0         4 -1.944     0.0184         188.0       5      4    0.265625         80.2  True  True
+             w_rr100  <   -0.5 21      2    -24.4         8 -2.632     0.0058         187.1       2      0    0.500000         38.6 False False
+w_sign_none_share300  < 0.0182 11      7    -89.4         2 -1.583     0.0156         187.0       8      0    0.007812        104.0  True  True
+w_sign_none_share300  < 0.0193 12      7    -88.5         3 -1.437     0.0282         186.3       8      0    0.007812        103.3  True  True
+  w_with_vol_share60  >  0.841 10      5    -37.3         4 -1.431     0.0748         185.1       5      1    0.125000        108.5 False False
+
+the 25 with the smallest shuffle p:
+              col op    val  k  ndays  blk_sum  blk_wins      z  p_shuffle  acc_sum_diff  better  worse  p_signflip  acc_wo_best   pre   bar
+        w_dist_lo  >  139.1 23      9     46.9        11 -3.191     0.0000         -82.4       7      2    0.773438       -137.3 False False
+        w_dist_lo  >  137.9 24      9     57.3        12 -3.034     0.0002         -92.5       7      2    0.734375       -147.3 False False
+         w_po_up5  <  0.088 11      7    -26.7         3 -2.292     0.0004         -31.3       4      3    0.718750        -53.7 False False
+        w_dist_lo  > 139.55 22      9     63.1        11 -2.994     0.0006        -110.8       7      2    0.667969       -165.7 False False
+        w_dist_lo  >  140.4 20      8     80.1        11 -2.933     0.0006        -138.5       7      2    0.601562       -185.4 False False
+        w_pos_dir  > 0.9565 11      3    -68.6         4 -2.781     0.0006         178.5       3      0    0.250000         18.7 False False
+           w_give  < 0.0435 11      3    -68.6         4 -2.781     0.0006         178.5       3      0    0.250000         18.7 False False
+        w_dist_lo  >  137.7 25      9     67.7        13 -2.822     0.0010        -101.5       6      3    0.710938       -156.4 False False
+        w_dist_lo  >  140.1 21      8     77.4        11 -2.850     0.0012        -137.6       7      2    0.601562       -184.5 False False
+        w_dist_lo  > 142.15 19      7     91.3        11 -2.847     0.0012        -175.8       5      2    0.515625       -222.7 False False
+         w_po_up5  <  0.086 10      7    -36.3         2 -2.001     0.0012          -1.2       5      2    0.984375        -23.6 False False
+           w_bn60  < -0.049  9      5     59.1         4 -1.345     0.0018        -127.5       3      2    0.500000       -146.8 False False
+         w_er_day  > 0.1445 24      9    -19.7        11 -2.730     0.0022         -25.8       6      3    0.769531        -51.0 False False
+    w_n02_se_fast  < 0.2134 11      7      1.1         7 -2.452     0.0022          56.6       3      4    0.750000        -90.7 False False
+    w_n02_se_slow  < 0.2166 11      7      1.1         7 -2.452     0.0022          56.6       3      4    0.750000        -90.7 False False
+w_win_share_today  >  0.778 17      8     68.4         8 -2.738     0.0024        -101.7       5      3    0.742188       -210.7 False False
+         w_er_day  > 0.1497 23      8     -8.6        11 -2.676     0.0026         -35.0       5      3    0.687500        -60.1 False False
+        w_fut_age  >   0.62 30     11    -11.1        10 -2.407     0.0032        -156.0       8      3    0.572266       -180.5 False False
+         w_po_up5  <  0.085  9      7    -27.6         2 -1.890     0.0032          -8.7       5      2    0.953125        -31.2 False False
+        w_pos_dir  > 0.9566 10      3    -58.9         4 -2.438     0.0036         116.1       2      1    0.750000        -43.6 False False
+           w_give  < 0.0434 10      3    -58.9         4 -2.438     0.0036         116.1       2      1    0.750000        -43.6 False False
+    w_n02_se_fast  < 0.2089 10      6     14.6         7 -2.298     0.0036          34.6       2      4    0.875000       -112.7 False False
+    w_n02_se_slow  < 0.2141 10      6     14.6         7 -2.298     0.0036          34.6       2      4    0.875000       -112.7 False False
+    w_n02_se_fast  < 0.2212 13      8     24.1         8 -2.253     0.0042        -126.2       3      5    0.335938       -148.2 False False
+    w_n02_se_slow  < 0.2274 13      8     24.1         8 -2.253     0.0042        -126.2       3      5    0.335938       -148.2 False False
+
+items with a condition that passes the whole bar (best condition per item):
+                 col op       val  k  ndays  blk_sum  blk_wins      z  p_shuffle  acc_sum_diff  better  worse  p_signflip  acc_wo_best  pre  bar
+w_sign_none_share300  <    0.0212 17     10   -120.5         5 -2.140     0.0056         259.1       9      1    0.003906        176.1 True True
+  w_with_vol_share60  >     0.833 12      5    -67.3         4 -1.998     0.0168         249.8       5      1    0.125000        137.1 True True
+             w_rr100  <      -0.3 27      4    -12.7         9 -2.559     0.0050         194.4       3      1    0.500000          0.7 True True
+        w_ep_n_cross  <       8.0 16      9    -35.6         5 -1.775     0.0358         192.3       6      4    0.195312         84.6 True True
+        w_pivot_dist  <    -169.4  8      4    -52.6         2 -1.864     0.0204         170.1       4      1    0.125000         86.0 True True
+        w_lo_age_min  <     10.06  9      6    -49.3         2 -1.750     0.0270         114.2       4      2    0.343750         17.6 True True
+ w_with_vol_share300  >     0.725  9      5    -62.7         3 -1.949     0.0190         107.9       4      3    0.593750        -12.7 True True
+    w_gex_flip_ahead  <     -82.2 10      5    -71.1         1 -1.623     0.0134          95.4       5      0    0.062500         61.7 True True
+          w_prem_rv5  <      1.41 23      8   -104.7         5 -2.448     0.0112          90.0       6      2    0.117188         61.2 True True
+            w_own_oi  < 2882945.0  8      5    -57.7         1 -1.573     0.0342          87.5       4      1    0.125000         52.3 True True
+          w_opt_vol1  <  463385.0 17      7    -71.2         3 -1.850     0.0232          74.9       6      1    0.046875         49.8 True True
+  w_trig_print_age_s  >      0.81 12      8    -73.8         3 -2.186     0.0096          53.9       6      3    0.468750          4.9 True True
+         w_quote_age  >      0.81 12      8    -73.8         3 -2.186     0.0096          53.9       6      3    0.468750          4.9 True True
+          w_ep_first == ICICIBANK 10      6    -39.1         3 -2.035     0.0114          41.6       4      2    0.593750        -37.9 True True
+       w_last_hold_s  >    1378.0  9      5    -41.6         1 -1.762     0.0284          40.5       3      1    0.250000         24.9 True True
+            w_po_up5  <     0.077  8      6    -33.1         1 -1.728     0.0074           5.7       5      2    0.953125        -16.8 True True

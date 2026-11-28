@@ -1,0 +1,41 @@
+baseline : sum   +935.5  noBest  +403.5  up  8/13  worst  -36.3  n 103  W 54  L 49  exp  +560.7  norm  +374.8  last5  +10.6
+proposal : sum  +1252.1  noBest  +648.8  up  9/13  worst  -26.7  n  95  W 57  L 38  exp  +814.7  norm  +437.4  last5  +77.4
+
+(a) the family vote on the leader's own trades (photograph item agree_same)
+   agree_same available on 88 of 88 c20_9y trades; distribution: {0: 1, 1: 2, 3: 1, 4: 1, 5: 1, 6: 17, 7: 65}
+   block c20_9y when agree_same < 5:
+veto on ['c20_9y']: blocks 5 of 88 trades (4 losers, 1 winners, sum -31.0 %, on 3 days); kept win rate 0.554 (all 0.534), kept mean 8.53 (all 7.7); shuffle p 0.072
+   block c20_9y when agree_same < 6:
+veto on ['c20_9y']: blocks 6 of 88 trades (4 losers, 2 winners, sum +13.1 %, on 4 days); kept win rate 0.549 (all 0.534), kept mean 8.1 (all 7.7); shuffle p 0.458
+   block c20_9y when agree_same < 7:
+veto on ['c20_9y']: blocks 23 of 88 trades (17 losers, 6 winners, sum -11.9 %, on 9 days); kept win rate 0.631 (all 0.534), kept mean 10.6 (all 7.7); shuffle p 0.041
+   block c20_9y when agree_same < 8:
+veto on ['c20_9y']: blocks 88 of 88 trades (41 losers, 47 winners, sum +677.4 %, on 13 days); kept win rate None (all 0.534), kept mean None (all 7.7); shuffle p 1.000
+veto on ['c20_9y']: blocks 12 of 88 trades (7 losers, 5 winners, sum +42.2 %, on 4 days); kept win rate 0.553 (all 0.534), kept mean 8.36 (all 7.7); shuffle p 0.667
+   ^ R-019 on its forward days only (from 9 Nov)
+   proposal + leader needs agree_same >= 6: sum  +1238.9  noBest  +635.6  up  8/13  worst  -26.7  n  93  W 54  L 39  exp  +814.7  norm  +424.2  last5  +69.1
+new - old: sum -13.2, mean -1.01 a day, better on 0, worse on 3, same on 10; sign-flip p 0.251
+  10-19 +0  10-21 -5  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +0  11-11 -5  11-12 -3  11-13 +0  11-16 +0
+   proposal + leader needs agree_same >= 7: sum  +1269.2  noBest  +665.9  up  8/13  worst  -26.7  n  92  W 54  L 38  exp  +845.0  norm  +424.2  last5  +99.4
+new - old: sum +17.1, mean +1.32 a day, better on 1, worse on 3, same on 9; sign-flip p 1.000
+  10-19 +0  10-21 -5  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +30  11-11 -5  11-12 -3  11-13 +0  11-16 +0
+
+(b) the account policies of 13 Nov on the proposed pool
+   proposal + sidelock: sum  +1087.2  noBest  +697.2  up  9/13  worst  -15.8  n  67  W 44  L 23  exp  +620.6  norm  +466.7  last5 +123.6
+new - old: sum -164.9, mean -12.68 a day, better on 4, worse on 5, same on 4; sign-flip p 0.846
+  10-19 -3  10-21 -2  10-26 +0  10-27 -213  10-29 +7  11-03 -13  11-04 +14  11-06 +0  11-09 +35  11-11 +0  11-12 -0  11-13 +11  11-16 +0
+   baseline + sidelock: sum   +867.1  noBest  +524.7  up  9/13  worst  -14.1  n  69  W 41  L 28  exp  +441.7  norm  +425.4  last5  +28.2
+new - old: sum -68.5, mean -5.27 a day, better on 8, worse on 1, same on 4; sign-flip p 1.000
+  10-19 +39  10-21 +6  10-26 +0  10-27 -190  10-29 +16  11-03 +29  11-04 +14  11-06 +0  11-09 +2  11-11 +0  11-12 +6  11-13 +10  11-16 +0
+   proposal + whipsaw: sum  +1313.3  noBest  +710.0  up  9/13  worst  -15.6  n  87  W 54  L 33  exp  +861.2  norm  +452.1  last5 +134.1
+new - old: sum +61.2, mean +4.71 a day, better on 2, worse on 1, same on 10; sign-flip p 0.499
+  10-19 +0  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 -10  11-04 +15  11-06 +0  11-09 +57  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+   baseline + whipsaw: sum   +998.9  noBest  +466.9  up  8/13  worst  -24.6  n  86  W 47  L 39  exp  +609.3  norm  +389.6  last5  +39.9
+new - old: sum +63.4, mean +4.88 a day, better on 4, worse on 0, same on 9; sign-flip p 0.126
+  10-19 +8  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 +12  11-04 +15  11-06 +0  11-09 +29  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+
+(c) unanimity: the leader's trigger is taken only if c20_9s fired the same second on the same contract
+   proposal + unanimity with c20_9s: sum  +1239.4  noBest  +636.1  up  9/13  worst  -23.5  n  95  W 58  L 37  exp  +814.7  norm  +424.6  last5  +69.5
+new - old: sum -12.7, mean -0.98 a day, better on 2, worse on 2, same on 9; sign-flip p 0.749
+  10-19 +0  10-21 +13  10-26 +0  10-27 +0  10-29 -24  11-03 +0  11-04 +6  11-06 +0  11-09 +0  11-11 +0  11-12 +0  11-13 -8  11-16 +0
+   leader trades refused: 0  winners 0  sum 0

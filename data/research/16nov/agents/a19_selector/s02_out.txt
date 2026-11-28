@@ -1,0 +1,87 @@
+
+=== universe: all books ===  (evidence: the book's own record)
+S0 none / T1               PASS n  6740 mean  +1.38 wr 0.48 | FAIL n  4950 mean  -0.09 wr 0.46 | THIN n  3143 mean  +2.16 wr 0.49 | by day PASS-rest +0.72 (10 d, + on 7, p 0.269) | PASS-FAIL +0.95 (10 d, + on 7, p 0.187)
+S1 exp,tod / T1            PASS n  3389 mean  +0.78 wr 0.46 | FAIL n  4032 mean  +0.06 wr 0.46 | THIN n  7412 mean  +1.72 wr 0.49 | by day PASS-rest -0.46 (7 d, + on 3, p 0.528) | PASS-FAIL -0.12 (7 d, + on 3, p 0.857)
+S2 exp,er / T1             PASS n  2416 mean  +0.77 wr 0.47 | FAIL n  4304 mean  +0.18 wr 0.46 | THIN n  8113 mean  +1.60 wr 0.49 | by day PASS-rest +0.22 (7 d, + on 3, p 0.833) | PASS-FAIL +0.24 (7 d, + on 3, p 0.769)
+S3 tod,rw / T1             PASS n  4761 mean  +0.48 wr 0.46 | FAIL n  5121 mean  +0.01 wr 0.46 | THIN n  4951 mean  +2.68 wr 0.50 | by day PASS-rest -0.95 (10 d, + on 4, p 0.156) | PASS-FAIL -0.16 (10 d, + on 4, p 0.693)
+S4 exp,tod,er / T1         PASS n  1529 mean  -0.36 wr 0.44 | FAIL n  2904 mean  -0.31 wr 0.45 | THIN n 10400 mean  +1.64 wr 0.49 | by day PASS-rest -0.82 (7 d, + on 2, p 0.156) | PASS-FAIL -0.23 (7 d, + on 1, p 0.267)
+S5 exp,tod,er,rw / T1      PASS n  1738 mean  -0.42 wr 0.44 | FAIL n  2203 mean  -0.39 wr 0.44 | THIN n 10892 mean  +1.58 wr 0.49 | by day PASS-rest -0.74 (7 d, + on 2, p 0.206) | PASS-FAIL -0.03 (7 d, + on 2, p 0.920)
+S1 exp,tod / T2            PASS n  1571 mean  -0.49 wr 0.44 | FAIL n  2665 mean  +0.09 wr 0.46 | THIN n 10597 mean  +1.53 wr 0.48 | by day PASS-rest -0.80 (5 d, + on 1, p 0.186) | PASS-FAIL -0.57 (5 d, + on 1, p 0.252)
+S1 exp,tod / T3            PASS n  5806 mean  +0.46 wr 0.46 | FAIL n  4067 mean  -0.00 wr 0.46 | THIN n  4960 mean  +2.61 wr 0.51 | by day PASS-rest -0.11 (9 d, + on 4, p 0.784) | PASS-FAIL +0.23 (9 d, + on 4, p 0.561)
+S1 exp,tod / T4            PASS n  2251 mean  +0.43 wr 0.47 | FAIL n  5170 mean  +0.37 wr 0.46 | THIN n  7412 mean  +1.72 wr 0.49 | by day PASS-rest -0.94 (7 d, + on 3, p 0.249) | PASS-FAIL -0.72 (7 d, + on 3, p 0.253)
+
+=== universe: c20 group ===  (evidence: the book's own record)
+S0 none / T1               PASS n  1246 mean  +4.00 wr 0.55 | FAIL n     0 mean   +nan wr nan | THIN n   169 mean +22.27 wr 0.64 | by day PASS-rest -0.98 (2 d, + on 1, p 1.000) | PASS-FAIL  +nan (0 d, + on 0, p nan)
+S1 exp,tod / T1            PASS n   570 mean  +1.19 wr 0.47 | FAIL n    57 mean  -6.22 wr 0.25 | THIN n   788 mean +10.69 wr 0.65 | by day PASS-rest -9.54 (7 d, + on 1, p 0.265) | PASS-FAIL +1.30 (4 d, + on 1, p 1.000)
+S2 exp,er / T1             PASS n   400 mean  +2.61 wr 0.46 | FAIL n   156 mean  -0.68 wr 0.47 | THIN n   859 mean  +9.09 wr 0.63 | by day PASS-rest +8.45 (3 d, + on 2, p 0.499) | PASS-FAIL +14.51 (2 d, + on 2, p 0.494)
+S3 tod,rw / T1             PASS n   654 mean  +1.10 wr 0.49 | FAIL n    48 mean  -7.32 wr 0.21 | THIN n   713 mean +11.75 wr 0.65 | by day PASS-rest -8.19 (8 d, + on 3, p 0.324) | PASS-FAIL +3.70 (4 d, + on 3, p 0.374)
+S4 exp,tod,er / T1         PASS n   116 mean  -2.94 wr 0.47 | FAIL n    50 mean  -3.86 wr 0.38 | THIN n  1249 mean  +7.43 wr 0.58 | by day PASS-rest -11.53 (5 d, + on 1, p 0.187) | PASS-FAIL +2.49 (4 d, + on 3, p 0.503)
+S5 exp,tod,er,rw / T1      PASS n    95 mean  -5.13 wr 0.36 | FAIL n    45 mean  -4.12 wr 0.36 | THIN n  1275 mean  +7.39 wr 0.59 | by day PASS-rest -9.88 (5 d, + on 1, p 0.130) | PASS-FAIL +0.06 (3 d, + on 2, p 1.000)
+S1 exp,tod / T2            PASS n   113 mean  -1.63 wr 0.53 | FAIL n     4 mean -10.14 wr 0.25 | THIN n  1298 mean  +6.91 wr 0.57 | by day PASS-rest -14.70 (4 d, + on 1, p 0.499) | PASS-FAIL +0.87 (2 d, + on 2, p 0.499)
+S1 exp,tod / T3            PASS n   909 mean  +1.43 wr 0.48 | FAIL n    57 mean  +2.89 wr 0.61 | THIN n   449 mean +16.23 wr 0.71 | by day PASS-rest -8.02 (8 d, + on 3, p 0.324) | PASS-FAIL -3.89 (5 d, + on 2, p 0.500)
+S1 exp,tod / T4            PASS n   537 mean  +1.06 wr 0.45 | FAIL n    90 mean  -2.74 wr 0.44 | THIN n   788 mean +10.69 wr 0.65 | by day PASS-rest -4.27 (7 d, + on 2, p 0.362) | PASS-FAIL +1.37 (5 d, + on 2, p 0.813)
+
+=== universe: not the c20 group ===  (evidence: the book's own record)
+S0 none / T1               PASS n  5494 mean  +0.79 wr 0.46 | FAIL n  4950 mean  -0.09 wr 0.46 | THIN n  2974 mean  +1.02 wr 0.48 | by day PASS-rest +0.34 (10 d, + on 6, p 0.482) | PASS-FAIL +0.55 (10 d, + on 7, p 0.251)
+S1 exp,tod / T1            PASS n  2819 mean  +0.70 wr 0.46 | FAIL n  3975 mean  +0.15 wr 0.46 | THIN n  6624 mean  +0.65 wr 0.47 | by day PASS-rest +0.08 (7 d, + on 4, p 0.924) | PASS-FAIL +0.21 (7 d, + on 3, p 0.846)
+S2 exp,er / T1             PASS n  2016 mean  +0.40 wr 0.47 | FAIL n  4148 mean  +0.21 wr 0.46 | THIN n  7254 mean  +0.72 wr 0.47 | by day PASS-rest -0.03 (7 d, + on 2, p 0.877) | PASS-FAIL +0.02 (7 d, + on 3, p 0.935)
+S3 tod,rw / T1             PASS n  4107 mean  +0.39 wr 0.46 | FAIL n  5073 mean  +0.08 wr 0.46 | THIN n  4238 mean  +1.16 wr 0.48 | by day PASS-rest -0.42 (10 d, + on 3, p 0.361) | PASS-FAIL -0.06 (10 d, + on 4, p 0.882)
+S4 exp,tod,er / T1         PASS n  1413 mean  -0.15 wr 0.44 | FAIL n  2854 mean  -0.25 wr 0.45 | THIN n  9151 mean  +0.85 wr 0.48 | by day PASS-rest -0.56 (7 d, + on 3, p 0.219) | PASS-FAIL -0.06 (7 d, + on 4, p 0.781)
+S5 exp,tod,er,rw / T1      PASS n  1643 mean  -0.14 wr 0.45 | FAIL n  2158 mean  -0.31 wr 0.44 | THIN n  9617 mean  +0.81 wr 0.48 | by day PASS-rest -0.47 (7 d, + on 3, p 0.343) | PASS-FAIL +0.11 (7 d, + on 4, p 0.705)
+S1 exp,tod / T2            PASS n  1458 mean  -0.40 wr 0.44 | FAIL n  2661 mean  +0.10 wr 0.46 | THIN n  9299 mean  +0.77 wr 0.47 | by day PASS-rest -0.55 (5 d, + on 2, p 0.434) | PASS-FAIL -0.48 (5 d, + on 2, p 0.379)
+S1 exp,tod / T3            PASS n  4897 mean  +0.28 wr 0.45 | FAIL n  4010 mean  -0.04 wr 0.46 | THIN n  4511 mean  +1.25 wr 0.49 | by day PASS-rest -0.09 (9 d, + on 4, p 0.846) | PASS-FAIL +0.23 (9 d, + on 5, p 0.544)
+S1 exp,tod / T4            PASS n  1714 mean  +0.24 wr 0.47 | FAIL n  5080 mean  +0.43 wr 0.46 | THIN n  6624 mean  +0.65 wr 0.47 | by day PASS-rest -0.22 (7 d, + on 3, p 0.719) | PASS-FAIL -0.15 (7 d, + on 3, p 0.857)
+
+=== universe: the 25 reps (no c20) ===  (evidence: the book's own record)
+S0 none / T1               PASS n  1848 mean  +0.31 wr 0.46 | FAIL n  1168 mean  -0.14 wr 0.46 | THIN n  1097 mean  +0.79 wr 0.49 | by day PASS-rest +0.14 (10 d, + on 6, p 0.763) | PASS-FAIL +0.24 (10 d, + on 5, p 0.662)
+S1 exp,tod / T1            PASS n   999 mean  +0.31 wr 0.46 | FAIL n   978 mean  +0.14 wr 0.47 | THIN n  2136 mean  +0.39 wr 0.47 | by day PASS-rest -0.15 (7 d, + on 3, p 0.842) | PASS-FAIL +0.12 (7 d, + on 2, p 0.810)
+S2 exp,er / T1             PASS n   919 mean  +0.35 wr 0.46 | FAIL n   899 mean  +0.02 wr 0.46 | THIN n  2295 mean  +0.41 wr 0.48 | by day PASS-rest -0.17 (7 d, + on 5, p 0.924) | PASS-FAIL -0.04 (7 d, + on 3, p 0.901)
+S3 tod,rw / T1             PASS n  1354 mean  -0.06 wr 0.45 | FAIL n  1462 mean  +0.13 wr 0.47 | THIN n  1297 mean  +0.90 wr 0.50 | by day PASS-rest -0.59 (10 d, + on 4, p 0.152) | PASS-FAIL -0.28 (10 d, + on 3, p 0.347)
+S4 exp,tod,er / T1         PASS n   486 mean  +0.10 wr 0.45 | FAIL n   805 mean  -0.17 wr 0.45 | THIN n  2822 mean  +0.49 wr 0.48 | by day PASS-rest -0.12 (7 d, + on 4, p 0.793) | PASS-FAIL +0.39 (7 d, + on 6, p 0.203)
+S5 exp,tod,er,rw / T1      PASS n   463 mean  -0.06 wr 0.44 | FAIL n   659 mean  -0.23 wr 0.45 | THIN n  2991 mean  +0.49 wr 0.48 | by day PASS-rest -0.38 (7 d, + on 4, p 0.470) | PASS-FAIL +0.21 (7 d, + on 5, p 0.279)
+S1 exp,tod / T2            PASS n   694 mean  -0.20 wr 0.44 | FAIL n   601 mean  +0.35 wr 0.49 | THIN n  2818 mean  +0.43 wr 0.47 | by day PASS-rest -0.78 (5 d, + on 2, p 0.252) | PASS-FAIL -0.54 (5 d, + on 1, p 0.130)
+S1 exp,tod / T3            PASS n  1692 mean  +0.08 wr 0.45 | FAIL n   944 mean  +0.13 wr 0.47 | THIN n  1477 mean  +0.70 wr 0.49 | by day PASS-rest -0.64 (9 d, + on 4, p 0.198) | PASS-FAIL -0.24 (9 d, + on 4, p 0.467)
+S1 exp,tod / T4            PASS n   473 mean  +0.18 wr 0.49 | FAIL n  1504 mean  +0.24 wr 0.46 | THIN n  2136 mean  +0.39 wr 0.47 | by day PASS-rest -0.40 (7 d, + on 3, p 0.479) | PASS-FAIL -0.25 (7 d, + on 2, p 0.608)
+
+=== universe: the 10 controls ===  (evidence: the book's own record)
+S0 none / T1               PASS n   912 mean  -0.22 wr 0.47 | FAIL n  2240 mean  -0.14 wr 0.48 | THIN n   744 mean  -0.05 wr 0.46 | by day PASS-rest -0.22 (10 d, + on 4, p 0.462) | PASS-FAIL -0.16 (10 d, + on 5, p 0.583)
+S1 exp,tod / T1            PASS n   588 mean  -0.25 wr 0.48 | FAIL n  1600 mean  -0.14 wr 0.48 | THIN n  1708 mean  -0.11 wr 0.47 | by day PASS-rest -0.09 (7 d, + on 1, p 0.359) | PASS-FAIL -0.06 (7 d, + on 2, p 0.473)
+S2 exp,er / T1             PASS n   320 mean  -0.40 wr 0.44 | FAIL n  1823 mean  -0.20 wr 0.48 | THIN n  1753 mean  -0.04 wr 0.47 | by day PASS-rest -0.31 (7 d, + on 2, p 0.288) | PASS-FAIL -0.22 (7 d, + on 2, p 0.516)
+S3 tod,rw / T1             PASS n   964 mean  -0.13 wr 0.48 | FAIL n  2128 mean  -0.22 wr 0.47 | THIN n   804 mean  +0.04 wr 0.46 | by day PASS-rest +0.03 (10 d, + on 4, p 0.897) | PASS-FAIL +0.13 (10 d, + on 4, p 0.471)
+S4 exp,tod,er / T1         PASS n   439 mean  -0.15 wr 0.48 | FAIL n  1113 mean  -0.17 wr 0.49 | THIN n  2344 mean  -0.13 wr 0.47 | by day PASS-rest -0.12 (7 d, + on 4, p 0.812) | PASS-FAIL -0.13 (7 d, + on 4, p 0.937)
+S5 exp,tod,er,rw / T1      PASS n   508 mean  -0.12 wr 0.48 | FAIL n   839 mean  -0.17 wr 0.49 | THIN n  2549 mean  -0.14 wr 0.47 | by day PASS-rest +0.05 (7 d, + on 4, p 0.734) | PASS-FAIL +0.05 (7 d, + on 3, p 0.807)
+S1 exp,tod / T2            PASS n   373 mean  -0.17 wr 0.49 | FAIL n  1091 mean  -0.05 wr 0.48 | THIN n  2432 mean  -0.18 wr 0.47 | by day PASS-rest -0.01 (5 d, + on 1, p 0.936) | PASS-FAIL -0.04 (5 d, + on 1, p 0.683)
+S1 exp,tod / T3            PASS n   989 mean  -0.28 wr 0.48 | FAIL n  1822 mean  -0.28 wr 0.47 | THIN n  1085 mean  +0.23 wr 0.47 | by day PASS-rest +0.07 (9 d, + on 4, p 0.508) | PASS-FAIL +0.14 (9 d, + on 5, p 0.319)
+S1 exp,tod / T4            PASS n   528 mean  -0.16 wr 0.50 | FAIL n  1660 mean  -0.17 wr 0.47 | THIN n  1708 mean  -0.11 wr 0.47 | by day PASS-rest +0.07 (7 d, + on 3, p 0.722) | PASS-FAIL +0.09 (7 d, + on 3, p 0.624)
+
+=== universe: all books ===  (evidence pooled over the signal group)
+S0 none / T1 / group       PASS n  7161 mean  +1.29 wr 0.47 | FAIL n  4808 mean  +0.13 wr 0.48 | THIN n  2864 mean  +2.01 wr 0.48 | by day PASS-rest +0.65 (10 d, + on 6, p 0.283) | PASS-FAIL +0.73 (10 d, + on 7, p 0.276)
+S1 exp,tod / T1 / group    PASS n  3662 mean  +1.04 wr 0.47 | FAIL n  3962 mean  +0.16 wr 0.47 | THIN n  7209 mean  +1.55 wr 0.49 | by day PASS-rest +0.02 (7 d, + on 3, p 0.937) | PASS-FAIL +0.11 (7 d, + on 3, p 0.873)
+S2 exp,er / T1 / group     PASS n  2896 mean  +1.31 wr 0.48 | FAIL n  4354 mean  +0.20 wr 0.46 | THIN n  7583 mean  +1.45 wr 0.48 | by day PASS-rest +0.52 (7 d, + on 4, p 0.394) | PASS-FAIL +0.41 (7 d, + on 4, p 0.561)
+S3 tod,rw / T1 / group     PASS n  5455 mean  +0.79 wr 0.47 | FAIL n  5534 mean  +0.12 wr 0.47 | THIN n  3844 mean  +2.77 wr 0.51 | by day PASS-rest -0.38 (10 d, + on 4, p 0.514) | PASS-FAIL +0.14 (10 d, + on 5, p 0.794)
+S4 exp,tod,er / T1 / group PASS n  1698 mean  +0.24 wr 0.46 | FAIL n  3303 mean  -0.43 wr 0.44 | THIN n  9832 mean  +1.69 wr 0.49 | by day PASS-rest -0.21 (7 d, + on 5, p 0.651) | PASS-FAIL +0.29 (7 d, + on 4, p 0.689)
+S5 exp,tod,er,rw / T1 / group PASS n  1904 mean  -0.07 wr 0.45 | FAIL n  2551 mean  -0.41 wr 0.44 | THIN n 10378 mean  +1.62 wr 0.49 | by day PASS-rest -0.64 (7 d, + on 3, p 0.451) | PASS-FAIL -0.22 (7 d, + on 4, p 0.809)
+
+=== universe: not the c20 group ===  (evidence pooled over the signal group)
+S0 none / T1 / group       PASS n  5890 mean  +0.70 wr 0.46 | FAIL n  4808 mean  +0.13 wr 0.48 | THIN n  2720 mean  +0.80 wr 0.47 | by day PASS-rest +0.28 (10 d, + on 6, p 0.537) | PASS-FAIL +0.35 (10 d, + on 6, p 0.448)
+S1 exp,tod / T1 / group    PASS n  3021 mean  +0.76 wr 0.47 | FAIL n  3873 mean  +0.19 wr 0.47 | THIN n  6524 mean  +0.59 wr 0.47 | by day PASS-rest +0.15 (7 d, + on 4, p 0.847) | PASS-FAIL +0.21 (7 d, + on 3, p 0.732)
+S2 exp,er / T1 / group     PASS n  2377 mean  +0.75 wr 0.48 | FAIL n  4195 mean  +0.23 wr 0.46 | THIN n  6846 mean  +0.61 wr 0.47 | by day PASS-rest +0.32 (7 d, + on 4, p 0.190) | PASS-FAIL +0.30 (7 d, + on 4, p 0.388)
+S3 tod,rw / T1 / group     PASS n  4721 mean  +0.58 wr 0.46 | FAIL n  5467 mean  +0.20 wr 0.47 | THIN n  3230 mean  +0.95 wr 0.47 | by day PASS-rest -0.02 (10 d, + on 3, p 0.973) | PASS-FAIL +0.15 (10 d, + on 4, p 0.713)
+S4 exp,tod,er / T1 / group PASS n  1512 mean  +0.56 wr 0.47 | FAIL n  3062 mean  -0.24 wr 0.45 | THIN n  8844 mean  +0.77 wr 0.47 | by day PASS-rest +0.25 (7 d, + on 5, p 0.612) | PASS-FAIL +0.54 (7 d, + on 6, p 0.417)
+S5 exp,tod,er,rw / T1 / group PASS n  1768 mean  +0.29 wr 0.47 | FAIL n  2310 mean  -0.16 wr 0.44 | THIN n  9340 mean  +0.72 wr 0.47 | by day PASS-rest -0.15 (7 d, + on 5, p 0.841) | PASS-FAIL +0.01 (7 d, + on 5, p 0.984)
+
+=== universe: the 25 reps (no c20) ===  (evidence pooled over the signal group)
+S0 none / T1 / group       PASS n  1811 mean  +0.26 wr 0.46 | FAIL n  1213 mean  +0.04 wr 0.47 | THIN n  1089 mean  +0.71 wr 0.49 | by day PASS-rest +0.01 (10 d, + on 6, p 0.991) | PASS-FAIL +0.05 (10 d, + on 6, p 0.917)
+S1 exp,tod / T1 / group    PASS n  1005 mean  +0.36 wr 0.46 | FAIL n   982 mean  +0.15 wr 0.47 | THIN n  2126 mean  +0.36 wr 0.47 | by day PASS-rest -0.07 (7 d, + on 4, p 0.956) | PASS-FAIL +0.10 (7 d, + on 3, p 0.939)
+S2 exp,er / T1 / group     PASS n   968 mean  +0.47 wr 0.47 | FAIL n   884 mean  +0.01 wr 0.46 | THIN n  2261 mean  +0.36 wr 0.48 | by day PASS-rest +0.36 (7 d, + on 7, p 0.016) | PASS-FAIL +0.42 (7 d, + on 5, p 0.110)
+S3 tod,rw / T1 / group     PASS n  1403 mean  +0.07 wr 0.46 | FAIL n  1465 mean  +0.14 wr 0.46 | THIN n  1245 mean  +0.78 wr 0.49 | by day PASS-rest -0.40 (10 d, + on 4, p 0.377) | PASS-FAIL -0.19 (10 d, + on 5, p 0.590)
+S4 exp,tod,er / T1 / group PASS n   517 mean  +0.31 wr 0.46 | FAIL n   807 mean  -0.18 wr 0.45 | THIN n  2789 mean  +0.45 wr 0.48 | by day PASS-rest +0.19 (7 d, + on 5, p 0.717) | PASS-FAIL +0.63 (7 d, + on 6, p 0.093)
+S5 exp,tod,er,rw / T1 / group PASS n   487 mean  +0.04 wr 0.45 | FAIL n   664 mean  -0.19 wr 0.45 | THIN n  2962 mean  +0.47 wr 0.48 | by day PASS-rest -0.31 (7 d, + on 4, p 0.551) | PASS-FAIL +0.22 (7 d, + on 6, p 0.456)
+
+variants in this script: 63
+
+primary (S1/T1/book), the 25 reps (no c20): PASS trades by day (n, mean ret %): {'11-04': (124, 1.39), '11-06': (198, -0.27), '11-09': (152, 1.91), '11-11': (137, -0.09), '11-12': (124, -0.96), '11-13': (95, -0.49), '11-16': (169, 0.48)}
+
+primary (S1/T1/book), c20 group: PASS trades by day (n, mean ret %): {'11-04': (67, -8.05), '11-06': (37, 6.82), '11-09': (346, 4.77), '11-11': (6, 0.13), '11-12': (42, -2.33), '11-13': (57, -6.56), '11-16': (15, -14.18)}
+
+primary (S1/T1/book), the 10 controls: PASS trades by day (n, mean ret %): {'11-04': (57, -0.25), '11-06': (77, -0.09), '11-09': (103, -0.51), '11-11': (135, -0.24), '11-12': (103, -0.09), '11-13': (71, -0.67), '11-16': (42, 0.45)}

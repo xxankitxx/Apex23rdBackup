@@ -1,0 +1,20 @@
+book                                    10-29              11-03              11-04              11-06              11-09              11-11              11-12              11-13              11-16   total d   better/worse  add n W/L sum
+spot_dc12_t12                  morning    +12     morning     -3     morning     -6 reg_RNG/COM     +3  rv_ratio<1     +1  rv_ratio<1     +0  rv_ratio<1     -5  rv_ratio<1     +4  rv_ratio<1    +45     +50.4   6/3   56 23/33 +94.3
+spot_dc12_t12_nolock       reg_RNG/COM     -3 reg_RNG/COM     -6 reg_RNG/COM     +8 reg_RNG/COM     +3 reg_RNG/COM     -5      midday     +8      midday     -9      expiry     +0      expiry     +0      -5.4   3/4   29 12/17 -6.0
+spot_dc12_t12_1130             morning    +12 near_expiry     -3 reg_RNG/COM     +8 reg_RNG/COM     +3 reg_RNG/COM     -0      expiry     +0      expiry     +0      expiry     +0      expiry     +0     +19.6   3/2   25 13/12 +7.4
+spot_dc12_t12_r002          rv_ratio<1     +0  rv_ratio<1     -9  rv_ratio<1     +0  rv_ratio<1    +16  rv_ratio<1     +1  rv_ratio<1     +0  rv_ratio<1     +0  rv_ratio<1     +0  rv_ratio<1     +0      +7.7   2/1   10 4/6 +49.2
+spot_dc12_t12_first        reg_DIR/BRK     +9 reg_DIR/BRK     +0 reg_DIR/BRK    -14 reg_DIR/BRK    -20 reg_DIR/BRK    -59 reg_DIR/BRK     -2 reg_DIR/BRK    -10      expiry     +0      expiry     +0     -96.0   2/5   58 18/40 -15.5
+spot_dc12_t12_first_r003   reg_DIR/BRK    +10 reg_DIR/BRK     -5 reg_DIR/BRK    -15 reg_DIR/BRK    -20      expiry    -66   afternoon    +16   afternoon    -10      expiry     +0      expiry     +0     -89.8   2/5   83 30/53 +12.3
+spot_ft_prem10             rv_ratio>=1     -6 reg_RNG/COM     +5 reg_RNG/COM     +5 reg_RNG/COM     -2 reg_RNG/COM    +72 reg_RNG/COM     -7 reg_RNG/COM     +4 reg_RNG/COM    +27 reg_RNG/COM    +21    +118.1   6/3   48 27/21 +81.3
+spot_pb45                                   -                  -                  - regime_agai    -23 regime_agai    +57 regime_agai     -8  not_expiry     -4  not_expiry     -8    vix<16.5     +9     +22.9   2/4   13 8/5 +80.5
+spot_pb45_r002                              -                  -                  -                  -                  -                  -                  -                  -                  -      +0.0   0/0   0 0/0 +0.0
+spot_dual                     vix<16.5    +12    vix<16.5    -19     morning    +24     morning    -21 regime_agai     -8 regime_agai     -8  not_expiry     -4  not_expiry     -8  not_expiry     +9     -23.6   3/6   21 9/12 -1.9
+spot_dual_rg                  vix<16.5    +12    vix<16.5    -19     morning    +24     morning    -21  er_day<.10    +55 reg_DIR/BRK     +0 regime_agai     +0 regime_agai     -8  not_expiry     +9     +51.5   4/3   22 10/12 +32.1
+spot_dual_lvl                 vix<16.5    +39    vix<16.5    -18  er_day<.10     +0  er_day<.10     +0      midday     -1 regime_agai    +15  not_expiry     +0      midday     +0      midday     +0     +35.2   2/2   21 10/11 +39.9
+spot_orb45                                  -                  -                  -                  -                  -                  -                  -                  -                  -      +0.0   0/0   0 0/0 +0.0
+spot_orb45_r002                             -                  -                  -                  -                  -                  -                  -                  -                  -      +0.0   0/0   0 0/0 +0.0
+spot_orb45_r003                             -                  -                  -                  -                  -                  -                  -                  -                  -      +0.0   0/0   0 0/0 +0.0
+spot_orb45_r005                             -                  -                  -                  -                  -                  -                  -                  -                  -      +0.0   0/0   0 0/0 +0.0
+
+base account on the same 9 days: 72.7
+books with a positive walk-forward total: 7 of 16

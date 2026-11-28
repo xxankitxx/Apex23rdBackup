@@ -1,0 +1,117 @@
+== 1. every trade: peak %, final %, given back (mean per trade), by book
+       book   n  winners  sum_ret  sum_peak  kept_share  win_sum_ret  win_sum_peak  win_capture  win_mean_ret  win_med_capture  peaked8_lost  peaked8
+     c20_9y  88       47   677.36   2146.35        0.32      1075.16       1888.13         0.57         22.88             0.49            16       63
+     c20_9t 108       69   333.66   1689.74        0.20       822.76       1518.47         0.54         11.92             0.54             8       76
+     c20_9x  95       48   601.36   2220.38        0.27      1098.90       1920.73         0.57         22.89             0.49            19       67
+     c20_9v  95       50   625.68   2213.97        0.28      1117.81       1935.67         0.58         22.36             0.50            17       67
+     c20_9s  90       48   640.18   2190.78        0.29      1101.64       1923.76         0.57         22.95             0.49            16       64
+     c20_9e 123       75   442.39   1845.93        0.24       926.70       1644.90         0.56         12.36             0.47            11       79
+     c20_9h 105       54   363.18   2000.89        0.18       970.95       1735.14         0.56         17.98             0.46            18       72
+  tp_c20_9y  88       47   735.42   2063.33        0.36      1133.22       1805.12         0.63         24.11             0.49            16       63
+st15_c20_9y  89       51   724.20   2120.21        0.34      1079.69       1895.86         0.57         21.17             0.49            13       60
+ pgb_c20_9y  88       47   683.54   2146.35        0.32      1081.34       1888.13         0.57         23.01             0.49            16       63
+  fx_c20_9y 142       93   455.62   1653.64        0.28      1042.27       1476.12         0.71         11.21             0.84             8       59
+  fr_c20_9y  88       47   672.94   2147.77        0.31      1073.23       1888.13         0.57         22.83             0.49            16       63
+
+== 2. c20_9y by peak bucket (peak % of entry): how the trade ended
+                       n  winners  sum_peak  sum_ret  mean_ret  mean_giveback
+expiry_day pk_bucket                                                         
+False      <3         10        0       9.6   -109.4     -10.9           11.9
+           3-8         2        0      11.1    -18.4      -9.2           14.7
+           8-15        6        0      59.3    -19.9      -3.3           13.2
+           15-25       6        6     119.2     39.8       6.6           13.2
+           25-40       3        3      98.8     51.8      17.3           15.7
+           >40         5        5     385.9    311.6      62.3           14.9
+True       <3          8        0       8.6   -115.0     -14.4           15.5
+           3-8         5        0      23.1    -73.0     -14.6           19.2
+           8-15       10        4     117.5    -34.2      -3.4           15.2
+           15-25      12        9     231.9     56.3       4.7           14.6
+           25-40       7        6     228.6     51.0       7.3           25.4
+           >40        14       14     852.5    536.6      38.3           22.6
+
+same for c20_9t
+                       n  winners  sum_peak  sum_ret  mean_ret  mean_giveback
+expiry_day pk_bucket                                                         
+False      <3         10        0       9.6   -109.4     -10.9           11.9
+           3-8         3        1      18.2    -12.9      -4.3           10.4
+           8-15       18       17     184.1     92.1       5.1            5.1
+           15-25       4        4      73.6     42.9      10.7            7.7
+           25-40       2        2      56.2     30.7      15.3           12.8
+           >40         1        1     110.5     91.0      91.0           19.5
+True       <3          8        0      11.1   -117.7     -14.7           16.1
+           3-8        11        0      52.8   -169.1     -15.4           20.2
+           8-15       29       24     323.0     62.8       2.2            9.0
+           15-25      10        8     191.3     55.0       5.5           13.6
+           25-40       4        4     127.1     52.9      13.2           18.5
+           >40         8        8     532.2    315.4      39.4           27.1
+
+== 3. c20_9y by exit reason: peak and final
+                                        n  winners  sum_peak  sum_ret  mean_ret  mean_giveback  med_hold_min
+expiry_day reason                                                                                           
+False      COUNCIL FWD_TRAIL           26        9     463.6    124.4       4.8           13.0          17.6
+           COUNCIL RAMP_LOCK            4        4     139.7     74.5      18.6           16.3          16.1
+           COUNCIL SL                   1        0       4.6    -14.9     -14.9           19.5          20.2
+           TIME (council forced flat)   1        1      76.2     71.6      71.6            4.6          70.5
+True       COUNCIL BE_LOCK              7        3     135.9     -0.9      -0.1           19.5           3.5
+           COUNCIL FWD_TRAIL           20       12     506.7     84.6       4.2           21.1           5.2
+           COUNCIL GIVEBACK             3        3     194.3    128.1      42.7           22.1          13.9
+           COUNCIL PREM_TRAIL           3        3     268.0    189.6      63.2           26.1           4.4
+           COUNCIL SL                  11        0      40.2   -163.6     -14.9           18.5           1.4
+           COUNCIL TIME                12       12     317.3    184.0      15.3           11.1          15.0
+
+== 4. c20_9y by day: sum of peaks, sum of results
+            expiry   n  winners  sum_peak  sum_ret   kept  max_ret    top1_share
+day                                                                             
+2026-10-19    True  14        7     390.6    106.8  106.8     50.5  3.000000e-01
+2026-10-21   False   4        1     120.6     65.2   65.2     80.9  1.000000e+00
+2026-10-26   False   4        4     222.0    151.8  151.8     91.0  6.000000e-01
+2026-10-27    True  13       10     487.4    232.1  232.1     79.7  3.000000e-01
+2026-10-29   False   4        2      92.5     35.1   35.1     45.4  8.000000e-01
+2026-11-03    True   9        6     125.2      0.9    0.9     10.4  3.000000e-01
+2026-11-04   False   5        1      29.4    -31.9  -31.9      0.9  1.000000e+00
+2026-11-06   False   3        3     117.6     86.7   86.7     71.6  8.000000e-01
+2026-11-09    True  20       10     459.2     81.9   81.9     61.1  3.000000e-01
+2026-11-11   False   3        1      25.7     -4.1   -4.1      8.4  1.000000e+00
+2026-11-12   False   4        1      41.8     -4.3   -4.3     10.4  1.000000e+00
+2026-11-13   False   4        1      29.8    -28.0  -28.0      5.1  1.000000e+00
+2026-11-16   False   1        0       4.6    -14.9  -14.9    -14.9 -1.493300e+10
+
+== 5. matched pairs: c20_9y and c20_9t entered on the same trigger second in the same contract
+9y trades 88  9t trades 108  matched 75  on 13 days
+pairs with the same exit second: 32 ; 9t sold earlier: 43 ; 9t sold later: 0
+pairs with a different exit: 43;  9y better on 23, 9t better on 20;  sum(9y - 9t) = +277.2 %,  median +0.93
+  9t-better pairs: sum -122.2 over 20;  9y-better pairs: sum +399.3 over 23
+  biggest 9y-better pairs:
+       day time_in_y rr_y  ret_pct_y  ret_pct_t    d  peak_pct_y                   reason_y           reason_t
+2026-10-21  11:15:11   PE       80.9       11.6 69.3        96.7          COUNCIL FWD_TRAIL COUNCIL RENT_TRAIL
+2026-11-06  14:09:29   CE       71.6        3.2 68.4        76.2 TIME (council forced flat) COUNCIL RENT_TRAIL
+2026-10-29  09:43:44   CE       45.4        8.6 36.8        61.7          COUNCIL FWD_TRAIL COUNCIL RENT_TRAIL
+2026-11-09  13:11:29   PE       41.4        8.3 33.1        62.5           COUNCIL GIVEBACK COUNCIL RENT_TRAIL
+2026-10-19  13:10:36   PE       50.5       18.7 31.8        55.6               COUNCIL TIME COUNCIL RENT_TRAIL
+2026-10-27  12:52:25   PE       33.1        6.5 26.6        49.6               COUNCIL TIME COUNCIL RENT_TRAIL
+2026-10-27  10:17:04   PE       26.3        5.7 20.6        51.8          COUNCIL FWD_TRAIL COUNCIL RENT_TRAIL
+2026-10-19  10:34:15   PE       24.0        6.9 17.0        48.9          COUNCIL FWD_TRAIL COUNCIL RENT_TRAIL
+  by day (different-exit pairs):
+              exp  n  y_better  t_better  sum_d  med_d
+day                                                   
+2026-10-19   True  5         4         1   61.1   16.3
+2026-10-21  False  3         1         2   53.4   -7.9
+2026-10-26  False  3         3         0   40.6   12.1
+2026-10-27   True  7         5         2   52.6    3.8
+2026-10-29  False  2         1         1   35.5   17.7
+2026-11-03   True  5         2         3   -1.5   -1.0
+2026-11-04  False  2         0         2  -16.7   -8.3
+2026-11-06  False  3         3         0   72.6    3.3
+2026-11-09   True  9         3         6   -4.4   -5.4
+2026-11-11  False  1         1         0    1.0    1.0
+2026-11-12  False  2         0         2  -15.6   -7.8
+2026-11-13  False  1         0         1   -1.4   -1.4
+  expiry against normal:
+               n  y_better  t_better  sum_d  med_d  sum_d_wo_top2
+expiry_day_y                                                     
+False         17         9         8  169.3    0.9           31.6
+True          26        14        12  107.8    0.8           42.9
+
+== 6. photograph items that differ between the two books at the same trigger (count of the 75 pairs):
+  items identical in every pair: 448 of 474
+   {'w_agree_same': 75, 'w_lin_rule_hash': 75, 'w_save_ok_age_s': 61, 'w_ret_today': 58, 'w_ret_last3': 56, 'w_all_win_today': 40, 'w_best_today': 40, 'w_last_ret_pct': 38, 'w_win_share_today': 38, 'w_last_hold_s': 37, 'w_last_exit_s': 35, 'w_last_reason': 35, 'w_n_losses_today': 33, 'w_worst_today': 33, 'w_streak': 32, 'w_dd_today': 30, 'w_last_peak_pts': 29, 'w_n_today': 28, 'w_all_n_today': 28, 'w_since_last_loss_s': 22, 'w_n_same_side_today': 17, 'w_last_won': 9, 'w_prem_vs_last_exit_pct': 6, 'w_prem_vs_last_entry_pct': 4, 'w_same_key_as_last': 3, 'w_last_same_side': 1}

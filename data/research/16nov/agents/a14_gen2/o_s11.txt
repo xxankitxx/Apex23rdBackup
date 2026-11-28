@@ -1,0 +1,45 @@
+
+n02_ctl_mr: trades 980, with futures prices 980; reasons {'TARGET': 455, 'STOP': 440, 'HOLD-L': 85}
+          cell  trades  days  fut_pts_mean  fut_win  fut_days_up  fut_days_dn  prem_pts_ltp  prem_pts_askbid  ret_ltp  ret_askbid  delta  prem_per_fut_pt
+           all     980    13         0.096    0.502            7            6         0.208           -0.048    0.178       0.045  0.601            0.600
+ range mode ON     304    10         1.163    0.559            8            2         0.667            0.455    0.510       0.412  0.611            0.635
+range mode OFF     676    13        -0.384    0.476            5            8         0.001           -0.274    0.029      -0.121  0.596            0.587
+                    n    fut  prem_ltp  prem_ab  ret_ab
+day        rm                                          
+2026-10-19 False   22  -14.7       9.4      8.6    21.9
+           True    15   68.5      58.1     45.4    34.1
+2026-10-21 False   79   34.7      50.3      7.0     2.0
+           True     7   22.5      26.0     22.9    12.4
+2026-10-26 False   75  -78.3     -30.3    -50.5   -25.4
+           True     9   12.4       3.1      7.7     3.7
+2026-10-27 False   40    2.2     -13.4     -0.4    41.2
+           True    40   70.1      44.1     38.4    25.3
+2026-10-29 False   58  -92.3     -27.2    -40.6   -25.2
+2026-11-03 False   52 -109.6     -71.7    -86.1   -90.8
+2026-11-04 False   29  -29.8     -13.2    -18.9    -8.3
+           True    52   -5.7     -33.4    -50.8   -24.7
+2026-11-06 False  112   96.8     115.1     79.4    43.2
+2026-11-09 False   46  -91.5     -70.8    -83.8   -53.5
+           True    58   55.2      -0.4     18.9    29.6
+2026-11-11 False   58  -33.5     -27.1    -58.2   -22.5
+           True    40  -18.8       8.5    -10.3    -3.6
+2026-11-12 False   39   37.3      34.1     28.3    12.0
+           True    44   38.8      14.0     -3.1    -0.7
+2026-11-13 False   37  -31.8     -15.3    -18.9    -9.1
+           True    20   50.6      27.2     18.1    11.6
+2026-11-16 False   29   51.1      60.9     49.2    33.0
+           True    19   60.0      55.5     51.3    37.8
+range mode ON: futures points x |delta| = +0.753 premium pts a trade expected; recorded at LTP +0.667, at ask-in/bid-out +0.455
+range mode OFF: futures points x |delta| = -0.260 expected; recorded at LTP +0.001, at ask-in/bid-out -0.274
+
+n01_ctl_price: trades 866, with futures prices 866; reasons {'STOP': 433, 'TARGET': 353, 'HOLD-L': 80}
+          cell  trades  days  fut_pts_mean  fut_win  fut_days_up  fut_days_dn  prem_pts_ltp  prem_pts_askbid  ret_ltp  ret_askbid  delta  prem_per_fut_pt
+           all     866    13        -0.258    0.453            7            6        -0.383           -0.583   -0.329      -0.420  0.601            0.606
+ range mode ON     265    10        -0.408    0.445            4            6        -0.605           -0.790   -0.439      -0.516  0.610            0.626
+range mode OFF     601    13        -0.191    0.456            6            7        -0.285           -0.491   -0.280      -0.378  0.597            0.595
+
+n02_relax: trades 252, with futures prices 252; reasons {'TARGET': 132, 'STOP': 92, 'HOLD-L': 15, 'REBUIL': 13}
+          cell  trades  days  fut_pts_mean  fut_win  fut_days_up  fut_days_dn  prem_pts_ltp  prem_pts_askbid  ret_ltp  ret_askbid  delta  prem_per_fut_pt
+           all     252    13        -0.066    0.567            7            6        -0.304           -0.754   -0.148      -0.402  0.594            0.565
+ range mode ON     104     9         0.656    0.596            5            4         0.092           -0.370    0.127      -0.129  0.591            0.590
+range mode OFF     148    13        -0.574    0.547            5            8        -0.582           -1.024   -0.341      -0.594  0.596            0.521

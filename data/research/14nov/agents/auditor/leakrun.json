@@ -1,0 +1,481 @@
+[
+ {
+  "gen": "calculus\\gen_d1_vel.py",
+  "status": "ok",
+  "signals": 0,
+  "detail": "[]",
+  "secs": 11.6
+ },
+ {
+  "gen": "trend_day\\gen_trend_day.py",
+  "status": "ok",
+  "signals": 276,
+  "detail": "[]",
+  "secs": 9.5
+ },
+ {
+  "gen": "failed_brk\\gen_fb_more.py",
+  "status": "ok",
+  "signals": 12,
+  "detail": "[]",
+  "secs": 7.6
+ },
+ {
+  "gen": "failed_brk\\gen_fb_or15slow.py",
+  "status": "ok",
+  "signals": 0,
+  "detail": "[]",
+  "secs": 4.6
+ },
+ {
+  "gen": "failed_brk\\gen_fb_book.py",
+  "status": "ok",
+  "signals": 0,
+  "detail": "[]",
+  "secs": 12.2
+ },
+ {
+  "gen": "ensemble\\gen_G3.py",
+  "status": "ok",
+  "signals": 50,
+  "detail": "[]",
+  "secs": 6.4
+ },
+ {
+  "gen": "ensemble\\gen_CORE.py",
+  "status": "ok",
+  "signals": 39,
+  "detail": "[]",
+  "secs": 103.3
+ },
+ {
+  "gen": "ensemble\\gen_G1.py",
+  "status": "ok",
+  "signals": 71,
+  "detail": "[]",
+  "secs": 5.9
+ },
+ {
+  "gen": "micro_1s\\gen_pushfade_k27_d10.py",
+  "status": "ok",
+  "signals": 9,
+  "detail": "[]",
+  "secs": 10.5
+ },
+ {
+  "gen": "micro_1s\\gen_pushfade_k27.py",
+  "status": "ok",
+  "signals": 9,
+  "detail": "[]",
+  "secs": 10.6
+ },
+ {
+  "gen": "exits_fade\\gen_fade3_ref.py",
+  "status": "ok",
+  "signals": 17,
+  "detail": "[]",
+  "secs": 4.5
+ },
+ {
+  "gen": "exits_fade\\gen_fade3_tp20.py",
+  "status": "ok",
+  "signals": 17,
+  "detail": "[]",
+  "secs": 4.9
+ },
+ {
+  "gen": "exits_fade\\gen_fade3_rt60.py",
+  "status": "ok",
+  "signals": 17,
+  "detail": "[]",
+  "secs": 5.8
+ },
+ {
+  "gen": "dte\\gen_dte_switch_z35.py",
+  "status": "ok",
+  "signals": 14,
+  "detail": "[]",
+  "secs": 11.9
+ },
+ {
+  "gen": "dte\\gen_dte_switch_multi.py",
+  "status": "ok",
+  "signals": 25,
+  "detail": "[]",
+  "secs": 9.7
+ },
+ {
+  "gen": "dte\\gen_dte_near_mom.py",
+  "status": "ok",
+  "signals": 9,
+  "detail": "[]",
+  "secs": 5.2
+ },
+ {
+  "gen": "dte\\gen_dte_far_fade.py",
+  "status": "ok",
+  "signals": 0,
+  "detail": "[]",
+  "secs": 7.1
+ },
+ {
+  "gen": "dte\\gen_dte_switch.py",
+  "status": "ok",
+  "signals": 9,
+  "detail": "[]",
+  "secs": 6.2
+ },
+ {
+  "gen": "squeeze\\gen_sqz_brk.py",
+  "status": "ok",
+  "signals": 188,
+  "detail": "[]",
+  "secs": 12.4
+ },
+ {
+  "gen": "squeeze\\gen_xfade_top10.py",
+  "status": "ok",
+  "signals": 127,
+  "detail": "[]",
+  "secs": 10.4
+ },
+ {
+  "gen": "squeeze\\gen_xfade.py",
+  "status": "ok",
+  "signals": 62,
+  "detail": "[]",
+  "secs": 16.4
+ },
+ {
+  "gen": "levels\\gen_lv_wall.py",
+  "status": "ok",
+  "signals": 4,
+  "detail": "[]",
+  "secs": 10.0
+ },
+ {
+  "gen": "levels\\gen_lv_hf.py",
+  "status": "ok",
+  "signals": 7,
+  "detail": "[]",
+  "secs": 11.7
+ },
+ {
+  "gen": "levels\\gen_lv_book.py",
+  "status": "ok",
+  "signals": 22,
+  "detail": "[]",
+  "secs": 11.4
+ },
+ {
+  "gen": "exits_trend\\gen_brk_tfreg_t300w.py",
+  "status": "ok",
+  "signals": 0,
+  "detail": "[]",
+  "secs": 4.7
+ },
+ {
+  "gen": "exits_trend\\gen_pb_t900w.py",
+  "status": "ok",
+  "signals": 15,
+  "detail": "[]",
+  "secs": 5.7
+ },
+ {
+  "gen": "exits_trend\\gen_brk_pm300w.py",
+  "status": "ok",
+  "signals": 19,
+  "detail": "[]",
+  "secs": 5.9
+ },
+ {
+  "gen": "reentry\\gen_rx20_tr60.py",
+  "status": "ok",
+  "signals": 3,
+  "detail": "[]",
+  "secs": 26.9
+ },
+ {
+  "gen": "reentry\\gen_rx20_more.py",
+  "status": "ok",
+  "signals": 5,
+  "detail": "[]",
+  "secs": 29.2
+ },
+ {
+  "gen": "reentry\\gen_placebo20.py",
+  "status": "ok",
+  "signals": 16,
+  "detail": "[]",
+  "secs": 18.3
+ },
+ {
+  "gen": "reentry\\gen_rx25_withsl.py",
+  "status": "ok",
+  "signals": 0,
+  "detail": "[]",
+  "secs": 23.9
+ },
+ {
+  "gen": "reentry\\gen_rx25_nochain.py",
+  "status": "ok",
+  "signals": 0,
+  "detail": "[]",
+  "secs": 17.3
+ },
+ {
+  "gen": "reentry\\gen_rx30.py",
+  "status": "ok",
+  "signals": 0,
+  "detail": "[]",
+  "secs": 35.3
+ },
+ {
+  "gen": "reentry\\gen_rx20.py",
+  "status": "ok",
+  "signals": 4,
+  "detail": "[]",
+  "secs": 25.1
+ },
+ {
+  "gen": "heavyweights\\gen_thrust_exp_sl35.py",
+  "status": "ok",
+  "signals": 1,
+  "detail": "[]",
+  "secs": 10.0
+ },
+ {
+  "gen": "heavyweights\\gen_thrust_exp_h30.py",
+  "status": "ok",
+  "signals": 1,
+  "detail": "[]",
+  "secs": 7.5
+ },
+ {
+  "gen": "reentry\\gen_rx25.py",
+  "status": "ok",
+  "signals": 0,
+  "detail": "[]",
+  "secs": 21.1
+ },
+ {
+  "gen": "heavyweights\\gen_thrust_exp.py",
+  "status": "ok",
+  "signals": 1,
+  "detail": "[]",
+  "secs": 12.8
+ },
+ {
+  "gen": "heavyweights\\gen_thrust.py",
+  "status": "ok",
+  "signals": 0,
+  "detail": "[]",
+  "secs": 9.1
+ },
+ {
+  "gen": "expiry\\gen_xmom.py",
+  "status": "ok",
+  "signals": 11,
+  "detail": "[]",
+  "secs": 4.8
+ },
+ {
+  "gen": "expiry\\gen_xmom_orfade.py",
+  "status": "ok",
+  "signals": 14,
+  "detail": "[]",
+  "secs": 5.7
+ },
+ {
+  "gen": "expiry\\gen_xmom_rv.py",
+  "status": "ok",
+  "signals": 11,
+  "detail": "[]",
+  "secs": 7.2
+ },
+ {
+  "gen": "expiry\\gen_xmom_orf.py",
+  "status": "ok",
+  "signals": 14,
+  "detail": "[]",
+  "secs": 5.9
+ },
+ {
+  "gen": "oi_flow\\gen_cwab_nf_h1800.py",
+  "status": "ok",
+  "signals": 0,
+  "detail": "[]",
+  "secs": 12.1
+ },
+ {
+  "gen": "heavyweights\\gen_cdiv.py",
+  "status": "ok",
+  "signals": 9,
+  "detail": "[]",
+  "secs": 10.5
+ },
+ {
+  "gen": "heavyweights\\gen_narrowfade.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "heavyweights\\gen_bankrev.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "oi_flow\\gen_cwab_nf.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "ml_linear\\gen_B.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "ml_linear\\gen_A.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "oi_flow\\gen_cwab_h1800.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "heavyweights\\gen_lead.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "oi_flow\\gen_cwab.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "expiry\\gen_mom.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "sisters\\gen_corr_follow.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "sisters\\gen_price_follow.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "sisters\\gen_broad_follow.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "regime\\gen_hmm_switch60.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "regime\\gen_hmm_switch.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "regime\\gen_hmm_fadecalm.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "oi_flow\\gen_base.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "ml_gbm\\gen_pxsym_short_q95_wf.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "ml_gbm\\gen_pxsym_short_q95.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "kalman_cp\\gen_cusum_flip_h55.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "kalman_cp\\gen_drift_reversal.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "kalman_cp\\gen_cusum_flip.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "ml_linear\\gen_ml.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "gap\\gen_gapgo_tagged.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "opening\\gen_orb_late.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "opening\\gen_qxf_n3.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "gamma_rent\\gen_exp_rent_wide.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "gamma_rent\\gen_fade60_rent.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "gamma_rent\\gen_rent_trend.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "gap\\gen_revgap_dips.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "gap\\gen_revgap.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "volnorm_mom\\gen_norm_toward_open.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "volnorm_mom\\gen_exp_zr900.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "meanrev\\gen_mr_exhaust.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "meanrev\\gen_mr_reentry.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "meanrev\\gen_mr_union.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "vwap\\gen_vband2_wide_g15.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "vwap\\gen_vband2_wide.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "vwap\\gen_vband2.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "tod_regimes\\gen_tod_union.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "tod_regimes\\gen_tod_minimal.py",
+  "status": "not run (time box)"
+ },
+ {
+  "gen": "opening\\gen_qxf.py",
+  "status": "not run (time box)"
+ }
+]

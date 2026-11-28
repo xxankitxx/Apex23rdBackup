@@ -1,0 +1,4 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+FINAL_exp_zR900_1.5,found,expiry,22,153,6.95,31.4,2.44,348.3,15.83,1.04,10.0,12.0,-55.6,210.8,181,-251.1,23.8,268,-74.9,26.1,176.2
+FINAL_exp_zR900_1.5,judged,expiry,0,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0
+FINAL_exp_zR900_1.5,window,expiry,4,56,14.0,28.6,-0.62,-108.3,-27.07,-1.27,1.0,3.0,-63.2,32.2,85,95.7,38.8,105,-24.6,34.3,-120.3

@@ -1,0 +1,219 @@
+samples: c20_9y pullbacks 32 (mean +7.99); family signals 47 (mean +6.19); out-of-sample c20_9x 393 (mean +0.65); out-of-sample st15 twin 419 (mean +0.14); c20_9y expiry breakouts 56 (mean +7.53)
+
+A1 against the day's move from the open:  w["day_move_share"] < 0
+   c20_9y pullbacks      13 on  7d   8W/ 5L  sum  +119.1  mean  +9.16 (kept  +7.19)  p 0.425
+   family signals        21 on  9d  12W/ 9L  sum  +132.7  mean  +6.32 (kept  +6.08)  p 0.502
+   OUT-OF-SAMPLE c20_9x  157 on  95d   59W/ 98L  sum  +175.0  mean  +1.11 (kept  +0.35)  p 0.672 | halves: +0.70 vs +1.03, +1.69 vs -0.44
+   OUT-OF-SAMPLE st15    166 on  94d   56W/110L  sum    +1.8  mean  +0.01 (kept  +0.23)  p 0.437
+   c20_9y EXPIRY brk     20 on  4d  11W/ 9L  sum  +205.7  mean +10.28 (kept  +6.00)  p 0.751
+
+A2 wrong side of VWAP:  w["vwap_side_with"] == False
+   c20_9y pullbacks      11 on  6d   4W/ 7L  sum   +35.5  mean  +3.23 (kept +10.48)  p 0.079
+   family signals        15 on  7d   5W/10L  sum   +21.6  mean  +1.44 (kept  +8.41)  p 0.062
+   OUT-OF-SAMPLE c20_9x  123 on  77d   44W/ 79L  sum   +81.8  mean  +0.67 (kept  +0.65)  p 0.504 | halves: +1.64 vs +0.48, -0.97 vs +0.83
+   OUT-OF-SAMPLE st15    129 on  78d   42W/ 87L  sum  -103.3  mean  -0.80 (kept  +0.56)  p 0.210
+   c20_9y EXPIRY brk     18 on  4d  10W/ 8L  sum  +162.4  mean  +9.02 (kept  +6.82)  p 0.718
+
+A3 far on the wrong side of VWAP:  w["vwap_ext"] < -26
+   c20_9y pullbacks       8 on  6d   2W/ 6L  sum   -17.4  mean  -2.17 (kept +11.37)  p 0.022
+   family signals        12 on  7d   3W/ 9L  sum   -25.7  mean  -2.14 (kept  +9.04)  p 0.020
+   OUT-OF-SAMPLE c20_9x   64 on  46d   17W/ 47L  sum  -121.1  mean  -1.89 (kept  +1.15)  p 0.062 | halves: -1.06 vs +1.32, -3.19 vs +0.94
+   OUT-OF-SAMPLE st15     69 on  46d   18W/ 51L  sum  -203.6  mean  -2.95 (kept  +0.75)  p 0.006
+   c20_9y EXPIRY brk      8 on  3d   4W/ 4L  sum   +98.2  mean +12.28 (kept  +6.74)  p 0.820
+
+A4 wrong 40 % of the day's range:  w["pos_dir"] < 0.4
+   c20_9y pullbacks       6 on  4d   3W/ 3L  sum   +16.1  mean  +2.69 (kept  +9.21)  p 0.017
+   family signals        11 on  6d   6W/ 5L  sum   +35.7  mean  +3.25 (kept  +7.09)  p 0.092
+   OUT-OF-SAMPLE c20_9x   94 on  60d   33W/ 61L  sum   +72.1  mean  +0.77 (kept  +0.62)  p 0.548 | halves: +2.29 vs +0.37, -1.80 vs +0.89
+   OUT-OF-SAMPLE st15     99 on  60d   32W/ 67L  sum   -53.7  mean  -0.54 (kept  +0.35)  p 0.264
+   c20_9y EXPIRY brk     16 on  4d   8W/ 8L  sum  +117.7  mean  +7.35 (kept  +7.60)  p 0.497
+
+A5 the last hour moved against:  w["dir60"] == -1
+   c20_9y pullbacks       7 on  6d   2W/ 5L  sum   -14.4  mean  -2.05 (kept +10.80)  p 0.026
+   family signals        10 on  7d   3W/ 7L  sum   -15.9  mean  -1.59 (kept  +8.29)  p 0.050
+   OUT-OF-SAMPLE c20_9x  107 on  71d   47W/ 60L  sum  +303.3  mean  +2.83 (kept  -0.16)  p 0.931 | halves: +5.12 vs -0.96, -0.85 vs +0.72
+   OUT-OF-SAMPLE st15    107 on  71d   39W/ 68L  sum   +26.5  mean  +0.25 (kept  +0.11)  p 0.517
+   c20_9y EXPIRY brk     12 on  4d   7W/ 5L  sum   +64.3  mean  +5.36 (kept  +8.12)  p 0.492
+
+A6 below two of three moving averages:  w["ma_stack"] <= 1
+   c20_9y pullbacks      14 on  8d   6W/ 8L  sum   +59.5  mean  +4.25 (kept +10.89)  p 0.122
+   family signals        20 on  8d  10W/10L  sum   +78.7  mean  +3.93 (kept  +7.86)  p 0.129
+   OUT-OF-SAMPLE c20_9x  113 on  78d   40W/ 73L  sum  -135.5  mean  -1.20 (kept  +1.40)  p 0.033 | halves: +0.86 vs +0.91, -4.31 vs +1.96
+   OUT-OF-SAMPLE st15    126 on  83d   43W/ 83L  sum  -219.7  mean  -1.74 (kept  +0.95)  p 0.006
+   c20_9y EXPIRY brk      1 on  1d   0W/ 1L  sum   -14.3  mean -14.30 (kept  +7.93)  p 0.152
+
+B1 day efficiency very low:  w["er_day"] < 0.05
+   c20_9y pullbacks       7 on  5d   2W/ 5L  sum   +54.0  mean  +7.71 (kept  +8.06)  p 0.845
+   family signals        13 on  7d   4W/ 9L  sum   +53.0  mean  +4.08 (kept  +6.99)  p 0.781
+   OUT-OF-SAMPLE c20_9x  166 on  84d   66W/100L  sum  +178.0  mean  +1.07 (kept  +0.35)  p 0.705 | halves: +0.92 vs +0.87, +1.27 vs -0.26
+   OUT-OF-SAMPLE st15    178 on  84d   62W/116L  sum    -2.3  mean  -0.01 (kept  +0.26)  p 0.414
+   c20_9y EXPIRY brk     17 on  3d   9W/ 8L  sum  +163.2  mean  +9.60 (kept  +6.63)  p 0.450
+
+B2 hour efficiency very low:  w["er60"] < 0.05
+   c20_9y pullbacks       4 on  3d   3W/ 1L  sum   +85.5  mean +21.37 (kept  +6.07)  p 0.779
+   family signals         5 on  3d   4W/ 1L  sum   +87.7  mean +17.54 (kept  +4.84)  p 0.849
+   OUT-OF-SAMPLE c20_9x   93 on  68d   33W/ 60L  sum   -23.3  mean  -0.25 (kept  +0.93)  p 0.248 | halves: +0.13 vs +1.15, -0.80 vs +0.68
+   OUT-OF-SAMPLE st15     96 on  70d   34W/ 62L  sum   -44.0  mean  -0.46 (kept  +0.32)  p 0.285
+   c20_9y EXPIRY brk      9 on  3d   6W/ 3L  sum   +80.4  mean  +8.94 (kept  +7.26)  p 0.833
+
+B3 many one-minute reversals:  w["reversals60"] > 30
+   c20_9y pullbacks       5 on  3d   2W/ 3L  sum   -11.9  mean  -2.39 (kept  +9.91)  p 0.028
+   family signals         7 on  4d   3W/ 4L  sum    +1.3  mean  +0.19 (kept  +7.24)  p 0.086
+   OUT-OF-SAMPLE c20_9x  155 on  95d   54W/101L  sum  -167.2  mean  -1.08 (kept  +1.78)  p 0.030 | halves: -0.59 vs +1.78, -1.61 vs +1.79
+   OUT-OF-SAMPLE st15    169 on 100d   62W/107L  sum  -182.6  mean  -1.08 (kept  +0.97)  p 0.051
+   c20_9y EXPIRY brk     15 on  4d  10W/ 5L  sum  +118.4  mean  +7.89 (kept  +7.40)  p 0.682
+
+B4 half-hour efficiency very low:  w["er30"] < 0.07
+   c20_9y pullbacks       6 on  4d   4W/ 2L  sum  +110.2  mean +18.37 (kept  +5.59)  p 0.353
+   family signals         9 on  7d   5W/ 4L  sum  +105.4  mean +11.71 (kept  +4.88)  p 0.568
+   OUT-OF-SAMPLE c20_9x   73 on  54d   25W/ 48L  sum   +16.0  mean  +0.22 (kept  +0.75)  p 0.393 | halves: +1.40 vs +0.77, -1.38 vs +0.73
+   OUT-OF-SAMPLE st15     75 on  55d   24W/ 51L  sum   -28.2  mean  -0.38 (kept  +0.25)  p 0.367
+   c20_9y EXPIRY brk     12 on  4d   5W/ 7L  sum   +91.9  mean  +7.66 (kept  +7.50)  p 0.483
+
+C1 at the day's extreme:  w["pos_dir"] > 0.9
+   c20_9y pullbacks       4 on  3d   1W/ 3L  sum    +1.5  mean  +0.38 (kept  +9.07)  p 0.313
+   family signals         6 on  3d   3W/ 3L  sum   +23.0  mean  +3.83 (kept  +6.53)  p 0.309
+   OUT-OF-SAMPLE c20_9x   39 on  31d   14W/ 25L  sum   -81.1  mean  -2.08 (kept  +0.95)  p 0.068 | halves: -0.28 vs +0.98, -3.21 vs +0.92
+   OUT-OF-SAMPLE st15     44 on  35d   17W/ 27L  sum   -96.5  mean  -2.19 (kept  +0.42)  p 0.079
+   c20_9y EXPIRY brk     15 on  4d   8W/ 7L  sum   +12.2  mean  +0.82 (kept  +9.99)  p 0.053
+
+C2 stretched from VWAP (z > 2):  w["vwap_z"] > 2
+   c20_9y pullbacks       8 on  6d   3W/ 5L  sum   +61.1  mean  +7.63 (kept  +8.10)  p 0.333
+   family signals        11 on  6d   5W/ 6L  sum   +63.7  mean  +5.79 (kept  +6.31)  p 0.302
+   OUT-OF-SAMPLE c20_9x   87 on  61d   32W/ 55L  sum   -55.3  mean  -0.64 (kept  +1.02)  p 0.178 | halves: +0.90 vs +0.89, -2.01 vs +1.19
+   OUT-OF-SAMPLE st15     95 on  63d   40W/ 55L  sum   -54.1  mean  -0.57 (kept  +0.35)  p 0.271
+   c20_9y EXPIRY brk     18 on  4d  10W/ 8L  sum   +33.2  mean  +1.85 (kept +10.22)  p 0.108
+
+C3 one-minute RSI high:  w["rsi14_1m"] > 65
+   c20_9y pullbacks       5 on  5d   3W/ 2L  sum    +6.0  mean  +1.19 (kept  +9.24)  p 0.577
+   family signals         9 on  7d   5W/ 4L  sum   +20.6  mean  +2.28 (kept  +7.11)  p 0.698
+   OUT-OF-SAMPLE c20_9x   74 on  56d   38W/ 36L  sum  +296.9  mean  +4.01 (kept  -0.13)  p 0.980 | halves: +2.13 vs +0.63, +6.00 vs -1.09
+   OUT-OF-SAMPLE st15     76 on  56d   39W/ 37L  sum  +217.7  mean  +2.86 (kept  -0.46)  p 0.973
+   c20_9y EXPIRY brk     19 on  4d  10W/ 9L  sum  +196.2  mean +10.33 (kept  +6.10)  p 0.720
+
+C4 z-score of 20 minutes high:  w["z20"] > 1.5
+   c20_9y pullbacks        0
+   family signals         2 on  2d   2W/ 0L  sum   +25.4  mean +12.69 (kept  +5.90)  p 0.849
+   OUT-OF-SAMPLE c20_9x   37 on  33d   16W/ 21L  sum   -16.7  mean  -0.45 (kept  +0.77)  p 0.298 | halves: -4.28 vs +1.39, +3.59 vs -0.01
+   OUT-OF-SAMPLE st15     41 on  35d   18W/ 23L  sum   -70.6  mean  -1.72 (kept  +0.34)  p 0.117
+   c20_9y EXPIRY brk     20 on  4d  13W/ 7L  sum  +258.7  mean +12.94 (kept  +4.53)  p 0.901
+
+C5 VWAP stretch at the day's top decile:  w["regime_ext_pct"] > 87
+   c20_9y pullbacks       4 on  3d   1W/ 3L  sum   +57.3  mean +14.31 (kept  +7.08)  p 0.546
+   family signals         7 on  4d   3W/ 4L  sum   +76.4  mean +10.91 (kept  +5.36)  p 0.780
+   OUT-OF-SAMPLE c20_9x   77 on  55d   24W/ 53L  sum  -165.7  mean  -2.15 (kept  +1.34)  p 0.021 | halves: -1.49 vs +1.32, -2.65 vs +1.36
+   OUT-OF-SAMPLE st15     86 on  59d   34W/ 52L  sum   -85.2  mean  -0.99 (kept  +0.43)  p 0.163
+   c20_9y EXPIRY brk     16 on  4d   9W/ 7L  sum   +80.9  mean  +5.06 (kept  +8.52)  p 0.185
+
+C6 nothing given back:  w["give"] < 0.1
+   c20_9y pullbacks       4 on  3d   1W/ 3L  sum    +1.5  mean  +0.38 (kept  +9.07)  p 0.313
+   family signals         6 on  3d   3W/ 3L  sum   +23.0  mean  +3.83 (kept  +6.53)  p 0.309
+   OUT-OF-SAMPLE c20_9x   41 on  33d   14W/ 27L  sum  -100.4  mean  -2.45 (kept  +1.01)  p 0.043 | halves: -1.38 vs +1.09, -3.21 vs +0.92
+   OUT-OF-SAMPLE st15     45 on  36d   16W/ 29L  sum  -118.8  mean  -2.64 (kept  +0.48)  p 0.049
+   c20_9y EXPIRY brk     15 on  4d   8W/ 7L  sum   +12.2  mean  +0.82 (kept  +9.99)  p 0.053
+
+D1 the 45-min impulse points the other way:  w["imp_with"] == False
+   c20_9y pullbacks       6 on  4d   3W/ 3L  sum   +91.3  mean +15.22 (kept  +6.32)  p 0.773
+   family signals         8 on  6d   3W/ 5L  sum   +82.5  mean +10.32 (kept  +5.34)  p 0.725
+   OUT-OF-SAMPLE c20_9x   69 on  54d   32W/ 37L  sum  +264.8  mean  +3.84 (kept  -0.03)  p 0.979 | halves: +3.60 vs +0.14, +4.34 vs -0.21
+   OUT-OF-SAMPLE st15     70 on  54d   28W/ 42L  sum   +74.1  mean  +1.06 (kept  -0.04)  p 0.728
+   c20_9y EXPIRY brk     29 on  4d  17W/12L  sum  +279.9  mean  +9.65 (kept  +5.26)  p 0.845
+
+D2 deep pullback (> half the impulse):  w["imp_depth"] > 0.5
+   c20_9y pullbacks       4 on  4d   3W/ 1L  sum  +164.7  mean +41.17 (kept  +3.25)  p 0.983
+   family signals         5 on  5d   3W/ 2L  sum  +149.7  mean +29.94 (kept  +3.36)  p 0.983
+   OUT-OF-SAMPLE c20_9x   45 on  37d   20W/ 25L  sum  +150.4  mean  +3.34 (kept  +0.31)  p 0.891 | halves: +3.43 vs +0.44, +3.11 vs +0.16
+   OUT-OF-SAMPLE st15     48 on  39d   19W/ 29L  sum   +59.9  mean  +1.25 (kept  -0.00)  p 0.717
+   c20_9y EXPIRY brk     16 on  4d  11W/ 5L  sum  +244.2  mean +15.26 (kept  +4.44)  p 0.959
+
+D3 stale impulse (extreme > 15 min old):  w["imp_age_min"] > 15
+   c20_9y pullbacks       7 on  5d   4W/ 3L  sum  +100.8  mean +14.40 (kept  +6.19)  p 0.665
+   family signals        10 on  8d   5W/ 5L  sum   +95.9  mean  +9.59 (kept  +5.27)  p 0.680
+   OUT-OF-SAMPLE c20_9x   69 on  51d   29W/ 40L  sum  +215.0  mean  +3.12 (kept  +0.13)  p 0.931 | halves: +2.89 vs +0.34, +3.59 vs -0.10
+   OUT-OF-SAMPLE st15     71 on  52d   27W/ 44L  sum   +35.7  mean  +0.50 (kept  +0.07)  p 0.578
+   c20_9y EXPIRY brk     18 on  4d  10W/ 8L  sum   +98.7  mean  +5.48 (kept  +8.50)  p 0.358
+
+D4 shallow pullback (< a fifth):  w["imp_depth"] < 0.2
+   c20_9y pullbacks       3 on  3d   2W/ 1L  sum   +15.1  mean  +5.03 (kept  +8.29)  p 0.021
+   family signals         5 on  4d   4W/ 1L  sum   +39.6  mean  +7.92 (kept  +5.98)  p 0.504
+   OUT-OF-SAMPLE c20_9x   52 on  40d   23W/ 29L  sum    +7.9  mean  +0.15 (kept  +0.73)  p 0.392 | halves: +0.01 vs +1.03, +0.33 vs +0.36
+   OUT-OF-SAMPLE st15     58 on  43d   22W/ 36L  sum   -78.3  mean  -1.35 (kept  +0.38)  p 0.166
+   c20_9y EXPIRY brk     19 on  4d  12W/ 7L  sum  +112.3  mean  +5.91 (kept  +8.36)  p 0.291
+
+E1 clean 5-min move AGAINST the trade:  w["regime"] == "DIRECTIONAL" and not w["regime_with"]  [history: er5 >= 0.35 and against]
+   c20_9y pullbacks       8 on  6d   1W/ 7L  sum   +17.5  mean  +2.19 (kept  +9.92)  p 0.524
+   family signals        12 on  7d   4W/ 8L  sum   +21.5  mean  +1.80 (kept  +7.69)  p 0.261
+   OUT-OF-SAMPLE c20_9x   28 on  28d    9W/ 19L  sum    -4.3  mean  -0.15 (kept  +0.72)  p 0.376 | halves: +5.30 vs +0.57, -6.44 vs +0.90
+   OUT-OF-SAMPLE st15     30 on  30d   16W/ 14L  sum   +63.1  mean  +2.10 (kept  -0.01)  p 0.740
+   c20_9y EXPIRY brk       0
+
+E2 range or compression label:  w["regime"] in ("RANGE", "COMPRESSION")  [history: er5 < 0.2]
+   c20_9y pullbacks      14 on  8d   7W/ 7L  sum   +88.2  mean  +6.30 (kept  +9.30)  p 0.435
+   family signals        22 on  9d  10W/12L  sum   +78.8  mean  +3.58 (kept  +8.48)  p 0.364
+   OUT-OF-SAMPLE c20_9x  231 on 108d   89W/142L  sum  +122.6  mean  +0.53 (kept  +0.83)  p 0.439 | halves: +0.05 vs +1.92, +1.04 vs -0.84
+   OUT-OF-SAMPLE st15    245 on 110d   82W/163L  sum   -18.7  mean  -0.08 (kept  +0.45)  p 0.368
+   c20_9y EXPIRY brk     19 on  3d  14W/ 5L  sum  +271.9  mean +14.31 (kept  +4.05)  p 0.907
+
+F1 trending day (efficiency > 0.15):  w["er_day"] > 0.15
+   c20_9y pullbacks       8 on  5d   3W/ 5L  sum    -2.9  mean  -0.37 (kept +10.77)  p 0.003
+   family signals        11 on  5d   5W/ 6L  sum    +8.8  mean  +0.80 (kept  +7.84)  p 0.007
+   OUT-OF-SAMPLE c20_9x   55 on  41d   23W/ 32L  sum   +61.9  mean  +1.12 (kept  +0.58)  p 0.618 | halves: +1.28 vs +0.83, +0.95 vs +0.26
+   OUT-OF-SAMPLE st15     58 on  41d   27W/ 31L  sum   +22.5  mean  +0.39 (kept  +0.10)  p 0.564
+   c20_9y EXPIRY brk     15 on  3d   8W/ 7L  sum    -5.7  mean  -0.38 (kept +10.43)  p 0.107
+
+F2 no higher-highs structure:  w["hh_hl5"] <= 1
+   c20_9y pullbacks       1 on  1d   0W/ 1L  sum   -12.2  mean -12.23 (kept  +8.64)  p 0.249
+   family signals         1 on  1d   0W/ 1L  sum   -11.7  mean -11.68 (kept  +6.58)  p 0.200
+   OUT-OF-SAMPLE c20_9x   23 on  19d    9W/ 14L  sum   -14.9  mean  -0.65 (kept  +0.73)  p 0.310 | halves: +0.45 vs +0.92, -1.84 vs +0.50
+   OUT-OF-SAMPLE st15     24 on  20d   12W/ 12L  sum   -22.4  mean  -0.93 (kept  +0.21)  p 0.307
+   c20_9y EXPIRY brk     16 on  4d  10W/ 6L  sum  +164.6  mean +10.28 (kept  +6.43)  p 0.725
+
+F3 few one-minute bars our way:  w["with_share30"] < 0.47
+   c20_9y pullbacks       9 on  6d   4W/ 5L  sum  +133.7  mean +14.86 (kept  +5.30)  p 0.845
+   family signals        12 on  6d   5W/ 7L  sum  +115.0  mean  +9.58 (kept  +5.02)  p 0.842
+   OUT-OF-SAMPLE c20_9x   86 on  65d   34W/ 52L  sum  +151.9  mean  +1.77 (kept  +0.34)  p 0.717 | halves: +1.98 vs +0.55, +1.45 vs +0.10
+   OUT-OF-SAMPLE st15     87 on  65d   33W/ 54L  sum  +125.7  mean  +1.44 (kept  -0.20)  p 0.754
+   c20_9y EXPIRY brk     15 on  3d   5W/10L  sum   -20.3  mean  -1.35 (kept +10.78)  p 0.021
+
+F4 20-minute average sloping against:  w["ma20_slope"] < 0
+   c20_9y pullbacks       2 on  2d   1W/ 1L  sum   +58.8  mean +29.41 (kept  +6.56)  p 0.747
+   family signals         2 on  2d   1W/ 1L  sum   +50.4  mean +25.22 (kept  +5.34)  p 0.851
+   OUT-OF-SAMPLE c20_9x   10 on  10d    2W/  8L  sum   -45.2  mean  -4.52 (kept  +0.79)  p 0.020 | halves: -5.10 vs +1.06, -3.64 vs +0.45
+   OUT-OF-SAMPLE st15     11 on  10d    4W/  7L  sum   -45.5  mean  -4.14 (kept  +0.26)  p 0.007
+   c20_9y EXPIRY brk     24 on  4d  11W/13L  sum   +64.8  mean  +2.70 (kept +11.16)  p 0.098
+
+
+summary (discovery pullbacks | out of sample | expiry breakouts):
+                                      name  disc_n  disc_W  disc_sum  disc_p  oos_n  oos_mean  oos_kept  oos_sum  oos_p  oos_h1  oos_h2  exp_n  exp_W  exp_sum
+   A1 against the day's move from the open      13       8     119.1   0.425    157      1.11      0.35    175.0  0.672    0.70    1.69     20     11    205.7
+                     A2 wrong side of VWAP      11       4      35.5   0.079    123      0.67      0.65     81.8  0.504    1.64   -0.97     18     10    162.4
+          A3 far on the wrong side of VWAP       8       2     -17.4   0.022     64     -1.89      1.15   -121.1  0.062   -1.06   -3.19      8      4     98.2
+          A4 wrong 40 % of the day's range       6       3      16.1   0.017     94      0.77      0.62     72.1  0.548    2.29   -1.80     16      8    117.7
+            A5 the last hour moved against       7       2     -14.4   0.026    107      2.83     -0.16    303.3  0.931    5.12   -0.85     12      7     64.3
+     A6 below two of three moving averages      14       6      59.5   0.122    113     -1.20      1.40   -135.5  0.033    0.86   -4.31      1      0    -14.3
+                B1 day efficiency very low       7       2      54.0   0.845    166      1.07      0.35    178.0  0.705    0.92    1.27     17      9    163.2
+               B2 hour efficiency very low       4       3      85.5   0.779     93     -0.25      0.93    -23.3  0.248    0.13   -0.80      9      6     80.4
+              B3 many one-minute reversals       5       2     -11.9   0.028    155     -1.08      1.78   -167.2  0.030   -0.59   -1.61     15     10    118.4
+          B4 half-hour efficiency very low       6       4     110.2   0.353     73      0.22      0.75     16.0  0.393    1.40   -1.38     12      5     91.9
+                   C1 at the day's extreme       4       1       1.5   0.313     39     -2.08      0.95    -81.1  0.068   -0.28   -3.21     15      8     12.2
+            C2 stretched from VWAP (z > 2)       8       3      61.1   0.333     87     -0.64      1.02    -55.3  0.178    0.90   -2.01     18     10     33.2
+                    C3 one-minute RSI high       5       3       6.0   0.577     74      4.01     -0.13    296.9  0.980    2.13    6.00     19     10    196.2
+             C4 z-score of 20 minutes high       0       0       0.0     NaN     37     -0.45      0.77    -16.7  0.298   -4.28    3.59     20     13    258.7
+   C5 VWAP stretch at the day's top decile       4       1      57.3   0.546     77     -2.15      1.34   -165.7  0.021   -1.49   -2.65     16      9     80.9
+                     C6 nothing given back       4       1       1.5   0.313     41     -2.45      1.01   -100.4  0.043   -1.38   -3.21     15      8     12.2
+D1 the 45-min impulse points the other way       6       3      91.3   0.773     69      3.84     -0.03    264.8  0.979    3.60    4.34     29     17    279.9
+     D2 deep pullback (> half the impulse)       4       3     164.7   0.983     45      3.34      0.31    150.4  0.891    3.43    3.11     16     11    244.2
+   D3 stale impulse (extreme > 15 min old)       7       4     100.8   0.665     69      3.12      0.13    215.0  0.931    2.89    3.59     18     10     98.7
+           D4 shallow pullback (< a fifth)       3       2      15.1   0.021     52      0.15      0.73      7.9  0.392    0.01    0.33     19     12    112.3
+     E1 clean 5-min move AGAINST the trade       8       1      17.5   0.524     28     -0.15      0.72     -4.3  0.376    5.30   -6.44      0      0      0.0
+             E2 range or compression label      14       7      88.2   0.435    231      0.53      0.83    122.6  0.439    0.05    1.04     19     14    271.9
+       F1 trending day (efficiency > 0.15)       8       3      -2.9   0.003     55      1.12      0.58     61.9  0.618    1.28    0.95     15      8     -5.7
+              F2 no higher-highs structure       1       0     -12.2   0.249     23     -0.65      0.73    -14.9  0.310    0.45   -1.84     16     10    164.6
+            F3 few one-minute bars our way       9       4     133.7   0.845     86      1.77      0.34    151.9  0.717    1.98    1.45     15      5    -20.3
+      F4 20-minute average sloping against       2       1      58.8   0.747     10     -4.52      0.79    -45.2  0.020   -5.10   -3.64     24     11     64.8
+
+blocked trades lose in the discovery sessions AND out of sample: 3
+                            name  disc_n  disc_W  disc_sum  disc_p  oos_n  oos_mean  oos_kept  oos_sum  oos_p  oos_h1  oos_h2  exp_n  exp_W  exp_sum
+A3 far on the wrong side of VWAP       8       2     -17.4   0.022     64     -1.89      1.15   -121.1  0.062   -1.06   -3.19      8      4     98.2
+    B3 many one-minute reversals       5       2     -11.9   0.028    155     -1.08      1.78   -167.2  0.030   -0.59   -1.61     15     10    118.4
+    F2 no higher-highs structure       1       0     -12.2   0.249     23     -0.65      0.73    -14.9  0.310    0.45   -1.84     16     10    164.6

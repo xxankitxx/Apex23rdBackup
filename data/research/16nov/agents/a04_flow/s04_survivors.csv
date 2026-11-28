@@ -1,0 +1,3 @@
+cond,blk,W,L,sum,mean,days,z,bar,p_shuffle
+opt_imb_chg30 < 0.004 (q33) [NORM],16,5,11,-13.5,-0.84,8,-1.77,True,0.0456
+NAT mirror of fut_opp q&o REFILLING [ALL],13,4,9,-40.1,-3.08,6,-1.68,True,0.0406

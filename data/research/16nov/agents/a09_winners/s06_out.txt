@@ -1,0 +1,91 @@
+== A. pool [st15_c20_9y, tp_c20_9y, c20_9y, c20_9s, c20_9v, c20_9x, c20_9t], st15 only on normal days, tp only on expiry days
+sum +1099.1 %  (without best day +495.8)  days up 9/13  worst -36.3  trades 104  winners 57  losers 47  win rate 55%  expiry +671.1 normal +428.0
+  10-19 +39  10-21 +53  10-26 +261  10-27 +603  10-29 +48  11-03 -36  11-04 -27  11-06 +100  11-09 +65  11-11 +9  11-12 +2  11-13 -16  11-16 -3
+  owners: {'tp_c20_9y': 55, 'st15_c20_9y': 31, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+new - old: sum +163.6, mean +12.58 a day, better on 8, worse on 0, same on 5; sign-flip p 0.008
+  10-19 +17  10-21 +5  10-26 +0  10-27 +71  10-29 +24  11-03 +0  11-04 +0  11-06 +0  11-09 +22  11-11 +0  11-12 +6  11-13 +8  11-16 +11
+   last five sessions: 56.9 (baseline 10.6)
+
+== B. each half alone
+tp first:
+sum +1045.9 %  (without best day +442.6)  days up 8/13  worst -36.3  trades 103  winners 54  losers 49  win rate 52%  expiry +671.1 normal +374.8
+  10-19 +39  10-21 +48  10-26 +261  10-27 +603  10-29 +25  11-03 -36  11-04 -27  11-06 +100  11-09 +65  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'tp_c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+new - old: sum +110.4, mean +8.49 a day, better on 3, worse on 0, same on 10; sign-flip p 0.252
+  10-19 +17  10-21 +0  10-26 +0  10-27 +71  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +22  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+st15 first:
+sum +988.8 %  (without best day +456.7)  days up 9/13  worst -36.3  trades 104  winners 57  losers 47  win rate 55%  expiry +560.7 normal +428.0
+  10-19 +22  10-21 +53  10-26 +261  10-27 +532  10-29 +48  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 +2  11-13 -16  11-16 -3
+  owners: {'st15_c20_9y': 86, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+new - old: sum +53.2, mean +4.09 a day, better on 5, worse on 0, same on 8; sign-flip p 0.060
+  10-19 +0  10-21 +5  10-26 +0  10-27 +0  10-29 +24  11-03 +0  11-04 +0  11-06 +0  11-09 +0  11-11 +0  11-12 +6  11-13 +8  11-16 +11
+
+== C. the account trades that differ, A against the baseline
+  2026-10-19  NEW tp_c20_9y    09:25:34-09:26:30  +69.7 % COUNCIL TP                          | OLD c20_9y   09:25:34-09:26:35  +48.8 % COUNCIL PREM_TRAIL
+  2026-10-21  NEW st15_c20_9y  13:16:29-13:31:30   -1.5 % COUNCIL STALL                       | OLD c20_9y   13:16:29-13:58:13   -1.9 % COUNCIL FWD_TRAIL
+  2026-10-21  NEW st15_c20_9y  13:57:30-14:12:31   +3.2 % COUNCIL STALL                       | OLD -- not taken --
+  2026-10-27  NEW tp_c20_9y    12:31:47-12:43:13  +62.3 % COUNCIL TP                          | OLD c20_9y   12:31:47-12:45:43  +42.6 % COUNCIL GIVEBACK
+  2026-10-27  NEW tp_c20_9y    13:08:53-13:22:51  +59.1 % COUNCIL TP                          | OLD c20_9y   13:08:53-13:23:36  +44.0 % COUNCIL GIVEBACK
+  2026-10-27  NEW tp_c20_9y    14:36:18-14:39:52  +58.6 % COUNCIL TP                          | OLD c20_9y   14:36:18-14:40:39  +79.7 % COUNCIL PREM_TRAIL
+  2026-10-29  NEW st15_c20_9y  11:15:48-11:30:49   -3.4 % COUNCIL STALL                       | OLD c20_9y   11:15:48-12:09:05  -11.8 % COUNCIL FWD_TRAIL
+  2026-10-29  NEW st15_c20_9y  12:59:58-13:18:24   -4.1 % COUNCIL STALL                       | OLD c20_9y   12:59:58-13:34:06  -12.2 % COUNCIL FWD_TRAIL
+  2026-11-09  NEW tp_c20_9y    11:33:14-11:37:08  +63.7 % COUNCIL TP                          | OLD c20_9y   11:33:14-11:38:25  +61.1 % COUNCIL PREM_TRAIL
+  2026-11-09  NEW tp_c20_9y    13:11:29-13:18:17  +62.5 % COUNCIL TP                          | OLD c20_9y   13:11:29-13:19:04  +41.4 % COUNCIL GIVEBACK
+  2026-11-12  NEW st15_c20_9y  12:53:26-13:08:27   +3.1 % COUNCIL STALL                       | OLD c20_9y   12:53:26-13:16:36   -2.9 % COUNCIL FWD_TRAIL
+  2026-11-13  NEW st15_c20_9y  12:36:27-12:51:56   +3.4 % COUNCIL STALL                       | OLD c20_9y   12:36:27-13:19:02   -7.7 % COUNCIL FWD_TRAIL
+  2026-11-16  NEW st15_c20_9y  10:03:41-10:18:42   -3.6 % COUNCIL STALL                       | OLD c20_9y   10:03:41-10:23:52  -14.9 % COUNCIL SL
+
+== D. the take-profit level on expiry days, from each c20_9y expiry trade's own peak (book level, no knock-on):
+      a trade whose peak reached +X % is booked at +X %, every other trade keeps its c20_9y result
+   c20_9y expiry trades: 56 on 4 days, sum of trade results +421.8 %; real tp_c20_9y twin: 56 trades, sum +479.8 %
+  X  trades_hit  days_hit  hit_better  hit_worse  sum_change  10-19  10-27  11-03  11-09
+ 30          18         3          10          8       -34.4   -8.7  -53.9    0.0   28.2
+ 40          14         3           7          7        23.4   51.3  -25.8    0.0   -2.2
+ 50           9         3           6          3        26.2   21.4    7.3    0.0   -2.5
+ 55           8         3           6          2        42.5   36.4   -1.4    0.0    7.5
+ 60           6         3           4          2        42.3   11.2   13.6    0.0   17.5
+ 65           4         3           3          1        26.4   16.2    6.3    0.0    3.9
+ 70           3         3           2          1        20.4   21.2   -9.7    0.0    8.9
+ 80           2         2           2          0        19.2    0.0    0.3    0.0   18.9
+ 90           1         1           1          0        10.3    0.0   10.3    0.0    0.0
+100           1         1           1          0        20.3    0.0   20.3    0.0    0.0
+120           0         0           0          0         0.0    0.0    0.0    0.0    0.0
+   the c20_9y expiry trades that peaked at +50 % or more:
+       day  time_in time_out rr  entry  ret_pct  peak_pct             reason  hold_s
+2026-10-19 09:25:34 09:26:35 PE  107.8     48.8      71.4 COUNCIL PREM_TRAIL    61.0
+2026-10-19 09:55:07 10:00:49 PE   99.8     29.3      56.9  COUNCIL FWD_TRAIL   342.0
+2026-10-19 13:10:36 13:25:36 PE   72.8     50.5      55.6       COUNCIL TIME   900.0
+2026-10-27 10:17:04 10:21:53 PE  123.6     26.3      51.8  COUNCIL FWD_TRAIL   289.0
+2026-10-27 12:31:47 12:45:43 CE   92.5     42.6      64.5   COUNCIL GIVEBACK   836.0
+2026-10-27 13:08:53 13:23:36 PE   55.0     44.0      67.3   COUNCIL GIVEBACK   883.0
+2026-10-27 14:36:18 14:40:39 CE   40.6     79.7     109.4 COUNCIL PREM_TRAIL   261.0
+2026-11-09 11:33:14 11:38:25 CE  112.0     61.1      87.2 COUNCIL PREM_TRAIL   311.0
+2026-11-09 13:11:29 13:19:04 PE  104.0     41.4      62.5   COUNCIL GIVEBACK   455.0
+   the real twin on the same triggers:
+       day time_in_y  ret_pct_y  ret_pct_tp  peak_pct           reason_y  reason_tp time_out_y time_out_tp
+2026-10-19  09:25:34       48.8        69.7      71.4 COUNCIL PREM_TRAIL COUNCIL TP   09:26:35    09:26:30
+2026-10-27  12:31:47       42.6        62.3      64.5   COUNCIL GIVEBACK COUNCIL TP   12:45:43    12:43:13
+2026-10-27  13:08:53       44.0        59.1      67.3   COUNCIL GIVEBACK COUNCIL TP   13:23:36    13:22:51
+2026-10-27  14:36:18       79.7        58.6     109.4 COUNCIL PREM_TRAIL COUNCIL TP   14:40:39    14:39:52
+2026-11-09  11:33:14       61.1        63.7      87.2 COUNCIL PREM_TRAIL COUNCIL TP   11:38:25    11:37:08
+2026-11-09  13:11:29       41.4        62.5      62.5   COUNCIL GIVEBACK COUNCIL TP   13:19:04    13:18:17
+
+== E. the stall exit on normal days: st15_c20_9y against c20_9y on the same trigger
+   c20_9y normal trades 32, st15 33, matched 32, only st15 1, only 9y 0
+       day time_in_y  ret_pct_y  ret_pct_st          reason_y     reason_st time_out_y time_out_st
+2026-10-21  13:16:29       -1.9        -1.5 COUNCIL FWD_TRAIL COUNCIL STALL   13:58:13    13:31:30
+2026-10-29  11:15:48      -11.8        -3.4 COUNCIL FWD_TRAIL COUNCIL STALL   12:09:05    11:30:49
+2026-10-29  12:59:58      -12.2        -4.1 COUNCIL FWD_TRAIL COUNCIL STALL   13:34:06    13:18:24
+2026-11-11  14:17:26       -3.4         1.5 COUNCIL FWD_TRAIL COUNCIL STALL   14:45:24    14:32:27
+2026-11-12  11:49:21       10.4         3.7 COUNCIL FWD_TRAIL COUNCIL STALL   12:22:26    12:04:22
+2026-11-12  12:53:26       -2.9         3.1 COUNCIL FWD_TRAIL COUNCIL STALL   13:16:36    13:08:27
+2026-11-13  12:36:27       -7.7         3.4 COUNCIL FWD_TRAIL COUNCIL STALL   13:19:02    12:51:56
+2026-11-16  10:03:41      -14.9        -3.6        COUNCIL SL COUNCIL STALL   10:23:52    10:18:42
+   stall exits: 8 on 6 days; on those trades c20_9y made -44.5 %, the stall exit -0.9 %
+   trades only st15 has (time freed by a stall exit):
+       day time_in_st time_out_st  ret_pct_st     reason_st
+2026-10-21   13:57:30    14:12:31         3.2 COUNCIL STALL
+   trades only c20_9y has:
+Empty DataFrame
+Columns: [day, time_in_y, time_out_y, ret_pct_y, reason_y]
+Index: []

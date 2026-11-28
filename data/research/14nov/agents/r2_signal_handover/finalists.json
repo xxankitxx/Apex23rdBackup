@@ -1,0 +1,40 @@
+{
+ "S4_P_hAp": [
+  [
+   "champ",
+   "calm",
+   "orb",
+   "xfade"
+  ],
+  {
+   "A": "profit",
+   "A_th": 0.0
+  }
+ ],
+ "S4_P_hApB": [
+  [
+   "champ",
+   "calm",
+   "orb",
+   "xfade"
+  ],
+  {
+   "A": "profit",
+   "A_th": 0.0,
+   "B": "flat",
+   "B_th": 0.02
+  }
+ ],
+ "S4_P_hB": [
+  [
+   "champ",
+   "calm",
+   "orb",
+   "xfade"
+  ],
+  {
+   "B": "flat",
+   "B_th": 0.02
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+0 2026-05-07 2 s
+20 2026-06-05 37 s
+40 2026-07-06 63 s
+60 2026-08-03 87 s
+80 2026-08-31 111 s
+100 2026-09-29 138 s
+pass over 113 sessions: 159 s
+        idea split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+   f1_hold20 found normal        90     106     1.18     56.6       1.67    169.3      1.88  1.64     33.0      -20.3         -361.8          -174.2        187.6            252            39.3           31.3
+   f1_hold20 found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+   f1_hold45 found normal        90      93     1.03     49.5       3.06    279.2      3.10  1.84     30.0      -20.3         -361.8          -100.7        261.1            237            35.4           31.3
+   f1_hold45 found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+     f1_0945 found normal        90     111     1.23     47.7       2.19    228.4      2.54  1.77     31.0      -23.0         -361.8          -135.3        226.5            250            35.6           31.3
+     f1_0945 found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+       f1_p8 found normal        90     107     1.19     52.3       2.58    277.2      3.08  2.00     33.0      -27.2         -361.8           -95.2        266.6            248            37.1           31.3
+       f1_p8 found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+    f1_hh600 found normal        90      89     0.99     41.6       0.87     69.5      0.77  0.62     24.0      -23.6         -361.8          -182.4        179.4            238            35.3           31.3
+    f1_hh600 found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+    f1_hh180 found normal        90     110     1.22     45.5       0.12     17.9      0.20  0.13     30.0      -28.8         -361.8          -342.5         19.3            251            35.1           31.3
+    f1_hh180 found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+   f1_allday found normal        90     265     2.94     41.9      -0.12    -34.1     -0.38 -0.18     30.0      -41.2         -361.8          -335.3         26.5            364            37.4           31.3
+   f1_allday found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+f1_1000_1300 found normal        90     128     1.42     47.7       1.67    202.8      2.25  1.45     34.0      -25.8         -361.8          -228.9        132.9            261            35.6           31.3
+f1_1000_1300 found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+     f2_h120 found normal        90       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -361.8          -361.8          0.0            182            31.3           31.3
+     f2_h120 found expiry        23      55     2.39     32.7      -0.29    -26.7     -1.16 -0.19      9.0      -61.5         -251.1          -355.7       -104.6            215            24.7           23.8
+     f2_h600 found normal        90       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -361.8          -361.8          0.0            182            31.3           31.3
+     f2_h600 found expiry        23      38     1.65     21.1      -0.98    -60.6     -2.63 -0.57      6.0      -37.9         -251.1          -303.4        -52.3            203            23.2           23.8
+       f2_p8 found normal        90       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -361.8          -361.8          0.0            182            31.3           31.3
+       f2_p8 found expiry        23      46     2.00     45.7       3.04    116.9      5.08  0.99     12.0      -42.9         -251.1          -180.3         70.8            210            27.1           23.8
+      f2_p20 found normal        90       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -361.8          -361.8          0.0            182            31.3           31.3
+      f2_p20 found expiry        23      33     1.43     36.4       2.74     69.3      3.01  0.63      9.0      -48.9         -251.1          -245.4          5.7            199            24.6           23.8
+  f2_r50r100 found normal        90       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -361.8          -361.8          0.0            182            31.3           31.3
+  f2_r50r100 found expiry        23      75     3.26     30.7       2.71    203.1      8.83  0.76      9.0      -40.4         -251.1          -165.7         85.4            226            24.3           23.8
+   wall_hw_x found normal        90       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -361.8          -361.8          0.0            182            31.3           31.3
+   wall_hw_x found expiry        23      33     1.43     30.3       1.33     27.1      1.18  0.23      8.0      -40.2         -251.1          -249.0          2.1            206            24.8           23.8
+   wall_hf_n found normal        90      36     0.40     55.6       3.88    141.5      1.57  1.80     15.0       -9.8         -361.8          -144.2        217.6            205            34.6           31.3
+   wall_hf_n found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+  wall_rej_n found normal        90     173     1.92     31.2      -0.31    -57.3     -0.64 -0.27     24.0      -38.2         -361.8          -410.8        -49.0            299            31.4           31.3
+  wall_rej_n found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+    u_f1_anc found normal        90     164     1.82     50.0       2.31    361.8      4.02  2.39     44.0      -26.5         -361.8             7.8        369.6            291            39.9           31.3
+    u_f1_anc found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8

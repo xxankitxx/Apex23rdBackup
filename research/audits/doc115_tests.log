@@ -1,0 +1,19 @@
+...........................F                                             [100%]
+================================== FAILURES ===================================
+__________________________ test_per_book_daily_stop ___________________________
+
+    def test_per_book_daily_stop():
+        b = paper.Book("apex_edge", config.VARIANTS["apex_edge"], "2026-10-23")
+        b.capital = config.START_CAPITAL * 0.79
+>       assert paper._daily_brake(b, _ctx(100, kill=False)).startswith("DAILY STOP")
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x00007FFE118F36C0>('DAILY STOP')
+E        +    where <built-in method startswith of str object at 0x00007FFE118F36C0> = ''.startswith
+E        +      where '' = <function _daily_brake at 0x00000203774277E0>(<apex.engine.paper.Book object at 0x0000020377802810>, {'now_s': 100.0, 'now_dt': datetime.datetime(2026, 10, 23, 10, 30, tzinfo=datetime.timezone(datetime.timedelta(seconds=19800))), 'w0': '2026-10-27', 'spot': 22700.0, ...})
+E        +        where <function _daily_brake at 0x00000203774277E0> = paper._daily_brake
+E        +        and   {'now_s': 100.0, 'now_dt': datetime.datetime(2026, 10, 23, 10, 30, tzinfo=datetime.timezone(datetime.timedelta(seconds=19800))), 'w0': '2026-10-27', 'spot': 22700.0, ...} = _ctx(100, kill=False)
+
+tests\test_c11_buyer_edge.py:119: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_c11_buyer_edge.py::test_per_book_daily_stop - AssertionErro...
+1 failed, 27 passed in 2.44s

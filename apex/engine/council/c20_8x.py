@@ -26,7 +26,7 @@ ADDONS = ("iv", "orb", "gr", "cap", "pm", "exh", "lvl", "rw", "pbg", "d52", "seq
 # arm older than 900 s); d52 = A8_07 normal-day |delta| target 0.52; seq = A8_08 after a loser, an OTHER-side entry within
 # 900 s needs rent = 0.5*G*RV(600 s, 60-s changes)/|Theta_kit| >= 0.25; th1 = A8_07 expiry: no entry if |theta|/ask > 1 %/min;
 # orbx = opening-range (09:16-09:31) direction lock on EXPIRY days (A8_07).
-EXTRA = dict(RW_MULT=2.0, RW_GAP=30, PB_DMAX=0.75, PB_AMAX=900, SEQ_S=900, SEQ_C=0.25, TH_PCT=1.0, OX_END=571.0, OX_BUF=5.0, GB_ARM=0.6, GB_KEEP=0.7, BE_ARM=0.15, BE_LOCK=0.0,
+EXTRA = dict(RW_MULT=2.0, RW_GAP=30, PB_DMAX=0.75, PB_AMAX=900, SEQ_S=900, SEQ_C=0.25, TH_PCT=1.0, OX_END=571.0, OX_BUF=5.0, GB_ARM=0.6, GB_KEEP=0.7, BE_ARM=0.15, BE_LOCK=0.02, MID_KEEP=0.20,
              EX_W=1200, EX_IMP=90.0, EX_FRESH=240, EX_PB=18.0, EX_V=30, EX_BLK=300,
              LV_NEAR=5.0, LV_REJ=10.0, LV_BRK=5.0)
 
@@ -282,7 +282,7 @@ class Strategy(_c20.Strategy):
                 pg = pos["peak_bid"] / e - 1
                 if pg >= self.x["GB_ARM"] and bid <= e * (1 + self.x["GB_KEEP"] * pg):
                     return self._x(i, "GIVEBACK")
-                if pg >= self.x["BE_ARM"] and bid <= e * (1 + self.x["BE_LOCK"]):
+                if pg >= self.x["BE_ARM"] and bid <= e * (1 + max(self.x["BE_LOCK"], self.x.get("MID_KEEP", 0.20) * pg)):
                     return self._x(i, "BE_LOCK")
             if "exh" in P:
                 sg = +1 if pos["rr"] == "CE" else -1

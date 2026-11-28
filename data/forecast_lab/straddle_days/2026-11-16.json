@@ -1,0 +1,22 @@
+{
+ "built": "2026-11-17T00:22:40+05:30",
+ "rows": [
+  {
+   "part": "2026-11-16.npz",
+   "day": "2026-11-16",
+   "expiry": "2026-11-17",
+   "dte": 1,
+   "bucket": "1-2",
+   "strike": 25350.0,
+   "minutes": 267,
+   "factor": 2.185,
+   "k_mean": 2.904,
+   "gamma_pnl": 23.47,
+   "net_decay": -30.68,
+   "calendar_decay": -14.04
+  }
+ ],
+ "expiry_ok": false,
+ "why": "no expiry-day parts",
+ "secs": 1.0
+}

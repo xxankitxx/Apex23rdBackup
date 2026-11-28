@@ -1,0 +1,236 @@
+other families: 94 books, 14369 trades, 13 days; mean ret 0.75
+stage 1: conditions with >= 8 usable days: 272
+stage-1 t distribution: share with t <= -2.18 (5 % two-sided at 12 df): 0.029 ; t >= +2.18: 0.015
+
+stage 2: the ten conditions that are worst for OTHER families, tested on c20_9y (Bonferroni level 0.005):
+                      cond  oth_n_true  oth_days  oth_diff  oth_days_worse  oth_t  c20_n  c20_days  c20_win  c20_lose  c20_blk_sum  c20_blk_mean  c20_kept_mean  c20_p
+  strad_chg5 > 6.654 (q90)         822        10     -2.91              10  -3.47      8         4        5         3        118.0         14.75           6.99 0.8210
+strad_excess > 4.885 (q67)        3205        11     -2.19              11  -3.31     25         4       16         9        233.8          9.35           7.04 0.8000
+strad_excess > 7.075 (q75)        2095        10     -1.99               9  -2.61     19         4       11         8        153.4          8.07           7.59 0.5496
+    vix_chg5 > 0.063 (q90)        1846        12     -1.07               8  -2.52      9         5        5         4         87.8          9.76           7.46 0.6230
+         rv1 > 12.17 (q67)        3939        12     -1.12               9  -2.47     29         8       11        18        221.0          7.62           7.73 0.2852
+     vix_chg5 > 0.02 (q75)        3978        13     -0.87               9  -2.46     21         9       13         8        204.7          9.75           7.05 0.7564
+    vix_chg15 > 0.04 (q67)        3921        13     -0.79               9  -2.35     25         9       15        10        186.2          7.45           7.80 0.3108
+    rv_ratio > 1.089 (q75)        3808        13     -1.01              11  -2.24     22         9        9        13         34.6          1.57           9.74 0.1238
+  vix_chg15 > 0.0525 (q75)        3581        13     -0.76               7  -2.17     22         8       14         8        119.3          5.42           8.46 0.1278
+   strad_chg5 > 3.45 (q80)        1753        12     -1.74               9  -2.16     14         4        8         6        136.6          9.75           7.31 0.7418
+
+for scale, the ten conditions that are BEST for other families (buyer does better when true):
+                            cond  oth_n_true  oth_days  oth_diff  oth_days_worse  oth_t
+                rv5 < 10.8 (q50)        8250        12      0.65               4   1.96
+               rv5 < 9.977 (q33)        6409        13      1.02               5   2.02
+         rv15_spot < 10.01 (q33)        5987        13      0.99               4   2.02
+              kv < 0.07425 (q25)        8387        13      0.31               4   2.05
+                kvt < 1.44 (q25)        8376        13      0.31               4   2.08
+strad_vs_open_pct > -8.615 (q50)        6905         8      1.45               0   2.12
+               rv1 < 8.588 (q20)        3584        13      2.28               0   2.32
+         vix_chg15 > 0.153 (q90)        1335        11      1.11               3   2.38
+           squeeze < 0.334 (q20)        2199        13      1.36               3   2.48
+           squeeze < 0.338 (q25)        2362        13      1.81               1   2.98
+
+
+mean ret % when the condition is TRUE / FALSE, by family (n true); within = true - false after removing each book-day's mean
+
+vix_chg5 < 0:
+   c20 +2.2/+8.6 (n 473, within -6.4)
+   c20_twin +3.3/+10.9 (n 392, within -7.5)
+   control +0.4/-0.2 (n 217, within +0.2)
+   edge +2.5/+0.5 (n 113, within +2.1)
+   fade_old -0.8/-0.1 (n 587, within -0.5)
+   gen2_n -0.1/-0.4 (n 2073, within +0.3)
+   gen2_p +0.0/+0.3 (n 545, within -0.2)
+   gen2_s +0.1/-0.1 (n 716, within +0.2)
+   lvl +3.2/+2.7 (n 331, within +0.6)
+   spot +0.8/+0.9 (n 1364, within -0.2)
+   t28 +3.1/+2.9 (n 1180, within +0.2)
+   thrust +2.4/+3.5 (n 38, within -0.4)
+   v1_grid +0.9/+3.4 (n 106, within -3.1)
+
+vix_chg15 < -0.05:
+   c20 -1.4/+8.2 (n 279, within -7.4)
+   c20_twin +0.1/+10.2 (n 238, within -7.0)
+   control +0.2/+0.1 (n 132, within -0.4)
+   edge +2.5/+1.2 (n 52, within +3.1)
+   fade_old -0.4/-0.5 (n 382, within +0.3)
+   gen2_n -0.2/-0.3 (n 1304, within +0.1)
+   gen2_p +0.2/+0.1 (n 345, within +0.0)
+   gen2_s +0.2/-0.1 (n 421, within +0.2)
+   lvl -0.2/+4.1 (n 164, within -3.2)
+   spot +0.5/+1.0 (n 778, within -0.3)
+   t28 +0.6/+3.8 (n 593, within -2.5)
+   v1_grid +2.8/+2.6 (n 78, within -4.6)
+
+strad_chg5 < 0:
+   c20 +6.9/+3.8 (n 494, within -1.3)
+   c20_twin +8.4/+5.3 (n 407, within -1.0)
+   control -0.4/+0.5 (n 195, within -1.3)
+   edge +1.6/+1.4 (n 103, within -0.4)
+   fade_old -0.2/-0.8 (n 601, within +0.5)
+   gen2_n -0.2/-0.3 (n 2141, within +0.2)
+   gen2_p +0.6/-0.3 (n 533, within +0.9)
+   gen2_s +0.1/-0.2 (n 765, within +0.3)
+   lvl +3.5/+2.5 (n 306, within +0.9)
+   spot +1.1/+0.7 (n 1270, within +0.4)
+   t28 +3.0/+3.0 (n 1063, within +0.1)
+   thrust +7.2/-1.2 (n 42, within +7.9)
+   v1_grid +5.4/+2.1 (n 54, within +1.9)
+
+atm_iv_chg5 < 0:
+   c20 +7.2/+3.2 (n 524, within +0.4)
+   c20_twin +7.2/+6.6 (n 451, within -2.2)
+   control +0.8/-0.7 (n 238, within +0.9)
+   edge +3.2/-0.4 (n 120, within +2.3)
+   fade_old -0.4/-0.6 (n 682, within +0.2)
+   gen2_n -0.1/-0.5 (n 2322, within +0.3)
+   gen2_p +0.1/+0.2 (n 544, within +0.2)
+   gen2_s +0.1/-0.1 (n 805, within +0.2)
+   lvl +4.2/+1.9 (n 300, within +2.0)
+   spot +1.5/+0.2 (n 1397, within +0.9)
+   t28 +3.8/+2.2 (n 1068, within +1.7)
+   thrust +6.1/-2.1 (n 53, within +8.3)
+   v1_grid +1.9/+2.8 (n 78, within -3.9)
+
+opt_iv_chg5 < 0:
+   c20 +3.1/+7.6 (n 466, within -4.5)
+   c20_twin +2.7/+12.4 (n 423, within -8.3)
+   control +0.5/-0.3 (n 216, within +0.6)
+   edge +2.2/+0.7 (n 127, within +0.8)
+   fade_old -0.4/-0.5 (n 661, within +0.1)
+   gen2_n -0.2/-0.3 (n 2324, within +0.0)
+   gen2_p +0.1/+0.2 (n 572, within +0.1)
+   gen2_s +0.0/-0.1 (n 800, within +0.1)
+   lvl +2.6/+3.3 (n 313, within -1.3)
+   spot +0.5/+1.2 (n 1335, within -1.0)
+   t28 +2.9/+3.1 (n 1115, within -0.6)
+   thrust +4.3/+1.0 (n 51, within +4.6)
+   v1_grid +2.1/+2.7 (n 62, within -1.6)
+
+atm_iv_day_pos < 0.2:
+   c20 +3.1/+6.7 (n 354, within -2.6)
+   c20_twin +2.3/+10.5 (n 327, within -3.7)
+   control +1.0/-0.6 (n 208, within +0.7)
+   edge +1.5/+1.6 (n 94, within -0.1)
+   fade_old -0.7/-0.2 (n 639, within +0.2)
+   gen2_n -0.1/-0.5 (n 2477, within +0.0)
+   gen2_p +0.1/+0.2 (n 528, within +0.1)
+   gen2_s +0.1/-0.2 (n 847, within +0.1)
+   lvl +2.5/+3.3 (n 252, within +0.2)
+   spot +0.6/+1.1 (n 1423, within +0.9)
+   t28 +2.2/+3.6 (n 951, within +0.2)
+   thrust +1.4/+4.8 (n 46, within +2.8)
+   v1_grid +5.7/+1.2 (n 104, within +3.1)
+
+range_vs_strad > 1:
+   c20 +5.1/+5.6 (n 400, within -1.5)
+   c20_twin +9.4/+5.6 (n 274, within -1.6)
+   control -1.5/+1.2 (n 182, within -1.3)
+   edge +1.5/+1.5 (n 86, within +1.4)
+   fade_old -0.2/-0.6 (n 383, within -0.7)
+   gen2_n -0.6/-0.1 (n 1097, within +0.1)
+   gen2_p +0.7/-0.0 (n 291, within +0.2)
+   gen2_s -0.1/-0.0 (n 459, within -0.0)
+   lvl +3.9/+2.3 (n 277, within +1.7)
+   spot +1.3/+0.7 (n 913, within +0.0)
+   t28 +4.1/+2.1 (n 952, within +1.2)
+   thrust +4.4/+2.2 (n 30, within +3.1)
+   v1_grid -1.9/+4.0 (n 80, within -3.5)
+
+range_vs_norm > 1:
+   c20 +1.4/+7.4 (n 320, within -4.3)
+   c20_twin +2.9/+9.2 (n 266, within -4.1)
+   control -0.9/+0.7 (n 164, within -1.9)
+   edge -0.5/+2.8 (n 85, within -2.0)
+   fade_old -0.7/-0.3 (n 479, within -0.4)
+   gen2_n -0.1/-0.3 (n 1647, within +0.1)
+   gen2_p -0.3/+0.5 (n 404, within -0.4)
+   gen2_s -0.0/-0.0 (n 543, within +0.3)
+   lvl +2.5/+3.2 (n 207, within -1.2)
+   spot -0.1/+1.4 (n 929, within -1.3)
+   t28 +1.6/+3.6 (n 725, within -1.4)
+   thrust +4.8/+0.9 (n 46, within -2.8)
+   v1_grid +3.6/+2.2 (n 97, within +0.9)
+
+day_move_vs_strad > 0.5:
+   c20 +6.0/+5.1 (n 279, within +2.4)
+   c20_twin +7.1/+6.9 (n 234, within +0.4)
+   control -2.3/+0.8 (n 99, within -2.6)
+   edge +1.7/+1.5 (n 63, within +0.4)
+   fade_old +0.0/-0.6 (n 211, within +0.1)
+   gen2_n -0.8/-0.1 (n 599, within -0.3)
+   gen2_p +0.5/+0.0 (n 288, within -0.0)
+   gen2_s -0.1/-0.0 (n 281, within +0.0)
+   lvl +4.7/+2.4 (n 168, within +1.5)
+   spot +2.5/+0.3 (n 663, within +1.3)
+   t28 +4.5/+2.4 (n 616, within +1.2)
+   v1_grid +2.7/+2.6 (n 60, within -0.9)
+
+squeeze < 0.5:
+   c20 +1.4/+8.6 (n 419, within -7.9)
+   c20_twin +2.9/+10.2 (n 332, within -8.5)
+   control +0.9/-0.4 (n 196, within +1.6)
+   edge +2.5/+0.7 (n 100, within +0.4)
+   fade_old -0.4/-0.5 (n 538, within -0.1)
+   gen2_n -0.3/-0.2 (n 1776, within -0.1)
+   gen2_p +0.2/+0.1 (n 391, within +0.1)
+   gen2_s +0.0/-0.1 (n 667, within +0.1)
+   lvl +3.8/+2.1 (n 334, within -0.3)
+   spot +1.3/+0.4 (n 1429, within +0.2)
+   t28 +3.7/+2.2 (n 1168, within +0.0)
+   thrust +6.5/+1.1 (n 30, within +4.7)
+   v1_grid +4.7/+1.2 (n 133, within +0.6)
+
+rv5_vs_norm < 1:
+   c20 +1.8/+7.5 (n 352, within -1.6)
+   c20_twin +1.8/+10.3 (n 295, within -2.9)
+   control +0.4/-0.1 (n 176, within +0.4)
+   edge +0.1/+2.8 (n 106, within -0.6)
+   fade_old -0.8/-0.2 (n 551, within -0.1)
+   gen2_n -0.3/-0.2 (n 2145, within -0.2)
+   gen2_p +0.4/-0.1 (n 605, within +0.4)
+   gen2_s +0.1/-0.2 (n 730, within +0.1)
+   lvl +1.6/+4.2 (n 298, within +0.3)
+   spot +0.5/+1.2 (n 1377, within +0.8)
+   t28 +1.9/+3.9 (n 1032, within +0.7)
+   v1_grid +5.3/+1.3 (n 111, within +2.8)
+
+e_iv_rv > 3:
+   c20 +1.0/+6.9 (n 243, within -3.2)
+   c20_twin +5.3/+7.4 (n 143, within -1.3)
+   control +1.0/-0.1 (n 69, within +1.0)
+   edge -1.7/+2.1 (n 33, within -3.0)
+   fade_old -1.9/-0.3 (n 150, within -1.0)
+   gen2_n -1.3/-0.1 (n 447, within -0.6)
+   gen2_p +1.1/-0.1 (n 201, within +0.7)
+   gen2_s +0.1/-0.0 (n 177, within +0.3)
+   lvl +2.6/+3.2 (n 198, within -0.9)
+   spot +1.6/+0.7 (n 489, within -0.4)
+   t28 +2.8/+3.0 (n 591, within -0.8)
+   v1_grid +8.7/+1.2 (n 62, within +0.2)
+
+vix_spot_same5 == True:
+   c20 +3.9/+6.3 (n 363, within -3.9)
+   c20_twin +5.6/+7.8 (n 286, within -4.2)
+   control +0.1/+0.1 (n 165, within +0.1)
+   edge -1.7/+3.1 (n 72, within -3.5)
+   fade_old -0.6/-0.4 (n 408, within -0.1)
+   gen2_n -0.4/-0.1 (n 1489, within -0.3)
+   gen2_p +0.1/+0.2 (n 415, within -0.3)
+   gen2_s -0.2/+0.1 (n 549, within -0.2)
+   lvl +0.2/+4.2 (n 191, within -3.7)
+   spot -0.3/+1.5 (n 964, within -1.4)
+   t28 +0.3/+4.0 (n 643, within -3.2)
+   v1_grid +2.5/+2.7 (n 125, within +1.2)
+
+jump_z > 3:
+   c20 +0.8/+6.9 (n 234, within -2.7)
+   c20_twin +3.6/+8.0 (n 176, within -1.3)
+   control -2.6/+0.7 (n 80, within -2.6)
+   edge -1.3/+2.3 (n 47, within -3.6)
+   fade_old -0.7/-0.4 (n 221, within -0.4)
+   gen2_n -0.3/-0.2 (n 601, within +0.1)
+   gen2_p +1.2/-0.1 (n 185, within +1.1)
+   gen2_s -0.2/+0.0 (n 241, within -0.2)
+   lvl +3.9/+2.7 (n 126, within +1.0)
+   spot +0.8/+0.9 (n 536, within -0.1)
+   t28 +3.7/+2.8 (n 461, within +1.0)
+   v1_grid +2.7/+2.6 (n 38, within -2.7)

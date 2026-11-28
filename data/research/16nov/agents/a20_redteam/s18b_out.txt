@@ -1,0 +1,14 @@
+REAL: {'n': 26360, 'max': 418.632, 'q99': 107.21432999999995, 'n_bar': 226, 'max_bar': 418.632}  seconds 6.8
+                                                veto  k  days  blk_sum  wins  p_shuffle   acc  better  worse  wo_best
+          w_n02_sum_sd > 0.0979 AND w_agree_same < 7 14     6   -119.2     2     0.0000 418.6       5      1    158.9
+        w_atm_iv_day_pos > 0.22 AND w_agree_same < 7 12     4     -2.9     3     0.0680 327.3       4      2     67.6
+    w_with_vol_share300 > 0.632 AND w_dist_lo < 97.8 18     5    -60.5     5     0.0080 314.5       4      1    144.6
+       w_bar5_body_share > 0.562 AND w_flip_n15 < 14 26    11   -104.5     8     0.0035 296.4      11      0    201.2
+               w_agree_same < 7 AND w_accel30 < 6.95 16     8    -94.6     3     0.0050 265.1       8      3    116.6
+   w_strad_vs_open_pct > -12.25 AND w_agree_same < 7  8     5    -63.4     1     0.0075 258.2       5      3     60.0
+w_atm_iv_day_pos > 0.876 AND w_strike50_ahead > 20.2 10     2    -54.2     4     0.0185 228.9       3      0     62.9
+        w_opp_iv_chg1 > 0.2 AND w_basket_gap > 0.228  9     2    -56.2     2     0.0190 228.0       3      0     95.1
+
+CHANCE, 24 re-deals of the same pairs: best improvement median +321.9, range [+276.8, +451.9]; share of re-deals with a best at least as good as the real +418.6: 0.042
+   pairs passing every clause: real 226, chance median 226, range [189, 377]; share of re-deals with at least as many as real 0.500
+   99th percentile of the improvement: real +107.2, chance median +115.1

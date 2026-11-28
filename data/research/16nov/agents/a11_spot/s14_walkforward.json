@@ -1,0 +1,146 @@
+{
+ "spot_dc12_t12": {
+  "sum": 50.4,
+  "better": 6,
+  "worse": 3,
+  "add_n": 56,
+  "add_W": 23,
+  "add_sum": 94.3,
+  "noBest": 5.2
+ },
+ "spot_dc12_t12_nolock": {
+  "sum": -5.4,
+  "better": 3,
+  "worse": 4,
+  "add_n": 29,
+  "add_W": 12,
+  "add_sum": -6.0,
+  "noBest": -13.2
+ },
+ "spot_dc12_t12_1130": {
+  "sum": 19.6,
+  "better": 3,
+  "worse": 2,
+  "add_n": 25,
+  "add_W": 13,
+  "add_sum": 7.4,
+  "noBest": 7.3
+ },
+ "spot_dc12_t12_r002": {
+  "sum": 7.7,
+  "better": 2,
+  "worse": 1,
+  "add_n": 10,
+  "add_W": 4,
+  "add_sum": 49.2,
+  "noBest": -8.5
+ },
+ "spot_dc12_t12_first": {
+  "sum": -96.0,
+  "better": 2,
+  "worse": 5,
+  "add_n": 58,
+  "add_W": 18,
+  "add_sum": -15.5,
+  "noBest": -104.8
+ },
+ "spot_dc12_t12_first_r003": {
+  "sum": -89.8,
+  "better": 2,
+  "worse": 5,
+  "add_n": 83,
+  "add_W": 30,
+  "add_sum": 12.3,
+  "noBest": -106.2
+ },
+ "spot_ft_prem10": {
+  "sum": 118.1,
+  "better": 6,
+  "worse": 3,
+  "add_n": 48,
+  "add_W": 27,
+  "add_sum": 81.3,
+  "noBest": 46.3
+ },
+ "spot_pb45": {
+  "sum": 22.9,
+  "better": 2,
+  "worse": 4,
+  "add_n": 13,
+  "add_W": 8,
+  "add_sum": 80.5,
+  "noBest": -34.3
+ },
+ "spot_pb45_r002": {
+  "sum": 0.0,
+  "better": 0,
+  "worse": 0,
+  "add_n": 0,
+  "add_W": 0,
+  "add_sum": 0.0,
+  "noBest": 0.0
+ },
+ "spot_dual": {
+  "sum": -23.6,
+  "better": 3,
+  "worse": 6,
+  "add_n": 21,
+  "add_W": 9,
+  "add_sum": -1.9,
+  "noBest": -47.4
+ },
+ "spot_dual_rg": {
+  "sum": 51.5,
+  "better": 4,
+  "worse": 3,
+  "add_n": 22,
+  "add_W": 10,
+  "add_sum": 32.1,
+  "noBest": -3.8
+ },
+ "spot_dual_lvl": {
+  "sum": 35.2,
+  "better": 2,
+  "worse": 2,
+  "add_n": 21,
+  "add_W": 10,
+  "add_sum": 39.9,
+  "noBest": -4.1
+ },
+ "spot_orb45": {
+  "sum": 0.0,
+  "better": 0,
+  "worse": 0,
+  "add_n": 0,
+  "add_W": 0,
+  "add_sum": 0.0,
+  "noBest": 0.0
+ },
+ "spot_orb45_r002": {
+  "sum": 0.0,
+  "better": 0,
+  "worse": 0,
+  "add_n": 0,
+  "add_W": 0,
+  "add_sum": 0.0,
+  "noBest": 0.0
+ },
+ "spot_orb45_r003": {
+  "sum": 0.0,
+  "better": 0,
+  "worse": 0,
+  "add_n": 0,
+  "add_W": 0,
+  "add_sum": 0.0,
+  "noBest": 0.0
+ },
+ "spot_orb45_r005": {
+  "sum": 0.0,
+  "better": 0,
+  "worse": 0,
+  "add_n": 0,
+  "add_W": 0,
+  "add_sum": 0.0,
+  "noBest": 0.0
+ }
+}

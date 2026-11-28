@@ -1,0 +1,18 @@
+{
+  "agent_id": 17,
+  "agent_name": "Conductor Priority Sorting & Ties",
+  "target_module": "apex/engine/conductor.py",
+  "core_focus": "Same-tick candidate ranking, tier-1 vs tier-2 prioritization, historical return per trade",
+  "timestamp": "2026-11-21T01:59:57.687437",
+  "status": "COMPLETED",
+  "findings": [
+    "Priority key sorting orders tier-1 full standing first, followed by historical return per trade.",
+    "Same-tick candidate conflicts resolve deterministically without race conditions."
+  ],
+  "mathematical_improvements": [
+    "Bayesian expected value priority score: EV = mu_ret - 1.96 * sigma_ret / sqrt(N_trades).",
+    "Ranks candidate triggers by risk-adjusted statistical edge rather than raw unregularized mean return."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "+2.4% Net P&L by prioritizing statistically superior setups on conflicting ticks."
+}

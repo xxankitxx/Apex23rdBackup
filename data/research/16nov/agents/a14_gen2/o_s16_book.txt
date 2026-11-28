@@ -1,0 +1,18 @@
+tables built 9.1 s
+rule 'book': cells switched on, by day
+  10-29: 1  n02_ctl_mr
+  11-03: 1  random_entry
+  11-04: 2  random_entry, s01_ctl_cash
+  11-06: 5  p02_clock, p02_ctl_mom, p02_top1, random_entry, s01_ctl_cash
+  11-09: 2  p02_top1, random_entry
+  11-11: 3  p02_top1, random_entry, s01_ctl_cash
+  11-12: 2  p02_top1, random_entry
+  11-13: 1  p02_top1
+  11-16: 2  p02_top1, random_entry
+
+baseline on the nine test sessions +72.7
+rule 'book': account sum -17.8; new - old -90.5, better 3, worse 5, same 1, sign-flip p 0.696; added trades 173 (87 winners, 86 losers)
+   diff by day:  10-29 -38  11-03 -0  11-04 +3  11-06 -132  11-09 +50  11-11 +28  11-12 -2  11-13 +0  11-16 -0
+   ratio by day: 10-29 -30.6  11-03 -0.2  11-04 +4.7  11-06 -65.8  11-09 +35.2  11-11 +25.8  11-12 -2.2  11-13 +0.0  11-16 -0.2   sum -33.4
+   added trades by book: {'p02_ctl_mom': 54, 'n02_ctl_mr': 47, 'random_entry': 27, 's01_ctl_cash': 20, 'p02_top1': 19, 'p02_clock': 6}
+seconds 24.0

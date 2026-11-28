@@ -1,0 +1,21 @@
+no-impulse 40, rent900>=1 (as s08) trades  24 on  7 days  win  50 %  mean +10.41  day-sum  +237.2  w/o best  +138.8  up/down 5/2  worst   -6.2  [signals 32]
+   normal: 23 tr, day-sum +229.0, w/o best +130.7, up/down 4/2 | expiry: 1 tr, day-sum +8.1, up/down 1/0 | 10-19+8 10-21+98 10-26+31 10-27+0 10-29+71 11-03+0 11-04-6 11-06+37 11-09+0 11-11+0 11-12+0 11-13-2
+   pooled behind the live pool: account  +959.8 (w/o best  +427.8), vs live  +24.3, better 3 worse 2 same 8, p 1.00, took 15; 10-21+40 10-26-87 10-29+35 11-06+43 11-13-7
+   as a FILLER with take-over  : account  +916.6 (w/o best  +384.5), vs live  -19.0, better 1 worse 4 same 8, p 0.82, took 15, take-overs 8; 10-21-25 10-26-88 10-29-7 11-06+108 11-13-6
+no-impulse 30, rent900>=1          trades  21 on  7 days  win  48 %  mean  +6.88  day-sum  +126.5  w/o best   +46.5  up/down 4/3  worst  -10.3  [signals 27]
+   normal: 20 tr, day-sum +118.4, w/o best +38.3, up/down 3/3 | expiry: 1 tr, day-sum +8.1, up/down 1/0 | 10-19+8 10-21+80 10-26-10 10-27+0 10-29+20 11-03+0 11-04-5 11-06+37 11-09+0 11-11+0 11-12+0 11-13-2
+   pooled behind the live pool: account  +891.2 (w/o best  +359.2), vs live  -44.3, better 2 worse 3 same 8, p 0.75, took 16; 10-21+25 10-26-87 10-29-18 11-06+43 11-13-7
+   as a FILLER with take-over  : account  +913.1 (w/o best  +381.0), vs live  -22.5, better 1 worse 4 same 8, p 0.82, took 16, take-overs 9; 10-21-35 10-26-88 10-29-0 11-06+108 11-13-6
+no-impulse 50, rent900>=1          trades  27 on  8 days  win  41 %  mean  +5.79  day-sum  +163.7  w/o best   +65.4  up/down 4/4  worst  -25.2  [signals 40]
+   normal: 26 tr, day-sum +155.6, w/o best +57.2, up/down 3/4 | expiry: 1 tr, day-sum +8.1, up/down 1/0 | 10-19+8 10-21+98 10-26-24 10-27+0 10-29+73 11-03+0 11-04-25 11-06+37 11-09+0 11-11-2 11-12+0 11-13-1
+   pooled behind the live pool: account  +951.2 (w/o best  +419.1), vs live  +15.6, better 3 worse 4 same 6, p 1.00, took 19; 10-21+40 10-26-87 10-29+40 11-04-13 11-06+43 11-11-2 11-13-6
+   as a FILLER with take-over  : account  +903.1 (w/o best  +371.0), vs live  -32.5, better 1 worse 6 same 6, p 0.71, took 19, take-overs 8; 10-21-25 10-26-88 10-29-6 11-04-13 11-06+108 11-11-2 11-13-6
+no-impulse 40, rent900>=1.25       trades  10 on  7 days  win  60 %  mean +11.14  day-sum  +101.1  w/o best   +49.3  up/down 5/2  worst   -9.7  [signals 14]
+   normal: 9 tr, day-sum +93.0, w/o best +41.2, up/down 4/2 | expiry: 1 tr, day-sum +8.1, up/down 1/0 | 10-19+8 10-21+52 10-26+19 10-27+0 10-29+23 11-03+0 11-04-10 11-06-1 11-09+0 11-11+0 11-12+0 11-13+10
+   pooled behind the live pool: account  +911.8 (w/o best  +379.8), vs live  -23.7, better 2 worse 3 same 8, p 0.24, took 6; 10-21-14 10-26+4 10-29-8 11-06-7 11-13+1
+   as a FILLER with take-over  : account  +934.1 (w/o best  +402.0), vs live   -1.5, better 3 worse 2 same 8, p 1.00, took 6, take-overs 4; 10-21-14 10-26+2 10-29-8 11-06+16 11-13+2
+no-impulse 40, rent600>=1          trades  25 on  7 days  win  40 %  mean  +6.85  day-sum  +133.2  w/o best   +72.6  up/down 5/2  worst  -13.5  [signals 32]
+   normal: 24 tr, day-sum +125.1, w/o best +64.5, up/down 4/2 | expiry: 1 tr, day-sum +8.1, up/down 1/0 | 10-19+8 10-21+61 10-26+27 10-27+0 10-29+23 11-03+0 11-04-14 11-06+33 11-09+0 11-11+0 11-12+0 11-13-5
+   pooled behind the live pool: account  +734.0 (w/o best  +202.0), vs live -201.5, better 0 worse 6 same 7, p 0.03, took 17; 10-21-38 10-26-87 10-29-8 11-04-2 11-06-59 11-13-8
+   as a FILLER with take-over  : account  +953.9 (w/o best  +421.8), vs live  +18.3, better 1 worse 5 same 7, p 1.00, took 16, take-overs 7; 10-21-22 10-26-88 10-29-8 11-04-2 11-06+147 11-13-9
+[40 s]

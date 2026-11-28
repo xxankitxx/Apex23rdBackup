@@ -1,0 +1,68 @@
+1. fade_switch by entry kind
+          n  days   win  mean     sum
+kind                                 
+FADE    370    13  0.47 -0.21  -77.72
+FOLLOW  344    13  0.47 -0.71 -243.32
+                  n  days   win  mean     sum
+kind   daytype                               
+FADE   d1        83     3  0.47 -0.21  -17.21
+       expiry   111     4  0.45 -0.82  -91.20
+       far      176     6  0.48  0.17   30.69
+FOLLOW d1       111     3  0.50 -0.06   -7.02
+       expiry   102     4  0.47 -1.32 -134.88
+       far      131     6  0.44 -0.77 -101.42
+   spread cost: median w_spread_pct 0.23 % of premium; mean trade -0.45 %; median hold 78.0 s
+fade_switch FADE kind only                     sum   +388.4 diff  -547.1 (w/o best day  -641.9) better 6 worse 7 p 0.45 | acct trades 343 W171 L172 c20 86 | extra 257 (W 124, 13 days, own sum -68)
+        diff by day: 10-19 +95  10-21 -53  10-26 -76  10-27 -527  10-29 +19  11-03 +16  11-04 +3  11-06 -3  11-09 -30  11-11 -14  11-12 +19  11-13 +13  11-16 -9
+fade_switch FOLLOW kind only                   sum   +732.7 diff  -202.8 (w/o best day  -235.9) better 4 worse 9 p 0.10 | acct trades 336 W163 L173 c20 99 | extra 237 (W 113, 13 days, own sum -154)
+        diff by day: 10-19 -46  10-21 +33  10-26 -34  10-27 +26  10-29 -28  11-03 +3  11-04 -8  11-06 -22  11-09 -93  11-11 -25  11-12 -4  11-13 -4  11-16 +1
+fade_switch 09:45-11:30 only                   sum   +852.0 diff   -83.5 (w/o best day  -159.4) better 6 worse 7 p 0.87 | acct trades 292 W159 L133 c20 96 | extra 196 (W 107, 13 days, own sum +42)
+        diff by day: 10-19 +28  10-21 -12  10-26 +76  10-27 -204  10-29 +20  11-03 -2  11-04 -0  11-06 +37  11-09 -34  11-11 -2  11-12 -2  11-13 +3  11-16 +8
+fade_switch 09:45-11:30 and idle>=30           sum   +876.2 diff   -59.3 (w/o best day   -71.8) better 5 worse 5 p 0.55 | acct trades 121 W65 L56 c20 103 | extra 18 (W 11, 10 days, own sum +3)
+        diff by day: 10-19 -7  10-21 +0  10-26 -9  10-27 -62  11-06 +2  11-11 +6  11-12 -0  11-13 -2  11-16 +12
+fade_switch normal days only                   sum   +731.3 diff  -204.2 (w/o best day  -217.4) better 2 worse 7 p 0.04 | acct trades 469 W231 L238 c20 97 | extra 372 (W 180, 9 days, own sum -70)
+        diff by day: 10-21 -30  10-26 -100  10-29 -19  11-04 -3  11-06 -23  11-11 -40  11-12 +13  11-13 +5  11-16 -8
+premium_momentum 09:15-10:30 only              sum   +757.7 diff  -177.9 (w/o best day  -207.8) better 5 worse 7 p 0.52 | acct trades 141 W68 L73 c20 91 | extra 50 (W 22, 12 days, own sum +81)
+        diff by day: 10-19 +30  10-21 -2  10-26 -22  10-27 -180  11-03 +23  11-04 -2  11-06 +20  11-09 -51  11-11 +7  11-12 -4  11-13 +4  11-16 -2
+straddle_spike before 13:00 only               sum   +731.5 diff  -204.0 (w/o best day  -225.4) better 1 worse 5 p 0.19 | acct trades 118 W58 L60 c20 97 | extra 21 (W 8, 6 days, own sum +11)
+        diff by day: 10-19 -28  10-26 -4  10-27 -170  11-03 -19  11-09 +21  11-16 -4
+variants: 7
+
+2. orbfade, the nine trades
+       day daytype  time_in rr  ret_pct  peak_pts  w_mins_open  w_er_day  w_gap_pts  w_range_now  w_vix  w_day_move  w_pos_dir  w_vwap_ext    w_regime w_fut_buildup  w_prem_chg5_pct  w_iv_vs_med  w_breadth_dir  w_range_vs_strad
+2026-10-21     far 09:32:00 PE    -7.45      7.75        16.98      0.45    -130.55       114.65  14.92      -93.10       0.04       -37.2   UNCERTAIN   SHORT-COVER            -4.42        -0.37           0.45              0.36
+2026-10-26      d1 09:54:00 PE   -15.49      4.20        38.98      0.09      17.75       146.05  17.71      -31.30       0.03       -84.4 DIRECTIONAL   SHORT-COVER           -26.09        -1.38           0.00              0.60
+2026-10-29     far 09:40:00 PE    -2.41     23.80        24.98      0.26      17.50       104.80  16.04      -71.15       0.05       -39.1   UNCERTAIN    LONG-BUILD            -7.01        -0.62           0.25              0.29
+2026-11-04     far 09:54:00 PE     4.15     37.80        38.98      0.43     -11.10       236.75  15.96     -194.85       0.04       -53.1 COMPRESSION    LONG-BUILD            -3.51        -0.88           0.34              0.65
+2026-11-06      d1 09:37:00 PE    -0.36     27.15        21.98      0.57      50.30       187.90  16.59      -83.75       0.01      -103.1  EXHAUSTION    LONG-BUILD           -12.88        -0.14           0.23              0.56
+2026-11-11     far 09:39:00 PE     4.25     41.85        23.98      0.29    -405.10       128.50  17.66      -61.50       0.03       -47.9 DIRECTIONAL    LONG-BUILD            -8.03        -0.09           0.04              0.22
+2026-11-12     far 09:34:00 PE    -7.64      7.60        18.98      0.48     -54.55       191.95  17.22     -157.65       0.00       -56.8 COMPRESSION   SHORT-COVER            -2.41        -0.40           0.34              0.45
+2026-11-13     far 09:48:00 PE    -4.96     14.65        32.98      0.22      79.00       134.05  16.35      -14.20       0.01       -77.6    BREAKOUT   SHORT-COVER            -9.91         0.05           0.09              0.39
+2026-11-16      d1 09:47:00 PE    45.08     76.60        31.98      0.07     -69.70       115.90  15.65     -112.85       0.02       -48.4     WARMING   SHORT-COVER           -14.33        -0.23           0.29              0.47
+
+3. the shadow accounts as recorded, day result (compounded from their own trades), against the live account
+  day   type  conductor  conductor_n  conductor_fd  conductor_fd_n  conductor_fo  conductor_fo_n  conductor_d1  conductor_d1_n  conductor_xs  conductor_xs_n
+10-19 expiry       21.8           18          21.8              18           0.0               0          21.8              18          21.8              18
+10-21    far       48.1            5          23.9               8          -5.4               4          48.1               5          48.1               5
+10-26     d1      260.9            6         221.9               7         -20.4               2         -28.3              18         260.9               6
+10-27 expiry      532.0           13         532.0              13           0.0               0         532.0              13         532.0              13
+10-29    far       24.8            4         -20.0               5          -9.1               1          24.8               4          24.8               4
+11-03 expiry      -36.3           13         -36.3              13           0.0               0         -36.3              13         -36.3              13
+11-04    far      -26.7            5         -28.7               7          -5.7               1         -26.7               5         -26.7               5
+11-06     d1      100.2            4          -6.7               5         -15.1               2         128.2              14         100.2               4
+11-09 expiry       43.2           22          43.2              22           0.0               0          43.2              22          43.2              22
+11-11    far        9.0            4          17.1               5           0.0               0           9.0               4           9.0               4
+11-12    far       -4.0            4         -11.6               5           0.0               0          -4.0               4          -4.0               4
+11-13    far      -23.5            4         -23.5               4           0.0               0         -23.5               4         -23.5               4
+11-16     d1      -14.1            1          44.4               1           0.0               0         -34.9              13         -14.1               1
+   sums: {'conductor': np.float64(935.4), 'conductor_fd': np.float64(777.5), 'conductor_fo': np.float64(-55.7), 'conductor_d1': np.float64(653.4), 'conductor_xs': np.float64(935.4)}
+   lab.account baseline by day: {'10-19': 21.8, '10-21': 48.1, '10-26': 260.9, '10-27': 532.0, '10-29': 24.8, '11-03': -36.3, '11-04': -26.7, '11-06': 100.2, '11-09': 43.2, '11-11': 9.0, '11-12': -4.0, '11-13': -23.5, '11-16': -14.1}
+
+4. expiry-style switch history (data/learning/expiry_switch.json) against the engine on the recorded expiry days
+   2026-10-19: file champ    +6.2 fade   -0.9 (research) | engine live account   +21.8, engine fade3x   +0.0 (0 trades)
+   2026-10-27: file champ   +42.2 fade  -13.5 (research) | engine live account  +532.0, engine fade3x  -12.0 (1 trades)
+   2026-11-03: file champ   -66.8 fade   -2.0 (research) | engine live account   -36.3, engine fade3x   -4.8 (1 trades)
+   2026-11-09: file champ   -63.8 fade  +79.5 (research) | engine live account   +43.2, engine fade3x  +83.0 (3 trades)
+   the six expiry days before 17 Nov in the file: ['2026-10-06', '2026-10-13', '2026-10-19', '2026-10-27', '2026-11-03', '2026-11-09']
+   file: champ -168.6, fade +91.6  -> the switch trades the FADES on 17 Nov
+   with the engine's live-account result on the four recorded days instead: champ +474.2, fade +91.6

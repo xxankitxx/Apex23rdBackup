@@ -1,0 +1,360 @@
+{"t": 1795576994.0132697, "time": "08:53:14", "event": "flat", "why": "flat: data blackout"}
+{"t": 1795577014.0902073, "time": "08:53:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577074.1139932, "time": "08:54:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577134.1597316, "time": "08:55:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577194.1944954, "time": "08:56:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577254.238369, "time": "08:57:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577314.279419, "time": "08:58:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577374.3214912, "time": "08:59:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577434.373885, "time": "09:00:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577494.4164894, "time": "09:01:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577554.46182, "time": "09:02:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577614.5139663, "time": "09:03:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577674.5477347, "time": "09:04:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577734.5968616, "time": "09:05:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577794.6398246, "time": "09:06:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577854.6766381, "time": "09:07:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577914.7353697, "time": "09:08:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795577974.7750783, "time": "09:09:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578034.8263588, "time": "09:10:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578094.8623447, "time": "09:11:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578154.900961, "time": "09:12:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578214.9458296, "time": "09:13:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578274.9930096, "time": "09:14:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578300.0938892, "time": "09:15:00", "event": "flat", "why": "flat: data blackout"}
+{"t": 1795578320.4781556, "time": "09:15:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578380.5750022, "time": "09:16:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578440.643727, "time": "09:17:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578500.7021663, "time": "09:18:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578560.7254345, "time": "09:19:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578620.8118155, "time": "09:20:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578680.8257992, "time": "09:21:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578740.9205992, "time": "09:22:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578800.9971144, "time": "09:23:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578861.0355964, "time": "09:24:21", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578921.0631268, "time": "09:25:21", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795578942.3717132, "time": "09:25:42", "event": "owner", "book": "lvl_trail_re", "rule": "R-022", "standing": "low", "key": "NIFTY|OPT|2026-12-01|25700|CE", "why": "CE: 78-pt impulse 25675.8 -> 25754.2 pulled back 53 % to 25712.8; stop 25675.8, target 25832.5", "tier": 2}
+{"t": 1795578943.0123932, "time": "09:25:43", "event": "entry", "book": "lvl_trail_re", "rule": "R-022", "key": "NIFTY|OPT|2026-12-01|25700|CE", "entry": 244.25, "lots": 6, "why": "CE: 78-pt impulse 25675.8 -> 25754.2 pulled back 53 % to 25712.8; stop 25675.8, target 25832.5", "fill_delay_s": 0.64}
+{"t": 1795579467.8703263, "time": "09:34:27", "event": "exit", "book": "lvl_trail_re", "rule": "R-022", "key": "NIFTY|OPT|2026-12-01|25700|CE", "exit": 292.3, "reason": "BOOK at 25800 25800.0 (best 25795.5 could not break it) (locked +18 % at 09:31:09)", "pnl_rs": 18739.5, "ret_pct": 19.672, "capital": 118739.5}
+{"t": 1795579467.8703263, "time": "09:34:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795579527.9017742, "time": "09:35:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795579587.9073496, "time": "09:36:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795579647.9581578, "time": "09:37:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795579706.7134109, "time": "09:38:26", "event": "owner", "book": "lvl_trail_re", "rule": "R-022", "standing": "low", "key": "NIFTY|OPT|2026-12-01|25700|CE", "why": "CE: 119-pt impulse 25675.8 -> 25794.5 pulled back 50 % to 25735.2; stop 25675.8, target 25913.2", "tier": 2}
+{"t": 1795579707.1938958, "time": "09:38:27", "event": "entry", "book": "lvl_trail_re", "rule": "R-022", "key": "NIFTY|OPT|2026-12-01|25700|CE", "entry": 268.1, "lots": 6, "why": "CE: 119-pt impulse 25675.8 -> 25794.5 pulled back 50 % to 25735.2; stop 25675.8, target 25913.2", "fill_delay_s": 0.48}
+{"t": 1795580805.8291025, "time": "09:56:45", "event": "exit", "book": "lvl_trail_re", "rule": "R-022", "key": "NIFTY|OPT|2026-12-01|25700|CE", "exit": 291.35, "reason": "BOOK at DAY HIGH 25794.5 (best 25793.2 could not break it)", "pnl_rs": 9067.5, "ret_pct": 8.672, "capital": 127807.0}
+{"t": 1795580805.8291025, "time": "09:56:45", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795580865.8754137, "time": "09:57:45", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795580925.9202082, "time": "09:58:45", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795580985.9822326, "time": "09:59:45", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581046.0435364, "time": "10:00:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581106.094343, "time": "10:01:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581166.1947858, "time": "10:02:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581226.279415, "time": "10:03:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581286.3423948, "time": "10:04:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581346.3614001, "time": "10:05:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581406.3886194, "time": "10:06:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581466.4436154, "time": "10:07:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581526.4503531, "time": "10:08:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581586.5146658, "time": "10:09:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581646.607404, "time": "10:10:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581706.6519918, "time": "10:11:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581766.6610816, "time": "10:12:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581826.7142332, "time": "10:13:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581886.7222817, "time": "10:14:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795581946.7890422, "time": "10:15:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582006.842806, "time": "10:16:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582066.9116595, "time": "10:17:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582127.0054557, "time": "10:18:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582187.0568595, "time": "10:19:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582247.0606046, "time": "10:20:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582307.0902984, "time": "10:21:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582367.0957341, "time": "10:22:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582427.11175, "time": "10:23:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582487.2101653, "time": "10:24:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582547.2717843, "time": "10:25:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582607.3444004, "time": "10:26:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582667.3911529, "time": "10:27:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582727.4477324, "time": "10:28:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582787.5117965, "time": "10:29:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582847.6008728, "time": "10:30:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582907.6092257, "time": "10:31:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795582967.7069275, "time": "10:32:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583027.7160082, "time": "10:33:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583087.8075395, "time": "10:34:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583147.873225, "time": "10:35:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583207.964502, "time": "10:36:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583267.9813821, "time": "10:37:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583328.0560923, "time": "10:38:48", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583388.1352382, "time": "10:39:48", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583448.1910686, "time": "10:40:48", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583508.2691522, "time": "10:41:48", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583568.3527467, "time": "10:42:48", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583628.440612, "time": "10:43:48", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583688.4880614, "time": "10:44:48", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583705.785288, "time": "10:45:05", "event": "flat", "why": "flat: data blackout"}
+{"t": 1795583726.4793367, "time": "10:45:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583786.558327, "time": "10:46:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583846.6493394, "time": "10:47:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583906.655057, "time": "10:48:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795583966.7442358, "time": "10:49:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584026.8438704, "time": "10:50:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584086.8653922, "time": "10:51:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584146.9247756, "time": "10:52:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584206.9399173, "time": "10:53:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584266.9956408, "time": "10:54:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584327.024259, "time": "10:55:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584387.1168413, "time": "10:56:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584447.1824894, "time": "10:57:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584507.1896434, "time": "10:58:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584567.2456129, "time": "10:59:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584627.2751977, "time": "11:00:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584687.3387883, "time": "11:01:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584747.421251, "time": "11:02:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584807.4752784, "time": "11:03:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584867.5123556, "time": "11:04:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584927.5644882, "time": "11:05:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795584987.6222696, "time": "11:06:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585047.6423693, "time": "11:07:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585107.6858826, "time": "11:08:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585167.7419875, "time": "11:09:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585227.816102, "time": "11:10:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585287.8322675, "time": "11:11:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585347.9046714, "time": "11:12:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585407.9424355, "time": "11:13:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585467.9590826, "time": "11:14:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585527.9597878, "time": "11:15:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585587.994884, "time": "11:16:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585648.074952, "time": "11:17:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585708.1366498, "time": "11:18:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585768.2332525, "time": "11:19:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585828.244326, "time": "11:20:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585888.282447, "time": "11:21:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795585948.3300118, "time": "11:22:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586008.387482, "time": "11:23:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586068.4173248, "time": "11:24:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586128.4287193, "time": "11:25:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586188.5245235, "time": "11:26:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586248.6236706, "time": "11:27:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586308.6303585, "time": "11:28:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586368.6658792, "time": "11:29:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586428.7100923, "time": "11:30:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586488.7800114, "time": "11:31:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586548.7895007, "time": "11:32:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586608.8048744, "time": "11:33:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586668.8703206, "time": "11:34:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586728.905965, "time": "11:35:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586788.9566405, "time": "11:36:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586849.0541317, "time": "11:37:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586909.1926513, "time": "11:38:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795586969.242081, "time": "11:39:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587029.2522907, "time": "11:40:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587089.3073814, "time": "11:41:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587149.3747864, "time": "11:42:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587209.4494736, "time": "11:43:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587269.5094016, "time": "11:44:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587329.5908568, "time": "11:45:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587389.6904454, "time": "11:46:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587449.7722166, "time": "11:47:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587509.829052, "time": "11:48:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587569.923254, "time": "11:49:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587629.9627392, "time": "11:50:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587690.0571256, "time": "11:51:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587750.0668027, "time": "11:52:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587810.133484, "time": "11:53:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587870.216276, "time": "11:54:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587930.2172494, "time": "11:55:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795587990.2516909, "time": "11:56:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588050.28011, "time": "11:57:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588110.3715832, "time": "11:58:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588170.421244, "time": "11:59:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588230.4606643, "time": "12:00:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588290.5604594, "time": "12:01:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588350.6157267, "time": "12:02:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588410.6483464, "time": "12:03:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588470.6760185, "time": "12:04:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588530.6823907, "time": "12:05:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588590.750013, "time": "12:06:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588650.7906299, "time": "12:07:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588710.8682885, "time": "12:08:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588770.8980284, "time": "12:09:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588830.9729192, "time": "12:10:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588891.0517652, "time": "12:11:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795588951.2457309, "time": "12:12:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795589011.3170478, "time": "12:13:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795589071.3674483, "time": "12:14:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795589103.0406585, "time": "12:15:03", "event": "lost_priority", "book": "c20_9s", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|26000|PE", "to": "st15_c20_9y"}
+{"t": 1795589103.0406585, "time": "12:15:03", "event": "lost_priority", "book": "c20_9v", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|26000|PE", "to": "st15_c20_9y"}
+{"t": 1795589103.0406585, "time": "12:15:03", "event": "lost_priority", "book": "c20_9x", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|26000|PE", "to": "st15_c20_9y"}
+{"t": 1795589103.0406585, "time": "12:15:03", "event": "lost_priority", "book": "c20_9t", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|26000|PE", "to": "st15_c20_9y"}
+{"t": 1795589103.0406585, "time": "12:15:03", "event": "owner", "book": "st15_c20_9y", "rule": null, "standing": "full", "key": "NIFTY|OPT|2026-12-01|26000|PE", "why": "COUNCIL NORM pb v=-31", "tier": 1}
+{"t": 1795589104.1516347, "time": "12:15:04", "event": "entry", "book": "st15_c20_9y", "rule": null, "key": "NIFTY|OPT|2026-12-01|26000|PE", "entry": 266.4, "lots": 7, "why": "COUNCIL NORM pb v=-31", "fill_delay_s": 1.11}
+{"t": 1795589177.3357387, "time": "12:16:17", "event": "occupied", "book": "lvl_trail_re", "rule": "R-022", "key": "NIFTY|OPT|2026-12-01|26000|PE", "by": "st15_c20_9y", "since": "12:15:04"}
+{"t": 1795590005.0694346, "time": "12:30:05", "event": "exit", "book": "st15_c20_9y", "rule": null, "key": "NIFTY|OPT|2026-12-01|26000|PE", "exit": 272.8, "reason": "COUNCIL STALL", "pnl_rs": 2912.0, "ret_pct": 2.402, "capital": 130719.0}
+{"t": 1795590005.0694346, "time": "12:30:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795590065.1159956, "time": "12:31:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795590125.1471448, "time": "12:32:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795590185.2136889, "time": "12:33:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795590245.2582457, "time": "12:34:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795590305.3255177, "time": "12:35:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795590365.0661259, "time": "12:36:05", "event": "owner", "book": "st15_c20_9y", "rule": null, "standing": "full", "key": "NIFTY|OPT|2026-12-01|25950|PE", "why": "COUNCIL NORM pb v=-82", "tier": 1}
+{"t": 1795590366.072676, "time": "12:36:06", "event": "entry", "book": "st15_c20_9y", "rule": null, "key": "NIFTY|OPT|2026-12-01|25950|PE", "entry": 282.25, "lots": 7, "why": "COUNCIL NORM pb v=-82", "fill_delay_s": 1.01}
+{"t": 1795592103.032326, "time": "13:05:03", "event": "exit", "book": "st15_c20_9y", "rule": null, "key": "NIFTY|OPT|2026-12-01|25950|PE", "exit": 354.35, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": 32805.5, "ret_pct": 25.545, "capital": 163524.5}
+{"t": 1795592103.032326, "time": "13:05:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592163.0990832, "time": "13:06:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592223.1651678, "time": "13:07:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592283.2484312, "time": "13:08:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592343.2975876, "time": "13:09:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592403.2994845, "time": "13:10:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592463.3734815, "time": "13:11:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592523.4437523, "time": "13:12:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592583.4943388, "time": "13:13:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592643.5253742, "time": "13:14:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592703.531576, "time": "13:15:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592763.6055434, "time": "13:16:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592823.676555, "time": "13:17:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592883.697713, "time": "13:18:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795592943.7596214, "time": "13:19:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795593003.8272612, "time": "13:20:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795593063.908068, "time": "13:21:03", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795593124.004265, "time": "13:22:04", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795593184.0878096, "time": "13:23:04", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795593244.0928314, "time": "13:24:04", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795593304.1661403, "time": "13:25:04", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795593319.030575, "time": "13:25:19", "event": "lost_priority", "book": "c20_9v", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25750|PE", "to": "c20_9s"}
+{"t": 1795593319.030575, "time": "13:25:19", "event": "lost_priority", "book": "c20_9x", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25750|PE", "to": "c20_9s"}
+{"t": 1795593319.030575, "time": "13:25:19", "event": "lost_priority", "book": "c20_9t", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25750|PE", "to": "c20_9s"}
+{"t": 1795593319.030575, "time": "13:25:19", "event": "owner", "book": "c20_9s", "rule": "R-021", "standing": "low", "key": "NIFTY|OPT|2026-12-01|25750|PE", "why": "COUNCIL NORM pb v=-39", "tier": 1}
+{"t": 1795593320.0193467, "time": "13:25:20", "event": "entry", "book": "c20_9s", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25750|PE", "entry": 255.4, "lots": 9, "why": "COUNCIL NORM pb v=-39", "fill_delay_s": 0.99}
+{"t": 1795593596.0147064, "time": "13:29:56", "event": "exit", "book": "c20_9s", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25750|PE", "exit": 237.15, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": -10676.25, "ret_pct": -7.146, "capital": 152848.25}
+{"t": 1795593596.0147064, "time": "13:29:56", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795593602.3198066, "time": "13:30:02", "event": "owner", "book": "lvl_trail_re", "rule": "R-022", "standing": "low", "key": "NIFTY|OPT|2026-12-01|25800|PE", "why": "PE: 149-pt impulse 25783.6 -> 25634.7 pulled back 51 % to 25710.3; stop 25783.6, target 25485.8", "tier": 2}
+{"t": 1795593603.7388275, "time": "13:30:03", "event": "entry", "book": "lvl_trail_re", "rule": "R-022", "key": "NIFTY|OPT|2026-12-01|25800|PE", "entry": 255.1, "lots": 9, "why": "PE: 149-pt impulse 25783.6 -> 25634.7 pulled back 51 % to 25710.3; stop 25783.6, target 25485.8", "fill_delay_s": 1.42}
+{"t": 1795594009.0629766, "time": "13:36:49", "event": "takeover_wait", "book": "lvl_trail_re", "to": "st15_c20_9y", "why": "keep current trade until replacement fill"}
+{"t": 1795594009.0629766, "time": "13:36:49", "event": "takeover_wait", "book": "lvl_trail_re", "to": "c20_9s", "why": "keep current trade until replacement fill"}
+{"t": 1795594009.0629766, "time": "13:36:49", "event": "takeover_wait", "book": "lvl_trail_re", "to": "c20_9v", "why": "keep current trade until replacement fill"}
+{"t": 1795594009.0629766, "time": "13:36:49", "event": "takeover_wait", "book": "lvl_trail_re", "to": "c20_9x", "why": "keep current trade until replacement fill"}
+{"t": 1795594009.0629766, "time": "13:36:49", "event": "takeover_wait", "book": "lvl_trail_re", "to": "c20_9t", "why": "keep current trade until replacement fill"}
+{"t": 1795594009.0629766, "time": "13:36:49", "event": "occupied", "book": "st15_c20_9y", "rule": null, "key": "NIFTY|OPT|2026-12-01|25700|CE", "by": "lvl_trail_re", "since": "13:30:03"}
+{"t": 1795594009.0629766, "time": "13:36:49", "event": "occupied", "book": "c20_9s", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25700|CE", "by": "lvl_trail_re", "since": "13:30:03"}
+{"t": 1795594009.0629766, "time": "13:36:49", "event": "occupied", "book": "c20_9v", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25700|CE", "by": "lvl_trail_re", "since": "13:30:03"}
+{"t": 1795594009.0629766, "time": "13:36:49", "event": "occupied", "book": "c20_9x", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25700|CE", "by": "lvl_trail_re", "since": "13:30:03"}
+{"t": 1795594009.0629766, "time": "13:36:49", "event": "occupied", "book": "c20_9t", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25700|CE", "by": "lvl_trail_re", "since": "13:30:03"}
+{"t": 1795594010.1514702, "time": "13:36:50", "event": "takeover", "book": "lvl_trail_re", "to": "st15_c20_9y", "key": "NIFTY|OPT|2026-12-01|25800|PE", "exit": 270.5, "pnl_rs": 9009.0, "ret_pct": 6.037}
+{"t": 1795594010.1514702, "time": "13:36:50", "event": "exit", "book": "lvl_trail_re", "rule": "R-022", "key": "NIFTY|OPT|2026-12-01|25800|PE", "exit": 270.5, "reason": "TAKEOVER by st15_c20_9y", "pnl_rs": 9009.0, "ret_pct": 6.037, "capital": 161857.25}
+{"t": 1795594010.1514702, "time": "13:36:50", "event": "lost_priority", "book": "c20_9s", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25700|CE", "to": "st15_c20_9y"}
+{"t": 1795594010.1514702, "time": "13:36:50", "event": "lost_priority", "book": "c20_9v", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25700|CE", "to": "st15_c20_9y"}
+{"t": 1795594010.1514702, "time": "13:36:50", "event": "lost_priority", "book": "c20_9x", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25700|CE", "to": "st15_c20_9y"}
+{"t": 1795594010.1514702, "time": "13:36:50", "event": "lost_priority", "book": "c20_9t", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25700|CE", "to": "st15_c20_9y"}
+{"t": 1795594009.0629766, "time": "13:36:49", "event": "owner", "book": "st15_c20_9y", "rule": null, "standing": "full", "key": "NIFTY|OPT|2026-12-01|25700|CE", "why": "COUNCIL NORM pb v=+72", "tier": 1}
+{"t": 1795594010.1514702, "time": "13:36:50", "event": "entry", "book": "st15_c20_9y", "rule": null, "key": "NIFTY|OPT|2026-12-01|25700|CE", "entry": 255.75, "lots": 9, "why": "COUNCIL NORM pb v=+72", "fill_delay_s": 1.09}
+{"t": 1795594074.4594283, "time": "13:37:54", "event": "occupied", "book": "lvl_trail_re", "rule": "R-022", "key": "NIFTY|OPT|2026-12-01|25700|CE", "by": "st15_c20_9y", "since": "13:36:50"}
+{"t": 1795594911.0436487, "time": "13:51:51", "event": "exit", "book": "st15_c20_9y", "rule": null, "key": "NIFTY|OPT|2026-12-01|25700|CE", "exit": 258.6, "reason": "COUNCIL STALL", "pnl_rs": 1667.25, "ret_pct": 1.114, "capital": 163524.5}
+{"t": 1795594911.0436487, "time": "13:51:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795594971.0918188, "time": "13:52:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595031.146268, "time": "13:53:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595091.1574209, "time": "13:54:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595151.1654754, "time": "13:55:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595211.1975658, "time": "13:56:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595271.2547092, "time": "13:57:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595331.315515, "time": "13:58:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595391.3349957, "time": "13:59:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595451.4234931, "time": "14:00:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595511.5000331, "time": "14:01:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595571.5149617, "time": "14:02:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595631.6124468, "time": "14:03:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595691.6318436, "time": "14:04:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595751.6737015, "time": "14:05:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595811.7320023, "time": "14:06:51", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795595829.040017, "time": "14:07:09", "event": "lost_priority", "book": "c20_9v", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25750|CE", "to": "st15_c20_9y"}
+{"t": 1795595829.040017, "time": "14:07:09", "event": "owner", "book": "st15_c20_9y", "rule": null, "standing": "full", "key": "NIFTY|OPT|2026-12-01|25750|CE", "why": "COUNCIL NORM pb v=+44", "tier": 1}
+{"t": 1795595830.0425017, "time": "14:07:10", "event": "entry", "book": "st15_c20_9y", "rule": null, "key": "NIFTY|OPT|2026-12-01|25750|CE", "entry": 253.55, "lots": 9, "why": "COUNCIL NORM pb v=+44", "fill_delay_s": 1.0}
+{"t": 1795596371.022984, "time": "14:16:11", "event": "exit", "book": "st15_c20_9y", "rule": null, "key": "NIFTY|OPT|2026-12-01|25750|CE", "exit": 266.0, "reason": "COUNCIL STALL_LOCK", "pnl_rs": 7283.25, "ret_pct": 4.91, "capital": 170807.75}
+{"t": 1795596371.022984, "time": "14:16:11", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795596431.0752356, "time": "14:17:11", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795596491.1093435, "time": "14:18:11", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795596551.1986964, "time": "14:19:11", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795596611.247605, "time": "14:20:11", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795596671.4506135, "time": "14:21:11", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795596731.4526086, "time": "14:22:11", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795596783.9723814, "time": "14:23:03", "event": "rule_block", "book": "lvl_trail_re", "rule": "R-022", "key": "NIFTY|OPT|2026-12-01|25750|CE", "why": "R-022: needs vwap_side_with >= 0.5, it is 0"}
+{"t": 1795596783.9723814, "time": "14:23:03", "event": "flat", "why": "flat: trigger blocked by its rule"}
+{"t": 1795596785.514796, "time": "14:23:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795596845.5843408, "time": "14:24:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795596905.7145028, "time": "14:25:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795596965.7177894, "time": "14:26:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795597025.7581115, "time": "14:27:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795597085.8173678, "time": "14:28:05", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795597086.0183506, "time": "14:28:06", "event": "lost_priority", "book": "c20_9s", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25850|PE", "to": "st15_c20_9y"}
+{"t": 1795597086.0183506, "time": "14:28:06", "event": "lost_priority", "book": "c20_9v", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25850|PE", "to": "st15_c20_9y"}
+{"t": 1795597086.0183506, "time": "14:28:06", "event": "lost_priority", "book": "c20_9x", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25850|PE", "to": "st15_c20_9y"}
+{"t": 1795597086.0183506, "time": "14:28:06", "event": "lost_priority", "book": "c20_9t", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25850|PE", "to": "st15_c20_9y"}
+{"t": 1795597086.0183506, "time": "14:28:06", "event": "owner", "book": "st15_c20_9y", "rule": null, "standing": "full", "key": "NIFTY|OPT|2026-12-01|25850|PE", "why": "COUNCIL NORM pb v=+1", "tier": 1}
+{"t": 1795597087.1000848, "time": "14:28:07", "event": "entry", "book": "st15_c20_9y", "rule": null, "key": "NIFTY|OPT|2026-12-01|25850|PE", "entry": 258.5, "lots": 10, "why": "COUNCIL NORM pb v=+1", "fill_delay_s": 1.08}
+{"t": 1795597448.029571, "time": "14:34:08", "event": "exit", "book": "st15_c20_9y", "rule": null, "key": "NIFTY|OPT|2026-12-01|25850|PE", "exit": 252.15, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": -4127.5, "ret_pct": -2.456, "capital": 166680.25}
+{"t": 1795597448.029571, "time": "14:34:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795597508.0805428, "time": "14:35:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795597568.1641316, "time": "14:36:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795597628.1645586, "time": "14:37:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795597688.5978026, "time": "14:38:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795597748.6557393, "time": "14:39:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795597808.941174, "time": "14:40:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795597869.3832982, "time": "14:41:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795597929.4600005, "time": "14:42:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795597936.001788, "time": "14:42:16", "event": "lost_priority", "book": "c20_9s", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25850|PE", "to": "st15_c20_9y"}
+{"t": 1795597936.001788, "time": "14:42:16", "event": "lost_priority", "book": "c20_9v", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25850|PE", "to": "st15_c20_9y"}
+{"t": 1795597936.001788, "time": "14:42:16", "event": "lost_priority", "book": "c20_9x", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25850|PE", "to": "st15_c20_9y"}
+{"t": 1795597936.001788, "time": "14:42:16", "event": "lost_priority", "book": "c20_9t", "rule": "R-021", "key": "NIFTY|OPT|2026-12-01|25850|PE", "to": "st15_c20_9y"}
+{"t": 1795597936.001788, "time": "14:42:16", "event": "owner", "book": "st15_c20_9y", "rule": null, "standing": "full", "key": "NIFTY|OPT|2026-12-01|25850|PE", "why": "COUNCIL NORM pb v=-10", "tier": 1}
+{"t": 1795597938.8829281, "time": "14:42:18", "event": "entry", "book": "st15_c20_9y", "rule": null, "key": "NIFTY|OPT|2026-12-01|25850|PE", "entry": 266.8, "lots": 9, "why": "COUNCIL NORM pb v=-10", "fill_delay_s": 2.88}
+{"t": 1795598548.1595595, "time": "14:52:28", "event": "exit", "book": "st15_c20_9y", "rule": null, "key": "NIFTY|OPT|2026-12-01|25850|PE", "exit": 253.8, "reason": "COUNCIL FWD_TRAIL", "pnl_rs": -7605.0, "ret_pct": -4.873, "capital": 159075.25}
+{"t": 1795598548.1595595, "time": "14:52:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795598608.2834008, "time": "14:53:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795598668.5039392, "time": "14:54:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795598728.5824914, "time": "14:55:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795598788.6655552, "time": "14:56:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795598848.7436795, "time": "14:57:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795598908.7942884, "time": "14:58:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795598968.8494725, "time": "14:59:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599028.8651264, "time": "15:00:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599088.8825908, "time": "15:01:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599148.8993611, "time": "15:02:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599208.9641275, "time": "15:03:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599269.048902, "time": "15:04:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599329.12592, "time": "15:05:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599389.237806, "time": "15:06:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599449.332816, "time": "15:07:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599509.3755734, "time": "15:08:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599569.414551, "time": "15:09:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599629.512826, "time": "15:10:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599689.5255408, "time": "15:11:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599749.5420399, "time": "15:12:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599809.6110733, "time": "15:13:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599869.6689837, "time": "15:14:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599929.7457206, "time": "15:15:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795599989.7732458, "time": "15:16:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600049.7975738, "time": "15:17:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600109.8028495, "time": "15:18:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600169.9333043, "time": "15:19:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600229.9896054, "time": "15:20:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600289.999623, "time": "15:21:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600350.0461228, "time": "15:22:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600410.0961149, "time": "15:23:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600470.1743495, "time": "15:24:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600530.2484305, "time": "15:25:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600590.3032804, "time": "15:26:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600650.3437517, "time": "15:27:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600710.3486102, "time": "15:28:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600770.4264522, "time": "15:29:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600830.4706042, "time": "15:30:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600890.4821012, "time": "15:31:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795600950.5139751, "time": "15:32:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795601010.5829315, "time": "15:33:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795601070.6128976, "time": "15:34:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795601130.6430695, "time": "15:35:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795601190.6899672, "time": "15:36:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795601250.7234318, "time": "15:37:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795601310.8023255, "time": "15:38:30", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795601371.140262, "time": "15:39:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795601431.2395742, "time": "15:40:31", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1795601460.051751, "time": "15:41:00", "event": "flat", "why": "flat: data blackout"}

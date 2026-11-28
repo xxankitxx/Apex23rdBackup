@@ -1,0 +1,2 @@
+{"theme": "_owner", "variant": "expiry style switch k in 2,3,4,6,8", "note": "pick champion expiry breakout or fade3x on each expiry day by trailing k-expiry sum; tuned on all 83 real-IV expiry days; k6: 1438 vs champion 509, t 1.8 on diff, 96th pct of random-switch null. A lead, not proven."}
+{"theme": "_owner", "variant": "expiry style switch on fixed harness (zoh IV), k 4/6/8", "note": "83 expiry days: champion -634, fade3x -50, sw6 +1186; diff t 4.23; random-switch pct 0.9986; shuffled-order pct 1.0; judged -233 vs champion -873"}

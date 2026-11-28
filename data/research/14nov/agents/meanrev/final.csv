@@ -1,0 +1,15 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+gen_mr_union,found,normal,90,248,2.76,53.2,1.5,401.3,4.46,1.89,44.0,41.0,-38.4,98.5,182,-361.8,31.3,343,343.2,47.2,705.0
+gen_mr_union,found,expiry,22,0,,,,,,,,,,,181,-251.1,23.8,181,-251.1,23.8,0.0
+gen_mr_union,judged,normal,90,301,3.34,42.9,-0.57,-186.3,-2.07,-1.07,34.0,54.0,-42.4,52.0,246,375.8,36.2,452,317.5,40.3,-58.3
+gen_mr_union,judged,expiry,0,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0
+gen_mr_union,window,normal,14,55,3.93,29.1,-2.92,-155.4,-11.1,-1.9,3.0,11.0,-44.4,50.6,55,272.2,40.0,84,160.8,38.1,-111.4
+gen_mr_union,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0
+gen_mr_reentry,judged,normal,90,284,3.16,43.0,-0.12,-77.8,-0.86,-0.48,35.0,53.0,-48.5,46.0,246,375.8,36.2,437,448.3,39.8,72.5
+gen_mr_reentry,judged,expiry,0,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0
+gen_mr_reentry,window,normal,14,52,3.71,32.7,-2.44,-129.0,-9.21,-1.71,3.0,11.0,-32.3,50.6,55,272.2,40.0,84,157.1,39.3,-115.1
+gen_mr_reentry,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0
+gen_mr_exhaust,judged,normal,90,145,1.61,37.9,-0.9,-144.7,-1.61,-1.13,28.0,46.0,-35.0,59.8,246,375.8,36.2,337,331.9,35.9,-43.9
+gen_mr_exhaust,judged,expiry,0,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0
+gen_mr_exhaust,window,normal,14,22,1.57,40.9,-0.3,-9.9,-0.7,-0.18,4.0,8.0,-20.2,34.3,55,272.2,40.0,64,393.8,45.3,121.6
+gen_mr_exhaust,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0

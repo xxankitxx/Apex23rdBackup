@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": [
+    "119 corrected replay plus 22 live-paper trades",
+    "all eight saved trade-source SHA-256 hashes match",
+    "32 quote file size and modification-time manifests match",
+    "662-trade combined account has no overlapping positions",
+    "all account daily sums reconcile",
+    "all CSV direct exit advantages equal hypothetical return minus original return",
+    "all local report links resolve"
+  ],
+  "ui_tests": "12 passed: tests/test_ui_layout.py and tests/test_voice.py",
+  "ui_scope": "Real stylesheet and voice.js rendered with existing holding and stand fixtures; not a live engine test",
+  "strategy_snapshot": "5a80e83 plus separately observed working-tree edits described in report",
+  "research_status": "Exploratory; no live strategy or pool changed by this audit"
+}

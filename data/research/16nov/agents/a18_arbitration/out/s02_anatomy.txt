@@ -1,0 +1,58 @@
+live pool : sum   +935.5  noBest  +403.5  up  8/13  worst  -36.3  n 103  W 54  L 49  exp  +560.7  norm  +374.8  last5  +10.6
+c20_9y    : sum  +1000.3  noBest  +468.3  up  7/13  worst  -26.7  n  88  W 47  L 41  exp  +686.4  norm  +313.9  last5  +10.4
+new - old: sum -64.8, mean -4.98 a day, better on 4, worse on 4, same on 5; sign-flip p 0.602
+  10-19 -78  10-21 -3  10-26 +44  10-27 +0  10-29 +0  11-03 -34  11-04 +0  11-06 +6  11-09 -14  11-11 +14  11-12 +0  11-13 +0  11-16 +0
+
+== 2026-10-19 EXPIRY: pool +21.8  leader alone +99.6  diff -77.9   counts {'occupied': 5, 'lost_priority': 58, 'rule_block': 0, 'unaffordable': 0, 'pending': 0, 'takeover': 0}
+   ADD  09:28:51 -> 09:31:16 c20_9s   23050PE  -18.60 %  [COUNCIL EXP brk v=-66] exit [COUNCIL FWD_TRAIL]  | leader flat and silent (its veto or its state)
+   ADD  12:26:31 -> 12:40:55 c20_9t   22900CE  -14.96 %  [COUNCIL EXP brk v=+21] exit [COUNCIL SL]  | leader flat and silent (its veto or its state)
+   ADD  13:03:21 -> 13:03:43 c20_9t   22900CE   +3.76 %  [COUNCIL EXP brk v=+21] exit [COUNCIL RENT_TRAIL]  | leader flat and silent (its veto or its state)
+   ADD  14:33:20 -> 14:34:11 c20_9s   22850CE  -16.11 %  [COUNCIL EXP brk v=+20] exit [COUNCIL SL]  | leader flat and silent (its veto or its state)
+== 2026-10-21 normal: pool +48.1  leader alone +51.1  diff -3.0   counts {'occupied': 1, 'lost_priority': 18, 'rule_block': 0, 'unaffordable': 0, 'pending': 0, 'takeover': 0}
+   ADD  10:39:47 -> 10:58:10 c20_9s   22950CE   -3.75 %  [COUNCIL NORM pb v=+26] exit [COUNCIL FWD_TRAIL]  | leader flat and silent (its veto or its state)
+== 2026-10-26 normal: pool +260.9  leader alone +217.2  diff +43.8   counts {'occupied': 0, 'lost_priority': 16, 'rule_block': 0, 'unaffordable': 0, 'pending': 0, 'takeover': 0}
+   ADD  11:44:44 -> 11:50:28 c20_9t   22650PE   +6.00 %  [COUNCIL NORM pb v=-41] exit [COUNCIL RENT_TRAIL]  | leader flat and silent (its veto or its state)
+   ADD  14:17:43 -> 14:48:43 c20_9t   22700CE   +7.33 %  [COUNCIL NORM pb v=+36] exit [COUNCIL RENT_TRAIL]  | leader flat and silent (its veto or its state)
+== 2026-10-27 EXPIRY: pool +532.0  leader alone +532.0  diff +0.0   counts {'occupied': 4, 'lost_priority': 49, 'rule_block': 0, 'unaffordable': 0, 'pending': 0, 'takeover': 0}
+== 2026-10-29 normal: pool +24.8  leader alone +24.8  diff +0.0   counts {'occupied': 0, 'lost_priority': 14, 'rule_block': 0, 'unaffordable': 0, 'pending': 0, 'takeover': 0}
+== 2026-11-03 EXPIRY: pool -36.3  leader alone -2.4  diff -33.9   counts {'occupied': 0, 'lost_priority': 45, 'rule_block': 0, 'unaffordable': 0, 'pending': 0, 'takeover': 0}
+   ADD  13:54:06 -> 13:54:59 c20_9s   23750PE  -13.90 %  [COUNCIL EXP brk v=-25] exit [COUNCIL SL]  | leader flat and silent (its veto or its state)
+   ADD  14:18:35 -> 14:20:53 c20_9s   23700PE  -20.21 %  [COUNCIL EXP brk v=-29] exit [COUNCIL SL]  | leader flat and silent (its veto or its state)
+   ADD  14:24:49 -> 14:30:20 c20_9s   23700PE  -15.10 %  [COUNCIL EXP brk v=-28] exit [COUNCIL SL]  | leader flat and silent (its veto or its state)
+   ADD  14:34:43 -> 14:36:32 c20_9t   23650CE  +10.75 %  [COUNCIL EXP brk v=+21] exit [COUNCIL RENT_TRAIL]  | leader flat and silent (its veto or its state)
+== 2026-11-04 normal: pool -26.7  leader alone -26.7  diff +0.0   counts {'occupied': 0, 'lost_priority': 19, 'rule_block': 0, 'unaffordable': 0, 'pending': 0, 'takeover': 0}
+== 2026-11-06 normal: pool +100.2  leader alone +94.2  diff +6.0   counts {'occupied': 0, 'lost_priority': 12, 'rule_block': 0, 'unaffordable': 0, 'pending': 0, 'takeover': 0}
+   ADD  11:05:12 -> 11:23:40 c20_9t   24650PE   +5.44 %  [COUNCIL NORM pb v=+18] exit [COUNCIL RENT_TRAIL]  | leader flat and silent (its veto or its state)
+== 2026-11-09 EXPIRY: pool +43.2  leader alone +57.1  diff -13.9   counts {'occupied': 10, 'lost_priority': 75, 'rule_block': 0, 'unaffordable': 0, 'pending': 0, 'takeover': 0}
+   ADD  10:26:14 -> 10:27:38 c20_9t   25000PE   +7.91 %  [COUNCIL EXP brk v=-22] exit [COUNCIL RENT_TRAIL]  | leader flat and silent (its veto or its state) | leader triggers during it: 10:27:17 -14.6
+   ADD  14:05:35 -> 14:06:41 c20_9t   24900CE  -16.54 %  [COUNCIL EXP brk v=+20] exit [COUNCIL SL]  | leader flat and silent (its veto or its state)
+   ADD  14:30:40 -> 14:32:34 c20_9s   25050PE  -16.64 %  [COUNCIL EXP brk v=-22] exit [COUNCIL SL]  | leader flat and silent (its veto or its state)
+   LOST 10:27:17 -> 10:30:15 c20_9y   24950PE  -14.59 %  [COUNCIL EXP brk v=-32] exit [COUNCIL FWD_TRAIL]
+== 2026-11-11 normal: pool +9.0  leader alone -4.8  diff +13.8   counts {'occupied': 2, 'lost_priority': 10, 'rule_block': 0, 'unaffordable': 0, 'pending': 0, 'takeover': 0}
+   ADD  13:20:11 -> 13:58:04 c20_9s   25400PE  +23.37 %  [COUNCIL NORM pb v=+1] exit [COUNCIL FWD_TRAIL]  | leader flat and silent (its veto or its state)
+   ADD  14:15:15 -> 14:19:58 c20_9s   25250CE   -7.88 %  [COUNCIL NORM pb v=+92] exit [COUNCIL FWD_TRAIL]  | leader flat and silent (its veto or its state) | leader triggers during it: 14:17:26 -3.4
+   LOST 14:17:26 -> 14:45:24 c20_9y   25200CE   -3.42 %  [COUNCIL NORM pb v=+46] exit [COUNCIL FWD_TRAIL]
+== 2026-11-12 normal: pool -4.0  leader alone -4.3  diff +0.3   counts {'occupied': 2, 'lost_priority': 14, 'rule_block': 0, 'unaffordable': 0, 'pending': 0, 'takeover': 0}
+   ADD  11:12:40 -> 12:22:25 c20_9v   25350PE  +10.72 %  [COUNCIL NORM pb v=-35] exit [COUNCIL FWD_TRAIL]  | leader flat and silent (its veto or its state) | leader triggers during it: 11:49:21 +10.3
+   LOST 11:49:21 -> 12:22:26 c20_9y   25350PE  +10.35 %  [COUNCIL NORM pb v=+10] exit [COUNCIL FWD_TRAIL]
+== 2026-11-13 normal: pool -23.5  leader alone -23.5  diff +0.0   counts {'occupied': 0, 'lost_priority': 15, 'rule_block': 0, 'unaffordable': 0, 'pending': 0, 'takeover': 0}
+== 2026-11-16 normal: pool -14.1  leader alone -14.1  diff +0.0   counts {'occupied': 0, 'lost_priority': 4, 'rule_block': 0, 'unaffordable': 0, 'pending': 0, 'takeover': 0}
+
+ADDED by siblings (trade %, simple sums):
+              n  wins    sum  mean
+exp   src                         
+False c20_9s  3     1   11.7   3.9
+      c20_9t  3     3   18.8   6.3
+      c20_9v  1     1   10.7  10.7
+True  c20_9s  6     0 -100.6 -16.8
+      c20_9t  5     3   -9.1  -1.8
+                                                       n  wins    sum  mean
+exp   state                                                                
+False leader flat and silent (its veto or its state)   7     5   41.2   5.9
+True  leader flat and silent (its veto or its state)  11     3 -109.6 -10.0
+LOST leader trades (account occupied by a sibling's trade):
+       n  wins   sum  mean
+exp                       
+False  2     1   6.9   3.5
+True   1     0 -14.6 -14.6
+total added -68.4 % of trade returns in 18 trades; lost -7.7 % in 3 trades

@@ -77,7 +77,7 @@ def _day_ret(trades):
     return 100.0 * sum(math.log(max(1e-4, 1.0 + _r(t) / 100.0)) for t in trades)
 
 
-SHADOW_ACCOUNTS = ("conductor", "conductor_v1", "conductor_m", "conductor_ts", "conductor_alt", "conductor_g1", "conductor_g2", "conductor_g3",
+SHADOW_ACCOUNTS = ("conductor", "conductor_v1", "conductor_candidate", "conductor_m", "conductor_ts", "conductor_alt", "conductor_g1", "conductor_g2", "conductor_g3",
                    "conductor_g4", "conductor_f7", "conductor_f8", "conductor_f1", "conductor_f2", "conductor_f3", "conductor_f4", "conductor_f5", "conductor_f6",
                    "conductor_rt", "conductor_fd", "conductor_fo", "conductor_d1", "conductor_sl", "conductor_wp60",
                    "conductor_xs")
@@ -256,6 +256,13 @@ def brake_lines(days, since=BRAKE_FROM, n=BRAKE_N):
     direction, not on proof. conductor_v1 keeps trading the old pool beside it. After `n` live sessions: if the live
     account is not ahead of conductor_v1 in sum, or is worse on more days than it is better, the pool goes back to the
     old one (a dated row in apex/rules/pool.json: this function only counts and says so)."""
+    from .conductor import activation_decision, load_pool
+    verdict = activation_decision(load_pool(), since)
+    if verdict and verdict.get("status") == "rejected":
+        return ["", "## Candidate activation: rejected", "",
+                "The six-session test failed (docs/65 section 6; docs/66). The proposed pool was not activated. "
+                "The live account retains the previous pool; conductor_candidate records the rejected proposal in shadow. "
+                "The ten-session live-promotion brake has not started."]
     pct = lambda tr: 100.0 * (math.exp(_day_ret(tr) / 100.0) - 1.0)
     ds = sorted({d for b in days for d in days.get(b, {}) if d >= since})
     out = ["", "## The brake: the new pool against the old one, live (docs/65 section 2c)", "",

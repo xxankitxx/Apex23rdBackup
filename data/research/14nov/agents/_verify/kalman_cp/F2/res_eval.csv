@@ -1,0 +1,7 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+F2_rerun,found,normal,90,121,1.34,38.8,2.44,327.2,3.64,1.37,27,33,-49.7,110.2,182,-361.8,31.3,270,-123.6,32.6,238.2
+F2_rerun,found,expiry,23,20,0.87,25.0,6.96,116.3,5.06,0.91,4,8,-29.2,95.0,181,-251.1,23.8,189,-249.5,23.3,1.6
+F2_rerun,judged,normal,90,191,2.12,35.6,1.28,246.9,2.74,0.94,25,48,-35.5,176.7,246,375.8,36.2,373,478.1,34.9,102.3
+F2_rerun,judged,expiry,9,14,1.56,42.9,9.98,115.5,12.83,1.01,3,4,-18.5,96.1,0,0.0,,14,115.5,42.9,115.5
+F2_rerun,window,normal,14,53,3.79,43.4,0.45,-9.7,-0.69,-0.16,5,9,-21.9,40.1,55,272.2,40.0,82,344.1,43.9,71.9
+F2_rerun,window,expiry,4,18,4.5,38.9,0.54,-10.6,-2.66,-0.34,2,2,-24.6,11.9,85,95.7,38.8,85,155.0,37.6,59.3

@@ -1,0 +1,18 @@
+{
+  "agent_id": 34,
+  "agent_name": "Exchange Fee & Regulatory Cost Schedule",
+  "target_module": "apex/engine/paper.py",
+  "core_focus": "Statutory SEBI (0.0001%), NSE FA73061 (0.03553%), STT (0.10%), Stamp duty (0.003%)",
+  "timestamp": "2026-11-21T01:59:57.693216",
+  "status": "COMPLETED",
+  "findings": [
+    "Statutory fee corrections in Doc 75 verified: SEBI fee 0.0001% (Rs 10/cr), NSE transaction fee 0.03553% (Rs 3,553/cr under FA73061).",
+    "STT is 0.10% on sell-side premium turnover; Stamp duty is 0.003% on buy side."
+  ],
+  "mathematical_improvements": [
+    "Integrated net-P&L ledger deducting exact statutory taxes and exchange levies on every step.",
+    "Threshold optimizer that maximizes Net Rupee Profit rather than Gross Points."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "Accurate net balance sheets; prevents over-trading low-edge micro-scalps."
+}

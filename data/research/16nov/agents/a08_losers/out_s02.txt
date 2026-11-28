@@ -1,0 +1,263 @@
+
+=== conductor: 103 trades, 54 winners, 49 losers (sum of losers -523.5 %, sum of winners +1140.1 %) ===
+       day  time_in rr  entry  ret_pct    reason  hold_s  peak_pct  worst_pct owner_book
+2026-10-19 09:28:51 PE  131.8    -18.6 FWD_TRAIL   145.0       7.7      -16.1     c20_9s
+2026-10-19 09:52:13 PE   92.4    -16.2        SL    49.0       0.0      -15.3     c20_9y
+2026-10-19 10:19:48 CE  111.6     -0.8   BE_LOCK   382.0      19.3       -8.0     c20_9y
+2026-10-19 10:30:06 CE  105.6    -14.6        SL    94.0       4.9      -15.2     c20_9y
+2026-10-19 12:16:20 PE   77.0    -15.6        SL    61.0       0.2      -15.8     c20_9y
+2026-10-19 12:26:31 CE   74.6    -15.0        SL   864.0       4.2      -15.4     c20_9t
+2026-10-19 12:41:36 PE   73.8    -14.0        SL    81.0       0.8      -15.0     c20_9y
+2026-10-19 12:50:10 PE   73.6    -15.6        SL   777.0      12.6      -15.9     c20_9y
+2026-10-19 13:44:35 PE   70.0    -14.0        SL   300.0       8.3      -15.6     c20_9y
+2026-10-19 14:33:20 CE   41.6    -16.1        SL    51.0       1.9      -15.3     c20_9s
+2026-10-21 09:46:49 CE  195.1    -12.2 FWD_TRAIL   264.0       0.6      -12.9     c20_9y
+2026-10-21 10:39:47 CE  188.0     -3.8 FWD_TRAIL  1103.0       9.9       -3.5     c20_9s
+2026-10-21 13:16:29 PE  212.1     -1.9 FWD_TRAIL  2504.0      11.8       -7.4     c20_9y
+2026-10-21 14:34:54 PE  193.0     -1.7 FWD_TRAIL  1475.0      11.4       -3.0     c20_9y
+2026-10-27 09:40:34 CE  114.8     -9.7 FWD_TRAIL   335.0      12.2      -11.8     c20_9y
+2026-10-27 11:47:10 PE   88.0    -14.6        SL    81.0       0.8      -15.3     c20_9y
+2026-10-27 14:15:03 PE   69.0     -0.4   BE_LOCK   211.0      18.6       -1.7     c20_9y
+2026-10-29 11:15:48 PE  179.0    -11.8 FWD_TRAIL  3197.0       1.6      -12.3     c20_9y
+2026-10-29 12:59:58 PE  176.2    -12.2 FWD_TRAIL  2048.0       0.9      -12.5     c20_9y
+2026-11-03 09:48:05 CE  110.6    -13.5 FWD_TRAIL   865.0       2.3      -14.3     c20_9y
+2026-11-03 12:10:34 PE   81.0     -0.6   BE_LOCK   128.0      19.0       -6.7     c20_9y
+2026-11-03 12:29:01 CE   90.9    -16.1        SL   456.0       5.7      -15.7     c20_9y
+2026-11-03 13:54:06 PE   63.3    -13.9        SL    53.0       2.2      -15.6     c20_9s
+2026-11-03 14:18:35 PE   48.2    -20.2        SL   138.0       3.5      -15.2     c20_9s
+2026-11-03 14:24:49 PE   47.4    -15.1        SL   331.0      14.5      -16.3     c20_9s
+2026-11-04 10:34:58 PE  224.1     -2.7 FWD_TRAIL   699.0      10.4       -2.3     c20_9y
+2026-11-04 10:54:25 CE  202.8    -11.1 FWD_TRAIL   285.0       0.0      -11.5     c20_9y
+2026-11-04 11:11:10 PE  214.7    -10.1 FWD_TRAIL   438.0       1.4      -10.6     c20_9y
+2026-11-04 11:27:55 CE  214.6     -8.9 FWD_TRAIL   380.0       2.2       -9.1     c20_9y
+2026-11-09 09:26:56 CE  176.8    -12.5 FWD_TRAIL   173.0       1.2      -12.8     c20_9y
+2026-11-09 09:45:30 CE  152.6     -8.9 FWD_TRAIL    98.0      11.4       -8.1     c20_9y
+2026-11-09 09:55:08 PE  137.4     -5.2 FWD_TRAIL   252.0       8.0       -6.4     c20_9y
+2026-11-09 10:20:17 CE  139.2     -6.2 FWD_TRAIL   256.0      11.1       -8.2     c20_9y
+2026-11-09 10:56:20 CE  107.6    -14.4        SL   104.0       0.8      -14.5     c20_9y
+2026-11-09 11:44:20 PE  113.3    -14.3        SL    34.0       3.6      -13.9     c20_9y
+2026-11-09 11:51:29 PE  118.5    -13.5 FWD_TRAIL   131.0       4.0      -13.8     c20_9y
+2026-11-09 13:31:53 CE   77.2     -0.8   BE_LOCK   342.0      26.1       -4.5     c20_9y
+2026-11-09 14:02:29 PE   88.2    -14.3        SL    65.0       2.5      -14.6     c20_9y
+2026-11-09 14:05:35 CE   83.2    -16.5        SL    66.0       1.9      -15.2     c20_9t
+2026-11-09 14:30:40 PE   78.7    -16.6        SL   114.0       8.0      -16.3     c20_9s
+2026-11-11 14:00:35 PE  264.9     -9.0 FWD_TRAIL   261.0       0.6       -9.2     c20_9y
+2026-11-11 14:15:15 CE  245.7     -7.9 FWD_TRAIL   283.0       0.8       -7.9     c20_9s
+2026-11-12 10:08:22 CE  223.6     -8.7 FWD_TRAIL   168.0       1.2       -9.2     c20_9y
+2026-11-12 12:53:26 CE  211.6     -2.9 FWD_TRAIL  1390.0       8.7       -4.8     c20_9y
+2026-11-12 13:45:24 CE  213.1     -3.0 FWD_TRAIL   776.0       8.7       -3.8     c20_9y
+2026-11-13 10:53:35 CE  182.5    -12.6 FWD_TRAIL   593.0       1.1      -12.7     c20_9y
+2026-11-13 12:36:27 PE  184.8     -7.7 FWD_TRAIL  2555.0       8.2       -8.5     c20_9y
+2026-11-13 14:29:46 PE  167.6    -12.8 FWD_TRAIL   211.0       0.0      -13.4     c20_9y
+2026-11-16 10:03:41 CE  111.5    -14.9        SL  1211.0       4.6      -15.7     c20_9y
+
+--- conductor: losers, how far in favour first ---
+        set  trades  losers  loser_sum  loser_mean  up>=3%  up>=5%  up>=8%  up>=10%  up>=15%  never_up_1%  med_hold_s  hold<=2min  hold<=5min  hold>=15min
+   all days     103      49     -523.5      -10.68      27      21      19       12        4           11       264.0          13          28            8
+expiry days      66      30     -367.6      -12.25      19      14      12        9        4            5       134.5          13          22            0
+normal days      37      19     -155.9       -8.20       8       7       7        3        0            6       699.0           0           6            8
+
+--- conductor: losers by exit reason ---
+                       n    sum  mean  med_hold_s  med_peak  med_worst
+expiry_day reason                                                     
+False      FWD_TRAIL  18 -140.9  -7.8       646.0       1.5       -9.2
+           SL          1  -14.9 -14.9      1211.0       4.6      -15.7
+True       BE_LOCK     4   -2.5  -0.6       276.5      19.1       -5.6
+           FWD_TRAIL   8  -88.1 -11.0       212.5       7.9      -12.3
+           SL         18 -277.0 -15.4        87.5       3.0      -15.3
+
+--- conductor: winners, how deep under water first / ever (worst %) ---
+        set  winners  winner_sum  dipped<=-3%  dipped<=-5%  dipped<=-8%  dipped<=-10%  dipped<=-12%  med_hold_s
+   all days       54      1140.1           33           27           16             8             5       859.5
+expiry days       36       694.3           25           19           12             7             5       455.0
+normal days       18       445.8            8            8            4             1             0      1248.0
+
+--- conductor: a TIGHTER hard stop at -X % (every trade whose trough reached -X is sold at -X; exact up to fill slippage) ---
+   set  stop  trades_hit  losers_hit  saved_on_losers  winners_killed  cost_on_winners  net_sum_ret  new_win_rate  old_win_rate
+   all    -5          69          42            298.2              27            642.5       -344.3         0.262         0.524
+   all    -8          54          38            188.6              16            427.4       -238.8         0.369         0.524
+   all   -10          39          31            132.5               8            204.6        -72.1         0.447         0.524
+   all   -12          33          28             75.6               5            126.2        -50.6         0.476         0.524
+expiry    -5          47          28            226.4              19            506.7       -280.3         0.258         0.545
+expiry    -8          38          26            152.6              12            341.6       -189.0         0.364         0.545
+expiry   -10          30          23            114.7               7            187.2        -72.5         0.439         0.545
+expiry   -12          27          22             71.1               5            126.2        -55.2         0.470         0.545
+normal    -5          22          14             71.8               8            135.8        -64.0         0.270         0.486
+normal    -8          16          12             36.0               4             85.8        -49.8         0.378         0.486
+normal   -10           9           8             17.7               1             17.3          0.4         0.459         0.486
+normal   -12           6           6              4.5               0              0.0          4.5         0.486         0.486
+
+--- conductor: a BREAK-EVEN LOCK armed at +A % (exit at entry once the trade has been +A % up). Losers: exact. Winners: bracket, the worst case sells every winner that was +A up and ever under entry ---
+   set  arm  losers_saved  saved  winners_at_risk  worst_case_cost  winners_dipped_2%  cost_if_those_go  net_best  net_worst
+   all    3            27  244.7               52           1039.6                 39             811.7     244.7     -794.9
+   all    5            21  152.2               52           1039.6                 39             811.7     152.2     -887.3
+   all    8            19  117.6               51           1034.1                 38             806.3     117.6     -916.6
+   all   10            12   64.3               50           1030.4                 37             802.5      64.3     -966.1
+expiry    3            19  206.1               36            694.3                 28             585.2     206.1     -488.3
+expiry    5            14  128.6               36            694.3                 28             585.2     128.6     -565.8
+expiry    8            12   93.9               36            694.3                 28             585.2      93.9     -600.4
+expiry   10             9   58.0               35            690.6                 27             581.4      58.0     -632.6
+normal    3             8   38.6               16            345.2                 11             226.6      38.6     -306.6
+normal    5             7   23.7               16            345.2                 11             226.6      23.7     -321.6
+normal    8             7   23.7               15            339.8                 10             221.1      23.7     -316.1
+normal   10             3    6.3               15            339.8                 10             221.1       6.3     -333.5
+
+--- conductor: a TAKE-PROFIT at +T % (every trade whose peak reached +T is sold at +T; exact up to slippage) ---
+   set  tp  trades_hit  hit_that_ended_lower  hit_that_ended_higher  net_sum_ret  new_win_rate  old_win_rate
+   all   8          72                    38                     34       -441.1         0.709         0.524
+   all  10          64                    34                     30       -426.6         0.641         0.524
+   all  15          49                    26                     23       -346.7         0.563         0.524
+   all  20          35                    17                     18       -326.4         0.534         0.524
+   all  30          26                    14                     12       -167.4         0.524         0.524
+   all  40          19                     8                     11        -88.3         0.524         0.524
+   all  60          10                     5                      5         -6.6         0.524         0.524
+expiry   8          48                    26                     22       -216.4         0.727         0.545
+expiry  10          44                    24                     20       -192.6         0.682         0.545
+expiry  15          34                    19                     15       -144.7         0.606         0.545
+expiry  20          23                    11                     12       -154.3         0.561         0.545
+expiry  30          18                    10                      8        -34.4         0.545         0.545
+expiry  40          14                     7                      7         23.4         0.545         0.545
+expiry  60           6                     4                      2         42.3         0.545         0.545
+normal   8          24                    12                     12       -224.7         0.676         0.486
+normal  10          20                    10                     10       -234.0         0.568         0.486
+normal  15          15                     7                      8       -202.0         0.486         0.486
+normal  20          12                     6                      6       -172.2         0.486         0.486
+normal  30           8                     4                      4       -133.0         0.486         0.486
+normal  40           5                     1                      4       -111.6         0.486         0.486
+normal  60           4                     1                      3        -48.9         0.486         0.486
+
+=== c20_9y: 88 trades, 47 winners, 41 losers (sum of losers -397.8 %, sum of winners +1075.2 %) ===
+       day  time_in rr  entry  ret_pct    reason  hold_s  peak_pct  worst_pct
+2026-10-19 09:52:13 PE   92.4    -16.2        SL    49.0       0.0      -16.2
+2026-10-19 10:19:48 CE  111.6     -0.8   BE_LOCK   382.0      19.3       -8.0
+2026-10-19 10:30:06 CE  105.6    -14.6        SL    94.0       4.9      -15.2
+2026-10-19 12:16:20 PE   77.0    -15.6        SL    61.0       0.2      -15.8
+2026-10-19 12:41:36 PE   73.8    -14.0        SL    81.0       0.8      -15.0
+2026-10-19 12:50:10 PE   73.6    -15.6        SL   777.0      12.6      -15.9
+2026-10-19 13:44:35 PE   70.0    -14.0        SL   300.0       8.3      -15.6
+2026-10-21 09:46:49 CE  195.1    -12.2 FWD_TRAIL   264.0       0.6      -12.9
+2026-10-21 13:16:29 PE  212.1     -1.9 FWD_TRAIL  2504.0      11.8       -7.4
+2026-10-21 14:34:54 PE  193.0     -1.7 FWD_TRAIL  1475.0      11.4       -3.0
+2026-10-27 09:40:34 CE  114.8     -9.7 FWD_TRAIL   335.0      12.2      -11.8
+2026-10-27 11:47:10 PE   88.0    -14.6        SL    81.0       0.8      -15.3
+2026-10-27 14:15:03 PE   69.0     -0.4   BE_LOCK   211.0      18.6       -1.7
+2026-10-29 11:15:48 PE  179.0    -11.8 FWD_TRAIL  3197.0       1.6      -12.3
+2026-10-29 12:59:58 PE  176.2    -12.2 FWD_TRAIL  2048.0       0.9      -12.5
+2026-11-03 09:48:05 CE  110.6    -13.5 FWD_TRAIL   865.0       2.3      -14.3
+2026-11-03 12:10:34 PE   81.0     -0.6   BE_LOCK   128.0      19.0       -6.7
+2026-11-03 12:29:01 CE   90.9    -16.1        SL   456.0       5.7      -16.1
+2026-11-04 10:34:58 PE  224.1     -2.7 FWD_TRAIL   699.0      10.4       -2.7
+2026-11-04 10:54:25 CE  202.8    -11.1 FWD_TRAIL   285.0       0.0      -11.5
+2026-11-04 11:11:10 PE  214.7    -10.1 FWD_TRAIL   438.0       1.4      -10.6
+2026-11-04 11:27:55 CE  214.6     -8.9 FWD_TRAIL   380.0       2.2       -9.1
+2026-11-09 09:26:56 CE  176.8    -12.5 FWD_TRAIL   173.0       1.2      -12.8
+2026-11-09 09:45:30 CE  152.6     -8.9 FWD_TRAIL    98.0      11.4       -8.9
+2026-11-09 09:55:08 PE  137.4     -5.2 FWD_TRAIL   252.0       8.0       -6.4
+2026-11-09 10:20:17 CE  139.2     -6.2 FWD_TRAIL   256.0      11.1       -8.2
+2026-11-09 10:27:17 PE  102.4    -14.6 FWD_TRAIL   178.0       4.9      -14.6
+2026-11-09 10:56:20 CE  107.6    -14.4        SL   104.0       0.8      -14.5
+2026-11-09 11:44:20 PE  113.3    -14.3        SL    34.0       3.6      -14.3
+2026-11-09 11:51:29 PE  118.5    -13.5 FWD_TRAIL   131.0       4.0      -13.8
+2026-11-09 13:31:53 CE   77.2     -0.8   BE_LOCK   342.0      26.1       -4.5
+2026-11-09 14:02:29 PE   88.2    -14.3        SL    65.0       2.5      -14.6
+2026-11-11 14:00:35 PE  264.9     -9.0 FWD_TRAIL   261.0       0.6       -9.2
+2026-11-11 14:17:26 CE  263.2     -3.4 FWD_TRAIL  1678.0       6.6       -6.7
+2026-11-12 10:08:22 CE  223.6     -8.7 FWD_TRAIL   168.0       1.2       -9.2
+2026-11-12 12:53:26 CE  211.6     -2.9 FWD_TRAIL  1390.0       8.7       -4.8
+2026-11-12 13:45:24 CE  213.1     -3.0 FWD_TRAIL   776.0       8.7       -3.8
+2026-11-13 10:53:35 CE  182.5    -12.6 FWD_TRAIL   593.0       1.1      -12.7
+2026-11-13 12:36:27 PE  184.8     -7.7 FWD_TRAIL  2555.0       8.2       -8.5
+2026-11-13 14:29:46 PE  167.6    -12.8 FWD_TRAIL   211.0       0.0      -13.4
+2026-11-16 10:03:41 CE  111.5    -14.9        SL  1211.0       4.6      -15.7
+
+--- c20_9y: losers, how far in favour first ---
+        set  trades  losers  loser_sum  loser_mean  up>=3%  up>=5%  up>=8%  up>=10%  up>=15%  never_up_1%  med_hold_s  hold<=2min  hold<=5min  hold>=15min
+   all days      88      41     -397.8       -9.70      23      18      16       11        4           10       285.0           9          22            8
+expiry days      56      23     -250.1      -10.88      15      11      10        8        4            5       173.0           9          17            0
+normal days      32      18     -147.7       -8.20       8       7       6        3        0            5       737.5           0           5            8
+
+--- c20_9y: losers by exit reason ---
+                       n    sum  mean  med_hold_s  med_peak  med_worst
+expiry_day reason                                                     
+False      FWD_TRAIL  17 -132.7  -7.8       699.0       1.6       -9.2
+           SL          1  -14.9 -14.9      1211.0       4.6      -15.7
+True       BE_LOCK     4   -2.5  -0.6       276.5      19.1       -5.6
+           FWD_TRAIL   8  -84.1 -10.5       215.0       6.5      -12.3
+           SL         11 -163.6 -14.9        81.0       2.5      -15.3
+
+--- c20_9y: winners, how deep under water first / ever (worst %) ---
+        set  winners  winner_sum  dipped<=-3%  dipped<=-5%  dipped<=-8%  dipped<=-10%  dipped<=-12%  med_hold_s
+   all days       47      1075.2           29           23           15             7             5       883.0
+expiry days       33       671.9           24           19           12             7             5       499.0
+normal days       14       403.2            5            4            3             0             0      1248.0
+
+--- c20_9y: a TIGHTER hard stop at -X % (every trade whose trough reached -X is sold at -X; exact up to fill slippage) ---
+   set  stop  trades_hit  losers_hit  saved_on_losers  winners_killed  cost_on_winners  net_sum_ret  new_win_rate  old_win_rate
+   all    -5          58          35            211.3              23            593.0       -381.8         0.273         0.534
+   all    -8          46          31            127.2              15            412.1       -284.9         0.364         0.534
+   all   -10          31          24             85.0               7            187.2       -102.2         0.455         0.534
+   all   -12          26          21             42.1               5            126.2        -84.1         0.477         0.534
+expiry    -5          40          21            143.9              19            506.7       -362.8         0.250         0.589
+expiry    -8          31          19             91.1              12            341.6       -250.4         0.375         0.589
+expiry   -10          23          16             67.3               7            187.2       -120.0         0.464         0.589
+expiry   -12          20          15             37.6               5            126.2        -88.6         0.500         0.589
+normal    -5          18          14             67.4               4             86.3        -19.0         0.312         0.438
+normal    -8          15          12             36.0               3             70.5        -34.5         0.344         0.438
+normal   -10           8           8             17.7               0              0.0         17.7         0.438         0.438
+normal   -12           6           6              4.5               0              0.0          4.5         0.438         0.438
+
+--- c20_9y: a BREAK-EVEN LOCK armed at +A % (exit at entry once the trade has been +A % up). Losers: exact. Winners: bracket, the worst case sells every winner that was +A up and ever under entry ---
+   set  arm  losers_saved  saved  winners_at_risk  worst_case_cost  winners_dipped_2%  cost_if_those_go  net_best  net_worst
+   all    3            23  173.4               45            974.6                 34             778.1     173.4     -801.2
+   all    5            18  101.5               45            974.6                 34             778.1     101.5     -873.1
+   all    8            16   82.1               45            974.6                 34             778.1      82.1     -892.6
+   all   10            11   49.2               45            974.6                 34             778.1      49.2     -925.4
+expiry    3            15  135.1               33            671.9                 26             570.7     135.1     -536.8
+expiry    5            11   78.2               33            671.9                 26             570.7      78.2     -593.7
+expiry    8            10   62.2               33            671.9                 26             570.7      62.2     -609.8
+expiry   10             8   42.9               33            671.9                 26             570.7      42.9     -629.0
+normal    3             8   38.3               12            302.7                  8             207.4      38.3     -264.5
+normal    5             7   23.3               12            302.7                  8             207.4      23.3     -279.4
+normal    8             6   19.9               12            302.7                  8             207.4      19.9     -282.8
+normal   10             3    6.3               12            302.7                  8             207.4       6.3     -296.4
+
+--- c20_9y: a TAKE-PROFIT at +T % (every trade whose peak reached +T is sold at +T; exact up to slippage) ---
+   set  tp  trades_hit  hit_that_ended_lower  hit_that_ended_higher  net_sum_ret  new_win_rate  old_win_rate
+   all   8          63                    31                     32       -489.1         0.716         0.534
+   all  10          58                    30                     28       -446.0         0.659         0.534
+   all  15          47                    25                     22       -342.2         0.580         0.534
+   all  20          34                    17                     17       -322.7         0.545         0.534
+   all  30          25                    13                     12       -174.0         0.534         0.534
+   all  40          19                     8                     11        -88.3         0.534         0.534
+   all  60          10                     5                      5         -6.6         0.534         0.534
+expiry   8          43                    22                     21       -265.8         0.768         0.589
+expiry  10          41                    22                     19       -219.0         0.732         0.589
+expiry  15          33                    18                     15       -149.0         0.661         0.589
+expiry  20          23                    11                     12       -154.3         0.607         0.589
+expiry  30          18                    10                      8        -34.4         0.589         0.589
+expiry  40          14                     7                      7         23.4         0.589         0.589
+expiry  60           6                     4                      2         42.3         0.589         0.589
+normal   8          20                     9                     11       -223.3         0.625         0.438
+normal  10          17                     8                      9       -227.0         0.531         0.438
+normal  15          14                     7                      7       -193.2         0.438         0.438
+normal  20          11                     6                      5       -168.4         0.438         0.438
+normal  30           7                     3                      4       -139.7         0.438         0.438
+normal  40           5                     1                      4       -111.6         0.438         0.438
+normal  60           4                     1                      3        -48.9         0.438         0.438
+
+--- conductor: by day ---
+            expiry   n  winners  losers  sum_ret  loser_sum
+day                                                        
+2026-10-19    True  18        8      10     60.9     -140.4
+2026-10-21   False   5        1       4     61.4      -19.5
+2026-10-26   False   6        6       0    165.1        0.0
+2026-10-27    True  13       10       3    232.1      -24.6
+2026-10-29   False   4        2       2     35.1      -24.0
+2026-11-03    True  13        7       6    -37.6      -79.3
+2026-11-04   False   5        1       4    -31.9      -32.8
+2026-11-06   False   4        4       0     92.1        0.0
+2026-11-09    True  22       11      11     71.2     -123.3
+2026-11-11   False   4        2       2     14.8      -16.9
+2026-11-12   False   4        1       3     -3.9      -14.6
+2026-11-13   False   4        1       3    -28.0      -33.1
+2026-11-16   False   1        0       1    -14.9      -14.9

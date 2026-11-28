@@ -1,0 +1,51 @@
+{
+  "normal_expansion": null,
+  "expiry_expansion": "regime: expiry session trades c20 pool only",
+  "main_dd": "regime: quant veto (daily max drawdown circuit breaker: capital 70000 <= -20%)",
+  "same_side_pause": "regime: quant veto (whipsaw pause: consecutive losses, 13 min left)",
+  "after_15_minutes": null,
+  "expiry_guard": null,
+  "normal_guard": "R-032: veto 1 (breadth_dir = 0.2 < 0.35 and fmv300 = -20 < -15)",
+  "live_exit_parameters": {
+    "sl": 0.15,
+    "be": 0.09,
+    "gb": 0.2,
+    "keep": 0.55,
+    "trail": 35.0,
+    "hold": 5400,
+    "dt": 0.52
+  },
+  "expansion_ui_plan": "1. INITIAL RISK: Premium hard stop at -10.0% (\u20b990.00).\n2. EARLY CUSHION: At +4.5% gain (\u20b9104.50), floor locks +0.5% (\u20b9100.50).\n3. PROFIT LOCK: At +8.0% gain (\u20b9108.00), floor ratchets to +2.0% (\u20b9102.00).\n4. Target Strategy: TRAIL TO +20% (DEFEND AT +4.5%). Expected peak: ~16.4%. Horizon: 5 to 15 minutes (Standard trend lifecycle).",
+  "replays": {
+    "baseline": {
+      "trades": 190,
+      "wins": 79,
+      "losses": 111,
+      "gross": 141485.5002975464,
+      "posthoc_50bp": 51437.68522167206,
+      "worst": -61301.51824951172,
+      "green": 9,
+      "red": 8,
+      "flat": 1
+    },
+    "selected": {
+      "trades": 143,
+      "wins": 79,
+      "losses": 64,
+      "gross": 358335.2632904053,
+      "posthoc_50bp": 281909.74207363126,
+      "worst": -21349.246826171875,
+      "green": 12,
+      "red": 5,
+      "flat": 1
+    }
+  },
+  "hashes": {
+    "apex/engine/conductor.py": "df4381f5dd36b7000d8e7cd9aa7179ca4b24867730d702b97682a62d502f41a0",
+    "apex/engine/council/adv_expand.py": "3e8b6016e8a1f3e7a3a9201d4f007d0dd5ab9f8eb3afa154de4f85ba65a7be92",
+    "apex/engine/council/__init__.py": "9e6ea075b502b348df72b94e60070b1d3a4536ede640d6f7fb34c697e06eaa1f",
+    "apex/engine/trade_conviction.py": "f2ba49de6a5f7d57120a75a0e78714e42d06cd8c3b95c7cc519c0ec671c93576",
+    "apex/engine/rules.py": "81b4426886a2ba2700da8302dbdd914c0cf5b79a6b2125ce151dee745f267531",
+    "research/council/run_parallel_grid.py": "bb158b0b904da1f121dac8e94dac8c5b592069ef7eac86271fc5abd51e2e226a"
+  }
+}

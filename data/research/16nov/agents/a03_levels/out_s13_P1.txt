@@ -1,0 +1,21 @@
+BASELINE:
+sum +935.5 %  (without best day +403.5)  days up 8/13  worst -36.3  trades 103  winners 54  losers 49  win rate 52%  expiry +560.7 normal +374.8
+  10-19 +22  10-21 +48  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+
+====================================================================================================
+P1 room to day extreme < 0.5 x (all days)
+sum +1082.5 %  (without best day +536.8)  days up 9/13  worst -31.2  trades 91  winners 50  losers 41  win rate 55%  expiry +700.1 normal +382.4
+  10-19 +142  10-21 +48  10-26 +261  10-27 +546  10-29 +25  11-03 -31  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 +4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 74, 'c20_9t': 8, 'c20_9s': 8, 'c20_9v': 1}
+new - old: sum +147.0, mean +11.31 a day, better on 4, worse on 0, same on 9; sign-flip p 0.128
+  10-19 +121  10-21 +0  10-26 +0  10-27 +14  10-29 +0  11-03 +5  11-04 +0  11-06 +0  11-09 +0  11-11 +0  11-12 +8  11-13 +0  11-16 +0
+  account difference without each day in turn: 10-19 +26  10-27 +133  11-03 +142  11-12 +139
+  last five sessions (9-16 Nov): +10.6 -> +18.2
+veto on ['c20_9y']: blocks 11 of 88 trades (7 losers, 4 winners, sum -63.2 %, on 4 days); kept win rate 0.558 (all 0.534), kept mean 9.62 (all 7.7); shuffle p 0.001
+veto on ['c20_9s']: blocks 12 of 90 trades (8 losers, 4 winners, sum -81.8 %, on 4 days); kept win rate 0.564 (all 0.533), kept mean 9.26 (all 7.11); shuffle p 0.002
+veto on ['c20_9v']: blocks 12 of 95 trades (8 losers, 4 winners, sum -81.8 %, on 4 days); kept win rate 0.554 (all 0.526), kept mean 8.52 (all 6.59); shuffle p 0.002
+veto on ['c20_9x']: blocks 12 of 95 trades (8 losers, 4 winners, sum -81.8 %, on 4 days); kept win rate 0.53 (all 0.505), kept mean 8.23 (all 6.33); shuffle p 0.002
+veto on ['c20_9t']: blocks 11 of 108 trades (5 losers, 6 winners, sum -29.6 %, on 5 days); kept win rate 0.649 (all 0.639), kept mean 3.74 (all 3.09); shuffle p 0.077
+veto on ['tp_c20_9y']: blocks 11 of 88 trades (7 losers, 4 winners, sum -63.2 %, on 4 days); kept win rate 0.558 (all 0.534), kept mean 10.37 (all 8.36); shuffle p 0.001
+veto on ['st15_c20_9y']: blocks 11 of 89 trades (7 losers, 4 winners, sum -63.2 %, on 4 days); kept win rate 0.603 (all 0.573), kept mean 10.1 (all 8.14); shuffle p 0.001

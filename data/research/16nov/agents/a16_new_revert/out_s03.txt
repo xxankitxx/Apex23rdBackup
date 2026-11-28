@@ -1,0 +1,64 @@
+day sigma (points): {'10-21': 203, '10-26': 352, '10-29': 212, '11-04': 251, '11-06': 285, '11-11': 284, '11-12': 274, '11-13': 245}
+
+A0_base: n 7, days 4, mean ft +3.76, opt30 +3.01, pts30 +8.8
+   quiet60    ON  n   0   | OFF n    7 days 4 ft  +3.76 day-mean  +4.46 days+ 2/4 pts30   +8.8
+   er15       ON  n    4 days 2 ft  +4.78 day-mean  +4.78 days+ 1/2 pts30  +10.9   | OFF n    3 days 2 ft  +2.39 day-mean  +4.15 days+ 1/2 pts30   +6.1
+   near_open  ON  n    4 days 2 ft  +4.78 day-mean  +4.78 days+ 1/2 pts30  +10.9   | OFF n    3 days 2 ft  +2.39 day-mean  +4.15 days+ 1/2 pts30   +6.1
+   to_open    ON  n    6 days 4 ft  +4.60 day-mean  +2.95 days+ 2/4 pts30   +9.8   | OFF n    1 days 1 ft  -1.32 day-mean  -1.32 days+ 0/1 pts30   +2.8
+   er60w      ON  n    4 days 3 ft  -0.47 day-mean  -0.26 days+ 1/3 pts30   -4.4   | OFF n    3 days 3 ft  +9.39 day-mean  +9.39 days+ 2/3 pts30  +26.5
+
+A5_maxx60: n 8, days 4, mean ft +5.85, opt30 +3.23, pts30 +10.7
+   quiet60    ON  n   0   | OFF n    8 days 4 ft  +5.85 day-mean  +5.85 days+ 2/4 pts30  +10.7
+   er15       ON  n    4 days 2 ft  +4.78 day-mean  +4.78 days+ 1/2 pts30  +10.9   | OFF n    4 days 2 ft  +6.92 day-mean  +6.92 days+ 1/2 pts30  +10.6
+   near_open  ON  n    4 days 2 ft  +4.78 day-mean  +4.78 days+ 1/2 pts30  +10.9   | OFF n    4 days 2 ft  +6.92 day-mean  +6.92 days+ 1/2 pts30  +10.6
+   to_open    ON  n    7 days 4 ft  +6.87 day-mean  +4.33 days+ 2/4 pts30  +11.9   | OFF n    1 days 1 ft  -1.32 day-mean  -1.32 days+ 0/1 pts30   +2.8
+   er60w      ON  n    4 days 3 ft  -0.47 day-mean  -0.26 days+ 1/3 pts30   -4.4   | OFF n    4 days 3 ft +12.17 day-mean +11.24 days+ 2/3 pts30  +25.9
+
+B0_base: n 14, days 8, mean ft -5.16, opt30 -2.71, pts30 -10.0
+   quiet60    ON  n    8 days 5 ft  -3.95 day-mean  -4.76 days+ 2/5 pts30  -19.9   | OFF n    6 days 5 ft  -6.76 day-mean  -6.38 days+ 0/5 pts30   +3.2
+   er15       ON  n    8 days 5 ft  -2.00 day-mean  -1.58 days+ 2/5 pts30  -12.6   | OFF n    6 days 4 ft  -9.37 day-mean  -9.47 days+ 0/4 pts30   -6.5
+   near_open  ON  n    9 days 6 ft  -3.23 day-mean  -3.50 days+ 2/6 pts30  -13.4   | OFF n    5 days 4 ft  -8.62 day-mean  -8.36 days+ 0/4 pts30   -3.9
+   to_open    ON  n    9 days 6 ft  -4.71 day-mean  -5.62 days+ 1/6 pts30   -3.5   | OFF n    5 days 3 ft  -5.96 day-mean  -3.27 days+ 1/3 pts30  -21.7
+   er60w      ON  n    6 days 5 ft  -8.77 day-mean  -7.77 days+ 1/5 pts30  -37.9   | OFF n    8 days 7 ft  -2.45 day-mean  -2.23 days+ 1/7 pts30  +10.9
+
+B3_noER: n 15, days 8, mean ft -5.71, opt30 -3.83, pts30 -14.0
+   quiet60    ON  n    8 days 5 ft  -3.95 day-mean  -4.76 days+ 2/5 pts30  -19.9   | OFF n    7 days 6 ft  -7.71 day-mean  -7.55 days+ 0/6 pts30   -7.1
+   er15       ON  n    8 days 5 ft  -2.00 day-mean  -1.58 days+ 2/5 pts30  -12.6   | OFF n    7 days 4 ft  -9.94 day-mean  -9.57 days+ 0/4 pts30  -15.4
+   near_open  ON  n    9 days 6 ft  -3.23 day-mean  -3.50 days+ 2/6 pts30  -13.4   | OFF n    6 days 4 ft  -9.41 day-mean  -8.46 days+ 0/4 pts30  -14.8
+   to_open    ON  n   10 days 6 ft  -5.58 day-mean  -5.68 days+ 1/6 pts30  -10.1   | OFF n    5 days 3 ft  -5.96 day-mean  -3.27 days+ 1/3 pts30  -21.7
+   er60w      ON  n    7 days 5 ft  -9.43 day-mean  -7.85 days+ 1/5 pts30  -42.4   | OFF n    8 days 7 ft  -2.45 day-mean  -2.23 days+ 1/7 pts30  +10.9
+
+C0_base: n 8, days 3, mean ft -7.81, opt30 -4.87, pts30 -19.1
+   quiet60    ON  n    2 days 2 ft -13.10 day-mean -13.10 days+ 0/2 pts30   -3.4   | OFF n    6 days 3 ft  -6.05 day-mean  -8.11 days+ 0/3 pts30  -24.4
+   er15       ON  n    2 days 2 ft -13.07 day-mean -13.07 days+ 0/2 pts30  -50.9   | OFF n    6 days 3 ft  -6.06 day-mean  -6.81 days+ 1/3 pts30   -8.5
+   near_open  ON  n    1 days 1 ft -13.01 day-mean -13.01 days+ 0/1 pts30  -76.9   | OFF n    7 days 3 ft  -7.07 day-mean  -6.62 days+ 1/3 pts30  -10.9
+   to_open    ON  n    5 days 3 ft -11.06 day-mean -11.41 days+ 0/3 pts30  -30.4   | OFF n    3 days 3 ft  -2.39 day-mean  -2.39 days+ 1/3 pts30   -0.4
+   er60w      ON  n    5 days 3 ft -11.31 day-mean -11.59 days+ 0/3 pts30  -26.7   | OFF n    3 days 2 ft  -1.98 day-mean  -4.79 days+ 1/2 pts30   -6.5
+
+C2_wide: n 16, days 4, mean ft -5.64, opt30 -4.72, pts30 -15.8
+   quiet60    ON  n    4 days 2 ft  -4.75 day-mean  -4.75 days+ 1/2 pts30   +0.7   | OFF n   12 days 4 ft  -5.94 day-mean  -7.02 days+ 0/4 pts30  -21.3
+   er15       ON  n    4 days 3 ft  -4.74 day-mean  -7.56 days+ 1/3 pts30  -23.0   | OFF n   12 days 4 ft  -5.95 day-mean  -6.18 days+ 1/4 pts30  -13.3
+   near_open  ON  n    3 days 3 ft  -1.82 day-mean  -1.82 days+ 1/3 pts30  -35.2   | OFF n   13 days 3 ft  -6.53 day-mean  -4.55 days+ 1/3 pts30  -11.3
+   to_open    ON  n    7 days 4 ft -11.68 day-mean -12.26 days+ 0/4 pts30  -52.5   | OFF n    9 days 3 ft  -0.95 day-mean  +4.62 days+ 1/3 pts30  +12.8
+   er60w      ON  n    9 days 4 ft  -8.38 day-mean -10.45 days+ 0/4 pts30  -30.3   | OFF n    7 days 3 ft  -2.12 day-mean  -2.67 days+ 2/3 pts30   +2.9
+
+D0_base: n 34, days 7, mean ft -1.89, opt30 -1.77, pts30 -4.6
+   quiet60    ON  n   12 days 6 ft  +0.84 day-mean  +0.33 days+ 3/6 pts30  +11.0   | OFF n   22 days 5 ft  -3.39 day-mean  -1.95 days+ 2/5 pts30  -13.1
+   er15       ON  n   18 days 5 ft  -1.39 day-mean  -0.17 days+ 1/5 pts30   -1.4   | OFF n   16 days 4 ft  -2.47 day-mean  -1.05 days+ 1/4 pts30   -8.2
+   near_open  ON  n   14 days 5 ft  -1.15 day-mean  +1.59 days+ 1/5 pts30   +1.9   | OFF n   20 days 5 ft  -2.42 day-mean  -1.32 days+ 2/5 pts30   -9.2
+   to_open    ON  n   24 days 7 ft  -4.20 day-mean  -3.43 days+ 2/7 pts30  -10.0   | OFF n   10 days 6 ft  +3.63 day-mean  +3.42 days+ 4/6 pts30   +8.3
+   er60w      ON  n   16 days 5 ft  -4.92 day-mean  -4.48 days+ 0/5 pts30  -19.2   | OFF n   18 days 7 ft  +0.79 day-mean  +1.22 days+ 4/7 pts30   +8.4
+
+D3_vw5: n 26, days 8, mean ft -0.41, opt30 -1.34, pts30 -2.8
+   quiet60    ON  n    7 days 7 ft  -0.06 day-mean  -0.06 days+ 3/7 pts30   -3.0   | OFF n   19 days 5 ft  -0.53 day-mean  +3.55 days+ 3/5 pts30   -2.7
+   er15       ON  n   13 days 6 ft  -1.14 day-mean  -2.20 days+ 3/6 pts30   -8.9   | OFF n   13 days 4 ft  +0.33 day-mean  +5.65 days+ 2/4 pts30   +3.3
+   near_open  ON  n   10 days 5 ft  +0.77 day-mean  +0.52 days+ 3/5 pts30   -2.6   | OFF n   16 days 5 ft  -1.14 day-mean  -0.06 days+ 2/5 pts30   -2.9
+   to_open    ON  n   19 days 7 ft  -1.04 day-mean  +1.65 days+ 3/7 pts30   -2.0   | OFF n    7 days 5 ft  +1.33 day-mean  -1.57 days+ 2/5 pts30   -5.0
+   er60w      ON  n   11 days 6 ft  -4.30 day-mean  +0.99 days+ 3/6 pts30  -10.5   | OFF n   15 days 7 ft  +2.45 day-mean  +2.17 days+ 5/7 pts30   +2.8
+
+GRID_fade20: n 1316, days 8, mean ft -1.62, opt30 -1.32, pts30 -3.9
+   quiet60    ON  n  483 days 8 ft  -1.42 day-mean  -2.58 days+ 3/8 pts30   +0.6   | OFF n  833 days 8 ft  -1.74 day-mean  -1.54 days+ 3/8 pts30   -6.4
+   er15       ON  n  616 days 7 ft  -0.22 day-mean  +0.71 days+ 5/7 pts30   +1.3   | OFF n  700 days 7 ft  -2.85 day-mean  -1.92 days+ 2/7 pts30   -8.4
+   near_open  ON  n  550 days 8 ft  +0.57 day-mean  -0.23 days+ 5/8 pts30   +4.7   | OFF n  766 days 7 ft  -3.19 day-mean  +1.91 days+ 2/7 pts30  -10.0
+   to_open    ON  n  895 days 8 ft  -2.95 day-mean  -1.35 days+ 4/8 pts30   -7.3   | OFF n  421 days 8 ft  +1.20 day-mean  +1.59 days+ 5/8 pts30   +3.4
+   er60w      ON  n  621 days 8 ft  -2.43 day-mean  -2.38 days+ 3/8 pts30   -6.0   | OFF n  695 days 8 ft  -0.90 day-mean  -0.33 days+ 4/8 pts30   -1.9

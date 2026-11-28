@@ -1,0 +1,15 @@
+0/113 2026-05-07 2s
+20/113 2026-06-05 18s
+40/113 2026-07-06 35s
+60/113 2026-08-03 52s
+80/113 2026-08-31 67s
+100/113 2026-09-29 85s
+weights: {'hist1s': 112}
+                      idea split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day    t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+         FOUNDRERUN_vband2 found normal        90     173     1.92     39.3       2.26    409.2      4.55 1.79       37      -40.1         -361.8            86.5        448.3            292            36.3           31.3
+         FOUNDRERUN_vband2 found expiry        22      51     2.32     39.2       1.94    117.1      5.32 0.63        8      -29.0         -251.1          -357.1       -106.0            205            24.9           23.8
+    FOUNDRERUN_vband2_wide found normal        90     158     1.76     44.3       3.37    557.0      6.19 2.27       40      -40.1         -361.8           390.6        752.4            267            40.8           31.3
+    FOUNDRERUN_vband2_wide found expiry        22      51     2.32     39.2       1.94    117.1      5.32 0.63        8      -29.0         -251.1          -357.1       -106.0            205            24.9           23.8
+FOUNDRERUN_vband2_wide_g15 found normal        90     173     1.92     43.9       2.81    526.1      5.85 2.03       40      -42.3         -361.8           408.9        770.7            275            41.5           31.3
+FOUNDRERUN_vband2_wide_g15 found expiry        22      65     2.95     35.4       1.09     97.7      4.44 0.51       10      -48.0         -251.1          -417.8       -166.7            219            24.7           23.8
+done 103s

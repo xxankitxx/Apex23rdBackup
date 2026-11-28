@@ -1,0 +1,1442 @@
+{
+  "conductor": [
+    {
+      "day": "2026-10-17",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-18",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-19",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-21",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-22",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-23",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-26",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-27",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-28",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-29",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-30",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-02",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-03",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-04",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-05",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-06",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-09",
+      "trades": 12,
+      "wins": 6,
+      "losses": 6,
+      "pts": 70.25,
+      "pnl": 59663.5,
+      "cap": 159663.5,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-11",
+      "trades": 4,
+      "wins": 2,
+      "losses": 2,
+      "pts": 40.05,
+      "pnl": 7439.25,
+      "cap": 107439.25,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-12",
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "pts": 11.5,
+      "pnl": 3675.75,
+      "cap": 103675.75,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-13",
+      "trades": 3,
+      "wins": 0,
+      "losses": 3,
+      "pts": -56.35,
+      "pnl": -27101.75,
+      "cap": 72898.25,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-16",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pts": -16.65,
+      "pnl": -14069.25,
+      "cap": 85930.75,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-17",
+      "trades": 9,
+      "wins": 4,
+      "losses": 5,
+      "pts": 85.35,
+      "pnl": 223811.25,
+      "cap": 323811.25,
+      "vetoed": 1,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-18",
+      "trades": 6,
+      "wins": 1,
+      "losses": 5,
+      "pts": -52.8,
+      "pnl": -22243.0,
+      "cap": 77757.0,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-19",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pts": 29.3,
+      "pnl": 15236.0,
+      "cap": 115236.0,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-20",
+      "trades": 3,
+      "wins": 0,
+      "losses": 3,
+      "pts": -39.65,
+      "pnl": -23357.75,
+      "cap": 76642.25,
+      "vetoed": 1,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-23",
+      "trades": 18,
+      "wins": 6,
+      "losses": 12,
+      "pts": -23.7,
+      "pnl": -32100.25,
+      "cap": 67899.75,
+      "vetoed": 12,
+      "status": "RED"
+    }
+  ],
+  "c20_9y": [
+    {
+      "day": "2026-10-17",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-18",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-19",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-21",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-22",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-23",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-26",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-27",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-28",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-29",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-30",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-02",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-03",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-04",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-05",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pts": -10.55,
+      "pnl": -5486.0,
+      "cap": 94514.0,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-06",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pts": 165.8,
+      "pnl": 93821.0,
+      "cap": 193821.0,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-09",
+      "trades": 12,
+      "wins": 5,
+      "losses": 7,
+      "pts": 46.4,
+      "pnl": 30543.5,
+      "cap": 130543.5,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-11",
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "pts": -10.95,
+      "pnl": -5174.0,
+      "cap": 94826.0,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-12",
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "pts": 10.75,
+      "pnl": 3383.25,
+      "cap": 103383.25,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-13",
+      "trades": 3,
+      "wins": 0,
+      "losses": 3,
+      "pts": -56.35,
+      "pnl": -27101.75,
+      "cap": 72898.25,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-16",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pts": -16.65,
+      "pnl": -14069.25,
+      "cap": 85930.75,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-17",
+      "trades": 8,
+      "wins": 4,
+      "losses": 4,
+      "pts": 99.5,
+      "pnl": 282639.5,
+      "cap": 382639.5,
+      "vetoed": 1,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-18",
+      "trades": 6,
+      "wins": 1,
+      "losses": 5,
+      "pts": -52.8,
+      "pnl": -22243.0,
+      "cap": 77757.0,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-19",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pts": 29.3,
+      "pnl": 15236.0,
+      "cap": 115236.0,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-20",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pts": -18.5,
+      "pnl": -11505.0,
+      "cap": 88495.0,
+      "vetoed": 1,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-23",
+      "trades": 15,
+      "wins": 5,
+      "losses": 10,
+      "pts": -45.45,
+      "pnl": -52698.75,
+      "cap": 47301.25,
+      "vetoed": 6,
+      "status": "RED"
+    }
+  ],
+  "adv_expand": [
+    {
+      "day": "2026-10-17",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-18",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-19",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-21",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-22",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-23",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-26",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-27",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-28",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-29",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-30",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-02",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-03",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-04",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-05",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-06",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-09",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-11",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-12",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-13",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-16",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-17",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-18",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-19",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-20",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-23",
+      "trades": 19,
+      "wins": 7,
+      "losses": 12,
+      "pts": 93.75,
+      "pnl": 35353.5,
+      "cap": 135353.5,
+      "vetoed": 8,
+      "status": "GREEN"
+    }
+  ],
+  "c20_8x": [
+    {
+      "day": "2026-10-17",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-18",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-19",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-21",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-22",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-23",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-26",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-27",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-28",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-29",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-30",
+      "trades": 3,
+      "wins": 2,
+      "losses": 1,
+      "pts": -5.0,
+      "pnl": -3409.25,
+      "cap": 96590.75,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-02",
+      "trades": 3,
+      "wins": 2,
+      "losses": 1,
+      "pts": 31.1,
+      "pnl": 26903.5,
+      "cap": 126903.5,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-03",
+      "trades": 14,
+      "wins": 5,
+      "losses": 9,
+      "pts": -54.2,
+      "pnl": -60339.5,
+      "cap": 39660.5,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-04",
+      "trades": 7,
+      "wins": 1,
+      "losses": 6,
+      "pts": -109.85,
+      "pnl": -40040.0,
+      "cap": 59960.0,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-05",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pts": -10.55,
+      "pnl": -5486.0,
+      "cap": 94514.0,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-06",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pts": 149.65,
+      "pnl": 92030.25,
+      "cap": 192030.25,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-09",
+      "trades": 19,
+      "wins": 9,
+      "losses": 10,
+      "pts": 139.2,
+      "pnl": 115843.0,
+      "cap": 215843.0,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-11",
+      "trades": 3,
+      "wins": 2,
+      "losses": 1,
+      "pts": 62.05,
+      "pnl": 17819.75,
+      "cap": 117819.75,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-12",
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "pts": 9.55,
+      "pnl": 2915.25,
+      "cap": 102915.25,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-13",
+      "trades": 3,
+      "wins": 0,
+      "losses": 3,
+      "pts": -56.35,
+      "pnl": -27101.75,
+      "cap": 72898.25,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-16",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "pts": -17.4,
+      "pnl": -14654.25,
+      "cap": 85345.75,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-17",
+      "trades": 8,
+      "wins": 4,
+      "losses": 4,
+      "pts": 120.1,
+      "pnl": 275041.0,
+      "cap": 375041.0,
+      "vetoed": 1,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-18",
+      "trades": 6,
+      "wins": 1,
+      "losses": 5,
+      "pts": -48.05,
+      "pnl": -21375.25,
+      "cap": 78624.75,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-19",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pts": 25.95,
+      "pnl": 13494.0,
+      "cap": 113494.0,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-20",
+      "trades": 3,
+      "wins": 0,
+      "losses": 3,
+      "pts": -39.65,
+      "pnl": -23357.75,
+      "cap": 76642.25,
+      "vetoed": 1,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-23",
+      "trades": 16,
+      "wins": 6,
+      "losses": 10,
+      "pts": -31.1,
+      "pnl": -32753.5,
+      "cap": 67246.5,
+      "vetoed": 7,
+      "status": "RED"
+    }
+  ],
+  "c20_9x": [
+    {
+      "day": "2026-10-17",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-18",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-19",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-21",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-22",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-23",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-26",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-27",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-28",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-29",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-30",
+      "trades": 3,
+      "wins": 2,
+      "losses": 1,
+      "pts": -5.2,
+      "pnl": -3539.25,
+      "cap": 96460.75,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-02",
+      "trades": 4,
+      "wins": 3,
+      "losses": 1,
+      "pts": 42.45,
+      "pnl": 43182.75,
+      "cap": 143182.75,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-03",
+      "trades": 12,
+      "wins": 5,
+      "losses": 7,
+      "pts": -28.95,
+      "pnl": -44687.5,
+      "cap": 55312.5,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-04",
+      "trades": 5,
+      "wins": 1,
+      "losses": 4,
+      "pts": -64.7,
+      "pnl": -25411.75,
+      "cap": 74588.25,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-05",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pts": -10.55,
+      "pnl": -5486.0,
+      "cap": 94514.0,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-06",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "pts": 165.8,
+      "pnl": 93821.0,
+      "cap": 193821.0,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-09",
+      "trades": 12,
+      "wins": 5,
+      "losses": 7,
+      "pts": 46.4,
+      "pnl": 30543.5,
+      "cap": 130543.5,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-11",
+      "trades": 3,
+      "wins": 2,
+      "losses": 1,
+      "pts": 64.9,
+      "pnl": 18746.0,
+      "cap": 118746.0,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-12",
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "pts": 11.5,
+      "pnl": 3675.75,
+      "cap": 103675.75,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-13",
+      "trades": 3,
+      "wins": 0,
+      "losses": 3,
+      "pts": -56.35,
+      "pnl": -27101.75,
+      "cap": 72898.25,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-16",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "pts": -16.65,
+      "pnl": -14069.25,
+      "cap": 85930.75,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-17",
+      "trades": 8,
+      "wins": 4,
+      "losses": 4,
+      "pts": 99.5,
+      "pnl": 282639.5,
+      "cap": 382639.5,
+      "vetoed": 1,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-18",
+      "trades": 6,
+      "wins": 1,
+      "losses": 5,
+      "pts": -52.8,
+      "pnl": -22243.0,
+      "cap": 77757.0,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-19",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pts": 29.3,
+      "pnl": 15236.0,
+      "cap": 115236.0,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-20",
+      "trades": 3,
+      "wins": 0,
+      "losses": 3,
+      "pts": -39.65,
+      "pnl": -23357.75,
+      "cap": 76642.25,
+      "vetoed": 1,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-23",
+      "trades": 16,
+      "wins": 6,
+      "losses": 10,
+      "pts": -32.85,
+      "pnl": -39253.5,
+      "cap": 60746.5,
+      "vetoed": 7,
+      "status": "RED"
+    }
+  ],
+  "conductor_alt": [
+    {
+      "day": "2026-10-17",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-18",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-19",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-21",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-22",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-23",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-26",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-27",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-28",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-29",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-10-30",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-02",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-03",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-04",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-05",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-06",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-09",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-11",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-12",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-13",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-16",
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "pnl": 0.0,
+      "status": "NO_BOOK"
+    },
+    {
+      "day": "2026-11-17",
+      "trades": 9,
+      "wins": 4,
+      "losses": 5,
+      "pts": 85.35,
+      "pnl": 223811.25,
+      "cap": 323811.25,
+      "vetoed": 1,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-18",
+      "trades": 6,
+      "wins": 1,
+      "losses": 5,
+      "pts": -41.55,
+      "pnl": -19529.25,
+      "cap": 80470.75,
+      "vetoed": 0,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-19",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "pts": 29.3,
+      "pnl": 15236.0,
+      "cap": 115236.0,
+      "vetoed": 0,
+      "status": "GREEN"
+    },
+    {
+      "day": "2026-11-20",
+      "trades": 3,
+      "wins": 0,
+      "losses": 3,
+      "pts": -39.65,
+      "pnl": -23357.75,
+      "cap": 76642.25,
+      "vetoed": 1,
+      "status": "RED"
+    },
+    {
+      "day": "2026-11-23",
+      "trades": 32,
+      "wins": 11,
+      "losses": 21,
+      "pts": 25.95,
+      "pnl": -15782.0,
+      "cap": 84218.0,
+      "vetoed": 13,
+      "status": "RED"
+    }
+  ]
+}

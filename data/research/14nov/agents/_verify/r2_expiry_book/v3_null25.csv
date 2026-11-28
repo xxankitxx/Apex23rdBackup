@@ -1,0 +1,5 @@
+split,null,seeds,idea_per_trade,null_pt_mean,null_pt_sd,pt_z,pt_seeds_beaten,idea_day_sum,null_ds_mean,null_ds_sd,ds_z,ds_seeds_beaten
+found,overall,25,5.34,-0.67,1.36,4.41,25,324.2,-74.0,93.0,4.28,25
+found,pertag,25,5.34,-0.37,1.92,2.98,24,324.2,-44.1,133.0,2.77,25
+judged,overall,25,2.09,-1.87,2.26,1.75,24,79.8,-135.2,145.1,1.48,23
+judged,pertag,25,2.09,-0.76,2.17,1.32,25,79.8,-69.4,143.5,1.04,24

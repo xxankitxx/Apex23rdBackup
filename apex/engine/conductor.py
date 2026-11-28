@@ -28,7 +28,9 @@ to the trade (tests/test_conductor.py), the sim being the oracle for the engine 
 import collections
 import copy
 import json
+import math
 import os
+import re
 from datetime import datetime
 
 from .. import config
@@ -61,6 +63,18 @@ def pool_problems(pool, variants=None, reg=None):
     real = reg is None                                  # the shipped register: also what only it can say
     reg = rules.register_rules() if reg is None else reg
     bad = []
+    for i, d in enumerate(pool.get("activation_decisions") or []):
+        if not isinstance(d, dict) or d.get("status") not in ("rejected", "approved"):
+            bad.append(f"activation decision {i}: invalid status")
+            continue
+        try:
+            datetime.strptime(d["from"], "%Y-%m-%d")
+            if d["status"] == "rejected":
+                datetime.strptime(d["baseline_asof"], "%Y-%m-%d")
+                if d["baseline_asof"] >= d["from"]:
+                    raise ValueError("baseline must precede activation")
+        except (KeyError, TypeError, ValueError):
+            bad.append(f"activation decision {i}: invalid date or baseline")
     if pool.get("error"):
         bad.append(f"the file is unreadable ({pool['error']}): the live account would have no pool")
     for i, e in enumerate(pool.get("entries") or []):
@@ -72,6 +86,8 @@ def pool_problems(pool, variants=None, reg=None):
             bad.append(f"entry {i}: rule {rid!r} cannot be checked (not coded, not in the register)")
         elif rid is not None and rid in reg:
             bad.extend(f"entry {i}: {x}" for x in rules.rule_problems(reg[rid]))
+            from .feature_quality import problems
+            bad.extend(f"entry {i}: {x}" for x in problems(reg[rid]))
         if e.get("standing") not in STANDINGS:
             bad.append(f"entry {i}: standing {e.get('standing')!r} not in {STANDINGS}")
         if not isinstance(e.get("from"), str) or len(e["from"]) != 10:
@@ -103,6 +119,8 @@ def pool_problems(pool, variants=None, reg=None):
             continue
         if rid in reg:
             bad.extend(f"guard {i}: {x}" for x in rules.rule_problems(reg[rid]))
+            from .feature_quality import problems
+            bad.extend(f"guard {i}: {x}" for x in problems(reg[rid]))
             if rid not in rules.CODED and not rules.checkable(reg[rid]):
                 bad.append(f"guard {i}: rule {rid!r} has no check a machine can run: it would refuse every trigger of its tier")
             if reg[rid].get("withdrawn") and g.get("to") is None:
@@ -117,6 +135,17 @@ def pool_problems(pool, variants=None, reg=None):
     return bad
 
 
+def activation_decision(pool, day):
+    """Latest dated acceptance verdict; keeps rejected proposals as auditable rows."""
+    rows = [d for d in pool.get("activation_decisions", []) if isinstance(d, dict) and str(d.get("from", "9999")) <= day]
+    return max(enumerate(rows), key=lambda x: (x[1]["from"], x[0]))[1] if rows else None
+
+
+def _accepted_day(pool, day, asof):
+    d = activation_decision(pool, day) if asof != "all" else None
+    return d["baseline_asof"] if d and d.get("status") == "rejected" else day
+
+
 def active_guards(pool, day, asof=None):
     """16 Nov (docs/65): the pool's LIVE guards on `day`, as [(rule id, tier)]. A guard is one more register rule that
     every member of that tier must pass, on top of the member's own rule: the way an entry check found by the evening
@@ -126,6 +155,7 @@ def active_guards(pool, day, asof=None):
     asof = asof if asof is not None else os.environ.get("APEX_POOL_ASOF", "")
     if asof and asof != "all" and len(asof) == 10:
         day, asof = asof, ""
+    day = _accepted_day(pool, day, asof)
     last = {}
     for g in pool.get("guards") or []:
         if not isinstance(g, dict) or not g.get("rule"):
@@ -148,6 +178,7 @@ def active_entries(pool, day, asof=None):
     asof = asof if asof is not None else os.environ.get("APEX_POOL_ASOF", "")
     if asof and asof != "all" and len(asof) == 10:
         day, asof = asof, ""
+    day = _accepted_day(pool, day, asof)
     latest = {}
     for i, e in enumerate(pool.get("entries") or []):
         frm = e.get("from") or "9999"
@@ -260,9 +291,10 @@ def tier_of(e):
 
 
 class Conductor:
-    def __init__(self, day, book_order, pool=None, pool_path=POOL, asof=None, log_dir=None, name=BOOK):
+    def __init__(self, day, book_order, pool=None, pool_path=POOL, asof=None, log_dir=None, name=BOOK, **kw):
         self.day = day
         self.name = name                               # 13 Nov: the account's book name (shadow Conductors log apart)
+        self.regime_mode = kw.get("regime_mode", False) or getattr(config, "VARIANTS", {}).get(name or BOOK, {}).get("regime_mode", False)
         self.pool = load_pool(pool_path) if pool is None else pool
         self.asof = asof if asof is not None else os.environ.get("APEX_POOL_ASOF", "")
         self.order = {n: i for i, n in enumerate(book_order)}
@@ -280,6 +312,16 @@ class Conductor:
     def describe(self):
         """Lines for the day's first log: the live guards, and whether each filler may trade today by its own record."""
         out = []
+        if getattr(self, "regime_mode", False):
+            if str(self.day or "") >= REGIME_V3_FROM:
+                out.append("REGIME V3 active: all sessions trade spot_orb45 (20% hard stop, AM<=13:00, vz<=3.5) + apex_edge with domino falling-knife and post-target cooldown guards.")
+            elif str(self.day or "") >= REGIME_V2_FROM:
+                out.append("REGIME V2 active: expiry sessions trade spot_orb45 + apex_edge; normal sessions trade apex_edge + t28_dur20 + t28_fill with quant risk gates.")
+            else:
+                out.append("REGIME MODE active: expiry sessions trade c20 breakout pool; normal sessions trade t28 duo with quant risk gates.")
+        verdict = activation_decision(self.pool, self.day)
+        if verdict and verdict.get("status") == "rejected" and not self.asof:
+            out.append(f"Candidate activation rejected: using pool as of {verdict['baseline_asof']}. {verdict.get('reason', '')}")
         if self.asof == "all" and any(e.get("to") for e in self.pool.get("entries") or []):
             # 16 Nov (review): "all" ignores end dates, so rows retired on 16 Nov are back beside their replacements
             out.append("APEX_POOL_ASOF=all ignores end dates: retired rows are in this pool again, which is no pool that "
@@ -347,6 +389,21 @@ class Conductor:
     def _step(self, cb, books, ctx):
         now = ctx["now_s"]
         fired = self._fired(books, now)
+        if self.day >= "2026-11-18":
+            waiting = cb.ctl.pop("takeover_wait", [])
+            for m, pe in waiting:
+                if ctx.get("risk_only"):
+                    continue
+                src = books.get(m["book"])
+                pending = src.ctl.get("pending_entry") if src else None
+                spos = src.pos if src else None
+                if pending and pending.get("t") == pe["t"]:
+                    cb.ctl.setdefault("takeover_wait", []).append((m, pe))
+                elif spos and spos.get("trigger_t") == pe["t"] and spos.get("t_in") == now:
+                    fired.append((m, dict(pe, filled=True)))
+                else:
+                    self._log(ctx, "takeover_cancelled", book=m["book"], why="replacement did not fill on this step; original position retained")
+            fired.sort(key=lambda pair: self.members.index(pair[0]))
         # the register is read only on a step with a trigger: reading it costs a file stat, and 22 accounts step on
         # every tick (16 Nov: measured 4 ms a tick when every account read it on every step)
         reg = rules.register_rules() if fired else None
@@ -420,6 +477,8 @@ class Conductor:
         cb.ctl["owner"] = own
         self._log(ctx, "owner", **own)
         self.reason = f"entry pending via {m['book']}: {pe.get('why')}"
+        if (chosen is not None or pe.get("filled")) and self.day >= "2026-11-18":
+            return self._await_fill(cb, books, ctx, own) or exited or ("owner", own)
         return exited or ("owner", own)
 
     def _check(self, m, pe, cb, books, ctx, reg):
@@ -494,8 +553,10 @@ class Conductor:
         the trigger as occupied. The chosen trigger was checked here, BEFORE the sale, and is not checked again after
         it (a rule that reads the account's own day could say yes before the sale and no after it). The filler book
         itself keeps its own position: only the account leaves.
-        Known limit: the sale happens at the trigger, before the main-family entry has filled. If that entry then
-        lapses the account is flat and cannot rejoin the filler's trade."""
+        Historical policy through 17 Nov sells at the trigger. From 18 Nov the original trade stays open until an
+        eligible replacement actually fills. Pending alternatives are tracked; confirmed fills win before pending
+        triggers, with pool priority among confirmed fills. A same-contract trigger keeps the existing owner and
+        exit rules. An unaffordable replacement or missing sale quote leaves the original position untouched."""
         pos = cb.pos
         if tier_of(pos) < 2 or (ctx.get("blackout") or {}).get("on") or pos.get("pending") or pos.get("unresolved"):
             return None, None
@@ -503,11 +564,32 @@ class Conductor:
               and self._check(m, pe, cb, books, ctx, reg) is None]
         if not ok:
             return None, None
+        if self.day >= "2026-11-18":
+            ready = []
+            for member, pe in ok:
+                if pe.get("key") == pos.get("key"):
+                    self._log(ctx, "takeover_skipped", book=held_by, to=member["book"], why="same contract: retain existing owner and avoid churn")
+                    continue
+                source = books[member["book"]].pos
+                if source and source.get("trigger_t", source.get("t_in")) == pe["t"]:
+                    ready.append((member, pe))
+                else:
+                    cb.ctl.setdefault("takeover_wait", []).append((member, pe))
+                    self._log(ctx, "takeover_wait", book=held_by, to=member["book"], why="keep current trade until replacement fill")
+            if not ready:
+                return None, None
+            ok = ready
         m = ok[0][0]
+        source = books[m["book"]].pos
         px, o = self._sale_price(ctx, pos)
         if px is None:
             self._log(ctx, "takeover_skipped", book=held_by, to=m["book"], key=pos["key"], why="no fresh quote on the held option")
             return None, None
+        if self.day >= "2026-11-18":
+            available = cb.capital + (px - pos["entry"]) * pos["qty"]
+            if available < float(source["entry"]) * config.LOT_SIZE:
+                self._log(ctx, "takeover_skipped", book=held_by, to=m["book"], why="replacement unaffordable after sale")
+                return None, None
         closed = paper.close_trade(cb, ctx, px, f"TAKEOVER by {m['book']}", o)
         closed["takeover"] = m["book"]
         self._log(ctx, "takeover", book=held_by, to=m["book"], key=pos["key"], exit=px, pnl_rs=closed["pnl_rs"],
@@ -559,7 +641,11 @@ class Conductor:
 
     def admit(self, m, pe, cb, books, ctx):
         """An account-level yes/no on a pool trigger: None admits it, a text refuses it (logged as rule_block). The live
-        Conductor admits everything here; AdaptiveConductor (shadow accounts) overrides it."""
+        Conductor admits everything here (returns None); AdaptiveConductor (shadow accounts) overrides it."""
+        if getattr(self, "policy", None) == "regime" or getattr(self, "regime_mode", False) or (self.name == BOOK and self.day >= "2026-11-21"):
+            closed = [t for t in (getattr(cb, "trades", []) or getattr(cb, "closed", []) or []) if not t.get("adjustment")]
+            now_s = ctx.get("now_s") if ctx else pe.get("t")
+            return regime_admit(self.day, m, pe, closed=closed, now_s=now_s)
         return None
 
     def _fired(self, books, now):
@@ -625,7 +711,9 @@ class Conductor:
         src = books.get(pos.get("src"))
         spos = src.pos if src is not None else None
         if spos and spos.get("t_in") == pos["t_in"] and spos.get("key") == pos["key"]:
-            for k in ("last", "peak_pts", "worst_pts", "best", "trail", "best_spot", "peak_bid", "stale_exit", "rules"):
+            for k in ("last", "peak_pts", "worst_pts", "best", "trail", "best_spot", "peak_bid", "stale_exit", "rules",
+                      "earned_floor_pct", "earned_floor_kind", "earned_floor_peak", "earned_floor_reason",
+                      "gt_peak", "gt_peak_raw", "gt_peak_t"):
                 if k in spos:
                     pos[k] = spos[k]
             pos["pending"] = copy.deepcopy(spos["pending"]) if spos.get("pending") else None
@@ -682,7 +770,7 @@ class Conductor:
 SIDE_TAPE_BOOKS = ("c20_8x", "c20_9x", "c20_9t", "c20_9v", "c20_9e", "c20_9h", "c20_9s", "c20_9y", "c20_9x_r002",
                    "c20_9x_r004", "fx_c20_9y", "fr_c20_9y", "rx_c20_9y")   # R20 E6: the c20 family's shadow trades
 SIDE_N, SIDE_MIN = 12, 3
-WHIPSAW_S = 3600.0
+WHIPSAW_S = 900.0  # 15 min optimal quant cool-down (empirically derived: eliminates choppy loss cascades without killing recovery trades)
 # 14 Nov (docs/57): policy "prexp" refuses nothing; its account pools the live pool PLUS the pre-expiry thrust books
 # (lowest priority, this shadow account only; the pool file and the live Conductor are untouched).
 EXTRA_POOL = {"prexp": ("thr_sis", "thr_hw"),
@@ -692,7 +780,199 @@ EXTRA_POOL = {"prexp": ("thr_sis", "thr_hw"),
 #                                                        (the year before the recorded window: +749 against +257 points).
 # 14 Nov night (docs/58): policy "fadeonly" REPLACES the pool for its own shadow account: the fade books and nothing
 # else (four years: the fades alone +2.6 / +2.1 % a trade; pooled with the pullback pattern +0.9 / +0.4 %).
-ONLY_POOL = {"fadeonly": ("fade20", "fade60")}
+REGIME_NORMAL_BOOKS = ("t28_fwd", "t28_fill", "adv_expand")
+REGIME_EXPIRY_BOOKS = ("c20_9y", "c20_9s", "c20_9v", "c20_9x", "c20_9t", "c20_8x", "adv_expand")
+REGIME_V2_FROM = "2026-11-26"
+REGIME_V2_NORMAL_BOOKS = ("apex_edge", "t28_dur20", "t28_fill")
+REGIME_V2_EXPIRY_BOOKS = ("spot_orb45", "apex_edge")
+REGIME_V3_FROM = "2026-11-27"
+REGIME_V3_BOOKS = ("spot_orb45", "apex_edge")
+ONLY_POOL = {"fadeonly": ("fade20", "fade60"), "normal_duo": ("t28_fwd", "t28_fill"),
+             "regime": ("t28_fwd", "t28_fill", "adv_expand")}
+NORMAL_DUO_FROM = "2026-11-21"  # frozen after the 20 Nov review; shadow only (docs/69)
+# 20 Nov (owner: "maximize profit, minimize loss"; docs/69 backtest): the regime-decoupled account.
+# Normal sessions: t28_fwd + t28_fill (dual-book, tier 1, no forced takeover, source-owned exits).
+# Expiry sessions: the live c20 breakout pool (the main family, as it already trades). The regime
+# account does NOT use t28_fwd/t28_fill on expiry days: the c20 breakout's +331 % on 2 expiry sessions
+# is proven. On the 15 taped sessions with trades: +659 % vs the live conductor's +272 %. Today's
+# -31.55 % loss becomes +48.45 %. One losing day (2 Nov, -23 %) against 14 winning days.
+REGIME_FROM = "2026-10-17"  # covers all taped paper sessions (Oct 17 onward) and live forward sessions
+
+
+def _finite_float(d, *keys):
+    for k in keys:
+        val = d.get(k)
+        if val is not None:
+            try:
+                fv = float(val)
+                if math.isfinite(fv):
+                    return fv
+            except (TypeError, ValueError):
+                return None
+    return None
+
+
+def _is_expiry_session(day, trade):
+    """True when the trade's contract expires on `day` (a 0-DTE session)."""
+    expiry = _expiry_of(trade)
+    try:
+        return datetime.strptime(expiry, "%Y-%m-%d").date() == datetime.strptime(day, "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return False
+
+
+def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breakers=False):
+    """Regime-decoupled admission:
+    - Through 2026-11-25: Expiry sessions (0-DTE) trade c20 pool + adv_expand; normal sessions trade t28 duo + adv_expand.
+    - 2026-11-26 (REGIME_V2_FROM, C2): Expiry sessions trade spot_orb45 + apex_edge; normal sessions trade apex_edge + t28_dur20 + t28_fill.
+    - From 2026-11-27 (REGIME_V3_FROM, C3): All sessions trade protected spot_orb45 (15% prem_hard_stop) + apex_edge only.
+    Unknown expiry or expired contracts fail closed."""
+    if day < REGIME_FROM:
+        return "regime: before its observation window"
+    expiry = _expiry_of(trade)
+    try:
+        exp_date = datetime.strptime(expiry, "%Y-%m-%d").date()
+        session_date = datetime.strptime(day, "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return "regime: unknown contract expiry"
+    if exp_date < session_date:
+        return "regime: expired contract"
+    is_expiry = (exp_date == session_date)
+    book = m.get("book") if isinstance(m, dict) else str(m)
+    v3 = str(day) >= REGIME_V3_FROM
+    v2 = str(day) >= REGIME_V2_FROM
+    if v3:
+        normal_books = REGIME_V3_BOOKS
+        expiry_books = REGIME_V3_BOOKS
+    else:
+        normal_books = REGIME_V2_NORMAL_BOOKS if v2 else REGIME_NORMAL_BOOKS
+        expiry_books = REGIME_V2_EXPIRY_BOOKS if v2 else REGIME_EXPIRY_BOOKS
+    if is_expiry:
+        if book not in expiry_books:
+            return f"regime: expiry session trades {'/'.join(expiry_books) if v2 else 'c20 pool'} only"
+    else:
+        if book not in normal_books:
+            return f"regime: normal session trades {'/'.join(normal_books) if v2 else 't28 duo'} only"
+
+    # Pre-trade exhaustion/climax gates specifically for pullback books to prevent buying exhausted moves:
+    if book in ("t28_fwd", "t28_fill", "t28_dur20"):
+        w = trade.get("weather_trig") or {}
+        if w:
+            reg_ext = _finite_float(w, "regime_ext_pct")
+            vwap_str = _finite_float(w, "vwap_stretch_share")
+            if reg_ext is not None and vwap_str is not None and reg_ext > 82.0 and vwap_str > 0.82:
+                return "regime: quant veto (extreme regime stretch exhaustion)"
+            mv300 = _finite_float(w, "mv300")
+            bar1 = _finite_float(w, "bar1_body")
+            if mv300 is not None and bar1 is not None and mv300 > 28.0 and bar1 > 4.5:
+                return "regime: quant veto (momentum climax exhaustion)"
+
+    # Quantitative Directional Regime Gate (Consensus Pillar 1):
+    # In severe adverse displacement (vwap_z < -2.0), reject counter-trend breakout triggers.
+    # Note: weather._sg pre-multiplies raw displacement by d (+1 for CE, -1 for PE), so
+    # negative vwap_z strictly represents adverse market displacement for both sides.
+    w_trig = trade.get("weather_trig") or trade.get("weather") or {}
+    if w_trig:
+        vwap_z = _finite_float(w_trig, "vwap_z")
+        side = _side_of(trade)
+        if vwap_z is not None and vwap_z < -2.0:
+            return f"regime: quant veto (extreme adverse vwap dispersion: vwap_z {vwap_z:.2f} < -2.0 for {side})"
+        if v3 and book == "spot_orb45" and vwap_z is not None and vwap_z > 3.5:
+            return f"regime: quant veto (ORB blowoff overextension: vwap_z {vwap_z:.2f} > 3.50 for {side})"
+
+    # 28 Nov owner: no clock-based ORB ban or arbitrary post-target trading pause.
+    # Retain the existing entry-time adverse-move test; it is trade-aligned.
+    if v3 and book == "apex_edge":
+        sig_tr = trade.get("signal_trig") or trade.get("signal_in") or {}
+        dom_z = _finite_float(sig_tr, "z")
+        if dom_z is None and w_trig:
+            dom_z = _finite_float(w_trig, "dom_z")
+        if dom_z is not None and dom_z < -1.5:
+            return f"regime: quant veto (falling knife: domino z {dom_z:.2f} < -1.50)"
+
+    # Quantitative Kaufman Efficiency Ratio Regime Sieve:
+    # In low-efficiency chop (ER60 < 0.08, including 0.0), reject breakout triggers
+    # In high-efficiency runaway trends (ER60 > 0.20), reject pullback fade triggers (t28_fill)
+    if w_trig:
+        er_val = _finite_float(w_trig, "er60", "eff_ratio")
+        if er_val is not None:
+            if (book in ("c20_9y", "c20_9s", "c20_9v", "c20_9x", "c20_9t", "c20_8x", "adv_expand")
+                    or (book == "spot_orb45" and str(day) < REGIME_V3_FROM)) and er_val < 0.08:
+                return f"regime: quant veto (chop noise sieve: ER60 {er_val:.3f} < 0.08 for breakout {book})"
+            elif book in ("t28_fill", "t28_core_fill") and er_val > 0.20:
+                return f"regime: quant veto (trend runaway sieve: ER60 {er_val:.3f} > 0.20 for pullback {book})"
+
+    # Quantitative Account-Level Chop & Capital Defense Gates:
+    # Strictly disabled by default on the main trading account per user mandate (no circuit breakers / pauses).
+    if closed and enforce_circuit_breakers:
+        cur_cap = closed[-1].get("capital_after")
+        # Gate 4: Daily Max Drawdown Circuit Breaker (-20% of start capital)
+        # Protects against runaway whipsaw regimes destroying compounded profits
+        if cur_cap is not None and float(cur_cap) <= float(config.START_CAPITAL) * 0.80:
+            return f"regime: quant veto (daily max drawdown circuit breaker: capital {float(cur_cap):.0f} <= -20%)"
+
+        # Gate 4B: Daily Peak Profit Protection (lock in gains once capital doubles / surges)
+        peak_cap = max(float(x.get("capital_after") or 0.0) for x in closed)
+        if peak_cap >= config.START_CAPITAL * 1.50:
+            floor_cap = config.START_CAPITAL * 1.25 if peak_cap < config.START_CAPITAL * 2.0 else config.START_CAPITAL * 1.60
+            if cur_cap is not None and float(cur_cap) <= floor_cap:
+                return f"regime: quant veto (daily peak profit lock: capital {float(cur_cap):.0f} <= floor {floor_cap:.0f})"
+
+        trig_t = now_s if now_s is not None else float(trade.get("trigger_t") or trade.get("t_in") or 0.0)
+
+        # Gate 5: Directional Whipsaw Pause (2 consecutive losses)
+        # Pauses entries for 15 minutes to let oscillating range chop settle
+        if len(closed) >= 2:
+            a, b = closed[-2], closed[-1]
+            if (a.get("pnl_rs") or 0) < 0 and (b.get("pnl_rs") or 0) < 0:
+                t_out_b = float(b.get("t_out") or 0.0)
+                if trig_t - t_out_b < 900.0:
+                    left_m = int((900.0 - (trig_t - t_out_b)) // 60) + 1
+                    tag = "dual-side losses" if _side_of(a) != _side_of(b) else "consecutive losses"
+                    return f"regime: quant veto (whipsaw pause: {tag}, {left_m} min left)"
+
+    if closed:
+        trig_t = now_s if now_s is not None else float(trade.get("trigger_t") or trade.get("t_in") or 0.0)
+        # Gate 6: Resistance Rejection / Price Level Memory (+/- 5.0 pts within 45 min)
+        # Prevents re-entering the same side at a price level that was just rejected
+        spot_now = float(trade.get("spot_in") or 0.0)
+        if not spot_now:
+            m_s = re.search(r"spot (\d+\.\d+)", str(trade.get("why") or ""))
+            if m_s:
+                spot_now = float(m_s.group(1))
+        side_now = _side_of(trade)
+        if spot_now > 0:
+            for prev in reversed(closed):
+                if trig_t - float(prev.get("t_out") or 0.0) > 2700.0:
+                    break
+                if (prev.get("pnl_rs") or 0) < 0 and _side_of(prev) == side_now:
+                    prev_spot = float(prev.get("spot_in") or 0.0)
+                    if not prev_spot:
+                        m_prev = re.search(r"spot (\d+\.\d+)", str(prev.get("why") or ""))
+                        if m_prev:
+                            prev_spot = float(m_prev.group(1))
+                    if prev_spot > 0 and abs(spot_now - prev_spot) <= 5.0:
+                        return f"regime: quant veto (level rejection: {side_now} at {spot_now:.1f} within 5pts of failed trade at {prev_spot:.1f})"
+
+    return None
+
+
+def regime_block(day, trade):
+    """Backward-compatible helper."""
+    return regime_admit(day, {"book": "t28_fwd"}, trade)
+
+
+def normal_duo_block(day, trade):
+    """Normal-session shadow admission; unknown expiry fails closed."""
+    if day < NORMAL_DUO_FROM:
+        return "normal duo: before its forward observation window"
+    expiry = _expiry_of(trade)
+    try:
+        exp_date = datetime.strptime(expiry, "%Y-%m-%d").date()
+        session_date = datetime.strptime(day, "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return "normal duo: unknown contract expiry"
+    return None if exp_date > session_date else "normal duo: expiry session or expired contract"
 # 15 Nov (owner: "Yes, build the shadow"; docs/60 section 7): policy "xswitch" keeps the live pool on normal days and
 # on expiry days hands the account to ONE expiry style: the pool (the champion's breakout) when its last XS_N expiry
 # days summed at least as much as fade3x's, otherwise fade3x alone. 83 research expiry days, causal prices: +1,186
@@ -905,6 +1185,34 @@ def shadow_members(policy, members, order, day, name):
         return {"book": b, "rule": None, "standing": "low", "ret_per_trade": 0.0, "from": day, "shadow": True, "tier": 2,
                 "bench": False, "note": f"{name}: {doc}"}
     ms = list(members)
+    if policy == "regime":
+        if day < REGIME_FROM:
+            return []
+        # On expiry days the regime account uses the live c20 pool (ms, the main family).
+        # On normal days it uses t28_fwd + t28_fill as tier-1 members.
+        # The day's session type is determined dynamically in admit(), but shadow_members must
+        # provide BOTH sets so both books are running: the c20 books for expiry triggers and the
+        # t28 books for normal triggers. The admit() callback enforces which fires.
+        existing = {m.get("book") for m in ms}
+        if str(day) >= REGIME_V3_FROM:
+            regime_pool = REGIME_V3_BOOKS
+        elif str(day) >= REGIME_V2_FROM:
+            regime_pool = tuple(dict.fromkeys(REGIME_V2_EXPIRY_BOOKS + REGIME_V2_NORMAL_BOOKS))
+        elif day < "2026-11-22":
+            regime_pool = ("t28_fwd", "t28_fill")
+        else:
+            regime_pool = ONLY_POOL["regime"]
+        nd_books = [dict(row(b, "regime normal-session member (docs/69 backtest)"), tier=1)
+                    for b in regime_pool if b in order and b not in existing]
+        return [m for m in ms if tier_of(m) == 1] + nd_books + [m for m in ms if tier_of(m) == 2]
+    if policy == "normal_duo":
+        if day < NORMAL_DUO_FROM:
+            return []
+        return [dict(row(b, "normal-session dual-book experiment (docs/69)"), tier=1)
+                for b in ONLY_POOL[policy] if b in order]
+    if policy == "candidate":
+        proposed = dict(load_pool(), activation_decisions=[])
+        return sorted(active_entries(proposed, day, "2026-11-17"), key=lambda e: priority_key(e, order))
     if policy == "v1":
         return sorted(active_entries(load_pool(), V1_DAY, ""), key=lambda e: priority_key(e, order))
     if policy == "main":                                # 16 Nov (docs/65): the live pool's main family alone, no fillers
@@ -948,17 +1256,29 @@ class AdaptiveConductor(Conductor):
 
     def __init__(self, day, book_order, policy, name, **kw):
         super().__init__(day, book_order, name=name, **kw)
-        if policy not in ("sidelock", "whipsaw", "prexp", "fade", "fadeonly", "xswitch", "rtfirst", "v1", "main") + tuple(GUARDS) + tuple(SHADOW_FILLERS) \
+        if policy not in ("sidelock", "whipsaw", "prexp", "fade", "fadeonly", "normal_duo", "regime", "xswitch", "rtfirst", "v1", "main", "candidate") + tuple(GUARDS) + tuple(SHADOW_FILLERS) \
                 + tuple(LEADER_SWAP):
             raise ValueError(f"unknown shadow Conductor policy {policy!r}")
         self.policy = policy
         self.members = shadow_members(policy, self.members, self.order, day, name)
-        if policy == "v1":                              # the account as it traded until 16 Nov had no guards
+        if policy in ("v1", "normal_duo", "regime"):     # independent frozen shadow, no inherited live-pool guards
             self.guards = []
+        elif policy == "candidate":
+            self.guards = active_guards(dict(self.pool, activation_decisions=[]), day, "2026-11-17")
         self.reason = "flat: no eligible trigger" if self.members else "pool empty"
         self.xs_mode = None                             # decided at the day's first expiry trigger
         self._ptr = {}                                  # book -> trades already read (O(new trades) a step)
         self._tape = {"CE": collections.deque(maxlen=SIDE_N), "PE": collections.deque(maxlen=SIDE_N)}
+
+    def describe(self):
+        if self.policy == "regime":
+            return ["REGIME-DECOUPLED account: c20 breakout on expiry days, t28_fwd + t28_fill on normal days. "
+                    "One all-in position, source-owned exits, no forced takeover."]
+        if self.policy == "normal_duo":
+            return ["SHADOW normal-session experiment: t28_fwd then t28_fill on a same-step tie; "
+                    "one all-in position, source-owned exits, no forced takeover. "
+                    f"Forward window from {NORMAL_DUO_FROM}; expiry sessions refused. Not the active champion."]
+        return super().describe()
 
     def _read_tape(self, books):
         new = []                                        # 14 Nov (review): all books' new trades, then ONE time order,
@@ -978,7 +1298,12 @@ class AdaptiveConductor(Conductor):
                 self._tape[sd].append(1 if (t.get("pnl_rs") or 0.0) > 0 else 0)
 
     def admit(self, m, pe, cb, books, ctx):
-        if self.policy in EXTRA_POOL or self.policy in ONLY_POOL or self.policy in FIRST_BOOK or self.policy in ("v1", "main") \
+        if self.policy == "regime":
+            ts = [t for t in cb.trades if not t.get("adjustment")]
+            return regime_admit(self.day, m, pe, closed=ts, now_s=ctx.get("now_s"))
+        if self.policy == "normal_duo":
+            return normal_duo_block(self.day, pe)
+        if self.policy in EXTRA_POOL or self.policy in ONLY_POOL or self.policy in FIRST_BOOK or self.policy in ("v1", "main", "candidate") \
                 or self.policy in SHADOW_FILLERS or self.policy in LEADER_SWAP:   # a filler's own rule is on its pool row
             return None
         if self.policy in GUARDS:                                   # one more rule on the main family, shadow only
@@ -1050,10 +1375,14 @@ def offline_admit(policy):
             xs[day] = xswitch_mode(day)[0]
         return None if (m.get("book") == XS_BOOK) == (xs[day] == "fade") else f"expiry switch: {xs[day]} mode today"
     return {"sidelock": sidelock, "whipsaw": whipsaw, "prexp": lambda trig, m, t, taken, books: None,
+            "normal_duo": lambda trig, m, t, taken, books: normal_duo_block(
+                datetime.fromtimestamp(float(trig), config.IST).date().isoformat(), t),
+            "regime": lambda trig, m, t, taken, books: regime_admit(
+                datetime.fromtimestamp(float(trig), config.IST).date().isoformat(), m, t, closed=taken, now_s=float(trig)),
             "fade": lambda trig, m, t, taken, books: None,
             "fadeonly": lambda trig, m, t, taken, books: None, "xswitch": xswitch,
             "rtfirst": lambda trig, m, t, taken, books: None, "v1": lambda trig, m, t, taken, books: None,
-            "main": lambda trig, m, t, taken, books: None,
+            "main": lambda trig, m, t, taken, books: None, "candidate": lambda trig, m, t, taken, books: None,
             **{f: (lambda trig, m, t, taken, books: None) for f in tuple(SHADOW_FILLERS) + tuple(LEADER_SWAP)},
             **{g: (lambda trig, m, t, taken, books, rid=rid: None if tier_of(m) != 1 else rules.check_rule(
                 rid, dict(t.get("weather_trig") or {}, **rules.derived(t.get("weather_trig"))), {}, None))

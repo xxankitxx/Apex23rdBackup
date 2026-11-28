@@ -1,0 +1,86 @@
+live account: 935.5 (w/o best 403.5), trades 103
+
+================ t28_gap ================
+veto on ['t28_gap']: blocks 17 of 99 trades (13 losers, 4 winners, sum -69.0 %, on 6 days); kept win rate 0.585 (all 0.525), kept mean 4.85 (all 3.32); shuffle p 0.000
+   blocked by day [n, sum]: {'2026-10-19': [7, -4.5], '2026-10-26': [1, -10.0], '2026-10-27': [1, -10.1], '2026-11-03': [1, -3.7], '2026-11-09': [6, -30.6], '2026-11-16': [1, -10.2]}
+   cut-off sweep on the book's own trades (flagged: n, winners, sum, days): >0.55: 42, 19 W, +71, 7d;  >0.60: 32, 12 W, +5, 7d;  >0.63: 24, 8 W, +13, 6d;  >0.66: 20, 7 W, -11, 6d;  >0.69: 17, 4 W, -69, 6d;  >0.72: 9, 2 W, -32, 3d;  >0.75: 3, 1 W, -12, 2d
+   the book's own trades: 99, winners 52, sum +329.0; flagged trades' time of day: 09:27, 09:29, 09:48, 10:15, 10:23, 10:28, 10:38, 10:57, 10:57, 11:46, 11:58, 12:31, 12:42, 13:24, 13:49, 14:18, 14:31
+   LIVE + book, admitted blind: sum +1009.4 (w/o best day +544.4), days up 9/13, worst -48.7, trades 148 (W 80, L 68), of them from t28_gap: 55 on 12 days
+      against the live account: new - old: sum +73.9, mean +5.68 a day, better on 6, worse on 6, same on 1; sign-flip p 0.649
+  10-19 +99  10-21 -0  10-26 -31  10-27 -67  10-29 +45  11-03 -12  11-04 +28  11-06 -38  11-09 +48  11-11 +0  11-12 +0  11-13 -1  11-16 +3
+   LIVE + book with the chase check on the book: sum +1065.1 (w/o best day +537.6), days up 9/13, worst -48.7, trades 143 (W 78, L 65), of them from t28_gap: 50 on 12 days
+      against the live account: new - old: sum +129.6, mean +9.97 a day, better on 6, worse on 6, same on 1; sign-flip p 0.330
+  10-19 +86  10-21 -0  10-26 -31  10-27 -5  10-29 +45  11-03 -12  11-04 +28  11-06 -38  11-09 +54  11-11 +0  11-12 +0  11-13 -1  11-16 +3
+   LIVE + book, chase check on every pool book: sum +1182.4 (w/o best day +736.4), days up 9/13, worst -46.5, trades 133 (W 73, L 60), of them from t28_gap: 53 on 12 days
+      against the live account: new - old: sum +246.8, mean +18.99 a day, better on 7, worse on 6, same on 0; sign-flip p 0.582
+  10-19 +283  10-21 -0  10-26 -47  10-27 -86  10-29 +45  11-03 -10  11-04 +38  11-06 -38  11-09 +58  11-11 +0  11-12 +2  11-13 -1  11-16 +3
+   check against blind admission: new - old: sum +55.7, mean +4.29 a day, better on 2, worse on 1, same on 10; sign-flip p 0.752
+  10-19 -13  10-21 +0  10-26 +0  10-27 +62  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +6  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+
+================ t28_core ================
+veto on ['t28_core']: blocks 17 of 93 trades (13 losers, 4 winners, sum -69.5 %, on 6 days); kept win rate 0.605 (all 0.538), kept mean 5.92 (all 4.09); shuffle p 0.000
+   blocked by day [n, sum]: {'2026-10-19': [7, -4.5], '2026-10-26': [1, -10.0], '2026-10-27': [1, -10.1], '2026-11-03': [1, -3.7], '2026-11-09': [6, -30.6], '2026-11-16': [1, -10.6]}
+   cut-off sweep on the book's own trades (flagged: n, winners, sum, days): >0.55: 42, 20 W, +84, 7d;  >0.60: 32, 13 W, +24, 7d;  >0.63: 24, 8 W, +15, 6d;  >0.66: 20, 7 W, -8, 6d;  >0.69: 17, 4 W, -70, 6d;  >0.72: 9, 2 W, -32, 3d;  >0.75: 3, 1 W, -12, 2d
+   the book's own trades: 93, winners 50, sum +380.1; flagged trades' time of day: 09:27, 09:29, 09:48, 10:15, 10:23, 10:28, 10:38, 10:57, 10:57, 11:46, 11:58, 12:31, 12:42, 13:24, 13:49, 14:18, 14:31
+   LIVE + book, admitted blind: sum +1003.0 (w/o best day +538.1), days up 8/13, worst -48.7, trades 133 (W 68, L 65), of them from t28_core: 35 on 4 days
+      against the live account: new - old: sum +67.5, mean +5.19 a day, better on 2, worse on 2, same on 9; sign-flip p 0.752
+  10-19 +99  10-21 +0  10-26 +0  10-27 -67  10-29 +0  11-03 -12  11-04 +0  11-06 +0  11-09 +48  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+   LIVE + book with the chase check on the book: sum +1058.8 (w/o best day +531.3), days up 8/13, worst -48.7, trades 128 (W 66, L 62), of them from t28_core: 30 on 4 days
+      against the live account: new - old: sum +123.2, mean +9.48 a day, better on 2, worse on 2, same on 9; sign-flip p 0.501
+  10-19 +86  10-21 +0  10-26 +0  10-27 -5  10-29 +0  11-03 -12  11-04 +0  11-06 +0  11-09 +54  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+   LIVE + book, chase check on every pool book: sum +1169.0 (w/o best day +723.0), days up 8/13, worst -46.5, trades 118 (W 61, L 57), of them from t28_core: 33 on 4 days
+      against the live account: new - old: sum +233.5, mean +17.96 a day, better on 4, worse on 3, same on 6; sign-flip p 0.704
+  10-19 +283  10-21 +0  10-26 -21  10-27 -86  10-29 +0  11-03 -10  11-04 +7  11-06 +0  11-09 +58  11-11 +0  11-12 +2  11-13 +0  11-16 +0
+   check against blind admission: new - old: sum +55.7, mean +4.29 a day, better on 2, worse on 1, same on 10; sign-flip p 0.752
+  10-19 -13  10-21 +0  10-26 +0  10-27 +62  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +6  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+
+================ lvl_trail_re ================
+veto on ['lvl_trail_re']: blocks 17 of 100 trades (13 losers, 4 winners, sum -69.0 %, on 6 days); kept win rate 0.59 (all 0.53), kept mean 4.96 (all 3.42); shuffle p 0.000
+   blocked by day [n, sum]: {'2026-10-19': [7, -4.5], '2026-10-26': [1, -10.0], '2026-10-27': [1, -10.1], '2026-11-03': [1, -3.7], '2026-11-09': [6, -30.6], '2026-11-16': [1, -10.2]}
+   cut-off sweep on the book's own trades (flagged: n, winners, sum, days): >0.55: 42, 19 W, +71, 7d;  >0.60: 32, 12 W, +5, 7d;  >0.63: 24, 8 W, +13, 6d;  >0.66: 20, 7 W, -11, 6d;  >0.69: 17, 4 W, -69, 6d;  >0.72: 9, 2 W, -32, 3d;  >0.75: 3, 1 W, -12, 2d
+   the book's own trades: 100, winners 53, sum +342.5; flagged trades' time of day: 09:27, 09:29, 09:48, 10:15, 10:23, 10:28, 10:38, 10:57, 10:57, 11:46, 11:58, 12:31, 12:42, 13:24, 13:49, 14:18, 14:31
+   LIVE + book, admitted blind: sum +1024.0 (w/o best day +559.1), days up 9/13, worst -48.7, trades 149 (W 81, L 68), of them from lvl_trail_re: 56 on 12 days
+      against the live account: new - old: sum +88.5, mean +6.81 a day, better on 6, worse on 6, same on 1; sign-flip p 0.583
+  10-19 +99  10-21 -0  10-26 -31  10-27 -67  10-29 +45  11-03 -12  11-04 +28  11-06 -38  11-09 +48  11-11 +15  11-12 +0  11-13 -1  11-16 +3
+   LIVE + book with the chase check on the book: sum +1079.8 (w/o best day +552.3), days up 9/13, worst -48.7, trades 144 (W 79, L 65), of them from lvl_trail_re: 51 on 12 days
+      against the live account: new - old: sum +144.2, mean +11.09 a day, better on 6, worse on 6, same on 1; sign-flip p 0.273
+  10-19 +86  10-21 -0  10-26 -31  10-27 -5  10-29 +45  11-03 -12  11-04 +28  11-06 -38  11-09 +54  11-11 +15  11-12 +0  11-13 -1  11-16 +3
+   LIVE + book, chase check on every pool book: sum +1197.0 (w/o best day +751.0), days up 9/13, worst -46.5, trades 134 (W 74, L 60), of them from lvl_trail_re: 54 on 12 days
+      against the live account: new - old: sum +261.5, mean +20.11 a day, better on 7, worse on 6, same on 0; sign-flip p 0.546
+  10-19 +283  10-21 -0  10-26 -47  10-27 -86  10-29 +45  11-03 -10  11-04 +38  11-06 -38  11-09 +58  11-11 +15  11-12 +2  11-13 -1  11-16 +3
+   check against blind admission: new - old: sum +55.7, mean +4.29 a day, better on 2, worse on 1, same on 10; sign-flip p 0.752
+  10-19 -13  10-21 +0  10-26 +0  10-27 +62  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +6  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+
+================ spot_dual ================
+veto on ['spot_dual']: blocks 16 of 106 trades (14 losers, 2 winners, sum -86.3 %, on 6 days); kept win rate 0.556 (all 0.491), kept mean 4.27 (all 2.82); shuffle p 0.001
+   blocked by day [n, sum]: {'2026-10-19': [6, -0.1], '2026-10-27': [1, -15.5], '2026-11-03': [1, -4.7], '2026-11-04': [1, -11.9], '2026-11-09': [6, -35.1], '2026-11-16': [1, -19.0]}
+   cut-off sweep on the book's own trades (flagged: n, winners, sum, days): >0.55: 46, 18 W, +38, 8d;  >0.60: 33, 10 W, -49, 8d;  >0.63: 25, 6 W, -26, 7d;  >0.66: 20, 5 W, -44, 7d;  >0.69: 16, 2 W, -86, 6d;  >0.72: 8, 2 W, -13, 2d;  >0.75: 3, 1 W, -12, 2d
+   the book's own trades: 106, winners 52, sum +298.4; flagged trades' time of day: 09:27, 09:48, 10:15, 10:23, 10:28, 10:38, 10:57, 10:57, 11:58, 12:22, 12:31, 12:42, 13:24, 13:49, 14:18, 14:31
+   LIVE + book, admitted blind: sum +757.5 (w/o best day +424.8), days up 9/13, worst -54.8, trades 142 (W 75, L 67), of them from spot_dual: 60 on 13 days
+      against the live account: new - old: sum -178.1, mean -13.70 a day, better on 6, worse on 7, same on 0; sign-flip p 0.667
+  10-19 +163  10-21 +49  10-26 -217  10-27 -199  10-29 +12  11-03 -18  11-04 +38  11-06 -23  11-09 +29  11-11 -8  11-12 -4  11-13 -8  11-16 +9
+   LIVE + book with the chase check on the book: sum +766.5 (w/o best day +353.9), days up 9/13, worst -54.8, trades 138 (W 74, L 64), of them from spot_dual: 55 on 13 days
+      against the live account: new - old: sum -169.0, mean -13.00 a day, better on 6, worse on 7, same on 0; sign-flip p 0.599
+  10-19 +80  10-21 +49  10-26 -217  10-27 -119  10-29 +12  11-03 -18  11-04 +38  11-06 -23  11-09 +41  11-11 -8  11-12 -4  11-13 -8  11-16 +9
+   LIVE + book, chase check on every pool book: sum +952.5 (w/o best day +601.0), days up 9/13, worst -52.4, trades 127 (W 69, L 58), of them from spot_dual: 59 on 13 days
+      against the live account: new - old: sum +17.0, mean +1.30 a day, better on 6, worse on 7, same on 0; sign-flip p 0.977
+  10-19 +271  10-21 +49  10-26 -226  10-27 -180  10-29 +12  11-03 -16  11-04 +91  11-06 -23  11-09 +49  11-11 -8  11-12 -2  11-13 -8  11-16 +9
+   check against blind admission: new - old: sum +9.1, mean +0.70 a day, better on 2, worse on 1, same on 10; sign-flip p 1.000
+  10-19 -83  10-21 +0  10-26 +0  10-27 +80  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +12  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+
+================ spot_dc12_t12 ================
+veto on ['spot_dc12_t12']: blocks 42 of 260 trades (32 losers, 10 winners, sum -27.7 %, on 13 days); kept win rate 0.427 (all 0.396), kept mean 1.37 (all 1.04); shuffle p 0.022
+   blocked by day [n, sum]: {'2026-10-19': [6, -0.1], '2026-10-21': [1, -0.7], '2026-10-26': [5, 14.3], '2026-10-27': [1, -15.5], '2026-10-29': [4, 2.3], '2026-11-03': [1, -4.7], '2026-11-04': [5, 20.4], '2026-11-06': [1, -3.9], '2026-11-09': [6, -35.1], '2026-11-11': [5, -7.0], '2026-11-12': [1, -1.5], '2026-11-13': [4, -8.5], '2026-11-16': [2, 12.3]}
+   cut-off sweep on the book's own trades (flagged: n, winners, sum, days): >0.55: 145, 46 W, +21, 13d;  >0.60: 101, 32 W, +34, 13d;  >0.63: 80, 23 W, +29, 13d;  >0.66: 57, 16 W, +22, 13d;  >0.69: 42, 10 W, -28, 13d;  >0.72: 28, 10 W, +35, 10d;  >0.75: 16, 7 W, +25, 8d
+   the book's own trades: 260, winners 103, sum +270.9; flagged trades' time of day: 09:27, 09:48, 09:54, 09:56, 09:58, 09:59, 10:23, 10:28, 10:28, 10:31, 10:38, 10:39, 10:44, 10:57, 10:57, 11:31, 11:33, 11:49, 11:54, 11:55, 11:58, 12:04, 12:08, 12:09, 12:14, 12:28, 12:31, 12:31, 12:42, 12:44, 13:02, 13:20, 13:23, 13:24, 13:26, 13:35, 13:42, 13:49, 14:18, 14:31, 14:55, 15:04
+   LIVE + book, admitted blind: sum +956.9 (w/o best day +624.2), days up 9/13, worst -54.8, trades 269 (W 120, L 149), of them from spot_dc12_t12: 174 on 13 days
+      against the live account: new - old: sum +21.4, mean +1.65 a day, better on 8, worse on 5, same on 0; sign-flip p 0.902
+  10-19 +163  10-21 -18  10-26 -31  10-27 -199  10-29 +9  11-03 -18  11-04 +10  11-06 +40  11-09 +29  11-11 +15  11-12 -13  11-13 +11  11-16 +25
+   LIVE + book with the chase check on the book: sum +987.0 (w/o best day +574.4), days up 8/13, worst -54.8, trades 246 (W 114, L 132), of them from spot_dc12_t12: 150 on 13 days
+      against the live account: new - old: sum +51.5, mean +3.96 a day, better on 8, worse on 5, same on 0; sign-flip p 0.769
+  10-19 +80  10-21 -17  10-26 -2  10-27 -119  10-29 +5  11-03 -18  11-04 +2  11-06 +44  11-09 +41  11-11 +19  11-12 -12  11-13 +16  11-16 +12
+   LIVE + book, chase check on every pool book: sum +1099.5 (w/o best day +748.0), days up 8/13, worst -52.4, trades 238 (W 109, L 129), of them from spot_dc12_t12: 155 on 13 days
+      against the live account: new - old: sum +164.0, mean +12.62 a day, better on 8, worse on 5, same on 0; sign-flip p 0.602
+  10-19 +271  10-21 -17  10-26 -36  10-27 -180  10-29 +5  11-03 -16  11-04 +9  11-06 +44  11-09 +49  11-11 +19  11-12 -12  11-13 +16  11-16 +12
+   check against blind admission: new - old: sum +30.1, mean +2.32 a day, better on 8, worse on 4, same on 1; sign-flip p 0.749
+  10-19 -83  10-21 +1  10-26 +29  10-27 +80  10-29 -4  11-03 +0  11-04 -8  11-06 +5  11-09 +12  11-11 +4  11-12 +1  11-13 +5  11-16 -13

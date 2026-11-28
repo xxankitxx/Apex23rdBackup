@@ -1,0 +1,8 @@
+PASS t2_pool_displacement {"idea_ret": 0.0, "champion_ret": -10.0, "pooled_gain": 10.0, "kept": [{"i_in": 900, "ret": 0.0}]}
+PASS t1_iv_lookahead {"day": "2026-06-10", "K": 23300.0, "second": "10:55:10", "bumped": "minute 10:55 close +10%", "arena_price_move_pct_49s_before": 1.795, "zoh_move_pct": 0.0, "zoh_move_pct_at_close": 10.0}
+PASS t7_hook {"arena": ["TIME", 5401], "v2": ["HOOK30", 31]}
+PASS t6_memo_key {"note": "same key, different forward: memo returns the unshifted series", "px_at_6000": [222.03, 221.91], "bytes_per_entry": 180008}
+PASS t3_drop_free {"day": "2026-02-19", "second": "12:44", "first": ["CE", 25500.0], "second_sig": ["PE", 25650.0], "arena": [["second", "realiv", -14.87]], "fixed": [["first", "model_fb", 5.39]]}
+FAIL t4_meta_coords {"day": "2026-08-26", "meta_pc_raw": 24332.6, "pc_spot": 24318.1, "fwd_09_16": 24338.7, "gap_raw": 187.5, "gap_spot": 23.7, "em": 113.1, "c_gap_raw": 1.658, "c_gap_spot": 0.21}
+PASS t5_basis_strike {"day": "2026-08-31", "basis_whole_day": 189.3, "basis_0920": 144.0, "shift_pts": 45.3, "K_CE_arena": 23950.0, "K_CE_causal": 24000.0, "K_PE_arena": 24000.0, "K_PE_causal": 24050.0}
+PASS t8_meta_leak {"round1_leaks": 0, "round2_leaks": 5}

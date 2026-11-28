@@ -1,0 +1,21 @@
+live account today:
+sum +935.5 %  (without best day +403.5)  days up 8/13  worst -36.3  trades 103  winners 54  losers 49  win rate 52%  expiry +560.7 normal +374.8
+  10-19 +22  10-21 +48  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+
+P2 quiet retest, last two sessions of the contract
+sum +1052.1 %  (without best day +586.1)  days up 9/13  worst -45.5  trades 149  winners 77  losers 72  win rate 52%  expiry +570.8 normal +481.2
+  10-19 +106  10-21 +48  10-26 +259  10-27 +466  10-29 +25  11-03 -46  11-04 -27  11-06 +164  11-09 +44  11-11 +9  11-12 -4  11-13 -24  11-16 +31
+  owners: {'c20_9y': 81, 'spot_dc12_t12': 50, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+new - old: sum +116.5, mean +8.96 a day, better on 4, worse on 3, same on 6; sign-flip p 0.484
+  10-19 +85  10-21 +0  10-26 -2  10-27 -66  10-29 +0  11-03 -9  11-04 +0  11-06 +64  11-09 +1  11-11 +0  11-12 +0  11-13 +0  11-16 +45
+
+P1 quiet retest, every day
+sum +1046.7 %  (without best day +580.7)  days up 9/13  worst -45.5  trades 188  winners 92  losers 96  win rate 49%  expiry +570.8 normal +475.9
+  10-19 +106  10-21 +31  10-26 +259  10-27 +466  10-29 +33  11-03 -46  11-04 -22  11-06 +164  11-09 +44  11-11 +9  11-12 -9  11-13 -20  11-16 +31
+  owners: {'spot_dc12_t12': 89, 'c20_9y': 81, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+new - old: sum +111.2, mean +8.55 a day, better on 8, worse on 5, same on 0; sign-flip p 0.470
+  10-19 +85  10-21 -17  10-26 -2  10-27 -66  10-29 +8  11-03 -9  11-04 +5  11-06 +64  11-09 +1  11-11 +0  11-12 -5  11-13 +4  11-16 +45
+
+own trades of the book, veto of the hot retests (rv_ratio >= 1):
+veto on ['spot_dc12_t12']: blocks 118 of 260 trades (80 losers, 38 winners, sum -49.2 %, on 13 days); kept win rate 0.458 (all 0.396), kept mean 2.25 (all 1.04); shuffle p 0.003

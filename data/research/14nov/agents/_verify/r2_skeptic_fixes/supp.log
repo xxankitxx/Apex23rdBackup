@@ -1,0 +1,34 @@
+[    4s] judged 0/90
+[   77s] judged 15/90
+[  126s] judged 30/90
+[  179s] judged 45/90
+[  244s] judged 60/90
+[  333s] judged 75/90
+U {'per_trade_mean': np.float64(-1.51), 'per_trade_sd': np.float64(0.84), 'day_sum_mean': np.float64(-425.4), 'day_sum_sd': np.float64(234.8), 'p_per_trade': 0.0, 'p_day_sum': 0.025, 'seeds_pt_ge': 0, 'seeds_ds_ge': 1}
+T {'per_trade_mean': np.float64(-1.21), 'per_trade_sd': np.float64(0.74), 'day_sum_mean': np.float64(-345.8), 'day_sum_sd': np.float64(213.3), 'p_per_trade': 0.0, 'p_day_sum': 0.025, 'seeds_pt_ge': 0, 'seeds_ds_ge': 1}
+idea judged {'trades': 284, 'per_trade': np.float64(0.3), 'day_sum': np.float64(42.5)}
+
+2026-01-12 CE K=25450 in 8410 (minute 140) out 11658 hold 3248s ret 121.3 why TRAIL
+  future 25478.5 -> 25639.9 (+161.4 pts)  real-IV px 104.10 -> 230.89 (+121.8%)  model-IV px 73.58 -> 196.20 (+166.6%)
+  minute closes at entry/exit minute: 109.90 / 247.75   IV at entry/exit minute 0.153 / 0.212   model iv 0.102
+  IV path (every 5 min over the hold): [0.153, 0.151, 0.15, 0.151, 0.15, 0.149, 0.153, 0.15, 0.167, 0.185, 0.212]
+
+2026-06-12 CE K=23250 in 12550 (minute 209) out 17951 hold 5401s ret 92.1 why TIME
+  future 23314.9 -> 23540.6 (+225.7 pts)  real-IV px 172.76 -> 332.66 (+92.6%)  model-IV px 175.56 -> 330.98 (+88.5%)
+  minute closes at entry/exit minute: 171.45 / 335.85   IV at entry/exit minute 0.143 / 0.141   model iv 0.143
+  IV path (every 5 min over the hold): [0.143, 0.141, 0.139, 0.14, 0.139, 0.139, 0.139, 0.137, 0.136, 0.144, 0.138, 0.145, 0.143, 0.144, 0.146, 0.143, 0.141, 0.139, 0.141]
+
+2026-02-16 CE K=25500 in 16930 (minute 282) out 21901 hold 4971s ret 76.8 why FLAT
+  future 25560.3 -> 25678.7 (+118.4 pts)  real-IV px 120.78 -> 214.00 (+77.2%)  model-IV px 133.40 -> 212.08 (+59.0%)
+  minute closes at entry/exit minute: 119.35 / 217.55   IV at entry/exit minute 0.158 / 0.198   model iv 0.182
+  IV path (every 5 min over the hold): [0.158, 0.155, 0.153, 0.152, 0.159, 0.153, 0.165, 0.173, 0.182, 0.188, 0.185, 0.197, 0.188, 0.188, 0.201, 0.198, 0.19]
+
+2026-03-16 CE K=22950 in 6130 (minute 102) out 8526 hold 2396s ret 72.9 why TRAIL
+  future 22964.7 -> 23188.2 (+223.6 pts)  real-IV px 196.81 -> 340.99 (+73.3%)  model-IV px 127.59 -> 274.40 (+115.1%)
+  minute closes at entry/exit minute: 207.90 / 338.00   IV at entry/exit minute 0.362 / 0.383   model iv 0.230
+  IV path (every 5 min over the hold): [0.362, 0.349, 0.35, 0.357, 0.36, 0.381, 0.393, 0.377, 0.383]
+
+2026-05-29 PE K=23850 in 19210 (minute 320) out 21397 hold 2187s ret 55.3 why FLOOR
+  future 23775.8 -> 23650.8 (-124.9 pts)  real-IV px 141.76 -> 220.64 (+55.6%)  model-IV px 194.88 -> 273.66 (+40.4%)
+  minute closes at entry/exit minute: 141.80 / 223.40   IV at entry/exit minute 0.098 / 0.086   model iv 0.155
+  IV path (every 5 min over the hold): [0.098, 0.098, 0.097, 0.102, 0.104, 0.092, 0.1, 0.091]

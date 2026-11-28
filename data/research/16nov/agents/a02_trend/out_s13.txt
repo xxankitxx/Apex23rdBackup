@@ -1,0 +1,145 @@
+baseline live account: sum +935.5, without best day +403.5, days up 8/13, trades 103, winners 54, losers 49
+
+N1 normal day and vwap_ext < -26
+   c20_9y own trades: blocks 8 on 6 days, 2W/6L, sum -17.4, mean -2.17, shuffle p 0.025
+   siblings: 9s: 8 (2W) -14 p0.02 | 9v: 9 (3W) -15 p0.02 | 9x: 9 (2W) -26 p0.01 | 9t: 10 (6W) -3 p0.12
+   ACCOUNT: sum +908.6 (-26.9), without best day +376.6, days up 9, trades 93, winners 51, losers 42, blocked 44; better on 5, worse on 2, sign-flip p 0.811
+   by day: 10-21 +3  10-26 -56  10-29 +15  11-04 +17  11-06 -20  11-11 +9  11-12 +6
+
+N1b normal day and vwap_ext < -20
+   c20_9y own trades: blocks 9 on 6 days, 3W/6L, sum +2.4, mean 0.27, shuffle p 0.015
+   siblings: 9s: 9 (3W) +6 p0.02 | 9v: 10 (4W) +4 p0.01 | 9x: 10 (3W) -6 p0.01 | 9t: 11 (7W) +4 p0.10
+   ACCOUNT: sum +859.7 (-75.9), without best day +327.6, days up 9, trades 92, winners 50, losers 42, blocked 49; better on 5, worse on 2, sign-flip p 0.811
+   by day: 10-21 +3  10-26 -105  10-29 +15  11-04 +17  11-06 -20  11-11 +9  11-12 +6
+
+N1c normal day and vwap_ext < -30
+   c20_9y own trades: blocks 6 on 5 days, 2W/4L, sum +2.6, mean 0.44, shuffle p 0.067
+   siblings: 9s: 6 (2W) +6 p0.03 | 9v: 7 (3W) +5 p0.04 | 9x: 7 (2W) -6 p0.02 | 9t: 8 (6W) +17 p0.24
+   ACCOUNT: sum +892.0 (-43.5), without best day +360.0, days up 9, trades 95, winners 51, losers 44, blocked 34; better on 4, worse on 2, sign-flip p 0.689
+   by day: 10-21 +3  10-26 -56  10-29 +15  11-06 -20  11-11 +9  11-12 +6
+
+N2 normal day and hmm_p < 0.8
+   c20_9y own trades: blocks 12 on 7 days, 3W/9L, sum -50.6, mean -4.21, shuffle p 0.030
+   siblings: 9s: 8 (3W) -14 p0.06 | 9v: 12 (4W) -35 p0.05 | 9x: 12 (4W) -35 p0.06 | 9t: 13 (5W) -40 p0.16
+   ACCOUNT: sum +956.0 (+20.5), without best day +424.0, days up 9, trades 91, winners 51, losers 40, blocked 57; better on 6, worse on 1, sign-flip p 0.863
+   by day: 10-26 -56  10-29 +16  11-04 +6  11-11 +20  11-12 +5  11-13 +16  11-16 +14
+
+N3 normal day and hmm_state <= 1
+   c20_9y own trades: blocks 13 on 8 days, 5W/8L, sum -27.8, mean -2.14, shuffle p 0.143
+   siblings: 9s: 12 (5W) -5 p0.10 | 9v: 15 (8W) +12 p0.15 | 9x: 15 (6W) -8 p0.13 | 9t: 16 (9W) -7 p0.24
+   ACCOUNT: sum +903.4 (-32.1), without best day +371.4, days up 8, trades 88, winners 48, losers 40, blocked 70; better on 5, worse on 3, sign-flip p 0.881
+   by day: 10-21 +26  10-26 -86  10-29 -0  11-04 +6  11-11 -23  11-12 +11  11-13 +21  11-16 +14
+
+N4 regime DIRECTIONAL and not regime_with
+   c20_9y own trades: blocks 8 on 6 days, 1W/7L, sum +17.5, mean 2.19, shuffle p 0.524
+   siblings: 9s: 6 (1W) +25 p0.54 | 9v: 7 (1W) +22 p0.53 | 9x: 7 (1W) +22 p0.55 | 9t: 10 (5W) -22 p0.04
+   ACCOUNT: sum +890.0 (-45.6), without best day +357.9, days up 8, trades 93, winners 51, losers 42, blocked 38; better on 5, worse on 2, sign-flip p 0.826
+   by day: 10-21 +19  10-26 -24  11-04 +9  11-06 -86  11-11 +20  11-12 +3  11-16 +14
+
+N5 normal day and dir60 == -1
+   c20_9y own trades: blocks 7 on 6 days, 2W/5L, sum -14.4, mean -2.05, shuffle p 0.028
+   siblings: 9s: 7 (2W) -11 p0.03 | 9v: 8 (3W) -12 p0.02 | 9x: 8 (2W) -23 p0.01 | 9t: 9 (5W) -8 p0.10
+   ACCOUNT: sum +905.7 (-29.8), without best day +373.7, days up 8, trades 94, winners 51, losers 43, blocked 39; better on 5, worse on 2, sign-flip p 0.780
+   by day: 10-21 +3  10-26 -56  10-29 +15  11-04 +17  11-06 -20  11-11 +9  11-12 +3
+
+N6 normal day and er_day > 0.15
+   c20_9y own trades: blocks 8 on 5 days, 3W/5L, sum -2.9, mean -0.37, shuffle p 0.003
+   siblings: 9s: 6 (3W) +10 p0.01 | 9v: 8 (4W) +8 p0.00 | 9x: 8 (3W) -3 p0.01 | 9t: 10 (7W) +18 p0.05
+   ACCOUNT: sum +898.4 (-37.1), without best day +366.4, days up 9, trades 94, winners 50, losers 44, blocked 39; better on 3, worse on 2, sign-flip p 0.682
+   by day: 10-21 +25  10-26 -56  10-29 +15  11-06 -29  11-12 +8
+
+N7 normal day and reversals60 > 30
+   c20_9y own trades: blocks 5 on 3 days, 2W/3L, sum -11.9, mean -2.39, shuffle p 0.029
+   siblings: 9s: 4 (3W) +36 p0.25 | 9v: 6 (3W) +13 p0.08 | 9x: 6 (3W) +11 p0.08 | 9t: 6 (4W) +5 p0.33
+   ACCOUNT: sum +931.2 (-4.3), without best day +399.2, days up 7, trades 97, winners 51, losers 46, blocked 27; better on 2, worse on 2, sign-flip p 1.000
+   by day: 10-29 +35  11-06 -24  11-11 -18  11-12 +3
+
+N8 normal day and give < 0.1
+   c20_9y own trades: blocks 4 on 3 days, 1W/3L, sum +1.5, mean 0.38, shuffle p 0.324
+   siblings: 9s: 3 (1W) +3 p0.16 | 9v: 4 (2W) +11 p0.36 | 9x: 4 (1W) +2 p0.37 | 9t: 5 (4W) +34 p0.82
+   ACCOUNT: sum +934.2 (-1.3), without best day +402.2, days up 9, trades 99, winners 53, losers 46, blocked 19; better on 2, worse on 1, sign-flip p 1.000
+   by day: 10-21 +5  10-29 -14  11-12 +8
+
+N9 normal day and pos_dir > 0.9
+   c20_9y own trades: blocks 4 on 3 days, 1W/3L, sum +1.5, mean 0.38, shuffle p 0.324
+   siblings: 9s: 3 (1W) +3 p0.16 | 9v: 4 (2W) +11 p0.36 | 9x: 4 (1W) +2 p0.37 | 9t: 5 (4W) +34 p0.82
+   ACCOUNT: sum +934.2 (-1.3), without best day +402.2, days up 9, trades 99, winners 53, losers 46, blocked 19; better on 2, worse on 1, sign-flip p 1.000
+   by day: 10-21 +5  10-29 -14  11-12 +8
+
+A1 any day and er_day > 0.15
+   c20_9y own trades: blocks 23 on 8 days, 11W/12L, sum -8.6, mean -0.37, shuffle p 0.004
+   siblings: 9s: 21 (11W) +5 p0.04 | 9v: 23 (12W) +2 p0.01 | 9x: 23 (11W) -9 p0.02 | 9t: 23 (16W) +56 p0.45
+   ACCOUNT: sum +900.6 (-35.0), without best day +349.6, days up 9, trades 80, winners 42, losers 38, blocked 112; better on 5, worse on 3, sign-flip p 0.689
+   by day: 10-21 +25  10-26 -56  10-27 +19  10-29 +15  11-03 +6  11-06 -29  11-09 -22  11-12 +8
+
+A2 any day and pos_dir > 0.92
+   c20_9y own trades: blocks 17 on 5 days, 7W/10L, sum -12.5, mean -0.73, shuffle p 0.016
+   siblings: 9s: 17 (7W) -29 p0.04 | 9v: 18 (8W) -21 p0.04 | 9x: 18 (7W) -31 p0.04 | 9t: 18 (11W) -15 p0.10
+   ACCOUNT: sum +1022.5 (+87.0), without best day +476.8, days up 9, trades 85, winners 47, losers 38, blocked 85; better on 4, worse on 1, sign-flip p 0.122
+   by day: 10-19 +65  10-21 +5  10-27 +14  11-03 -5  11-12 +8
+
+A3 any day and regime == UNCERTAIN
+   c20_9y own trades: blocks 21 on 7 days, 9W/12L, sum -18.9, mean -0.9, shuffle p 0.004
+   siblings: 9s: 19 (9W) +5 p0.04 | 9v: 22 (10W) -8 p0.04 | 9x: 22 (10W) -8 p0.04 | 9t: 22 (15W) +20 p0.35
+   ACCOUNT: sum +703.0 (-232.5), without best day +366.1, days up 8, trades 84, winners 43, losers 41, blocked 105; better on 4, worse on 4, sign-flip p 0.348
+   by day: 10-19 +1  10-26 -66  10-27 -195  10-29 -12  11-03 -6  11-09 +34  11-12 +2  11-13 +10
+
+X1 expiry day and pos_dir > 0.96
+   c20_9y own trades: blocks 10 on 3 days, 4W/6L, sum -58.9, mean -5.89, shuffle p 0.002
+   siblings: 9s: 11 (4W) -78 p0.01 | 9v: 11 (4W) -78 p0.01 | 9x: 11 (4W) -78 p0.01 | 9t: 10 (5W) -50 p0.04
+   ACCOUNT: sum +1051.7 (+116.1), without best day +568.3, days up 8, trades 92, winners 50, losers 42, blocked 51; better on 2, worse on 1, sign-flip p 0.756
+   by day: 10-19 +160  10-27 -49  11-03 +5
+
+X2 expiry day and regime == UNCERTAIN
+   c20_9y own trades: blocks 16 on 4 days, 7W/9L, sum -50.2, mean -3.14, shuffle p 0.004
+   siblings: 9s: 16 (7W) -50 p0.03 | 9v: 16 (7W) -50 p0.03 | 9x: 16 (7W) -50 p0.03 | 9t: 16 (12W) +37 p0.55
+   ACCOUNT: sum +769.6 (-165.9), without best day +432.8, days up 8, trades 89, winners 45, losers 44, blocked 79; better on 2, worse on 2, sign-flip p 0.751
+   by day: 10-19 +1  10-27 -195  11-03 -6  11-09 +34
+
+X3 expiry day and regime_ext_pct > 94
+   c20_9y own trades: blocks 11 on 4 days, 5W/6L, sum -42.6, mean -3.88, shuffle p 0.005
+   siblings: 9s: 11 (5W) -43 p0.02 | 9v: 11 (5W) -43 p0.02 | 9x: 11 (5W) -43 p0.02 | 9t: 10 (6W) -23 p0.11
+   ACCOUNT: sum +1040.8 (+105.3), without best day +495.1, days up 8, trades 92, winners 49, losers 43, blocked 51; better on 2, worse on 2, sign-flip p 0.626
+   by day: 10-19 +109  10-27 +14  11-03 -4  11-09 -13
+
+X4 expiry day and give < 0.05
+   c20_9y own trades: blocks 12 on 3 days, 5W/7L, sum -18.1, mean -1.51, shuffle p 0.015
+   siblings: 9s: 13 (5W) -37 p0.03 | 9v: 13 (5W) -37 p0.03 | 9x: 13 (5W) -37 p0.03 | 9t: 11 (6W) -32 p0.10
+   ACCOUNT: sum +1019.6 (+84.1), without best day +473.9, days up 8, trades 90, winners 49, losers 41, blocked 61; better on 3, worse on 0, sign-flip p 0.256
+   by day: 10-19 +65  10-27 +14  11-03 +5
+
+X5 expiry day and er_day > 0.09
+   c20_9y own trades: blocks 22 on 4 days, 10W/12L, sum -37.0, mean -1.68, shuffle p 0.014
+   siblings: 9s: 26 (10W) -102 p0.02 | 9v: 26 (10W) -102 p0.02 | 9x: 26 (10W) -102 p0.02 | 9t: 26 (16W) +0 p0.36
+   ACCOUNT: sum +967.7 (+32.1), without best day +548.5, days up 9, trades 76, winners 42, losers 34, blocked 124; better on 2, worse on 2, sign-flip p 1.000
+   by day: 10-19 +110  10-27 -113  11-03 +37  11-09 -2
+
+X6 expiry day and with_share30 < 0.47
+   c20_9y own trades: blocks 15 on 3 days, 5W/10L, sum -20.3, mean -1.35, shuffle p 0.017
+   siblings: 9s: 17 (5W) -50 p0.01 | 9v: 17 (5W) -50 p0.01 | 9x: 17 (5W) -50 p0.01 | 9t: 17 (9W) -32 p0.09
+   ACCOUNT: sum +924.1 (-11.4), without best day +473.4, days up 8, trades 88, winners 49, losers 39, blocked 83; better on 3, worse on 1, sign-flip p 1.000
+   by day: 10-19 +27  10-27 -81  11-03 +3  11-09 +41
+
+                                      name  blk  days  W  L  blk_sum  p_shuffle  acct_sum  acct_diff  better  worse  p_flip  acct_trades  acct_W  acct_L  acct_blocked
+         N1 normal day and vwap_ext < -26    8     6  2  6    -17.4     0.0250     908.6      -26.9       5      2  0.8108           93      51      42            44
+        N1b normal day and vwap_ext < -20    9     6  3  6      2.4     0.0148     859.7      -75.9       5      2  0.8108           92      50      42            49
+        N1c normal day and vwap_ext < -30    6     5  2  4      2.6     0.0672     892.0      -43.5       4      2  0.6890           95      51      44            34
+            N2 normal day and hmm_p < 0.8   12     7  3  9    -50.6     0.0296     956.0       20.5       6      1  0.8628           91      51      40            57
+         N3 normal day and hmm_state <= 1   13     8  5  8    -27.8     0.1426     903.4      -32.1       5      3  0.8808           88      48      40            70
+N4 regime DIRECTIONAL and not regime_with    8     6  1  7     17.5     0.5242     890.0      -45.6       5      2  0.8261           93      51      42            38
+            N5 normal day and dir60 == -1    7     6  2  5    -14.4     0.0278     905.7      -29.8       5      2  0.7797           94      51      43            39
+          N6 normal day and er_day > 0.15    8     5  3  5     -2.9     0.0032     898.4      -37.1       3      2  0.6823           94      50      44            39
+       N7 normal day and reversals60 > 30    5     3  2  3    -11.9     0.0286     931.2       -4.3       2      2  1.0000           97      51      46            27
+             N8 normal day and give < 0.1    4     3  1  3      1.5     0.3242     934.2       -1.3       2      1  1.0000           99      53      46            19
+          N9 normal day and pos_dir > 0.9    4     3  1  3      1.5     0.3242     934.2       -1.3       2      1  1.0000           99      53      46            19
+             A1 any day and er_day > 0.15   23     8 11 12     -8.6     0.0036     900.6      -35.0       5      3  0.6885           80      42      38           112
+            A2 any day and pos_dir > 0.92   17     5  7 10    -12.5     0.0156    1022.5       87.0       4      1  0.1225           85      47      38            85
+       A3 any day and regime == UNCERTAIN   21     7  9 12    -18.9     0.0042     703.0     -232.5       4      4  0.3477           84      43      41           105
+         X1 expiry day and pos_dir > 0.96   10     3  4  6    -58.9     0.0016    1051.7      116.1       2      1  0.7557           92      50      42            51
+    X2 expiry day and regime == UNCERTAIN   16     4  7  9    -50.2     0.0036     769.6     -165.9       2      2  0.7510           89      45      44            79
+    X3 expiry day and regime_ext_pct > 94   11     4  5  6    -42.6     0.0050    1040.8      105.3       2      2  0.6264           92      49      43            51
+            X4 expiry day and give < 0.05   12     3  5  7    -18.1     0.0150    1019.6       84.1       3      0  0.2560           90      49      41            61
+          X5 expiry day and er_day > 0.09   22     4 10 12    -37.0     0.0136     967.7       32.1       2      2  1.0000           76      42      34           124
+    X6 expiry day and with_share30 < 0.47   15     3  5 10    -20.3     0.0174     924.1      -11.4       3      1  1.0000           88      49      39            83
+
+[exited with code 0]

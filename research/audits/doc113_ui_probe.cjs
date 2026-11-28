@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm');
+const code=fs.readFileSync('apex/static/app.js','utf8');
+const source=code.slice(code.indexOf('let futHi = null, futLo = null;'),code.indexOf('let liveHoldBase'));
+const label={textContent:''};const c={S:null,last:{},fid:0,idOf:()=>c.fid,nil:x=>x==null,fmt:(x,n=2)=>x.toFixed(n),$:()=>label};
+vm.createContext(c);vm.runInContext(source,c);
+c.S={now:'2026-11-23 15:30:00',fut_hi:26000,fut_lo:25400};vm.runInContext('updateDayRange()',c);
+c.last[0]=26000;c.S={now:'2026-11-24 09:20:00',fut_hi:25550,fut_lo:25500};vm.runInContext('updateDayRange()',c);
+const dayReset=label.textContent;
+c.fid=1;c.last[1]=27000;vm.runInContext('updateDayRange()',c);
+const registryChange=label.textContent;
+const fn=code.slice(code.indexOf('function getClientLiveStatus('),code.indexOf('// ── template',code.indexOf('function getClientLiveStatus(')));
+vm.runInContext(fn,c);
+const statuses=[5,10,21].map(ret=>({ret,...c.getClientLiveStatus({src:'adv_expand',rules:{floor_kind:null}},100+ret,ret,ret)}));
+const beLock=c.getClientLiveStatus({rules:{floor_kind:'BE_LOCK',floor_px:102}},105,5,16);
+const result={dayReset,registryChange,statuses,beLock};
+fs.writeFileSync('research/audits/doc113_results/ui.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));

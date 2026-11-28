@@ -1,0 +1,73 @@
+
+step 1: siblings on normal days only (R-021), leader c20_9y
+   new: sum  +1061.2  noBest  +529.1  up  8/13  worst  -26.7  n  93  W 51  L 42  exp  +686.4  norm  +374.8  last5  +24.5
+   old: sum   +935.5  noBest  +403.5  up  8/13  worst  -36.3  n 103  W 54  L 49  exp  +560.7  norm  +374.8  last5  +10.6
+new - old: sum +125.7, mean +9.67 a day, better on 3, worse on 0, same on 10; sign-flip p 0.253
+  10-19 +78  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 +34  11-04 +0  11-06 +0  11-09 +14  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+
+step 2: leader ts_c20_9y instead of c20_9y
+   new: sum  +1242.8  noBest  +639.5  up  9/13  worst  -26.7  n  94  W 54  L 40  exp  +814.7  norm  +428.0  last5  +76.2
+   old: sum  +1061.2  noBest  +529.1  up  8/13  worst  -26.7  n  93  W 51  L 42  exp  +686.4  norm  +374.8  last5  +24.5
+new - old: sum +181.6, mean +13.97 a day, better on 8, worse on 0, same on 5; sign-flip p 0.008
+  10-19 +30  10-21 +5  10-26 +0  10-27 +71  10-29 +24  11-03 +0  11-04 +0  11-06 +0  11-09 +27  11-11 +0  11-12 +6  11-13 +8  11-16 +11
+
+step 3: normal-day siblings reduced to c20_9t
+   new: sum  +1252.1  noBest  +648.8  up  9/13  worst  -26.7  n  95  W 57  L 38  exp  +814.7  norm  +437.4  last5  +77.4
+   old: sum  +1242.8  noBest  +639.5  up  9/13  worst  -26.7  n  94  W 54  L 40  exp  +814.7  norm  +428.0  last5  +76.2
+new - old: sum +9.3, mean +0.72 a day, better on 2, worse on 1, same on 10; sign-flip p 0.496
+  10-19 +0  10-21 +8  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 +0  11-11 +3  11-12 -2  11-13 +0  11-16 +0
+
+all three steps against the baseline
+   new: sum  +1252.1  noBest  +648.8  up  9/13  worst  -26.7  n  95  W 57  L 38  exp  +814.7  norm  +437.4  last5  +77.4
+   old: sum   +935.5  noBest  +403.5  up  8/13  worst  -36.3  n 103  W 54  L 49  exp  +560.7  norm  +374.8  last5  +10.6
+new - old: sum +316.6, mean +24.35 a day, better on 10, worse on 0, same on 3; sign-flip p 0.002
+  10-19 +108  10-21 +13  10-26 +0  10-27 +71  10-29 +24  11-03 +34  11-04 +0  11-06 +0  11-09 +41  11-11 +3  11-12 +4  11-13 +8  11-16 +11
+
+steps 1+2 (ts > 9s > 9v > 9x > 9t, siblings normal days only) against the baseline
+   new: sum  +1242.8  noBest  +639.5  up  9/13  worst  -26.7  n  94  W 54  L 40  exp  +814.7  norm  +428.0  last5  +76.2
+   old: sum   +935.5  noBest  +403.5  up  8/13  worst  -36.3  n 103  W 54  L 49  exp  +560.7  norm  +374.8  last5  +10.6
+new - old: sum +307.3, mean +23.63 a day, better on 9, worse on 0, same on 4; sign-flip p 0.004
+  10-19 +108  10-21 +5  10-26 +0  10-27 +71  10-29 +24  11-03 +34  11-04 +0  11-06 +0  11-09 +41  11-11 +0  11-12 +6  11-13 +8  11-16 +11
+
+--- step 1 as a veto on the account's own recorded trades (book 'conductor'): block an expiry-day trade copied from a sibling ---
+recorded account trades: 103  owners: {'c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+veto on ['conductor']: blocks 11 of 103 trades (8 losers, 3 winners, sum -109.6 %, on 3 days); kept win rate 0.554 (all 0.524), kept mean 7.89 (all 5.99); shuffle p 0.007
+   blocked by day: {'2026-10-19': [4, -45.9], '2026-11-03': [4, -38.5], '2026-11-09': [3, -25.3]}
+--- the same on normal days (what step 1 KEEPS): a normal-day trade copied from a sibling ---
+veto on ['conductor']: blocks 7 of 103 trades (2 losers, 5 winners, sum +41.2 %, on 5 days); kept win rate 0.51 (all 0.524), kept mean 5.99 (all 5.99); shuffle p 0.223
+   'blocked' by day: {'2026-10-21': [1, -3.8], '2026-10-26': [2, 13.3], '2026-11-06': [1, 5.4], '2026-11-11': [2, 15.5], '2026-11-12': [1, 10.7]}
+
+--- forward evidence only (after each rule's freeze date) ---
+c20_9y's vetoes (R-018) were frozen on 4 Nov; the expiry days after it: 9 Nov only.
+   2026-11-09: live pool +43.2, siblings blocked +57.1
+the five-book pool was fixed on 9 Nov; sessions from 9 Nov (5):
+   baseline       11-09  +43.2  11-11   +9.0  11-12   -4.0  11-13  -23.5  11-16  -14.1   sum +10.6
+   step 1         11-09  +57.1  11-11   +9.0  11-12   -4.0  11-13  -23.5  11-16  -14.1   sum +24.5
+   steps 1+2      11-09  +84.4  11-11   +9.0  11-12   +1.8  11-13  -15.6  11-16   -3.4   sum +76.3
+   steps 1+2+3    11-09  +84.4  11-11  +11.8  11-12   +0.2  11-13  -15.6  11-16   -3.4   sum +77.4
+   ts alone       11-09  +84.4  11-11   -0.6  11-12   -4.7  11-13  -15.6  11-16   -3.4   sum +60.1
+   c20_9y alone   11-09  +57.1  11-11   -4.8  11-12   -4.3  11-13  -23.5  11-16  -14.1   sum +10.4
+
+--- how often is 'the leader alone beats the live pool' true by chance? among the ORIGINAL five books only ---
+   c20_9y alone:  +1000.3  vs live   +64.8  better 4 worse 4 same 5  p 0.602
+   c20_9s alone:   +943.4  vs live    +7.9  better 7 worse 4 same 2  p 0.902
+   c20_9v alone:   +920.8  vs live   -14.8  better 3 worse 4 same 6  p 0.848
+   c20_9x alone:   +896.4  vs live   -39.1  better 2 worse 4 same 7  p 0.594
+   c20_9t alone:   +335.0  vs live  -600.5  better 3 worse 9 same 1  p 0.036
+
+--- trade counts by day: baseline against the proposal (the owner wants more trades, fewer losers) ---
+   day        type   |  base %   n   W   L |   new %   n   W   L |    diff
+   2026-10-19 EXPIRY |   +21.8  18   8  10 |  +129.4  14   7   7 |  +107.6
+   2026-10-21 normal |   +48.1   5   1   4 |   +61.4   6   3   3 |   +13.4
+   2026-10-26 normal |  +260.9   6   6   0 |  +260.9   6   6   0 |    +0.0
+   2026-10-27 EXPIRY |  +532.0  13  10   3 |  +603.3  13  10   3 |   +71.3
+   2026-10-29 normal |   +24.8   4   2   2 |   +48.5   4   2   2 |   +23.7
+   2026-11-03 EXPIRY |   -36.3  13   7   6 |    -2.4   9   6   3 |   +33.9
+   2026-11-04 normal |   -26.7   5   1   4 |   -26.7   5   1   4 |    +0.0
+   2026-11-06 normal |  +100.2   4   4   0 |  +100.2   4   4   0 |    +0.0
+   2026-11-09 EXPIRY |   +43.2  22  11  11 |   +84.4  20  10  10 |   +41.3
+   2026-11-11 normal |    +9.0   4   2   2 |   +11.8   4   3   1 |    +2.8
+   2026-11-12 normal |    -4.0   4   1   3 |    +0.2   5   3   2 |    +4.1
+   2026-11-13 normal |   -23.5   4   1   3 |   -15.6   4   2   2 |    +7.9
+   2026-11-16 normal |   -14.1   1   0   1 |    -3.4   1   0   1 |   +10.6
+   total             |  +935.5 103  54  49 | +1252.1  95  57  38 |  +316.6

@@ -1,0 +1,22 @@
+{
+ "U": {
+  "per_trade_mean": -1.51,
+  "per_trade_sd": 0.84,
+  "day_sum_mean": -425.4,
+  "day_sum_sd": 234.8,
+  "p_per_trade": 0.0,
+  "p_day_sum": 0.025,
+  "seeds_pt_ge": 0,
+  "seeds_ds_ge": 1
+ },
+ "T": {
+  "per_trade_mean": -1.21,
+  "per_trade_sd": 0.74,
+  "day_sum_mean": -345.8,
+  "day_sum_sd": 213.3,
+  "p_per_trade": 0.0,
+  "p_day_sum": 0.025,
+  "seeds_pt_ge": 0,
+  "seeds_ds_ge": 1
+ }
+}

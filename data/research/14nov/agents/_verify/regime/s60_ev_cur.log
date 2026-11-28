@@ -1,0 +1,12 @@
+snapshot cur cutoff 16:19:27 wx days 324
+           idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+F3_switch60_cur  found normal        90     243     2.70     38.7       1.64    445.5      4.95  1.33       35      -46.5         -361.8           556.4        918.2            338            39.6           31.3
+F3_switch60_cur  found expiry        23     120     5.22     39.2       4.49    520.2     22.62  1.55        8      -68.5         -251.1           420.9        672.0            243            28.4           23.8
+F3_switch60_cur judged normal        90     246     2.73     35.8       1.03    257.4      2.86  0.95       34      -42.2          375.8           672.0        296.2            405            37.3           36.2
+F3_switch60_cur judged expiry        11      54     4.91     33.3       1.59     28.2      2.57  0.26        5      -62.8            0.0            28.2         28.2             54            33.3            NaN
+F3_switch60_cur window normal        14      57     4.07     31.6      -1.81   -121.3     -8.66 -2.29        4      -29.8          272.2           313.8         41.6             79            39.2           40.0
+F3_switch60_cur window expiry         4      24     6.00     20.8      -6.13   -141.6    -35.41 -4.69        0      -44.8           95.7            21.5        -74.2             88            38.6           38.8
+found both day types {'sessions': 113, 'trades': 363, 'per_day': 3.21, 'winners': np.float64(38.8), 'per_trade': np.float64(2.58), 'day_sum': np.float64(965.8), 'mean_day': np.float64(8.55), 't': np.float64(2.03), 'days_up': 43, 'days_down': 60, 'worst_day': np.float64(-68.5), 'best_day': np.float64(265.8)}
+judged both day types {'sessions': 101, 'trades': 300, 'per_day': 2.97, 'winners': np.float64(35.3), 'per_trade': np.float64(1.13), 'day_sum': np.float64(285.6), 'mean_day': np.float64(2.83), 't': np.float64(0.99), 'days_up': 39, 'days_down': 48, 'worst_day': np.float64(-62.8), 'best_day': np.float64(104.1)}
+window both day types {'sessions': 18, 'trades': 81, 'per_day': 4.5, 'winners': np.float64(28.4), 'per_trade': np.float64(-3.09), 'day_sum': np.float64(-262.9), 'mean_day': np.float64(-14.6), 't': np.float64(-3.44), 'days_up': 4, 'days_down': 14, 'worst_day': np.float64(-44.8), 'best_day': np.float64(20.0)}
+elapsed 110.9 s

@@ -1,0 +1,7 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+wf,found,normal,90,328,3.64,42.1,0.35,108.4,1.2,0.5,24.0,32.0,-41.5,154.8,182,-361.8,31.3,481,-287.1,38.0,74.7
+wf,found,expiry,23,0,,,,,,,,,,,181,-251.1,23.8,181,-251.1,23.8,0.0
+frozen,judged,normal,90,492,5.47,38.6,0.69,334.2,3.71,1.32,37.0,42.0,-42.8,168.2,246,375.8,36.2,634,488.0,37.9,112.2
+frozen,judged,expiry,8,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0
+frozen,window,normal,14,102,7.29,35.3,-0.38,-31.0,-2.21,-0.32,7.0,7.0,-45.5,58.4,55,272.2,40.0,126,257.6,38.9,-14.6
+frozen,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0

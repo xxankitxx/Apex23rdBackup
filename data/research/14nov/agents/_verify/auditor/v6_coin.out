@@ -1,0 +1,14 @@
+found  expiry n= 22 idea   135.7 flip  -119.4 coin-null mean     9.1 sd   84.0 z  1.51 p(null>=idea) 0.067
+found  normal n= 89 idea    30.7 flip  -331.5 coin-null mean  -149.5 sd  114.4 z  1.58 p(null>=idea) 0.059
+judged expiry n= 25 idea  -195.2 flip    99.0 coin-null mean   -47.9 sd   63.0 z -2.34 p(null>=idea) 0.992
+judged normal n= 90 idea   113.9 flip  -139.2 coin-null mean   -12.5 sd  129.5 z  0.98 p(null>=idea) 0.166
+window expiry n=  4 idea     6.6 flip   -44.9 coin-null mean   -19.4 sd   18.8 z  1.38 p(null>=idea) 0.122
+window normal n= 14 idea   -69.2 flip     7.6 coin-null mean   -31.1 sd   47.1 z -0.81 p(null>=idea) 0.723
+
+margin vs uniform-time null (primary 5 seeds), in null-sd units
+('found', 'normal') per_trade +0.34 vs -2.53 (z +3.09)  day_sum +30.7 vs -224.9 (z +3.09)
+('found', 'expiry') per_trade +6.17 vs -0.87 (z +3.27)  day_sum +135.7 vs -19.1 (z +3.27)
+('judged', 'normal') per_trade +1.27 vs -0.83 (z +1.76)  day_sum +113.9 vs -75.2 (z +1.76)
+('judged', 'expiry') per_trade -7.81 vs -1.26 (z -3.30)  day_sum -195.2 vs -31.4 (z -3.30)
+('window', 'normal') per_trade -4.94 vs -0.66 (z -1.03)  day_sum -69.2 vs -9.2 (z -1.03)
+('window', 'expiry') per_trade +1.64 vs -6.70 (z +0.92)  day_sum +6.6 vs -26.8 (z +0.92)

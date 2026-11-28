@@ -1,0 +1,187 @@
+2026-10-21 10 127.1
+2026-10-22 15 32.55
+2026-10-23 12 29.8
+2026-10-26 22 -85.9
+2026-10-28 16 -25.0
+2026-10-29 9 8.3
+2026-10-30 9 51.5
+2026-11-02 12 -12.55
+2026-11-04 14 -2.95
+2026-11-05 9 70.65
+2026-11-06 17 67.4
+2026-11-11 17 -20.75
+2026-11-12 13 -120.0
+2026-11-13 7 76.35
+2026-11-16 3 49.5
+2026-11-18 0 0
+2026-11-19 2 -8.45
+2026-11-20 3 103.55
+{
+  "routing": {
+    "normal_expansion": "regime: normal session trades t28 duo only",
+    "expiry_expansion": null,
+    "live_t28_after_30pct_loss": null,
+    "helper_with_same_history": "regime: quant veto (daily max drawdown circuit breaker: capital 70000 <= -20%)"
+  },
+  "guard_expiry_scope": "R-032: veto 1 (breadth_dir = 0.2 < 0.35 and fmv300 = -20 < -15)",
+  "expansion_floor": {
+    "display": [
+      103.0,
+      "BE_LOCK"
+    ],
+    "action_at_102_5": null
+  },
+  "infinite_bid": {
+    "action": [
+      "SELL",
+      "GIVEBACK"
+    ],
+    "peak": Infinity
+  },
+  "out_of_bounds": {
+    "exception": "IndexError",
+    "message": "index 4 is out of bounds for axis 0 with size 1"
+  },
+  "conviction_missing_inputs": {
+    "score": 38.0,
+    "tier": "IMPULSE-SCALP",
+    "badge": "IMPULSE SCALP",
+    "badge_class": "cv-scalp",
+    "p_10": 49.0,
+    "p_20": 12.0,
+    "p_30": 1.0,
+    "expected_peak": 8.5,
+    "directive": "BOOK EARLY AT +8% TO +10% (DO NOT HOLD)",
+    "guidance_detail": "Zero multi-bagger capacity detected. Harvest profits aggressively on first momentum stall between +8% and +10%. Do not attempt to hold.",
+    "holding_horizon": "2 to 6 minutes (Quick impulse capture)",
+    "trail_elasticity": "Tight Leash (85% giveback \u00b7 60s stall trigger)",
+    "scratch_rule": "Immediate scratch at +0.5% if price pauses after reaching +4.5%",
+    "explanation": {
+      "thesis": "Entered Long 25000 CE at \u20b9100.00. Trigger: audit. Initial impulse range: 25.0 pts. Market regime: NORMAL. Option delta: 0.55.",
+      "headroom": "Next key structural level is 40.0 pts away (1.3% headroom). Nearby resistance/support ceiling overhead \u2014 expect friction and potential stall.",
+      "order_flow": "Order flow depth skew is +0.00 (Even liquidity distribution). Delta momentum is aligned with CE direction.",
+      "holding_plan": "1. INITIAL RISK: Hard stop at -15.0% (\u20b985.00).\n2. EARLY CUSHION: At +4.5% gain (\u20b9104.50), floor locks +0.5% (\u20b9100.50) eliminating all downside risk.\n3. PROFIT LOCK: At +8.0% gain (\u20b9108.00), floor ratchets to +2.0% (\u20b9102.00).\n4. TARGET STRATEGY: BOOK EARLY AT +8% TO +10% (DO NOT HOLD). Expected peak: ~8.5%. Horizon: 2 to 6 minutes (Quick impulse capture)."
+    }
+  },
+  "original_paper_hash_check": {
+    "2026-11-09": true,
+    "2026-11-11": true,
+    "2026-11-12": true,
+    "2026-11-13": true,
+    "2026-11-16": true,
+    "2026-11-17": true,
+    "2026-11-18": true,
+    "2026-11-19": true,
+    "2026-11-20": true
+  },
+  "fresh_daily_1lakh_compounding.csv": {
+    "profit": 1225366.98,
+    "worst": -45886.73,
+    "green": 11,
+    "trades": 307,
+    "wins": 127,
+    "losses": 180,
+    "normal_profit": 94087.56,
+    "expiry_profit": 1131279.42
+  },
+  "upgraded_fresh_1lakh_compounding.csv": {
+    "profit": 1485568.48,
+    "worst": -38587.25,
+    "green": 14,
+    "trades": 280,
+    "wins": 125,
+    "losses": 155,
+    "normal_profit": 354289.06000000006,
+    "expiry_profit": 1131279.42
+  },
+  "system_200agents_fresh1lakh.csv": {
+    "profit": 1522065.97,
+    "worst": -37631.75,
+    "green": 16,
+    "trades": 270,
+    "wins": 121,
+    "losses": 149,
+    "normal_profit": 390786.55000000005,
+    "expiry_profit": 1131279.42
+  },
+  "oracle_filter": {
+    "baseline_count": 109,
+    "removed": 73,
+    "removed_winners": 24,
+    "baseline_points": -18.19999999999999,
+    "remaining_points": 300.24999999999994
+  },
+  "current_expansion_standalone": {
+    "trades": 190,
+    "wins": 79,
+    "losses": 111,
+    "points": 341.1000061035156
+  },
+  "oracle_combination_occupancy": {
+    "overlapping_candidates_skipped": 20,
+    "examples": [
+      {
+        "day": "2026-10-21",
+        "i_in": 1808,
+        "busy_until": 1873,
+        "src": "old_csv"
+      },
+      {
+        "day": "2026-10-21",
+        "i_in": 2043,
+        "busy_until": 3703,
+        "src": "old_csv"
+      },
+      {
+        "day": "2026-10-21",
+        "i_in": 2301,
+        "busy_until": 3703,
+        "src": "old_csv"
+      },
+      {
+        "day": "2026-10-21",
+        "i_in": 2490,
+        "busy_until": 3703,
+        "src": "old_csv"
+      },
+      {
+        "day": "2026-10-21",
+        "i_in": 2737,
+        "busy_until": 3703,
+        "src": "old_csv"
+      },
+      {
+        "day": "2026-10-21",
+        "i_in": 2919,
+        "busy_until": 3703,
+        "src": "old_csv"
+      },
+      {
+        "day": "2026-10-21",
+        "i_in": 6820,
+        "busy_until": 6987,
+        "src": "adv"
+      },
+      {
+        "day": "2026-10-21",
+        "i_in": 13629,
+        "busy_until": 14667,
+        "src": "old_csv"
+      }
+    ],
+    "normal_profit_after_sequential_filter": 110158.74553680418,
+    "caution": "Still uses oracle future filter and old source trades. Diagnostic only; not corrected Conductor profit."
+  },
+  "saved_expansion_standalone": {
+    "trades": 204,
+    "wins": 75,
+    "losses": 129,
+    "points": 14.500114440917784
+  },
+  "source_hashes": {
+    "apex\\engine\\council\\adv_expand.py": "b715b3bc40e4fd81112dae259b93cc750a5b5c42a03bac840f116ff7dd8aba83",
+    "apex\\engine\\conductor.py": "51cce50b69c854ff87d61ac12ac05bc3f48e3c29d211cfefa2fe4c682494f7d4",
+    "apex\\engine\\trade_conviction.py": "e1e69082b756cef345dcd9a204e6cf973ef3b25b944f9d3aa88b6c3e314ebd54",
+    "research\\council\\simulate_upgraded_loss_reduction.py": "eeafa66b0d8a4619646b649088203175b2911923db3e49d9fca4d324e911c516"
+  }
+}

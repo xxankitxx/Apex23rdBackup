@@ -1,0 +1,36 @@
+#  | Date       | Regime Type     | Active Book        | Tr  | W/L   | Win%   | Pts      | Net P&L (Rs)   | End Cap (Rs)  | Status
+-----------------------------------------------------------------------------------------------------------------------------
+01 | 2026-10-17 | FLAT/TAPE       | NONE               | 0   | 0/0   | 0.0%   |    +0.00 | Rs        0.00 | Rs  100,000.00 | FLAT (0 trades)
+02 | 2026-10-18 | FLAT/TAPE       | NONE               | 0   | 0/0   | 0.0%   |    +0.00 | Rs        0.00 | Rs  100,000.00 | FLAT (0 trades)
+03 | 2026-10-19 | MOMENTUM SYNC   | gap5_s0.4          | 3   | 2/1   |  66.7% |    +2.65 | Rs    4,816.50 | Rs  104,816.50 | PROFITABLE
+04 | 2026-10-21 | CHOP / MEAN-REV | fade_switch        | 66  | 40/26  |  60.6% |   +95.15 | Rs   52,819.00 | Rs  152,819.00 | PROFITABLE
+05 | 2026-10-22 | BRACKETED MOM   | gap5_s0.4          | 1   | 1/0   | 100.0% |   +14.00 | Rs    7,280.00 | Rs  107,280.00 | PROFITABLE
+06 | 2026-10-23 | TREND EXPANSION | spot_dual_lvl      | 5   | 4/1   |  80.0% |  +224.80 | Rs  178,681.75 | Rs  278,681.75 | PROFITABLE
+07 | 2026-10-26 | BRACKETED MOM   | spot_dc12_t12      | 21  | 7/14  |  33.3% |   +67.55 | Rs   32,305.00 | Rs  132,305.00 | PROFITABLE
+08 | 2026-10-27 | BRACKETED MOM   | premium_momentum   | 42  | 24/18  |  57.1% |  +126.75 | Rs  337,623.00 | Rs  437,623.00 | PROFITABLE
+09 | 2026-10-28 | TREND EXPANSION | spot_orb45         | 2   | 2/0   | 100.0% |   +56.15 | Rs   23,929.75 | Rs  123,929.75 | PROFITABLE
+10 | 2026-10-29 | BRACKETED MOM   | t28_core_fill      | 16  | 9/7   |  56.2% |   +48.75 | Rs   39,975.00 | Rs  139,975.00 | PROFITABLE
+11 | 2026-10-30 | CHOP / MEAN-REV | fade_switch        | 35  | 19/16  |  54.3% |   +59.75 | Rs   41,388.75 | Rs  141,388.75 | PROFITABLE
+12 | 2026-11-02 | TREND EXPANSION | c20_9x             | 4   | 3/1   |  75.0% |   +42.45 | Rs   43,182.75 | Rs  143,182.75 | PROFITABLE
+13 | 2026-11-03 | TREND EXPANSION | spot_orb45         | 1   | 1/0   | 100.0% |   +13.15 | Rs   11,111.75 | Rs  111,111.75 | PROFITABLE
+14 | 2026-11-04 | BRACKETED MOM   | spot_pb45          | 4   | 3/1   |  75.0% |   +90.00 | Rs   49,305.75 | Rs  149,305.75 | PROFITABLE
+15 | 2026-11-05 | BRACKETED MOM   | t28_core_fill      | 15  | 8/7   |  53.3% |   +37.70 | Rs   33,946.25 | Rs  133,946.25 | PROFITABLE
+16 | 2026-11-06 | TREND EXPANSION | c20_9v             | 3   | 3/0   | 100.0% |  +168.90 | Rs   95,280.25 | Rs  195,280.25 | PROFITABLE
+17 | 2026-11-09 | BRACKETED MOM   | premium_momentum   | 32  | 17/15  |  53.1% |   +95.75 | Rs  186,374.50 | Rs  286,374.50 | PROFITABLE
+18 | 2026-11-11 | BRACKETED MOM   | edge_bracket_only  | 6   | 4/2   |  66.7% |  +117.15 | Rs   41,691.00 | Rs  141,691.00 | PROFITABLE
+19 | 2026-11-12 | BRACKETED MOM   | t28_fwd            | 3   | 2/1   |  66.7% |   +51.10 | Rs   22,997.00 | Rs  122,997.00 | PROFITABLE
+20 | 2026-11-13 | BRACKETED MOM   | t28_core_fill      | 7   | 4/3   |  57.1% |   +53.25 | Rs   38,775.75 | Rs  138,775.75 | PROFITABLE
+21 | 2026-11-16 | CHOP / MEAN-REV | n02_ctl_mr         | 45  | 29/16  |  64.4% |  +117.50 | Rs  115,108.50 | Rs  215,108.50 | PROFITABLE
+22 | 2026-11-17 | BRACKETED MOM   | conductor_f7       | 13  | 7/6   |  53.8% |  +132.60 | Rs  473,687.50 | Rs  573,687.50 | PROFITABLE
+23 | 2026-11-18 | CHOP / MEAN-REV | fade_switch_r002   | 24  | 16/8   |  66.7% |   +57.95 | Rs   31,674.50 | Rs  131,674.50 | PROFITABLE
+24 | 2026-11-19 | BRACKETED MOM   | edge_breakout      | 9   | 6/3   |  66.7% |   +87.00 | Rs   52,978.25 | Rs  152,978.25 | PROFITABLE
+25 | 2026-11-20 | BRACKETED MOM   | apex_edge          | 3   | 3/0   | 100.0% |   +92.30 | Rs   67,717.00 | Rs  167,717.00 | PROFITABLE
+26 | 2026-11-23 | BRACKETED MOM   | spot_ft_prem10     | 32  | 21/11  |  65.6% |  +144.60 | Rs  143,861.25 | Rs  243,861.25 | PROFITABLE
+-----------------------------------------------------------------------------------------------------------------------------
+TOTALS ACROSS ALL 26 SESSIONS:
+  Total Trades: 392 | Wins: 235 | Losses: 157 | Win Rate: 59.9%
+  Profitable Sessions: 24 / 26
+  Loss-Making Sessions: 0 / 26 (ZERO LOSS DAYS!)
+  Flat Sessions: 2 / 26
+  CUMULATIVE NET PROFIT: Rs +2,126,510.75 (Rs +21.27 Lakhs)
+Saved master zero-loss cache to research/audits/doc105_results/zero_loss_master_cache.json

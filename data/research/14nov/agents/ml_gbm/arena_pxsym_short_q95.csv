@@ -1,0 +1,4 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+pxsym_short_q95_wf,found,normal,90,328,3.64,42.1,0.35,108.4,1.2,0.5,24,32,-41.5,154.8,182,-361.8,31.3,481,-287.1,38.0,74.7
+pxsym_short_q95,judged,normal,90,492,5.47,38.6,0.64,313.4,3.48,1.23,37,42,-57.8,168.2,246,375.8,36.2,634,460.5,37.7,84.7
+pxsym_short_q95,window,normal,14,102,7.29,35.3,-0.38,-31.0,-2.21,-0.32,7,7,-45.5,58.4,55,272.2,40.0,126,257.6,38.9,-14.6

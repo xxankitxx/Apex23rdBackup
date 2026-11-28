@@ -1,0 +1,18 @@
+NORMAL days, real c20_9x class per second, 2025-11-14..2026-10-16: 393 trades, 135 sessions
+  nearer of pivot / day extreme < 0.6 x          blocks   99 of  393 on  71 days | blocked: win  31 % mean  -2.65 sum    -262 | kept: win  40 % mean  +1.77 | days with both: kept better 34/59 | shuffle p 0.015
+  nearer of the two < 0.6 x: all-in day results, own trades: sum +249 -> +482; days better 52, worse 19, same 64; random removal: +339 on average, as good in 0.040 of 1000
+  kept: 294 trades on 123 sessions, win 40 %, mean +1.77 %, sum +519 (all: 393, 38 %, +0.65 %, +257)
+  Nov25-Jan26: nearer of the two < 0.6 x         blocks    6 of   60 on   5 days | blocked: win  17 % mean  -8.65 sum     -52 | kept: win  43 % mean  +3.15 | days with both: kept better 4/5 | shuffle p 0.092
+  Feb26-Apr26: nearer of the two < 0.6 x         blocks   49 of  163 on  30 days | blocked: win  35 % mean  -1.10 sum     -54 | kept: win  37 % mean  +1.07 | days with both: kept better 14/25 | shuffle p 0.270
+  May26-Jul26: nearer of the two < 0.6 x         blocks   40 of  129 on  33 days | blocked: win  30 % mean  -3.09 sum    -124 | kept: win  42 % mean  +1.39 | days with both: kept better 14/26 | shuffle p 0.044
+  Aug26-Oct26: nearer of the two < 0.6 x         blocks    4 of   41 on   3 days | blocked: win  25 % mean  -8.20 sum     -33 | kept: win  46 % mean  +2.80 | days with both: kept better 2/3 | shuffle p 0.501
+  sessions with both: 59, mean (blocked - kept) -4.22 %, t -2.53
+1-minute pattern, model option, four years: 1586 trades, 559 sessions
+  nearer of the two < 0.6 x                      blocks  309 of 1586 on 221 days | blocked: win  35 % mean  -0.53 sum    -164 | kept: win  32 % mean  -0.02 | days with both: kept better 83/167 | shuffle p 0.392
+  day extreme alone < 0.6 x                      blocks  137 of 1586 on 115 days | blocked: win  28 % mean  -2.57 sum    -352 | kept: win  33 % mean  +0.11 | days with both: kept better 50/92 | shuffle p 0.056
+1-minute pattern, REAL option bars (Nov 2024 - Jun 2025): 385 trades, 105 sessions
+  nearer of the two < 0.6 x                      blocks   66 of  385 on  45 days | blocked: win  30 % mean  +0.03 sum      +2 | kept: win  28 % mean  -0.78 | days with both: kept better 19/40 | shuffle p 0.489
+  day extreme alone < 0.6 x                      blocks   18 of  385 on  17 days | blocked: win  28 % mean  -1.11 sum     -20 | kept: win  28 % mean  -0.62 | days with both: kept better 9/16 | shuffle p 0.192
+EXPIRY days, real class per second: 639 trades, 48 sessions
+  day extreme < 0.5 x                            blocks  152 of  639 on  45 days | blocked: win  28 % mean  -1.83 sum    -279 | kept: win  32 % mean  -0.24 | days with both: kept better 26/44 | shuffle p 0.290
+  expiry, day extreme < 0.5 x: all-in day results, own trades: sum -579 -> -380; days better 34, worse 11, same 3; random removal: -463 on average, as good in 0.344 of 1000

@@ -1,0 +1,116 @@
+fidelity: fastlab (vectorised) against the engine's book on the sessions before expiry
+  2026-10-26 thr_sis: engine 15 trades sum +183.9 | fastlab 15 trades sum +177.1 | same entry minute 15
+  2026-10-26 thr_hw: engine 20 trades sum -120.4 | fastlab 18 trades sum +121.5 | same entry minute 10
+  2026-11-06 thr_sis: engine 13 trades sum +75.6 | fastlab 13 trades sum +76.7 | same entry minute 13
+  2026-11-06 thr_hw: engine 12 trades sum +176.8 | fastlab 12 trades sum +175.7 | same entry minute 12
+
+own-book day sums (plain sum of trade %), mix books:
+  ts_mix {'10-19': (23, -53), '10-21': (11, 96), '10-26': (15, 184), '10-27': (23, -11), '10-29': (8, 25), '11-03': (20, 16), '11-04': (11, 78), '11-06': (13, 76), '11-09': (27, 90), '11-11': (13, 28), '11-12': (9, 11), '11-13': (11, -53), '11-16': (13, -74)} total 412 n 197 winners 76
+  th_mix {'10-19': (24, -22), '10-21': (10, 90), '10-26': (20, -120), '10-27': (25, 86), '10-29': (10, 2), '11-03': (23, -64), '11-04': (13, 31), '11-06': (12, 177), '11-09': (30, 84), '11-11': (13, 7), '11-12': (11, -3), '11-13': (10, -27), '11-16': (12, 12)} total 253 n 213 winners 78
+
+=== pool + ['ts_mix']: idle threshold scan (all sessions)
+idle>=0                                        sum   +427.1 diff  -508.4 (w/o best day  -589.9) better 5 worse 8 p 0.42 | acct trades 214 W89 L125 c20 58 | extra 156 (W 59, 13 days, own sum +156)
+        diff by day: 10-19 -12  10-21 -24  10-26 +20  10-27 -483  10-29 -12  11-03 +28  11-04 +82  11-06 -25  11-09 -41  11-11 +9  11-12 +10  11-13 -17  11-16 -44
+idle>=15                                       sum   +606.0 diff  -329.5 (w/o best day  -353.0) better 6 worse 7 p 0.23 | acct trades 136 W67 L69 c20 91 | extra 45 (W 18, 13 days, own sum -97)
+idle>=30                                       sum   +861.0 diff   -74.6 (w/o best day  -151.4) better 4 worse 7 p 0.61 | acct trades 117 W54 L63 c20 97 | extra 20 (W 5, 11 days, own sum -31)
+idle>=45                                       sum  +1013.0 diff   +77.5 (w/o best day   +21.4) better 4 worse 1 p 0.19 | acct trades 112 W58 L54 c20 102 | extra 10 (W 5, 5 days, own sum +52)
+idle>=60                                       sum  +1103.8 diff  +168.3 (w/o best day   +62.4) better 3 worse 2 p 0.25 | acct trades 110 W57 L53 c20 103 | extra 7 (W 3, 5 days, own sum +81)
+        diff by day: 10-26 +56  11-04 -7  11-06 +106  11-11 -6  11-16 +19
+idle>=75                                       sum  +1108.9 diff  +173.4 (w/o best day   +67.5) better 3 worse 2 p 0.25 | acct trades 109 W57 L52 c20 103 | extra 6 (W 3, 5 days, own sum +88)
+idle>=90                                       sum   +919.0 diff   -16.5 (w/o best day  -122.4) better 1 worse 4 p 0.75 | acct trades 108 W54 L54 c20 102 | extra 6 (W 1, 5 days, own sum +12)
+idle>=120                                      sum   +918.7 diff   -16.9 (w/o best day   -16.9) better 0 worse 2 p 0.50 | acct trades 105 W54 L51 c20 103 | extra 2 (W 0, 2 days, own sum -21)
+idle>=150                                      sum   +922.9 diff   -12.6 (w/o best day   -12.6) better 0 worse 2 p 0.50 | acct trades 104 W54 L50 c20 102 | extra 2 (W 1, 2 days, own sum -7)
+
+=== pool + ['th_mix']: idle threshold scan (all sessions)
+idle>=0                                        sum   +755.4 diff  -180.1 (w/o best day  -419.6) better 6 worse 7 p 0.75 | acct trades 225 W91 L134 c20 44 | extra 181 (W 68, 13 days, own sum +337)
+        diff by day: 10-19 +3  10-21 +11  10-26 -315  10-27 -194  10-29 -39  11-03 +3  11-04 +31  11-06 +240  11-09 +122  11-11 -15  11-12 -2  11-13 -2  11-16 -24
+idle>=15                                       sum   +866.6 diff   -68.9 (w/o best day  -102.7) better 7 worse 6 p 0.77 | acct trades 134 W65 L69 c20 88 | extra 46 (W 18, 13 days, own sum +83)
+idle>=30                                       sum   +862.4 diff   -73.2 (w/o best day  -172.6) better 6 worse 5 p 0.93 | acct trades 118 W58 L60 c20 94 | extra 24 (W 10, 11 days, own sum +109)
+idle>=45                                       sum   +958.6 diff   +23.1 (w/o best day    -2.8) better 4 worse 4 p 0.54 | acct trades 113 W58 L55 c20 99 | extra 14 (W 7, 8 days, own sum +101)
+idle>=60                                       sum  +1143.0 diff  +207.4 (w/o best day   +83.9) better 4 worse 2 p 0.22 | acct trades 112 W60 L52 c20 102 | extra 10 (W 6, 6 days, own sum +86)
+        diff by day: 10-26 +70  11-04 -4  11-06 +124  11-11 -5  11-13 +21  11-16 +2
+idle>=75                                       sum  +1121.6 diff  +186.1 (w/o best day   +62.6) better 3 worse 2 p 0.44 | acct trades 109 W57 L52 c20 103 | extra 6 (W 3, 5 days, own sum +69)
+idle>=90                                       sum   +993.5 diff   +58.0 (w/o best day   -65.5) better 2 worse 3 p 0.94 | acct trades 109 W56 L53 c20 103 | extra 6 (W 2, 5 days, own sum +32)
+idle>=120                                      sum   +942.2 diff    +6.6 (w/o best day    -9.8) better 1 worse 2 p 1.00 | acct trades 105 W55 L50 c20 102 | extra 3 (W 2, 3 days, own sum +81)
+idle>=150                                      sum   +938.9 diff    +3.4 (w/o best day   -13.0) better 1 worse 2 p 1.00 | acct trades 104 W54 L50 c20 101 | extra 3 (W 2, 3 days, own sum +84)
+
+=== pool + ['ts_mix', 'th_mix']: idle threshold scan (all sessions)
+idle>=0                                        sum   +332.2 diff  -603.3 (w/o best day  -669.3) better 7 worse 6 p 0.44 | acct trades 239 W93 L146 c20 41 | extra 198 (W 70, 13 days, own sum +161)
+        diff by day: 10-19 +28  10-21 +23  10-26 -289  10-27 -428  10-29 -29  11-03 +6  11-04 +30  11-06 +28  11-09 +66  11-11 -1  11-12 +0  11-13 -16  11-16 -21
+idle>=15                                       sum   +713.9 diff  -221.7 (w/o best day  -263.3) better 7 worse 6 p 0.44 | acct trades 140 W69 L71 c20 83 | extra 57 (W 24, 13 days, own sum +95)
+idle>=30                                       sum   +767.6 diff  -167.9 (w/o best day  -246.8) better 6 worse 6 p 0.70 | acct trades 121 W55 L66 c20 92 | extra 29 (W 10, 12 days, own sum +55)
+idle>=45                                       sum   +965.5 diff   +30.0 (w/o best day    +4.1) better 4 worse 4 p 0.44 | acct trades 113 W57 L56 c20 99 | extra 14 (W 6, 8 days, own sum +116)
+idle>=60                                       sum  +1160.2 diff  +224.6 (w/o best day  +101.1) better 4 worse 2 p 0.12 | acct trades 112 W60 L52 c20 102 | extra 10 (W 6, 6 days, own sum +110)
+        diff by day: 10-26 +70  11-04 -4  11-06 +124  11-11 -5  11-13 +21  11-16 +19
+idle>=75                                       sum  +1141.2 diff  +205.7 (w/o best day   +82.2) better 3 worse 2 p 0.25 | acct trades 109 W57 L52 c20 103 | extra 6 (W 3, 5 days, own sum +97)
+idle>=90                                       sum   +952.1 diff   +16.5 (w/o best day  -107.0) better 2 worse 3 p 0.94 | acct trades 108 W55 L53 c20 102 | extra 6 (W 2, 5 days, own sum +37)
+idle>=120                                      sum   +913.6 diff   -22.0 (w/o best day   -22.0) better 0 worse 3 p 0.25 | acct trades 105 W54 L51 c20 102 | extra 3 (W 1, 3 days, own sum +45)
+idle>=150                                      sum   +917.8 diff   -17.7 (w/o best day   -17.7) better 0 worse 3 p 0.25 | acct trades 104 W54 L50 c20 101 | extra 3 (W 2, 3 days, own sum +59)
+
+=== pool + ['ts_fast']: idle threshold scan (all sessions)
+idle>=0                                        sum   +456.3 diff  -479.2 (w/o best day  -560.7) better 5 worse 7 p 0.51 | acct trades 202 W85 L117 c20 58 | extra 144 (W 55, 12 days, own sum +211)
+        diff by day: 10-19 -12  10-21 -24  10-26 +3  10-27 -483  10-29 -12  11-03 +28  11-04 +82  11-06 -23  11-09 -41  11-11 +9  11-12 +10  11-13 -17
+idle>=15                                       sum   +639.3 diff  -296.3 (w/o best day  -319.8) better 6 worse 6 p 0.38 | acct trades 131 W65 L66 c20 91 | extra 40 (W 16, 12 days, own sum -41)
+idle>=30                                       sum   +891.1 diff   -44.4 (w/o best day  -121.5) better 4 worse 6 p 0.73 | acct trades 113 W54 L59 c20 97 | extra 16 (W 5, 10 days, own sum +18)
+idle>=45                                       sum   +991.4 diff   +55.9 (w/o best day    +8.8) better 3 worse 1 p 0.38 | acct trades 109 W57 L52 c20 102 | extra 7 (W 4, 4 days, own sum +27)
+idle>=60                                       sum  +1075.5 diff  +140.0 (w/o best day   +34.1) better 2 worse 2 p 0.50 | acct trades 108 W56 L52 c20 103 | extra 5 (W 2, 4 days, own sum +49)
+        diff by day: 10-26 +47  11-04 -7  11-06 +106  11-11 -6
+idle>=75                                       sum  +1080.6 diff  +145.1 (w/o best day   +39.2) better 2 worse 2 p 0.50 | acct trades 107 W56 L51 c20 103 | extra 4 (W 2, 4 days, own sum +56)
+idle>=90                                       sum   +929.5 diff    -6.0 (w/o best day  -111.9) better 1 worse 3 p 0.88 | acct trades 106 W54 L52 c20 102 | extra 4 (W 1, 4 days, own sum +26)
+idle>=120                                      sum   +930.8 diff    -4.7 (w/o best day    -4.7) better 0 worse 1 p 1.00 | acct trades 104 W54 L50 c20 103 | extra 1 (W 0, 1 days, own sum -6)
+idle>=150                                      sum   +933.5 diff    -2.0 (w/o best day    -2.0) better 0 worse 1 p 1.00 | acct trades 103 W54 L49 c20 102 | extra 1 (W 1, 1 days, own sum +6)
+
+=== pool + ['th_fast']: idle threshold scan (all sessions)
+idle>=0                                        sum  +1079.8 diff  +144.3 (w/o best day   -92.3) better 6 worse 6 p 0.70 | acct trades 212 W92 L120 c20 45 | extra 167 (W 68, 12 days, own sum +504)
+        diff by day: 10-19 +3  10-21 +11  10-26 -11  10-27 -194  10-29 -39  11-03 +3  11-04 +31  11-06 +237  11-09 +122  11-11 -15  11-12 -2  11-13 -2
+idle>=15                                       sum   +813.4 diff  -122.1 (w/o best day  -153.8) better 6 worse 6 p 0.50 | acct trades 130 W63 L67 c20 88 | extra 42 (W 16, 12 days, own sum +49)
+idle>=30                                       sum  +1192.2 diff  +256.7 (w/o best day  +147.9) better 6 worse 4 p 0.10 | acct trades 115 W59 L56 c20 95 | extra 20 (W 10, 10 days, own sum +163)
+idle>=45                                       sum   +994.7 diff   +59.2 (w/o best day   +19.3) better 3 worse 4 p 0.31 | acct trades 110 W56 L54 c20 99 | extra 11 (W 5, 7 days, own sum +106)
+idle>=60                                       sum  +1131.1 diff  +195.6 (w/o best day   +72.0) better 3 worse 2 p 0.25 | acct trades 109 W58 L51 c20 102 | extra 7 (W 4, 5 days, own sum +78)
+        diff by day: 10-26 +60  11-04 -4  11-06 +124  11-11 -5  11-13 +21
+idle>=75                                       sum  +1109.8 diff  +174.3 (w/o best day   +50.7) better 2 worse 2 p 0.50 | acct trades 107 W56 L51 c20 103 | extra 4 (W 2, 4 days, own sum +62)
+idle>=90                                       sum   +992.1 diff   +56.6 (w/o best day   -67.0) better 1 worse 3 p 1.00 | acct trades 107 W55 L52 c20 103 | extra 4 (W 1, 4 days, own sum +28)
+idle>=120                                      sum   +925.2 diff   -10.3 (w/o best day   -10.3) better 0 worse 2 p 0.50 | acct trades 104 W54 L50 c20 102 | extra 2 (W 1, 2 days, own sum +60)
+idle>=150                                      sum   +922.0 diff   -13.6 (w/o best day   -13.6) better 0 worse 2 p 0.50 | acct trades 103 W53 L50 c20 101 | extra 2 (W 1, 2 days, own sum +62)
+
+=== by day type, both mix books, idle >= 60 and >= 45, 75
+idle>=45 on far days                           sum   +935.8 diff    +0.3 (w/o best day   -20.9) better 1 worse 3 p 1.00 | acct trades 108 W55 L53 c20 102 | extra 6 (W 1, 4 days, own sum -19)
+idle>=60 on far days                           sum   +947.6 diff   +12.0 (w/o best day    -9.2) better 1 worse 2 p 1.00 | acct trades 107 W56 L51 c20 102 | extra 5 (W 2, 3 days, own sum +3)
+        diff by day: 11-04 -4  11-11 -5  11-13 +21
+idle>=75 on far days                           sum   +928.7 diff    -6.9 (w/o best day    -6.9) better 0 worse 2 p 0.50 | acct trades 105 W54 L51 c20 103 | extra 2 (W 0, 2 days, own sum -11)
+idle>=45 on d1 days                            sum   +939.4 diff    +3.8 (w/o best day    -8.5) better 2 worse 1 p 0.75 | acct trades 108 W56 L52 c20 101 | extra 7 (W 4, 3 days, own sum +94)
+idle>=60 on d1 days                            sum  +1148.1 diff  +212.6 (w/o best day   +89.1) better 3 worse 0 p 0.25 | acct trades 108 W58 L50 c20 103 | extra 5 (W 4, 3 days, own sum +108)
+        diff by day: 10-26 +70  11-06 +124  11-16 +19
+idle>=75 on d1 days                            sum  +1148.0 diff  +212.5 (w/o best day   +89.0) better 3 worse 0 p 0.25 | acct trades 107 W57 L50 c20 103 | extra 4 (W 3, 3 days, own sum +108)
+idle>=45 on expiry days                        sum   +961.4 diff   +25.9 (w/o best day    +0.0) better 1 worse 0 p 1.00 | acct trades 103 W54 L49 c20 102 | extra 1 (W 1, 1 days, own sum +40)
+idle>=60 on expiry days                        sum   +935.5 diff    +0.0 (w/o best day    +0.0) better 0 worse 0 p 1.00 | acct trades 103 W54 L49 c20 103 | extra 0 (W 0, 0 days, own sum +0)
+        diff by day: 
+idle>=75 on expiry days                        sum   +935.5 diff    +0.0 (w/o best day    +0.0) better 0 worse 0 p 1.00 | acct trades 103 W54 L49 c20 103 | extra 0 (W 0, 0 days, own sum +0)
+idle>=45 on far+d1 days                        sum   +939.6 diff    +4.1 (w/o best day   -17.1) better 3 worse 4 p 0.81 | acct trades 113 W57 L56 c20 100 | extra 13 (W 5, 7 days, own sum +76)
+idle>=60 on far+d1 days                        sum  +1160.2 diff  +224.6 (w/o best day  +101.1) better 4 worse 2 p 0.12 | acct trades 112 W60 L52 c20 102 | extra 10 (W 6, 6 days, own sum +110)
+        diff by day: 10-26 +70  11-04 -4  11-06 +124  11-11 -5  11-13 +21  11-16 +19
+idle>=75 on far+d1 days                        sum  +1141.2 diff  +205.7 (w/o best day   +82.2) better 3 worse 2 p 0.25 | acct trades 109 W57 L52 c20 103 | extra 6 (W 3, 5 days, own sum +97)
+idle>=45 on far+expiry days                    sum   +961.7 diff   +26.2 (w/o best day    +0.3) better 2 worse 3 p 0.50 | acct trades 108 W55 L53 c20 101 | extra 7 (W 2, 5 days, own sum +21)
+idle>=60 on far+expiry days                    sum   +947.6 diff   +12.0 (w/o best day    -9.2) better 1 worse 2 p 1.00 | acct trades 107 W56 L51 c20 102 | extra 5 (W 2, 3 days, own sum +3)
+        diff by day: 11-04 -4  11-11 -5  11-13 +21
+idle>=75 on far+expiry days                    sum   +928.7 diff    -6.9 (w/o best day    -6.9) better 0 worse 2 p 0.50 | acct trades 105 W54 L51 c20 103 | extra 2 (W 0, 2 days, own sum -11)
+variants in this script: 60
+FINAL CHECK idle>=60, ts_mix+th_mix            sum  +1160.2 diff  +224.6 (w/o best day  +101.1) better 4 worse 2 p 0.12 | acct trades 112 W60 L52 c20 102 | extra 10 (W 6, 6 days, own sum +110)
+        diff by day: 10-26 +70  11-04 -4  11-06 +124  11-11 -5  11-13 +21  11-16 +19
+   10-26 d1     th_mix  13:08:59 -> 13:30:01 CE 22600  +19.3 %  COUNCIL RAMP_LOCK
+   11-04 far    th_mix  10:19 -> 10:33 PE 23900   +3.7 %  TRAIL
+   11-04 far    th_mix  13:54 -> 14:03 CE 23850  -10.0 %  TRAIL
+   11-06 d1     th_mix  12:58:42 -> 14:05:34 CE 24650  +58.6 %  COUNCIL FWD_TRAIL
+   11-11 far    th_mix  10:19 -> 10:30 PE 25450   -0.3 %  TRAIL
+   11-11 far    ts_mix  11:32 -> 12:11 CE 25350   -5.6 %  TRAIL
+   11-13 far    th_mix  14:23 -> 15:01 CE 25050  +14.9 %  FLOOR
+   11-16 d1     ts_mix  11:48:45 -> 12:14:56 CE 25200  +42.6 %  COUNCIL GIVEBACK
+   11-16 d1     ts_mix  13:36:48 -> 13:53:24 CE 25200  -12.9 %  COUNCIL FWD_TRAIL
+   11-16 d1     th_mix  14:58:07 -> 15:20:00 CE 25200   +0.1 %  TIME (council forced flat)
+
+lab.compare on that account (20,000 sign flips):
+new - old: sum +224.6, mean +17.28 a day, better on 4, worse on 2, same on 7; sign-flip p 0.122
+  10-19 +0  10-21 +0  10-26 +70  10-27 +0  10-29 +0  11-03 +0  11-04 -4  11-06 +124  11-09 +0  11-11 -5  11-12 +0  11-13 +21  11-16 +19
+sum +1160.2 %  (without best day +628.1)  days up 9/13  worst -36.3  trades 112  winners 60  losers 52  win rate 54%  expiry +560.7 normal +599.4
+  10-19 +22  10-21 +48  10-26 +331  10-27 +532  10-29 +25  11-03 -36  11-04 -31  11-06 +224  11-09 +43  11-11 +4  11-12 -4  11-13 -2  11-16 +5
+  owners: {'c20_9y': 84, 'c20_9s': 9, 'c20_9t': 8, 'th_mix': 7, 'ts_mix': 3, 'c20_9v': 1}

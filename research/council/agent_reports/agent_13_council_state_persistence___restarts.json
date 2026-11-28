@@ -1,0 +1,18 @@
+{
+  "agent_id": 13,
+  "agent_name": "Council State Persistence & Restarts",
+  "target_module": "apex/engine/council/c20_9x.py",
+  "core_focus": "Position serialization, earned_floor_val, earned_floor_kind, and pb_i survival",
+  "timestamp": "2026-11-21T01:59:57.685952",
+  "status": "COMPLETED",
+  "findings": [
+    "Council earned floor (earned_floor_val, earned_floor_kind, pb_i) now persists in pos dictionary across restarts.",
+    "Strategy instance re-initialization restores the exact ratchet state without resetting timers."
+  ],
+  "mathematical_improvements": [
+    "Atomic state snapshotting to disk upon every floor ratchet event to prevent crash loss.",
+    "Integrate replay recovery validation on warm startup."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "Eliminates tail risk of losing floor protection during intraday process restarts."
+}

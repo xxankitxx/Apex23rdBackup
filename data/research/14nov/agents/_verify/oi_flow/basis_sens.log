@@ -1,0 +1,51 @@
+claim judged trade days: ['2026-02-10', '2026-02-24', '2026-03-02', '2026-03-10', '2026-03-17', '2026-03-24', '2026-03-30', '2026-04-07', '2026-04-28', '2026-05-05'] 40
+my judged days: ['2026-02-10', '2026-02-17', '2026-02-24', '2026-03-02', '2026-03-10', '2026-03-17', '2026-03-24', '2026-03-30', '2026-04-07', '2026-04-13', '2026-04-21', '2026-04-28', '2026-05-05']
+found 2026-05-12
+found 2026-05-19
+found 2026-05-26
+found 2026-06-02
+found 2026-06-09
+found 2026-06-16
+found 2026-06-23
+found 2026-06-30
+found 2026-07-07
+found 2026-07-14
+found 2026-07-21
+found 2026-07-28
+found 2026-08-04
+found 2026-08-11
+found 2026-08-18
+found 2026-08-25
+found 2026-09-01
+found 2026-09-08
+found 2026-09-15
+found 2026-09-22
+found 2026-09-29
+found 2026-10-06
+found 2026-10-13
+judged 2026-02-10
+judged 2026-02-17
+judged 2026-02-24
+judged 2026-03-02
+judged 2026-03-10
+judged 2026-03-17
+judged 2026-03-24
+judged 2026-03-30
+judged 2026-04-07
+judged 2026-04-13
+judged 2026-04-21
+judged 2026-04-28
+judged 2026-05-05
+window 2026-10-19
+window 2026-10-27
+window 2026-11-03
+window 2026-11-09
+shift -10 {'found': {'trades': 100, 'per_trade': np.float64(6.24), 'day_sum': np.float64(394.1), 't': np.float64(1.78)}, 'judged': {'trades': 43, 'per_trade': np.float64(2.98), 'day_sum': np.float64(91.2), 't': np.float64(0.59)}, 'window': {'trades': 17, 'per_trade': np.float64(-7.06), 'day_sum': np.float64(-119.4), 't': np.float64(-3.05)}}
+shift -5 {'found': {'trades': 94, 'per_trade': np.float64(7.29), 'day_sum': np.float64(490.2), 't': np.float64(2.19)}, 'judged': {'trades': 42, 'per_trade': np.float64(3.04), 'day_sum': np.float64(92.4), 't': np.float64(0.59)}, 'window': {'trades': 17, 'per_trade': np.float64(-7.33), 'day_sum': np.float64(-122.2), 't': np.float64(-3.01)}}
+shift 0 {'found': {'trades': 93, 'per_trade': np.float64(8.77), 'day_sum': np.float64(594.2), 't': np.float64(2.59)}, 'judged': {'trades': 42, 'per_trade': np.float64(3.11), 'day_sum': np.float64(95.1), 't': np.float64(0.61)}, 'window': {'trades': 16, 'per_trade': np.float64(-12.95), 'day_sum': np.float64(-131.8), 't': np.float64(-2.01)}}
+shift 5 {'found': {'trades': 89, 'per_trade': np.float64(6.08), 'day_sum': np.float64(348.2), 't': np.float64(1.5)}, 'judged': {'trades': 42, 'per_trade': np.float64(3.02), 'day_sum': np.float64(91.0), 't': np.float64(0.58)}, 'window': {'trades': 15, 'per_trade': np.float64(-12.81), 'day_sum': np.float64(-128.7), 't': np.float64(-2.06)}}
+shift 10 {'found': {'trades': 85, 'per_trade': np.float64(6.5), 'day_sum': np.float64(375.2), 't': np.float64(1.55)}, 'judged': {'trades': 40, 'per_trade': np.float64(3.78), 'day_sum': np.float64(106.8), 't': np.float64(0.71)}, 'window': {'trades': 15, 'per_trade': np.float64(-12.81), 'day_sum': np.float64(-128.7), 't': np.float64(-2.06)}}
+judged days with my trades but no claim trades: ['2026-02-17']
+judged without 2026-02-17 {'sessions': 12, 'trades': 40, 'per_day': 3.33, 'winners': np.float64(40.0), 'per_trade': np.float64(3.7), 'day_sum': np.float64(112.2), 't': np.float64(0.73)}
+judged without 2026-04-13 {'sessions': 12, 'trades': 42, 'per_day': 3.5, 'winners': np.float64(38.1), 'per_trade': np.float64(3.11), 'day_sum': np.float64(95.1), 't': np.float64(0.61)}
+judged without 2026-04-21 {'sessions': 12, 'trades': 42, 'per_day': 3.5, 'winners': np.float64(38.1), 'per_trade': np.float64(3.11), 'day_sum': np.float64(95.1), 't': np.float64(0.61)}

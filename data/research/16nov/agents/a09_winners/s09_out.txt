@@ -1,0 +1,64 @@
+c20_9y trades on the 12 cached sessions: 87  with a bid path: 87  without: 0
+check: peak of the cached bid path against the engine's recorded peak_pts: correlation 1.000, median abs difference 0.35 pts
+
+== TP(X) on the 56 expiry-day trades (4 days). The shadow twin tp_c20_9y uses X = 0.60.
+setting  trades_changed  better  worse  days_changed  days_better  days_worse  sum_change  worst_day_change
+    0.3              18      10      8             3            1           2        12.1             -28.8
+    0.4              14       8      6             3            1           2        51.7              -7.1
+    0.5               8       6      2             3            2           1        24.4              -6.3
+   0.55               8       6      2             3            3           0        52.0               3.1
+    0.6               6       5      1             3            3           0        52.5              14.0
+   0.65               4       3      1             3            3           0        37.7               2.1
+    0.7               3       2      1             3            2           1        25.7              -3.7
+    0.8               2       2      0             2            2           0        22.1               2.3
+    0.9               1       1      0             1            1           0        28.6              28.6
+    1.0               1       1      0             1            1           0        28.6              28.6
+
+   the same overlay on NORMAL days (the twin does not do this; shown to see whether the idea is expiry-specific):
+== TP(X) on the 31 normal-day trades (8 days)
+setting  trades_changed  better  worse  days_changed  days_better  days_worse  sum_change  worst_day_change
+    0.3               7       3      4             4            0           4      -134.4             -51.1
+    0.4               4       0      4             4            0           4      -126.3             -49.9
+    0.5               4       1      3             4            1           3       -84.3             -40.3
+    0.6               4       1      3             4            1           3       -46.2             -30.6
+    0.7               3       0      3             3            0           3       -29.9             -18.9
+    0.8               2       0      2             2            0           2        -5.1              -4.9
+
+== STALL(AFTER, PK, BAND) on the 31 normal-day trades (8 days). The shadow twin st15_c20_9y uses (900, 0.08, 0.04).
+           setting  trades_changed  better  worse  days_changed  days_better  days_worse  sum_change  worst_day_change
+ (600, 0.06, 0.03)               7       4      3             5            3           2         7.7              -2.2
+ (600, 0.06, 0.04)               9       5      4             5            3           2        20.6              -1.5
+ (600, 0.06, 0.06)               9       5      4             5            3           2        17.6              -1.5
+ (600, 0.08, 0.03)               7       4      3             5            3           2         7.7              -2.2
+ (600, 0.08, 0.04)               9       5      4             5            3           2        20.6              -1.5
+ (600, 0.08, 0.06)              10       5      5             6            3           3       -48.1             -65.7
+  (600, 0.1, 0.03)               9       5      4             6            4           2       -55.1             -68.7
+  (600, 0.1, 0.04)              11       6      5             6            4           2       -41.0             -68.3
+  (600, 0.1, 0.06)              11       6      5             6            4           2       -41.4             -65.7
+ (900, 0.06, 0.03)               4       4      0             4            4           0        19.9               0.2
+ (900, 0.06, 0.04)               6       5      1             4            3           1        20.2              -1.0
+ (900, 0.06, 0.06)               6       5      1             4            3           1        18.7              -1.0
+ (900, 0.08, 0.03)               5       5      0             5            5           0        30.6               0.2
+ (900, 0.08, 0.04)               7       6      1             5            4           1        31.1              -1.0
+ (900, 0.08, 0.06)               7       6      1             5            4           1        32.0              -1.0
+  (900, 0.1, 0.03)               5       5      0             5            5           0        30.6               0.2
+  (900, 0.1, 0.04)               7       6      1             5            4           1        31.1              -1.0
+  (900, 0.1, 0.06)               7       6      1             5            4           1        32.0              -1.0
+(1200, 0.06, 0.03)               2       2      0             2            2           0         9.1               0.2
+(1200, 0.06, 0.04)               3       3      0             2            2           0        16.3               0.2
+(1200, 0.06, 0.06)               3       3      0             2            2           0        16.3               0.2
+(1200, 0.08, 0.03)               4       4      0             4            4           0        18.5               0.2
+(1200, 0.08, 0.04)               5       5      0             4            4           0        25.7               0.2
+(1200, 0.08, 0.06)               5       5      0             4            4           0        25.7               0.2
+ (1200, 0.1, 0.03)               5       5      0             5            5           0        19.9               0.2
+ (1200, 0.1, 0.04)               6       6      0             5            5           0        27.2               0.2
+ (1200, 0.1, 0.06)               6       6      0             5            5           0        27.2               0.2
+
+   and on EXPIRY days (the twin does not do this; expiry trades already have a 15-minute clock):
+== STALL on the 56 expiry-day trades
+          setting  trades_changed  better  worse  days_changed  days_better  days_worse  sum_change  worst_day_change
+(300, 0.08, 0.04)              11       4      7             4            1           3      -103.3             -51.5
+(450, 0.08, 0.04)               4       2      2             3            2           1        -1.9              -7.0
+(600, 0.08, 0.04)               2       1      1             2            1           1         0.0             -11.0
+
+variants in this script: 10 + 6 + 27 + 3 = 46 (robustness of two existing rules, nothing selected from it)

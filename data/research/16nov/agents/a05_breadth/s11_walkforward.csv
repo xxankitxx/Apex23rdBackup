@@ -1,0 +1,9 @@
+test_day,history_days,history_trades,tried,past_size_and_sign,eligible,base_day,A_cond,B_cond,A_diff,A_blk,B_diff,B_blk,C_diff,C_blk
+2026-11-03,5,39,558,1,1,-36.3,agree_same < 7,agree_same < 7,33.9,0 (0L/0W),33.9,0 (0L/0W),33.9,0 (0L/0W)
+2026-11-04,6,48,564,2,1,-26.7,agree_same < 6.4,agree_same < 6.4,2.4,1 (1L/0W),2.4,1 (1L/0W),2.4,1 (1L/0W)
+2026-11-06,7,53,567,8,1,100.2,agree_same < 6.4,agree_same < 6.4,-6.0,0 (0L/0W),-6.0,0 (0L/0W),-6.0,0 (0L/0W)
+2026-11-09,8,56,566,3,1,43.2,agree_same < 7,agree_same < 7,-23.5,8 (4L/4W),-23.5,8 (4L/4W),-23.5,8 (4L/4W)
+2026-11-11,9,76,568,6,3,9.0,ep_first == 'ICICIBANK',ep_n_cross < 7,0.0,0 (0L/0W),-18.4,0 (0L/0W),-1.6,2 (2L/0W)
+2026-11-12,10,79,569,9,4,-4.0,breadth900_dir < 0.5 and hw_at_ext30 < 0.05,ep_n_cross < 7.2,0.0,0 (0L/0W),7.6,1 (1L/0W),7.6,1 (1L/0W)
+2026-11-13,11,83,572,9,4,-23.5,breadth900_dir < 0.5 and hw_at_ext30 < 0.05,ep_n_cross < 7,0.0,0 (0L/0W),0.0,0 (0L/0W),0.0,0 (0L/0W)
+2026-11-16,12,87,573,12,4,-14.1,breadth900_dir < 0.5 and hw_at_ext30 < 0.05,ep_n_cross < 7.4,0.0,0 (0L/0W),0.0,0 (0L/0W),0.0,0 (0L/0W)

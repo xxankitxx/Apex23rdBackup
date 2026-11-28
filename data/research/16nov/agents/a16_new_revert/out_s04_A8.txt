@@ -1,0 +1,11 @@
+A8: 5 exit sets in 71 s
+A8_X0                        n  19 days  8 win   6 ( 32%) mean  -0.7 sumtr   -13.7 daysum   -18.5 exbest   -37.3 up/dn 2/6 worst  -11.8 | 10-21:-5 10-26:-5 10-29:-5 11-04:+19 11-06:-8 11-11:-3 11-12:+1 11-13:-12
+A8_X1                        n  19 days  8 win   8 ( 42%) mean  -1.2 sumtr   -22.4 daysum   -32.7 exbest   -52.9 up/dn 2/6 worst  -13.2 | 10-21:-13 10-26:-11 10-29:-6 11-04:+3 11-06:+20 11-11:-10 11-12:-10 11-13:-6
+A8_X2                        n  18 days  8 win   7 ( 39%) mean  -0.8 sumtr   -15.2 daysum   -18.3 exbest   -39.9 up/dn 2/6 worst  -15.8 | 10-21:-6 10-26:+4 10-29:-8 11-04:-0 11-06:+22 11-11:-3 11-12:-11 11-13:-16
+A8_X3                        n  20 days  8 win  10 ( 50%) mean  +1.3 sumtr   +26.7 daysum   +28.4 exbest    +6.4 up/dn 4/4 worst  -19.4 | 10-21:-2 10-26:+8 10-29:-4 11-04:+21 11-06:-1 11-11:+3 11-12:+22 11-13:-19
+A8_X4                        n  19 days  8 win   8 ( 42%) mean  -4.2 sumtr   -80.3 daysum   -89.1 exbest  -112.1 up/dn 1/7 worst  -36.6 | 10-21:-13 10-26:-37 10-29:-1 11-04:-22 11-06:+23 11-11:-17 11-12:-17 11-13:-6
+A8_X0                        pooled: account  +814.4 (diff -121.2, better 1, worse 5, p 0.15) took 15 on 6 days, 5 winners, their sum -19.6 | 10-26:-83 11-04:-0 11-06:-18 11-11:-21 11-12:+10 11-13:-10
+A8_X1                        pooled: account  +856.5 (diff  -79.0, better 3, worse 3, p 0.69) took 15 on 6 days, 7 winners, their sum -8.9 | 10-26:-98 11-04:-10 11-06:+40 11-11:-26 11-12:+11 11-13:+4
+A8_X2                        pooled: account  +880.1 (diff  -55.5, better 1, worse 5, p 0.53) took 13 on 6 days, 6 winners, their sum -4.3 | 10-26:-56 11-04:-6 11-06:+42 11-11:-20 11-12:-4 11-13:-12
+A8_X3                        pooled: account  +883.5 (diff  -52.1, better 2, worse 4, p 0.43) took 15 on 6 days, 8 winners, their sum +18.6 | 10-26:-45 11-04:+7 11-06:-1 11-11:-15 11-12:+16 11-13:-14
+A8_X4                        pooled: account  +737.4 (diff -198.1, better 3, worse 3, p 0.56) took 15 on 6 days, 7 winners, their sum -60.2 | 10-26:-203 11-04:-18 11-06:+44 11-11:-33 11-12:+8 11-13:+4

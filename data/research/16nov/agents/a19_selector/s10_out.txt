@@ -1,0 +1,63 @@
+eligible candidates by day (book, earlier mean % a trade, trades, days):
+  2026-11-04: lvl_trail_re +4.3 (14/3), t28_fill +2.1 (45/3), spot_dc12_t12 +0.6 (60/3), spot_ft_prem10 +0.2 (89/3), s03_recruit +0.2 (271/3), n02_relax +0.1 (42/3)
+  2026-11-06: spot_dual +10.5 (13/4), spot_pb45 +10.5 (13/4), lvl_trail_re +5.6 (15/4), t28_fill +1.4 (51/4), spot_dc12_t12 +0.8 (80/4), spot_ft_prem10 +0.5 (111/4), s03_recruit +0.2 (356/4)
+  2026-11-09: lvl_trail_re +3.2 (47/3), t28_fill +3.2 (47/3), spot_dc12_t12 +1.6 (51/3), spot_dual +1.6 (51/3)
+  2026-11-11: spot_dual +9.6 (17/5), spot_pb45 +9.6 (17/5), lvl_trail_re +5.8 (19/5), t28_fill +1.1 (68/5), spot_dc12_t12 +1.1 (104/5), spot_ft_prem10 +0.8 (145/5), s03_recruit +0.2 (444/5), p02_clock +0.1 (65/3)
+  2026-11-12: spot_dual +10.0 (20/6), spot_pb45 +10.0 (20/6), lvl_trail_re +5.3 (24/6), t28_fill +1.1 (77/6), spot_dc12_t12 +0.9 (125/6), spot_ft_prem10 +0.7 (158/6), apex_edge +0.3 (16/6), s03_recruit +0.2 (530/6), p02_clock +0.1 (65/3)
+  2026-11-13: spot_dual +8.1 (22/7), spot_pb45 +8.1 (22/7), lvl_trail_re +4.7 (25/7), t28_fill +1.1 (83/7), spot_dc12_t12 +0.6 (143/7), apex_edge +0.4 (17/7), spot_ft_prem10 +0.3 (169/7), p02_clock +0.1 (69/4), s03_recruit +0.1 (633/7)
+  2026-11-16: spot_dual +6.4 (25/8), spot_pb45 +6.4 (25/8), lvl_trail_re +3.9 (28/8), t28_fill +1.3 (89/8), apex_edge +0.8 (19/8), spot_dc12_t12 +0.5 (162/8), spot_ft_prem10 +0.5 (182/8), p02_clock +0.2 (79/5), s03_recruit +0.1 (717/8)
+F2 as defined, fillers + take-over             sum  +1151.5  ex-best  +619.5  up  8/13  worst  -36.3  tr 122  W  67 L  55  | vs base  +216.0  better  7 worse  0  p 0.016  non-c20 tr 19  take-overs 8
+
+F2's filler trades (take-over on):
+  2026-11-04 lvl_trail_re    10:50:58 PE 23900  in  202.05 out  216.60    +7.20 %  TAKEOVER by c20_9y
+  2026-11-06 spot_dual       10:36:17 CE 24600  in  187.80 out  166.70   -11.23 %  STOP (impulse origin 24604.6)
+  2026-11-06 spot_dual       12:56:11 CE 24600  in  187.60 out  270.45   +44.16 %  TARGET (24777.1) (locked +18 % at 13:12:48)
+  2026-11-06 spot_dual       14:08:58 CE 24750  in  185.45 out  190.45    +2.70 %  TAKEOVER by c20_9y
+  2026-11-09 lvl_trail_re    09:44:43 PE 25050  in  176.60 out  164.75    -6.71 %  TRAIL
+  2026-11-09 lvl_trail_re    10:28:11 PE 25000  in  129.20 out  132.90    +2.86 %  BOOK at 24900 24900.0 (best 24904.5 could no
+  2026-11-09 lvl_trail_re    11:03:15 PE 24950  in  120.30 out  127.40    +5.90 %  TRAIL
+  2026-11-09 lvl_trail_re    11:31:12 CE 24850  in  121.15 out  148.25   +22.37 %  TAKEOVER by c20_9y
+  2026-11-09 lvl_trail_re    11:38:27 CE 24950  in  137.90 out  135.35    -1.85 %  TRAIL
+  2026-11-09 lvl_trail_re    12:31:41 PE 24900  in   72.25 out   68.10    -5.74 %  BOOK at OR LOW 24876.6 (best 24880.8 could n
+  2026-11-09 lvl_trail_re    13:03:42 CE 24900  in   84.00 out   98.75   +17.56 %  TRAIL (locked +18 % at 13:05:31)
+  2026-11-09 lvl_trail_re    14:09:12 CE 24950  in   51.85 out   73.30   +41.37 %  LOCK (73.30 fell 11.1 % from best 82.45; arm
+  2026-11-11 spot_dual       09:25:20 CE 25300  in  270.00 out  262.70    -2.70 %  TAKEOVER by c20_9y
+  2026-11-11 spot_dual       12:56:45 PE 25400  in  263.50 out  280.25    +6.36 %  TAKEOVER by c20_9s
+  2026-11-12 spot_dual       12:47:08 PE 25300  in  216.70 out  224.25    +3.48 %  TAKEOVER by c20_9y
+  2026-11-13 spot_dual       09:33:27 PE 25200  in  198.05 out  180.80    -8.71 %  TAKEOVER by c20_9y
+  2026-11-13 spot_dual       10:19:32 CE 25150  in  183.25 out  210.35   +14.79 %  TAKEOVER by c20_9y
+  2026-11-16 spot_dual       11:05:13 PE 25350  in  152.00 out  167.95   +10.49 %  LOCK (167.95 fell 10.3 % from best 187.15; a
+  2026-11-16 spot_dual       14:26:17 PE 25300  in  132.70 out  133.75    +0.79 %  TIME (15:00 book flatten)
+   {'filler_trades': 19, 'filler_winners': 13, 'filler_sum_ret': 143.1, 'filler_days': 7}
+
+small changes to F2 (each line: plain, then fillers + take-over):
+  F2 as defined / plain                        sum   +977.3  ex-best  +445.3  up  9/13  worst  -36.3  tr 114  W  61 L  53  | vs base   +41.8  better  3 worse  4  p 0.563  non-c20 tr 20  take-overs 0
+  F2 as defined / take-over                    sum  +1151.5  ex-best  +619.5  up  8/13  worst  -36.3  tr 122  W  67 L  55  | vs base  +216.0  better  7 worse  0  p 0.016  non-c20 tr 19  take-overs 8
+      fillers: {'11-04': ['lvl_trail_re'], '11-06': ['spot_dual'], '11-09': ['lvl_trail_re'], '11-11': ['spot_dual'], '11-12': ['spot_dual'], '11-13': ['spot_dual'], '11-16': ['spot_dual']}
+  eligible from 5 trades / plain               sum   +898.8  ex-best  +366.7  up  9/13  worst  -36.3  tr 107  W  57 L  50  | vs base   -36.8  better  2 worse  5  p 0.594  non-c20 tr 14  take-overs 0
+  eligible from 5 trades / take-over           sum  +1015.7  ex-best  +483.6  up  8/13  worst  -36.3  tr 116  W  62 L  54  | vs base   +80.1  better  5 worse  2  p 0.233  non-c20 tr 13  take-overs 7
+      fillers: {'11-04': ['spot_dual'], '11-06': ['spot_dual'], '11-09': ['apex_edge'], '11-11': ['spot_dual'], '11-12': ['spot_orb45'], '11-13': ['spot_dual'], '11-16': ['spot_dual']}
+  best t-value instead of best mean / plain    sum   +971.1  ex-best  +439.1  up  8/13  worst  -36.3  tr 124  W  66 L  58  | vs base   +35.6  better  3 worse  4  p 0.722  non-c20 tr 26  take-overs 0
+  best t-value instead of best mean / take-over sum  +1135.8  ex-best  +603.8  up  8/13  worst  -36.3  tr 129  W  69 L  60  | vs base  +200.3  better  5 worse  2  p 0.159  non-c20 tr 26  take-overs 4
+      fillers: {'11-04': ['t28_fill'], '11-06': ['spot_dual'], '11-09': ['lvl_trail_re'], '11-11': ['lvl_trail_re'], '11-12': ['spot_dual'], '11-13': ['lvl_trail_re'], '11-16': ['lvl_trail_re']}
+  the best two as fillers / plain              sum   +946.5  ex-best  +414.5  up  8/13  worst  -36.3  tr 118  W  61 L  57  | vs base   +11.0  better  2 worse  5  p 0.906  non-c20 tr 24  take-overs 0
+  the best two as fillers / take-over          sum  +1138.6  ex-best  +606.5  up  8/13  worst  -36.3  tr 126  W  67 L  59  | vs base  +203.0  better  6 worse  1  p 0.078  non-c20 tr 23  take-overs 8
+      fillers: {'11-04': ['lvl_trail_re', 't28_fill'], '11-06': ['spot_dual', 'spot_pb45'], '11-09': ['lvl_trail_re', 't28_fill'], '11-11': ['spot_dual', 'spot_pb45'], '11-12': ['spot_dual', 'spot_pb45'], '11-13': ['spot_dual', 'spot_pb45'], '11-16': ['spot_dual', 'spot_pb45']}
+  picked among every non-c20 book (8 / plain   sum   +922.2  ex-best  +390.1  up  9/13  worst  -36.3  tr 112  W  58 L  54  | vs base   -13.4  better  2 worse  4  p 0.779  non-c20 tr 15  take-overs 0
+  picked among every non-c20 book (8 / take-over sum  +1011.6  ex-best  +479.5  up  8/13  worst  -36.3  tr 117  W  62 L  55  | vs base   +76.0  better  5 worse  1  p 0.217  non-c20 tr 14  take-overs 6
+      fillers: {'11-04': ['t28_ivfall'], '11-06': ['spot_dual_rg'], '11-09': ['spot_dc12_t12_1130'], '11-11': ['spot_dual_rg'], '11-12': ['spot_dual_rg'], '11-13': ['spot_dual_rg'], '11-16': ['spot_dual_rg']}
+  no median-day condition / plain              sum   +977.3  ex-best  +445.3  up  9/13  worst  -36.3  tr 114  W  61 L  53  | vs base   +41.8  better  3 worse  4  p 0.563  non-c20 tr 20  take-overs 0
+  no median-day condition / take-over          sum  +1151.5  ex-best  +619.5  up  8/13  worst  -36.3  tr 122  W  67 L  55  | vs base  +216.0  better  7 worse  0  p 0.016  non-c20 tr 19  take-overs 8
+      fillers: {'11-04': ['lvl_trail_re'], '11-06': ['spot_dual'], '11-09': ['lvl_trail_re'], '11-11': ['spot_dual'], '11-12': ['spot_dual'], '11-13': ['spot_dual'], '11-16': ['spot_dual']}
+
+null: a RANDOM eligible candidate as the day's filler (take-over on), 40 draws
+   {'n': 40, 'mean': 167.8, 'sd': 37.2, 'min': 89.2, 'median': 169.1, 'max': 240.4, 'share_above_zero': 1.0, 'F2': 216.0, 'p_F2_vs_null': 0.073, 'draws_better_on_7_worse_on_0': 4}
+  (in-sample rival) lvl_trail_re as the filler every day sum  +1163.3  ex-best  +687.0  up  8/13  worst  -48.7  tr 159  W  86 L  72  | vs base  +227.7  better  8 worse  4  p 0.282  non-c20 tr 56  take-overs 10
+      by day: 10-19 +116  10-21 +24  10-26 -31  10-27 -56  10-29 +13  11-03 -12  11-04 +5  11-06 +25  11-09 +126  11-11 +15  11-12 +0  11-13 -1  11-16 +3
+  (in-sample rival) spot_dual as the filler every day sum  +1060.8  ex-best  +717.3  up  8/13  worst  -54.8  tr 160  W  83 L  76  | vs base  +125.3  better 10 worse  3  p 0.642  non-c20 tr 57  take-overs 18
+      by day: 10-19 +130  10-21 +21  10-26 -8  10-27 -189  10-29 +10  11-03 -18  11-04 +16  11-06 +61  11-09 +79  11-11 +8  11-12 +3  11-13 +2  11-16 +9
+  (in-sample rival) t28_fill as the filler every day sum  +1220.1  ex-best  +743.8  up  9/13  worst  -48.7  tr 205  W 108 L  97  | vs base  +284.5  better  8 worse  5  p 0.167  non-c20 tr 102  take-overs 15
+      by day: 10-19 +116  10-21 +30  10-26 -30  10-27 -56  10-29 +12  11-03 -12  11-04 -8  11-06 +38  11-09 +126  11-11 +6  11-12 -2  11-13 +15  11-16 +49
+
+494 s
+done

@@ -1,0 +1,9 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_day_sum,pooled_day_sum,pooled_gain,pooled_trades
+revgap,judged,normal,90,20,0.22,25.0,-0.27,-5.4,-0.06,-0.06,5.0,15.0,-17.6,70.7,375.8,377.7,1.9,265
+contgap,judged,normal,90,42,0.47,38.1,-0.6,-25.1,-0.28,-0.35,16.0,26.0,-15.6,27.7,375.8,268.6,-107.2,286
+revgap,judged,expiry,1,0,,,,,,,,,,,0.0,0.0,0.0,0
+contgap,judged,expiry,1,0,,,,,,,,,,,0.0,0.0,0.0,0
+revgap,window,normal,14,4,0.29,75.0,-2.02,-8.1,-0.58,-0.86,3.0,1.0,-9.2,0.8,272.2,267.2,-5.0,59
+contgap,window,normal,14,6,0.43,50.0,-1.76,-10.6,-0.75,-0.4,3.0,3.0,-13.5,15.3,272.2,271.5,-0.7,61
+revgap,window,expiry,4,0,,,,,,,,,,,95.7,95.7,0.0,85
+contgap,window,expiry,4,0,,,,,,,,,,,95.7,95.7,0.0,85

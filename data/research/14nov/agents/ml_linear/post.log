@@ -1,0 +1,51 @@
+trades_A_found.parquet
+             count  mean  <lambda_0>
+split tag                           
+found ml_B1     48  0.77       35.42
+      ml_B2     26  2.94       34.62
+      ml_B3     68  1.87       41.18
+      ml_B4     41  2.07       31.71
+            count  mean
+split side             
+found CE      111  2.51
+      PE       72  0.64
+             count   mean
+split why                
+found FLAT       4  15.66
+      FLOOR     33  18.10
+      SL        14 -15.26
+      TIME      20  23.40
+      TRAIL    112  -5.26
+trades_A_judged_window.parquet
+              count   mean  <lambda_0>
+split  tag                            
+judged ml_B1     64   2.34       43.75
+       ml_B2     53   1.32       30.19
+       ml_B3    100   0.83       33.00
+       ml_B4     53   4.58       50.94
+window ml_B1     15  -4.68       13.33
+       ml_B2      2 -12.26        0.00
+       ml_B3     21  -3.62       19.05
+       ml_B4      6  -2.72       16.67
+             count  mean
+split  side             
+judged CE      178  3.15
+       PE       92 -0.17
+window CE       15 -6.01
+       PE       29 -3.34
+              count   mean
+split  why                
+judged FLAT      12  14.23
+       FLOOR     48  15.20
+       SL        30 -15.22
+       TIME      16  10.30
+       TRAIL    164  -0.39
+window FLOOR      5   9.93
+       SL         3 -15.50
+       TIME       1  19.23
+       TRAIL     35  -5.98
+found A model-priced: {'sessions': 90, 'trades': 191, 'per_day': 2.12, 'winners': np.float64(42.9), 'per_trade': np.float64(2.12), 'day_sum': np.float64(379.6), 'mean_day': np.float64(4.22), 't': np.float64(1.59), 'days_up': 37, 'days_down': 37, 'worst_day': np.float64(-43.2), 'best_day': np.float64(142.8)}
+found A real-IV     : {'sessions': 90, 'trades': 183, 'per_day': 2.03, 'winners': np.float64(36.6), 'per_trade': np.float64(1.78), 'day_sum': np.float64(320.6), 'mean_day': np.float64(3.56), 't': np.float64(1.31), 'days_up': 32, 'days_down': 42, 'worst_day': np.float64(-36.1), 'best_day': np.float64(111.5)}
+champion judged normal by price:        count    mean
+price               
+model    246  0.9322

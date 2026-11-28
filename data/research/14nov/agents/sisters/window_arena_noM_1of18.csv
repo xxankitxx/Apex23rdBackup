@@ -1,0 +1,7 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+gen_broad_follow,window,normal,14,1,0.07,100.0,4.29,4.3,0.31,1.0,1.0,0.0,0.0,4.3,55,272.2,40.0,56,276.8,41.1,4.6
+gen_broad_follow,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0
+gen_corr_follow,window,normal,14,0,,,,,,,,,,,55,272.2,40.0,55,272.2,40.0,0.0
+gen_corr_follow,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0
+gen_price_follow,window,normal,14,1,0.07,100.0,4.29,4.3,0.31,1.0,1.0,0.0,0.0,4.3,55,272.2,40.0,56,276.8,41.1,4.6
+gen_price_follow,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0

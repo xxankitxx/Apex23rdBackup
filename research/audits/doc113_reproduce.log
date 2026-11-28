@@ -1,0 +1,95 @@
+[1/6] Part 1 & 2 complete...
+[2/6] Part 3 (118 trades) & Part 4 setup...
+Verdict Counts: {'VERIFIED': 81, 'REFUTED': 44, 'DISCREPANCY': 111, 'PARTIAL': 7, 'OBSERVED': 257}
+
+=== KEY BENCHMARK COMPARISONS ===
+doc109_pool_10d_baseline               | 10G /  0R | 118tr (54W/64L, WR=45.8%) | Rs +325,399.75
+doc109_pool_10d_causal_1s_no_retime    |  4G /  6R | 116tr (49W/67L, WR=42.2%) | Rs  -18,771.97
+doc109_pool_10d_causal_1s_retime       |  4G /  6R | 129tr (57W/72L, WR=44.2%) | Rs  +41,863.28
+doc109_pool_10d_causal_sma30_retime    |  5G /  5R | 128tr (45W/83L, WR=35.2%) | Rs  +56,244.51
+doc109_pool_10d_causal_1s_be_only      |  6G /  4R | 127tr (66W/61L, WR=52.0%) | Rs  +90,138.77
+doc109_pool_10d_causal_sma30_be_only   |  9G /  1R | 123tr (54W/69L, WR=43.9%) | Rs +185,929.25
+prod_regime_10d_baseline               |  8G /  2R |  88tr (48W/40L, WR=54.5%) | Rs +429,100.75
+prod_regime_10d_causal_1s_retime       |  5G /  5R |  91tr (41W/50L, WR=45.1%) | Rs  +57,203.28
+prod_regime_10d_causal_sma30_be_only   |  9G /  1R |  89tr (43W/46L, WR=48.3%) | Rs +236,258.75
+prod_regime_24d_baseline               | 12G /  4R | 190tr (98W/92L, WR=51.6%) | Rs +532,129.00
+prod_regime_24d_causal_1s_retime       | 10G /  6R | 200tr (97W/103L, WR=48.5%) | Rs +116,697.77
+prod_regime_24d_causal_sma30_be_only   | 12G /  4R | 190tr (88W/102L, WR=46.3%) | Rs +279,932.25
+
+Winners killed by 1s BE (4%/0.5%): 31
+Winners killed by SMA30 BE (4%/0.5%): 11
+Winners chopped at 90s by causal Stall (<2.5% peak at 90s): 20
+
+=== SWEEP SUMMARY ===
+doc109_10d       | BE=  3.0 be_only_1s      stall=None |  5G/ 5R | 128tr 50.0% | Rs +78,841.78
+doc109_10d       | BE=  3.0 be_only_sma30   stall=None |  8G/ 2R | 124tr 42.7% | Rs +189,371.00
+doc109_10d       | BE=  4.0 be_only_1s      stall=None |  6G/ 4R | 127tr 52.0% | Rs +90,138.77
+doc109_10d       | BE=  4.0 be_only_sma30   stall=None |  9G/ 1R | 123tr 43.9% | Rs +185,929.25
+doc109_10d       | BE=  4.5 be_only_1s      stall=None |  7G/ 3R | 126tr 52.4% | Rs +141,635.03
+doc109_10d       | BE=  4.5 be_only_sma30   stall=None |  9G/ 1R | 123tr 43.1% | Rs +170,248.00
+doc109_10d       | BE=  5.0 be_only_1s      stall=None |  8G/ 2R | 123tr 52.0% | Rs +165,652.53
+doc109_10d       | BE=  5.0 be_only_sma30   stall=None |  9G/ 1R | 123tr 43.1% | Rs +172,539.26
+doc109_10d       | BE=  6.0 be_only_1s      stall=None |  7G/ 3R | 122tr 48.4% | Rs +203,131.52
+doc109_10d       | BE=  6.0 be_only_sma30   stall=None |  8G/ 2R | 121tr 41.3% | Rs +140,094.50
+doc109_10d       | BE=  8.0 be_only_1s      stall=None |  8G/ 2R | 119tr 45.4% | Rs +226,645.23
+doc109_10d       | BE=  8.0 be_only_sma30   stall=None |  9G/ 1R | 120tr 43.3% | Rs +224,360.50
+doc109_10d       | BE= 10.0 be_only_1s      stall=None |  9G/ 1R | 119tr 44.5% | Rs +233,005.48
+doc109_10d       | BE= 10.0 be_only_sma30   stall=None | 10G/ 0R | 118tr 45.8% | Rs +328,974.75
+doc109_10d       | BE=999.0 be_only_1s      stall=None | 10G/ 0R | 118tr 45.8% | Rs +325,399.75
+doc109_10d       | BE=999.0 be_only_sma30   stall=None | 10G/ 0R | 118tr 45.8% | Rs +325,399.75
+doc109_10d       | BE=  4.5 sma30_be+stall  stall=  90 |  5G/ 5R | 128tr 35.2% | Rs +43,410.26
+doc109_10d       | BE=  4.5 sma30_be+stall  stall= 180 |  8G/ 2R | 125tr 41.6% | Rs +158,648.75
+doc109_10d       | BE=  4.5 sma30_be+stall  stall= 300 |  9G/ 1R | 124tr 42.7% | Rs +164,953.75
+doc109_10d       | BE=  4.5 sma30_be+stall  stall= 600 |  9G/ 1R | 123tr 43.1% | Rs +158,811.25
+doc109_10d       | BE=  4.5 sma30_be+stall  stall= 900 |  9G/ 1R | 123tr 43.1% | Rs +172,588.00
+doc109_10d       | BE=  6.0 sma30_be+stall  stall=  90 |  5G/ 5R | 127tr 33.9% | Rs +20,910.51
+doc109_10d       | BE=  6.0 sma30_be+stall  stall= 180 |  7G/ 3R | 124tr 40.3% | Rs +131,764.75
+doc109_10d       | BE=  6.0 sma30_be+stall  stall= 300 |  8G/ 2R | 122tr 41.0% | Rs +137,400.25
+doc109_10d       | BE=  6.0 sma30_be+stall  stall= 600 |  8G/ 2R | 121tr 41.3% | Rs +127,289.50
+doc109_10d       | BE=  6.0 sma30_be+stall  stall= 900 |  8G/ 2R | 121tr 41.3% | Rs +142,200.50
+doc109_10d       | BE=  8.0 sma30_be+stall  stall=  90 |  5G/ 5R | 126tr 34.9% | Rs +63,033.76
+doc109_10d       | BE=  8.0 sma30_be+stall  stall= 180 |  9G/ 1R | 123tr 42.3% | Rs +213,226.00
+doc109_10d       | BE=  8.0 sma30_be+stall  stall= 300 |  9G/ 1R | 121tr 43.0% | Rs +222,085.50
+doc109_10d       | BE=  8.0 sma30_be+stall  stall= 600 |  9G/ 1R | 120tr 43.3% | Rs +211,116.75
+doc109_10d       | BE=  8.0 sma30_be+stall  stall= 900 |  9G/ 1R | 120tr 43.3% | Rs +226,232.50
+doc109_10d       | BE=999.0 sma30_be+stall  stall=  90 |  4G/ 6R | 124tr 37.1% | Rs +163,868.26
+doc109_10d       | BE=999.0 sma30_be+stall  stall= 180 |  9G/ 1R | 121tr 44.6% | Rs +314,304.25
+doc109_10d       | BE=999.0 sma30_be+stall  stall= 300 | 10G/ 0R | 119tr 45.4% | Rs +324,207.00
+doc109_10d       | BE=999.0 sma30_be+stall  stall= 600 | 10G/ 0R | 118tr 45.8% | Rs +312,156.00
+doc109_10d       | BE=999.0 sma30_be+stall  stall= 900 | 10G/ 0R | 118tr 45.8% | Rs +327,271.75
+prod_regime_24d  | BE=  3.0 be_only_1s      stall=None | 12G/ 4R | 196tr 56.6% | Rs +148,469.76
+prod_regime_24d  | BE=  3.0 be_only_sma30   stall=None | 11G/ 5R | 192tr 43.2% | Rs +251,933.50
+prod_regime_24d  | BE=  4.0 be_only_1s      stall=None | 12G/ 4R | 196tr 54.1% | Rs +191,590.75
+prod_regime_24d  | BE=  4.0 be_only_sma30   stall=None | 12G/ 4R | 190tr 46.3% | Rs +279,932.25
+prod_regime_24d  | BE=  4.5 be_only_1s      stall=None | 11G/ 5R | 193tr 54.9% | Rs +263,714.75
+prod_regime_24d  | BE=  4.5 be_only_sma30   stall=None | 12G/ 4R | 192tr 46.9% | Rs +278,619.25
+prod_regime_24d  | BE=  5.0 be_only_1s      stall=None | 12G/ 4R | 192tr 54.2% | Rs +292,142.52
+prod_regime_24d  | BE=  5.0 be_only_sma30   stall=None | 12G/ 4R | 191tr 48.2% | Rs +302,461.25
+prod_regime_24d  | BE=  6.0 be_only_1s      stall=None | 11G/ 5R | 189tr 52.4% | Rs +335,107.50
+prod_regime_24d  | BE=  6.0 be_only_sma30   stall=None | 12G/ 4R | 191tr 47.6% | Rs +261,764.74
+prod_regime_24d  | BE=  8.0 be_only_1s      stall=None | 12G/ 4R | 189tr 50.3% | Rs +418,684.48
+prod_regime_24d  | BE=  8.0 be_only_sma30   stall=None | 13G/ 3R | 190tr 49.5% | Rs +423,998.25
+prod_regime_24d  | BE= 10.0 be_only_1s      stall=None | 13G/ 3R | 189tr 51.9% | Rs +489,765.23
+prod_regime_24d  | BE= 10.0 be_only_sma30   stall=None | 12G/ 4R | 190tr 52.1% | Rs +535,785.25
+prod_regime_24d  | BE=999.0 be_only_1s      stall=None | 12G/ 4R | 190tr 51.6% | Rs +532,129.00
+prod_regime_24d  | BE=999.0 be_only_sma30   stall=None | 12G/ 4R | 190tr 51.6% | Rs +532,129.00
+prod_regime_24d  | BE=  4.5 sma30_be+stall  stall=  90 |  8G/ 8R | 198tr 39.4% | Rs +30,481.76
+prod_regime_24d  | BE=  4.5 sma30_be+stall  stall= 180 | 10G/ 6R | 193tr 41.5% | Rs +193,576.50
+prod_regime_24d  | BE=  4.5 sma30_be+stall  stall= 300 | 12G/ 4R | 192tr 43.2% | Rs +271,755.23
+prod_regime_24d  | BE=  4.5 sma30_be+stall  stall= 600 | 10G/ 6R | 193tr 45.1% | Rs +231,465.00
+prod_regime_24d  | BE=  4.5 sma30_be+stall  stall= 900 | 12G/ 4R | 193tr 45.6% | Rs +256,688.25
+prod_regime_24d  | BE=  6.0 sma30_be+stall  stall=  90 |  8G/ 8R | 197tr 40.6% | Rs +44,339.76
+prod_regime_24d  | BE=  6.0 sma30_be+stall  stall= 180 | 11G/ 5R | 192tr 42.2% | Rs +177,657.99
+prod_regime_24d  | BE=  6.0 sma30_be+stall  stall= 300 | 11G/ 5R | 191tr 43.5% | Rs +241,513.98
+prod_regime_24d  | BE=  6.0 sma30_be+stall  stall= 600 | 10G/ 6R | 192tr 46.4% | Rs +225,553.25
+prod_regime_24d  | BE=  6.0 sma30_be+stall  stall= 900 | 12G/ 4R | 192tr 46.4% | Rs +239,109.00
+prod_regime_24d  | BE=  8.0 sma30_be+stall  stall=  90 | 10G/ 6R | 196tr 41.8% | Rs +136,236.76
+prod_regime_24d  | BE=  8.0 sma30_be+stall  stall= 180 | 13G/ 3R | 191tr 44.0% | Rs +326,351.99
+prod_regime_24d  | BE=  8.0 sma30_be+stall  stall= 300 | 12G/ 4R | 190tr 45.3% | Rs +396,275.74
+prod_regime_24d  | BE=  8.0 sma30_be+stall  stall= 600 | 11G/ 5R | 191tr 48.2% | Rs +383,344.00
+prod_regime_24d  | BE=  8.0 sma30_be+stall  stall= 900 | 13G/ 3R | 191tr 48.2% | Rs +396,899.75
+prod_regime_24d  | BE=999.0 sma30_be+stall  stall=  90 | 10G/ 6R | 196tr 42.9% | Rs +231,517.01
+prod_regime_24d  | BE=999.0 sma30_be+stall  stall= 180 | 11G/ 5R | 191tr 46.1% | Rs +429,503.74
+prod_regime_24d  | BE=999.0 sma30_be+stall  stall= 300 | 11G/ 5R | 190tr 47.4% | Rs +501,188.99
+prod_regime_24d  | BE=999.0 sma30_be+stall  stall= 600 | 11G/ 5R | 191tr 50.3% | Rs +491,705.50
+prod_regime_24d  | BE=999.0 sma30_be+stall  stall= 900 | 12G/ 4R | 191tr 50.3% | Rs +505,537.50

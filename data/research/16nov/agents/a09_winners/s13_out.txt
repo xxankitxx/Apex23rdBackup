@@ -1,0 +1,23 @@
+== st15_c20_9y: 88 c20_9y trades, 89 twin trades, 88 on the same trigger, 8 with a different exit on 6 days
+   on those trades: c20_9y -44.5 %, twin -0.9 %, change +43.6 %; twin better on 7, worse on 1; exact sign-flip p over the trades 0.055
+            size   sum  after_design
+day                                 
+2026-10-21     1   0.4         False
+2026-10-29     2  16.5         False
+2026-11-11     1   4.9         False
+2026-11-12     2  -0.6          True
+2026-11-13     1  11.1          True
+2026-11-16     1  11.3          True
+   days after the twin was designed (11-12, 11-13, 11-16): 4 changed trades, change +21.7 %, better 3, worse 1
+   c20_9y losers among the changed trades: 7; of them the twin turned 3 into winners and made 4 smaller losses
+
+== tp_c20_9y: 88 c20_9y trades, 88 twin trades, 88 on the same trigger, 6 with a different exit on 3 days
+   on those trades: c20_9y +317.7 %, twin +375.8 %, change +58.1 %; twin better on 5, worse on 1; exact sign-flip p over the trades 0.219
+            size   sum  after_design
+day                                 
+2026-10-19     1  20.8         False
+2026-10-27     3  13.6         False
+2026-11-09     2  23.7          True
+   days after the twin was designed (11-09): 2 changed trades, change +23.7 %, better 2, worse 0
+   c20_9y losers among the changed trades: 0; of them the twin turned 0 into winners and made 0 smaller losses
+

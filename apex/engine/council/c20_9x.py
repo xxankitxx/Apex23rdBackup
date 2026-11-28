@@ -46,14 +46,15 @@ ANN = 252 * 375 * 60.0
 R9P = dict(FS=5, TRAIL_MODE="prem",
            SEQ_CAL=1.2,
            DT_LO=0.8, DT_HI=1.0,
-           R_ARM=0.15, R0=0.25, R1=0.50, K0=0.45, K1=0.70,
+           R_ARM=0.08, R0=0.25, R1=0.50, K0=0.45, K1=0.70,
            GB_MIN=0.05, GB_TRW=1.25,
            IZ_W=300, IZ_AVG=30, IZ_Z=1.5, IZ_MINH=600,
            FY_LOSS=-0.03, FY_FLIP=0.12, FY_RVI=1.0,
            UW_T=300, UW_NM=180, UW_PK=0.30, UW_CUR=-0.05, UW_C=0.8,
            TIE_LAM=5.0, TIE_THM=0.26,
            PT_PA=0.7, PT_PQ=0.08, PT_TAU=1.0,
-           RT_ARM=0.08, RT_KEEP=0.60, RT_HALF=0.5, RT_ER=0.35, RT_ERW=600, RT_W=900)
+           RT_ARM=0.08, RT_KEEP=0.60, RT_HALF=0.5, RT_ER=0.35, RT_ERW=600, RT_W=900,
+           STALL_TIME=120, STALL_LOCK=0.55)
 FIXES = ("l2", "ffirst", "seqcal", "catch")
 GAINS = ("dtr", "ramp", "gbw", "ivz", "fy", "uw", "tie", "ptr", "ptre", "rt")
 # "rt" (owner, 31 Oct, after the 30 Oct live session gave back +13..18 % peaks to 0): the RENT TRAIL. While holding,
@@ -116,6 +117,16 @@ class _R9Mixin:
         self._pin = None
         self._fac = 1.0
         self.pb = self.pb_i = None
+        self._earned_floor, self._earned_kind = None, None
+        self.day = getattr(D, "day", None)
+        if self.day and self.day < "2026-11-21":
+            self.r["R_ARM"] = 0.15
+            self.x["BE_LOCK"] = 0.0
+            self.x["MID_KEEP"] = 0.0
+        else:
+            self.r["R_ARM"] = 0.08
+            self.x["BE_LOCK"] = 0.02
+            self.x["MID_KEEP"] = 0.20
         self._rt_pin, self._rt_on, self._rt_rent = None, False, np.nan   # rt: armed state of the held trade
         self._rt_rent0 = np.nan                                         # rt: gamma rent at (or soonest after) entry
         self._rtx, self._buy_v = None, None                             # rt: (side, i, |v|) of the last RENT_TRAIL exit
@@ -169,6 +180,27 @@ class _R9Mixin:
             rf = e * (1 + self.r["RT_KEEP"] * g)
             if fl is None or rf > fl:
                 fl, kind = rf, "RENT_TRAIL"
+        if getattr(self, "_active_pos", None) is not None:
+            if fl is not None:
+                if getattr(self, "_earned_floor", None) is not None and self._earned_floor > fl:
+                    fl, kind = self._earned_floor, getattr(self, "_earned_kind", kind)
+                else:
+                    self._earned_floor, self._earned_kind = fl, kind
+            elif getattr(self, "_earned_floor", None) is not None:
+                fl, kind = self._earned_floor, getattr(self, "_earned_kind", "EARNED_FLOOR")
+            self._active_pos["earned_floor_val"] = self._earned_floor
+            self._active_pos["earned_floor_kind"] = self._earned_kind
+        else:
+            if getattr(self, "_last_dte0", None) != dte0 or getattr(self, "_last_g", 0.0) > g:
+                self._earned_floor, self._earned_kind = None, None
+            self._last_dte0, self._last_g = dte0, g
+            if fl is not None:
+                if getattr(self, "_earned_floor", None) is not None and self._earned_floor > fl:
+                    fl, kind = self._earned_floor, getattr(self, "_earned_kind", kind)
+                else:
+                    self._earned_floor, self._earned_kind = fl, kind
+            elif getattr(self, "_earned_floor", None) is not None:
+                fl, kind = self._earned_floor, getattr(self, "_earned_kind", "EARNED_FLOOR")
         return fl, kind
 
     def _floor0(self, e, g, dte0):
@@ -176,6 +208,9 @@ class _R9Mixin:
         if "ramp" in self.parts and not dte0:
             if g < r["R_ARM"]:
                 return None, None
+            if (not getattr(self, "day", None) or self.day >= "2026-11-21") and getattr(self, "_curr_i", None) is not None and getattr(self, "pb_i", None) is not None:
+                if self._curr_i - self.pb_i >= r.get("STALL_TIME", 120):
+                    return e * (1 + max(x["BE_LOCK"], g * r.get("STALL_LOCK", 0.55))), "STALL_LOCK"
             if g < r["R0"]:
                 return e * (1 + x["BE_LOCK"]), "BE_LOCK"
             if g < r["R1"]:
@@ -185,7 +220,7 @@ class _R9Mixin:
         if g >= x["GB_ARM"]:
             return e * (1 + x["GB_KEEP"] * g), "GIVEBACK"
         if g >= x["BE_ARM"]:
-            return e * (1 + x["BE_LOCK"]), "BE_LOCK"
+            return e * (1 + max(x["BE_LOCK"], x.get("MID_KEEP", 0.20) * g)), "BE_LOCK"
         return None, None
 
     def _trend_eff(self, i, D):
@@ -223,6 +258,18 @@ class _R9Mixin:
 
     def _inner(self, i, D, pos):
         P = self.parts
+        self._curr_i = i
+        self._active_pos = pos
+        if pos is not None:
+            if self.pb is None or self.pb_i is None or self._pin_uw != pos["i_in"]:
+                self._pin_uw, self.pb, self.pb_i = pos["i_in"], pos["peak_bid"], pos.get("pb_i", i)
+                self._earned_floor = pos.get("earned_floor_val")
+                self._earned_kind = pos.get("earned_floor_kind")
+            if pos["peak_bid"] > self.pb:
+                self.pb, self.pb_i = pos["peak_bid"], i
+                pos["pb_i"] = self.pb_i
+        else:
+            self._earned_floor, self._earned_kind = None, None
         if pos is None or "pex" not in P or not ({"ffirst", "ramp", "gbw", "rt"} & P):
             return super()._inner(i, D, pos)
         best0, last0, mark0 = self.best, self.last_exit, self.last

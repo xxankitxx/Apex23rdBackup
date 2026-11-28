@@ -1,0 +1,59 @@
+judged 0 2025-11-14 10.9 45
+judged 10 2025-11-28 94.2 604
+judged 20 2025-12-12 165.8 1149
+judged 30 2025-12-29 240.6 1627
+judged 40 2026-01-12 320.5 2158
+judged 50 2026-01-28 391.8 2624
+judged 60 2026-02-11 470.6 3080
+judged 70 2026-02-25 553.5 3608
+judged 80 2026-03-12 641.6 4155
+judged 90 2026-03-27 727.1 4756
+judged 100 2026-04-15 807.6 5203
+judged 110 2026-04-29 886.7 5664
+window 0 2026-10-19 3.3 20
+window 10 2026-11-03 97.4 560
+                  idea  split   days  trades  per_day  winners  per_trade  day_sum     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  gain_t  half1  half2
+         fadebook_mr06 judged normal     706     7.84     61.5       0.08     60.4  0.30     44.0      -45.1          169.9           148.9        -21.0   -0.10   11.7   48.7
+     fadebook_mr06|ref judged normal     498     5.53     33.5      -0.63   -221.7 -0.65     33.0      -62.3          169.9          -394.8       -564.7   -1.37 -403.2  181.5
+    fadebook_perstream judged normal     641     7.12     56.9       0.21    168.4  0.52     40.0      -52.6          169.9           187.2         17.3    0.06 -110.8  279.2
+fadebook_perstream|ref judged normal     498     5.53     33.5      -0.63   -221.7 -0.65     33.0      -62.3          169.9          -394.8       -564.7   -1.37 -403.2  181.5
+                rnd|CH judged normal     531      NaN     34.8      -0.16      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+               rnd|EC3 judged normal       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+          rnd|R45mf12h judged normal     531      NaN     59.7      -0.28      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+           rnd|R45mr06 judged normal     531      NaN     54.4      -0.03      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+           rnd|R45mr18 judged normal     531      NaN     58.6      -0.22      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+               xf_mr06 judged normal     486     5.40     61.7       0.25    101.8  0.81     51.0      -41.1          169.9           140.8        -29.1   -0.21  -14.2  116.1
+           xf_mr06|ref judged normal     352     3.91     31.0      -1.59   -501.7 -2.12     28.0      -55.5          169.9          -497.8       -667.7   -2.02 -438.4  -63.3
+         fadebook_mr06 judged expiry      73     2.92     43.8      -0.57    -72.5 -0.42     10.0      -67.8         -668.9          -766.9        -98.0   -0.77 -169.2   96.7
+     fadebook_mr06|ref judged expiry      73     2.92     34.2       0.40     27.7  0.16      8.0      -42.0         -668.9          -643.2         25.7    0.20  -10.4   38.1
+    fadebook_perstream judged expiry      73     2.92     43.8      -0.57    -72.5 -0.42     10.0      -67.8         -668.9          -766.9        -98.0   -0.77 -169.2   96.7
+fadebook_perstream|ref judged expiry      73     2.92     34.2       0.40     27.7  0.16      8.0      -42.0         -668.9          -643.2         25.7    0.20  -10.4   38.1
+                rnd|CH judged expiry     150      NaN     28.0      -3.07      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+               rnd|EC3 judged expiry     150      NaN     44.0      -1.82      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+          rnd|R45mf12h judged expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+           rnd|R45mr06 judged expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+           rnd|R45mr18 judged expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+               xf_mr06 judged expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN         -668.9          -668.9          0.0     NaN    0.0    0.0
+           xf_mr06|ref judged expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN         -668.9          -668.9          0.0     NaN    0.0    0.0
+         fadebook_mr06 window normal     121     8.64     66.9      -0.51    -86.2 -1.16      4.0      -36.0          272.2           353.7         81.5    0.92  -61.2  -25.1
+     fadebook_mr06|ref window normal      98     7.00     39.8       0.16     18.3  0.14      6.0      -53.4          272.2           476.4        204.2    1.33   82.2  -63.9
+    fadebook_perstream window normal     107     7.64     53.3      -1.26   -154.6 -1.94      3.0      -44.0          272.2           442.1        169.9    1.12  -41.9 -112.7
+fadebook_perstream|ref window normal      98     7.00     39.8       0.16     18.3  0.14      6.0      -53.4          272.2           476.4        204.2    1.33   82.2  -63.9
+                rnd|CH window normal      72      NaN     34.7       1.83      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+               rnd|EC3 window normal       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+          rnd|R45mf12h window normal      72      NaN     65.3       0.94      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+           rnd|R45mr06 window normal      72      NaN     63.9       0.67      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+           rnd|R45mr18 window normal      72      NaN     54.2       0.67      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+               xf_mr06 window normal      62     4.43     62.9      -1.55   -106.5 -1.95      5.0      -38.8          272.2           311.4         39.2    0.77  -71.1  -35.4
+           xf_mr06|ref window normal      60     4.29     40.0       1.20     88.9  0.71      9.0      -42.4          272.2           480.3        208.1    1.21   22.8   66.1
+         fadebook_mr06 window expiry       7     1.75     28.6     -12.35    -86.2 -2.49      0.0      -36.9           95.7           129.0         33.3    1.00  -52.0  -34.2
+     fadebook_mr06|ref window expiry       7     1.75     14.3     -11.02    -75.5 -2.73      0.0      -30.8           95.7           127.1         31.4    1.00  -58.2  -17.3
+    fadebook_perstream window expiry       7     1.75     28.6     -12.35    -86.2 -2.49      0.0      -36.9           95.7           129.0         33.3    1.00  -52.0  -34.2
+fadebook_perstream|ref window expiry       7     1.75     14.3     -11.02    -75.5 -2.73      0.0      -30.8           95.7           127.1         31.4    1.00  -58.2  -17.3
+                rnd|CH window expiry      24      NaN     37.5      -1.87      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+               rnd|EC3 window expiry      24      NaN     54.2      -1.78      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+          rnd|R45mf12h window expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+           rnd|R45mr06 window expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+           rnd|R45mr18 window expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN            NaN             NaN          NaN     NaN    NaN    NaN
+               xf_mr06 window expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN           95.7            95.7          0.0     NaN    0.0    0.0
+           xf_mr06|ref window expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN           95.7            95.7          0.0     NaN    0.0    0.0

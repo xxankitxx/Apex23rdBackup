@@ -1,0 +1,7 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+F1_rent_trend,judged,normal,90,332,3.69,33.4,-0.71,-174.2,-1.94,-0.44,16.0,38.0,-67.1,326.5,246,375.8,36.2,503,77.6,34.8,-298.2
+F1_rent_trend,judged,expiry,0,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0
+F2_fade60_rent,judged,normal,90,0,,,,,,,,,,,246,375.8,36.2,246,375.8,36.2,0.0
+F2_fade60_rent,judged,expiry,0,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0
+F3_exp_rent_wide,judged,normal,90,0,,,,,,,,,,,246,375.8,36.2,246,375.8,36.2,0.0
+F3_exp_rent_wide,judged,expiry,0,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0

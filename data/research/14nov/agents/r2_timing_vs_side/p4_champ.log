@@ -1,0 +1,32 @@
+
+=== champion's seconds, normal: n=174, coin (side-averaged) -1.47, champion side -2.04 ===
+         rule  cov  per_trade  gain_vs_coin  t_day  hit
+     champion 1.00      -2.04         -0.58  -1.27 47.1
+         flip 1.00      -0.89          0.58   1.27 52.9
+       fade20 1.00      -1.21          0.26   0.90 51.7
+       fade60 0.86      -0.28          1.18   2.72 52.3
+    ivgap_rel 1.00      -2.30         -0.84  -1.28 47.7
+ivgap_atm_rel 0.98      -1.84         -0.37  -0.51 48.5
+     skew_rel 0.93      -2.42         -0.96  -0.80 48.4
+      oi_flow 1.00      -0.92          0.54  -0.20 49.4
+       daypos 1.00      -0.96          0.51   1.18 48.9
+      hw_lead 1.00      -0.63          0.84   1.03 50.0
+     sis_lead 1.00      -1.55         -0.09   0.33 46.6
+    vwap_fade 0.99      -1.16          0.30   1.06 50.3
+        ivgap 1.00      -0.44          1.03   0.51 56.3
+
+=== champion's seconds, expiry: n=237, coin (side-averaged) -1.46, champion side -2.38 ===
+         rule  cov  per_trade  gain_vs_coin  t_day  hit
+     champion 1.00      -2.38         -0.92  -0.26 45.1
+         flip 1.00      -0.53          0.92   0.26 54.9
+       fade20 0.90       0.66          2.12   0.84 57.3
+       fade60 0.78      -0.73          0.73   0.69 55.9
+    ivgap_rel 0.91      -2.20         -0.75  -0.61 52.1
+ivgap_atm_rel 0.92      -3.08         -1.63  -1.45 47.9
+     skew_rel 0.86      -0.40          1.06   0.37 56.9
+      oi_flow 0.96      -1.86         -0.40  -0.58 50.2
+       daypos 1.00      -0.61          0.85   0.47 53.2
+      hw_lead 0.96      -0.32          1.14   0.99 52.9
+     sis_lead 0.96       0.62          2.08   2.13 55.9
+    vwap_fade 0.96      -0.91          0.55   0.41 51.5
+        ivgap 0.97      -2.98         -1.52  -1.04 50.0

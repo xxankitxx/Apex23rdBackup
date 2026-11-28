@@ -1,0 +1,24 @@
+2026-10-19 signals [] -> []
+2026-10-21 signals [('11:19', 'CE', 'orb60')] -> [('11:20', 'CE', -8.9, 'TRAIL')]
+2026-10-26 signals [] -> []
+2026-10-27 signals [] -> []
+2026-10-29 signals [('10:15', 'PE', 'orb60')] -> [('10:16', 'PE', -10.0, 'TRAIL')]
+2026-11-03 signals [] -> []
+2026-11-04 signals [] -> []
+2026-11-06 signals [('10:28', 'PE', 'orb60')] -> [('10:29', 'PE', 10.2, 'TRAIL')]
+2026-11-09 signals [] -> []
+2026-11-11 signals [('12:35', 'CE', 'orb30'), ('12:35', 'CE', 'orb60')] -> [('12:36', 'CE', 1.8, 'TRAIL')]
+2026-11-12 signals [] -> []
+2026-11-13 signals [('10:34', 'PE', 'orb60')] -> [('10:35', 'PE', -5.9, 'TRAIL')]
+all orb_late trades: 5 trades on 5 sessions, winners 2, sum -12.7 %, by day {'10-21': -8.9, '10-29': -10.0, '11-06': 10.2, '11-11': 1.8, '11-13': -5.9}
+entered 10:45-11:45: 1 trades on 1 sessions, winners 0, sum -8.9 %, by day {'10-21': -8.9}
+
+behind the live pool (12 fastlab sessions; 16 Nov has no fastlab day, so it is unchanged):
+pool + orb_late                                sum   +929.8 diff    -5.8 (w/o best day    -5.8) better 0 worse 1 p 1.00 | acct trades 104 W54 L50 c20 103 | extra 1 (W 0, 1 days, own sum -6)
+        diff by day: 11-13 -6
+pool + orb_late entered 10:45-11:45            sum   +935.5 diff    +0.0 (w/o best day    +0.0) better 0 worse 0 p 1.00 | acct trades 103 W54 L49 c20 103 | extra 0 (W 0, 0 days, own sum +0)
+        diff by day: 
+pool + orb_late, account idle >= 30 min        sum   +929.8 diff    -5.8 (w/o best day    -5.8) better 0 worse 1 p 1.00 | acct trades 104 W54 L50 c20 103 | extra 1 (W 0, 1 days, own sum -6)
+        diff by day: 11-13 -6
+pool + orb_late, account idle >= 60 min        sum   +935.5 diff    +0.0 (w/o best day    +0.0) better 0 worse 0 p 1.00 | acct trades 103 W54 L49 c20 103 | extra 0 (W 0, 0 days, own sum +0)
+        diff by day: 

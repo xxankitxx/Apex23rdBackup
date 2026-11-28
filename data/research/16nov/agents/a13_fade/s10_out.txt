@@ -1,0 +1,149 @@
+111 books, each pooled alone behind the live pool under the idle gate
+idle>=  0: account diff median   -14.4, mean   -78.8; books with diff > 0:  41 of 111; books better on more days than worse:  19; median extra trades  35.0; median c20 trades kept  97.0 of 103; median own sum of the extra trades  +21.7
+idle>= 30: account diff median    -8.3, mean   -35.7; books with diff > 0:  17 of 111; books better on more days than worse:  14; median extra trades   5.0; median c20 trades kept 103.0 of 103; median own sum of the extra trades   +0.0
+idle>= 60: account diff median    +0.0, mean    +3.3; books with diff > 0:  39 of 111; books better on more days than worse:  18; median extra trades   3.0; median c20 trades kept 103.0 of 103; median own sum of the extra trades   +0.0
+idle>= 90: account diff median    +0.0, mean    +7.4; books with diff > 0:  43 of 111; books better on more days than worse:  19; median extra trades   2.0; median c20 trades kept 103.0 of 103; median own sum of the extra trades   +0.0
+
+by family, idle >= 60: books, books with diff > 0, median diff, median extra trades, median own sum of extra trades
+  apex         1 books    0 up  median diff   -57.7  median extra   1.0  median own  +20.4
+  c20          5 books    0 up  median diff    +0.0  median extra   0.0  median own   +0.0
+  c20_twin     8 books    0 up  median diff    +0.0  median extra   0.0  median own   +0.0
+  control      3 books    2 up  median diff   +40.5  median extra   8.0  median own  +18.2
+  edge         4 books    0 up  median diff   -30.0  median extra   1.0  median own  +10.1
+  fade         5 books    0 up  median diff    +0.0  median extra   0.0  median own   +0.0
+  fade_old     2 books    2 up  median diff   +21.6  median extra  13.5  median own   +3.7
+  gen2_n       9 books    3 up  median diff   -16.4  median extra  13.0  median own   -1.9
+  gen2_p       4 books    3 up  median diff    +8.2  median extra   8.5  median own   +6.4
+  gen2_s       4 books    0 up  median diff   -40.6  median extra   6.5  median own   -1.5
+  lvl          6 books    6 up  median diff    +1.4  median extra   3.0  median own   +3.7
+  spot        16 books    9 up  median diff    +9.7  median extra   2.5  median own   +3.2
+  straddle     1 books    0 up  median diff   -29.2  median extra   4.0  median own  -15.7
+  t28         20 books   11 up  median diff    +1.4  median extra   3.0  median own   +3.7
+  thrust       2 books    2 up  median diff  +188.3  median extra   4.5  median own  +91.8
+  v1_grid     21 books    1 up  median diff    -4.7  median extra   3.0  median own   -5.5
+
+the charter books and the thrust books in this list, idle >= 60 (diff / extra trades / better-worse):
+  straddle_spike    N=0:  -328.4/ 32/0-7  N=30:   -35.8/  5/0-4  N=60:   -29.2/  4/0-3  N=90:   -11.4/  3/0-2
+  premium_momentum  N=0:  -746.3/191/2-11  N=30:  -303.7/ 25/3-8  N=60:   -13.6/  7/2-3  N=90:    +7.1/  6/2-3
+  fade_switch       N=0:  -780.3/510/4-9  N=30:   -23.5/ 42/4-7  N=60:   +26.5/ 14/4-3  N=90:   -14.3/  6/3-2
+  fade_switch_r002  N=0:  -724.8/340/6-7  N=30:    -3.8/ 37/4-7  N=60:   +16.7/ 13/4-3  N=90:   +23.0/  6/4-1
+  thr_sis           N=0:   -49.3/ 36/1-2  N=30:   -59.9/ 10/1-2  N=60:  +181.2/  4/3-0  N=90:    -4.6/  4/1-2
+  thr_hw            N=0:   -99.1/ 39/1-2  N=30:  -122.2/  9/2-1  N=60:  +195.4/  5/3-0  N=90:   +68.9/  4/2-1
+  fade20            N=0:    -2.1/  3/1-1  N=30:    +0.0/  0/0-0  N=60:    +0.0/  0/0-0  N=90:    +0.0/  0/0-0
+  fade60            N=0:  -149.8/  5/0-3  N=30:  -106.6/  2/0-1  N=60:  -106.6/  2/0-1  N=90:   -80.6/  1/0-1
+  orbfade           N=0:    +7.4/  7/3-4  N=30:   +61.6/  2/2-0  N=60:    +0.0/  0/0-0  N=90:    +0.0/  0/0-0
+  fade60x           N=0:   +17.2/  1/1-0  N=30:    +0.0/  0/0-0  N=60:    +0.0/  0/0-0  N=90:    +0.0/  0/0-0
+  fade3x            N=0:   +16.3/  2/1-1  N=30:    +0.0/  0/0-0  N=60:    +0.0/  0/0-0  N=90:    +0.0/  0/0-0
+
+all books at idle >= 60, sorted by account diff (context only: picking from this list is multiple testing over 111 books)
+  thr_hw                 thrust    diff  +195.4 (w/o best   +71.9) better 3 worse 0 extra   5 (W  4,  3 days, own    +83) c20 103
+  thr_sis                thrust    diff  +181.2 (w/o best   +75.3) better 3 worse 0 extra   4 (W  3,  3 days, own   +100) c20 103
+  spot_pb45              spot      diff   +95.6 (w/o best   +11.7) better 3 worse 0 extra   3 (W  3,  3 days, own    +61) c20 103
+  spot_dual              spot      diff   +95.6 (w/o best   +11.7) better 3 worse 0 extra   3 (W  3,  3 days, own    +61) c20 103
+  spot_dual_rg           spot      diff   +84.6 (w/o best    +0.7) better 2 worse 0 extra   2 (W  2,  2 days, own    +45) c20 103
+  spot_dual_lvl          spot      diff   +81.4 (w/o best    -2.5) better 1 worse 1 extra   2 (W  1,  2 days, own    +41) c20 103
+  spot_dc12_t12          spot      diff   +81.2 (w/o best   +44.7) better 5 worse 1 extra  13 (W  8,  6 days, own    +44) c20 102
+  spot_dc12_t12_1130     spot      diff   +81.2 (w/o best   +44.7) better 5 worse 1 extra  13 (W  8,  6 days, own    +44) c20 102
+  spot_dc12_t12_nolock   spot      diff   +81.2 (w/o best   +44.7) better 5 worse 1 extra  13 (W  8,  6 days, own    +44) c20 102
+  random_entry           control   diff   +63.2 (w/o best   +12.6) better 3 worse 4 extra  11 (W  7,  7 days, own    +18) c20 102
+  futures_only           control   diff   +40.5 (w/o best    +3.4) better 2 worse 2 extra   8 (W  6,  4 days, own    +24) c20 103
+  t28_dur20              t28       diff   +35.9 (w/o best    -7.9) better 1 worse 1 extra   2 (W  1,  2 days, own    +14) c20 103
+  fade_switch            fade_old  diff   +26.5 (w/o best    -0.1) better 4 worse 3 extra  14 (W  8,  7 days, own     +7) c20 103
+  n02_ctl_mr             gen2_n    diff   +24.8 (w/o best   +12.9) better 6 worse 1 extra  15 (W  8,  7 days, own    +11) c20 102
+  p02_clock              gen2_p    diff   +17.4 (w/o best    +3.2) better 2 worse 2 extra   8 (W  6,  4 days, own     +9) c20 102
+  fade_switch_r002       fade_old  diff   +16.7 (w/o best    -9.9) better 4 worse 3 extra  13 (W  6,  7 days, own     -0) c20 103
+  spot_dc12_t12_r002     spot      diff   +16.2 (w/o best    +0.0) better 1 worse 0 extra   1 (W  1,  1 days, own     +6) c20 103
+  n01_release            gen2_n    diff   +12.0 (w/o best    -0.4) better 1 worse 1 extra   2 (W  1,  2 days, own     +3) c20 102
+  t28_ivfall             t28       diff   +11.8 (w/o best   -32.0) better 2 worse 1 extra   3 (W  2,  3 days, own    +17) c20 103
+  p05_adaptive           gen2_p    diff   +10.9 (w/o best    +5.3) better 3 worse 0 extra   9 (W  4,  3 days, own     +7) c20 102
+  n02_relax              gen2_n    diff    +7.7 (w/o best    +0.8) better 3 worse 3 extra  13 (W  8,  6 days, own     +3) c20 102
+  p02_top1               gen2_p    diff    +5.6 (w/o best    +0.0) better 1 worse 0 extra   1 (W  1,  1 days, own     +6) c20 102
+  t28_ts                 t28       diff    +5.1 (w/o best   -38.7) better 1 worse 2 extra   3 (W  1,  3 days, own     +8) c20 103
+  t28_gap_ts             t28       diff    +5.1 (w/o best   -38.7) better 1 worse 2 extra   3 (W  1,  3 days, own     +8) c20 103
+  spot_ft_prem10         spot      diff    +3.2 (w/o best   -31.4) better 2 worse 4 extra  12 (W  6,  6 days, own     -8) c20 101
+  lvl_trail              lvl       diff    +1.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +4) c20 103
+  lvl_trail_re           lvl       diff    +1.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +4) c20 103
+  lvl_trail_rx           lvl       diff    +1.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +4) c20 103
+  lvl_trail_rx_c10       lvl       diff    +1.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +4) c20 103
+  lvl_trail_rx_be        lvl       diff    +1.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +4) c20 103
+  lvl_trail_be           lvl       diff    +1.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +4) c20 103
+  t28_gap                t28       diff    +1.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +4) c20 103
+  t28_bidpile            t28       diff    +1.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +4) c20 103
+  t28_st20               t28       diff    +1.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +4) c20 103
+  t28_nohigh             t28       diff    +1.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +4) c20 103
+  t28_req                t28       diff    +1.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +4) c20 103
+  t28_cheap              t28       diff    +1.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +4) c20 103
+  t28_cheapK             t28       diff    +1.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +4) c20 103
+  m2.0_s0.5_bookexit     v1_grid   diff    +0.2 (w/o best    -0.8) better 1 worse 1 extra   3 (W  2,  2 days, own     +0) c20 103
+  gap3_s0.4              v1_grid   diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  gap5_s0.4              v1_grid   diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  spot_orb45             spot      diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  t28_d46                t28       diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  t28_core               t28       diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  t28_core_fill          t28       diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  t28_all                t28       diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  t28_d46_fill           t28       diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  c20_9e                 c20       diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  c20_9h                 c20       diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  spot_pb45_r002         spot      diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  spot_orb45_r002        spot      diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  m1.5_s0.4_r002         v1_grid   diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  gap3_s0.4_r002         v1_grid   diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  c20_9x_r002            c20       diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  spot_orb45_r003        spot      diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  gap3_s0.4_r003         v1_grid   diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  c20_9x_r004            c20       diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  spot_orb45_r005        spot      diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  fx_c20_9y              c20_twin  diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  fr_c20_9y              c20_twin  diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  rx_c20_9y              c20_twin  diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  tp_c20_9y              c20_twin  diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  pgb_c20_9y             c20_twin  diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  pm_c20_9y              c20_twin  diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  st15_c20_9y            c20_twin  diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  fade20                 fade      diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  orbfade                fade      diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  fade60x                fade      diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  fade3x                 fade      diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  lw_c20_9y              c20_twin  diff    +0.0 (w/o best    +0.0) better 0 worse 0 extra   0 (W  0,  0 days, own     +0) c20 103
+  edge_bracket_only      edge      diff    -0.4 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     +2) c20 103
+  c20_8x                 c20       diff    -0.6 (w/o best    -0.6) better 0 worse 1 extra   1 (W  0,  1 days, own     -1) c20 103
+  t28_tt8                t28       diff    -1.2 (w/o best   -42.5) better 1 worse 2 extra   3 (W  1,  3 days, own     +1) c20 103
+  n01_absorb             gen2_n    diff    -2.2 (w/o best    -2.2) better 0 worse 1 extra   1 (W  0,  1 days, own     -2) c20 103
+  m2.0_s0.5_tvfast       v1_grid   diff    -2.5 (w/o best    -3.5) better 1 worse 1 extra   3 (W  2,  2 days, own     -3) c20 103
+  s03_recruit            gen2_s    diff    -2.5 (w/o best    -5.9) better 4 worse 3 extra  16 (W  6,  7 days, own     +7) c20 103
+  m1.5_s0.6              v1_grid   diff    -3.3 (w/o best    -4.1) better 1 worse 1 extra   3 (W  2,  2 days, own     -4) c20 103
+  m2.0_s0.6              v1_grid   diff    -3.3 (w/o best    -4.1) better 1 worse 1 extra   3 (W  2,  2 days, own     -4) c20 103
+  m2.5_s0.6              v1_grid   diff    -3.3 (w/o best    -4.1) better 1 worse 1 extra   3 (W  2,  2 days, own     -4) c20 103
+  edge_breakout          edge      diff    -4.6 (w/o best    -4.6) better 0 worse 1 extra   1 (W  0,  1 days, own    -11) c20 102
+  m1.5_s0.4              v1_grid   diff    -4.7 (w/o best    -5.7) better 1 worse 1 extra   3 (W  2,  2 days, own     -6) c20 103
+  m1.5_s0.5              v1_grid   diff    -4.7 (w/o best    -5.7) better 1 worse 1 extra   3 (W  2,  2 days, own     -6) c20 103
+  m2.0_s0.4              v1_grid   diff    -4.7 (w/o best    -5.7) better 1 worse 1 extra   3 (W  2,  2 days, own     -6) c20 103
+  m2.0_s0.5              v1_grid   diff    -4.7 (w/o best    -5.7) better 1 worse 1 extra   3 (W  2,  2 days, own     -6) c20 103
+  m2.5_s0.4              v1_grid   diff    -4.7 (w/o best    -5.7) better 1 worse 1 extra   3 (W  2,  2 days, own     -6) c20 103
+  m2.5_s0.5              v1_grid   diff    -4.7 (w/o best    -5.7) better 1 worse 1 extra   3 (W  2,  2 days, own     -6) c20 103
+  m2.0_s0.5_ivinterp     v1_grid   diff    -4.7 (w/o best    -5.7) better 1 worse 1 extra   3 (W  2,  2 days, own     -6) c20 103
+  m2.0_s0.5_trend        v1_grid   diff    -4.7 (w/o best    -5.7) better 1 worse 1 extra   3 (W  2,  2 days, own     -6) c20 103
+  m1.5_s0.4_r003         v1_grid   diff    -4.7 (w/o best    -5.7) better 1 worse 1 extra   3 (W  2,  2 days, own     -6) c20 103
+  m2.0_s0.5_novol        v1_grid   diff    -5.7 (w/o best    -6.7) better 1 worse 2 extra   4 (W  2,  3 days, own     -7) c20 103
+  m2.0_s0.5_d20          v1_grid   diff    -7.7 (w/o best    -8.8) better 1 worse 1 extra   3 (W  1,  2 days, own    -10) c20 103
+  s01_transmit           gen2_s    diff   -11.4 (w/o best   -19.1) better 1 worse 3 extra   7 (W  3,  4 days, own     -8) c20 103
+  premium_momentum       control   diff   -13.6 (w/o best   -20.5) better 2 worse 3 extra   7 (W  2,  5 days, own    -16) c20 103
+  t28_fill               t28       diff   -14.2 (w/o best   -26.6) better 3 worse 1 extra   6 (W  3,  4 days, own     +8) c20 103
+  n06_ctl_breadth        gen2_n    diff   -16.4 (w/o best   -25.3) better 2 worse 5 extra  17 (W  6,  7 days, own    -28) c20 103
+  n01_ctl_flow           gen2_n    diff   -18.0 (w/o best   -25.6) better 2 worse 4 extra  13 (W  4,  6 days, own    -24) c20 102
+  t28_mh15               t28       diff   -20.9 (w/o best   -42.4) better 1 worse 2 extra   3 (W  1,  3 days, own     -8) c20 103
+  spot_dc12_t12_first    spot      diff   -28.1 (w/o best   -40.0) better 2 worse 5 extra  16 (W  5,  7 days, own    -15) c20 103
+  straddle_spike         straddle  diff   -29.2 (w/o best   -29.2) better 0 worse 3 extra   4 (W  1,  3 days, own    -16) c20 103
+  n01_ctl_price          gen2_n    diff   -30.9 (w/o best   -34.8) better 3 worse 4 extra  15 (W  6,  7 days, own    -19) c20 103
+  n01_ctl_price_ind      gen2_n    diff   -30.9 (w/o best   -34.8) better 3 worse 4 extra  15 (W  6,  7 days, own    -19) c20 103
+  spot_dc12_t12_first_r003 spot      diff   -33.6 (w/o best   -41.9) better 2 worse 5 extra  16 (W  3,  7 days, own    -23) c20 103
+  p02_ctl_mom            gen2_p    diff   -35.7 (w/o best   -48.5) better 3 worse 2 extra  11 (W  4,  5 days, own     -6) c20 102
+  n06_lead               gen2_n    diff   -43.8 (w/o best   -44.1) better 1 worse 2 extra   3 (W  2,  3 days, own     +5) c20 102
+  edge_gate_trail        edge      diff   -55.4 (w/o best   -55.4) better 0 worse 1 extra   1 (W  1,  1 days, own    +22) c20 102
+  apex_edge              apex      diff   -57.7 (w/o best   -57.7) better 0 worse 1 extra   1 (W  1,  1 days, own    +20) c20 102
+  edge_gate_only         edge      diff   -60.3 (w/o best   -60.3) better 0 worse 1 extra   1 (W  1,  1 days, own    +18) c20 102
+  s01_ctl_sfut           gen2_s    diff   -69.7 (w/o best   -76.8) better 2 worse 2 extra   6 (W  4,  4 days, own     +5) c20 102
+  t28_fwd                t28       diff   -84.2 (w/o best   -86.9) better 2 worse 2 extra   5 (W  3,  4 days, own     -7) c20 101
+  s01_ctl_cash           gen2_s    diff   -88.4 (w/o best   -90.2) better 1 worse 2 extra   5 (W  2,  3 days, own    -10) c20 102
+  fade60                 fade      diff  -106.6 (w/o best  -106.6) better 0 worse 1 extra   2 (W  0,  1 days, own    -16) c20 101

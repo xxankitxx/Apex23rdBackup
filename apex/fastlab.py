@@ -51,6 +51,8 @@ NORM = dict(sl=0.15, trail=40.0, hold=5400, floor="ramp", ptrail=False, t0=60, t
 EXP = dict(sl=0.15, trail=25.0, hold=900, floor="pex", ptrail=True, t0=60, t1=325 * 60, dt=0.65, cool=60)
 RAMP = dict(R_ARM=0.15, R0=0.25, R1=0.50, K0=0.45, K1=0.70)
 PEX = dict(BE_ARM=0.15, GB_ARM=0.60, GB_KEEP=0.70)
+SWEET_NORM = dict(R_ARM=0.08, R0=0.25, R1=0.50, K0=0.45, K1=0.70, BE_LOCK=0.02, STALL_S=120, STALL_LOCK=0.55)
+SWEET_EXP = dict(BE_ARM=0.15, BE_LOCK=0.02, MID_KEEP=0.20, GB_ARM=0.60, GB_KEEP=0.70)
 PT = dict(PA=0.70, PQ=0.08)
 
 
@@ -316,17 +318,36 @@ def pick(D, i, side, dt=None):
     return int(js[k])
 
 
-def _floor(e, g, kind):
+def _floor(e, g, kind, R=None):
     """profit floor as a price, NaN where not armed. g = peak gain so far (fraction of entry)."""
+    if kind in ("sweet_ramp", "sweet_normal"):
+        r = SWEET_NORM if R is None else R
+        u = np.clip((g - r["R0"]) / (r["R1"] - r["R0"]), 0, 1)
+        k = r["K0"] + (r["K1"] - r["K0"]) * u
+        be_lock = r.get("BE_LOCK", 0.02)
+        f = np.where(g < r["R0"], e * (1 + be_lock), e * (1 + np.maximum(be_lock, g * k)))
+        return np.where(g >= r["R_ARM"], f, np.nan)
+    if kind in ("sweet_pex", "sweet_expiry"):
+        p = SWEET_EXP if R is None else R
+        be_lock = p.get("BE_LOCK", 0.02)
+        mid_keep = p.get("MID_KEEP", 0.20)
+        mid_f = e * (1 + np.maximum(be_lock, mid_keep * g))
+        f = np.where(g >= p["GB_ARM"], e * (1 + p["GB_KEEP"] * g), mid_f)
+        return np.where(g >= p["BE_ARM"], f, np.nan)
     if kind == "ramp":
-        R = RAMP
-        u = np.clip((g - R["R0"]) / (R["R1"] - R["R0"]), 0, 1)
-        k = R["K0"] + (R["K1"] - R["K0"]) * u
-        f = np.where(g < R["R0"], e, e * (1 + g * k))
-        return np.where(g >= R["R_ARM"], f, np.nan)
+        r = RAMP if R is None else R
+        u = np.clip((g - r["R0"]) / (r["R1"] - r["R0"]), 0, 1)
+        k = r["K0"] + (r["K1"] - r["K0"]) * u
+        be_lock = r.get("BE_LOCK", 0.0)
+        f = np.where(g < r["R0"], e * (1 + be_lock), e * (1 + np.maximum(be_lock, g * k)))
+        return np.where(g >= r["R_ARM"], f, np.nan)
     if kind == "pex":
-        f = np.where(g >= PEX["GB_ARM"], e * (1 + PEX["GB_KEEP"] * g), e)
-        return np.where(g >= PEX["BE_ARM"], f, np.nan)
+        p = PEX if R is None else R
+        be_lock = p.get("BE_LOCK", 0.0)
+        mid_keep = p.get("MID_KEEP", 0.0)
+        mid_f = e * (1 + np.maximum(be_lock, mid_keep * g)) if (mid_keep > 0 or be_lock > 0) else e
+        f = np.where(g >= p["GB_ARM"], e * (1 + p["GB_KEEP"] * g), mid_f)
+        return np.where(g >= p["BE_ARM"], f, np.nan)
     return np.full(np.shape(g), np.nan)
 
 
@@ -612,6 +633,7 @@ def live_day(D):
     L.K = np.array([x[2] for x in cols])
     L.rr = np.array([x[3] for x in cols])
     L.fwd[:] = D["fwd"]
+    L.fwd_fresh[:] = np.isfinite(D["fwd"]) & ~np.asarray(D.get("black", np.zeros(len(L.fwd), dtype=bool)), dtype=bool)
     L.spot[:] = D["sis"][:, 2]
     L.fut[:] = D["fmid"]
     T = D["T"]

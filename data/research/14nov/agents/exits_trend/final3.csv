@@ -1,0 +1,4 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+F3_brk_tfreg_t300w,found,normal,90,259,2.88,44.0,0.83,224.0,2.49,1.35,24,18,-49.6,70.0,182,-361.8,31.3,386,-126.9,38.3,234.9
+F3_brk_tfreg_t300w,judged,normal,90,239,2.66,44.8,0.02,-21.5,-0.24,-0.18,12,18,-40.7,55.3,246,375.8,36.2,425,-15.0,38.4,-390.8
+F3_brk_tfreg_t300w,window,normal,14,81,5.79,35.8,-1.32,-108.3,-7.74,-2.55,1,7,-30.2,5.5,55,272.2,40.0,115,13.1,32.2,-259.1

@@ -1,0 +1,108 @@
+{
+  "reproduced_summary_equal": true,
+  "published_hashes": {
+    "docs/112_CHATGPT_HANDOFF_CODE_AND_REPORTS_VERIFICATION_25NOV.md": "b7cda4c366b436fff2caa3acc74ed936f4c16ae5cd59e142786033833f98af80",
+    "research/audits/build_doc112.py": "1108f71bcfc5bf4e07d46dbb0ca25b328c54b7b2decd4757ec763ba70610f00e",
+    "docs/111_500_AGENT_FORENSIC_VERIFICATION_OF_DOC110_AND_CODEBASE_FOR_CHATGPT_25NOV.md": "5fec24121216042dedb7fa1f67302516d28333ba341b3ddd7fb3132e38ce2f01"
+  },
+  "reserved_rows": [
+    "Agent 323",
+    "Agent 324",
+    "Agent 325",
+    "Agent 326",
+    "Agent 327",
+    "Agent 328",
+    "Agent 329",
+    "Agent 330",
+    "Agent 331",
+    "Agent 332",
+    "Agent 333",
+    "Agent 334",
+    "Agent 335",
+    "Agent 336",
+    "Agent 337",
+    "Agent 338",
+    "Agent 339",
+    "Agent 340",
+    "Agent 341",
+    "Agent 342",
+    "Agent 343",
+    "Agent 344",
+    "Agent 345",
+    "Agent 346",
+    "Agent 347",
+    "Agent 348",
+    "Agent 349",
+    "Agent 350"
+  ],
+  "sweep_counts": {
+    "doc109_10d": 36,
+    "prod_regime_24d": 36
+  },
+  "coverage": {
+    "c20_9y": {
+      "present": 12,
+      "with_trades": 12,
+      "first": "2026-11-05"
+    },
+    "adv_expand": {
+      "present": 1,
+      "with_trades": 1,
+      "first": "2026-11-23"
+    },
+    "t28_fill": {
+      "present": 17,
+      "with_trades": 17,
+      "first": "2026-10-29"
+    },
+    "t28_fwd": {
+      "present": 17,
+      "with_trades": 17,
+      "first": "2026-10-29"
+    }
+  },
+  "guard_diffs": [
+    {
+      "day": "2026-11-11",
+      "delta": 682.5
+    },
+    {
+      "day": "2026-11-12",
+      "delta": -12077.0
+    },
+    {
+      "day": "2026-11-16",
+      "delta": 3851.25
+    },
+    {
+      "day": "2026-11-19",
+      "delta": 6240.0
+    },
+    {
+      "day": "2026-11-20",
+      "delta": -31921.5
+    }
+  ],
+  "nov17_share": 0.3955207837976926,
+  "sweep_improvements": [
+    {
+      "set": "prod_regime_24d",
+      "be_arm": 10.0,
+      "mode": "be_only_sma30",
+      "stall_s": null,
+      "pnl": 535785.25,
+      "net_after_50bp": 432781.03,
+      "cost_50bp": 103004.22,
+      "green": 12,
+      "red": 4,
+      "flat": 8,
+      "trades": 190,
+      "wins": 99,
+      "losses": 91,
+      "wr": 52.1
+    }
+  ],
+  "be_clipped_not_lost": 20,
+  "stall_still_winning": 5,
+  "stall_improved": 0
+}

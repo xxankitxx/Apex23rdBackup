@@ -7,6 +7,7 @@ The machinery, not the findings:
 4. the account as it traded until 16 Nov stays on as the shadow account conductor_v1.
 """
 import json
+import pytest
 import os
 import sys
 from datetime import datetime
@@ -18,6 +19,15 @@ from apex.engine import conductor as cond, learning, paper, rules  # noqa: E402
 
 DAY = "2026-11-17"
 T0 = datetime(2026, 11, 17, 10, 30, 0, tzinfo=config.IST).timestamp()
+
+
+@pytest.fixture
+def proposed_pool(monkeypatch):
+    """Exercise the dated proposal independently of the later rejection verdict."""
+    original = cond.load_pool
+    def load(*args, **kwargs):
+        return dict(original(*args, **kwargs), activation_decisions=[])
+    monkeypatch.setattr(cond, "load_pool", load)
 
 
 # ── 1. composite rules ──────────────────────────────────────────────────────────
@@ -352,7 +362,7 @@ def test_worked_out_items_put_the_room_in_the_options_own_units():
 
 
 # ── 7. the pool file itself, the shadow accounts beside it, the evening's funnel ─
-def test_the_pool_from_17_nov_is_the_main_family_then_the_filler():
+def test_the_pool_from_17_nov_is_the_main_family_then_the_filler(proposed_pool):
     pool = cond.load_pool()
     assert cond.pool_problems(pool, variants=config.VARIANTS) == [] and config.validate() == []
     order = {b: i for i, b in enumerate(config.VARIANTS)}
@@ -378,7 +388,7 @@ def test_the_pool_from_17_nov_is_the_main_family_then_the_filler():
     assert rules.generic(reg["R-022"], {"vwap_side_with": 0.0}) and rules.generic(reg["R-022"], {})   # a permission: unknown refuses
 
 
-def test_the_main_family_alone_and_the_five_guards_run_as_shadow_accounts(tmp_path):
+def test_the_main_family_alone_and_the_five_guards_run_as_shadow_accounts(tmp_path, proposed_pool):
     names = list(config.VARIANTS)
     assert "g5" not in cond.GUARDS and "conductor_g5" not in config.VARIANTS   # R-027 withdrawn: not the same live as in a replay
     assert rules.register_rules()["R-027"].get("withdrawn") and rules.register_rules()["R-024"].get("caution")
@@ -580,7 +590,7 @@ def test_a_step_with_no_trigger_reads_no_file(tmp_path, monkeypatch):
     assert c.step(bs["conductor"], bs, _ctx(T0 + 10, [o]))[0] == "owner" and len(calls) == 1
 
 
-def test_the_same_pool_under_the_combined_leader_is_a_shadow_account():
+def test_the_same_pool_under_the_combined_leader_is_a_shadow_account(proposed_pool):
     names = list(config.VARIANTS)
     live = cond.Conductor("2026-11-17", names, log_dir="").members
     ts = cond.AdaptiveConductor("2026-11-17", names, "ts", "conductor_ts", log_dir="")
@@ -712,7 +722,7 @@ def test_the_twin_does_not_take_over_while_the_fillers_own_exit_is_in_flight(tmp
     assert [t["src"] for t in off["trades"]] == ["F", "M"] and off["counts"]["takeover"] == 1 and off["trades"][0]["exit"] == 95.0
 
 
-def test_older_shadow_accounts_keep_their_meaning_on_the_new_pool():
+def test_older_shadow_accounts_keep_their_meaning_on_the_new_pool(proposed_pool):
     names = list(config.VARIANTS)
     live = [m["book"] for m in cond.Conductor("2026-11-18", names, log_dir="").members]
     for pol, extra in (("fade", ["fade20", "fade60", "orbfade"]), ("prexp", ["thr_sis", "thr_hw"]), ("xswitch", ["fade3x"])):
@@ -841,7 +851,7 @@ def test_the_delta_line_at_its_edges(tmp_path):
     assert [x["why"] for x in rows if x["event"] == "rule_block"] == ["account rule: |delta| 0.41 is under 0.52 (at or in the money only)"]
 
 
-def test_the_evening_names_the_refusals_and_marks_a_back_filled_day(tmp_path, monkeypatch):
+def test_the_evening_names_the_refusals_and_marks_a_back_filled_day(tmp_path, monkeypatch, proposed_pool):
     from apex.conductor import funnel
     rows = [{"t": T0, "event": "rule_block", "why": "lvl_trail_re: last 8 normal sessions, 9 trades, mean -1.0 %: BENCHED on normal days until its record recovers"},
             {"t": T0 + 1, "event": "rule_block", "why": "account rule: |delta| 0.46 is under 0.52 (at or in the money only)"},
@@ -894,7 +904,7 @@ def test_the_other_leader_always_runs_beside_the_live_one():
     assert [m["book"] for m in ts] == ["ts_c20_9y", "c20_9t"]                 # the combined leader replaces whoever leads
 
 
-def test_the_forward_brake_counts_ten_sessions_against_the_old_pool():
+def test_the_forward_brake_counts_ten_sessions_against_the_old_pool(proposed_pool):
     mk = lambda r: [{"ret_pct": r, "key": "NIFTY|OPT|2026-11-24|25000|CE"}]  # noqa: E731
     days = {"conductor": {}, "conductor_v1": {}, "c20_9y": {}}
     assert "No session since 2026-11-17 yet" in "\n".join(learning.brake_lines(days))
@@ -1015,7 +1025,7 @@ def test_the_register_is_tried_again_after_a_failed_read_and_survives_a_missing_
     assert cond.in_scenario("R-NOWHERE", {"vwap_side_with": True}, {}) is None     # an unreadable register: cannot be told
 
 
-def test_the_start_up_check_names_a_withdrawn_rule_and_the_evening_reads_no_file_for_an_empty_day(tmp_path, monkeypatch):
+def test_the_start_up_check_names_a_withdrawn_rule_and_the_evening_reads_no_file_for_an_empty_day(tmp_path, monkeypatch, proposed_pool):
     reg = {"R-OLD": {"id": "R-OLD", "allow_all": [{"factor": "a", "op": ">=", "line": 1}], "withdrawn": "2026-11-16: not the same live"}}
     row = {"book": "M", "rule": "R-OLD", "standing": "low", "ret_per_trade": 1.0, "from": "2026-11-01", "tier": 1}
     assert any("was withdrawn" in x for x in cond.pool_problems({"entries": [row]}, variants={"M": {}}, reg=reg))

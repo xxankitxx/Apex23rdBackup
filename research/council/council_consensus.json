@@ -1,0 +1,25 @@
+{
+  "total_agents": 50,
+  "total_findings": 100,
+  "total_improvements": 100,
+  "agreed_consensus_priorities": [
+    {
+      "priority": 1,
+      "title": "Dual-Node Profit Lock on Big Runners",
+      "rationale": "Positions that exceed +25% peak gain must not be allowed to bleed back below +17.5% (+70% of peak gain). Extends the existing 55% stall lock to an aggressive 70% lock on explosive runner trades.",
+      "subsystem": "apex/engine/paper.py"
+    },
+    {
+      "priority": 2,
+      "title": "Fast-Break Early Breakeven Acceleration",
+      "rationale": "If smoothed gain reaches +10% within the first 60 seconds of entry, accelerate the breakeven floor to +3.0% (from +2.0%), locking an additional +100 bps of guaranteed profit on impulsive thrusts.",
+      "subsystem": "apex/engine/paper.py"
+    },
+    {
+      "priority": 3,
+      "title": "Midday Chop Filter Calibration",
+      "rationale": "Between 11:30 and 13:30 IST, suppress entries unless momentum is expanding (>25 pts forward move), pruning negative-drag midday false breakouts.",
+      "subsystem": "apex/engine/conductor.py"
+    }
+  ]
+}

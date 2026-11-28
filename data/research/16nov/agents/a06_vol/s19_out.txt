@@ -1,0 +1,21 @@
+conditions of the right size: 1266
+meeting the trade-level bar in the real data: 16
+in shuffled data: mean 17.4  median 15  5th-95th percentile 5 - 37  share of shuffles with at least as many as the real data: 0.48
+
+the real ones:
+   PE | vix_chg5 < -0.01 (q50)                      n 20  winners  4  sum  -131.5  single p 0.0010
+   other days | rv5 < 8.768 (q25)                   n  8  winners  1  sum   -72.0  single p 0.0280
+   expiry | vix_chg15 < -0.0525 (q25)               n 14  winners  2  sum   -94.1  single p 0.0010
+   PE | range15 < 38.32 (q33)                       n 11  winners  3  sum   -75.7  single p 0.0080
+   PE | range15 < 34.85 (q25)                       n  8  winners  2  sum   -64.3  single p 0.0055
+   PE | vix_chg5 < -0.04 (q33)                      n 11  winners  2  sum   -64.4  single p 0.0085
+   other days | bp_sig < 0.8645 (q25)               n  8  winners  1  sum   -53.6  single p 0.0215
+   PE | atm_iv_day_pos < 0.041 (q20)                n 10  winners  3  sum   -53.2  single p 0.0415
+   PE | rr100 < -0.2545 (q33)                       n 16  winners  5  sum   -61.5  single p 0.0270
+   expiry | vix_chg15 < -0.07 (q20)                 n 11  winners  2  sum   -49.2  single p 0.0265
+   CE | strad_now > 331.8 (q80)                     n  8  winners  1  sum   -40.7  single p 0.0110
+   PE | vix_chg5 < -0.05 (q25)                      n  9  winners  2  sum   -37.0  single p 0.0330
+   other days | vix_day_pos < 0.423 (q50)           n 16  winners  4  sum   -47.4  single p 0.0490
+   other days | atr1_15 < 9.522 (q33)               n 10  winners  3  sum   -31.2  single p 0.0380
+   other days | range15 < 47.55 (q50)               n 15  winners  5  sum   -28.4  single p 0.0200
+   PE | e_iv_rv > 2.877 (q75)                       n 11  winners  3  sum   -13.2  single p 0.0300

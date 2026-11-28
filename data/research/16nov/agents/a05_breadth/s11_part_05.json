@@ -1,0 +1,36 @@
+[
+ {
+  "test_day": "2026-11-03",
+  "history_days": 5,
+  "history_trades": 39,
+  "tried": 558,
+  "past_size_and_sign": 1,
+  "eligible": 1,
+  "base_day": -36.3,
+  "A_cond": "agree_same < 7",
+  "B_cond": "agree_same < 7",
+  "A_diff": 33.9,
+  "A_blk": "0 (0L/0W)",
+  "B_diff": 33.9,
+  "B_blk": "0 (0L/0W)",
+  "C_diff": 33.9,
+  "C_blk": "0 (0L/0W)"
+ },
+ {
+  "test_day": "2026-11-04",
+  "history_days": 6,
+  "history_trades": 48,
+  "tried": 564,
+  "past_size_and_sign": 2,
+  "eligible": 1,
+  "base_day": -26.7,
+  "A_cond": "agree_same < 6.4",
+  "B_cond": "agree_same < 6.4",
+  "A_diff": 2.4,
+  "A_blk": "1 (1L/0W)",
+  "B_diff": 2.4,
+  "B_blk": "1 (1L/0W)",
+  "C_diff": 2.4,
+  "C_blk": "1 (1L/0W)"
+ }
+]

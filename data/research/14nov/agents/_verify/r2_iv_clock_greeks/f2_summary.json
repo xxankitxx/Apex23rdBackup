@@ -1,0 +1,1287 @@
+{
+ "direct_equals_evaluate": true,
+ "eval_rows": [
+  {
+   "split": "found",
+   "days": "normal",
+   "trades": 412,
+   "per_day": 4.58,
+   "winners": 47.3,
+   "per_trade": 0.94,
+   "day_sum": 421.3,
+   "t": 2.24,
+   "pooled_gain": 673.0
+  },
+  {
+   "split": "found",
+   "days": "expiry",
+   "trades": 0,
+   "per_day": NaN,
+   "winners": NaN,
+   "per_trade": NaN,
+   "day_sum": NaN,
+   "t": NaN,
+   "pooled_gain": 0.0
+  },
+  {
+   "split": "judged",
+   "days": "normal",
+   "trades": 480,
+   "per_day": 5.33,
+   "winners": 42.1,
+   "per_trade": 0.15,
+   "day_sum": 122.0,
+   "t": 0.56,
+   "pooled_gain": 125.4
+  },
+  {
+   "split": "judged",
+   "days": "expiry",
+   "trades": 0,
+   "per_day": NaN,
+   "winners": NaN,
+   "per_trade": NaN,
+   "day_sum": NaN,
+   "t": NaN,
+   "pooled_gain": 0.0
+  },
+  {
+   "split": "window",
+   "days": "normal",
+   "trades": 73,
+   "per_day": 5.21,
+   "winners": 27.4,
+   "per_trade": -1.27,
+   "day_sum": -89.3,
+   "t": -1.28,
+   "pooled_gain": -78.1
+  },
+  {
+   "split": "window",
+   "days": "expiry",
+   "trades": 0,
+   "per_day": NaN,
+   "winners": NaN,
+   "per_trade": NaN,
+   "day_sum": NaN,
+   "t": NaN,
+   "pooled_gain": 0.0
+  }
+ ],
+ "idea": {
+  "found": {
+   "trades": 412,
+   "per_day": 4.58,
+   "winners": 47.3,
+   "per_trade": 0.94,
+   "day_sum": 421.3,
+   "t": 2.24,
+   "pooled_gain": 673.0
+  },
+  "judged": {
+   "trades": 480,
+   "per_day": 5.33,
+   "winners": 42.1,
+   "per_trade": 0.15,
+   "day_sum": 122.0,
+   "t": 0.56,
+   "pooled_gain": 125.4
+  },
+  "window": {
+   "trades": 73,
+   "per_day": 5.21,
+   "winners": 27.4,
+   "per_trade": -1.27,
+   "day_sum": -89.3,
+   "t": -1.28,
+   "pooled_gain": -78.1
+  }
+ },
+ "ctl": {
+  "found": {
+   "trades": 410,
+   "per_day": 4.56,
+   "winners": 46.3,
+   "per_trade": 0.88,
+   "day_sum": 405.0,
+   "t": 1.99,
+   "pooled_gain": 663.9
+  },
+  "judged": {
+   "trades": 482,
+   "per_day": 5.36,
+   "winners": 41.7,
+   "per_trade": 0.24,
+   "day_sum": 164.8,
+   "t": 0.72,
+   "pooled_gain": 172.0
+  },
+  "window": {
+   "trades": 73,
+   "per_day": 5.21,
+   "winners": 27.4,
+   "per_trade": -1.23,
+   "day_sum": -86.3,
+   "t": -1.23,
+   "pooled_gain": -75.4
+  }
+ },
+ "paired_vs_ctl": {
+  "found": {
+   "day_sum_diff": 16.3,
+   "paired_t": 0.47,
+   "days_differ": 70,
+   "same_entries": 409,
+   "same_strike": 222,
+   "deeper_strike": 187,
+   "shallower_strike": 0,
+   "ret_diff_same_entries": 11.7
+  },
+  "judged": {
+   "day_sum_diff": -42.8,
+   "paired_t": -1.48,
+   "days_differ": 72,
+   "same_entries": 480,
+   "same_strike": 263,
+   "deeper_strike": 217,
+   "shallower_strike": 0,
+   "ret_diff_same_entries": -48.4
+  },
+  "window": {
+   "day_sum_diff": -3.0,
+   "paired_t": -1.06,
+   "days_differ": 6,
+   "same_entries": 73,
+   "same_strike": 61,
+   "deeper_strike": 12,
+   "shallower_strike": 0,
+   "ret_diff_same_entries": -3.4
+  }
+ },
+ "parts": {
+  "idea": {
+   "found": {
+    "p_delta": 1.26,
+    "p_gamma": 0.21,
+    "p_theta": -0.11,
+    "p_vega": -0.21,
+    "p_spread": -0.22
+   },
+   "judged": {
+    "p_delta": 0.3,
+    "p_gamma": 0.2,
+    "p_theta": -0.09,
+    "p_vega": -0.04,
+    "p_spread": -0.22
+   },
+   "window": {
+    "p_delta": -1.25,
+    "p_gamma": 0.19,
+    "p_theta": -0.05,
+    "p_vega": 0.06,
+    "p_spread": -0.22
+   }
+  },
+  "ctl": {
+   "found": {
+    "p_delta": 1.28,
+    "p_gamma": 0.26,
+    "p_theta": -0.14,
+    "p_vega": -0.31,
+    "p_spread": -0.22
+   },
+   "judged": {
+    "p_delta": 0.37,
+    "p_gamma": 0.23,
+    "p_theta": -0.11,
+    "p_vega": -0.04,
+    "p_spread": -0.22
+   },
+   "window": {
+    "p_delta": -1.18,
+    "p_gamma": 0.21,
+    "p_theta": -0.06,
+    "p_vega": 0.02,
+    "p_spread": -0.22
+   }
+  }
+ },
+ "strict": {
+  "found": {
+   "trades": 412,
+   "per_day": 4.58,
+   "winners": 47.3,
+   "per_trade": 0.95,
+   "day_sum": 425.6,
+   "t": 2.26,
+   "pooled_gain": 677.3
+  },
+  "judged": {
+   "trades": 480,
+   "per_day": 5.33,
+   "winners": 42.1,
+   "per_trade": 0.16,
+   "day_sum": 124.9,
+   "t": 0.57,
+   "pooled_gain": 128.3
+  },
+  "window": {
+   "trades": 73,
+   "per_day": 5.21,
+   "winners": 27.4,
+   "per_trade": -1.27,
+   "day_sum": -89.3,
+   "t": -1.28,
+   "pooled_gain": -78.1
+  }
+ },
+ "strict_vs_idea": {
+  "only_idea": 0,
+  "only_strict": 0,
+  "both": 965,
+  "K_differs": 6
+ },
+ "entry_contract_iv_bfilled": {
+  "n": 965,
+  "bfilled": 6,
+  "ret_of_bfilled": -30.9
+ },
+ "d30": {
+  "found": {
+   "trades": 417,
+   "per_day": 4.63,
+   "winners": 46.0,
+   "per_trade": 0.62,
+   "day_sum": 268.9,
+   "t": 1.5,
+   "pooled_gain": 511.0
+  },
+  "judged": {
+   "trades": 472,
+   "per_day": 5.24,
+   "winners": 41.1,
+   "per_trade": 0.13,
+   "day_sum": 111.9,
+   "t": 0.5,
+   "pooled_gain": 98.3
+  },
+  "window": {
+   "trades": 72,
+   "per_day": 5.14,
+   "winners": 23.6,
+   "per_trade": -2.5,
+   "day_sum": -166.4,
+   "t": -2.39,
+   "pooled_gain": -165.0
+  }
+ },
+ "d120": {
+  "found": {
+   "trades": 465,
+   "per_day": 5.17,
+   "winners": 40.9,
+   "per_trade": -0.33,
+   "day_sum": -156.7,
+   "t": -0.96,
+   "pooled_gain": 93.6
+  },
+  "judged": {
+   "trades": 536,
+   "per_day": 5.96,
+   "winners": 38.1,
+   "per_trade": -0.25,
+   "day_sum": -103.9,
+   "t": -0.49,
+   "pooled_gain": -101.5
+  },
+  "window": {
+   "trades": 84,
+   "per_day": 6.0,
+   "winners": 33.3,
+   "per_trade": -0.88,
+   "day_sum": -48.5,
+   "t": -0.41,
+   "pooled_gain": 75.6
+  }
+ },
+ "r30": {
+  "found": {
+   "trades": 418,
+   "per_day": 4.64,
+   "winners": 45.5,
+   "per_trade": 0.57,
+   "day_sum": 249.7,
+   "t": 1.39,
+   "pooled_gain": 490.8
+  },
+  "judged": {
+   "trades": 474,
+   "per_day": 5.27,
+   "winners": 41.4,
+   "per_trade": 0.13,
+   "day_sum": 121.3,
+   "t": 0.53,
+   "pooled_gain": 93.0
+  },
+  "window": {
+   "trades": 72,
+   "per_day": 5.14,
+   "winners": 23.6,
+   "per_trade": -2.47,
+   "day_sum": -163.9,
+   "t": -2.31,
+   "pooled_gain": -162.4
+  }
+ },
+ "r120": {
+  "found": {
+   "trades": 468,
+   "per_day": 5.2,
+   "winners": 41.2,
+   "per_trade": -0.3,
+   "day_sum": -134.7,
+   "t": -0.8,
+   "pooled_gain": 116.6
+  },
+  "judged": {
+   "trades": 544,
+   "per_day": 6.04,
+   "winners": 38.2,
+   "per_trade": -0.24,
+   "day_sum": -82.1,
+   "t": -0.37,
+   "pooled_gain": -82.7
+  },
+  "window": {
+   "trades": 85,
+   "per_day": 6.07,
+   "winners": 32.9,
+   "per_trade": -0.93,
+   "day_sum": -53.1,
+   "t": -0.45,
+   "pooled_gain": 70.4
+  }
+ },
+ "null_time": {
+  "found": {
+   "seeds": [
+    {
+     "trades": 406,
+     "per_day": 4.51,
+     "winners": 33.0,
+     "per_trade": -1.69,
+     "day_sum": -662.9,
+     "t": -4.65,
+     "pooled_gain": -528.2,
+     "seed": 11
+    },
+    {
+     "trades": 407,
+     "per_day": 4.52,
+     "winners": 31.2,
+     "per_trade": -1.94,
+     "day_sum": -753.0,
+     "t": -5.14,
+     "pooled_gain": -547.9,
+     "seed": 23
+    },
+    {
+     "trades": 411,
+     "per_day": 4.57,
+     "winners": 33.1,
+     "per_trade": -2.06,
+     "day_sum": -805.3,
+     "t": -5.91,
+     "pooled_gain": -741.2,
+     "seed": 37
+    },
+    {
+     "trades": 408,
+     "per_day": 4.53,
+     "winners": 34.8,
+     "per_trade": -1.45,
+     "day_sum": -542.9,
+     "t": -3.38,
+     "pooled_gain": -315.4,
+     "seed": 41
+    },
+    {
+     "trades": 410,
+     "per_day": 4.56,
+     "winners": 26.8,
+     "per_trade": -2.16,
+     "day_sum": -842.5,
+     "t": -6.05,
+     "pooled_gain": -514.9,
+     "seed": 53
+    }
+   ],
+   "trades_mean": 408.4,
+   "per_trade_mean": -1.86,
+   "per_trade_sd": 0.29,
+   "day_sum_mean": -721.3,
+   "day_sum_sd": 120.4,
+   "day_sum_max": -542.9,
+   "pooled_gain_mean": -529.5
+  },
+  "judged": {
+   "seeds": [
+    {
+     "trades": 473,
+     "per_day": 5.26,
+     "winners": 27.5,
+     "per_trade": -1.75,
+     "day_sum": -793.8,
+     "t": -4.73,
+     "pooled_gain": -833.7,
+     "seed": 11
+    },
+    {
+     "trades": 472,
+     "per_day": 5.24,
+     "winners": 30.3,
+     "per_trade": -1.61,
+     "day_sum": -708.5,
+     "t": -4.29,
+     "pooled_gain": -888.3,
+     "seed": 23
+    },
+    {
+     "trades": 476,
+     "per_day": 5.29,
+     "winners": 32.6,
+     "per_trade": -1.18,
+     "day_sum": -479.0,
+     "t": -2.37,
+     "pooled_gain": -543.6,
+     "seed": 37
+    },
+    {
+     "trades": 472,
+     "per_day": 5.24,
+     "winners": 27.8,
+     "per_trade": -1.93,
+     "day_sum": -868.3,
+     "t": -5.48,
+     "pooled_gain": -920.4,
+     "seed": 41
+    },
+    {
+     "trades": 476,
+     "per_day": 5.29,
+     "winners": 32.8,
+     "per_trade": -1.3,
+     "day_sum": -534.1,
+     "t": -2.59,
+     "pooled_gain": -500.3,
+     "seed": 53
+    }
+   ],
+   "trades_mean": 473.8,
+   "per_trade_mean": -1.55,
+   "per_trade_sd": 0.31,
+   "day_sum_mean": -676.7,
+   "day_sum_sd": 166.5,
+   "day_sum_max": -479.0,
+   "pooled_gain_mean": -737.3
+  },
+  "window": {
+   "seeds": [
+    {
+     "trades": 71,
+     "per_day": 5.07,
+     "winners": 32.4,
+     "per_trade": -1.3,
+     "day_sum": -97.7,
+     "t": -1.84,
+     "pooled_gain": -65.3,
+     "seed": 11
+    },
+    {
+     "trades": 70,
+     "per_day": 5.0,
+     "winners": 28.6,
+     "per_trade": -1.9,
+     "day_sum": -135.0,
+     "t": -3.09,
+     "pooled_gain": -144.9,
+     "seed": 23
+    },
+    {
+     "trades": 72,
+     "per_day": 5.14,
+     "winners": 34.7,
+     "per_trade": -1.53,
+     "day_sum": -96.1,
+     "t": -1.19,
+     "pooled_gain": -243.2,
+     "seed": 37
+    },
+    {
+     "trades": 71,
+     "per_day": 5.07,
+     "winners": 26.8,
+     "per_trade": -2.15,
+     "day_sum": -140.5,
+     "t": -1.88,
+     "pooled_gain": -76.0,
+     "seed": 41
+    },
+    {
+     "trades": 70,
+     "per_day": 5.0,
+     "winners": 32.9,
+     "per_trade": -0.96,
+     "day_sum": -53.9,
+     "t": -0.66,
+     "pooled_gain": -141.0,
+     "seed": 53
+    }
+   ],
+   "trades_mean": 70.8,
+   "per_trade_mean": -1.57,
+   "per_trade_sd": 0.47,
+   "day_sum_mean": -104.6,
+   "day_sum_sd": 35.0,
+   "day_sum_max": -53.9,
+   "pooled_gain_mean": -134.1
+  }
+ },
+ "null_tod": {
+  "found": {
+   "seeds": [
+    {
+     "trades": 409,
+     "per_day": 4.54,
+     "winners": 22.5,
+     "per_trade": -3.06,
+     "day_sum": -1141.8,
+     "t": -7.81,
+     "pooled_gain": -954.4,
+     "seed": 11
+    },
+    {
+     "trades": 408,
+     "per_day": 4.53,
+     "winners": 23.3,
+     "per_trade": -3.34,
+     "day_sum": -1253.1,
+     "t": -10.09,
+     "pooled_gain": -917.4,
+     "seed": 23
+    },
+    {
+     "trades": 407,
+     "per_day": 4.52,
+     "winners": 28.3,
+     "per_trade": -2.4,
+     "day_sum": -909.1,
+     "t": -6.46,
+     "pooled_gain": -738.5,
+     "seed": 37
+    },
+    {
+     "trades": 409,
+     "per_day": 4.54,
+     "winners": 28.6,
+     "per_trade": -2.46,
+     "day_sum": -930.1,
+     "t": -6.24,
+     "pooled_gain": -739.3,
+     "seed": 41
+    },
+    {
+     "trades": 411,
+     "per_day": 4.57,
+     "winners": 24.8,
+     "per_trade": -2.81,
+     "day_sum": -1054.8,
+     "t": -6.94,
+     "pooled_gain": -890.2,
+     "seed": 53
+    }
+   ],
+   "trades_mean": 408.8,
+   "per_trade_mean": -2.81,
+   "per_trade_sd": 0.4,
+   "day_sum_mean": -1057.8,
+   "day_sum_sd": 144.6,
+   "day_sum_max": -909.1,
+   "pooled_gain_mean": -848.0
+  },
+  "judged": {
+   "seeds": [
+    {
+     "trades": 473,
+     "per_day": 5.26,
+     "winners": 27.7,
+     "per_trade": -2.46,
+     "day_sum": -1085.3,
+     "t": -7.64,
+     "pooled_gain": -983.7,
+     "seed": 11
+    },
+    {
+     "trades": 474,
+     "per_day": 5.27,
+     "winners": 24.7,
+     "per_trade": -2.42,
+     "day_sum": -1061.5,
+     "t": -6.66,
+     "pooled_gain": -1058.2,
+     "seed": 23
+    },
+    {
+     "trades": 474,
+     "per_day": 5.27,
+     "winners": 24.7,
+     "per_trade": -2.51,
+     "day_sum": -1054.9,
+     "t": -5.98,
+     "pooled_gain": -847.6,
+     "seed": 37
+    },
+    {
+     "trades": 473,
+     "per_day": 5.26,
+     "winners": 24.5,
+     "per_trade": -2.31,
+     "day_sum": -1009.4,
+     "t": -6.34,
+     "pooled_gain": -926.5,
+     "seed": 41
+    },
+    {
+     "trades": 473,
+     "per_day": 5.26,
+     "winners": 25.2,
+     "per_trade": -2.81,
+     "day_sum": -1223.0,
+     "t": -8.34,
+     "pooled_gain": -1193.9,
+     "seed": 53
+    }
+   ],
+   "trades_mean": 473.4,
+   "per_trade_mean": -2.5,
+   "per_trade_sd": 0.19,
+   "day_sum_mean": -1086.8,
+   "day_sum_sd": 80.9,
+   "day_sum_max": -1009.4,
+   "pooled_gain_mean": -1002.0
+  },
+  "window": {
+   "seeds": [
+    {
+     "trades": 72,
+     "per_day": 5.14,
+     "winners": 20.8,
+     "per_trade": -3.23,
+     "day_sum": -208.0,
+     "t": -3.34,
+     "pooled_gain": -225.0,
+     "seed": 11
+    },
+    {
+     "trades": 72,
+     "per_day": 5.14,
+     "winners": 23.6,
+     "per_trade": -3.01,
+     "day_sum": -195.2,
+     "t": -3.02,
+     "pooled_gain": -74.8,
+     "seed": 23
+    },
+    {
+     "trades": 72,
+     "per_day": 5.14,
+     "winners": 30.6,
+     "per_trade": -1.49,
+     "day_sum": -92.5,
+     "t": -1.09,
+     "pooled_gain": -119.6,
+     "seed": 37
+    },
+    {
+     "trades": 71,
+     "per_day": 5.07,
+     "winners": 21.1,
+     "per_trade": -3.05,
+     "day_sum": -196.4,
+     "t": -3.24,
+     "pooled_gain": -207.6,
+     "seed": 41
+    },
+    {
+     "trades": 73,
+     "per_day": 5.21,
+     "winners": 23.3,
+     "per_trade": -2.95,
+     "day_sum": -202.8,
+     "t": -3.85,
+     "pooled_gain": -105.8,
+     "seed": 53
+    }
+   ],
+   "trades_mean": 72.0,
+   "per_trade_mean": -2.75,
+   "per_trade_sd": 0.71,
+   "day_sum_mean": -179.0,
+   "day_sum_sd": 48.6,
+   "day_sum_max": -92.5,
+   "pooled_gain_mean": -146.6
+  }
+ },
+ "null_coin": {
+  "found": {
+   "seeds": [
+    {
+     "trades": 408,
+     "per_day": 4.53,
+     "winners": 36.0,
+     "per_trade": -0.89,
+     "day_sum": -381.5,
+     "t": -2.24,
+     "pooled_gain": -203.6,
+     "seed": 11
+    },
+    {
+     "trades": 410,
+     "per_day": 4.56,
+     "winners": 33.9,
+     "per_trade": -0.94,
+     "day_sum": -395.4,
+     "t": -2.45,
+     "pooled_gain": -224.1,
+     "seed": 23
+    },
+    {
+     "trades": 411,
+     "per_day": 4.57,
+     "winners": 35.3,
+     "per_trade": -0.69,
+     "day_sum": -251.1,
+     "t": -1.41,
+     "pooled_gain": -283.7,
+     "seed": 37
+    },
+    {
+     "trades": 411,
+     "per_day": 4.57,
+     "winners": 38.2,
+     "per_trade": -0.39,
+     "day_sum": -129.9,
+     "t": -0.68,
+     "pooled_gain": -11.8,
+     "seed": 41
+    },
+    {
+     "trades": 408,
+     "per_day": 4.53,
+     "winners": 34.6,
+     "per_trade": -1.54,
+     "day_sum": -616.1,
+     "t": -4.45,
+     "pooled_gain": -486.4,
+     "seed": 53
+    }
+   ],
+   "trades_mean": 409.6,
+   "per_trade_mean": -0.89,
+   "per_trade_sd": 0.42,
+   "day_sum_mean": -354.8,
+   "day_sum_sd": 181.6,
+   "day_sum_max": -129.9,
+   "pooled_gain_mean": -241.9
+  },
+  "judged": {
+   "seeds": [
+    {
+     "trades": 472,
+     "per_day": 5.24,
+     "winners": 32.4,
+     "per_trade": -1.14,
+     "day_sum": -544.6,
+     "t": -3.58,
+     "pooled_gain": -437.0,
+     "seed": 11
+    },
+    {
+     "trades": 475,
+     "per_day": 5.28,
+     "winners": 34.9,
+     "per_trade": -1.11,
+     "day_sum": -527.2,
+     "t": -3.72,
+     "pooled_gain": -497.7,
+     "seed": 23
+    },
+    {
+     "trades": 477,
+     "per_day": 5.3,
+     "winners": 33.8,
+     "per_trade": -1.16,
+     "day_sum": -573.6,
+     "t": -4.53,
+     "pooled_gain": -579.0,
+     "seed": 37
+    },
+    {
+     "trades": 476,
+     "per_day": 5.29,
+     "winners": 38.2,
+     "per_trade": -0.27,
+     "day_sum": -96.5,
+     "t": -0.42,
+     "pooled_gain": 55.1,
+     "seed": 41
+    },
+    {
+     "trades": 473,
+     "per_day": 5.26,
+     "winners": 32.8,
+     "per_trade": -0.93,
+     "day_sum": -401.3,
+     "t": -2.13,
+     "pooled_gain": -309.1,
+     "seed": 53
+    }
+   ],
+   "trades_mean": 474.6,
+   "per_trade_mean": -0.92,
+   "per_trade_sd": 0.38,
+   "day_sum_mean": -428.6,
+   "day_sum_sd": 197.0,
+   "day_sum_max": -96.5,
+   "pooled_gain_mean": -353.5
+  },
+  "window": {
+   "seeds": [
+    {
+     "trades": 72,
+     "per_day": 5.14,
+     "winners": 29.2,
+     "per_trade": -1.69,
+     "day_sum": -115.7,
+     "t": -1.75,
+     "pooled_gain": -108.3,
+     "seed": 11
+    },
+    {
+     "trades": 73,
+     "per_day": 5.21,
+     "winners": 35.6,
+     "per_trade": -0.38,
+     "day_sum": -33.9,
+     "t": -0.58,
+     "pooled_gain": -97.2,
+     "seed": 23
+    },
+    {
+     "trades": 72,
+     "per_day": 5.14,
+     "winners": 26.4,
+     "per_trade": -1.58,
+     "day_sum": -106.4,
+     "t": -1.33,
+     "pooled_gain": -81.0,
+     "seed": 37
+    },
+    {
+     "trades": 73,
+     "per_day": 5.21,
+     "winners": 31.5,
+     "per_trade": -0.66,
+     "day_sum": -40.4,
+     "t": -0.5,
+     "pooled_gain": 9.7,
+     "seed": 41
+    },
+    {
+     "trades": 73,
+     "per_day": 5.21,
+     "winners": 23.3,
+     "per_trade": -1.92,
+     "day_sum": -141.9,
+     "t": -2.68,
+     "pooled_gain": -137.6,
+     "seed": 53
+    }
+   ],
+   "trades_mean": 72.6,
+   "per_trade_mean": -1.25,
+   "per_trade_sd": 0.68,
+   "day_sum_mean": -87.7,
+   "day_sum_sd": 48.0,
+   "day_sum_max": -33.9,
+   "pooled_gain_mean": -82.9
+  }
+ },
+ "null_side": {
+  "found": {
+   "seeds": [
+    {
+     "trades": 416,
+     "per_day": 4.62,
+     "winners": 34.4,
+     "per_trade": -1.66,
+     "day_sum": -664.0,
+     "t": -4.42,
+     "pooled_gain": -476.4,
+     "seed": 11
+    },
+    {
+     "trades": 412,
+     "per_day": 4.58,
+     "winners": 39.3,
+     "per_trade": -0.44,
+     "day_sum": -170.6,
+     "t": -1.01,
+     "pooled_gain": -99.8,
+     "seed": 23
+    },
+    {
+     "trades": 408,
+     "per_day": 4.53,
+     "winners": 37.7,
+     "per_trade": -0.44,
+     "day_sum": -173.5,
+     "t": -1.05,
+     "pooled_gain": -55.8,
+     "seed": 37
+    },
+    {
+     "trades": 410,
+     "per_day": 4.56,
+     "winners": 40.2,
+     "per_trade": -0.64,
+     "day_sum": -253.9,
+     "t": -1.64,
+     "pooled_gain": -132.9,
+     "seed": 41
+    },
+    {
+     "trades": 414,
+     "per_day": 4.6,
+     "winners": 37.2,
+     "per_trade": -1.15,
+     "day_sum": -432.7,
+     "t": -2.6,
+     "pooled_gain": -201.0,
+     "seed": 53
+    }
+   ],
+   "trades_mean": 412.0,
+   "per_trade_mean": -0.87,
+   "per_trade_sd": 0.53,
+   "day_sum_mean": -338.9,
+   "day_sum_sd": 210.6,
+   "day_sum_max": -170.6,
+   "pooled_gain_mean": -193.2
+  },
+  "judged": {
+   "seeds": [
+    {
+     "trades": 474,
+     "per_day": 5.27,
+     "winners": 40.7,
+     "per_trade": 0.29,
+     "day_sum": 117.8,
+     "t": 0.64,
+     "pooled_gain": 27.3,
+     "seed": 11
+    },
+    {
+     "trades": 475,
+     "per_day": 5.28,
+     "winners": 41.7,
+     "per_trade": 0.1,
+     "day_sum": 49.3,
+     "t": 0.25,
+     "pooled_gain": 57.0,
+     "seed": 23
+    },
+    {
+     "trades": 476,
+     "per_day": 5.29,
+     "winners": 38.2,
+     "per_trade": 0.22,
+     "day_sum": 64.9,
+     "t": 0.35,
+     "pooled_gain": 83.7,
+     "seed": 37
+    },
+    {
+     "trades": 473,
+     "per_day": 5.26,
+     "winners": 37.8,
+     "per_trade": -0.25,
+     "day_sum": -142.4,
+     "t": -0.8,
+     "pooled_gain": -95.5,
+     "seed": 41
+    },
+    {
+     "trades": 469,
+     "per_day": 5.21,
+     "winners": 41.6,
+     "per_trade": 0.26,
+     "day_sum": 116.7,
+     "t": 0.59,
+     "pooled_gain": 128.1,
+     "seed": 53
+    }
+   ],
+   "trades_mean": 473.4,
+   "per_trade_mean": 0.12,
+   "per_trade_sd": 0.22,
+   "day_sum_mean": 41.3,
+   "day_sum_sd": 107.1,
+   "day_sum_max": 117.8,
+   "pooled_gain_mean": 40.1
+  },
+  "window": {
+   "seeds": [
+    {
+     "trades": 76,
+     "per_day": 5.43,
+     "winners": 30.3,
+     "per_trade": -0.17,
+     "day_sum": -21.3,
+     "t": -0.25,
+     "pooled_gain": -26.3,
+     "seed": 11
+    },
+    {
+     "trades": 72,
+     "per_day": 5.14,
+     "winners": 37.5,
+     "per_trade": 1.13,
+     "day_sum": 65.8,
+     "t": 0.82,
+     "pooled_gain": 7.9,
+     "seed": 23
+    },
+    {
+     "trades": 75,
+     "per_day": 5.36,
+     "winners": 37.3,
+     "per_trade": 0.74,
+     "day_sum": 45.0,
+     "t": 0.56,
+     "pooled_gain": -67.3,
+     "seed": 37
+    },
+    {
+     "trades": 76,
+     "per_day": 5.43,
+     "winners": 23.7,
+     "per_trade": -1.12,
+     "day_sum": -101.2,
+     "t": -2.17,
+     "pooled_gain": -145.1,
+     "seed": 41
+    },
+    {
+     "trades": 71,
+     "per_day": 5.07,
+     "winners": 35.2,
+     "per_trade": 0.81,
+     "day_sum": 51.3,
+     "t": 0.57,
+     "pooled_gain": 19.1,
+     "seed": 53
+    }
+   ],
+   "trades_mean": 74.0,
+   "per_trade_mean": 0.28,
+   "per_trade_sd": 0.92,
+   "day_sum_mean": 7.9,
+   "day_sum_sd": 69.6,
+   "day_sum_max": 65.8,
+   "pooled_gain_mean": -42.3
+  }
+ },
+ "top5_trades": [
+  {
+   "day": "2026-04-27",
+   "split": "judged",
+   "tag": "xf5",
+   "side": "CE",
+   "K": 23950,
+   "ret": 43.870248686558774
+  },
+  {
+   "day": "2026-02-19",
+   "split": "judged",
+   "tag": "xf5",
+   "side": "PE",
+   "K": 25900,
+   "ret": 41.0362327291844
+  },
+  {
+   "day": "2026-06-29",
+   "split": "found",
+   "tag": "xf5",
+   "side": "PE",
+   "K": 24150,
+   "ret": 40.67241322087334
+  },
+  {
+   "day": "2026-06-05",
+   "split": "found",
+   "tag": "xf5",
+   "side": "CE",
+   "K": 23300,
+   "ret": 38.86877116529228
+  },
+  {
+   "day": "2026-02-02",
+   "split": "judged",
+   "tag": "xf20",
+   "side": "CE",
+   "K": 24650,
+   "ret": 38.26560321208081
+  }
+ ],
+ "top5_trade_share_pct": 37.3,
+ "fj_day_sum": 543.3,
+ "fj_ex_top5_day_sum": 309.0,
+ "top5_share_by_removal_pct": 43.1,
+ "by_tag": {
+  "found": {
+   "xf10": {
+    "n": 117,
+    "ret_sum": 74.0
+   },
+   "xf20": {
+    "n": 61,
+    "ret_sum": 83.2
+   },
+   "xf30": {
+    "n": 34,
+    "ret_sum": 82.7
+   },
+   "xf5": {
+    "n": 200,
+    "ret_sum": 147.6
+   }
+  },
+  "judged": {
+   "xf10": {
+    "n": 92,
+    "ret_sum": 52.6
+   },
+   "xf20": {
+    "n": 81,
+    "ret_sum": 12.0
+   },
+   "xf30": {
+    "n": 52,
+    "ret_sum": 11.0
+   },
+   "xf5": {
+    "n": 255,
+    "ret_sum": -1.5
+   }
+  },
+  "window": {
+   "xf10": {
+    "n": 22,
+    "ret_sum": -22.5
+   },
+   "xf20": {
+    "n": 9,
+    "ret_sum": -34.0
+   },
+   "xf30": {
+    "n": 2,
+    "ret_sum": -4.1
+   },
+   "xf5": {
+    "n": 40,
+    "ret_sum": -32.5
+   }
+  }
+ },
+ "by_hour": {
+  "found": {
+   "0": {
+    "n": 161,
+    "mean": 0.75
+   },
+   "1": {
+    "n": 80,
+    "mean": 1.71
+   },
+   "2": {
+    "n": 52,
+    "mean": 0.56
+   },
+   "3": {
+    "n": 61,
+    "mean": 0.94
+   },
+   "4": {
+    "n": 32,
+    "mean": 0.67
+   },
+   "5": {
+    "n": 26,
+    "mean": 0.84
+   }
+  },
+  "judged": {
+   "0": {
+    "n": 193,
+    "mean": -0.29
+   },
+   "1": {
+    "n": 82,
+    "mean": 0.33
+   },
+   "2": {
+    "n": 53,
+    "mean": 0.4
+   },
+   "3": {
+    "n": 63,
+    "mean": 0.61
+   },
+   "4": {
+    "n": 54,
+    "mean": 0.7
+   },
+   "5": {
+    "n": 35,
+    "mean": 0.16
+   }
+  },
+  "window": {
+   "0": {
+    "n": 39,
+    "mean": -1.33
+   },
+   "1": {
+    "n": 11,
+    "mean": -0.99
+   },
+   "2": {
+    "n": 7,
+    "mean": -4.34
+   },
+   "3": {
+    "n": 8,
+    "mean": -2.91
+   },
+   "4": {
+    "n": 6,
+    "mean": -0.83
+   },
+   "5": {
+    "n": 2,
+    "mean": 14.18
+   }
+  }
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "found": {
+  "idea": {
+   "per_trade": 1.78,
+   "day_sum": 149.4,
+   "trades": 84,
+   "t": 1.13,
+   "pooled_gain": 240.5
+  },
+  "nullA": {
+   "per_trade_mean": -0.27,
+   "per_trade_sd": 1.07,
+   "per_trade_max": 0.79,
+   "day_sum_mean": -23.0,
+   "day_sum_sd": 90.1,
+   "day_sum_max": 66.2,
+   "trades_mean": 84.0,
+   "pooled_gain_mean": 6.6
+  },
+  "nullAseq": {
+   "per_trade_mean": -1.24,
+   "per_trade_sd": 1.45,
+   "per_trade_max": 0.5,
+   "day_sum_mean": -103.6,
+   "day_sum_sd": 121.3,
+   "day_sum_max": 42.2,
+   "trades_mean": 83.8,
+   "pooled_gain_mean": -97.1
+  },
+  "nullB": {
+   "per_trade_mean": -0.37,
+   "per_trade_sd": 1.29,
+   "per_trade_max": 0.79,
+   "day_sum_mean": -30.9,
+   "day_sum_sd": 108.7,
+   "day_sum_max": 66.2,
+   "trades_mean": 84.0,
+   "pooled_gain_mean": -29.1
+  },
+  "zoh_nullA": {
+   "per_trade_mean": -0.55,
+   "per_trade_sd": 0.86,
+   "per_trade_max": 0.04,
+   "day_sum_mean": -45.8,
+   "day_sum_sd": 72.3,
+   "day_sum_max": 3.4,
+   "trades_mean": 84.0,
+   "pooled_gain_mean": -13.5
+  },
+  "d30": {
+   "per_trade": 2.35,
+   "day_sum": 197.8,
+   "trades": 84,
+   "t": 1.36,
+   "winners": 40.5,
+   "pooled_gain": 341.2
+  },
+  "d120": {
+   "per_trade": 2.21,
+   "day_sum": 185.9,
+   "trades": 84,
+   "t": 1.31,
+   "winners": 45.2,
+   "pooled_gain": 374.7
+  },
+  "zoh_idea": {
+   "per_trade": 2.09,
+   "day_sum": 175.5,
+   "trades": 84,
+   "t": 1.17,
+   "winners": 41.7,
+   "pooled_gain": 274.3
+  }
+ },
+ "judged": {
+  "idea": {
+   "per_trade": 2.71,
+   "day_sum": 235.7,
+   "trades": 87,
+   "t": 1.57,
+   "pooled_gain": 143.3
+  },
+  "nullA": {
+   "per_trade_mean": -2.34,
+   "per_trade_sd": 1.48,
+   "per_trade_max": -0.67,
+   "day_sum_mean": -203.3,
+   "day_sum_sd": 128.4,
+   "day_sum_max": -58.3,
+   "trades_mean": 87.0,
+   "pooled_gain_mean": -144.6
+  },
+  "nullAseq": {
+   "per_trade_mean": -2.38,
+   "per_trade_sd": 2.23,
+   "per_trade_max": 1.31,
+   "day_sum_mean": -205.1,
+   "day_sum_sd": 193.3,
+   "day_sum_max": 114.4,
+   "trades_mean": 86.4,
+   "pooled_gain_mean": -91.7
+  },
+  "nullB": {
+   "per_trade_mean": -1.47,
+   "per_trade_sd": 1.64,
+   "per_trade_max": 0.33,
+   "day_sum_mean": -128.0,
+   "day_sum_sd": 142.4,
+   "day_sum_max": 28.5,
+   "trades_mean": 87.0,
+   "pooled_gain_mean": -99.9
+  },
+  "zoh_nullA": {
+   "per_trade_mean": -2.92,
+   "per_trade_sd": 1.09,
+   "per_trade_max": -1.78,
+   "day_sum_mean": -254.5,
+   "day_sum_sd": 95.1,
+   "day_sum_max": -155.1,
+   "trades_mean": 87.0,
+   "pooled_gain_mean": -218.6
+  },
+  "d30": {
+   "per_trade": 2.29,
+   "day_sum": 199.1,
+   "trades": 87,
+   "t": 1.29,
+   "winners": 43.7,
+   "pooled_gain": 110.6
+  },
+  "d120": {
+   "per_trade": 2.66,
+   "day_sum": 231.7,
+   "trades": 87,
+   "t": 1.38,
+   "winners": 37.9,
+   "pooled_gain": 163.4
+  },
+  "zoh_idea": {
+   "per_trade": 3.18,
+   "day_sum": 276.6,
+   "trades": 87,
+   "t": 1.66,
+   "winners": 42.5,
+   "pooled_gain": 185.4
+  }
+ },
+ "window": {
+  "idea": {
+   "per_trade": 5.3,
+   "day_sum": 58.3,
+   "trades": 11,
+   "t": 0.88,
+   "pooled_gain": 43.2
+  },
+  "nullA": {
+   "per_trade_mean": -0.73,
+   "per_trade_sd": 5.72,
+   "per_trade_max": 6.55,
+   "day_sum_mean": -8.1,
+   "day_sum_sd": 62.9,
+   "day_sum_max": 72.0,
+   "trades_mean": 11.0,
+   "pooled_gain_mean": 18.6
+  },
+  "nullAseq": {
+   "per_trade_mean": -0.34,
+   "per_trade_sd": 4.01,
+   "per_trade_max": 5.16,
+   "day_sum_mean": -3.1,
+   "day_sum_sd": 36.1,
+   "day_sum_max": 46.4,
+   "trades_mean": 9.2,
+   "pooled_gain_mean": 14.1
+  },
+  "nullB": {
+   "per_trade_mean": 0.5,
+   "per_trade_sd": 3.6,
+   "per_trade_max": 4.98,
+   "day_sum_mean": 5.5,
+   "day_sum_sd": 39.6,
+   "day_sum_max": 54.8,
+   "trades_mean": 11.0,
+   "pooled_gain_mean": 3.4
+  },
+  "zoh_nullA": {
+   "per_trade_mean": -0.79,
+   "per_trade_sd": 5.66,
+   "per_trade_max": 6.42,
+   "day_sum_mean": -8.7,
+   "day_sum_sd": 62.3,
+   "day_sum_max": 70.6,
+   "trades_mean": 11.0,
+   "pooled_gain_mean": 17.3
+  },
+  "d30": {
+   "per_trade": 3.19,
+   "day_sum": 31.9,
+   "trades": 10,
+   "t": 0.47,
+   "winners": 40.0,
+   "pooled_gain": 28.7
+  },
+  "d120": {
+   "per_trade": -2.73,
+   "day_sum": -27.3,
+   "trades": 10,
+   "t": -0.8,
+   "winners": 30.0,
+   "pooled_gain": 6.1
+  },
+  "zoh_idea": {
+   "per_trade": -0.1,
+   "day_sum": -1.1,
+   "trades": 11,
+   "t": -0.03,
+   "winners": 36.4,
+   "pooled_gain": -11.7
+  }
+ }
+}
+{
+ "total_day_sum_FJ": 385.1,
+ "top5_rets": [
+  54.2,
+  52.3,
+  49.7,
+  44.9,
+  37.4
+ ],
+ "top5_sum": 238.5,
+ "top5_share_pct": 61.9,
+ "day_sum_without_top5": 146.6,
+ "per_trade_without_top5": 0.88,
+ "share_by_removal_pct": 61.9
+}
+            day   split   i_in  i_out side    tag        ret    why   price  minute
+72   2026-09-25   found  13320  17624   CE  orb30  54.168998  FLOOR  realiv     221
+96   2025-12-05  judged   3720   4547   PE  orb60  52.305177  FLOOR  realiv      61
+151  2026-03-20  judged   7620  11901   PE  orb30  49.670505  TRAIL  realiv     126
+128  2026-02-06  judged   4560   9019   CE  orb60  44.948901  FLOOR  realiv      75
+98   2025-12-10  judged   3660   6502   PE  orb60  37.431425  FLOOR  realiv      60
+found median -0.77 by tag {'orb30': {'size': 24, 'mean': 10.47}, 'orb60': {'size': 60, 'mean': -1.7}} by side {'CE': {'size': 34, 'mean': 2.62}, 'PE': {'size': 50, 'mean': 1.2}} by price {'realiv': 84}
+   trades/day dist {1: 84} entry hour {10: 66, 11: 10, 12: 8}
+   trimmed mean (5%) 0.27 why {'TRAIL': 32, 'TIME': 23, 'FLOOR': 18, 'SL': 11}
+judged median -0.42 by tag {'orb30': {'size': 20, 'mean': 1.69}, 'orb60': {'size': 67, 'mean': 3.01}} by side {'CE': {'size': 47, 'mean': 3.11}, 'PE': {'size': 40, 'mean': 2.24}} by price {'realiv': 87}
+   trades/day dist {1: 87} entry hour {10: 63, 11: 16, 12: 7, 13: 1}
+   trimmed mean (5%) 1.03 why {'TRAIL': 44, 'FLOOR': 21, 'SL': 15, 'TIME': 7}
+window median -2.86 by tag {'orb30': {'size': 1, 'mean': 2.33}, 'orb60': {'size': 10, 'mean': 5.59}} by side {'CE': {'size': 5, 'mean': 11.52}, 'PE': {'size': 6, 'mean': 0.11}} by price {'realiv': 11}
+   trades/day dist {1: 11} entry hour {10: 8, 11: 1, 12: 2}
+   trimmed mean (5%) 0.1 why {'TRAIL': 8, 'FLOOR': 2, 'TIME': 1}

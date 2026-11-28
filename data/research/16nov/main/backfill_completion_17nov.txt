@@ -1,0 +1,34 @@
+docs/50 s7 known erratum: opt 1 min column 5: walk files give 2.85 %, the document prints 2.86 %
+docs/50 s7 known erratum: opt 5 min column 5: walk files give 6.26 %, the document prints 6.27 %
+docs/50 s7 reproduced from the walk files (every other cell identical)
+{
+ "days": 11,
+ "against_always_trained": {
+  "better": 1,
+  "worse": 6,
+  "same": 4
+ },
+ "against_always_plain": {
+  "better": 0,
+  "worse": 4,
+  "same": 7
+ },
+ "windows_trailing_plain_4_of_5": [
+  "2026-10-27"
+ ],
+ "total_chosen": 794.997,
+ "total_trained": 764.13,
+ "total_plain": 787.702
+}
+  2026-10-27: ran trained score 78.59 (trained 78.59, plain 77.16)
+  2026-10-28: ran trained score 74.91 (trained 74.91, plain 69.23)
+  2026-10-29: ran trained score 57.41 (trained 57.41, plain 57.32)
+  2026-10-30: ran trained score 56.26 (trained 56.26, plain 56.15)
+  2026-11-02: ran plain   score 64.71 (trained 57.12, plain 64.71)
+  2026-11-03: ran plain   score 59.43 (trained 54.98, plain 59.43)
+  2026-11-04: ran plain   score 73.73 (trained 72.38, plain 73.73)
+  2026-11-05: ran plain   score 62.32 (trained 56.88, plain 62.32)
+  2026-11-06: ran plain   score 99.95 (trained 89.32, plain 99.95)
+  2026-11-09: ran plain   score 90.06 (trained 87.98, plain 90.06)
+  2026-11-11: ran plain   score 77.63 (trained 78.31, plain 77.63)
+ledger: 44 walk rows written to D:\ApexOptions\data\forecast_lab\ledger.jsonl; days/ summaries and record_summary.json written

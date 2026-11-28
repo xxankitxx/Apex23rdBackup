@@ -1,0 +1,551 @@
+==============================================================================================================
+s00_check.py: the 12 fast days (run again to print; not saved)
+==============================================================================================================
+(no saved output)
+
+==============================================================================================================
+s01_base.py: the four ideas at their first settings: every trade, per-idea line, pooled behind the live pool
+==============================================================================================================
+8 days x 4 classes in 58 s
+A_fbrk                       n   7 days  4 win   2 ( 29%) mean  +0.6 sumtr    +4.5 daysum    +3.8 exbest    -9.3 up/dn 2/2 worst  -11.5 | 10-21:-11 11-06:+9 11-11:-7 11-13:+13
+    2026-10-21 13:42-13:46 CE 22700 in 186.8 out 177.2   -5.1% peak  +4.1% XSTOP  | FBRK low 22715 broken by 4, back inside in 37 s
+    2026-10-21 14:28-14:46 CE 22650 in 189.3 out 176.6   -6.7% peak  +5.1% XSTOP  | FBRK low 22689 broken by 13, back inside in 546 s
+    2026-11-06 12:28-13:08 PE 24750 in 193.2 out 211.4   +9.4% peak +15.5% TIME   | FBRK high 24689 broken by 14, back inside in 103 s
+    2026-11-11 12:37-12:39 CE 25250 in 265.0 out 256.3   -3.3% peak  -0.2% XSTOP  | FBRK low 25306 broken by 7, back inside in 98 s
+    2026-11-11 13:13-13:31 CE 25250 in 258.6 out 247.9   -4.1% peak  +4.8% XSTOP  | FBRK low 25290 broken by 9, back inside in 131 s
+    2026-11-13 10:35-10:45 PE 25300 in 199.2 out 187.7   -5.8% peak  +4.3% XSTOP  | FBRK high 25233 broken by 10, back inside in 92 s
+    2026-11-13 14:23-14:32 CE 25050 in 148.6 out 178.4  +20.1% peak +20.1% TP     | FBRK low 25072 broken by 8, back inside in 173 s
+B_vstl                       n  13 days  8 win   0 (  0%) mean  -5.9 sumtr   -76.9 daysum   -74.7 exbest   -74.7 up/dn 0/8 worst  -21.4 | 10-21:-4 10-26:-17 10-29:-5 11-04:-21 11-06:-7 11-11:-4 11-12:-9 11-13:-7
+    2026-10-21 10:18-10:58 CE 22900 in 205.0 out 204.6   -0.2% peak +15.3% TIME   | VSTL -97 from the average (line 61), no new extreme for 300 s, turned 18
+    2026-10-21 11:16-11:17 CE 22900 in 204.6 out 197.2   -3.6% peak  -0.0% XSTOP  | VSTL -58 from the average (line 61), no new extreme for 310 s, turned 8
+    2026-10-26 10:04-10:06 PE 22750 in 147.9 out 128.5  -13.1% peak  +1.6% SL     | VSTL +168 from the average (line 105), no new extreme for 300 s, turned 25
+    2026-10-26 14:14-14:54 PE 22800 in 115.9 out 111.1   -4.2% peak +17.9% TIME   | VSTL +117 from the average (line 105), no new extreme for 322 s, turned 14
+    2026-10-29 13:41-13:53 PE 22950 in 176.1 out 166.9   -5.2% peak  +4.0% XSTOP  | VSTL +55 from the average (line 63), no new extreme for 328 s, turned 9
+    2026-11-04 10:35-11:01 CE 23750 in 216.9 out 193.3  -10.9% peak +12.9% XSTOP  | VSTL -62 from the average (line 75), no new extreme for 300 s, turned 34
+    2026-11-04 11:07-11:43 CE 23700 in 219.3 out 204.6   -6.7% peak +19.7% XSTOP  | VSTL -89 from the average (line 75), no new extreme for 300 s, turned 17
+    2026-11-04 13:47-14:27 PE 23950 in 191.8 out 181.3   -5.5% peak +14.8% TIME   | VSTL +78 from the average (line 75), no new extreme for 300 s, turned 26
+    2026-11-06 12:32-13:12 PE 24750 in 188.8 out 175.6   -7.0% peak +18.3% TIME   | VSTL +96 from the average (line 86), no new extreme for 304 s, turned 12
+    2026-11-11 12:44-13:11 CE 25250 in 266.9 out 255.0   -4.5% peak  +8.8% XSTOP  | VSTL -75 from the average (line 85), no new extreme for 300 s, turned 21
+    2026-11-12 12:22-12:36 CE 25200 in 210.9 out 191.5   -9.2% peak  +4.3% XSTOP  | VSTL -89 from the average (line 82), no new extreme for 300 s, turned 27
+    2026-11-13 12:31-13:11 CE 25100 in 160.3 out 159.6   -0.4% peak  +5.1% TIME   | VSTL -61 from the average (line 73), no new extreme for 300 s, turned 29
+    2026-11-13 14:09-14:20 CE 25050 in 160.4 out 150.0   -6.5% peak  +2.9% XSTOP  | VSTL -73 from the average (line 73), no new extreme for 300 s, turned 11
+C_pdrj                       n   6 days  3 win   1 ( 17%) mean  -2.0 sumtr   -11.8 daysum   -12.5 exbest   -23.3 up/dn 1/2 worst  -16.3 | 10-21:+11 11-04:-16 11-06:-7
+    2026-10-21 11:25-11:34 CE 22850 in 205.6 out 189.4   -7.9% peak  +1.3% XSTOP  | PDRJ PDC 22874 tested from above (best 22877), backed off 12
+    2026-10-21 11:49-12:14 PE 22900 in 211.1 out 254.0  +20.3% peak +20.5% TP     | PDRJ PDL 22845 tested from below (best 22842), backed off 12
+    2026-11-04 10:38-11:00 CE 23750 in 218.0 out 202.9   -6.9% peak +12.4% XSTOP  | PDRJ PDH 23822 tested from above (best 23828), backed off 12
+    2026-11-04 12:31-12:43 PE 23850 in 210.8 out 189.6  -10.1% peak  +7.5% XSTOP  | PDRJ PDH 23822 tested from below (best 23820), backed off 12
+    2026-11-06 10:27-10:42 CE 24600 in 183.6 out 176.1   -4.1% peak +18.2% XSTOP  | PDRJ PDH 24632 tested from above (best 24637), backed off 13
+    2026-11-06 11:05-11:45 PE 24650 in 195.6 out 189.6   -3.1% peak  +5.9% TIME   | PDRJ PDH 24632 tested from below (best 24629), backed off 12
+D_exhs                       n  28 days  7 win   9 ( 32%) mean  +0.7 sumtr   +20.6 daysum   +14.9 exbest    -8.1 up/dn 4/3 worst  -18.6 | 10-21:-19 10-26:+23 10-29:-18 11-04:+11 11-06:+12 11-11:+8 11-13:-3
+    2026-10-21 10:03-10:03 CE 23000 in 184.7 out 175.8   -4.8% peak  +1.1% XSTOP  | EXHS down 41 in 10 min (line 41), two lower highs
+    2026-10-21 10:11-10:11 CE 22950 in 189.6 out 180.8   -4.7% peak  -0.2% XSTOP  | EXHS down 73 in 10 min (line 41), two lower highs
+    2026-10-21 11:01-11:10 CE 22950 in 185.1 out 175.1   -5.4% peak  +8.8% XSTOP  | EXHS down 42 in 10 min (line 41), two lower highs
+    2026-10-21 11:27-11:31 CE 22850 in 202.6 out 194.1   -4.2% peak  +0.7% XSTOP  | EXHS down 85 in 10 min (line 41), two lower highs
+    2026-10-21 11:44-11:51 CE 22800 in 200.6 out 188.6   -6.0% peak  +0.7% XSTOP  | EXHS down 74 in 10 min (line 41), two lower highs
+    2026-10-21 12:26-13:06 CE 22700 in 201.0 out 211.8   +5.4% peak +13.6% TIME   | EXHS down 59 in 10 min (line 41), two lower highs
+    2026-10-26 11:37-11:59 CE 22550 in 144.3 out 172.4  +19.5% peak +21.2% TP     | EXHS down 74 in 10 min (line 70), two lower highs
+    2026-10-26 14:12-14:52 PE 22800 in 116.9 out 120.2   +2.9% peak +16.9% TIME   | EXHS up 80 in 10 min (line 70), two lower highs
+    2026-10-29 10:11-10:17 PE 22850 in 184.2 out 170.8   -7.3% peak  +1.0% XSTOP  | EXHS up 62 in 10 min (line 42), two lower highs
+    2026-10-29 11:02-11:08 CE 22800 in 179.4 out 171.7   -4.3% peak  +1.1% XSTOP  | EXHS down 43 in 10 min (line 42), two lower highs
+    2026-10-29 12:51-13:31 CE 22800 in 160.6 out 177.6  +10.6% peak +15.2% TIME   | EXHS down 61 in 10 min (line 42), two lower highs
+    2026-10-29 13:58-14:03 PE 22950 in 161.5 out 151.2   -6.4% peak  +1.6% XSTOP  | EXHS up 48 in 10 min (line 42), two lower highs
+    2026-10-29 14:29-15:08 PE 23000 in 160.2 out 143.4  -10.5% peak  +1.1% XSTOP  | EXHS up 69 in 10 min (line 42), two lower highs
+    2026-11-04 11:24-11:34 PE 23900 in 220.3 out 265.6  +20.6% peak +20.6% TP     | EXHS up 52 in 10 min (line 50), two lower highs
+    2026-11-04 11:40-11:43 CE 23750 in 194.3 out 180.7   -7.0% peak  +0.4% XSTOP  | EXHS down 63 in 10 min (line 50), two lower highs
+    2026-11-04 12:19-12:27 CE 23700 in 189.8 out 228.4  +20.4% peak +20.4% TP     | EXHS down 51 in 10 min (line 50), two lower highs
+    2026-11-04 12:33-12:41 PE 23800 in 193.6 out 169.6  -12.4% peak  +2.2% XSTOP  | EXHS up 86 in 10 min (line 50), two lower highs
+    2026-11-04 13:45-14:25 PE 23950 in 190.4 out 179.4   -5.8% peak +15.6% TIME   | EXHS up 53 in 10 min (line 50), two lower highs
+    2026-11-06 10:33-10:42 PE 24700 in 186.6 out 224.4  +20.2% peak +20.2% TP     | EXHS up 62 in 10 min (line 57), two lower highs
+    2026-11-06 11:03-11:43 CE 24550 in 188.0 out 198.1   +5.3% peak +12.1% TIME   | EXHS down 58 in 10 min (line 57), two lower highs
+    2026-11-06 12:18-12:19 PE 24700 in 181.9 out 174.8   -3.9% peak  +0.6% XSTOP  | EXHS up 70 in 10 min (line 57), two lower highs
+    2026-11-06 13:23-13:38 PE 24800 in 182.6 out 175.4   -4.0% peak  +6.2% XSTOP  | EXHS up 69 in 10 min (line 57), two lower highs
+    2026-11-06 13:54-13:59 PE 24850 in 178.8 out 172.1   -3.7% peak  +1.1% XSTOP  | EXHS up 71 in 10 min (line 57), two lower highs
+    2026-11-11 12:18-12:25 CE 25300 in 263.4 out 247.5   -6.0% peak  +1.4% XSTOP  | EXHS down 75 in 10 min (line 57), two lower highs
+    2026-11-11 13:37-13:40 CE 25200 in 256.6 out 247.9   -3.4% peak  +3.2% XSTOP  | EXHS down 76 in 10 min (line 57), two lower highs
+    2026-11-11 13:56-14:05 CE 25150 in 260.5 out 313.2  +20.2% peak +20.2% TP     | EXHS down 75 in 10 min (line 57), two lower highs
+    2026-11-11 14:24-14:26 CE 25200 in 254.6 out 251.1   -1.4% peak  +2.1% XSTOP  | EXHS down 67 in 10 min (line 57), two lower highs
+    2026-11-13 12:29-13:09 CE 25100 in 162.1 out 156.9   -3.2% peak  +3.9% TIME   | EXHS down 81 in 10 min (line 49), two lower highs
+A_fbrk                       pooled: account  +946.9 (diff  +11.4, better 2, worse 2, p 1.00) took 5 on 4 days, 2 winners, their sum +12.9 | 10-21:-8 11-06:+20 11-11:-20 11-13:+19
+B_vstl                       pooled: account  +851.8 (diff  -83.8, better 3, worse 3, p 0.40) took 9 on 6 days, 0 winners, their sum -48.7 | 10-21:+3 10-26:-79 10-29:-5 11-04:+5 11-06:-8 11-13:+1
+C_pdrj                       pooled: account  +928.6 (diff   -6.9, better 0, worse 1, p 1.00) took 1 on 1 days, 0 winners, their sum -10.1 | 11-04:-7
+D_exhs                       pooled: account  +914.2 (diff  -21.3, better 3, worse 4, p 0.64) took 19 on 7 days, 4 winners, their sum -30.0 | 10-21:-20 10-26:+28 10-29:+1 11-04:-0 11-06:-22 11-11:-11 11-13:+2
+
+==============================================================================================================
+s02_signals.py A: signal study, idea A (failed break of the day's extreme)
+==============================================================================================================
+A: 6 variants x 8 days in 62 s
+blind grid: n 8422  pts30 +0.00  opt15 -0.35 opt30 -0.49 opt45 -0.58  ft -0.51 (SL 40% TP 20%)
+variant          n days  CE |  pts15  pts30  pts45 |  opt15  opt30  opt45 |     ft  SL  TP ft>0 | days+ p_opt30   p_ft | ft by day
+A0_base          7    4   5 |  +11.0   +8.8   +3.1 |  +2.89  +3.01  +1.34 |  +3.76   2   1    4 |  2/4    0.246  0.179 | 10-21:-2(2) 11-06:+9(1) 11-11:-15(2) 11-13:+34(2)
+A1_mature45      3    3   2 |  +33.3  +26.5   +6.1 | +10.39  +8.72  +2.91 |  +9.39   0   1    2 |  2/3    0.122  0.102 | 11-06:+9(1) 11-11:-1(1) 11-13:+20(1)
+A2_nmax5         6    4   4 |  +14.1   +8.8   -6.8 |  +3.84  +3.23  -1.03 |  +2.55   2   1    3 |  2/4    0.242  0.248 | 10-21:-13(1) 11-06:+9(1) 11-11:-15(2) 11-13:+34(2)
+A3_er25          7    4   5 |  +11.0   +8.8   +3.1 |  +2.89  +3.01  +1.34 |  +3.76   2   1    4 |  2/4    0.250  0.174 | 10-21:-2(2) 11-06:+9(1) 11-11:-15(2) 11-13:+34(2)
+A4_or_only       2    2   2 |  +51.8  +28.5  +25.8 | +17.18 +10.31  +9.43 |  +9.38   0   1    1 |  1/2    0.075  0.121 | 11-11:-1(1) 11-13:+20(1)
+A5_maxx60        8    4   5 |  +13.5  +10.7   +8.1 |  +3.51  +3.23  +2.46 |  +5.85   2   2    5 |  2/4    0.231  0.070 | 10-21:-2(2) 11-06:+30(2) 11-11:-15(2) 11-13:+34(2)
+
+==============================================================================================================
+s02_signals.py A2: signal study, failed break of a rolling 30/60/120-minute range
+==============================================================================================================
+A2: 4 variants x 8 days in 52 s
+blind grid: n 8422  pts30 +0.00  opt15 -0.35 opt30 -0.49 opt45 -0.58  ft -0.51 (SL 40% TP 20%)
+variant          n days  CE |  pts15  pts30  pts45 |  opt15  opt30  opt45 |     ft  SL  TP ft>0 | days+ p_opt30   p_ft | ft by day
+A6_win60        16    7  10 |   +8.9   -7.1  -12.7 |  +1.22  -4.10  -5.85 |  -3.06   5   1    5 |  2/7    0.856  0.782 | 10-21:-2(2) 10-26:-8(3) 11-04:-10(1) 11-06:+4(1) 11-11:-22(3) 11-12:-19(4) 11-13:+9(2)
+A7_win120       11    7   6 |  -12.4   -9.6   -3.6 |  -4.74  -3.25  -1.70 |  -3.38   6   0    4 |  2/7    0.750  0.753 | 10-21:-2(2) 10-26:-13(1) 10-29:-2(2) 11-04:-13(1) 11-06:+9(1) 11-11:-17(2) 11-13:+0(2)
+A8_win30        24    8  15 |  +13.7   +5.2   -1.4 |  +2.30  -1.00  -2.48 |  -0.91   8   4    9 |  2/8    0.567  0.551 | 10-21:-13(1) 10-26:-8(3) 10-29:-6(1) 11-04:+7(4) 11-06:+40(2) 11-11:-19(5) 11-12:-18(6) 11-13:-5(2)
+A9_win60_n5     13    6   8 |   +9.6  -10.1  -15.7 |  +1.38  -5.12  -6.99 |  -3.41   5   1    4 |  2/6    0.893  0.772 | 10-21:-13(1) 10-26:-8(3) 11-06:+4(1) 11-11:-17(2) 11-12:-19(4) 11-13:+9(2)
+
+==============================================================================================================
+s02_signals.py A3: signal study, the loosenings the older sessions support, and D with efficiency < 0.10
+==============================================================================================================
+A3: 6 variants x 8 days in 48 s
+blind grid: n 8422  pts30 +0.00  opt15 -0.35 opt30 -0.49 opt45 -0.58  ft -0.51 (SL 40% TP 20%)
+variant          n days  CE |  pts15  pts30  pts45 |  opt15  opt30  opt45 |     ft  SL  TP ft>0 | days+ p_opt30   p_ft | ft by day
+A10_m10          7    4   5 |  +11.0   +8.8   +3.1 |  +2.89  +3.01  +1.34 |  +3.76   2   1    4 |  2/4    0.246  0.179 | 10-21:-2(2) 11-06:+9(1) 11-11:-15(2) 11-13:+34(2)
+A11_loose        8    4   5 |  +13.5  +10.7   +8.1 |  +3.51  +3.23  +2.46 |  +5.85   2   2    5 |  2/4    0.230  0.083 | 10-21:-2(2) 11-06:+30(2) 11-11:-15(2) 11-13:+34(2)
+A12_m10_er10     4    2   3 |  +21.7  +10.9   +5.8 |  +7.18  +5.35  +4.13 |  +4.78   1   1    2 |  1/2    0.125  0.167 | 11-11:-15(2) 11-13:+34(2)
+A13_loose_er10   4    2   3 |  +21.7  +10.9   +5.8 |  +7.18  +5.35  +4.13 |  +4.78   1   1    2 |  1/2    0.128  0.170 | 11-11:-15(2) 11-13:+34(2)
+A14_base_er10    4    2   3 |  +21.7  +10.9   +5.8 |  +7.18  +5.35  +4.13 |  +4.78   1   1    2 |  1/2    0.128  0.170 | 11-11:-15(2) 11-13:+34(2)
+D6_er10         19    5  16 |   -9.1   -5.8  -21.5 |  -2.20  -2.03  -6.06 |  -2.02   9   3    8 |  1/5    0.710  0.681 | 10-21:-47(6) 10-26:+22(2) 11-04:-5(5) 11-11:-5(5) 11-13:-3(1)
+
+==============================================================================================================
+s02_signals.py B: signal study, idea B (stretched from the session average, stalled)
+==============================================================================================================
+B: 7 variants x 8 days in 67 s
+blind grid: n 8422  pts30 +0.00  opt15 -0.35 opt30 -0.49 opt45 -0.58  ft -0.51 (SL 40% TP 20%)
+variant          n days  CE |  pts15  pts30  pts45 |  opt15  opt30  opt45 |     ft  SL  TP ft>0 | days+ p_opt30   p_ft | ft by day
+B0_base         14    8   9 |   -1.4  -10.0  -11.8 |  -1.22  -2.71  -3.99 |  -5.16   5   0    2 |  2/8    0.712  0.889 | 10-21:-13(2) 10-26:-17(2) 10-29:-13(1) 11-04:-35(4) 11-06:-7(1) 11-11:-2(1) 11-12:+2(1) 11-13:+13(2)
+B1_z20          17    8  10 |   -8.5  -18.7  -21.2 |  -2.70  -5.65  -6.84 |  -6.26   8   0    2 |  1/8    0.938  0.959 | 10-21:-13(2) 10-26:-26(2) 10-29:-26(2) 11-04:-19(5) 11-06:-7(1) 11-11:-13(1) 11-12:-15(2) 11-13:+13(2)
+B2_z45           7    6   4 |   -7.8  -13.7   -5.4 |  -3.12  -4.39  -1.81 |  -4.52   4   1    2 |  2/6    0.775  0.781 | 10-21:-13(2) 10-26:-13(1) 10-29:-14(1) 11-04:+20(1) 11-06:-13(1) 11-11:+1(1)
+B3_noER         15    8   9 |   -5.2  -14.0  -13.5 |  -2.18  -3.83  -4.45 |  -5.71   6   0    2 |  2/8    0.814  0.926 | 10-21:-13(2) 10-26:-17(2) 10-29:-26(2) 11-04:-35(4) 11-06:-7(1) 11-11:-2(1) 11-12:+2(1) 11-13:+13(2)
+B4_vwap         12    7   7 |   +3.7   -7.1   +3.6 |  +0.87  -1.79  +0.43 |  -0.47   5   3    5 |  4/7    0.609  0.485 | 10-21:+6(1) 10-26:-18(2) 10-29:+7(2) 11-04:-12(4) 11-11:-13(1) 11-12:+2(1) 11-13:+22(1)
+B5_stall10      14    8   8 |   -0.7   +1.4  -15.0 |  -0.85  +0.63  -3.88 |  -6.05   8   1    3 |  2/8    0.356  0.935 | 10-21:-2(2) 10-26:+8(2) 10-29:-13(1) 11-04:-44(4) 11-06:-13(1) 11-11:-6(1) 11-12:+5(1) 11-13:-17(2)
+B6_er15         11    7   8 |   -1.3   -9.2  -12.8 |  -0.88  -2.22  -3.94 |  -3.48   3   0    2 |  2/7    0.648  0.747 | 10-21:-13(2) 10-26:-4(1) 10-29:-13(1) 11-04:-22(3) 11-11:-2(1) 11-12:+2(1) 11-13:+13(2)
+
+==============================================================================================================
+s02_signals.py C: signal study, idea C (previous-day level rejection)
+==============================================================================================================
+C: 5 variants x 8 days in 81 s
+blind grid: n 8422  pts30 +0.00  opt15 -0.35 opt30 -0.49 opt45 -0.58  ft -0.51 (SL 40% TP 20%)
+variant          n days  CE |  pts15  pts30  pts45 |  opt15  opt30  opt45 |     ft  SL  TP ft>0 | days+ p_opt30   p_ft | ft by day
+C0_base          8    3   4 |  -12.7  -19.1  -38.0 |  -3.70  -4.87 -10.16 |  -7.81   6   1    1 |  0/3    0.814  0.928 | 10-21:-6(3) 11-04:-27(2) 11-06:-29(3)
+C1_rej8          9    3   4 |  -14.6  -22.0  -36.0 |  -4.89  -6.60 -10.39 |  -8.54   7   1    1 |  0/3    0.901  0.953 | 10-21:-6(3) 11-04:-27(2) 11-06:-44(4)
+C2_wide         16    4  10 |  -12.1  -15.8  -30.7 |  -3.82  -4.72  -8.97 |  -5.64  11   3    3 |  0/4    0.883  0.923 | 10-21:-6(3) 10-29:-13(1) 11-04:-37(6) 11-06:-34(6)
+C3_er25          8    3   4 |  -12.7  -19.1  -38.0 |  -3.70  -4.87 -10.16 |  -7.81   6   1    1 |  0/3    0.814  0.921 | 10-21:-6(3) 11-04:-27(2) 11-06:-29(3)
+C4_hl_only       7    3   3 |   -6.0  -10.9  -28.6 |  -2.30  -2.77  -8.07 |  -7.07   5   1    1 |  1/3    0.677  0.887 | 10-21:+7(2) 11-04:-27(2) 11-06:-29(3)
+
+==============================================================================================================
+s02_signals.py D: signal study, idea D (exhaustion, two lower highs)
+==============================================================================================================
+D: 6 variants x 8 days in 53 s
+blind grid: n 8422  pts30 +0.00  opt15 -0.35 opt30 -0.49 opt45 -0.58  ft -0.51 (SL 40% TP 20%)
+variant          n days  CE |  pts15  pts30  pts45 |  opt15  opt30  opt45 |     ft  SL  TP ft>0 | days+ p_opt30   p_ft | ft by day
+D0_base         34    7  21 |   -2.5   -4.6  -16.0 |  -0.70  -1.77  -4.50 |  -1.89  15   5   15 |  2/7    0.741  0.738 | 10-21:-49(9) 10-26:+22(2) 10-29:-26(5) 11-04:+9(7) 11-06:-14(5) 11-11:-5(5) 11-13:-3(1)
+D1_v30           9    4   6 |  -22.6  -28.5  -45.0 |  -6.49  -8.65 -12.21 |  -5.86   4   0    3 |  0/4    0.970  0.878 | 10-21:-27(6) 10-29:-10(1) 11-04:-13(1) 11-13:-3(1)
+D2_v40           1    1   1 |  -64.5  -82.3 -114.6 | -14.41 -21.84 -28.10 | -12.19   1   0    0 |  0/1    0.953  0.625 | 10-21:-12(1)
+D3_vw5          26    8  15 |   -0.1   -2.8   -7.3 |  +0.57  -1.34  -3.12 |  -0.41  11   6   13 |  4/8    0.636  0.496 | 10-21:-47(9) 10-26:+30(4) 10-29:-50(4) 11-04:-13(1) 11-06:+61(3) 11-11:+10(3) 11-12:+2(1) 11-13:-3(1)
+D4_er25         32    7  21 |   -2.2   -4.7  -16.1 |  -0.69  -1.94  -4.60 |  -2.24  14   4   14 |  2/7    0.754  0.775 | 10-21:-49(9) 10-26:+22(2) 10-29:-13(4) 11-04:+9(7) 11-06:-34(4) 11-11:-5(5) 11-13:-3(1)
+D5_v30_er25      9    4   6 |  -22.6  -28.5  -45.0 |  -6.49  -8.65 -12.21 |  -5.86   4   0    3 |  0/4    0.973  0.886 | 10-21:-27(6) 10-29:-10(1) 11-04:-13(1) 11-13:-3(1)
+
+==============================================================================================================
+s03_gates.py: five range-state gates on nine event sets
+==============================================================================================================
+day sigma (points): {'10-21': 203, '10-26': 352, '10-29': 212, '11-04': 251, '11-06': 285, '11-11': 284, '11-12': 274, '11-13': 245}
+
+A0_base: n 7, days 4, mean ft +3.76, opt30 +3.01, pts30 +8.8
+   quiet60    ON  n   0   | OFF n    7 days 4 ft  +3.76 day-mean  +4.46 days+ 2/4 pts30   +8.8
+   er15       ON  n    4 days 2 ft  +4.78 day-mean  +4.78 days+ 1/2 pts30  +10.9   | OFF n    3 days 2 ft  +2.39 day-mean  +4.15 days+ 1/2 pts30   +6.1
+   near_open  ON  n    4 days 2 ft  +4.78 day-mean  +4.78 days+ 1/2 pts30  +10.9   | OFF n    3 days 2 ft  +2.39 day-mean  +4.15 days+ 1/2 pts30   +6.1
+   to_open    ON  n    6 days 4 ft  +4.60 day-mean  +2.95 days+ 2/4 pts30   +9.8   | OFF n    1 days 1 ft  -1.32 day-mean  -1.32 days+ 0/1 pts30   +2.8
+   er60w      ON  n    4 days 3 ft  -0.47 day-mean  -0.26 days+ 1/3 pts30   -4.4   | OFF n    3 days 3 ft  +9.39 day-mean  +9.39 days+ 2/3 pts30  +26.5
+
+A5_maxx60: n 8, days 4, mean ft +5.85, opt30 +3.23, pts30 +10.7
+   quiet60    ON  n   0   | OFF n    8 days 4 ft  +5.85 day-mean  +5.85 days+ 2/4 pts30  +10.7
+   er15       ON  n    4 days 2 ft  +4.78 day-mean  +4.78 days+ 1/2 pts30  +10.9   | OFF n    4 days 2 ft  +6.92 day-mean  +6.92 days+ 1/2 pts30  +10.6
+   near_open  ON  n    4 days 2 ft  +4.78 day-mean  +4.78 days+ 1/2 pts30  +10.9   | OFF n    4 days 2 ft  +6.92 day-mean  +6.92 days+ 1/2 pts30  +10.6
+   to_open    ON  n    7 days 4 ft  +6.87 day-mean  +4.33 days+ 2/4 pts30  +11.9   | OFF n    1 days 1 ft  -1.32 day-mean  -1.32 days+ 0/1 pts30   +2.8
+   er60w      ON  n    4 days 3 ft  -0.47 day-mean  -0.26 days+ 1/3 pts30   -4.4   | OFF n    4 days 3 ft +12.17 day-mean +11.24 days+ 2/3 pts30  +25.9
+
+B0_base: n 14, days 8, mean ft -5.16, opt30 -2.71, pts30 -10.0
+   quiet60    ON  n    8 days 5 ft  -3.95 day-mean  -4.76 days+ 2/5 pts30  -19.9   | OFF n    6 days 5 ft  -6.76 day-mean  -6.38 days+ 0/5 pts30   +3.2
+   er15       ON  n    8 days 5 ft  -2.00 day-mean  -1.58 days+ 2/5 pts30  -12.6   | OFF n    6 days 4 ft  -9.37 day-mean  -9.47 days+ 0/4 pts30   -6.5
+   near_open  ON  n    9 days 6 ft  -3.23 day-mean  -3.50 days+ 2/6 pts30  -13.4   | OFF n    5 days 4 ft  -8.62 day-mean  -8.36 days+ 0/4 pts30   -3.9
+   to_open    ON  n    9 days 6 ft  -4.71 day-mean  -5.62 days+ 1/6 pts30   -3.5   | OFF n    5 days 3 ft  -5.96 day-mean  -3.27 days+ 1/3 pts30  -21.7
+   er60w      ON  n    6 days 5 ft  -8.77 day-mean  -7.77 days+ 1/5 pts30  -37.9   | OFF n    8 days 7 ft  -2.45 day-mean  -2.23 days+ 1/7 pts30  +10.9
+
+B3_noER: n 15, days 8, mean ft -5.71, opt30 -3.83, pts30 -14.0
+   quiet60    ON  n    8 days 5 ft  -3.95 day-mean  -4.76 days+ 2/5 pts30  -19.9   | OFF n    7 days 6 ft  -7.71 day-mean  -7.55 days+ 0/6 pts30   -7.1
+   er15       ON  n    8 days 5 ft  -2.00 day-mean  -1.58 days+ 2/5 pts30  -12.6   | OFF n    7 days 4 ft  -9.94 day-mean  -9.57 days+ 0/4 pts30  -15.4
+   near_open  ON  n    9 days 6 ft  -3.23 day-mean  -3.50 days+ 2/6 pts30  -13.4   | OFF n    6 days 4 ft  -9.41 day-mean  -8.46 days+ 0/4 pts30  -14.8
+   to_open    ON  n   10 days 6 ft  -5.58 day-mean  -5.68 days+ 1/6 pts30  -10.1   | OFF n    5 days 3 ft  -5.96 day-mean  -3.27 days+ 1/3 pts30  -21.7
+   er60w      ON  n    7 days 5 ft  -9.43 day-mean  -7.85 days+ 1/5 pts30  -42.4   | OFF n    8 days 7 ft  -2.45 day-mean  -2.23 days+ 1/7 pts30  +10.9
+
+C0_base: n 8, days 3, mean ft -7.81, opt30 -4.87, pts30 -19.1
+   quiet60    ON  n    2 days 2 ft -13.10 day-mean -13.10 days+ 0/2 pts30   -3.4   | OFF n    6 days 3 ft  -6.05 day-mean  -8.11 days+ 0/3 pts30  -24.4
+   er15       ON  n    2 days 2 ft -13.07 day-mean -13.07 days+ 0/2 pts30  -50.9   | OFF n    6 days 3 ft  -6.06 day-mean  -6.81 days+ 1/3 pts30   -8.5
+   near_open  ON  n    1 days 1 ft -13.01 day-mean -13.01 days+ 0/1 pts30  -76.9   | OFF n    7 days 3 ft  -7.07 day-mean  -6.62 days+ 1/3 pts30  -10.9
+   to_open    ON  n    5 days 3 ft -11.06 day-mean -11.41 days+ 0/3 pts30  -30.4   | OFF n    3 days 3 ft  -2.39 day-mean  -2.39 days+ 1/3 pts30   -0.4
+   er60w      ON  n    5 days 3 ft -11.31 day-mean -11.59 days+ 0/3 pts30  -26.7   | OFF n    3 days 2 ft  -1.98 day-mean  -4.79 days+ 1/2 pts30   -6.5
+
+C2_wide: n 16, days 4, mean ft -5.64, opt30 -4.72, pts30 -15.8
+   quiet60    ON  n    4 days 2 ft  -4.75 day-mean  -4.75 days+ 1/2 pts30   +0.7   | OFF n   12 days 4 ft  -5.94 day-mean  -7.02 days+ 0/4 pts30  -21.3
+   er15       ON  n    4 days 3 ft  -4.74 day-mean  -7.56 days+ 1/3 pts30  -23.0   | OFF n   12 days 4 ft  -5.95 day-mean  -6.18 days+ 1/4 pts30  -13.3
+   near_open  ON  n    3 days 3 ft  -1.82 day-mean  -1.82 days+ 1/3 pts30  -35.2   | OFF n   13 days 3 ft  -6.53 day-mean  -4.55 days+ 1/3 pts30  -11.3
+   to_open    ON  n    7 days 4 ft -11.68 day-mean -12.26 days+ 0/4 pts30  -52.5   | OFF n    9 days 3 ft  -0.95 day-mean  +4.62 days+ 1/3 pts30  +12.8
+   er60w      ON  n    9 days 4 ft  -8.38 day-mean -10.45 days+ 0/4 pts30  -30.3   | OFF n    7 days 3 ft  -2.12 day-mean  -2.67 days+ 2/3 pts30   +2.9
+
+D0_base: n 34, days 7, mean ft -1.89, opt30 -1.77, pts30 -4.6
+   quiet60    ON  n   12 days 6 ft  +0.84 day-mean  +0.33 days+ 3/6 pts30  +11.0   | OFF n   22 days 5 ft  -3.39 day-mean  -1.95 days+ 2/5 pts30  -13.1
+   er15       ON  n   18 days 5 ft  -1.39 day-mean  -0.17 days+ 1/5 pts30   -1.4   | OFF n   16 days 4 ft  -2.47 day-mean  -1.05 days+ 1/4 pts30   -8.2
+   near_open  ON  n   14 days 5 ft  -1.15 day-mean  +1.59 days+ 1/5 pts30   +1.9   | OFF n   20 days 5 ft  -2.42 day-mean  -1.32 days+ 2/5 pts30   -9.2
+   to_open    ON  n   24 days 7 ft  -4.20 day-mean  -3.43 days+ 2/7 pts30  -10.0   | OFF n   10 days 6 ft  +3.63 day-mean  +3.42 days+ 4/6 pts30   +8.3
+   er60w      ON  n   16 days 5 ft  -4.92 day-mean  -4.48 days+ 0/5 pts30  -19.2   | OFF n   18 days 7 ft  +0.79 day-mean  +1.22 days+ 4/7 pts30   +8.4
+
+D3_vw5: n 26, days 8, mean ft -0.41, opt30 -1.34, pts30 -2.8
+   quiet60    ON  n    7 days 7 ft  -0.06 day-mean  -0.06 days+ 3/7 pts30   -3.0   | OFF n   19 days 5 ft  -0.53 day-mean  +3.55 days+ 3/5 pts30   -2.7
+   er15       ON  n   13 days 6 ft  -1.14 day-mean  -2.20 days+ 3/6 pts30   -8.9   | OFF n   13 days 4 ft  +0.33 day-mean  +5.65 days+ 2/4 pts30   +3.3
+   near_open  ON  n   10 days 5 ft  +0.77 day-mean  +0.52 days+ 3/5 pts30   -2.6   | OFF n   16 days 5 ft  -1.14 day-mean  -0.06 days+ 2/5 pts30   -2.9
+   to_open    ON  n   19 days 7 ft  -1.04 day-mean  +1.65 days+ 3/7 pts30   -2.0   | OFF n    7 days 5 ft  +1.33 day-mean  -1.57 days+ 2/5 pts30   -5.0
+   er60w      ON  n   11 days 6 ft  -4.30 day-mean  +0.99 days+ 3/6 pts30  -10.5   | OFF n   15 days 7 ft  +2.45 day-mean  +2.17 days+ 5/7 pts30   +2.8
+
+GRID_fade20: n 1316, days 8, mean ft -1.62, opt30 -1.32, pts30 -3.9
+   quiet60    ON  n  483 days 8 ft  -1.42 day-mean  -2.58 days+ 3/8 pts30   +0.6   | OFF n  833 days 8 ft  -1.74 day-mean  -1.54 days+ 3/8 pts30   -6.4
+   er15       ON  n  616 days 7 ft  -0.22 day-mean  +0.71 days+ 5/7 pts30   +1.3   | OFF n  700 days 7 ft  -2.85 day-mean  -1.92 days+ 2/7 pts30   -8.4
+   near_open  ON  n  550 days 8 ft  +0.57 day-mean  -0.23 days+ 5/8 pts30   +4.7   | OFF n  766 days 7 ft  -3.19 day-mean  +1.91 days+ 2/7 pts30  -10.0
+   to_open    ON  n  895 days 8 ft  -2.95 day-mean  -1.35 days+ 4/8 pts30   -7.3   | OFF n  421 days 8 ft  +1.20 day-mean  +1.59 days+ 5/8 pts30   +3.4
+   er60w      ON  n  621 days 8 ft  -2.43 day-mean  -2.38 days+ 3/8 pts30   -6.0   | OFF n  695 days 8 ft  -0.90 day-mean  -0.33 days+ 4/8 pts30   -1.9
+
+==============================================================================================================
+s04_exits.py A: idea A through lab.play_class, five exit sets, and pooled
+==============================================================================================================
+A: 5 exit sets in 63 s
+A_X0                         n   7 days  4 win   2 ( 29%) mean  +0.6 sumtr    +4.5 daysum    +3.8 exbest    -9.3 up/dn 2/2 worst  -11.5 | 10-21:-11 11-06:+9 11-11:-7 11-13:+13
+A_X1                         n   6 days  4 win   4 ( 67%) mean  +6.6 sumtr   +39.7 daysum   +41.0 exbest    +4.4 up/dn 2/2 worst   -3.7 | 10-21:-4 11-06:+9 11-11:-1 11-13:+37
+A_X2                         n   6 days  4 win   2 ( 33%) mean  -0.4 sumtr    -2.6 daysum    -3.2 exbest   -10.8 up/dn 2/2 worst  -13.0 | 10-21:-13 11-06:+8 11-11:-3 11-13:+6
+A_X3                         n   7 days  4 win   3 ( 43%) mean  -0.3 sumtr    -2.2 daysum    -3.3 exbest    -9.5 up/dn 1/3 worst   -5.2 | 10-21:-5 11-06:-3 11-11:+6 11-13:-1
+A_X4                         n   5 days  4 win   3 ( 60%) mean  +4.6 sumtr   +22.9 daysum   +24.9 exbest    -5.8 up/dn 2/2 worst  -12.7 | 10-21:-13 11-06:+8 11-11:-1 11-13:+31
+A_X0                         pooled: account  +946.9 (diff  +11.4, better 2, worse 2, p 1.00) took 5 on 4 days, 2 winners, their sum +12.9 | 10-21:-8 11-06:+20 11-11:-20 11-13:+19
+A_X1                         pooled: account +1029.1 (diff  +93.5, better 3, worse 0, p 0.25) took 4 on 3 days, 4 winners, their sum +54.3 | 10-21:+19 11-06:+20 11-13:+56
+A_X2                         pooled: account  +957.0 (diff  +21.5, better 2, worse 1, p 0.50) took 4 on 3 days, 2 winners, their sum +6.7 | 10-21:-9 11-06:+17 11-13:+13
+A_X3                         pooled: account  +921.2 (diff  -14.3, better 1, worse 3, p 0.62) took 5 on 4 days, 2 winners, their sum -5.8 | 10-21:-2 11-06:-4 11-11:-18 11-13:+10
+A_X4                         pooled: account +1002.9 (diff  +67.4, better 2, worse 0, p 0.50) took 3 on 2 days, 3 winners, their sum +36.3 | 11-06:+17 11-13:+50
+
+==============================================================================================================
+s04_exits.py A8: 30-minute-range failed break, five exit sets, and pooled
+==============================================================================================================
+A8: 5 exit sets in 71 s
+A8_X0                        n  19 days  8 win   6 ( 32%) mean  -0.7 sumtr   -13.7 daysum   -18.5 exbest   -37.3 up/dn 2/6 worst  -11.8 | 10-21:-5 10-26:-5 10-29:-5 11-04:+19 11-06:-8 11-11:-3 11-12:+1 11-13:-12
+A8_X1                        n  19 days  8 win   8 ( 42%) mean  -1.2 sumtr   -22.4 daysum   -32.7 exbest   -52.9 up/dn 2/6 worst  -13.2 | 10-21:-13 10-26:-11 10-29:-6 11-04:+3 11-06:+20 11-11:-10 11-12:-10 11-13:-6
+A8_X2                        n  18 days  8 win   7 ( 39%) mean  -0.8 sumtr   -15.2 daysum   -18.3 exbest   -39.9 up/dn 2/6 worst  -15.8 | 10-21:-6 10-26:+4 10-29:-8 11-04:-0 11-06:+22 11-11:-3 11-12:-11 11-13:-16
+A8_X3                        n  20 days  8 win  10 ( 50%) mean  +1.3 sumtr   +26.7 daysum   +28.4 exbest    +6.4 up/dn 4/4 worst  -19.4 | 10-21:-2 10-26:+8 10-29:-4 11-04:+21 11-06:-1 11-11:+3 11-12:+22 11-13:-19
+A8_X4                        n  19 days  8 win   8 ( 42%) mean  -4.2 sumtr   -80.3 daysum   -89.1 exbest  -112.1 up/dn 1/7 worst  -36.6 | 10-21:-13 10-26:-37 10-29:-1 11-04:-22 11-06:+23 11-11:-17 11-12:-17 11-13:-6
+A8_X0                        pooled: account  +814.4 (diff -121.2, better 1, worse 5, p 0.15) took 15 on 6 days, 5 winners, their sum -19.6 | 10-26:-83 11-04:-0 11-06:-18 11-11:-21 11-12:+10 11-13:-10
+A8_X1                        pooled: account  +856.5 (diff  -79.0, better 3, worse 3, p 0.69) took 15 on 6 days, 7 winners, their sum -8.9 | 10-26:-98 11-04:-10 11-06:+40 11-11:-26 11-12:+11 11-13:+4
+A8_X2                        pooled: account  +880.1 (diff  -55.5, better 1, worse 5, p 0.53) took 13 on 6 days, 6 winners, their sum -4.3 | 10-26:-56 11-04:-6 11-06:+42 11-11:-20 11-12:-4 11-13:-12
+A8_X3                        pooled: account  +883.5 (diff  -52.1, better 2, worse 4, p 0.43) took 15 on 6 days, 8 winners, their sum +18.6 | 10-26:-45 11-04:+7 11-06:-1 11-11:-15 11-12:+16 11-13:-14
+A8_X4                        pooled: account  +737.4 (diff -198.1, better 3, worse 3, p 0.56) took 15 on 6 days, 7 winners, their sum -60.2 | 10-26:-203 11-04:-18 11-06:+44 11-11:-33 11-12:+8 11-13:+4
+
+==============================================================================================================
+s04_exits.py B: idea B, five exit sets, and pooled
+==============================================================================================================
+B: 5 exit sets in 61 s
+B_X0                         n  13 days  8 win   0 (  0%) mean  -5.9 sumtr   -76.9 daysum   -74.7 exbest   -74.7 up/dn 0/8 worst  -21.4 | 10-21:-4 10-26:-17 10-29:-5 11-04:-21 11-06:-7 11-11:-4 11-12:-9 11-13:-7
+B_X1                         n  13 days  8 win   2 ( 15%) mean  -4.5 sumtr   -58.6 daysum   -56.8 exbest   -69.9 up/dn 2/6 worst  -20.6 | 10-21:-13 10-26:-17 10-29:-13 11-04:-21 11-06:-7 11-11:-2 11-12:+2 11-13:+13
+B_X2                         n  14 days  8 win   6 ( 43%) mean  -1.0 sumtr   -13.9 daysum   -15.7 exbest   -30.2 up/dn 3/5 worst  -11.8 | 10-21:+0 10-26:-7 10-29:-7 11-04:+15 11-06:+5 11-11:-6 11-12:-4 11-13:-12
+B_X3                         n  14 days  8 win   6 ( 43%) mean  -0.9 sumtr   -12.2 daysum   -13.8 exbest   -33.8 up/dn 2/6 worst  -13.5 | 10-21:-4 10-26:-1 10-29:-10 11-04:+20 11-06:+3 11-11:-1 11-12:-7 11-13:-14
+B_X4                         n  13 days  8 win   8 ( 62%) mean  -0.4 sumtr    -5.5 daysum    -6.3 exbest   -27.0 up/dn 5/3 worst  -25.5 | 10-21:-20 10-26:+21 10-29:-25 11-04:+3 11-06:+8 11-11:-3 11-12:+1 11-13:+10
+B_X0                         pooled: account  +851.8 (diff  -83.8, better 3, worse 3, p 0.40) took 9 on 6 days, 0 winners, their sum -48.7 | 10-21:+3 10-26:-79 10-29:-5 11-04:+5 11-06:-8 11-13:+1
+B_X1                         pooled: account  +872.6 (diff  -62.9, better 3, worse 3, p 0.68) took 9 on 6 days, 1 winners, their sum -31.9 | 10-21:+3 10-26:-79 10-29:-15 11-04:+8 11-06:-8 11-13:+27
+B_X2                         pooled: account  +906.4 (diff  -29.2, better 3, worse 3, p 0.84) took 10 on 6 days, 5 winners, their sum -4.4 | 10-21:+6 10-26:-52 10-29:-8 11-04:+14 11-06:+15 11-13:-4
+B_X3                         pooled: account  +935.4 (diff   -0.2, better 3, worse 3, p 1.00) took 10 on 6 days, 5 winners, their sum -4.2 | 10-21:+6 10-26:-6 10-29:-12 11-04:+15 11-06:+3 11-13:-5
+B_X4                         pooled: account  +926.8 (diff   -8.8, better 3, worse 3, p 0.90) took 9 on 6 days, 6 winners, their sum +18.5 | 10-21:+8 10-26:-18 10-29:-40 11-04:-1 11-06:+18 11-13:+24
+
+==============================================================================================================
+s04_exits.py C: idea C, five exit sets, and pooled
+==============================================================================================================
+C: 5 exit sets in 89 s
+C_X0                         n   6 days  3 win   1 ( 17%) mean  -2.0 sumtr   -11.8 daysum   -12.5 exbest   -23.3 up/dn 1/2 worst  -16.3 | 10-21:+11 11-04:-16 11-06:-7
+C_X1                         n   6 days  3 win   1 ( 17%) mean  -6.1 sumtr   -36.4 daysum   -36.8 exbest   -41.4 up/dn 1/2 worst  -25.5 | 10-21:+5 11-04:-26 11-06:-16
+C_X2                         n   6 days  3 win   3 ( 50%) mean  +2.1 sumtr   +12.8 daysum   +10.7 exbest    +2.4 up/dn 2/1 worst   -4.9 | 10-21:+8 11-04:-5 11-06:+7
+C_X3                         n   7 days  3 win   4 ( 57%) mean  +1.4 sumtr    +9.8 daysum    +9.3 exbest    -9.0 up/dn 1/2 worst   -8.7 | 10-21:-9 11-04:-0 11-06:+18
+C_X4                         n   5 days  3 win   2 ( 40%) mean  -6.4 sumtr   -31.8 daysum   -32.3 exbest   -40.4 up/dn 1/2 worst  -25.2 | 10-21:-25 11-04:-15 11-06:+8
+C_X0                         pooled: account  +928.6 (diff   -6.9, better 0, worse 1, p 1.00) took 1 on 1 days, 0 winners, their sum -10.1 | 11-04:-7
+C_X1                         pooled: account  +926.5 (diff   -9.0, better 0, worse 1, p 1.00) took 1 on 1 days, 0 winners, their sum -13.1 | 11-04:-9
+C_X2                         pooled: account  +928.6 (diff   -6.9, better 0, worse 1, p 1.00) took 1 on 1 days, 0 winners, their sum -10.1 | 11-04:-7
+C_X3                         pooled: account  +946.0 (diff  +10.4, better 1, worse 1, p 1.00) took 2 on 2 days, 1 winners, their sum -2.5 | 11-04:-7 11-06:+17
+C_X4                         pooled: account  +923.5 (diff  -12.0, better 0, worse 1, p 1.00) took 1 on 1 days, 0 winners, their sum -17.6 | 11-04:-12
+
+==============================================================================================================
+s04_exits.py D: idea D, five exit sets, and pooled
+==============================================================================================================
+D: 5 exit sets in 62 s
+D_X0                         n  28 days  7 win   9 ( 32%) mean  +0.7 sumtr   +20.6 daysum   +14.9 exbest    -8.1 up/dn 4/3 worst  -18.6 | 10-21:-19 10-26:+23 10-29:-18 11-04:+11 11-06:+12 11-11:+8 11-13:-3
+D_X1                         n  24 days  7 win  11 ( 46%) mean  -1.8 sumtr   -42.2 daysum   -50.5 exbest   -73.4 up/dn 2/5 worst  -23.7 | 10-21:-16 10-26:+23 10-29:-17 11-04:+3 11-06:-17 11-11:-24 11-13:-3
+D_X2                         n  26 days  7 win  11 ( 42%) mean  -1.0 sumtr   -25.9 daysum   -25.9 exbest   -38.6 up/dn 4/3 worst  -25.7 | 10-21:-26 10-26:+11 10-29:-22 11-04:+13 11-06:-7 11-11:+2 11-13:+3
+D_X3                         n  28 days  7 win  12 ( 43%) mean  -1.0 sumtr   -27.6 daysum   -29.5 exbest   -51.4 up/dn 2/5 worst  -29.3 | 10-21:-29 10-26:+22 10-29:-6 11-04:-2 11-06:-3 11-11:-11 11-13:+0
+D_X4                         n  21 days  7 win  11 ( 52%) mean  -1.6 sumtr   -33.7 daysum   -34.7 exbest   -55.9 up/dn 2/5 worst  -47.4 | 10-21:-47 10-26:+17 10-29:-18 11-04:+21 11-06:-1 11-11:-5 11-13:-1
+D_X0                         pooled: account  +914.2 (diff  -21.3, better 3, worse 4, p 0.64) took 19 on 7 days, 4 winners, their sum -30.0 | 10-21:-20 10-26:+28 10-29:+1 11-04:-0 11-06:-22 11-11:-11 11-13:+2
+D_X1                         pooled: account  +809.5 (diff -126.1, better 3, worse 4, p 0.40) took 17 on 7 days, 6 winners, their sum -69.8 | 10-21:-14 10-26:+28 10-29:+11 11-04:-4 11-06:-118 11-11:-31 11-13:+2
+D_X2                         pooled: account  +832.3 (diff -103.3, better 2, worse 5, p 0.27) took 20 on 7 days, 7 winners, their sum -38.7 | 10-21:-81 10-26:-9 10-29:-2 11-04:+14 11-06:-27 11-11:-7 11-13:+7
+D_X3                         pooled: account  +878.3 (diff  -57.2, better 3, worse 4, p 0.65) took 22 on 7 days, 8 winners, their sum -48.1 | 10-21:-85 10-26:+48 10-29:+24 11-04:-2 11-06:-43 11-11:-5 11-13:+5
+D_X4                         pooled: account  +866.0 (diff  -69.5, better 4, worse 3, p 0.71) took 17 on 7 days, 8 winners, their sum -27.0 | 10-21:-97 10-26:+10 10-29:+29 11-04:+21 11-06:-28 11-11:-9 11-13:+4
+
+==============================================================================================================
+s06_after_loss.py: pooled only after the account's last trade lost
+==============================================================================================================
+entry_exit   | gated: account diff, days better/worse, taken, winners, their sum | ungated diff (s04)
+A_X0         |   +17.7  1/1  took  2 on 2 days, 1 winners, sum  +13.4 |   +11.4 | 10-21:-8 11-13:+25
+A_X1         |   +43.8  2/0  took  2 on 2 days, 2 winners, sum  +31.1 |   +93.5 | 10-21:+19 11-13:+25
+A_X2         |   +12.1  1/1  took  2 on 2 days, 1 winners, sum   +6.9 |   +21.5 | 10-21:-9 11-13:+21
+A_X3         |   +16.2  1/1  took  2 on 2 days, 1 winners, sum   +7.9 |   -14.3 | 10-21:-2 11-13:+18
+A_X4         |   +20.9  1/0  took  1 on 1 days, 1 winners, sum  +14.4 |   +67.4 | 11-13:+21
+A8_X0        |    -0.6  1/1  took  3 on 2 days, 1 winners, sum   -4.7 |  -121.2 | 11-12:+3 11-13:-4
+A8_X1        |    -6.1  1/1  took  3 on 2 days, 1 winners, sum  -13.3 |   -79.0 | 11-12:+3 11-13:-9
+A8_X2        |   -13.9  0/2  took  2 on 2 days, 0 winners, sum  -15.5 |   -55.5 | 11-12:-8 11-13:-6
+A8_X3        |    -2.7  1/1  took  2 on 2 days, 1 winners, sum   -4.1 |   -52.1 | 11-12:+6 11-13:-8
+A8_X4        |   -13.4  0/2  took  3 on 2 days, 1 winners, sum  -21.4 |  -198.1 | 11-12:-2 11-13:-11
+B_X0         |    +7.2  3/1  took  5 on 4 days, 0 winners, sum  -19.0 |   -83.8 | 10-21:+3 10-29:-5 11-04:+9 11-13:+1
+B_X1         |   +28.1  3/1  took  5 on 4 days, 1 winners, sum   -2.2 |   -62.9 | 10-21:+3 10-29:-15 11-04:+13 11-13:+27
+B_X2         |    +2.6  2/2  took  6 on 4 days, 2 winners, sum  -11.0 |   -29.2 | 10-21:+6 10-29:-8 11-04:+8 11-13:-4
+B_X3         |    -4.5  2/2  took  6 on 4 days, 2 winners, sum  -17.0 |    -0.2 | 10-21:+6 10-29:-12 11-04:+7 11-13:-5
+B_X4         |   -26.9  2/2  took  4 on 4 days, 2 winners, sum  -17.8 |    -8.8 | 10-21:+8 10-29:-40 11-13:+5
+C_X0         |    +0.0  0/0  took  0 on 0 days, 0 winners, sum   +0.0 |    -6.9 | 
+C_X1         |    +0.0  0/0  took  0 on 0 days, 0 winners, sum   +0.0 |    -9.0 | 
+C_X2         |    +0.0  0/0  took  0 on 0 days, 0 winners, sum   +0.0 |    -6.9 | 
+C_X3         |    +0.0  0/0  took  0 on 0 days, 0 winners, sum   +0.0 |   +10.4 | 
+C_X4         |    +0.0  0/0  took  0 on 0 days, 0 winners, sum   +0.0 |   -12.0 | 
+D_X0         |   +33.1  3/2  took  7 on 5 days, 2 winners, sum  +11.6 |   -21.3 | 10-21:-20 10-29:+31 11-04:+21 11-11:-1 11-13:+2
+D_X1         |   +26.9  3/2  took  6 on 5 days, 3 winners, sum   +5.6 |  -126.1 | 10-21:-14 10-29:+31 11-04:+21 11-11:-13 11-13:+2
+D_X2         |   -22.9  4/1  took  9 on 5 days, 4 winners, sum   +1.1 |  -103.3 | 10-21:-81 10-29:+24 11-04:+21 11-11:+5 11-13:+7
+D_X3         |   -32.2  4/1  took  9 on 5 days, 4 winners, sum  -16.3 |   -57.2 | 10-21:-85 10-29:+24 11-04:+14 11-11:+10 11-13:+5
+D_X4         |   -26.2  3/1  took  7 on 4 days, 3 winners, sum  -14.6 |   -69.5 | 10-21:-97 10-29:+48 11-04:+19 11-13:+4
+
+==============================================================================================================
+s05_history.py report: older sessions (2 Dec 2024 - 16 Oct 2026), the five detectors
+==============================================================================================================
+365 normal sessions scored, 2024-12-02 to 2026-10-16; median day sigma 170 points
+blind buy (every 5 min, both sides): n 40150  pts30 +0.00  model ft +0.10 %
+
+idea             subset               n days |  pts15  pts30  pts45 t30(day) |   ft % t(day)  ft>0 | first half / second half: n, pts30, ft
+A0_day_extreme   all                444  271 |   +3.0   +6.3   +5.2    +3.86 |  +1.98  +3.35   52% | 193, +5.5, +1.61  /  251, +6.8, +2.27
+A0_day_extreme   er_day < 0.10      230  149 |   +3.9   +8.0   +9.2    +2.78 |  +3.02  +2.91   56% | 103, +4.8, +2.66  /  127, +10.6, +3.32
+A0_day_extreme   er_day >= 0.10     214  147 |   +2.0   +4.4   +0.9    +2.98 |  +0.86  +1.89   49% | 90, +6.3, +0.42  /  124, +3.0, +1.19
+A0_day_extreme   calls              229  151 |   +3.0   +6.7   +4.0    +4.01 |  +1.20  +2.49   49% | 93, +8.8, +1.50  /  136, +5.3, +0.99
+A0_day_extreme   puts               215  156 |   +3.0   +5.8   +6.5    +2.61 |  +2.82  +2.73   56% | 100, +2.4, +1.72  /  115, +8.7, +3.77
+A0_day_extreme   10:00-12:00        229  189 |   +5.1   +7.5   +6.9    +2.77 |  +2.45  +2.61   52% | 102, +6.5, +1.78  /  127, +8.3, +2.99
+A0_day_extreme   12:00-14:30        215  167 |   +0.8   +5.0   +3.3    +2.20 |  +1.48  +1.64   53% | 91, +4.4, +1.43  /  124, +5.3, +1.52
+A8_win30         all               1245  355 |   +1.7   +1.9   +2.3    +1.09 |  +0.77  +1.21   46% | 589, +1.1, +1.07  /  656, +2.6, +0.50
+B_stall          all (no gate)      639  320 |   -2.4   -2.8   -1.8    -3.37 |  -1.17  -3.37   39% | 315, -5.7, -2.08  /  324, -0.0, -0.28
+B_stall          er_day < 0.25      580  306 |   -1.6   -2.0   -1.2    -2.59 |  -0.84  -2.81   40% | 283, -5.0, -1.53  /  297, +0.8, -0.18
+B_stall          er_day < 0.10      369  222 |   -1.9   -1.0   +0.8    -1.75 |  -0.37  -1.86   41% | 172, -3.1, -1.22  /  197, +0.9, +0.38
+C_prevday        all                289  146 |   -1.7   -1.5   -1.1    -0.07 |  +1.02  +1.22   46% | 155, +1.3, +2.21  /  134, -4.7, -0.36
+D_exhaust        all (V 0.20)      1416  329 |   +0.5   +0.8   -1.2    +1.30 |  +0.62  +1.81   45% | 706, +0.1, +0.38  /  710, +1.5, +0.86
+D_exhaust        V >= 0.30          542  219 |   +0.1   +0.1   -4.5    +0.10 |  +0.22  -0.41   44% | 276, -1.8, -0.59  /  266, +2.0, +1.07
+D_exhaust        er_day < 0.10      867  255 |   +1.3   +1.6   -0.4    +1.80 |  +1.11  +3.13   48% | 413, +1.1, +0.68  /  454, +2.1, +1.51
+D_exhaust        er 0.00-0.05       496  182 |   -0.6   -0.8   -3.5    +0.65 |  +0.21  +0.76   44% | 217, -0.2, +0.01  /  279, -1.3, +0.37
+D_exhaust        er 0.05-0.10       371  194 |   +3.8   +4.9   +3.8    +2.08 |  +2.32  +3.55   53% | 196, +2.4, +1.43  /  175, +7.7, +3.32
+D_exhaust        er 0.10-0.20       351  175 |   -0.9   +0.1   -1.3    +0.11 |  +0.58  +0.96   44% | 182, -0.9, +1.29  /  169, +1.1, -0.18
+D_exhaust        er >= 0.20         198  105 |   -0.8   -1.3   -4.9    +0.71 |  -1.49  +0.19   37% | 111, -1.6, -2.25  /  87, -1.0, -0.53
+D_exhaust        er<0.10 calls      459  207 |   +1.7   +2.9   +0.1    +1.64 |  +1.27  +2.75   48% | 215, -0.5, +0.22  /  244, +5.9, +2.20
+D_exhaust        er<0.10 puts       408  196 |   +0.8   +0.2   -0.9    +0.91 |  +0.94  +2.02   48% | 198, +2.7, +1.19  /  210, -2.3, +0.70
+D_exhaust        er<0.10 <12:00     346  176 |   +2.7   +3.8   +1.7    +1.28 |  +1.54  +1.79   50% | 164, +5.3, +1.38  /  182, +2.4, +1.68
+D_exhaust        er<0.10 >=12:00    521  214 |   +0.3   +0.2   -1.8    +0.81 |  +0.83  +2.33   47% | 249, -1.7, +0.22  /  272, +2.0, +1.39
+
+==============================================================================================================
+s05_history.py report 2: older sessions, loosenings of the failed break
+==============================================================================================================
+365 normal sessions scored, 2024-12-02 to 2026-10-16; median day sigma 170 points
+blind buy (every 5 min, both sides): n 40150  pts30 +0.00  model ft +0.10 %
+
+idea             subset               n days |  pts15  pts30  pts45 t30(day) |   ft % t(day)  ft>0 | first half / second half: n, pts30, ft
+A_m10            all                619  308 |   +2.7   +5.1   +5.0    +4.23 |  +1.67  +4.28   51% | 283, +4.2, +1.39  /  336, +5.9, +1.92
+A_m10            er_day < 0.10      282  159 |   +3.0   +6.4   +7.2    +1.98 |  +2.59  +3.29   54% | 131, +3.0, +2.02  /  151, +9.3, +3.09
+A_m10            er_day >= 0.10     337  189 |   +2.4   +4.0   +3.2    +3.64 |  +0.90  +3.27   49% | 152, +5.2, +0.84  /  185, +3.1, +0.96
+A_m45            all                268  207 |   +2.6   +7.2   +7.5    +3.02 |  +1.89  +2.26   53% | 117, +4.5, +0.79  /  151, +9.3, +2.75
+A_m45            er_day < 0.10      172  131 |   +3.6   +7.9   +9.7    +2.32 |  +2.97  +2.67   55% | 69, +4.7, +1.98  /  103, +10.0, +3.64
+A_m45            er_day >= 0.10      96   82 |   +0.9   +6.0   +3.5    +2.15 |  -0.04  +0.10   50% | 48, +4.4, -0.92  /  48, +7.6, +0.83
+A_n30            all                471  283 |   +3.1   +6.7   +6.1    +4.40 |  +2.08  +3.82   53% | 202, +5.6, +1.87  /  269, +7.5, +2.24
+A_n30            er_day < 0.10      242  156 |   +4.1   +8.8  +10.5    +3.09 |  +3.24  +3.29   56% | 106, +5.1, +3.13  /  136, +11.6, +3.32
+A_n30            er_day >= 0.10     229  155 |   +2.0   +4.4   +1.4    +3.39 |  +0.86  +2.14   49% | 96, +6.2, +0.47  /  133, +3.2, +1.14
+A_x60            all                465  277 |   +2.2   +4.6   +3.3    +2.62 |  +1.75  +3.04   51% | 203, +4.4, +1.50  /  262, +4.8, +1.95
+A_x60            er_day < 0.10      246  155 |   +2.3   +5.0   +5.6    +1.12 |  +2.59  +2.34   54% | 109, +2.9, +2.39  /  137, +6.7, +2.74
+A_x60            er_day >= 0.10     219  148 |   +2.0   +4.2   +0.7    +2.96 |  +0.81  +1.92   48% | 94, +6.1, +0.46  /  125, +2.7, +1.07
+A_loose          all                683  318 |   +2.6   +4.3   +4.0    +4.25 |  +1.45  +4.33   50% | 309, +3.6, +1.42  /  374, +4.8, +1.47
+A_loose          er_day < 0.10      325  176 |   +2.0   +3.3   +3.9    +1.31 |  +2.09  +3.17   52% | 146, +0.7, +1.65  /  179, +5.5, +2.44
+A_loose          er_day >= 0.10     358  195 |   +3.0   +5.1   +4.1    +4.34 |  +0.87  +3.66   48% | 163, +6.3, +1.22  /  195, +4.1, +0.57
+A_or_only        all                139  126 |   +4.8  +10.0   +9.0    +2.98 |  +3.47  +2.71   55% | 62, +8.5, +2.74  /  77, +11.3, +4.06
+A_or_only        er_day < 0.10      103   96 |   +5.1  +10.1  +11.2    +2.47 |  +4.08  +2.85   55% | 46, +8.3, +4.24  /  57, +11.5, +3.95
+A_or_only        er_day >= 0.10      36   36 |   +4.2   +9.9   +2.8    +1.86 |  +1.72  +0.70   53% | 16, +9.0, -1.60  /  20, +10.7, +4.37
+
+==============================================================================================================
+s09_hist_exits.py: older sessions, eight plain exit sets on the failed break
+==============================================================================================================
+failed break of the day's extreme, 444 events on 271 older normal sessions, model option
+exit set                mean %  t(day)    >0  sum of all-in day %  first half  second half
+X1  -13/+20/40m          +1.98   +3.35   52%                 +850       +1.61        +2.27
+X3  -10/+10/15m          +0.93   +2.07   54%                 +409       +0.93        +0.93
+X2' -15/trail10/60m      +1.68   +2.97   65%                 +728       +1.24        +2.02
+X4  -25/trail15/45m      +1.90   +2.53   60%                 +838       +1.23        +2.42
+    -13/none/40m         +1.89   +2.73   49%                 +815       +1.76        +1.99
+    -13/+30/60m          +2.54   +3.54   45%                +1091       +2.35        +2.68
+    -13/+12/30m          +1.56   +3.24   56%                 +684       +1.30        +1.76
+    -8/+20/40m           +1.51   +2.93   42%                 +667       +1.86        +1.24
+
+==============================================================================================================
+s07_final.py: the hand-over class rev_fbreak.Strategy: trades, pooled behind and ahead, levels check, by quarter
+==============================================================================================================
+fbreak                       n   6 days  4 win   4 ( 67%) mean  +6.6 sumtr   +39.7 daysum   +41.0 exbest    +4.4 up/dn 2/2 worst   -3.7 | 10-21:-4 11-06:+9 11-11:-1 11-13:+37
+    2026-10-21 13:42-14:19 CE 22700 in 186.8 out 162.1  -13.2% peak  +4.1% SL    | FBRK low 22715 broken by 4, back inside in 37 s
+    2026-10-21 14:28-15:08 CE 22650 in 189.3 out 210.1  +11.0% peak +14.8% TIME  | FBRK low 22689 broken by 13, back inside in 546 s
+    2026-11-06 12:28-13:08 PE 24750 in 193.2 out 211.4   +9.4% peak +15.5% TIME  | FBRK high 24689 broken by 14, back inside in 103 s
+    2026-11-11 12:37-13:17 CE 25250 in 265.0 out 261.5   -1.3% peak  +9.6% TIME  | FBRK low 25306 broken by 7, back inside in 98 s
+    2026-11-13 10:35-11:15 PE 25300 in 199.2 out 226.7  +13.8% peak +15.8% TIME  | FBRK high 25233 broken by 10, back inside in 92 s
+    2026-11-13 14:23-14:32 CE 25050 in 148.6 out 178.4  +20.1% peak +20.1% TP    | FBRK low 25072 broken by 8, back inside in 173 s
+fbreak_loose                 n   7 days  4 win   5 ( 71%) mean  +8.6 sumtr   +60.2 daysum   +63.5 exbest   +26.8 up/dn 2/2 worst   -3.7 | 10-21:-4 11-06:+32 11-11:-1 11-13:+37
+    2026-10-21 13:42-14:19 CE 22700 in 186.8 out 162.1  -13.2% peak  +4.1% SL    | FBRK low 22715 broken by 4, back inside in 37 s
+    2026-10-21 14:28-15:08 CE 22650 in 189.3 out 210.1  +11.0% peak +14.8% TIME  | FBRK low 22689 broken by 13, back inside in 546 s
+    2026-11-06 10:36-10:54 PE 24700 in 202.6 out 244.2  +20.5% peak +20.5% TP    | FBRK high 24644 broken by 45, back inside in 476 s
+    2026-11-06 12:28-13:08 PE 24750 in 193.2 out 211.4   +9.4% peak +15.5% TIME  | FBRK high 24689 broken by 14, back inside in 103 s
+    2026-11-11 12:37-13:17 CE 25250 in 265.0 out 261.5   -1.3% peak  +9.6% TIME  | FBRK low 25306 broken by 7, back inside in 98 s
+    2026-11-13 10:35-11:15 PE 25300 in 199.2 out 226.7  +13.8% peak +15.8% TIME  | FBRK high 25233 broken by 10, back inside in 92 s
+    2026-11-13 14:23-14:32 CE 25050 in 148.6 out 178.4  +20.1% peak +20.1% TP    | FBRK low 25072 broken by 8, back inside in 173 s
+
+the live account today:
+sum +935.5 %  (without best day +403.5)  days up 8/13  worst -36.3  trades 103  winners 54  losers 49  win rate 52%  expiry +560.7 normal +374.8
+  10-19 +22  10-21 +48  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+
+fbreak pooled BEHIND the five c20 books:
+new - old: sum +93.5, mean +7.19 a day, better on 3, worse on 0, same on 10; sign-flip p 0.247
+  10-19 +0  10-21 +19  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +20  11-09 +0  11-11 +0  11-12 +0  11-13 +56  11-16 +0
+sum +1029.1 %  (without best day +497.0)  days up 9/13  worst -36.3  trades 104  winners 58  losers 46  win rate 56%  expiry +560.7 normal +468.3
+  10-19 +22  10-21 +67  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +120  11-09 +43  11-11 +9  11-12 -4  11-13 +32  11-16 -14
+  owners: {'c20_9y': 82, 'c20_9s': 9, 'c20_9t': 8, 'fbreak': 4, 'c20_9v': 1}
+  took 4 of its 6 trades on 3 days, 4 winners, their sum +54.3 %; account without its best day +497.0 (baseline +403.5)
+     2026-10-21 14:28 CE +11.0%
+     2026-11-06 12:28 PE +9.4%
+     2026-11-13 10:35 PE +13.8%
+     2026-11-13 14:23 CE +20.1%
+
+fbreak pooled AHEAD of the five c20 books:
+new - old: sum +93.5, mean +7.19 a day, better on 3, worse on 0, same on 10; sign-flip p 0.247
+  10-19 +0  10-21 +19  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +20  11-09 +0  11-11 +0  11-12 +0  11-13 +56  11-16 +0
+sum +1029.1 %  (without best day +497.0)  days up 9/13  worst -36.3  trades 104  winners 58  losers 46  win rate 56%  expiry +560.7 normal +468.3
+  10-19 +22  10-21 +67  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +120  11-09 +43  11-11 +9  11-12 -4  11-13 +32  11-16 -14
+  owners: {'c20_9y': 82, 'c20_9s': 9, 'c20_9t': 8, 'fbreak': 4, 'c20_9v': 1}
+  took 4 of its 6 trades on 3 days, 4 winners, their sum +54.3 %; account without its best day +497.0 (baseline +403.5)
+     2026-10-21 14:28 CE +11.0%
+     2026-11-06 12:28 PE +9.4%
+     2026-11-13 10:35 PE +13.8%
+     2026-11-13 14:23 CE +20.1%
+
+fbreak_loose pooled BEHIND the five c20 books:
+new - old: sum +129.2, mean +9.94 a day, better on 3, worse on 0, same on 10; sign-flip p 0.247
+  10-19 +0  10-21 +19  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +55  11-09 +0  11-11 +0  11-12 +0  11-13 +56  11-16 +0
+sum +1064.7 %  (without best day +532.7)  days up 9/13  worst -36.3  trades 104  winners 58  losers 46  win rate 56%  expiry +560.7 normal +504.0
+  10-19 +22  10-21 +67  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +155  11-09 +43  11-11 +9  11-12 -4  11-13 +32  11-16 -14
+  owners: {'c20_9y': 81, 'c20_9s': 9, 'c20_9t': 8, 'fbreak_loose': 5, 'c20_9v': 1}
+  took 5 of its 7 trades on 3 days, 5 winners, their sum +74.8 %; account without its best day +532.7 (baseline +403.5)
+     2026-10-21 14:28 CE +11.0%
+     2026-11-06 10:36 PE +20.5%
+     2026-11-06 12:28 PE +9.4%
+     2026-11-13 10:35 PE +13.8%
+     2026-11-13 14:23 CE +20.1%
+
+fbreak_loose pooled AHEAD of the five c20 books:
+new - old: sum +129.2, mean +9.94 a day, better on 3, worse on 0, same on 10; sign-flip p 0.247
+  10-19 +0  10-21 +19  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +55  11-09 +0  11-11 +0  11-12 +0  11-13 +56  11-16 +0
+sum +1064.7 %  (without best day +532.7)  days up 9/13  worst -36.3  trades 104  winners 58  losers 46  win rate 56%  expiry +560.7 normal +504.0
+  10-19 +22  10-21 +67  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +155  11-09 +43  11-11 +9  11-12 -4  11-13 +32  11-16 -14
+  owners: {'c20_9y': 81, 'c20_9s': 9, 'c20_9t': 8, 'fbreak_loose': 5, 'c20_9v': 1}
+  took 5 of its 7 trades on 3 days, 5 winners, their sum +74.8 %; account without its best day +532.7 (baseline +403.5)
+     2026-10-21 14:28 CE +11.0%
+     2026-11-06 10:36 PE +20.5%
+     2026-11-06 12:28 PE +9.4%
+     2026-11-13 10:35 PE +13.8%
+     2026-11-13 14:23 CE +20.1%
+
+previous-day levels file vs the recorded spot (same day; discovery days only):
+  2026-10-19: file hi/lo/close 23175/22845/22874   spot panel 23175/22834/22889
+  2026-10-21: file hi/lo/close 23119/22650/22738   spot panel 23247/22650/22811
+  2026-10-26: file hi/lo/close 22795/22388/22717   spot panel 22890/22389/22753
+  2026-10-27: file hi/lo/close 22858/22638/22763   spot panel 23314/22638/22750
+  2026-10-29: file hi/lo/close 22961/22658/22939   spot panel 22961/22659/22937
+  2026-11-03: file hi/lo/close 23822/23491/23731   spot panel 24113/23487/23811
+  2026-11-04: file hi/lo/close 23982/23707/23910   spot panel 24273/23706/23961
+  2026-11-06: file hi/lo/close 25045/24390/24933   spot panel 25351/24392/25030
+  2026-11-09: not in day_levels.json
+  2026-11-11: file hi/lo/close 25422/25099/25125   spot panel 25656/25098/25255
+  2026-11-12: file hi/lo/close 25379/25151/25277   spot panel 25620/25152/25299
+  2026-11-13: file hi/lo/close 25245/25055/25133   spot panel 25245/25014/25144
+
+older sessions, A0_day_extreme, by quarter: n, sessions with an event, points after 30 min, model first-touch %, % of trades > 0
+  2024Q4: n  19 days  13  pts30   -8.0  ft  -0.28   47%
+  2025Q1: n  54 days  35  pts30  +15.3  ft  +4.08   56%
+  2025Q2: n  48 days  37  pts30   +3.9  ft  +0.92   52%
+  2025Q3: n  57 days  31  pts30   +1.1  ft  -0.49   46%
+  2025Q4: n  52 days  36  pts30   +5.9  ft  +2.83   58%
+  2026Q1: n  70 days  37  pts30  +13.0  ft  +3.43   57%
+  2026Q2: n  67 days  35  pts30   +6.5  ft  +1.44   49%
+  2026Q3: n  62 days  39  pts30   +1.5  ft  +1.50   50%
+  2026Q4: n  15 days   8  pts30   +6.6  ft  +4.80   53%
+  blind buy: ft +0.10 %, 45% of trades > 0, pts30 > 0 on 50%
+
+older sessions, A_m10, by quarter: n, sessions with an event, points after 30 min, model first-touch %, % of trades > 0
+  2024Q4: n  29 days  15  pts30   -1.1  ft  +1.60   48%
+  2025Q1: n  80 days  37  pts30  +13.1  ft  +2.92   51%
+  2025Q2: n  67 days  42  pts30   +3.5  ft  +1.85   54%
+  2025Q3: n  83 days  39  pts30   -1.0  ft  -0.36   47%
+  2025Q4: n  73 days  42  pts30   +0.6  ft  +0.92   51%
+  2026Q1: n  97 days  41  pts30  +11.9  ft  +2.63   54%
+  2026Q2: n  88 days  40  pts30   +7.6  ft  +1.46   51%
+  2026Q3: n  81 days  44  pts30   +1.0  ft  +1.43   51%
+  2026Q4: n  21 days   8  pts30   +1.8  ft  +4.53   57%
+  blind buy: ft +0.10 %, 45% of trades > 0, pts30 > 0 on 50%
+
+older sessions, A_loose, by quarter: n, sessions with an event, points after 30 min, model first-touch %, % of trades > 0
+  2024Q4: n  33 days  15  pts30   -2.6  ft  +0.55   45%
+  2025Q1: n  93 days  40  pts30  +11.8  ft  +3.41   52%
+  2025Q2: n  73 days  41  pts30   +1.6  ft  +1.12   51%
+  2025Q3: n  83 days  42  pts30   +0.0  ft  +0.34   49%
+  2025Q4: n  80 days  44  pts30   +1.9  ft  +0.67   50%
+  2026Q1: n 107 days  42  pts30   +8.9  ft  +1.92   50%
+  2026Q2: n 103 days  44  pts30   +5.8  ft  +1.03   50%
+  2026Q3: n  86 days  42  pts30   +1.3  ft  +0.92   48%
+  2026Q4: n  25 days   8  pts30   -1.2  ft  +3.97   52%
+  blind buy: ft +0.10 %, 45% of trades > 0, pts30 > 0 on 50%
+
+==============================================================================================================
+s08_spot_check.py: the recorded spot panel against the forward
+==============================================================================================================
+2026-10-19: basis -8.4; rows with |spot - (forward - basis)| > 40: 311 (0 between 10:00 and 15:15)  09:15-09:15 (1 s, up to -43); 15:20-15:25 (310 s, up to +220)
+      spot hi/lo/last on the agreeing rows: 23175/22845/22889
+2026-10-21: basis +15.0; rows with |spot - (forward - basis)| > 40: 596 (0 between 10:00 and 15:15)  15:20-15:29 (596 s, up to +525)
+      spot hi/lo/last on the agreeing rows: 23119/22650/22738
+2026-10-26: basis +55.9; rows with |spot - (forward - basis)| > 40: 496 (0 between 10:00 and 15:15)  15:20-15:28 (496 s, up to +176)
+      spot hi/lo/last on the agreeing rows: 22753/22389/22753
+2026-10-27: basis +1.7; rows with |spot - (forward - basis)| > 40: 115 (0 between 10:00 and 15:15)  15:20-15:22 (115 s, up to +493)
+      spot hi/lo/last on the agreeing rows: 22828/22638/22750
+2026-10-29: basis +14.3; rows with |spot - (forward - basis)| > 40: 438 (0 between 10:00 and 15:15)  09:15-09:15 (4 s, up to +52); 15:20-15:27 (434 s, up to -193)
+      spot hi/lo/last on the agreeing rows: 22961/22659/22937
+2026-11-03: basis -8.6; rows with |spot - (forward - basis)| > 40: 448 (0 between 10:00 and 15:15)  09:15-09:15 (8 s, up to +103); 15:20-15:27 (438 s, up to +360); 15:29-15:29 (2 s, up to -87)
+      spot hi/lo/last on the agreeing rows: 23839/23487/23811
+2026-11-04: basis -15.7; rows with |spot - (forward - basis)| > 40: 497 (1 between 10:00 and 15:15)  09:15-09:15 (6 s, up to +74); 15:14-15:14 (1 s, up to -41); 15:16-15:17 (14 s, up to -42); 15:18-15:27 (476 s, up to +321)
+      spot hi/lo/last on the agreeing rows: 23979/23706/23961
+2026-11-06: basis -3.7; rows with |spot - (forward - basis)| > 40: 2008 (673 between 10:00 and 15:15)  09:15-09:27 (501 s, up to +87); 09:28-09:30 (32 s, up to +44); 09:32-09:32 (3 s, up to +40); 09:34-09:36 (12 s, up to +43); 09:37-09:39 (26 s, up to +44); 15:00-15:27 (1431 s, up to +337)
+      spot hi/lo/last on the agreeing rows: 25046/24464/25030
+2026-11-09: basis +4.0; rows with |spot - (forward - basis)| > 40: 208 (74 between 10:00 and 15:15)  09:15-09:15 (1 s, up to -53); 14:17-14:18 (6 s, up to -43); 15:10-15:14 (68 s, up to -46); 15:16-15:17 (73 s, up to -46); 15:20-15:21 (60 s, up to -146)
+      spot hi/lo/last on the agreeing rows: 25100/24840/25045
+2026-11-11: basis +25.4; rows with |spot - (forward - basis)| > 40: 595 (0 between 10:00 and 15:15)  15:20-15:29 (595 s, up to +497)
+      spot hi/lo/last on the agreeing rows: 25424/25098/25130
+2026-11-12: basis +5.6; rows with |spot - (forward - basis)| > 40: 404 (0 between 10:00 and 15:15)  09:15-09:15 (1 s, up to +52); 15:20-15:27 (403 s, up to +330)
+      spot hi/lo/last on the agreeing rows: 25380/25152/25299
+2026-11-13: basis +12.4; rows with |spot - (forward - basis)| > 40: 100 (0 between 10:00 and 15:15)  15:20-15:20 (6 s, up to -126); 15:21-15:22 (94 s, up to +63)
+      spot hi/lo/last on the agreeing rows: 25245/25055/25144
+
+==============================================================================================================
+s10_check_official.py: the hand-over class through lab.play with a fresh live_day: identical trades
+==============================================================================================================
+2026-11-13 official lab.play: [(4856, 7257, 'PE', 25300.0, 199.25, 226.7, 'TIME'), (18521, 19038, 'CE', 25050.0, 148.6, 178.45, 'TP')]
+2026-11-13 cached path     : [(4856, 7257, 'PE', 25300.0, 199.25, 226.7, 'TIME'), (18521, 19038, 'CE', 25050.0, 148.6, 178.45, 'TP')]
+IDENTICAL
+

@@ -1,0 +1,30 @@
+         978218 function calls (978085 primitive calls) in 2.784 seconds
+
+   Ordered by: cumulative time
+   List reduced from 369 to 22 due to restriction <22>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.069    0.069    2.783    2.783 D:\ApexOptions\apex\forecast_lab\tape.py:28(feed)
+     1800    0.031    0.000    2.286    0.001 D:\ApexOptions\apex\forecast_lab\core.py:560(step)
+     1800    0.256    0.000    0.746    0.000 D:\ApexOptions\apex\forecast_lab\core.py:907(_chain)
+      240    0.024    0.000    0.629    0.003 D:\ApexOptions\apex\forecast_lab\core.py:812(_origin)
+      360    0.109    0.000    0.487    0.001 D:\ApexOptions\apex\forecast_lab\core.py:855(_mature_origins)
+       16    0.000    0.000    0.411    0.026 C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\lib\_npyio_impl.py:239(__getitem__)
+       16    0.029    0.002    0.406    0.025 C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\lib\_format_impl.py:780(read_array)
+     1800    0.180    0.000    0.380    0.000 D:\ApexOptions\apex\forecast_lab\core.py:637(_fut)
+      364    0.002    0.000    0.372    0.001 C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\zipfile\__init__.py:987(read)
+      348    0.001    0.000    0.372    0.001 C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\lib\_format_impl.py:998(_read_bytes)
+      310    0.010    0.000    0.370    0.001 C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\zipfile\__init__.py:1069(_read1)
+      240    0.049    0.000    0.284    0.001 D:\ApexOptions\apex\forecast_lab\brain.py:80(features)
+      310    0.284    0.001    0.284    0.001 {method 'decompress' of 'zlib.Decompress' objects}
+    28932    0.052    0.000    0.261    0.000 C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\fromnumeric.py:2207(clip)
+    30373    0.040    0.000    0.218    0.000 C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\fromnumeric.py:48(_wrapfunc)
+      360    0.147    0.000    0.177    0.000 D:\ApexOptions\apex\forecast_lab\core.py:118(iv_newton)
+      480    0.067    0.000    0.167    0.000 D:\ApexOptions\apex\forecast_lab\core.py:796(_expert_means)
+     4032    0.085    0.000    0.142    0.000 D:\ApexOptions\apex\forecast_lab\core.py:159(update)
+    55470    0.137    0.000    0.137    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     3600    0.079    0.000    0.109    0.000 C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\lib\_index_tricks_impl.py:343(__getitem__)
+      600    0.019    0.000    0.107    0.000 C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\lib\_polynomial_impl.py:458(polyfit)
+      240    0.045    0.000    0.107    0.000 D:\ApexOptions\apex\forecast_lab\core.py:766(_signals)
+
+

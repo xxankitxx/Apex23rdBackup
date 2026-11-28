@@ -1,0 +1,8 @@
+sizes of the candidate's in-sample normal-day differences (points): [5.4, 5.8, 8.8, 11.7, 16.5, 23.7, 24.7, 30.3, 48.9]
+accounts differ on 6 of the six days: a no-effect change passes docs/65's bar 0.470; one-sided sign-flip p <= 0.05 0.043; that and sum >= +30 0.043; smallest p the days can give 0.0156
+accounts differ on 5 of the six days: a no-effect change passes docs/65's bar 0.417; one-sided sign-flip p <= 0.05 0.032; that and sum >= +30 0.032; smallest p the days can give 0.0312
+accounts differ on 4 of the six days: a no-effect change passes docs/65's bar 0.472; one-sided sign-flip p <= 0.05 0.000; that and sum >= +30 0.000; smallest p the days can give 0.0625
+accounts differ on 3 of the six days: a no-effect change passes docs/65's bar 0.430; one-sided sign-flip p <= 0.05 0.000; that and sum >= +30 0.000; smallest p the days can give 0.1250
+docs/65 with its fallback (whole change, else the main family alone): a no-effect change gets one of the two through 0.662
+
+what one-sided sign-flip p <= 0.05 means in days: all six better (1/64 = 0.016); or five better and one worse whose loss is the smallest of the six sizes (2/64 = 0.031) or the second smallest (3/64 = 0.047). Five differing days: all five better (1/32 = 0.031). Four or fewer differing days: cannot pass (1/16 = 0.0625).

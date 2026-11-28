@@ -1,0 +1,135 @@
+seed 70 mode grid dt 0.5 members [('M1', 'R-V', 1), ('M2', 'R-N', 1), ('F1', 'R-S', 2), ('F2', 'R-V', 2)] guards []
+ differs in: ['trades', 'capital']
+  step 0 t+0.0 fired [] filled [] closed [] account: [('flat', {'why': 'flat: no eligible trigger'})] -> None
+  step 33 t+16.5 fired ['F1'] filled [] closed [] account: [('owner', {'book': 'F1', 'why': 'made up F1'})] -> owner
+  step 34 t+17.0 fired [] filled ['F1'] closed [] account: [('entry', {'book': 'F1', 'why': 'made up F1'})] -> entry
+  step 36 t+18.0 fired [] filled [] closed ['F1'] account: [('exit', {'book': 'F1', 'exit': 110.95}), ('flat', {'why': 'flat: no eligible trigger'})] -> exit
+  step 42 t+21.0 fired ['F2'] filled [] closed [] account: [('owner', {'book': 'F2', 'why': 'made up F2'})] -> owner
+  step 43 t+21.5 fired [] filled ['F2'] closed [] account: [('entry', {'book': 'F2', 'why': 'made up F2'})] -> entry
+  step 54 t+27.0 fired ['M2'] filled [] closed [] account: [('takeover_wait', {'book': 'F2', 'to': 'M2', 'why': 'keep current trade until replacement fill'}), ('occupied', {'book': 'M2', 'by': 'F2'})] -> None
+  step 55 t+27.5 fired ['M1'] filled ['M2'] closed [] account: [('takeover_wait', {'book': 'F2', 'to': 'M1', 'why': 'keep current trade until replacement fill'}), ('occupied', {'book': 'M1', 'by': 'F2'}), ('occupied', {'book': 'M2', 'by': 'F2'})] -> None
+  step 58 t+29.0 fired [] filled ['M1'] closed [] account: [('takeover', {'book': 'F2', 'to': 'M1', 'exit': 112.3}), ('exit', {'book': 'F2', 'exit': 112.3}), ('owner', {'book': 'M1', 'why': 'made up M1'}), ('entry', {'book': 'M1', 'why': 'made up M1'})] -> entry
+  step 62 t+31.0 fired [] filled [] closed ['F2'] account: [] -> None
+  step 69 t+34.5 fired [] filled [] closed ['M1'] account: [('exit', {'book': 'M1', 'exit': 135.7}), ('flat', {'why': 'flat: no eligible trigger'})] -> exit
+  step 70 t+35.0 fired [] filled [] closed ['M2'] account: [] -> None
+ engine account: [('F1', 111.45, 110.95, 845), ('F2', 107.5, 112.3, 910), ('M1', 130.25, 135.7, 780)] capital 108196.5
+ twin account  : [('F1', 111.45, 110.95, 845), ('F2', 107.5, 110.75, 910), ('M2', 132.15, 136.2, 715)] capital 105430.75 counts {'occupied': 3, 'takeover': 1}
+ twin log: [(27.0, 'takeover_wait', 'M2', None, ''), (27.5, 'takeover_wait', 'M1', None, ''), (27.5, 'takeover', 'F2', 'M2', ''), (29.0, 'occupied', 'M1', None, '')]
+  book M1 [(27.5, 29.0, 34.5, '24900|PE', 130.25, 135.7, None)]
+  book M2 [(27.0, 27.5, 35.0, '24900|PE', 132.15, 136.2, None)]
+  book F1 [(16.5, 17.0, 18.0, '25000|PE', 111.45, 110.95, None)]
+  book F2 [(21.0, 21.5, 31.0, '25100|CE', 107.5, 107.7, None)]
+seed 278 mode grid dt 1.0 members [('M1', 'R-S', 1), ('M2', 'R-V', 1), ('F2', 'R-P', 2), ('F1', 'R-P', 2)] guards [('R-G', 1)]
+ differs in: ['trades', 'capital', 'takeover count']
+  step 0 t+0.0 fired [] filled [] closed [] account: [('flat', {'why': 'flat: no eligible trigger'})] -> None
+  step 4 t+4.0 fired ['F2'] filled [] closed [] account: [('owner', {'book': 'F2', 'why': 'made up F2'})] -> owner
+  step 5 t+5.0 fired [] filled ['F2'] closed [] account: [('entry', {'book': 'F2', 'why': 'made up F2'})] -> entry
+  step 6 t+6.0 fired ['M1', 'M2'] filled [] closed [] account: [('takeover_wait', {'book': 'F2', 'to': 'M1', 'why': 'keep current trade until replacement fill'}), ('occupied', {'book': 'M1', 'by': 'F2'}), ('occupied', {'book': 'M2', 'by': 'F2'})] -> None
+  step 7 t+7.0 fired [] filled ['M1'] closed [] account: [('takeover_skipped', {'book': 'F2', 'to': 'M1', 'why': 'no fresh quote on the held option'}), ('occupied', {'book': 'M1', 'by': 'F2'})] -> None
+  step 8 t+8.0 fired [] filled ['M2'] closed [] account: [] -> None
+  step 12 t+12.0 fired [] filled [] closed ['M1'] account: [] -> None
+  step 13 t+13.0 fired [] filled [] closed ['M2'] account: [] -> None
+  step 21 t+21.0 fired [] filled [] closed ['F2'] account: [('exit', {'book': 'F2', 'exit': 131.3}), ('flat', {'why': 'flat: no eligible trigger'})] -> exit
+  step 81 t+81.0 fired [] filled [] closed [] account: [('flat', {'why': 'flat: no eligible trigger'})] -> None
+ engine account: [('F2', 133.25, 131.3, 715)] capital 98605.75
+ twin account  : [('F2', 133.25, 131.95, 715), ('M2', 90.65, 89.6, 1040)] capital 97978.5 counts {'occupied': 3, 'takeover': 1}
+ twin log: [(6.0, 'takeover_wait', 'M1', None, ''), (6.0, 'takeover_wait', 'M2', None, ''), (7.0, 'occupied', 'M1', None, ''), (8.0, 'takeover', 'F2', 'M2', '')]
+  book M1 [(6.0, 7.0, 12.0, '24900|PE', 138.1, 136.3, None)]
+  book M2 [(6.0, 8.0, 13.0, '25100|CE', 90.65, 89.6, None)]
+  book F1 []
+  book F2 [(4.0, 5.0, 21.0, '25000|PE', 133.25, 131.3, None)]
+seed 289 mode grid dt 1.0 members [('M1', None, 1), ('M2', 'R-N', 1), ('F1', 'R-V', 2), ('F2', 'R-S', 2)] guards []
+ differs in: ['trades', 'capital']
+  step 0 t+0.0 fired [] filled [] closed [] account: [('flat', {'why': 'flat: no eligible trigger'})] -> None
+  step 20 t+20.0 fired ['F1'] filled [] closed [] account: [('owner', {'book': 'F1', 'why': 'made up F1'})] -> owner
+  step 21 t+21.0 fired [] filled ['F1'] closed [] account: [('entry', {'book': 'F1', 'why': 'made up F1'})] -> entry
+  step 22 t+22.0 fired [] filled [] closed ['F1'] account: [('exit', {'book': 'F1', 'exit': 123.9}), ('flat', {'why': 'flat: no eligible trigger'})] -> exit
+  step 45 t+45.0 fired ['M2'] filled [] closed [] account: [('rule_block', {'book': 'M2', 'why': 'account rule: |delta| 0.519 is under 0.52 (at or in the money only)'}), ('flat', {'why': 'flat: trigger blocked by its rule'})] -> None
+  step 46 t+46.0 fired [] filled [] closed [] account: [('flat', {'why': 'flat: no eligible trigger'})] -> None
+  step 47 t+47.0 fired [] filled ['M2'] closed [] account: [] -> None
+  step 49 t+49.0 fired ['F1'] filled [] closed [] account: [('owner', {'book': 'F1', 'why': 'made up F1'})] -> owner
+  step 50 t+50.0 fired [] filled ['F1'] closed ['M2'] account: [('entry', {'book': 'F1', 'why': 'made up F1'})] -> entry
+  step 51 t+51.0 fired ['M2'] filled [] closed [] account: [('takeover_wait', {'book': 'F1', 'to': 'M2', 'why': 'keep current trade until replacement fill'}), ('occupied', {'book': 'M2', 'by': 'F1'})] -> None
+  step 53 t+53.0 fired ['M1'] filled ['M2'] closed [] account: [('takeover_wait', {'book': 'F1', 'to': 'M1', 'why': 'keep current trade until replacement fill'}), ('occupied', {'book': 'M1', 'by': 'F1'}), ('occupied', {'book': 'M2', 'by': 'F1'})] -> None
+  step 54 t+54.0 fired [] filled ['M1'] closed ['M2'] account: [('takeover', {'book': 'F1', 'to': 'M1', 'exit': 125.55}), ('exit', {'book': 'F1', 'exit': 125.55}), ('owner', {'book': 'M1', 'why': 'made up M1'}), ('entry', {'book': 'M1', 'why': 'made up M1'})] -> entry
+  step 55 t+55.0 fired [] filled [] closed ['M1'] account: [('exit', {'book': 'M1', 'exit': 114.0}), ('flat', {'why': 'flat: no eligible trigger'})] -> exit
+  step 59 t+59.0 fired [] filled [] closed ['F1'] account: [] -> None
+ engine account: [('F1', 123.55, 123.9, 780), ('F1', 123.3, 125.55, 780), ('M1', 113.95, 114.0, 845)] capital 102070.25
+ twin account  : [('F1', 123.55, 123.9, 780), ('F1', 123.3, 122.15, 780), ('M2', 98.15, 98.05, 975), ('M1', 113.95, 114.0, 845)] capital 99320.75 counts {'occupied': 2, 'rule_block': 1, 'takeover': 1}
+ twin log: [(45.0, 'rule_block', 'M2', None, 'account rule: |delta| 0.519 is under 0.52 (at or in the mone'), (51.0, 'takeover_wait', 'M2', None, ''), (53.0, 'takeover_wait', 'M1', None, ''), (53.0, 'takeover', 'F1', 'M2', '')]
+  book M1 [(53.0, 54.0, 55.0, '25100|CE', 113.95, 114.0, None)]
+  book M2 [(45.0, 47.0, 50.0, '25000|PE', 123.35, 123.3, None), (51.0, 53.0, 54.0, '24900|PE', 98.15, 98.05, None)]
+  book F1 [(20.0, 21.0, 22.0, '25000|CE', 123.55, 123.9, None), (49.0, 50.0, 59.0, '25000|PE', 123.3, 126.85, None)]
+  book F2 []
+seed 348 mode grid dt 1.0 members [('M1', 'R-N', 1), ('M2', None, 1), ('F1', 'R-V', 2), ('F2', 'R-P', 2)] guards []
+ differs in: ['trades']
+  step 0 t+0.0 fired [] filled [] closed [] account: [('flat', {'why': 'flat: no eligible trigger'})] -> None
+  step 35 t+35.0 fired ['F1'] filled [] closed [] account: [('owner', {'book': 'F1', 'why': 'made up F1'})] -> owner
+  step 36 t+36.0 fired [] filled ['F1'] closed [] account: [('entry', {'book': 'F1', 'why': 'made up F1'})] -> entry
+  step 45 t+45.0 fired [] filled [] closed ['F1'] account: [('exit', {'book': 'F1', 'exit': 129.25}), ('flat', {'why': 'flat: no eligible trigger'})] -> exit
+  step 46 t+46.0 fired ['M2'] filled [] closed [] account: [('rule_block', {'book': 'M2', 'why': 'account rule: |delta| 0.45 is under 0.52 (at or in the money only)'}), ('flat', {'why': 'flat: trigger blocked by its rule'})] -> None
+  step 47 t+47.0 fired [] filled ['M2'] closed [] account: [('flat', {'why': 'flat: no eligible trigger'})] -> None
+  step 48 t+48.0 fired ['F1'] filled [] closed [] account: [('owner', {'book': 'F1', 'why': 'made up F1'})] -> owner
+  step 49 t+49.0 fired [] filled ['F1'] closed [] account: [('entry', {'book': 'F1', 'why': 'made up F1'})] -> entry
+  step 53 t+53.0 fired [] filled [] closed ['M2'] account: [] -> None
+  step 55 t+55.0 fired ['M2'] filled [] closed [] account: [('takeover_wait', {'book': 'F1', 'to': 'M2', 'why': 'keep current trade until replacement fill'}), ('occupied', {'book': 'M2', 'by': 'F1'})] -> None
+  step 56 t+56.0 fired ['M1'] filled [] closed [] account: [('takeover_wait', {'book': 'F1', 'to': 'M1', 'why': 'keep current trade until replacement fill'}), ('occupied', {'book': 'M1', 'by': 'F1'})] -> None
+  step 57 t+57.0 fired [] filled ['M1', 'M2'] closed [] account: [('takeover', {'book': 'F1', 'to': 'M2', 'exit': 130.6}), ('exit', {'book': 'F1', 'exit': 130.6}), ('owner', {'book': 'M2', 'why': 'made up M2'}), ('entry', {'book': 'M2', 'why': 'made up M2'})] -> entry
+  step 62 t+62.0 fired [] filled [] closed ['F1'] account: [] -> None
+  step 63 t+63.0 fired [] filled [] closed ['M1', 'M2'] account: [('exit', {'book': 'M2', 'exit': 88.6}), ('flat', {'why': 'flat: no eligible trigger'})] -> exit
+ engine account: [('F1', 125.0, 129.25, 780), ('F1', 130.0, 130.6, 780), ('M2', 87.05, 88.6, 1170)] capital 105596.5
+ twin account  : [('F1', 125.0, 129.25, 780), ('F1', 130.0, 130.6, 780), ('M1', 87.05, 88.6, 1170)] capital 105596.5 counts {'occupied': 2, 'lost_priority': 1, 'rule_block': 1, 'takeover': 1}
+ twin log: [(46.0, 'rule_block', 'M2', None, 'account rule: |delta| 0.45 is under 0.52 (at or in the money'), (55.0, 'takeover_wait', 'M2', None, ''), (56.0, 'takeover_wait', 'M1', None, ''), (57.0, 'takeover', 'F1', 'M1', ''), (57.0, 'lost_priority', 'M2', None, '')]
+  book M1 [(56.0, 57.0, 63.0, '25000|CE', 87.05, 88.6, None)]
+  book M2 [(46.0, 47.0, 53.0, '25000|PE', 130.6, 133.25, None), (55.0, 57.0, 63.0, '25000|CE', 87.05, 88.6, None)]
+  book F1 [(35.0, 36.0, 45.0, '25000|PE', 125.0, 129.25, None), (48.0, 49.0, 62.0, '25000|PE', 130.0, 135.3, None)]
+  book F2 []
+seed 390 mode grid dt 0.5 members [('M1', 'R-V', 1), ('M2', 'R-D2', 1), ('F1', None, 2), ('F2', 'R-P', 2)] guards []
+ differs in: ['trades', 'capital']
+  step 0 t+0.0 fired [] filled [] closed [] account: [('flat', {'why': 'flat: no eligible trigger'})] -> None
+  step 39 t+19.5 fired ['M2'] filled [] closed [] account: [('owner', {'book': 'M2', 'why': 'made up M2'})] -> owner
+  step 41 t+20.5 fired [] filled ['M2'] closed [] account: [('entry', {'book': 'M2', 'why': 'made up M2'})] -> entry
+  step 45 t+22.5 fired ['M1'] filled [] closed [] account: [('occupied', {'book': 'M1', 'by': 'M2'})] -> None
+  step 47 t+23.5 fired [] filled ['M1'] closed [] account: [] -> None
+  step 52 t+26.0 fired [] filled [] closed ['M2'] account: [('exit', {'book': 'M2', 'exit': 150.4}), ('flat', {'why': 'flat: no eligible trigger'})] -> exit
+  step 55 t+27.5 fired ['F2'] filled [] closed [] account: [('owner', {'book': 'F2', 'why': 'made up F2'})] -> owner
+  step 56 t+28.0 fired [] filled ['F2'] closed [] account: [('entry', {'book': 'F2', 'why': 'made up F2'})] -> entry
+  step 58 t+29.0 fired [] filled [] closed ['M1'] account: [] -> None
+  step 59 t+29.5 fired ['M2'] filled [] closed [] account: [('takeover_wait', {'book': 'F2', 'to': 'M2', 'why': 'keep current trade until replacement fill'}), ('occupied', {'book': 'M2', 'by': 'F2'})] -> None
+  step 61 t+30.5 fired ['M1'] filled ['M2'] closed [] account: [('takeover_wait', {'book': 'F2', 'to': 'M1', 'why': 'keep current trade until replacement fill'}), ('occupied', {'book': 'M1', 'by': 'F2'}), ('occupied', {'book': 'M2', 'by': 'F2'})] -> None
+  step 62 t+31.0 fired [] filled ['M1'] closed [] account: [('takeover', {'book': 'F2', 'to': 'M1', 'exit': 146.05}), ('exit', {'book': 'F2', 'exit': 146.05}), ('owner', {'book': 'M1', 'why': 'made up M1'}), ('entry', {'book': 'M1', 'why': 'made up M1'})] -> entry
+  step 67 t+33.5 fired [] filled [] closed ['M1'] account: [('exit', {'book': 'M1', 'exit': 140.75}), ('flat', {'why': 'flat: no eligible trigger'})] -> exit
+  step 73 t+36.5 fired [] filled [] closed ['F2'] account: [] -> None
+  step 79 t+39.5 fired [] filled [] closed ['M2'] account: [] -> None
+ engine account: [('M2', 144.0, 150.4, 650), ('F2', 143.65, 146.05, 715), ('M1', 144.05, 140.75, 715)] capital 103516.5
+ twin account  : [('M2', 144.0, 150.4, 650), ('F2', 143.65, 146.4, 715), ('M2', 144.0, 138.65, 715)] capital 102301.0 counts {'occupied': 4, 'takeover': 1}
+ twin log: [(22.5, 'occupied', 'M1', None, ''), (29.5, 'takeover_wait', 'M2', None, ''), (30.5, 'takeover_wait', 'M1', None, ''), (30.5, 'takeover', 'F2', 'M2', ''), (31.0, 'occupied', 'M1', None, '')]
+  book M1 [(22.5, 23.5, 29.0, '24900|PE', 107.75, 102.45, None), (30.5, 31.0, 33.5, '25000|PE', 144.05, 140.75, None)]
+  book M2 [(19.5, 20.5, 26.0, '25100|CE', 144.0, 150.4, None), (29.5, 30.5, 39.5, '25000|PE', 144.0, 138.65, None)]
+  book F1 []
+  book F2 [(27.5, 28.0, 36.5, '25100|CE', 143.65, 150.45, None)]
+seed 479 mode grid dt 1.0 members [('M1', 'R-P', 1), ('M2', None, 1), ('F1', 'R-S', 2)] guards []
+ differs in: ['trades', 'capital', 'takeover count']
+  step 0 t+0.0 fired [] filled [] closed [] account: [('flat', {'why': 'flat: no eligible trigger'})] -> None
+  step 40 t+40.0 fired ['M2'] filled [] closed [] account: [('rule_block', {'book': 'M2', 'why': 'account rule: |delta| 0.45 is under 0.52 (at or in the money only)'}), ('flat', {'why': 'flat: trigger blocked by its rule'})] -> None
+  step 41 t+41.0 fired [] filled ['M2'] closed [] account: [('flat', {'why': 'flat: no eligible trigger'})] -> None
+  step 64 t+64.0 fired ['F1'] filled [] closed [] account: [('owner', {'book': 'F1', 'why': 'made up F1'})] -> owner
+  step 65 t+65.0 fired [] filled ['F1'] closed [] account: [('entry', {'book': 'F1', 'why': 'made up F1'})] -> entry
+  step 66 t+66.0 fired ['M1'] filled [] closed [] account: [('occupied', {'book': 'M1', 'by': 'F1'})] -> None
+  step 68 t+68.0 fired [] filled ['M1'] closed [] account: [] -> None
+  step 69 t+69.0 fired [] filled [] closed ['M1'] account: [] -> None
+  step 71 t+71.0 fired [] filled [] closed ['F1'] account: [('exit', {'book': 'F1', 'exit': 82.4}), ('flat', {'why': 'flat: no eligible trigger'})] -> exit
+  step 72 t+72.0 fired ['F1'] filled [] closed [] account: [('owner', {'book': 'F1', 'why': 'made up F1'})] -> owner
+  step 73 t+73.0 fired [] filled ['F1'] closed [] account: [('entry', {'book': 'F1', 'why': 'made up F1'})] -> entry
+  step 76 t+76.0 fired [] filled [] closed ['M2'] account: [] -> None
+  step 79 t+79.0 fired ['M1', 'M2'] filled [] closed [] account: [('takeover_skipped', {'book': 'F1', 'to': 'M1', 'why': 'same contract: retain existing owner and avoid churn'}), ('occupied', {'book': 'M1', 'by': 'F1'}), ('occupied', {'book': 'M2', 'by': 'F1'})] -> None
+  step 81 t+81.0 fired [] filled ['M1', 'M2'] closed [] account: [] -> None
+  step 85 t+85.0 fired [] filled [] closed ['M2'] account: [] -> None
+  step 86 t+86.0 fired [] filled [] closed ['M1'] account: [] -> None
+  step 87 t+87.0 fired [] filled [] closed ['F1'] account: [('exit', {'book': 'F1', 'exit': 136.4}), ('flat', {'why': 'flat: no eligible trigger'})] -> exit
+ engine account: [('F1', 84.9, 82.4, 1170), ('F1', 132.95, 136.4, 715)] capital 99541.75
+ twin account  : [('F1', 84.9, 82.4, 1170), ('F1', 132.95, 136.8, 715), ('M2', 76.75, 78.65, 1300)] capital 102297.75 counts {'occupied': 3, 'rule_block': 1, 'takeover': 1}
+ twin log: [(40.0, 'rule_block', 'M2', None, 'account rule: |delta| 0.45 is under 0.52 (at or in the money'), (66.0, 'occupied', 'M1', None, ''), (79.0, 'occupied', 'M1', None, ''), (79.0, 'takeover_wait', 'M2', None, ''), (81.0, 'takeover', 'F1', 'M2', '')]
+  book M1 [(66.0, 68.0, 69.0, '25000|CE', 83.95, 82.8, None), (79.0, 81.0, 86.0, '24900|PE', 136.9, 134.45, None)]
+  book M2 [(40.0, 41.0, 76.0, '25000|CE', 86.75, 77.65, None), (79.0, 81.0, 85.0, '25000|CE', 76.75, 78.65, None)]
+  book F1 [(64.0, 65.0, 71.0, '25000|CE', 84.9, 82.4, None), (72.0, 73.0, 87.0, '24900|PE', 132.95, 136.4, None)]

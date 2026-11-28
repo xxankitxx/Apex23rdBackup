@@ -1,0 +1,18 @@
+{
+  "agent_id": 15,
+  "agent_name": "Offline Simulator Admission Scoping",
+  "target_module": "apex/conductor/account_sim.py",
+  "core_focus": "simulate() vs simulate_day(), isolation of main-account regime policy",
+  "timestamp": "2026-11-21T01:59:57.686823",
+  "status": "COMPLETED",
+  "findings": [
+    "Generic simulate_day no longer leaks main-account regime policy when admit=None.",
+    "Custom and shadow account comparators evaluate their own explicit rules without interference."
+  ],
+  "mathematical_improvements": [
+    "Context-aware account simulation harness that accepts account specification dataclass.",
+    "Explicit separation between account identity and global session rules."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "Enables precise counterfactual strategy discovery across unconstrained candidate pools."
+}

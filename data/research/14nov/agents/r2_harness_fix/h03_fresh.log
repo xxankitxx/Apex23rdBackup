@@ -1,0 +1,14 @@
+greeks_select\gen_gk_expiry.py ok 0 11.7
+greeks_select\gen_gk_mom.py ok 2 11.0
+greeks_select\gen_gk_mom_ng.py ok 2 12.7
+oi_flow\gen_cwab.py ok 26 11.6
+oi_flow\gen_cwab_h1800.py ok 26 10.3
+oi_flow\gen_cwab_nf.py ok 26 11.2
+oi_flow\gen_cwab_nf_h1800.py ok 26 11.3
+scalp\gen_scalp_accel.py ok 12 9.0
+scalp\gen_scalp_burst.py ok 18 9.2
+scalp\gen_scalp_expfade.py ok 3 9.8
+vwap\gen_vband2.py ok 14 10.7
+vwap\gen_vband2_wide.py ok 14 10.6
+vwap\gen_vband2_wide_g15.py ok 18 11.5
+ml_linear\gen_B.py ok, insensitive? 10 11.2

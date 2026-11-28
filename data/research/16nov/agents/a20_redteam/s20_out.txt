@@ -1,0 +1,68 @@
+photograph items: 474 ; with no flag: 193 ; with a HARD flag (do not build a rule on it): 158 ; soft flags only: 123
+
+HEALTH (29): v, sync_dir, reconnects, eng_step_gap_s, eng_feed_age_s, eng_p50_ms, eng_p95_ms, eng_max_ms, eng_over300_n, save_lag_n, save_pending_s, save_last_ms, save_ok_age_s, save_errors_n, save_fails_row_n, sync_spot_age_s, sync_fut_age_s, sync_opt_age_s, sync_opp_age_s, sync_oldest_s, sync_newest_s, sync_spread_s, sync_n, lin_schema, lin_rule_hash, lin_art_cutoff, lin_in_support, lin_eff_n, v5_missing
+
+MACHINE (47): breadth_n, quote_age, fut_age, spot_age, gaps_today, norm_days, feed_state, chain_age, depth_age_fut, n_hero_stale, n_hero_wide, gap_s_today, hw_fresh_w, hwf_fresh_w, hw_stale_top5_n, hw_stale_max_s, hw_cover60_w, hw_cover300_w, grp_cover_min300_w, sign_out_share60, sign_tick_share60, sign_none_share60, sign_out_share300, sign_none_share300, resp_beta10, resp_beta60, resp_h_ratio, resp_resid_sd60_pts, resp_fit60_n, resp_clean_s, resp_ready, n02_cond, n02_se_fast, n02_se_slow, n02_sum_sd, n02_ready, req_first, req_retry_n, req_cluster_s, req_lapsed_n, sig_age_s, opt_path_s, opt_path_gap_n300, opt_path_gap_max_s, trig_print_age_s, trig_ltp_vs_mid_pts, trig_quote_ok
+
+NOT_LIVE (61): range_on, new_highs, new_lows, rv1, skew_atm, spread_pct, quote_age, fut_age, spot_age, gaps_today, skew_chg5, basis_chg60, jump_z, fut_opp_q, fut_opp_o, ep_first, svi_res, opt_iv_chg1, prem_resp1, hk_buy, opt_opp_q, opt_opp_o, sl_n_res, sl_n_sup, sl_next_res, hmm_state, hmm_run_min, hmm_left_min, hmm_p, hmm_drift, regime, adv_book, force_pi, agree_other, depth_age_fut, rv_ratio, opp_iv_chg1, opt_ask_rs, opt_depth_ratio, all_win_today, all_last_same_won, fires5_same, fires5_other, fires30_same, fires30_other, flip_n15, last_fire_other_s, hw_fresh_w, hw_stale_top5_n, hw_stale_max_s, hw_cover60_w, hw_cover300_w, grp_cover_min300_w, sign_none_share60, sign_none_share300, n02_cond, sig_age_s, opt_path_s, trig_print_age_s, trig_ltp_vs_mid_pts, last_reason
+
+WEAK_LIVE (51): give, mv5, rv5, rv15_spot, basket_gap, ret_today, streak, reversals60, rv5_vs_norm, cusum, e_rv15, e_fut_imb5, e_fut_micro, e_v_min30, rest_with_rs, rest_opp_rs, fut_imb_q, fut_imb_t_chg30, hk_sell, hk_ratio, opt_run, sl_room_up_pct, sl_room_dn_pct, adv_coherence, adv_bank, adv_regime, adv_vetoes, force_rho, with_share30, bn_corr30, spread_be_pts, atm_iv_day_pos, opt_iv_vs_atm, opt_ask5_rs, opt_bid5_rs, fly100, with_vol_share60, with_vol_share300, held_same_winning, all_last_same_s, all_last5_same_win, dd_today, sign_out_share60, sign_tick_share60, sign_out_share300, resp_beta60, last_won, last_same_side, last_ret_pct, ret_last3, win_share_today
+
+ENSEMBLE (20): adv_book, agree_same, agree_other, held_same, held_other, held_same_winning, fam_n, fam_busy, fam_free, all_n_today, all_win_today, all_last_same_s, all_last_same_won, all_last5_same_win, fires5_same, fires5_other, fires30_same, fires30_other, flip_n15, last_fire_other_s
+
+DAY_LABEL (23): weekday, dte, expiry_day, vix, vix_chg_open, day_before_expiry, after_break, hrs_to_expiry, gap_filled, to_pdl, term_atm, norm_days, atm_iv_med, e_iv_atm, vega, po_a, po_b, reconnects, feed_state, pd_range, extrinsic, gamma_theta, strad_now
+
+DAY_MOSTLY (16): or_pos, theta_be, to_pdh, to_pdc, premium, gamma, theta_min, theta_be15, or45_pos, basis, vix_day_pos, extrinsic_pct, gearing, gamma_1pct, range_vs_strad, atm_iv_day_pos
+
+BOOK_DAY (21): n_today, ret_today, streak, n_same_side_today, n_losses_today, dd_today, last_exit_s, last_won, last_reason, last_same_side, last_ret_pct, last_peak_pts, last_hold_s, same_key_as_last, prem_vs_last_exit_pct, prem_vs_last_entry_pct, best_today, worst_today, ret_last3, win_share_today, since_last_loss_s
+
+REPLAY_DEF (5): sl_room_up_pct, sl_room_dn_pct, sl_n_res, sl_n_sup, sl_next_res
+
+FITTED (8): hk_buy, hk_sell, hk_ratio, hmm_state, hmm_run_min, hmm_left_min, hmm_p, hmm_drift
+
+CAL_MISSING (5): range_vs_norm, rv5_vs_norm, norm_days, fut_vol_vs_norm, hw_vol_vs_norm
+
+WARMUP (77): er60, dir60, or_pos, wall_up, wall_dn, wall_room, strad_chg5, strad_excess, strad_expanding, speed15, theta_ratio, or30_pos, er30, or45_pos, reversals60, chop30, chop60, ep_type, ep_first, ep_n_cross, ep_max_s, ep_age_s, ep_with, lead_s, force_rho, force_pi, force_with, force_level_dist, piv_next_ahead, bar1_range_vs15, with_share30, hh_hl5, pos15, pos60, rsi14_1m, rsi14_5m, z20, ma20_dist, ma60_dist, ma_stack, ma20_slope, range15, range60, squeeze, atr1_15, ac1_30, vr5_60, max_adv1_15, adv_bars15, bn_corr30, vix_spot_same5, iv_spot_corr15, band_vol_accel, cp_vol_tilt60, cp_vol_tilt_chg, held_same_winning, hw_cover60_w, hw_cover300_w, grp_cover_min300_w, n02_cond, n02_se_fast, n02_se_slow, last_exit_s, last_won, last_reason, last_same_side, last_ret_pct, last_peak_pts, last_hold_s, same_key_as_last, prem_vs_last_exit_pct, prem_vs_last_entry_pct, best_today, worst_today, ret_last3, win_share_today, since_last_loss_s
+
+SIDE (4): delta, vanna, charm_min, speed_g
+
+EMPTY (22): v, phase, or_late, breadth_n, event, adv_quiet, adv_event, trig_str, trig_unit, n_hero_stale, save_errors_n, save_fails_row_n, sync_n, req_first, req_retry_n, req_cluster_s, req_lapsed_n, sig_age_s, lin_schema, lin_art_cutoff, lin_in_support, lin_eff_n
+
+items the team is using (2+ agents) that carry a hard flag:
+              item  agents_using                       classes                                                         why
+               dte            13                     DAY_LABEL                               1.00 of variance between days
+        expiry_day            10                     DAY_LABEL                               1.00 of variance between days
+ day_before_expiry             8                     DAY_LABEL                               1.00 of variance between days
+               vix             8                     DAY_LABEL                               0.94 of variance between days
+            regime             7                      NOT_LIVE        same value live and replay on 0.75 of matched trades
+         hmm_state             6               NOT_LIVE FITTED live-vs-replay rank corr 0.62, same side of the median 0.78
+          rv_ratio             6                      NOT_LIVE live-vs-replay rank corr 0.79, same side of the median 0.81
+        spread_pct             5                      NOT_LIVE live-vs-replay rank corr 0.77, same side of the median 0.87
+               rv1             4                      NOT_LIVE live-vs-replay rank corr 0.87, same side of the median 0.85
+           weekday             3                     DAY_LABEL                               1.00 of variance between days
+        agree_same             3                      ENSEMBLE                                                            
+             event             3                         EMPTY                                                            
+       fires5_same             3             NOT_LIVE ENSEMBLE live-vs-replay rank corr 0.58, same side of the median 0.75
+       gamma_theta             3                     DAY_LABEL                               0.97 of variance between days
+         held_same             3                      ENSEMBLE                                                            
+             phase             2                         EMPTY                                                            
+          new_lows             2                      NOT_LIVE live-vs-replay rank corr 1.00, same side of the median 0.82
+        gap_filled             2                     DAY_LABEL                               0.91 of variance between days
+     hrs_to_expiry             2                     DAY_LABEL                               1.00 of variance between days
+          range_on             2                      NOT_LIVE        same value live and replay on 0.88 of matched trades
+          e_iv_atm             2                     DAY_LABEL                               0.95 of variance between days
+         skew_chg5             2                      NOT_LIVE live-vs-replay rank corr 0.37, same side of the median 0.70
+         norm_days             2 MACHINE DAY_LABEL CAL_MISSING     1.00 of variance between days; missing on 19 and 21 Oct
+         quote_age             2              MACHINE NOT_LIVE live-vs-replay rank corr 0.39, same side of the median 0.64
+          term_atm             2                     DAY_LABEL                               0.95 of variance between days
+          skew_atm             2                      NOT_LIVE live-vs-replay rank corr 0.62, same side of the median 0.83
+         new_highs             2                      NOT_LIVE live-vs-replay rank corr 1.00, same side of the median 0.69
+    sl_room_dn_pct             2          WEAK_LIVE REPLAY_DEF                              rank corr 0.85, same side 0.91
+           svi_res             2                      NOT_LIVE live-vs-replay rank corr 0.44, same side of the median 0.67
+              vega             2                     DAY_LABEL                               0.99 of variance between days
+    sl_room_up_pct             2          WEAK_LIVE REPLAY_DEF                              rank corr 0.86, same side 0.94
+         strad_now             2                     DAY_LABEL                               0.97 of variance between days
+ all_last_same_won             2             NOT_LIVE ENSEMBLE        same value live and replay on 0.88 of matched trades
+all_last5_same_win             2            WEAK_LIVE ENSEMBLE                              rank corr 0.83, same side 0.89
+      fires30_same             2             NOT_LIVE ENSEMBLE live-vs-replay rank corr 0.41, same side of the median 0.56
+     fires30_other             2             NOT_LIVE ENSEMBLE live-vs-replay rank corr 0.42, same side of the median 0.55

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "fresh_option_seconds": 3,
+  "fresh_stock_seconds": 5,
+  "fresh_sister_seconds": 5,
+  "minimum_weight_coverage": 0.7,
+  "event_refractory_seconds": 300,
+  "entry_delays_seconds": [
+    1,
+    5,
+    15
+  ],
+  "horizons_seconds": [
+    180,
+    300,
+    600
+  ],
+  "max_fill_wait_seconds": 5,
+  "max_entry_spread_pct": 2,
+  "contract": "nearest in-the-money strike at decision",
+  "status": "exploratory, thresholds declared before this script's first results; reused history"
+}

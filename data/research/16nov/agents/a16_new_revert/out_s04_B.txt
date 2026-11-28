@@ -1,0 +1,11 @@
+B: 5 exit sets in 61 s
+B_X0                         n  13 days  8 win   0 (  0%) mean  -5.9 sumtr   -76.9 daysum   -74.7 exbest   -74.7 up/dn 0/8 worst  -21.4 | 10-21:-4 10-26:-17 10-29:-5 11-04:-21 11-06:-7 11-11:-4 11-12:-9 11-13:-7
+B_X1                         n  13 days  8 win   2 ( 15%) mean  -4.5 sumtr   -58.6 daysum   -56.8 exbest   -69.9 up/dn 2/6 worst  -20.6 | 10-21:-13 10-26:-17 10-29:-13 11-04:-21 11-06:-7 11-11:-2 11-12:+2 11-13:+13
+B_X2                         n  14 days  8 win   6 ( 43%) mean  -1.0 sumtr   -13.9 daysum   -15.7 exbest   -30.2 up/dn 3/5 worst  -11.8 | 10-21:+0 10-26:-7 10-29:-7 11-04:+15 11-06:+5 11-11:-6 11-12:-4 11-13:-12
+B_X3                         n  14 days  8 win   6 ( 43%) mean  -0.9 sumtr   -12.2 daysum   -13.8 exbest   -33.8 up/dn 2/6 worst  -13.5 | 10-21:-4 10-26:-1 10-29:-10 11-04:+20 11-06:+3 11-11:-1 11-12:-7 11-13:-14
+B_X4                         n  13 days  8 win   8 ( 62%) mean  -0.4 sumtr    -5.5 daysum    -6.3 exbest   -27.0 up/dn 5/3 worst  -25.5 | 10-21:-20 10-26:+21 10-29:-25 11-04:+3 11-06:+8 11-11:-3 11-12:+1 11-13:+10
+B_X0                         pooled: account  +851.8 (diff  -83.8, better 3, worse 3, p 0.40) took 9 on 6 days, 0 winners, their sum -48.7 | 10-21:+3 10-26:-79 10-29:-5 11-04:+5 11-06:-8 11-13:+1
+B_X1                         pooled: account  +872.6 (diff  -62.9, better 3, worse 3, p 0.68) took 9 on 6 days, 1 winners, their sum -31.9 | 10-21:+3 10-26:-79 10-29:-15 11-04:+8 11-06:-8 11-13:+27
+B_X2                         pooled: account  +906.4 (diff  -29.2, better 3, worse 3, p 0.84) took 10 on 6 days, 5 winners, their sum -4.4 | 10-21:+6 10-26:-52 10-29:-8 11-04:+14 11-06:+15 11-13:-4
+B_X3                         pooled: account  +935.4 (diff   -0.2, better 3, worse 3, p 1.00) took 10 on 6 days, 5 winners, their sum -4.2 | 10-21:+6 10-26:-6 10-29:-12 11-04:+15 11-06:+3 11-13:-5
+B_X4                         pooled: account  +926.8 (diff   -8.8, better 3, worse 3, p 0.90) took 9 on 6 days, 6 winners, their sum +18.5 | 10-21:+8 10-26:-18 10-29:-40 11-04:-1 11-06:+18 11-13:+24

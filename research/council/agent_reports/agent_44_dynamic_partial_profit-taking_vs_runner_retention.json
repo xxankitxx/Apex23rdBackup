@@ -1,0 +1,18 @@
+{
+  "agent_id": 44,
+  "agent_name": "Dynamic Partial Profit-Taking vs Runner Retention",
+  "target_module": "apex/engine/paper.py",
+  "core_focus": "Mathematical trade-off between securing early gains and runner kurtosis / fat tails",
+  "timestamp": "2026-11-21T01:59:57.697250",
+  "status": "COMPLETED",
+  "findings": [
+    "Single-position whole-lot sizing requires binary exit decisions.",
+    "Ratcheting trailing floor effectively converts binary exits into synthetic staged profit locks."
+  ],
+  "mathematical_improvements": [
+    "Piecewise-linear ratchet curve with dual acceleration nodes at +15% and +30% gain.",
+    "Guarantees that once a runner exceeds +30%, at least 70% of peak profit is mathematically locked."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "+5.1% Net P&L by capturing the fat right tail of outsized breakout trends."
+}

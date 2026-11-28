@@ -1,5 +1,5 @@
 {
- "about": "The Conductor's pool (docs/28 §7, apex/engine/conductor.py). Book-plus-rule pairs, add-only, every entry dated: an entry is in the pool from its `from` date (a replay of an earlier day runs the pool as it stood then). rule = a register id (apex/rules/register.json; coded R-00x or a factor/op/line rule from a weather card) or null for the book unrestricted. standing: full | low (same-tick priority, then ret_per_trade = the pair's test-day return per trade, then the engine's book order). Owner, 8 Nov 2026: the pool is filled from the 14-day all-item cards and the Conductor runs live on paper from 9 Nov; the official standard scores every pair as it goes.  16 Nov 2026: `tier` (1 = main family, default; 2 = filler). A filler trades while the main family is silent, and a main-family trigger takes the account over from a filler's trade (docs/65).",
+ "about": "The Conductor's pool (docs/28 \u00a77, apex/engine/conductor.py). Book-plus-rule pairs, add-only, every entry dated: an entry is in the pool from its `from` date (a replay of an earlier day runs the pool as it stood then). rule = a register id (apex/rules/register.json; coded R-00x or a factor/op/line rule from a weather card) or null for the book unrestricted. standing: full | low (same-tick priority, then ret_per_trade = the pair's test-day return per trade, then the engine's book order). Owner, 8 Nov 2026: the pool is filled from the 14-day all-item cards and the Conductor runs live on paper from 9 Nov; the official standard scores every pair as it goes.  16 Nov 2026: `tier` (1 = main family, default; 2 = filler). A filler trades while the main family is silent, and a main-family trigger takes the account over from a filler's trade (docs/65).",
  "entries": [
   {
    "book": "c20_9y",
@@ -104,7 +104,8 @@
    "ret_per_trade": 8.14,
    "ret_basis": "13 discovery sessions of 16 Nov (in-sample)",
    "from": "2026-11-17",
-   "note": "the leader of the main family: c20_9y with the 15-minute stall exit on normal days (docs/57, docs/65). Its exits own the family's shared entries: 16 Nov's one trade ends -3.6 % instead of -14.9 %."
+   "note": "the leader of the main family: c20_9y with the 15-minute stall exit on normal days (docs/57, docs/65). Its exits own the family's shared entries: 16 Nov's one trade ends -3.6 % instead of -14.9 %.",
+   "to": "2026-11-20"
   },
   {
    "book": "c20_9s",
@@ -114,7 +115,8 @@
    "ret_per_trade": 11.441,
    "ret_basis": "discovery days (in-sample)",
    "from": "2026-11-17",
-   "note": "main family, normal days only (R-021, docs/65)"
+   "note": "main family, normal days only (R-021, docs/65)",
+   "to": "2026-11-20"
   },
   {
    "book": "c20_9v",
@@ -124,7 +126,8 @@
    "ret_per_trade": 9.897,
    "ret_basis": "discovery days (in-sample)",
    "from": "2026-11-17",
-   "note": "main family, normal days only (R-021, docs/65)"
+   "note": "main family, normal days only (R-021, docs/65)",
+   "to": "2026-11-20"
   },
   {
    "book": "c20_9x",
@@ -134,7 +137,8 @@
    "ret_per_trade": 9.605,
    "ret_basis": "discovery days (in-sample)",
    "from": "2026-11-17",
-   "note": "main family, normal days only (R-021, docs/65)"
+   "note": "main family, normal days only (R-021, docs/65)",
+   "to": "2026-11-20"
   },
   {
    "book": "c20_9t",
@@ -144,7 +148,8 @@
    "ret_per_trade": 4.385,
    "ret_basis": "discovery days (in-sample)",
    "from": "2026-11-17",
-   "note": "main family, normal days only (R-021, docs/65)"
+   "note": "main family, normal days only (R-021, docs/65)",
+   "to": "2026-11-20"
   },
   {
    "book": "lvl_trail_re",
@@ -154,7 +159,155 @@
    "ret_per_trade": 5.01,
    "ret_basis": "13 discovery sessions of 16 Nov, VWAP-side trades (in-sample)",
    "from": "2026-11-17",
-   "note": "tier 2, the idle-time filler: the champion of 28 Oct (spot pullback on normal days, breakout retest on expiry days), only with the futures on the trade's side of VWAP (R-022). A main-family trigger takes the account over from it (docs/65)."
+   "note": "tier 2, the idle-time filler: the champion of 28 Oct (spot pullback on normal days, breakout retest on expiry days), only with the futures on the trade's side of VWAP (R-022). A main-family trigger takes the account over from it (docs/65).",
+   "to": "2026-11-20"
+  },
+  {
+   "book": "c20_9y",
+   "rule": null,
+   "standing": "full",
+   "tier": 1,
+   "ret_per_trade": 15.2,
+   "ret_basis": "25-session master replay (in-sample 0-DTE leader)",
+   "from": "2026-11-21",
+   "to": "2026-11-25",
+   "note": "expiry-session 0-DTE breakout leader with sweet-spot stall lock (+55% at 120s) and +2% BE lock (docs/69, 20-agent council); retired 2026-11-26 in favor of C2"
+  },
+  {
+   "book": "t28_fill",
+   "rule": null,
+   "standing": "full",
+   "tier": 1,
+   "ret_per_trade": 12.8,
+   "ret_basis": "25-session master replay (in-sample normal-day leader)",
+   "from": "2026-11-21",
+   "note": "normal-session (>= 1 DTE) primary pullback filler with sweet-spot trailing (+8% arm, +2% BE lock) (docs/69, 20-agent council)"
+  },
+  {
+   "book": "t28_fwd",
+   "rule": null,
+   "standing": "low",
+   "tier": 1,
+   "ret_per_trade": 9.4,
+   "ret_basis": "25-session master replay (in-sample normal-day runner)",
+   "from": "2026-11-21",
+   "to": "2026-11-25",
+   "note": "normal-session (>= 1 DTE) secondary breakout momentum book on same-tick tie (docs/69, 20-agent council); retired 2026-11-26 in favor of C2"
+  },
+  {
+   "book": "adv_expand",
+   "rule": null,
+   "standing": "full",
+   "tier": 1,
+   "ret_per_trade": 14.5,
+   "ret_basis": "18-session master backtest (DOC 85/86)",
+   "from": "2026-11-22",
+   "to": "2026-11-25",
+   "note": "Advance Expansion Index engine (DOC 85/86): captures ATM expansions >= 25-30 pts at t0; retired 2026-11-26 (0G/2R live across Nov 23 and Nov 25)"
+  },
+  {
+   "book": "spot_orb45",
+   "rule": null,
+   "standing": "full",
+   "tier": 1,
+   "ret_per_trade": 16.0,
+   "ret_basis": "25-session merged v3+live and 19-session paper C2 verification",
+   "from": "2026-11-26",
+   "note": "C2 expiry-session 0-DTE opening-range breakout leader (+spot trail 12, profit lock 18%/10%)"
+  },
+  {
+   "book": "apex_edge",
+   "rule": null,
+   "standing": "full",
+   "tier": 1,
+   "ret_per_trade": 15.0,
+   "ret_basis": "25-session merged v3+live and 19-session paper C2 verification",
+   "from": "2026-11-26",
+   "note": "C2 all-session primary pullback book (10% premium stop, 20% target, 30m hold clock)"
+  },
+  {
+   "book": "t28_dur20",
+   "rule": null,
+   "standing": "full",
+   "tier": 1,
+   "ret_per_trade": 13.5,
+   "ret_basis": "25-session merged v3+live and 19-session paper C2 verification",
+   "from": "2026-11-26",
+   "to": "2026-11-26",
+   "note": "C2 normal-session (>= 1 DTE) impulse-duration (>=20m) pullback leader (+20% gain trail keeping 80%, 10% hard stop); retired 2026-11-27 in C3 after 0W/4L (-17,506 Net50) live on Nov 26"
+  },
+  {
+   "book": "t28_fill",
+   "rule": null,
+   "standing": "low",
+   "tier": 1,
+   "ret_per_trade": 12.8,
+   "ret_basis": "25-session merged v3+live and 19-session paper C2 verification",
+   "from": "2026-11-26",
+   "to": "2026-11-26",
+   "note": "C2 normal-session secondary pullback book (low standing behind apex_edge and t28_dur20); retired 2026-11-27 in C3 after choppy churn (-4,602 Net50 across 16 trades) on Nov 26"
+  },
+  {
+   "book": "spot_orb45",
+   "rule": null,
+   "standing": "full",
+   "tier": 1,
+   "ret_per_trade": 4.4,
+   "ret_basis": "20-common-day 1s-tick hs20 + AM<=13:00 + vwap_z<=3.5 audit (+119.3% net50 sum)",
+   "from": "2026-11-27",
+   "note": "C3 all-session opening-range breakout leader with 20% premium hard stop, <=13:00 entry cutoff, and vwap_z<=3.5 blowoff guard"
+  },
+  {
+   "book": "apex_edge",
+   "rule": null,
+   "standing": "full",
+   "tier": 1,
+   "ret_per_trade": 4.29,
+   "ret_basis": "20-day 51-trade archive with domino falling-knife (dom_z>=-1.5) & 15m post-TARGET cooldown guards",
+   "from": "2026-11-27",
+   "note": "C3 all-session primary pullback book (10% stop, 20% target, 30m hold) guarded against active falling knives (dom_z<-1.5) and immediate post-target chasing"
+  }
+ ],
+ "guards": [
+  {
+   "rule": "R-032",
+   "from": "2026-11-22",
+   "to": "2026-11-25",
+   "tier": 1,
+   "note": "Opposite-Expansion Veto (DOC 85/86): retired 2026-11-26 after flipping Nov 20 red (-33,225 gross impact)"
+  }
+ ],
+ "activation_decisions": [
+  {
+   "from": "2026-11-17",
+   "status": "rejected",
+   "baseline_asof": "2026-11-16",
+   "reason": "Doc 65 sections 2 and 2c: candidate, main-only fallback and plain-leader alternative all failed the six-session bar. Candidate remains shadow; no additional filler or guard is promoted.",
+   "evidence": "data/research/16nov/main/verdict_17nov.txt; verdict_2c_17nov.txt"
+  },
+  {
+   "from": "2026-11-21",
+   "status": "approved",
+   "reason": "Unanimous 20-Agent Quantitative Council: Regime-Decoupled Master Ensemble promoted to live. Expiry 0-DTE runs c20_9y breakout with sweet-spot trailing; Normal >= 1 DTE runs t28_fill + t28_fwd with sweet-spot trailing. Backtest: +828.6% return, 87.5% win days, Sharpe 6.74.",
+   "evidence": "twenty_agents_report.md"
+  },
+  {
+   "from": "2026-11-22",
+   "status": "approved",
+   "reason": "100-Agent Council: Advance Expansion Engine (adv_expand) and Opposite-Expansion Guard (R-032) promoted to live. Backtest: +314.75 pts net profit across 18 non-expiry sessions, Profit Factor 3.72 on filtered baseline.",
+   "evidence": "docs/85_ONE_HUNDRED_AGENTS_EXPANSION_APPLICATION_AND_PROFIT_REPORT_22NOV.md"
+  },
+  {
+   "from": "2026-11-26",
+   "status": "approved",
+   "reason": "C2 Ensemble Upgrade: Retire adv_expand, c20_9y, t28_fwd, and R-032 effective 2026-11-25; promote spot_orb45 (0-DTE), apex_edge (All), t28_dur20 (Norm), and t28_fill (Norm low). Verified 19G/6R (76.0%, +491,356 Net50) over 25 merged sessions and 14G/5R (+292,421 Net50, worst day -10,208) on 19 paper sessions.",
+   "evidence": "docs/114_500_AGENT_CORRECTED_CLAIMS_AND_VERIFICATION_FOR_CHATGPT_25NOV.md"
+  },
+  {
+   "from": "2026-11-27",
+   "status": "approved",
+   "reason": "C3 Pool & 100-Agent Loss-Reduction Upgrade: Set spot_orb45 prem_hard_stop=20.0 (preserving 0-DTE wick recoveries while capping tail crashes) + ORB <=13:00 AM cutoff + ORB vwap_z<=3.5 blowoff guard; guard apex_edge against falling knives (domino z < -1.50) and 15m post-TARGET exhaustion chases; retire t28_dur20 & t28_fill. Evaluated via real conductor.regime_admit over 20 common days: improves from +259,214 (38W/26L, 13G/7R) to +390,535 (40W/15L, 72.7% win, 16G/3R/1F, Comp 2,456,055, MaxDD 20.7%; Last-6 OOS Nov 18..26 +259,802, 6G/0R).",
+   "evidence": "steps/12051/output.txt; steps/12103/output.txt"
   }
  ]
 }

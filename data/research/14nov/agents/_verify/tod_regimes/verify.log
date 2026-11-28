@@ -1,0 +1,18 @@
+       idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+tod_minimal  found normal        90     275     3.06     38.9       1.36    411.8      4.58  1.31       31      -38.7         -361.8           368.1        729.9            356            38.5           31.3
+tod_minimal  found expiry        23      97     4.22     36.1       4.09    417.2     18.14  1.67       11      -65.3         -251.1          -191.2         59.9            233            27.0           23.8
+tod_minimal judged normal        90     291     3.23     36.1       1.05    226.1      2.51  0.74       27      -48.7          375.8           275.8       -100.0            443            35.7           36.2
+tod_minimal judged expiry         1       3     3.00      0.0      -4.53    -13.1    -13.06   NaN        0      -13.1            0.0           -13.1        -13.1              3             0.0            NaN
+tod_minimal window normal        14      63     4.50     30.2      -1.26    -93.1     -6.65 -1.28        5      -40.4          272.2           187.8        -84.4             85            38.8           40.0
+tod_minimal window expiry         4      20     5.00     25.0      -7.30   -132.2    -33.05 -5.04        0      -43.5           95.7           103.4          7.7             86            41.9           38.8
+phase A secs 153
+0 2026-05-07 secs 155
+20 2026-06-05 secs 294
+80 2026-08-31 secs 362
+100 2026-09-29 secs 451
+160 2026-01-22 secs 1081
+180 2026-02-20 secs 1177
+200 2026-03-23 secs 1260
+240 2026-11-05 secs 1436
+seq null items 3750 missing 30
+phase B secs 1454

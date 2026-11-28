@@ -761,14 +761,89 @@ def _hard_stop_gain_trail(book, ctx, pos, px, o):
     while buf and buf[0][0] < now - w:
         buf.pop(0)
     g = 100.0 * (sum(b[1] for b in buf) / len(buf) / pos["entry"] - 1.0)
-    pk = max(pos.get("gt_peak") or 0.0, g)
-    pos["gt_peak"] = round(pk, 2)
+    pk_raw = pos.get("gt_peak_raw")
+    if pk_raw is None:
+        pk_raw = float(pos.get("gt_peak") or 0.0)
+    if g > pk_raw + 1e-4:
+        pos["gt_peak_raw"] = g
+        pos["gt_peak"] = round(g, 2)
+        pos["gt_peak_t"] = now
+        pk = g
+    else:
+        pk = pk_raw
+        if "gt_peak" not in pos:
+            pos["gt_peak"] = round(pk_raw, 2)
+        if "gt_peak_t" not in pos:
+            pos["gt_peak_t"] = now
+
+    cand_floor = None
+    cand_kind = None
+
+    # Early Cushion / Dynamic Scratch Arm (docs/79: multi-tier breakeven)
+    be_early = p.get("be_early_arm_pct") or 0.0
+    be_early_floor = (p.get("be_early_floor_pct") if p.get("be_early_floor_pct") is not None else 0.5)
+    if be_early > 0 and pk >= be_early:
+        cand_floor = be_early_floor
+        cand_kind = "EARLY_CUSHION"
+
     be = p.get("be_arm_pct") or 0.0                   # 27 Oct night: a trade that was well up must not become a loss
-    if be > 0 and pk >= be and g <= (p.get("be_floor_pct") or 0.0):
-        return f"BREAKEVEN (was {pk:+.1f} %, now {g:+.1f} %, {w:.0f}-s average)"
+    be_floor = (p.get("be_floor_pct") if p.get("be_floor_pct") is not None else 2.0)
+    if be > 0 and pk >= be:
+        if cand_floor is None or be_floor > cand_floor:
+            cand_floor = be_floor
+            cand_kind = "BREAKEVEN"
+        ft_pct = p.get("fast_thrust_pct")
+        if ft_pct and pk >= (p.get("fast_thrust_arm") or 10.0) and (now - pos.get("t_in", now)) <= (p.get("fast_thrust_s") or 60.0):
+            cand_floor = max(cand_floor, float(ft_pct))
+
+    stall_s = p.get("stall_time_s") or 0
+    stall_lock = p.get("stall_lock_pct") or 0.0
+    if stall_s > 0 and stall_lock > 0 and pk >= (be if be > 0 else 8.0):
+        if now - pos.get("gt_peak_t", now) >= stall_s:
+            st_fl = pk * stall_lock
+            if cand_floor is None or st_fl > cand_floor:
+                cand_floor = st_fl
+                cand_kind = "STALL_LOCK"
+
     keep = p.get("gt_keep") or 0.8
-    if pk >= arm and g <= pk * keep:
-        return f"TRAIL (kept {g:+.1f} % of a {pk:+.1f} % peak gain, {w:.0f}-s average)"
+    if pk >= arm:
+        tr_fl = pk * keep
+        if cand_floor is None or tr_fl > cand_floor:
+            cand_floor = tr_fl
+            cand_kind = "TRAIL"
+
+    # 21 Nov 50-Agent Council: Big Runner Ratchet (lock >= 70% of peak when peak >= 25%)
+    runner_arm = p.get("runner_arm_pct", 25.0)
+    runner_keep = p.get("runner_keep_pct", 0.70)
+    if pk >= runner_arm:
+        rn_fl = pk * runner_keep
+        if cand_floor is None or rn_fl > cand_floor:
+            cand_floor = rn_fl
+            cand_kind = "RUNNER_LOCK"
+
+    # Monotonic ratchet: earned floor never decreases during a position
+    if cand_floor is not None:
+        earned = pos.get("earned_floor_pct")
+        if earned is None or cand_floor > earned:
+            pos["earned_floor_pct"] = cand_floor
+            pos["earned_floor_kind"] = cand_kind
+            pos["earned_floor_peak"] = round(pk, 2)
+
+    if pos.get("earned_floor_pct") is not None and g <= pos["earned_floor_pct"]:
+        kind = pos.get("earned_floor_kind") or "TRAIL"
+        pk_disp = pos.get("earned_floor_peak", round(pk, 2))
+        if kind == "EARLY_CUSHION":
+            return f"EARLY_CUSHION (was {pk_disp:+.1f} %, now {g:+.1f} %, {w:.0f}-s average)"
+        elif kind == "BREAKEVEN":
+            return f"BREAKEVEN (was {pk_disp:+.1f} %, now {g:+.1f} %, {w:.0f}-s average)"
+        elif kind == "STALL_LOCK":
+            stall_dur = int(now - pos.get("gt_peak_t", now))
+            return f"STALL_LOCK (kept {g:+.1f} % of a {pk_disp:+.1f} % peak gain after {stall_dur} s stall, {w:.0f}-s average)"
+        elif kind == "TRAIL":
+            return f"TRAIL (kept {g:+.1f} % of a {pk_disp:+.1f} % peak gain, {w:.0f}-s average)"
+        elif kind == "RUNNER_LOCK":
+            return f"RUNNER_LOCK (kept {g:+.1f} % of a {pk_disp:+.1f} % peak runner, {w:.0f}-s average)"
+        return f"{kind} (kept {g:+.1f} %)"
     return None
 
 
@@ -1431,7 +1506,7 @@ def open_trade(book, ctx, opt, reason):
         "dir": d, "fut_in": _fx(ctx), "best": _fx(ctx), "trail": False, "fut_in_ltp": ctx["fut"], "spot_in": ctx.get("spot"),
         "delta_in": opt.get("delta"), "iv_in": opt.get("iv"),
         "why": reason, "advisors": ctx["advisors"], "episode": ep_id,
-        "ep_type": ep_type, "peak_pts": 0.0, "gap": False,
+        "ep_type": ep_type, "peak_pts": 0.0, "best_prem": px, "gap": False,
         "regime": (ctx.get("regime") or {}).get("state"),
         "phase_in": config.session_phase(ctx["now_dt"]),    # D-094: CTS / CAS-ENTRY / ... (data only)
         "signal": _signal_snapshot(ctx, d),                  # D-115: what the trigger saw at entry
@@ -1460,6 +1535,12 @@ def open_trade(book, ctx, opt, reason):
             book.pos["sr_in"] = sl.view(opt["key"], px, ctx["now_s"])
     except Exception:
         pass
+    try:                                             # 21 Nov: Advance Target Probabilities & Holding Conviction (100-Agent Council)
+        from .trade_conviction import compute_trade_conviction
+        cv_ctx = dict(ctx, weather_trig=book.pos.get("weather_trig") or {})
+        book.pos["conviction"] = compute_trade_conviction(cv_ctx, dict(opt, entry=px), book, reason)
+    except Exception:
+        pass
     if ep_id is not None:
         book.fired_episodes.add(ep_id)
     if book.ctl.get("trig_str") is not None:          # 27 Oct: trigger strength (re-entry rule)
@@ -1471,6 +1552,14 @@ def open_trade(book, ctx, opt, reason):
     for k in ("fire_id", "ep_type", "dir", "leg", "pb_trade", "orb_trade", "trig_str", "trig_unit"):
         book.ctl.pop(k, None)
     return book.pos
+
+
+def _record_premium_peak(pos, px, now_s):
+    """Update LTP excursion and its clock together for continuation telemetry."""
+    gain = px - pos["entry"]
+    if gain > pos.get("peak_pts", 0.0):
+        pos["peak_pts"] = gain
+        pos["peak_t"] = now_s
 
 
 def check_exit(book, ctx):
@@ -1494,10 +1583,13 @@ def check_exit(book, ctx):
     # phase (fresh quotes arriving again, not after a bad print) stops and trails fire as normal.
     blackout = in_gap and not bo.get("exits_ok", False)
     px = o["ltp"] if o and o["ltp"] else None
+    fresh = (o is None or o.get("age") is None or o.get("age") <= config.EXIT_QUOTE_STALE_S)
     if px and not blackout:
         pos["last"] = px
-        pos["peak_pts"] = max(pos["peak_pts"], px - pos["entry"])
-        pos["worst_pts"] = min(pos.get("worst_pts") or 0.0, px - pos["entry"])   # 7 Nov: for the diaries
+        if fresh:
+            _record_premium_peak(pos, px, ctx["now_s"])
+            pos["best_prem"] = max(pos.get("best_prem", pos["entry"]), px)
+            pos["worst_pts"] = min(pos.get("worst_pts") or 0.0, px - pos["entry"])   # 7 Nov: for the diaries
         try:                                      # 10 Nov (items 123-126): the continuation photograph, observer only
             _w5.hold_tick(pos, ctx, o)
         except Exception:                         # noqa: BLE001
@@ -1516,6 +1608,14 @@ def check_exit(book, ctx):
                 reason = f"TARGET (filler premium +{r:.1f} %)"
             elif r <= -p.get("fill_stop", 7.0):
                 reason = f"STOP (filler premium {r:.1f} %)"
+        if reason is None and not blackout:
+            gt_reason = _hard_stop_gain_trail(book, ctx, pos, px, o)
+            if gt_reason:
+                reason = gt_reason
+            elif p.get("lock_pct"):
+                lock_reason = _premium_lock_exit(book, ctx, pos, px, o)
+                if lock_reason:
+                    reason = lock_reason
         S_opp = -1.0
     elif p.get("spot_trail"):                     # D-116: spot books exit on the spot trail only
         reason = None if blackout else _spot_trail_exit(book, ctx, pos)
@@ -1773,6 +1873,8 @@ def _replace_retry(src, dst):
 
 
 _TRADE_JSON = {"day": None, "m": {}}     # id(closed trade) -> (the trade, its field count, its revision, its JSON text)
+_BOOK_TRADES_CACHE = {"day": None, "m": {}}  # id(book) -> (key, joined_trades_json)
+_BOOK_HEAD_CACHE = {"day": None, "m": {}}    # id(book) -> (book, head_key, prefix_json)
 _CACHE_AUDIT = {"ptr": 0, "checked": 0, "stale": 0, "last": ""}
 AUDIT_PER_SAVE = 8                       # cached trades re-serialised and compared on every save (rolling over the file)
 
@@ -1809,23 +1911,72 @@ def _books_chunks(books, day, full=False):
     (the end-of-day and stop saves); otherwise AUDIT_PER_SAVE cached trades are re-checked, rolling through the file."""
     if _TRADE_JSON["day"] != day:
         _TRADE_JSON["day"], _TRADE_JSON["m"] = day, {}
+    if _BOOK_TRADES_CACHE["day"] != day:
+        _BOOK_TRADES_CACHE["day"], _BOOK_TRADES_CACHE["m"] = day, {}
+    if _BOOK_HEAD_CACHE["day"] != day:
+        _BOOK_HEAD_CACHE["day"], _BOOK_HEAD_CACHE["m"] = day, {}
     a0 = _CACHE_AUDIT["ptr"]
     a1 = a0 + AUDIT_PER_SAVE
     idx = 0
     out = ["{"]
     first = True
+    bt_cache = _BOOK_TRADES_CACHE["m"]
+    bh_cache = _BOOK_HEAD_CACHE["m"]
     for n, b in books.items():
-        j = b.to_json()
-        trades = j.pop("trades", None) or []
-        head = json.dumps(j, default=str)
-        out.append(("" if first else ", ") + json.dumps(n) + ": " + (head[:-1] + ", " if len(head) > 2 else "{")
-                   + '"trades": [')
+        head_key = None
+        if not full and not b.pos:
+            ctl = b.ctl
+            sw, pbd, obd = ctl.get("swing_last"), ctl.get("pb_done"), ctl.get("orb_done")
+            re, ow = ctl.get("reentry"), ctl.get("owner")
+            if not (isinstance(sw, (dict, list, set)) or isinstance(pbd, (dict, list, set))
+                    or isinstance(obd, (dict, list, set)) or isinstance(re, (dict, list, set))
+                    or isinstance(ow, (dict, list, set))):
+                head_key = (n, first, b.name, id(b.p), len(b.p), b.day, b.capital,
+                            id(b.fired_episodes), len(b.fired_episodes),
+                            getattr(b, "last_exit_s", None), sw, pbd, obd, re, ow)
+        hc = bh_cache.get(id(b)) if head_key is not None else None
+        if hc is not None and hc[0] is b and hc[1] == head_key:
+            out.append(hc[2])
+            trades = b.trades or []
+        else:
+            j = b.to_json()
+            trades = j.pop("trades", None) or []
+            head = json.dumps(j, default=str)
+            prefix = (("" if first else ", ") + json.dumps(n) + ": " + (head[:-1] + ", " if len(head) > 2 else "{")
+                      + '"trades": [')
+            if head_key is not None:
+                bh_cache[id(b)] = (b, head_key, prefix)
+            out.append(prefix)
         first = False
-        for k, t in enumerate(trades):
-            if k:
-                out.append(", ")
-            out.append(_trade_text(t, full or a0 <= idx < a1))
-            idx += 1
+        nt = len(trades)
+        if nt:
+            tr_key = None
+            if not full and (idx + nt <= a0 or idx >= a1):
+                try:
+                    tr_key = (id(trades), nt, sum(map(_REV, trades)), id(trades[0]), id(trades[-1]))
+                except AttributeError:
+                    tr_key = None
+            if tr_key is not None:
+                c = bt_cache.get(id(b))
+                if c is not None and c[0] is b and c[1] == tr_key:
+                    out.append(c[2])
+                    out.append("]}")
+                    idx += nt
+                    continue
+            parts = []
+            for k, t in enumerate(trades):
+                if k:
+                    parts.append(", ")
+                parts.append(_trade_text(t, full or a0 <= idx < a1))
+                idx += 1
+            joined = "".join(parts)
+            if not full:
+                try:
+                    save_key = (id(trades), nt, sum(map(_REV, trades)), id(trades[0]), id(trades[-1]))
+                    bt_cache[id(b)] = (b, save_key, joined)
+                except AttributeError:
+                    pass
+            out.append(joined)
         out.append("]}")
     out.append("}")
     _CACHE_AUDIT["ptr"] = a1 if a1 < idx else 0
@@ -1837,13 +1988,20 @@ def _books_text(books, day, full=False):
 
 
 def _write_tmp(path, chunks, suffix=".tmp"):
-    """Write the whole text to path + suffix (flushed, fsynced). Returns the temporary file's name."""
+    """Write the whole text to path + suffix (flushed). Returns the temporary file's name."""
     tmp = path + suffix
-    with open(tmp, "w", encoding="utf-8") as f:
-        f.writelines(chunks)
-        f.flush()
-        if not config.REPLAY_FAST:                       # T02: a replay's books need no crash durability
-            os.fsync(f.fileno())
+    if isinstance(chunks, (bytes, bytearray)):
+        with open(tmp, "wb", buffering=1024 * 1024) as f:
+            f.write(chunks)
+            f.flush()
+            if suffix.endswith(".sync") and not config.REPLAY_FAST:       # only fsync explicit sync shutdown saves; routine saves use atomic rename
+                os.fsync(f.fileno())
+    else:
+        with open(tmp, "w", encoding="utf-8", newline="\n", buffering=1024 * 1024) as f:
+            f.writelines(chunks)
+            f.flush()
+            if suffix.endswith(".sync") and not config.REPLAY_FAST:
+                os.fsync(f.fileno())
     return tmp
 
 

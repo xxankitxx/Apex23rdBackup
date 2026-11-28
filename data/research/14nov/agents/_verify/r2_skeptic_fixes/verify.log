@@ -1,0 +1,25 @@
+            idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+pushfade_k27_d10  found normal        90     138     1.53     44.2       2.65    333.6      3.71  1.91     34.0      -32.2         -410.4          -144.7        265.7            270            36.7           28.6
+pushfade_k27_d10  found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -306.8          -306.8          0.0            245            24.5           24.5
+pushfade_k27_d10 judged normal        90     284     3.16     33.1       0.30     42.5      0.47  0.16     33.0      -37.3          169.9           247.4         77.5            432            32.6           31.7
+pushfade_k27_d10 judged expiry        25       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -668.9          -668.9          0.0            438            32.0           32.0
+pushfade_k27_d10 window normal        14       7     0.50     42.9      -4.08    -28.0     -2.00 -1.27      2.0      -13.9          272.2           272.2          0.0             58            43.1           40.0
+pushfade_k27_d10 window expiry         4       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN           95.7            95.7          0.0             85            38.8           38.8
+[    257s] evaluate done
+[    259s] found 0 90 2026-05-07
+[    287s] found 15 90 2026-06-04
+[    311s] found 30 90 2026-07-02
+[    335s] found 45 90 2026-07-29
+[    354s] found 60 90 2026-08-24
+[    372s] found 75 90 2026-09-21
+[    397s] pass found done
+[    398s] judged 0 90 2025-11-14
+[    420s] judged 15 90 2025-12-11
+[    438s] judged 30 90 2026-01-08
+[    468s] judged 45 90 2026-02-06
+[    493s] judged 60 90 2026-03-06
+[    528s] judged 75 90 2026-04-08
+[    560s] pass judged done
+[    561s] window 0 14 2026-10-21
+[    581s] pass window done
+[    582s] all done

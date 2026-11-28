@@ -1,0 +1,27 @@
+
+spot_dc12_t12: trades 260, with quotes 260
+   entry - ask: mean -0.505 % (median -0.259); exit - bid: mean -0.112 % (median +0.000); spread at entry 0.221 %
+   recorded mean ret +1.04 %  -> ask-in/bid-out +0.65 %;  sums +270.9 -> +169.1; fill delay median 0.4 s, late_entry 0
+   quiet=False: n 118 recorded mean -0.42 win 0.32 | ask/bid mean -0.79 win 0.31 sum -93.8
+   quiet=True: n 142 recorded mean +2.25 win 0.46 | ask/bid mean +1.85 win 0.44 sum +262.9
+          n  mean
+src              
+live     20  1.95
+replay  240  0.97
+   16 Nov (live) quiet vs hot:
+        n   win  mean    sum
+quiet                       
+False   8  0.12 -2.33 -18.63
+True   12  0.58  4.79  57.53
+
+c20_9y: trades 88, with quotes 88
+   entry - ask: mean +0.045 % (median +0.000); exit - bid: mean +0.240 % (median +0.076); spread at entry 0.228 %
+   recorded mean ret +7.70 %  -> ask-in/bid-out +7.53 %;  sums +677.4 -> +662.5; fill delay median 1.0 s, late_entry 0
+
+spot_ft_prem10: trades 451, with quotes 451
+   entry - ask: mean +0.206 % (median +0.000); exit - bid: mean +0.177 % (median +0.051); spread at entry 0.236 %
+   recorded mean ret +0.86 %  -> ask-in/bid-out +0.88 %;  sums +389.0 -> +396.7; fill delay median 0.4 s, late_entry 0
+
+spot_pb45: trades 45, with quotes 45
+   entry - ask: mean -0.520 % (median -0.231); exit - bid: mean -0.397 % (median +0.000); spread at entry 0.225 %
+   recorded mean ret +1.43 %  -> ask-in/bid-out +1.09 %;  sums +64.4 -> +49.2; fill delay median 0.5 s, late_entry 1

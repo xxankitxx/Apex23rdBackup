@@ -1,0 +1,119 @@
+16 Nov trade: 10:03:41 CE 25300.0 entry 111.5 ret -14.933 reason COUNCIL SL
+
+1a. each flow item on the 16 Nov trade and its percentile among the 87 earlier c20_9y trades (winners' median, losers' median):
+             item        value  pctile       win_med      loss_med
+      oi_own_chg5       6760.0    0.55 -4.231500e+04 -6.922500e+04
+     oi_own_chg15   -1406015.0    0.09  2.761200e+05  3.268850e+05
+     oi_own_chg30   -2327390.0    0.07  1.476085e+06  5.656300e+05
+    oi_other_chg5    1209065.0    0.84  3.393000e+05  2.157350e+05
+   oi_other_chg15    5147480.0    0.94  1.070615e+06  8.167250e+05
+   oi_other_chg30   11449425.0    0.90  1.822080e+06  1.104025e+06
+     oi_net_help5    2558075.0    0.85  8.232250e+05  6.774300e+05
+    oi_net_help15   15797925.0    0.94  1.420770e+06 -3.283150e+05
+    oi_net_help30   37364730.0    0.99 -3.730675e+06 -3.919500e+05
+  oi_own_chg_open    5292235.0    0.56  5.500365e+06  4.276382e+06
+           own_oi   13273845.0    0.71  1.094268e+07  6.172660e+06
+       own_vol_oi       10.684    0.28  2.076300e+01  1.386250e+01
+     own_oi_share       0.2718    0.90  1.597000e-01  1.595000e-01
+    own_vs_opp_oi        0.753    0.70  5.950000e-01  6.015000e-01
+      fut_oi_chg5        585.0    0.37  2.990000e+03  3.185000e+03
+     fut_oi_chg30      23790.0    0.68  8.060000e+03 -1.885000e+03
+      fut_buildup  SHORT-BUILD     NaN           NaN           NaN
+ fut_buildup_with        False     NaN           NaN           NaN
+              pcr        1.214    0.92  9.380000e-01  8.690000e-01
+        pcr_chg30        0.455    0.99  3.900000e-02  1.650000e-02
+        fut_imb_q       -0.353    0.33 -2.140000e-01  1.350000e-02
+        fut_imb_o       -0.053    0.64 -2.310000e-01 -1.505000e-01
+  fut_imb_t_chg30         0.04    0.89  9.000000e-03  1.000000e-02
+       e_fut_imb5       -0.353    0.29 -1.530000e-01  1.700000e-02
+      e_fut_ofi60         0.29    0.31  6.950000e+00  4.805000e+00
+          agg_net       -0.042    0.14  5.070000e-01  6.375000e-01
+      agg_with_rs     887564.0    0.16  2.430371e+06  2.858587e+06
+    fut_vol_surge        0.454    0.20  8.140000e-01  1.101500e+00
+    fut_vol_accel        0.987    0.36  1.273000e+00  1.231500e+00
+  fut_vol_vs_norm        0.687    0.28  9.290000e-01  1.123500e+00
+ with_vol_share60        0.789    0.76  5.620000e-01  5.535000e-01
+with_vol_share300        0.545    0.53  5.200000e-01  5.305000e-01
+    cp_vol_tilt60        0.407    0.10  5.300000e-01  5.260000e-01
+  cp_vol_tilt_chg        0.047    0.77 -1.000000e-03 -2.900000e-02
+     opt_book_imb        0.592    0.08  9.110000e-01  8.435000e-01
+    opt_imb_chg30        0.004    0.32  9.000000e-03  5.000000e-03
+  opt_depth_ratio          0.8    0.38  8.915000e-01  9.750000e-01
+         hk_ratio         1.09    0.38  1.250000e+00  1.090000e+00
+     rest_with_rs   37868500.0    0.98  2.951143e+06  3.172332e+06
+      rest_opp_rs   13173680.0    0.83  3.236220e+06  3.042455e+06
+        fut_opp_q      HOLDING     NaN           NaN           NaN
+        fut_opp_o   DRAIN-SLOW     NaN           NaN           NaN
+       fut_pulled        False     NaN           NaN           NaN
+         absorb60  256866987.0    0.93  2.122745e+07  2.333294e+07
+      kyle_lambda     0.000316    0.09  1.100000e-03  1.500000e-03
+         fut_lead        0.017    0.36  4.200000e-02  4.000000e-02
+         opt_lead        0.098    0.97  1.200000e-02  1.750000e-02
+            basis        34.15    0.71  2.110000e+01  1.740000e+01
+      basis_chg60        -3.15    0.26  4.500000e-01 -3.000000e-01
+      e_basis_dev         7.35    0.92  5.500000e-01  1.325000e+00
+
+1b. the natural 'flow disagrees' conditions the 16 Nov trade tripped, and what the EARLIER trades that tripped them did:
+   agg_net<0                   : earlier trades tripping it 14 of 87, winners 8, sum +236.5 %, mean +16.89 %
+   fut_imb_q<0                 : earlier trades tripping it 48 of 87, winners 30, sum +399.2 %, mean +8.32 %
+   fut_imb_o<0                 : earlier trades tripping it 57 of 87, winners 30, sum +376.8 %, mean +6.61 %
+   e_fut_imb5<0                : earlier trades tripping it 46 of 87, winners 27, sum +352.2 %, mean +7.66 %
+   cp_vol_tilt60<0.5           : earlier trades tripping it 29 of 87, winners 12, sum +155.2 %, mean +5.35 %
+   fut_buildup_with False      : earlier trades tripping it 51 of 87, winners 25, sum +376.9 %, mean +7.39 %
+   fut fresh AGAINST           : earlier trades tripping it 21 of 87, winners 10, sum +198.8 %, mean +9.47 %
+   basis_chg60<0               : earlier trades tripping it 42 of 87, winners 19, sum +310.7 %, mean +7.40 %
+   opt_depth_ratio<1           : earlier trades tripping it 48 of 87, winners 28, sum +445.7 %, mean +9.29 %
+   fut_vol_surge<1             : earlier trades tripping it 47 of 87, winners 27, sum +409.4 %, mean +8.71 %
+   fut_vol_accel<1             : earlier trades tripping it 31 of 87, winners 17, sum +191.9 %, mean +6.19 %
+   fut_vol_vs_norm<1           : earlier trades tripping it 35 of 87, winners 22, sum +232.3 %, mean +6.64 %
+   oi_own_chg5>0               : earlier trades tripping it 39 of 87, winners 20, sum +211.2 %, mean +5.42 %
+   tripped 13 of 44.  For comparison, how many of the 44 each earlier trade tripped:
+   winners: median 16 (mean 16.5);  losers: median 16 (mean 16.8);  correlation of the count with the return -0.048
+       0-12 conditions tripped: 14 trades, winners 8, mean +15.27 %
+      13-16 conditions tripped: 33 trades, winners 18, mean +2.08 %
+      17-20 conditions tripped: 23 trades, winners 10, mean +11.26 %
+      21-44 conditions tripped: 17 trades, winners 11, mean +8.87 %
+
+2. measurement faults (all books, all 13 sessions):
+   cp_vol_tilt60      possible range [0.0, 1.0]: outside on 773 of 14819 trades (5.2 %); min -38.231, max 36.800
+   with_vol_share60   possible range [0.0, 1.0]: outside on 0 of 16557 trades (0.0 %); min 0.000, max 1.000
+   with_vol_share300  possible range [0.0, 1.0]: outside on 0 of 16557 trades (0.0 %); min 0.001, max 0.998
+   own_oi_share       possible range [0.0, 1.0]: outside on 0 of 16557 trades (0.0 %); min 0.013, max 0.455
+   fut_imb_q          possible range [-1.0, 1.0]: outside on 0 of 16557 trades (0.0 %); min -0.970, max 0.972
+   fut_imb_o          possible range [-1.0, 1.0]: outside on 0 of 16557 trades (0.0 %); min -0.899, max 0.881
+   agg_net            possible range [-1.0, 1.0]: outside on 0 of 16557 trades (0.0 %); min -1.000, max 1.000
+   opt_book_imb       possible range [-1.0, 1.0]: outside on 0 of 16557 trades (0.0 %); min -0.377, max 0.992
+   fut_lead           possible range [-1.0, 1.0]: outside on 0 of 16557 trades (0.0 %); min -0.376, max 0.338
+   fut_oi_chg5        exactly zero on 0.3 % of 16495 trades; missing on 0.4 %; 1 %..99 % -1.425e+05..6.319e+04, max |x| 1.617e+07
+   fut_oi_chg30       exactly zero on 0.0 % of 16041 trades; missing on 3.1 %; 1 %..99 % -4.049e+05..1.568e+07, max |x| 1.668e+07
+   oi_own_chg5        exactly zero on 0.0 % of 16495 trades; missing on 0.4 %; 1 %..99 % -5.641e+06..1.159e+06, max |x| 1.429e+07
+   oi_other_chg5      exactly zero on 0.0 % of 16495 trades; missing on 0.4 %; 1 %..99 % -1.87e+06..3.649e+06, max |x| 7.626e+06
+   oi_net_help5       exactly zero on 0.0 % of 16495 trades; missing on 0.4 %; 1 %..99 % -1.523e+07..2.273e+07, max |x| 5.192e+07
+   pcr_chg30          exactly zero on 0.8 % of 16505 trades; missing on 0.3 %; 1 %..99 % -0.369..0.474, max |x| 0.86
+   fut_imb_t_chg30    exactly zero on 2.2 % of 16554 trades; missing on 0.0 %; 1 %..99 % -0.066..0.071, max |x| 0.214
+   opt_imb_chg30      exactly zero on 5.3 % of 16554 trades; missing on 0.0 %; 1 %..99 % -0.046..0.1025, max |x| 0.281
+   fut_lead           exactly zero on 0.2 % of 16557 trades; missing on 0.0 %; 1 %..99 % -0.126..0.259, max |x| 0.376
+   opt_lead           exactly zero on 0.5 % of 16557 trades; missing on 0.0 %; 1 %..99 % -0.107..0.14, max |x| 0.523
+   kyle_lambda        exactly zero on 0.0 % of 16557 trades; missing on 0.0 %; 1 %..99 % -0.0001964..0.004939, max |x| 0.01154
+   fut_oi_chg30 above 1,000,000 contracts (a jump no 30 minutes produce): 628 trades on days ['2026-10-19', '2026-10-21', '2026-10-26', '2026-10-27', '2026-10-29', '2026-11-03', '2026-11-04', '2026-11-09', '2026-11-11', '2026-11-12', '2026-11-16']
+   rest_with_rs: median 3,080,519; share at or under Rs 20 lakh (about one lot at the touch) 42 %; most common values {1480000.0: np.int64(1149), 1620000.0: np.int64(1051), 1640000.0: np.int64(988)}
+   rest_opp_rs: median 3,191,240; share at or under Rs 20 lakh (about one lot at the touch) 41 %; most common values {1480000.0: np.int64(1223), 1620000.0: np.int64(1070), 1640000.0: np.int64(993)}
+   fut_buildup_with: {np.False_: np.int64(10354), np.True_: np.int64(6085), <NA>: np.int64(118)}
+      apex       share of entries with fut_buildup_with False: 88 %  (n 26)
+      c20        share of entries with fut_buildup_with False: 56 %  (n 946)
+      c20_twin   share of entries with fut_buildup_with False: 58 %  (n 752)
+      control    share of entries with fut_buildup_with False: 58 %  (n 464)
+      edge       share of entries with fut_buildup_with False: 65 %  (n 225)
+      fade       share of entries with fut_buildup_with False: 96 %  (n 28)
+      fade_old   share of entries with fut_buildup_with False: 75 %  (n 1211)
+      gen2_n     share of entries with fut_buildup_with False: 76 %  (n 4203)
+      gen2_p     share of entries with fut_buildup_with False: 69 %  (n 1073)
+      gen2_s     share of entries with fut_buildup_with False: 64 %  (n 1513)
+      lvl        share of entries with fut_buildup_with False: 62 %  (n 627)
+      spot       share of entries with fut_buildup_with False: 46 %  (n 2758)
+      straddle   share of entries with fut_buildup_with False: 49 %  (n 61)
+      t28        share of entries with fut_buildup_with False: 59 %  (n 2252)
+      thrust     share of entries with fut_buildup_with False: 68 %  (n 85)
+      v1_grid    share of entries with fut_buildup_with False: 42 %  (n 333)
+   fut_opp_q classes: {'REFILLING': np.int64(6213), 'HOLDING': np.int64(3889), 'DRAIN-FAST': np.int64(3463), 'DRAIN-SLOW': np.int64(1831), 'PULLED': np.int64(1036), '—': np.int64(125)}
+   by-day share of trades with agg_net exactly +1 or -1 (all volume on one side of a mid-tick rule): 0.001

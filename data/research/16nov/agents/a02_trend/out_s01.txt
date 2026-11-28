@@ -1,0 +1,136 @@
+rows 17387 cols 520
+c20_9y n 88 win 0.534 mean 7.7 sum 677.4 days 13
+c20_9s n 90 win 0.533 mean 7.11 sum 640.2 days 13
+c20_9v n 95 win 0.526 mean 6.59 sum 625.7 days 13
+c20_9x n 95 win 0.505 mean 6.33 sum 601.4 days 13
+c20_9t n 108 win 0.639 mean 3.09 sum 333.7 days 13
+conductor n 103 win 0.524 mean 5.99 sum 616.6 days 13
+
+coverage of the trend items on c20_9y (non-missing of 88):
+er_day           n  84 days 13 dtype float64        min 0.00 q25 0.04 med 0.08 q75 0.15 max 0.43
+er60             n  60 days 12 dtype float64        min 0.00 q25 0.05 med 0.10 q75 0.17 max 0.36
+er30             n  72 days 12 dtype float64        min 0.00 q25 0.07 med 0.12 q75 0.22 max 0.46
+dir60            n  60 days 12 dtype float64        min -1.00 q25 -1.00 med 1.00 q75 1.00 max 1.00
+regime           n  88 days 13 dtype str            {'DIRECTIONAL': 24, 'UNCERTAIN': 21, 'COMPRESSION': 19, 'RANGE': 14, 'WARMING': 8, 'EXHAUSTION': 1, 'BREAKOUT': 1}
+regime_with      n  88 days 13 dtype boolean        {'True': 58, 'False': 30}
+regime_ext_pct   n  88 days 13 dtype float64        min 1.00 q25 40.75 med 66.50 q75 86.00 max 100.00
+regime_broke     n  88 days 13 dtype int64          {'0': 80, '1': 5, '-1': 3}
+hmm_state        n  88 days 13 dtype float64        {'1.0': 37, '2.0': 34, '0.0': 9, '3.0': 8}
+hmm_p            n  88 days 13 dtype float64        min 0.51 q25 0.74 med 0.88 q75 0.95 max 1.00
+hmm_drift        n  88 days 13 dtype float64        min -2.20 q25 -0.23 med 0.00 q75 0.20 max 2.20
+chop30           n  72 days 12 dtype float64        min 2.19 q25 4.55 med 8.16 q75 14.42 max 2616.00
+chop60           n  60 days 12 dtype float64        min 2.80 q25 5.72 med 9.65 q75 19.25 max 6442.00
+reversals60      n  60 days 12 dtype float64        min 20.00 q25 25.75 med 28.50 q75 31.00 max 38.00
+ma_stack         n  61 days 12 dtype float64        min 0.00 q25 2.00 med 2.00 q75 3.00 max 3.00
+ma20_slope       n  75 days 12 dtype float64        min -33.08 q25 -2.79 med 3.95 q75 7.85 max 21.52
+vwap_ext         n  88 days 13 dtype float64        min -110.70 q25 -13.85 med 22.60 q75 51.35 max 224.60
+vwap_z           n  88 days 13 dtype float64        min -3.30 q25 -0.40 med 0.95 q75 2.16 max 5.94
+vwap_side_with   n  88 days 13 dtype boolean        {'True': 59, 'False': 29}
+vwap_cross_n     n  88 days 13 dtype float64        min 1.00 q25 11.00 med 30.00 q75 69.25 max 127.00
+pos_in_range     n  88 days 13 dtype float64        min 0.00 q25 0.26 med 0.52 q75 0.78 max 1.00
+pos_dir          n  88 days 13 dtype float64        min 0.12 q25 0.40 med 0.66 q75 0.87 max 1.00
+give             n  88 days 13 dtype float64        min 0.00 q25 0.12 med 0.27 q75 0.47 max 0.84
+new_highs        n  88 days 13 dtype int64          min 0.00 q25 5.00 med 68.00 q75 109.00 max 306.00
+new_lows         n  88 days 13 dtype int64          min 0.00 q25 7.00 med 49.00 q75 90.00 max 382.00
+day_move_share   n  88 days 13 dtype float64        min -0.80 q25 -0.34 med 0.32 q75 0.59 max 0.90
+hh_hl5           n  78 days 13 dtype float64        {'3.0': 26, '2.0': 18, '1.0': 16, '4.0': 16, 'nan': 10, '0.0': 1, '5.0': 1}
+with_share30     n  72 days 12 dtype float64        min 0.40 q25 0.47 med 0.52 q75 0.57 max 0.73
+rsi14_1m         n  82 days 13 dtype float64        min 34.90 q25 49.40 med 57.45 q75 65.90 max 83.90
+z20              n  78 days 12 dtype float64        min -1.78 q25 0.16 med 0.83 q75 1.54 max 2.98
+imp_depth        n  87 days 13 dtype float64        min -0.03 q25 0.20 med 0.35 q75 0.48 max 0.86
+imp_with         n  87 days 13 dtype boolean        {'True': 52, 'False': 35, '<NA>': 1}
+imp_age_min      n  87 days 13 dtype float64        min 0.00 q25 4.74 med 8.66 q75 19.06 max 41.08
+
+all c20_9y trades:
+              day   time_in  rr   strike   entry  ret_pct                      reason       hold_s  delta_in  w_er_day  w_er60  w_dir60     w_regime  w_regime_with  w_vwap_side_with  w_pos_dir  w_ma_stack
+1145   2026-10-19  09:25:34  PE  23150.0  107.80   48.840          COUNCIL PREM_TRAIL    61.000000    -0.650       NaN     NaN      NaN  DIRECTIONAL           True              True     0.8444         NaN
+1146   2026-10-19  09:35:16  CE  23000.0  149.25    8.911           COUNCIL FWD_TRAIL   230.000000     0.701    0.0039     NaN      NaN  DIRECTIONAL           True              True     0.6705         NaN
+1147   2026-10-19  09:52:13  PE  23150.0   92.40  -16.234                  COUNCIL SL    49.000000    -0.599    0.0033     NaN      NaN  COMPRESSION           True             False     0.3138         NaN
+1148   2026-10-19  09:55:07  PE  23150.0   99.75   29.273           COUNCIL FWD_TRAIL   342.000000    -0.627    0.0400     NaN      NaN  COMPRESSION           True             False     0.3560         NaN
+1149   2026-10-19  10:19:48  CE  23000.0  111.65   -0.761             COUNCIL BE_LOCK   382.000000     0.689    0.0339  0.1054     -1.0        RANGE           True             False     0.5305         2.0
+1150   2026-10-19  10:30:06  CE  23050.0  105.60  -14.583                  COUNCIL SL    94.000000     0.661    0.0150  0.1994      1.0    UNCERTAIN           True              True     0.7057         3.0
+1151   2026-10-19  10:34:15  PE  23150.0  107.45   23.965           COUNCIL FWD_TRAIL   499.000000    -0.687    0.0271  0.0231      1.0        RANGE           True             False     0.4759         3.0
+1152   2026-10-19  11:34:58  PE  23050.0   77.15   16.073           COUNCIL FWD_TRAIL   393.000000    -0.602    0.0779  0.1651      1.0    UNCERTAIN           True              True     0.7536         3.0
+1153   2026-10-19  11:51:14  PE  23050.0   98.80   20.040                COUNCIL TIME   900.000000    -0.689    0.0696  0.1394      1.0  COMPRESSION           True              True     0.8764         3.0
+1154   2026-10-19  12:16:20  PE  22950.0   77.05  -15.574                  COUNCIL SL    61.000000    -0.607    0.1007  0.3567      1.0      WARMING           True              True     0.9972         3.0
+1155   2026-10-19  12:41:36  PE  22950.0   73.80  -13.957                  COUNCIL SL    81.000000    -0.615    0.0939  0.1861      1.0  DIRECTIONAL           True              True     0.9757         3.0
+1156   2026-10-19  12:50:10  PE  22950.0   73.60  -15.625                  COUNCIL SL   777.000000    -0.625    0.0877     NaN      NaN      WARMING           True              True     0.9811         NaN
+1157   2026-10-19  13:10:36  PE  22950.0   72.80   50.481                COUNCIL TIME   900.000000    -0.648    0.0896     NaN      NaN        RANGE           True              True     0.9565         NaN
+1158   2026-10-19  13:44:35  PE  22900.0   69.95  -14.010                  COUNCIL SL   300.000000    -0.654    0.0994     NaN      NaN    UNCERTAIN           True              True     0.9631         NaN
+2582   2026-10-21  09:46:49  CE  23050.0  195.10  -12.199           COUNCIL FWD_TRAIL   264.000000     0.549    0.2673     NaN      NaN  DIRECTIONAL          False              True     0.7114         NaN
+2583   2026-10-21  11:15:11  PE  23000.0  182.75   80.930           COUNCIL FWD_TRAIL  4514.000000    -0.523    0.0392  0.0188      1.0  COMPRESSION          False              True     0.8626         2.0
+2584   2026-10-21  13:16:29  PE  22800.0  212.10   -1.909           COUNCIL FWD_TRAIL  2504.000000    -0.558    0.1508  0.0278      1.0   EXHAUSTION           True              True     0.9509         2.0
+2585   2026-10-21  14:34:54  PE  22750.0  192.95   -1.658           COUNCIL FWD_TRAIL  1475.000000    -0.544    0.1541  0.1459      1.0  COMPRESSION          False              True     0.9465         1.0
+3889   2026-10-26  09:49:27  CE  22450.0  158.70   90.989           COUNCIL FWD_TRAIL   705.000000     0.579    0.0516     NaN      NaN      WARMING          False              True     0.5187         NaN
+3890   2026-10-26  10:31:50  PE  22750.0  135.40   18.242           COUNCIL RAMP_LOCK   532.000000    -0.524    0.1670  0.2486     -1.0      WARMING          False             False     0.1537         1.0
+3891   2026-10-26  11:20:00  PE  22700.0  144.00   19.792           COUNCIL RAMP_LOCK   986.000000    -0.564    0.0818  0.1519      1.0        RANGE          False             False     0.3376         1.0
+3892   2026-10-26  13:42:13  CE  22650.0  135.25   22.736           COUNCIL RAMP_LOCK  1739.000000     0.582    0.0625     NaN      NaN    UNCERTAIN          False              True     0.8310         NaN
+5613   2026-10-27  09:28:07  CE  22650.0  128.60    2.605           COUNCIL FWD_TRAIL   265.000000     0.634       NaN     NaN      NaN        RANGE           True              True     0.9803         NaN
+5614   2026-10-27  09:40:34  CE  22700.0  114.80   -9.669           COUNCIL FWD_TRAIL   335.000000     0.612    0.2954     NaN      NaN    UNCERTAIN           True              True     0.9566         NaN
+5615   2026-10-27  10:00:37  CE  22700.0  121.30    5.235           COUNCIL FWD_TRAIL   366.000000     0.676    0.2263     NaN      NaN    UNCERTAIN           True              True     1.0000         NaN
+5616   2026-10-27  10:17:04  PE  22850.0  123.60   26.294           COUNCIL FWD_TRAIL   289.000000    -0.686    0.0908  0.1074     -1.0  DIRECTIONAL           True             False     0.2810         2.0
+5617   2026-10-27  10:34:07  CE  22700.0   94.65   13.312                COUNCIL TIME   900.000000     0.610    0.0435  0.0559      1.0  COMPRESSION           True              True     0.5843         2.0
+5618   2026-10-27  11:29:35  CE  22700.0   88.50    1.638                COUNCIL TIME   900.000000     0.649    0.0823  0.0666      1.0  DIRECTIONAL           True              True     0.6390         2.0
+5619   2026-10-27  11:47:10  PE  22800.0   87.95  -14.554                  COUNCIL SL    81.000000    -0.676    0.0359  0.0618      1.0  DIRECTIONAL           True              True     0.3823         3.0
+5620   2026-10-27  12:31:47  CE  22700.0   92.50   42.649            COUNCIL GIVEBACK   836.000000     0.728    0.0774  0.0521      1.0  COMPRESSION           True              True     0.7753         3.0
+5621   2026-10-27  12:52:25  PE  22850.0   78.70   33.100                COUNCIL TIME   900.000000    -0.687    0.0593  0.0918     -1.0        RANGE           True             False     0.2173         2.0
+5622   2026-10-27  13:08:53  PE  22750.0   54.95   44.040            COUNCIL GIVEBACK   883.000000    -0.572    0.0317  0.0733      1.0        RANGE           True              True     0.5314         3.0
+5623   2026-10-27  13:57:45  PE  22750.0   77.30    8.150                COUNCIL TIME   900.000000    -0.718    0.0119     NaN      NaN    UNCERTAIN           True              True     0.7532         NaN
+5624   2026-10-27  14:15:03  PE  22700.0   68.95   -0.363             COUNCIL BE_LOCK   211.000000    -0.705    0.0292     NaN      NaN    UNCERTAIN           True              True     1.0000         NaN
+5625   2026-10-27  14:36:18  CE  22700.0   40.60   79.680          COUNCIL PREM_TRAIL   261.000000     0.552    0.0064     NaN      NaN  DIRECTIONAL           True             False     0.2821         NaN
+6818   2026-10-29  09:43:44  CE  22700.0  174.60   45.361           COUNCIL FWD_TRAIL  4087.000000     0.526    0.1263     NaN      NaN    UNCERTAIN          False             False     0.6046         NaN
+6819   2026-10-29  11:15:48  PE  22900.0  179.05  -11.784           COUNCIL FWD_TRAIL  3197.000000    -0.552    0.1583  0.1226     -1.0    UNCERTAIN          False             False     0.1618         0.0
+6820   2026-10-29  12:59:58  PE  22900.0  176.25  -12.227           COUNCIL FWD_TRAIL  2048.000000    -0.566    0.1012  0.1001      1.0    UNCERTAIN          False             False     0.1990         1.0
+6821   2026-10-29  14:12:39  CE  22850.0  174.55   13.778           COUNCIL RAMP_LOCK   945.000000     0.572    0.1313  0.2164      1.0        RANGE          False              True     0.9183         2.0
+8157   2026-11-03  09:26:00  CE  23550.0   94.45    0.582             COUNCIL BE_LOCK   320.000000     0.603       NaN     NaN      NaN    UNCERTAIN           True              True     0.9929         NaN
+8158   2026-11-03  09:48:05  CE  23550.0  110.55  -13.478           COUNCIL FWD_TRAIL   865.000000     0.686    0.3150     NaN      NaN      WARMING           True              True     1.0000         NaN
+8159   2026-11-03  10:14:32  CE  23550.0  105.80   10.444                COUNCIL TIME   900.000000     0.677    0.2925     NaN      NaN    UNCERTAIN           True              True     0.9448         3.0
+8160   2026-11-03  11:04:32  PE  23700.0   93.70    0.427             COUNCIL BE_LOCK   129.000000    -0.674    0.2258  0.1192     -1.0    UNCERTAIN           True             False     0.1221         2.0
+8161   2026-11-03  11:37:00  CE  23600.0   86.00    7.442                COUNCIL TIME   900.000000     0.659    0.1965  0.0223      1.0  DIRECTIONAL           True              True     0.9387         3.0
+8162   2026-11-03  12:10:34  PE  23700.0   80.95   -0.556             COUNCIL BE_LOCK   128.000000    -0.642    0.1568  0.1232     -1.0  DIRECTIONAL           True             False     0.1634         2.0
+8163   2026-11-03  12:29:01  CE  23600.0   90.90  -16.062                  COUNCIL SL   456.000000     0.705    0.1530  0.0513      1.0    UNCERTAIN           True              True     0.8495         3.0
+8164   2026-11-03  12:49:49  CE  23600.0   90.45    6.412                COUNCIL TIME   900.000000     0.712    0.1390  0.0159     -1.0    UNCERTAIN           True              True     0.8631         3.0
+8165   2026-11-03  13:16:51  CE  23650.0   84.20    5.701                COUNCIL TIME   900.000000     0.724    0.1651  0.2184      1.0  DIRECTIONAL           True              True     0.9960         3.0
+9295   2026-11-04  10:34:58  PE  23900.0  224.10   -2.722           COUNCIL FWD_TRAIL   699.000000    -0.561    0.1103  0.1908      1.0  DIRECTIONAL          False              True     0.4017         2.0
+9296   2026-11-04  10:54:25  CE  23800.0  202.75  -11.147           COUNCIL FWD_TRAIL   285.000000     0.535    0.1497  0.1798     -1.0        RANGE          False             False     0.5975         1.0
+9297   2026-11-04  11:11:10  PE  23850.0  214.70  -10.084           COUNCIL FWD_TRAIL   438.000000    -0.550    0.0763  0.2163      1.0  COMPRESSION          False              True     0.5890         2.0
+9298   2026-11-04  11:27:55  CE  23750.0  214.65   -8.875           COUNCIL FWD_TRAIL   380.000000     0.560    0.0421  0.0633     -1.0  DIRECTIONAL          False             False     0.4843         1.0
+9299   2026-11-04  12:04:24  PE  23800.0  203.50    0.934           COUNCIL FWD_TRAIL  1118.000000    -0.537    0.0527  0.0141      1.0      WARMING          False              True     0.6758         1.0
+10648  2026-11-06  10:27:11  CE  24550.0  203.80    9.544           COUNCIL FWD_TRAIL   506.000000     0.567    0.2628  0.2479      1.0  COMPRESSION          False              True     0.8914         1.0
+10649  2026-11-06  10:46:29  PE  24650.0  193.15    5.540           COUNCIL FWD_TRAIL  1000.000000    -0.539    0.1750  0.0333     -1.0        RANGE           True             False     0.2632         3.0
+10650  2026-11-06  14:09:29  CE  24750.0  190.55   71.609  TIME (council forced flat)  4231.000000     0.556    0.1445  0.2762      1.0  DIRECTIONAL          False              True     0.8691         1.0
+12865  2026-11-09  09:26:56  CE  24850.0  176.80  -12.528           COUNCIL FWD_TRAIL   173.000000     0.687       NaN     NaN      NaN  DIRECTIONAL           True              True     0.4098         NaN
+12866  2026-11-09  09:35:30  PE  25000.0  142.00    6.972           COUNCIL FWD_TRAIL   411.000000    -0.615    0.3103     NaN      NaN        RANGE           True              True     0.8462         NaN
+12867  2026-11-09  09:45:30  CE  24850.0  152.65   -8.909           COUNCIL FWD_TRAIL    98.000000     0.682    0.1590     NaN      NaN    UNCERTAIN           True              True     0.3646         NaN
+12868  2026-11-09  09:55:08  PE  25000.0  137.40   -5.240           COUNCIL FWD_TRAIL   252.000000    -0.647    0.2046     NaN      NaN  COMPRESSION           True              True     0.7837         NaN
+12869  2026-11-09  10:20:17  CE  24850.0  139.25   -6.176           COUNCIL FWD_TRAIL   256.000000     0.691    0.1334  0.0343      1.0    UNCERTAIN           True              True     0.3401         3.0
+12870  2026-11-09  10:27:17  PE  24950.0  102.45  -14.592           COUNCIL FWD_TRAIL   178.000000    -0.603    0.1692  0.1223      1.0  DIRECTIONAL           True              True     0.8512         3.0
+12871  2026-11-09  10:38:11  PE  24950.0  115.85   12.430           COUNCIL FWD_TRAIL   455.000000    -0.638    0.1881  0.0835      1.0  DIRECTIONAL           True              True     0.9183         3.0
+12872  2026-11-09  10:56:20  CE  24850.0  107.55  -14.365                  COUNCIL SL   104.000000     0.628    0.1181  0.0356     -1.0  DIRECTIONAL           True             False     0.2947         2.0
+12873  2026-11-09  11:13:11  CE  24800.0  115.95   14.187           COUNCIL FWD_TRAIL   218.000000     0.676    0.1591  0.0960     -1.0  DIRECTIONAL           True             False     0.1839         2.0
+12874  2026-11-09  11:33:14  CE  24900.0  112.05   61.089          COUNCIL PREM_TRAIL   311.000000     0.654    0.0799  0.0510      1.0     BREAKOUT           True              True     0.5254         3.0
+12875  2026-11-09  11:44:20  PE  25050.0  113.30  -14.298                  COUNCIL SL    34.000000    -0.630    0.0302  0.2306     -1.0    UNCERTAIN           True             False     0.3942         1.0
+12876  2026-11-09  11:51:29  PE  25050.0  118.50  -13.460           COUNCIL FWD_TRAIL   131.000000    -0.648    0.0269  0.1395     -1.0    UNCERTAIN           True             False     0.4215         2.0
+12877  2026-11-09  11:56:07  PE  25050.0  125.40   19.697           COUNCIL FWD_TRAIL   531.000000    -0.676    0.0617  0.1020     -1.0        RANGE           True             False     0.4842         2.0
+12878  2026-11-09  12:16:33  PE  25000.0  121.60   19.613                COUNCIL TIME   900.000000    -0.684    0.0629  0.0002      1.0  COMPRESSION           True              True     0.6860         3.0
+12879  2026-11-09  12:39:44  CE  24850.0   98.05    7.649                COUNCIL TIME   900.000000     0.653    0.0606  0.2084     -1.0      WARMING           True             False     0.2947         2.0
+12880  2026-11-09  13:02:07  CE  24900.0   92.60    0.594             COUNCIL BE_LOCK    79.000000     0.651    0.0549  0.0554      1.0  COMPRESSION           True              True     0.4560         3.0
+12881  2026-11-09  13:11:29  PE  25000.0  103.95   41.414            COUNCIL GIVEBACK   455.000000    -0.670    0.0444  0.0185      1.0  DIRECTIONAL           True              True     0.6637         2.0
+12882  2026-11-09  13:31:53  CE  24850.0   77.20   -0.842             COUNCIL BE_LOCK   342.000000     0.634    0.0516  0.0033      1.0  COMPRESSION           True             False     0.2142         2.0
+12883  2026-11-09  13:46:30  CE  24900.0   63.85    2.976           COUNCIL FWD_TRAIL   636.000000     0.594    0.0392  0.0238      1.0  COMPRESSION           True             False     0.3428         3.0
+12884  2026-11-09  14:02:29  PE  25000.0   88.15  -14.294                  COUNCIL SL    65.000000    -0.718    0.0352  0.0637      1.0  COMPRESSION           True             False     0.6275         2.0
+14432  2026-11-11  12:18:45  PE  25450.0  274.00    8.358           COUNCIL FWD_TRAIL  1867.000000    -0.554    0.0275  0.1216      1.0        RANGE          False              True     0.4965         2.0
+14433  2026-11-11  14:00:35  PE  25300.0  264.90   -9.022           COUNCIL FWD_TRAIL   261.000000    -0.532    0.0667  0.2580      1.0  DIRECTIONAL          False              True     0.8037         1.0
+14434  2026-11-11  14:17:26  CE  25200.0  263.25   -3.419           COUNCIL FWD_TRAIL  1678.000000     0.546    0.0572  0.1833     -1.0  DIRECTIONAL          False             False     0.1979         0.0
+15404  2026-11-12  10:08:22  CE  25350.0  223.60   -8.699           COUNCIL FWD_TRAIL   168.000000     0.534    0.4269     NaN      NaN  COMPRESSION          False              True     0.9231         NaN
+15405  2026-11-12  11:49:21  PE  25350.0  224.15   10.350           COUNCIL FWD_TRAIL  1985.000000    -0.542    0.0999  0.1734      1.0      WARMING          False              True     0.4071         1.0
+15406  2026-11-12  12:53:26  CE  25200.0  211.55   -2.931           COUNCIL FWD_TRAIL  1390.000000     0.537    0.0319  0.1202     -1.0  DIRECTIONAL          False             False     0.4151         2.0
+15407  2026-11-12  13:45:24  CE  25200.0  213.10   -3.003           COUNCIL FWD_TRAIL   776.000000     0.546    0.0410  0.0869      1.0        RANGE          False             False     0.4825         3.0
+16273  2026-11-13  09:41:19  CE  25150.0  176.00    5.085           COUNCIL FWD_TRAIL  1378.000000     0.523    0.0834     NaN      NaN  COMPRESSION          False              True     0.6616         NaN
+16274  2026-11-13  10:53:35  CE  25200.0  182.50  -12.575           COUNCIL FWD_TRAIL   593.000000     0.545    0.0978  0.0567      1.0  COMPRESSION          False              True     0.8857         2.0
+16275  2026-11-13  12:36:27  PE  25200.0  184.75   -7.686           COUNCIL FWD_TRAIL  2555.000000    -0.570    0.0282     NaN      NaN  COMPRESSION          False              True     0.7402         NaN
+16276  2026-11-13  14:29:46  PE  25150.0  167.65  -12.795           COUNCIL FWD_TRAIL   211.000000    -0.568    0.0452  0.1365      1.0    UNCERTAIN          False              True     0.8514         1.0
+17263  2026-11-16  10:03:41  CE  25300.0  111.50  -14.933                  COUNCIL SL  1211.030451     0.530    0.0759     NaN      NaN  DIRECTIONAL          False              True     0.7076         NaN
+
+reasons: {'COUNCIL FWD_TRAIL': 46, 'COUNCIL SL': 12, 'COUNCIL TIME': 12, 'COUNCIL BE_LOCK': 7, 'COUNCIL RAMP_LOCK': 4, 'COUNCIL PREM_TRAIL': 3, 'COUNCIL GIVEBACK': 3, 'TIME (council forced flat)': 1}
+why sample: ['COUNCIL EXP brk v=-50', 'COUNCIL EXP brk v=+53', 'COUNCIL EXP brk v=-20', 'COUNCIL EXP brk v=-21', 'COUNCIL EXP brk v=+25']

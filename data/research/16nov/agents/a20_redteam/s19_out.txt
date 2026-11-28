@@ -1,0 +1,11 @@
+today's account: first 8 sessions 924.9  the 5 sessions from 9 Nov 10.6  trades 68 / 35
+ rule     frozen                                                       what  first8_diff  first8_better  first8_worse  fwd5_diff  fwd5_better  fwd5_worse  fwd5_account  fwd5_trades  fwd5_losers                      fwd_by_day
+R-002 2026-11-07 on a normal_day, enter only if ER60 >= 0.35 and DIR60 = d        -393.1              1             4       32.5            3           1          43.2           22           11 09:+0 11:-9 12:+4 13:+24 16:+14
+R-003 2026-11-07 enter only if BREADTH_DIR >= 0.60 at the trigger second; o          0.0              0             0        0.0            0           0          10.6           35           20   09:+0 11:+0 12:+0 13:+0 16:+0
+R-004 2026-11-07 on a normal_day, no council entry with a trigger time at o       -161.6              1             4       12.9            2           1          23.6           27           14  09:+0 11:-9 12:+6 13:+16 16:+0
+R-005 2026-11-07 no entry with a trigger time at or after 14:30:00 (LAST_EN          0.0              0             0        0.0            0           0          10.6           35           20   09:+0 11:+0 12:+0 13:+0 16:+0
+R-019 2026-11-09 enter only if weather_trig.agree_same >= 7 at the trigger         134.1              5             3      -28.6            1           3         -17.9           20           12  09:-24 11:-2 12:-9 13:+5 16:+0
+R-020 2026-11-09 enter only if weather_trig.agree_same >= 6 at the trigger        -175.2              2             3       87.7            2           1          98.3           28           15 09:+77 11:+20 12:-9 13:+0 16:+0
+baseline on the 5 forward sessions: trades 35 losers 20
+
+note: the replays run tonight's code and book list, so agree_same is counted over today's older books; the rules were frozen on the live photographs of the time.

@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 import sys
+import heapq
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -102,7 +103,11 @@ def simulate_day(day, books, members, order, reg=None, admit=None, price_at=None
             msg = admit(trig, m, t, closed, books)
         return msg
 
-    for trig, _prio, m, t in _trades(books, members, order):
+    events = [(trig, priority, n, m, t) for n, (trig, priority, m, t) in enumerate(_trades(books, members, order))]
+    heapq.heapify(events)
+    next_event = len(events)
+    while events:
+        trig, _prio, _seq, m, t = heapq.heappop(events)
         promised = False                       # this trigger was checked before a filler was let go for it
         if held is None and closed_at == (trig, m["book"]):
             # the book whose trade the account left on this second cannot re-fire on it (Conductor._step drops it),
@@ -130,6 +135,17 @@ def simulate_day(day, books, members, order, reg=None, admit=None, price_at=None
                 can = (h is not None and what in ("occupied", "pending") and held[3] >= 2 and cond.may_take_over(m)
                        and refusal(trig, m, t, taken[:-1]) is None)
                 promised = can
+                if can and day >= "2026-11-18" and trig > float(h["t_in"]) and _exit_in_flight(held[4], trig):
+                    can = promised = False
+                if can and day >= "2026-11-18" and trig > float(h["t_in"]):
+                    if h.get("key") == t.get("key"):
+                        can = promised = False
+                    elif float(t["t_in"]) > trig:
+                        heapq.heappush(events, (float(t["t_in"]), _prio, next_event, m, t))
+                        next_event += 1
+                        counts[what] += 1
+                        log.append({"t": trig, "event": "takeover_wait", "book": m["book"]})
+                        continue
                 if can and trig <= float(h["t_in"]):
                     # Conductor._handover: the filler's entry had not filled, or fills on this very step. Nothing was
                     # bought, so nothing is sold: the filler's trade is not the account's at all.
@@ -141,6 +157,10 @@ def simulate_day(day, books, members, order, reg=None, admit=None, price_at=None
                     held = None
                 elif can and price_at is not None and not _exit_in_flight(held[4], trig):
                     px = price_at(h, trig)                     # Conductor._takeover: the filler's trade is sold now
+                    if px and day >= "2026-11-18":
+                        available = cap - h["pnl_rs"] + (float(px) - h["entry"]) * h["qty"]
+                        if available < float(t["entry"]) * config.LOT_SIZE:
+                            px = None
                 if held is None:
                     pass
                 elif px:
@@ -178,7 +198,10 @@ def simulate_day(day, books, members, order, reg=None, admit=None, price_at=None
         occupied_s += float(t["t_out"]) - trig
         taken.append({"src": m["book"], "rule": m.get("rule"), "standing": m.get("standing"), "tier": cond.tier_of(m), "key": t.get("key"),
                       "strike": t.get("strike"), "rr": t.get("rr"), "trigger_t": trig, "t_in": t["t_in"], "t_out": t["t_out"],
-                      "time_in": t.get("time_in"), "time_out": t.get("time_out"), "entry": px, "exit": float(t["exit"]),
+                      "time_in": t.get("time_in"), "time_out": t.get("time_out"), "spot_in": t.get("spot_in"), "entry": px, "exit": float(t["exit"]),
+                      "entry_bid": t.get("entry_bid"), "entry_ask": t.get("entry_ask"),
+                      "exit_bid": t.get("exit_bid"), "exit_ask": t.get("exit_ask"),
+                      "exit_quote_age": t.get("exit_quote_age"),
                       "lots": lots, "qty": qty, "pnl_rs": pnl, "ret_pct": t.get("ret_pct"), "reason": t.get("reason"),
                       "why": t.get("why"), "capital_after": cap})
     wins = sum(1 for x in taken if x["pnl_rs"] > 0)
@@ -201,11 +224,14 @@ def simulate(days_books, pool, asof="", order=None, policy=None, price_at=None, 
             members = cond.shadow_members(policy, members, order_, day, f"policy {policy}")
         # price_at(day, held_trade, when) prices a take-over; bench: a dict switches the fillers' bench on. Without
         # them a day with a take-over or a benched filler is NOT the engine's day (see simulate_day).
+        admit_cb = cond.offline_admit(policy) if policy else None
+        if not admit_cb and day >= "2026-11-21":
+            admit_cb = cond.offline_admit("regime")
         out[day] = simulate_day(day, books, members, order_,
-                                admit=cond.offline_admit(policy) if policy else None,
+                                admit=admit_cb,
                                 price_at=(lambda held, when, day=day: price_at(day, held, when)) if price_at else None,
                                 bench=bench,
-                                guards=() if policy == "v1" else cond.active_guards(pool, day, asof))
+                                guards=() if policy in ("v1", "normal_duo", "regime") else cond.active_guards(pool, day, asof))
         out[day]["pool_n"] = len(members)
     return out
 

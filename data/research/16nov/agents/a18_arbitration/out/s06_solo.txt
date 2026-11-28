@@ -1,0 +1,102 @@
+                                         n  days   W  mean    sum  lead_sum
+book        exp   cls                                                      
+c20_8x      False shared                29     9  13   8.1  235.7     257.7
+                  solo, leader flat      5     4   2   3.7   18.7       0.0
+            True  shared                53     4  32   7.4  391.6     389.6
+                  solo, leader flat     11     4   1  -5.3  -58.6       0.0
+                  solo, leader holding   1     1   0 -14.1  -14.1       0.0
+c20_9e      False shared                29     9  13   8.9  257.7     257.7
+                  solo, leader flat      4     3   2   5.6   22.5       0.0
+            True  shared                52     4  37   3.0  158.0     465.9
+                  solo, leader flat     15     3   7  -2.8  -41.7       0.0
+                  solo, leader holding  23     3  16   2.0   45.9       0.0
+c20_9h      False shared                29     9  13   8.9  257.7     257.7
+                  solo, leader flat      4     3   2   5.6   22.5       0.0
+            True  shared                54     4  36   5.2  283.3     392.0
+                  solo, leader flat      8     3   0 -16.6 -133.0       0.0
+                  solo, leader holding  10     3   3  -6.7  -67.2       0.0
+c20_9s      False shared                24     9  13  12.2  293.7     293.7
+                  solo, leader flat      4     3   2   6.3   25.2       0.0
+            True  shared                56     4  33   7.5  421.8     421.8
+                  solo, leader flat      6     3   0 -16.8 -100.6       0.0
+c20_9t      False shared                31     9  18   2.4   75.9     245.2
+                  solo, leader flat      6     5   6   7.1   42.9       0.0
+                  solo, leader holding   1     1   1  15.6   15.6       0.0
+            True  shared                45     4  34   7.9  353.9     485.4
+                  solo, leader flat     11     3   4  -8.3  -90.8       0.0
+                  solo, leader holding  14     3   6  -4.6  -63.8       0.0
+c20_9v      False shared                29     9  14   9.4  271.9     257.7
+                  solo, leader flat      4     3   3   8.1   32.5       0.0
+            True  shared                56     4  33   7.5  421.8     421.8
+                  solo, leader flat      6     3   0 -16.8 -100.6       0.0
+c20_9x      False shared                29     9  13   8.9  257.7     257.7
+                  solo, leader flat      4     3   2   5.6   22.5       0.0
+            True  shared                56     4  33   7.5  421.8     421.8
+                  solo, leader flat      6     3   0 -16.8 -100.6       0.0
+fx_c20_9y   False shared                32     9  19   5.9  189.1     255.6
+                  solo, leader flat      1     1   1   5.0    5.0       0.0
+                  solo, leader holding   4     4   1  -6.4  -25.6       0.0
+            True  shared                52     4  38   4.9  254.4     450.8
+                  solo, leader flat      5     1   3  -2.8  -14.1       0.0
+                  solo, leader holding  48     3  31   1.0   46.9       0.0
+st15_c20_9y False shared                32     9  17   9.3  299.2     255.6
+                  solo, leader holding   1     1   1   3.2    3.2       0.0
+            True  shared                56     4  33   7.5  421.8     421.8
+tp_c20_9y   False shared                32     9  14   8.0  255.6     255.6
+            True  shared                56     4  33   8.6  479.8     421.8
+
+c20_9x entries that c20_9y did not take (the leader's own IV-rich / OI-wall vetoes, R-018, frozen 4 Nov), leader flat:
+            day    exp      time       key   ret                    why             reason  since_lead_exit_min
+33   2026-10-19   True  09:28:51  23050|PE -18.6  COUNCIL EXP brk v=-66  COUNCIL FWD_TRAIL                  2.2
+47   2026-10-19   True  14:33:20  22850|CE -16.1  COUNCIL EXP brk v=+20         COUNCIL SL                 43.7
+178  2026-10-21  False  10:39:47  22950|CE  -3.8  COUNCIL NORM pb v=+26  COUNCIL FWD_TRAIL                 48.6
+487  2026-11-03   True  13:54:06  23750|PE -13.9  COUNCIL EXP brk v=-25         COUNCIL SL                 22.2
+488  2026-11-03   True  14:18:35  23700|PE -20.2  COUNCIL EXP brk v=-29         COUNCIL SL                 46.7
+489  2026-11-03   True  14:24:49  23700|PE -15.1  COUNCIL EXP brk v=-28         COUNCIL SL                 53.0
+722  2026-11-09   True  14:30:40  25050|PE -16.6  COUNCIL EXP brk v=-22         COUNCIL SL                 27.1
+919  2026-11-11  False  13:20:11  25400|PE  23.4   COUNCIL NORM pb v=+1  COUNCIL FWD_TRAIL                 30.3
+920  2026-11-11  False  14:15:15  25250|CE  -7.9  COUNCIL NORM pb v=+92  COUNCIL FWD_TRAIL                 10.3
+952  2026-11-12  False  11:12:40  25350|PE  10.7  COUNCIL NORM pb v=-35  COUNCIL FWD_TRAIL                 61.5
+  all                              n 10  W  2  sum   -78.1  mean   -7.8  days 6
+  expiry                           n  6  W  0  sum  -100.6  mean  -16.8  days 3
+  normal                           n  4  W  2  sum   +22.5  mean   +5.6  days 3
+  from 5 Nov (after the freeze)    n  4  W  2  sum    +9.6  mean   +2.4  days 3
+  from 5 Nov, expiry               n  1  W  0  sum   -16.6  mean  -16.6  days 1
+  from 5 Nov, normal               n  3  W  2  sum   +26.2  mean   +8.7  days 2
+
+c20_9t solo entries (leader flat), normal days:
+            day      time       key   ret                   cls                    why              reason  since_lead_exit_min  lead_last_ret  hold_min
+183  2026-10-21  10:39:47  22950|CE   5.6     solo, leader flat  COUNCIL NORM pb v=+26  COUNCIL RENT_TRAIL                 48.6          -12.2       3.2
+185  2026-10-21  12:10:03  22850|PE  15.6  solo, leader holding  COUNCIL NORM pb v=-32  COUNCIL RENT_TRAIL                138.8          -12.2      20.3
+231  2026-10-26  11:44:44  22650|PE   6.0     solo, leader flat  COUNCIL NORM pb v=-41  COUNCIL RENT_TRAIL                  8.3           19.8       5.7
+233  2026-10-26  14:17:43  22700|CE   7.3     solo, leader flat  COUNCIL NORM pb v=+36  COUNCIL RENT_TRAIL                  6.5           22.7      31.0
+638  2026-11-06  11:05:12  24650|PE   5.4     solo, leader flat  COUNCIL NORM pb v=+18  COUNCIL RENT_TRAIL                  2.0            5.5      18.5
+922  2026-11-11  13:20:11  25400|PE  13.4     solo, leader flat   COUNCIL NORM pb v=+1  COUNCIL RENT_TRAIL                 30.3            8.4      24.0
+956  2026-11-12  11:12:40  25350|PE   5.1     solo, leader flat  COUNCIL NORM pb v=-35  COUNCIL RENT_TRAIL                 61.5           -8.7      30.0
+c20_9t solo entries, expiry days:
+            day      time       key   ret                   cls                    why              reason  since_lead_exit_min  lead_last_ret  hold_min
+49   2026-10-19  09:28:51  23050|PE -18.6     solo, leader flat  COUNCIL EXP brk v=-66   COUNCIL FWD_TRAIL                  2.2           48.8       2.4
+51   2026-10-19  09:37:13  23100|CE  -6.7  solo, leader holding  COUNCIL EXP brk v=+54   COUNCIL FWD_TRAIL                 10.6           48.8       1.9
+55   2026-10-19  10:30:09  23050|CE -14.3  solo, leader holding  COUNCIL EXP brk v=+26   COUNCIL FWD_TRAIL                  4.0           -0.8       1.6
+57   2026-10-19  10:40:22  23100|PE   1.4  solo, leader holding  COUNCIL EXP brk v=-23   COUNCIL FWD_TRAIL                  8.7          -14.6       2.2
+60   2026-10-19  12:04:19  23000|PE -11.0  solo, leader holding  COUNCIL EXP brk v=-21  COUNCIL RENT_TRAIL                 22.8           16.1       1.6
+61   2026-10-19  12:26:31  22900|CE -15.0     solo, leader flat  COUNCIL EXP brk v=+21          COUNCIL SL                  9.2          -15.6      14.4
+62   2026-10-19  13:03:21  22900|CE   3.8     solo, leader flat  COUNCIL EXP brk v=+21  COUNCIL RENT_TRAIL                  0.2          -15.6       0.4
+64   2026-10-19  13:23:29  22900|PE   6.8  solo, leader holding  COUNCIL EXP brk v=-20  COUNCIL RENT_TRAIL                 20.4          -15.6       4.7
+66   2026-10-19  14:33:20  22850|CE -16.1     solo, leader flat  COUNCIL EXP brk v=+20          COUNCIL SL                 43.7          -14.0       0.8
+305  2026-10-27  13:01:16  22800|PE   0.5  solo, leader holding  COUNCIL EXP brk v=-21  COUNCIL RENT_TRAIL                 15.5           42.6       1.8
+308  2026-10-27  14:05:00  22700|PE -15.2  solo, leader holding  COUNCIL EXP brk v=-21          COUNCIL SL                 41.4           44.0       0.7
+309  2026-10-27  14:16:46  22650|PE -15.1  solo, leader holding  COUNCIL EXP brk v=-39          COUNCIL SL                  4.0            8.2       1.4
+499  2026-11-03  13:54:06  23750|PE -13.9     solo, leader flat  COUNCIL EXP brk v=-25          COUNCIL SL                 22.2            5.7       0.9
+500  2026-11-03  14:18:35  23700|PE -20.2     solo, leader flat  COUNCIL EXP brk v=-29          COUNCIL SL                 46.7            5.7       2.3
+501  2026-11-03  14:24:49  23700|PE   3.7     solo, leader flat  COUNCIL EXP brk v=-28  COUNCIL RENT_TRAIL                 53.0            5.7       1.9
+502  2026-11-03  14:34:43  23650|CE  10.7     solo, leader flat  COUNCIL EXP brk v=+21  COUNCIL RENT_TRAIL                 62.8            5.7       1.8
+728  2026-11-09  10:26:14  25000|PE   7.9     solo, leader flat  COUNCIL EXP brk v=-22  COUNCIL RENT_TRAIL                  1.7           -6.2       1.4
+729  2026-11-09  10:40:28  24950|PE  10.2  solo, leader holding  COUNCIL EXP brk v=-26   COUNCIL FWD_TRAIL                 10.2          -14.6       5.3
+736  2026-11-09  12:02:50  25000|PE  -8.6  solo, leader holding  COUNCIL EXP brk v=-45   COUNCIL FWD_TRAIL                  9.2          -13.5       2.1
+737  2026-11-09  12:16:41  25000|PE   1.7  solo, leader holding  COUNCIL EXP brk v=-33  COUNCIL RENT_TRAIL                 11.7           19.7       7.9
+741  2026-11-09  13:15:13  24950|PE  17.4  solo, leader holding  COUNCIL EXP brk v=-22   COUNCIL FWD_TRAIL                 11.8            0.6       4.1
+743  2026-11-09  13:35:45  24900|CE -16.6  solo, leader holding  COUNCIL EXP brk v=+21          COUNCIL SL                 16.7           41.4       1.3
+744  2026-11-09  13:53:30  24900|CE -14.6  solo, leader holding  COUNCIL EXP brk v=+21          COUNCIL SL                 15.9           -0.8       3.2
+745  2026-11-09  14:05:35  24900|CE -16.5     solo, leader flat  COUNCIL EXP brk v=+20          COUNCIL SL                  2.0          -14.3       1.1
+746  2026-11-09  14:30:40  25050|PE -16.6     solo, leader flat  COUNCIL EXP brk v=-22          COUNCIL SL                 27.1          -14.3       1.9

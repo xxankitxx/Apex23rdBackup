@@ -39,7 +39,7 @@ def test_registered_and_champion():
     p = config.VARIANTS["apex_edge"]
     assert config.CHAMPION_DEFAULT == "c20_9x" and config.validate() == []
     assert p["gt_min"] == 0.5 and (p["prem_stop"], p["prem_tgt"], p["max_hold_s"]) == (10.0, 20.0, 1800)
-    assert p["lock_pct"] == 0.0 and not p["lvl_book"] and "alloc_pct" not in p and p["day_stop_pct"] == 20.0
+    assert p["lock_pct"] == 0.0 and not p["lvl_book"] and "alloc_pct" not in p and p["day_stop_pct"] == 0.0
     assert p["entry_mode"] == "pullback" and p["dte0_retest"]              # same entries as spot_dual_lvl
     for n in ("edge_gate_only", "edge_bracket_only", "edge_breakout", "spot_dual_lvl"):
         assert n in config.VARIANTS
@@ -116,7 +116,9 @@ def test_fade_switch_keeps_its_own_clock():
 def test_per_book_daily_stop():
     b = paper.Book("apex_edge", config.VARIANTS["apex_edge"], "2026-10-23")
     b.capital = config.START_CAPITAL * 0.79
-    assert paper._daily_brake(b, _ctx(100, kill=False)).startswith("DAILY STOP")
+    assert paper._daily_brake(b, _ctx(100, kill=False)) == ""  # Active source must remain available after losses.
+    b.p = dict(b.p, day_stop_pct=20.0)
+    assert paper._daily_brake(b, _ctx(100, kill=False)).startswith("DAILY STOP")  # Explicit policy still supported.
     b.capital = config.START_CAPITAL * 0.81
     assert paper._daily_brake(b, _ctx(100, kill=False)) == ""
     a = paper.Book("spot_dual_lvl", config.VARIANTS["spot_dual_lvl"], "2026-10-23")

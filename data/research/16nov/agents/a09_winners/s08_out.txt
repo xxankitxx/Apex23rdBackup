@@ -1,0 +1,103 @@
+c20_9y: 88 trades on 13 days; winners 47; sum of results +677.4 %; sum of peaks 2146.4 %; runners (peak >= 25 %) 29
+
+-- expiry_day (evaluable on 88 of 88 trades)
+         n  days  winners  sum_ret  sum_peak  mean_ret  runners  pairs  sum_9y_minus_9t  kept  runner_share
+_b                                                                                                         
+expiry  56     4       33   421.78   1462.35      7.53       21     44           107.84  0.29          0.38
+normal  32     9       14   255.58    684.01      7.99        8     31           169.31  0.37          0.25
+
+-- dte (evaluable on 88 of 88 trades)
+      n  days  winners  sum_ret  sum_peak  mean_ret  runners  pairs  sum_9y_minus_9t  kept  runner_share
+_b                                                                                                      
+0    56     4       33   421.78   1462.35      7.53       21     44           107.84  0.29          0.38
+1-2   5     2        4   136.83    226.53     27.37        4      5            40.61  0.60          0.80
+3+   27     7       10   118.75    457.48      4.40        4     26           128.70  0.26          0.15
+
+-- er_day (evaluable on 84 of 88 trades)
+            n  days  winners  sum_ret  sum_peak  mean_ret  runners  pairs  sum_9y_minus_9t  kept  runner_share
+_b                                                                                                            
+0.05-0.12  31    10       18   309.45    825.95      9.98       12     26           103.78  0.37          0.39
+<0.05      24     8       11   217.17    665.06      9.05        9     19           112.48  0.33          0.38
+>=0.12     29     9       15   111.25    547.79      3.84        7     26            65.63  0.20          0.24
+
+-- regime (evaluable on 88 of 88 trades)
+              n  days  winners  sum_ret  sum_peak  mean_ret  runners  pairs  sum_9y_minus_9t  kept  runner_share
+_b                                                                                                              
+BREAKOUT      1     1        1    61.09     87.24     61.09        1      1             0.00  0.70          1.00
+COMPRESSION  19     8       10   146.70    462.90      7.72        6     16            76.34  0.32          0.32
+DIRECTIONAL  24    10       11   193.49    574.29      8.06        8     21            99.52  0.34          0.33
+EXHAUSTION    1     1        0    -1.91     11.81     -1.91        0      1            -8.02 -0.16          0.00
+RANGE        14     9       11   213.42    436.50     15.24        7     13            74.06  0.49          0.50
+UNCERTAIN    21     7        9   -18.92    360.02     -0.90        5     18            30.18 -0.05          0.24
+WARMING       8     6        5    83.49    213.59     10.44        2      5             5.06  0.39          0.25
+
+-- regime_with (evaluable on 88 of 88 trades)
+        n  days  winners  sum_ret  sum_peak  mean_ret  runners  pairs  sum_9y_minus_9t  kept  runner_share
+_b                                                                                                        
+False  30     9       13   251.95    653.04      8.40        8     29           176.39  0.39          0.27
+True   58     6       34   425.42   1493.31      7.33       21     46           100.76  0.28          0.36
+
+-- hmm_state (evaluable on 88 of 88 trades)
+     n  days  winners  sum_ret  sum_peak  mean_ret  runners  pairs  sum_9y_minus_9t  kept  runner_share
+_b                                                                                                     
+0    9     5        6    37.82    175.81      4.20        2      9            -0.99  0.22          0.22
+1   37    11       19    95.05    737.22      2.57       12     29            68.80  0.13          0.32
+2   34    11       18   445.41    987.42     13.10       13     30           233.00  0.45          0.38
+3    8     4        4    99.08    245.90     12.38        2      7           -23.66  0.40          0.25
+
+-- mins_open (evaluable on 88 of 88 trades)
+          n  days  winners  sum_ret  sum_peak  mean_ret  runners  pairs  sum_9y_minus_9t  kept  runner_share
+_b                                                                                                          
+120-240  33    11       20   344.71    878.45     10.45       11     27           172.75  0.39          0.33
+60-120   18     8        9    36.94    340.14      2.05        5     15            24.20  0.11          0.28
+<60      20    10       11   152.41    487.44      7.62        6     19            19.18  0.31          0.30
+>=240    17    11        7   143.32    440.33      8.43        7     14            61.02  0.33          0.41
+
+-- strad_state (evaluable on 88 of 88 trades)
+           n  days  winners  sum_ret  sum_peak  mean_ret  runners  pairs  sum_9y_minus_9t  kept  runner_share
+_b                                                                                                           
+DECAYING  49    12       25   430.54   1176.49      8.79       14     44           199.11  0.37          0.29
+FLAT      17     8        8    -0.58    273.25     -0.03        3     16            45.49 -0.00          0.18
+SPIKE CE   2     2        1   -14.00     20.44     -7.00        0      1             0.00 -0.68          0.00
+SPIKE PE   7     3        5   136.34    293.35     19.48        5      3             0.00  0.46          0.71
+WARMING   13     6        8   125.07    382.82      9.62        7     11            32.55  0.33          0.54
+
+-- vix (evaluable on 88 of 88 trades)
+         n  days  winners  sum_ret  sum_peak  mean_ret  runners  pairs  sum_9y_minus_9t  kept  runner_share
+_b                                                                                                         
+<16.6   42     8       19   212.92    902.00      5.07       11     38           130.42  0.24          0.26
+>=16.6  46     6       28   464.44   1244.35     10.10       18     37           146.73  0.37          0.39
+
+-- range_vs_strad (evaluable on 88 of 88 trades)
+      n  days  winners  sum_ret  sum_peak  mean_ret  runners  pairs  sum_9y_minus_9t  kept  runner_share
+_b                                                                                                      
+<1   55    12       27   325.04   1208.04      5.91       15     48            94.11  0.27          0.27
+>=1  33     6       20   352.33    938.31     10.68       14     27           183.04  0.38          0.42
+
+-- rv_ratio (evaluable on 88 of 88 trades)
+      n  days  winners  sum_ret  sum_peak  mean_ret  runners  pairs  sum_9y_minus_9t  kept  runner_share
+_b                                                                                                      
+<1   56    12       30   420.33   1289.14      7.51       16     51           273.21  0.33          0.29
+>=1  32    12       17   257.04    857.21      8.03       13     24             3.94  0.30          0.41
+
+-- theta_be15 (evaluable on 88 of 88 trades)
+      n  days  winners  sum_ret  sum_peak  mean_ret  runners  pairs  sum_9y_minus_9t  kept  runner_share
+_b                                                                                                      
+<9   45    12       23   366.18   1040.03      8.14       14     43           203.70  0.35          0.31
+>=9  43     4       24   311.19   1106.32      7.24       15     32            73.45  0.28          0.35
+
+== within-day permutation (labels shuffled inside each day, 2,000 times): is the bucket spread more than chance?
+          item  buckets  spread_runner_share  p_within_day  spread_mean_ret  p_mean_ret_within_day
+    expiry_day        2                0.125         1.000             0.46                  1.000
+           dte        3                0.652         1.000            22.97                  1.000
+        er_day        3                0.146         0.480             6.15                  0.528
+        regime        7                1.000         0.422            63.00                  0.281
+   regime_with        2                0.095         1.000             1.06                  0.741
+     hmm_state        4                0.160         0.845            10.53                  0.698
+     mins_open        4                0.134         0.730             8.39                  0.665
+   strad_state        5                0.714         0.122            26.48                  0.191
+           vix        2                0.129         1.000             5.03                  1.000
+range_vs_strad        2                0.152         0.318             4.77                  0.548
+      rv_ratio        2                0.121         0.384             0.53                  0.927
+    theta_be15        2                0.038         0.949             0.90                  0.741
+items tested: 12

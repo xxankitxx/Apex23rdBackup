@@ -1,0 +1,118 @@
+== account trades on NORMAL days: gap, filled, side, result ==
+            day   time_in     src  rr  gap_raw  w_gap_pts  w_gap_filled  with_gap  w_dte  a_n  a_n_loss_same_side     ret       pnl                      reason
+18   2026-10-21  09:46:49  c20_9y  CE   130.55     130.55         False      True      6    0                   0 -12.199 -10829.00           COUNCIL FWD_TRAIL
+19   2026-10-21  10:39:47  c20_9s  CE   130.55     130.55         False      True      6    1                   1  -3.751  -3207.75           COUNCIL FWD_TRAIL
+20   2026-10-21  11:15:11  c20_9y  PE   130.55    -130.55         False     False      6    2                   0  80.930  67294.50           COUNCIL FWD_TRAIL
+21   2026-10-21  13:16:29  c20_9y  PE   130.55    -130.55          True     False      6    3                   0  -1.909  -2895.75           COUNCIL FWD_TRAIL
+22   2026-10-21  14:34:54  c20_9y  PE   130.55    -130.55          True     False      6    4                   1  -1.658  -2288.00           COUNCIL FWD_TRAIL
+23   2026-10-26  09:49:27  c20_9y  CE   -17.75     -17.75          True     False      1    0                   0  90.989  84474.00           COUNCIL FWD_TRAIL
+24   2026-10-26  10:31:50  c20_9y  PE   -17.75      17.75          True      True      1    1                   0  18.242  32110.00           COUNCIL RAMP_LOCK
+25   2026-10-26  11:20:00  c20_9y  PE   -17.75      17.75          True      True      1    2                   0  19.792  42607.50           COUNCIL RAMP_LOCK
+26   2026-10-26  11:44:44  c20_9t  PE   -17.75      17.75          True      True      1    3                   0   6.005  15457.00          COUNCIL RENT_TRAIL
+27   2026-10-26  13:42:13  c20_9y  CE   -17.75     -17.75          True     False      1    4                   0  22.736  61961.25           COUNCIL RAMP_LOCK
+28   2026-10-26  14:17:43  c20_9t  CE   -17.75     -17.75          True     False      1    5                   0   7.330  24310.00          COUNCIL RENT_TRAIL
+42   2026-10-29  09:43:44  c20_9y  CE   -17.50     -17.50          True     False      5    0                   0  45.361  41184.00           COUNCIL FWD_TRAIL
+43   2026-10-29  11:15:48  c20_9y  PE   -17.50      17.50          True      True      5    1                   0 -11.784 -16458.00           COUNCIL FWD_TRAIL
+44   2026-10-29  12:59:58  c20_9y  PE   -17.50      17.50          True      True      5    2                   1 -12.227 -14007.50           COUNCIL FWD_TRAIL
+45   2026-10-29  14:12:39  c20_9y  CE   -17.50     -17.50          True     False      5    3                   0  13.778  14069.25           COUNCIL RAMP_LOCK
+59   2026-11-04  10:34:58  c20_9y  PE    11.10     -11.10          True     False      5    0                   0  -2.722  -2379.00           COUNCIL FWD_TRAIL
+60   2026-11-04  10:54:25  c20_9y  CE    11.10      11.10          True      True      5    1                   0 -11.147 -10283.00           COUNCIL FWD_TRAIL
+61   2026-11-04  11:11:10  c20_9y  PE    11.10     -11.10          True     False      5    2                   1 -10.084  -8443.50           COUNCIL FWD_TRAIL
+62   2026-11-04  11:27:55  c20_9y  CE    11.10      11.10          True      True      5    3                   1  -8.875  -6191.25           COUNCIL FWD_TRAIL
+63   2026-11-04  12:04:24  c20_9y  PE    11.10     -11.10          True     False      5    4                   2   0.934    617.50           COUNCIL FWD_TRAIL
+64   2026-11-06  10:27:11  c20_9y  CE   -50.30     -50.30          True     False      3    0                   0   9.544   8849.75           COUNCIL FWD_TRAIL
+65   2026-11-06  10:46:29  c20_9y  PE   -50.30      50.30          True      True      3    1                   0   5.540   5564.00           COUNCIL FWD_TRAIL
+66   2026-11-06  11:05:12  c20_9t  PE   -50.30      50.30          True      True      3    2                   0   5.441   5996.25          COUNCIL RENT_TRAIL
+67   2026-11-06  14:09:29  c20_9y  CE   -50.30     -50.30          True     False      3    3                   0  71.609  79823.25  TIME (council forced flat)
+90   2026-11-11  12:18:45  c20_9y  PE   405.10    -405.10         False     False      6    0                   0   8.358   7442.50           COUNCIL FWD_TRAIL
+91   2026-11-11  13:20:11  c20_9s  PE   405.10    -405.10         False     False      6    1                   0  23.374  21255.00           COUNCIL FWD_TRAIL
+92   2026-11-11  14:00:35  c20_9y  PE   405.10    -405.10         False     False      6    2                   0  -9.022 -10874.50           COUNCIL FWD_TRAIL
+93   2026-11-11  14:15:15  c20_9s  CE   405.10     405.10         False      True      6    3                   0  -7.875  -8804.25           COUNCIL FWD_TRAIL
+94   2026-11-12  10:08:22  c20_9y  CE    54.55      54.55         False      True      5    0                   0  -8.699  -7585.50           COUNCIL FWD_TRAIL
+95   2026-11-12  11:12:40  c20_9v  PE    54.55     -54.55         False     False      5    1                   0  10.716   9340.50           COUNCIL FWD_TRAIL
+96   2026-11-12  12:53:26  c20_9y  CE    54.55      54.55         False      True      5    2                   1  -2.931  -2821.00           COUNCIL FWD_TRAIL
+97   2026-11-12  13:45:24  c20_9y  CE    54.55      54.55         False      True      5    3                   2  -3.003  -2912.00           COUNCIL FWD_TRAIL
+98   2026-11-13  09:41:19  c20_9y  CE   -79.00     -79.00         False     False      4    0                   0   5.085   4654.00           COUNCIL FWD_TRAIL
+99   2026-11-13  10:53:35  c20_9y  CE   -79.00     -79.00         False     False      4    1                   0 -12.575 -11934.00           COUNCIL FWD_TRAIL
+100  2026-11-13  12:36:27  c20_9y  PE   -79.00      79.00         False      True      4    2                   0  -7.686  -6461.00           COUNCIL FWD_TRAIL
+101  2026-11-13  14:29:46  c20_9y  PE   -79.00      79.00         False      True      4    3                   1 -12.795  -9759.75           COUNCIL FWD_TRAIL
+102  2026-11-16  10:03:41  c20_9y  CE    69.70      69.70         False      True      1    0                   0 -14.933 -14069.25                  COUNCIL SL
+
+== per day (all 13): raw gap, account trades with / against ==
+           day  expiry  dte  gap_raw  n_with  W_with  sum_with  mean_with  n_agst  W_agst  sum_agst  mean_agst  with_unfilled  sum_with_unf
+0   2026-10-19    True    0     -4.2      12       6      94.7        7.9       6       2     -33.7       -5.6              0           0.0
+1   2026-10-21   False    6    130.6       2       0     -16.0       -8.0       3       1      77.4       25.8              2         -16.0
+2   2026-10-26   False    1    -17.8       3       3      44.0       14.7       3       3     121.1       40.4              0           0.0
+3   2026-10-27    True    0    -13.1       6       4      96.7       16.1       7       6     135.5       19.4              0           0.0
+4   2026-10-29   False    5    -17.5       2       0     -24.0      -12.0       2       2      59.1       29.6              0           0.0
+5   2026-11-03    True    0    244.3       8       6      11.8        1.5       5       1     -49.3       -9.9              8          11.8
+6   2026-11-04   False    5     11.1       2       0     -20.0      -10.0       3       1     -11.9       -4.0              0           0.0
+7   2026-11-06   False    3    -50.3       2       2      11.0        5.5       2       2      81.2       40.6              0           0.0
+8   2026-11-09    True    0    132.3      11       5      27.1        2.5      11       6      44.1        4.0              0           0.0
+9   2026-11-11   False    6    405.1       1       0      -7.9       -7.9       3       2      22.7        7.6              1          -7.9
+10  2026-11-12   False    5     54.5       3       0     -14.6       -4.9       1       1      10.7       10.7              3         -14.6
+11  2026-11-13   False    4    -79.0       2       0     -20.5      -10.2       2       1      -7.5       -3.7              2         -20.5
+12  2026-11-16   False    1     69.7       1       0     -14.9      -14.9       0       0       0.0        NaN              1         -14.9
+
+== size of the gap (normal days): with-gap trades by |gap| ==
+                    n  days  win  lose    wr   mean    med    sum
+with_gap gapabs                                                  
+False    (10, 20]   8     3    6     2  0.75  21.04  10.55  168.3
+         (40, 80]   5     3    4     1  0.80  16.88   9.54   84.4
+         (80, 500]  6     2    3     3  0.50  16.68   3.35  100.1
+True     (10, 20]   7     3    3     4  0.43   0.00  -8.88    0.0
+         (40, 80]   8     4    2     6  0.25  -4.88  -5.34  -39.1
+         (80, 500]  3     2    0     3  0.00  -7.94  -7.88  -23.8
+                        n  days  win  lose    wr   mean   med    sum
+with_gap w_gap_filled                                               
+False    False          7     4    5     2  0.71  15.27  8.36  106.9
+         True          12     5    8     4  0.67  20.49  8.44  245.9
+True     False          9     5    0     9  0.00  -8.21 -7.88  -73.9
+         True           9     4    5     4  0.56   1.22  5.44   11.0
+
+== expiry days: the same ==
+                        n  days  win  lose    wr  mean    med    sum
+with_gap w_gap_filled                                               
+False    False          5     1    1     4  0.20 -9.87 -13.90  -49.3
+         True          24     3   14    10  0.58  6.08   3.18  145.8
+True     False          8     1    6     2  0.75  1.47   6.06   11.8
+         True          29     3   15    14  0.52  7.53   0.59  218.5
+
+== all families, NORMAL days: trades with the gap & not filled / with & filled / against ==
+      family  books  n_with_unf    wr  mean  n_with_fill   wr2  mean2  n_against   wr3  mean3
+0       apex      1           6  0.50 -4.14            4  0.25  -5.94         10  0.70   6.50
+1        c20      9          74  0.05 -7.78           62  0.47   0.11        147  0.73  19.50
+2   c20_twin      8          65  0.11 -7.08           57  0.44   0.32        140  0.65  17.52
+3    control      3          49  0.31 -0.93           68  0.28  -1.96        156  0.51   1.06
+4       edge      4          25  0.36 -4.97           25  0.24  -5.51         80  0.65   5.84
+5       fade      3           5  0.40 -2.55           11  0.09  -7.09          6  0.50   5.44
+6   fade_old      2         182  0.49  0.11          222  0.41  -0.45        381  0.50  -0.09
+7     gen2_n      9         757  0.48 -0.11          766  0.43  -0.46       1520  0.52   0.21
+8     gen2_p      4         119  0.43 -0.71          115  0.47  -0.63        309  0.50   0.18
+9     gen2_s      4         267  0.42 -0.01          253  0.45  -0.07        556  0.45   0.02
+10       lvl      6          50  0.36 -3.75           40  0.25  -2.22        112  0.75   7.57
+11       raw      1           9  0.00 -8.21            7  0.43  -0.07         17  0.71  20.85
+12      spot     14         330  0.29 -2.07          331  0.31  -1.23       1016  0.46   1.79
+13  straddle      1           2  0.50 -2.21            0   NaN    NaN          8  0.25  -3.26
+14       t28     20         168  0.36 -2.75          197  0.30  -1.75        553  0.67   5.77
+15    thrust      2          17  0.29 -3.84           34  0.24  -3.90         34  0.62  13.28
+16   v1_grid     20          47  0.62  0.08            1  0.00  -5.37        127  0.39  -0.90
+
+== all families pooled, NORMAL days, by day: mean ret with the gap vs against (share of books' trades) ==
+          day  n_with  mean_with  wr_with  n_with_unf  mean_with_unf  n_agst  mean_agst  wr_agst
+0  2026-10-21     488      -1.84     0.33         265          -2.68     697       4.94     0.57
+1  2026-10-26     610       0.33     0.42           2           3.59     666       4.60     0.53
+2  2026-10-29     405      -2.34     0.33           0            NaN     518       3.61     0.58
+3  2026-11-04     393      -0.71     0.44           0            NaN     591       0.71     0.48
+4  2026-11-06     590      -1.22     0.38          26          -2.68     752       4.33     0.58
+5  2026-11-11     533      -0.27     0.45         533          -0.27     562       1.09     0.52
+6  2026-11-12     514      -1.55     0.37         514          -1.55     438       0.35     0.47
+7  2026-11-13     354      -2.26     0.31         354          -2.26     455      -0.08     0.49
+8  2026-11-16     478      -0.74     0.48         478          -0.74     493       0.28     0.46
+
+== the same on EXPIRY days ==
+          day  n_with  mean_with  wr_with  n_agst  mean_agst  wr_agst
+0  2026-10-19     854       5.80     0.54     579       0.83     0.46
+1  2026-10-27     894       3.01     0.48     909       3.66     0.58
+2  2026-11-03     809       0.87     0.57     596      -4.22     0.30
+3  2026-11-09    1307       3.48     0.53    1167      -0.46     0.44

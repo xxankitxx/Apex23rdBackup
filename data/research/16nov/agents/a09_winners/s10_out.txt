@@ -1,0 +1,47 @@
+== quick sibling c20_9t (strict=False): 48 conditions; 2 raise the account's sum; 0 clear (sum up, more days better than worse, p <= 0.05); median change -323.4; conditions that LOWER the sum with p <= 0.05: 5
+ quick  strict                      name  change  better  worse  p_exact   d26   d27  n_quick
+c20_9t   False account's last trade lost    35.0       6      2    0.359 260.9 531.6       43
+c20_9t   False               hmm_state 0     5.2       2      2    0.875 260.9 532.0       17
+c20_9t   False            mins_open < 60    -3.1       2      4    0.906 260.9 547.2       29
+c20_9t   False    first trade of the day   -10.0       2      4    0.781 260.9 549.7       21
+c20_9t   False            er_day >= 0.12   -62.9       3      4    0.609 224.6 531.6       35
+
+== quick sibling c20_9t (strict=True): 48 conditions; 0 raise the account's sum; 0 clear (sum up, more days better than worse, p <= 0.05); median change -337.5; conditions that LOWER the sum with p <= 0.05: 8
+ quick  strict                      name  change  better  worse  p_exact   d26   d27  n_quick
+c20_9t    True account's last trade lost   -35.6       5      5    0.613 217.2 531.6       34
+c20_9t    True            mins_open < 60   -46.8       3      5    0.477 217.2 547.2       21
+c20_9t    True            er_day >= 0.12   -51.2       3      5    0.820 184.9 531.6       29
+c20_9t    True               hmm_state 0   -61.6       2      4    0.188 217.2 532.0       11
+c20_9t    True    first trade of the day   -67.5       3      7    0.311 217.2 549.7       13
+
+== quick sibling fx_c20_9y (strict=True): 48 conditions; 5 raise the account's sum; 0 clear (sum up, more days better than worse, p <= 0.05); median change -289.4; conditions that LOWER the sum with p <= 0.05: 1
+    quick  strict                       name  change  better  worse  p_exact   d26   d27  n_quick
+fx_c20_9y    True             mins_open < 60    69.6       2      3    0.938 260.9 641.7       30
+fx_c20_9y    True            mins_open < 120    47.9       3      4    0.859 260.9 630.4       60
+fx_c20_9y    True     first trade of the day    37.6       3      4    0.719 260.9 602.9       13
+fx_c20_9y    True account is down on the day    33.6       4      2    0.562 260.9 575.5       32
+fx_c20_9y    True                hmm_state 0    14.2       3      0    0.250 260.9 532.0       12
+
+== quick sibling c20_9e (strict=True): 48 conditions; 7 raise the account's sum; 0 clear (sum up, more days better than worse, p <= 0.05); median change -307.2; conditions that LOWER the sum with p <= 0.05: 0
+ quick  strict                                   name  change  better  worse  p_exact   d26   d27  n_quick
+c20_9e    True                         er_day >= 0.12   185.8       2      1    0.500 260.9 607.6       34
+c20_9e    True                         er_day >= 0.08   185.2       4      0    0.125 260.9 611.6       55
+c20_9e    True                        mins_open < 120   177.7       3      1    0.250 260.9 611.8       50
+c20_9e    True account has no winner > 20 % yet today   177.6       3      0    0.250 260.9 612.5       43
+c20_9e    True                         mins_open < 60   150.6       3      1    0.250 260.9 646.1       26
+
+== quick sibling c20_9h (strict=True): 48 conditions; 8 raise the account's sum; 0 clear (sum up, more days better than worse, p <= 0.05); median change -207.4; conditions that LOWER the sum with p <= 0.05: 0
+ quick  strict                   name  change  better  worse  p_exact   d26   d27  n_quick
+c20_9h    True            hmm_state 0    28.2       2      0     0.50 260.9 532.0        9
+c20_9h    True         er_day >= 0.12    24.4       2      1     0.50 260.9 546.5       30
+c20_9h    True         mins_open < 60    19.6       2      2     0.75 260.9 569.1       23
+c20_9h    True first trade of the day    18.7       2      0     0.50 260.9 547.1       13
+c20_9h    True         theta_be15 < 9    15.7       2      1     0.50 260.9 546.5       47
+
+conditions run in this script: 240 (48 of them repeat s05: c20_9t, not strict)
+
+== history selector between the live order and 'c20_9t first' (uses only earlier discovery days)
+   k = 1: sum +866.8 (live +935.5, change -68.8); days given to the rent trail: ['11-04', '11-06', '11-13']
+   k = 2: sum +855.2 (live +935.5, change -80.3); days given to the rent trail: ['11-06', '11-13', '11-16']
+   k = 3: sum +935.4 (live +935.5, change -0.1); days given to the rent trail: ['11-13', '11-16']
+   k = 5: sum +935.5 (live +935.5, change +0.0); days given to the rent trail: []

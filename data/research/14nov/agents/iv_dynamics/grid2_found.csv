@@ -1,0 +1,4 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+g2 cont ZT0.40 A0.10,found,normal,90,121,1.34,43.0,2.72,306.8,3.41,1.47,31,29,-28.1,103.3,182,-361.8,31.3,272,-72.3,35.7,289.5
+g2 cont ZT0.40 A0.10 from 12:15,found,normal,90,49,0.54,49.0,5.47,278.3,3.09,1.53,18,18,-23.6,103.3,182,-361.8,31.3,217,-82.3,34.6,279.5
+g2 cont ZT0.40 A0.10 hold10800,found,normal,90,121,1.34,41.3,2.2,247.0,2.74,1.21,29,31,-28.1,100.3,182,-361.8,31.3,272,-131.9,34.9,229.9

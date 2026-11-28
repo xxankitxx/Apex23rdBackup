@@ -1,0 +1,18 @@
+{
+  "agent_id": 37,
+  "agent_name": "UI Leader Selection per Regime",
+  "target_module": "apex/engine/voice.py",
+  "core_focus": "Dynamic session leader resolution (t28_fill normal, c20_9y expiry), flat state reporting",
+  "timestamp": "2026-11-21T01:59:57.694266",
+  "status": "COMPLETED",
+  "findings": [
+    "Voice._lead correctly selects t28_fill on normal sessions and c20_9y on expiry sessions.",
+    "Flat commentary accurately reports conditions required for the session's admitted strategy family."
+  ],
+  "mathematical_improvements": [
+    "Dynamic multi-book readiness matrix displaying distance to trigger across all eligible session books simultaneously.",
+    "Shows exactly which condition is missing for each candidate book."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "Instant user visibility into pending setup readiness."
+}

@@ -1,0 +1,41 @@
+[5 classes x 12 sessions in 106s]
+nh2_from11     trades  16 on  7 days (4 up)  winners   7 ( 44 %)  mean  +6.81  trade-sum  +109.0  day-sum  +109.0  w/o best   +25.0  worst day  -27.1  normal  +107.0 expiry    +2.0 (7 tr)
+    by day: 10-19 -27  10-21 +22  10-26 -15  10-27 -2  10-29 +16  11-03 +31  11-06 +84
+  pooled behind the live pool: account +959.3 (live alone +935.5), diff +23.7, better 3 worse 1 same 9, p 0.633; w/o best day +427.2; took 8 of the book's trades (3 winners) on 4 days; account trades 107 (55 W / 52 L)
+    diff by day: 10-21 -27  10-29 +4  11-03 +6  11-06 +42
+  as a tier-2 filler with take-over: account +979.0 (live alone +935.5), diff +43.4, better 3 worse 1 same 9, p 0.508; w/o best day +446.9; took 7 of the book's trades (3 winners, sum +39.7) on 4 days, 4 take-overs; account trades 110 (57 W / 53 L)
+    diff by day: 10-21 -12  10-29 +2  11-03 +12  11-06 +42
+nh2_from11    16 trades, sum  +109.0 | dir: control +120.2 +/-  89.0, z -0.13, p 0.530 | blind: control  +13.6 +/-  76.0, z +1.26, p 0.115
+
+nh2_age20      trades  13 on  7 days (3 up)  winners   5 ( 38 %)  mean  +2.99  trade-sum   +38.9  day-sum   +49.2  w/o best   -34.8  worst day  -27.1  normal   +63.1 expiry   -13.8 (5 tr)
+    by day: 10-19 -27  10-21 -22  10-26 -15  10-27 -2  10-29 +16  11-03 +16  11-06 +84
+  pooled behind the live pool: account +959.4 (live alone +935.5), diff +23.8, better 3 worse 1 same 9, p 0.633; w/o best day +427.3; took 7 of the book's trades (3 winners) on 4 days; account trades 106 (55 W / 51 L)
+    diff by day: 10-21 -27  10-29 +4  11-03 +6  11-06 +42
+  as a tier-2 filler with take-over: account +978.9 (live alone +935.5), diff +43.4, better 3 worse 1 same 9, p 0.508; w/o best day +446.9; took 6 of the book's trades (3 winners, sum +40.2) on 4 days, 4 take-overs; account trades 109 (57 W / 52 L)
+    diff by day: 10-21 -12  10-29 +2  11-03 +12  11-06 +42
+nh2_age20     13 trades, sum   +38.9 | dir: control  +84.9 +/-  69.9, z -0.66, p 0.734 | blind: control   +5.6 +/-  64.2, z +0.52, p 0.293
+
+nh2_noearly    trades  16 on  8 days (3 up)  winners   5 ( 31 %)  mean  +0.46  trade-sum    +7.3  day-sum   +17.9  w/o best   -66.1  worst day  -27.1  normal   +49.1 expiry   -31.2 (7 tr)
+    by day: 10-19 -27  10-21 -22  10-26 -15  10-27 -19  10-29 +16  11-03 +15  11-06 +84  11-13 -14
+  pooled behind the live pool: account +957.9 (live alone +935.5), diff +22.4, better 3 worse 2 same 8, p 0.633; w/o best day +425.9; took 9 of the book's trades (3 winners) on 5 days; account trades 107 (55 W / 52 L)
+    diff by day: 10-21 -27  10-29 +4  11-03 +6  11-06 +42  11-13 -1
+  as a tier-2 filler with take-over: account +972.2 (live alone +935.5), diff +36.6, better 3 worse 2 same 8, p 0.631; w/o best day +440.1; took 8 of the book's trades (3 winners, sum +31.2) on 5 days, 5 take-overs; account trades 111 (57 W / 54 L)
+    diff by day: 10-21 -12  10-29 +2  11-03 +12  11-06 +42  11-13 -7
+nh2_noearly   16 trades, sum    +7.3 | dir: control  +81.9 +/-  75.2, z -0.99, p 0.837 | blind: control   +3.1 +/-  71.2, z +0.06, p 0.456
+
+l22_p10        trades  22 on 10 days (6 up)  winners  10 ( 45 %)  mean  +2.15  trade-sum   +47.2  day-sum   +30.5  w/o best    +4.7  worst day  -27.1  normal   +44.5 expiry   -14.0 (10 tr)
+    by day: 10-19 -27  10-21 +22  10-26 -15  10-27 -2  10-29 +16  11-03 +13  11-06 +26  11-09 +3  11-11 +2  11-13 -6
+  pooled behind the live pool: account +955.8 (live alone +935.5), diff +20.2, better 4 worse 2 same 7, p 0.664; w/o best day +423.7; took 10 of the book's trades (3 winners) on 6 days; account trades 108 (55 W / 53 L)
+    diff by day: 10-21 -27  10-29 +4  11-03 +6  11-06 +42  11-11 -8  11-13 +4
+  as a tier-2 filler with take-over: account +972.0 (live alone +935.5), diff +36.4, better 4 worse 2 same 7, p 0.568; w/o best day +439.9; took 9 of the book's trades (4 winners, sum +30.6) on 6 days, 5 take-overs; account trades 112 (58 W / 54 L)
+    diff by day: 10-21 -12  10-29 +2  11-03 +12  11-06 +42  11-11 -8  11-13 +1
+l22_p10       22 trades, sum   +47.2 | dir: control  +74.0 +/-  90.1, z -0.30, p 0.594 | blind: control   -3.6 +/-  80.3, z +0.63, p 0.245
+
+l22_p30        trades  12 on  7 days (3 up)  winners   5 ( 42 %)  mean  +0.60  trade-sum    +7.2  day-sum    +8.2  w/o best   -23.9  worst day  -28.2  normal    +4.3 expiry    +3.9 (4 tr)
+    by day: 10-19 -28  10-21 -17  10-26 -15  10-29 +16  11-03 +32  11-06 +26  11-13 -6
+  pooled behind the live pool: account +970.8 (live alone +935.5), diff +35.2, better 4 worse 1 same 8, p 0.571; w/o best day +438.7; took 7 of the book's trades (3 winners) on 5 days; account trades 105 (55 W / 50 L)
+    diff by day: 10-21 -20  10-29 +4  11-03 +6  11-06 +42  11-13 +4
+  as a tier-2 filler with take-over: account +979.5 (live alone +935.5), diff +44.0, better 4 worse 1 same 8, p 0.383; w/o best day +447.5; took 7 of the book's trades (4 winners, sum +40.9) on 5 days, 5 take-overs; account trades 110 (58 W / 52 L)
+    diff by day: 10-21 -12  10-29 +2  11-03 +12  11-06 +42  11-13 +1
+l22_p30       12 trades, sum    +7.2 | dir: control  +63.4 +/-  69.9, z -0.80, p 0.779 | blind: control   +0.4 +/-  60.2, z +0.11, p 0.421
+

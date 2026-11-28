@@ -1,0 +1,230 @@
+{
+ "found": {
+  "base": {
+   "trades": 35.0,
+   "per_day": 0.39,
+   "winners": 54.3,
+   "per_trade": 8.1,
+   "day_sum": 288.3,
+   "t": 1.84,
+   "pooled_gain": 276.3
+  },
+  "expiry_trades": 0.0,
+  "d30": {
+   "trades": 35.0,
+   "per_day": 0.39,
+   "winners": 51.4,
+   "per_trade": 8.16,
+   "day_sum": 299.9,
+   "t": 1.83,
+   "pooled_gain": 293.1
+  },
+  "d120": {
+   "trades": 34.0,
+   "per_day": 0.38,
+   "winners": 50.0,
+   "per_trade": 7.31,
+   "day_sum": 259.2,
+   "t": 1.49,
+   "pooled_gain": 277.2
+  },
+  "null": {
+   "per_trade": [
+    1.68,
+    2.64,
+    0.48,
+    5.8,
+    5.61
+   ],
+   "day_sum": [
+    168.8,
+    57.9,
+    3.2,
+    201.6,
+    202.8
+   ],
+   "trades": [
+    34.0,
+    35.0,
+    35.0,
+    34.0,
+    34.0
+   ],
+   "per_trade_mean": 3.24,
+   "per_trade_sd": 2.38,
+   "day_sum_mean": 126.9,
+   "day_sum_sd": 91.0,
+   "trades_mean": 34.4,
+   "ce_share": 0.564
+  },
+  "idea_ce_share": 0.571,
+  "idea_per_trade_se": 4.21,
+  "z_per_trade_vs_null": 1.15,
+  "why": {
+   "TRAIL": 19,
+   "FLOOR": 11,
+   "TIME": 3,
+   "SL": 2
+  }
+ },
+ "judged": {
+  "base": {
+   "trades": 64.0,
+   "per_day": 0.71,
+   "winners": 37.5,
+   "per_trade": 0.36,
+   "day_sum": 56.7,
+   "t": 0.35,
+   "pooled_gain": -137.4
+  },
+  "expiry_trades": 0.0,
+  "d30": {
+   "trades": 64.0,
+   "per_day": 0.71,
+   "winners": 40.6,
+   "per_trade": 0.24,
+   "day_sum": 48.9,
+   "t": 0.31,
+   "pooled_gain": -145.9
+  },
+  "d120": {
+   "trades": 63.0,
+   "per_day": 0.7,
+   "winners": 36.5,
+   "per_trade": -0.15,
+   "day_sum": 18.9,
+   "t": 0.13,
+   "pooled_gain": -67.7
+  },
+  "null": {
+   "per_trade": [
+    1.25,
+    1.04,
+    2.82,
+    0.79,
+    0.9
+   ],
+   "day_sum": [
+    68.8,
+    75.3,
+    172.9,
+    37.8,
+    64.6
+   ],
+   "trades": [
+    63.0,
+    64.0,
+    64.0,
+    64.0,
+    63.0
+   ],
+   "per_trade_mean": 1.36,
+   "per_trade_sd": 0.83,
+   "day_sum_mean": 83.9,
+   "day_sum_sd": 51.8,
+   "trades_mean": 63.6,
+   "ce_share": 0.56
+  },
+  "idea_ce_share": 0.562,
+  "idea_per_trade_se": 1.86,
+  "z_per_trade_vs_null": -0.54,
+  "why": {
+   "TRAIL": 40,
+   "FLOOR": 12,
+   "SL": 10,
+   "TIME": 1,
+   "FLAT": 1
+  }
+ },
+ "window": {
+  "base": {
+   "trades": 10.0,
+   "per_day": 0.71,
+   "winners": 20.0,
+   "per_trade": -1.55,
+   "day_sum": -13.4,
+   "t": -0.22,
+   "pooled_gain": -66.5
+  },
+  "expiry_trades": 0.0,
+  "d30": {
+   "trades": 10.0,
+   "per_day": 0.71,
+   "winners": 30.0,
+   "per_trade": -1.45,
+   "day_sum": -9.1,
+   "t": -0.14,
+   "pooled_gain": -72.4
+  },
+  "d120": {
+   "trades": 10.0,
+   "per_day": 0.71,
+   "winners": 20.0,
+   "per_trade": -2.15,
+   "day_sum": -15.1,
+   "t": -0.22,
+   "pooled_gain": -95.7
+  }
+ },
+ "concentration": {
+  "total_day_sum": 345.0,
+  "top5_ret_sum": 306.8,
+  "top5_share_pct": 88.9,
+  "top5": [
+   {
+    "day": "2026-06-12",
+    "i_in": 15133,
+    "side": "CE",
+    "ret": 101.05624852022585,
+    "why": "TIME",
+    "split": "found"
+   },
+   {
+    "day": "2026-09-30",
+    "i_in": 15756,
+    "side": "PE",
+    "ret": 61.243731616829436,
+    "why": "FLOOR",
+    "split": "found"
+   },
+   {
+    "day": "2026-01-21",
+    "i_in": 5094,
+    "side": "PE",
+    "ret": 53.34586862254442,
+    "why": "FLOOR",
+    "split": "judged"
+   },
+   {
+    "day": "2026-10-01",
+    "i_in": 12602,
+    "side": "PE",
+    "ret": 47.17959341490885,
+    "why": "FLOOR",
+    "split": "found"
+   },
+   {
+    "day": "2026-05-14",
+    "i_in": 7614,
+    "side": "CE",
+    "ret": 43.930552865084536,
+    "why": "TRAIL",
+    "split": "found"
+   }
+  ],
+  "day_sum_without_top5": 27.8,
+  "share_by_removal_pct": 91.9
+ },
+ "found_vs_round1": {
+  "round1_trades": 35,
+  "round1_per_trade": 8.1,
+  "mine_trades": 35,
+  "same_entries": 35,
+  "price_modes": {
+   "realiv": 35
+  },
+  "round1_price": {
+   "realiv": 35
+  }
+ }
+}

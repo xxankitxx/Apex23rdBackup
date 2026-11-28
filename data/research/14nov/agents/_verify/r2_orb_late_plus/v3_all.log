@@ -1,0 +1,21 @@
+20 2026-06-04 25s
+40 2026-07-03 56s
+60 2026-07-31 88s
+80 2026-08-28 115s
+100 2026-09-28 140s
+120 2025-11-24 172s
+140 2025-12-22 207s
+160 2026-01-21 243s
+180 2026-02-19 279s
+200 2026-03-20 311s
+220 2026-04-23 345s
+240 2026-11-04 386s
+evaluate done 398
+      idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  days_down  worst_day  best_day  champ_trades  champ_day_sum  champ_winners  pooled_trades  pooled_day_sum  pooled_winners  pooled_gain
+orbl_rev45  found normal        90      84     0.93     60.7       2.23    187.6      2.08  1.70       51         33      -28.6      35.5           175         -410.4           28.6            228           -93.0            39.5        317.4
+orbl_rev45  found expiry        23      20     0.87     35.0      -3.04    -60.9     -2.65 -0.72        7         13      -19.9      67.6           245         -306.8           24.5            253          -490.7            24.5       -183.9
+orbl_rev45 judged normal        90      87     0.97     55.2       2.15    187.5      2.08  1.23       48         39      -26.2      68.2           243          169.9           31.7            289           310.1            38.1        140.2
+orbl_rev45 judged expiry        25      22     0.88     36.4       5.80    127.7      5.11  0.79        8         14      -17.7     110.1           438         -668.9           32.0            438          -684.2            32.0        -15.3
+orbl_rev45 window normal        14      11     0.79     54.5      -0.15     -1.6     -0.11 -0.03        6          5      -25.2      24.5            55          272.2           40.0             58           263.6            41.4         -8.6
+orbl_rev45 window expiry         4       4     1.00      0.0     -11.16    -44.7    -11.16 -3.15        0          4      -15.8      -0.7            85           95.7           38.8             86            89.6            38.4         -6.1
+saved 401

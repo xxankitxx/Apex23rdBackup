@@ -421,11 +421,21 @@ def _champ_tag(c):
     return f"{c.get('rr')} {c.get('strike'):.0f} {r:+.1f}%" if (r is not None and c.get("strike")) else f"{c.get('rr')}"
 
 
+def _plain_val(v):
+    if v is None or isinstance(v, (bool, int, float, str)):
+        return v
+    if isinstance(v, dict):
+        return {k: _plain_val(val) for k, val in v.items() if k is None or isinstance(k, (str, int, float, bool))}
+    if isinstance(v, (list, tuple)):
+        return [_plain_val(x) for x in v]
+    return None
+
+
 def _plain(d):
     """A JSON-safe deep copy of the day-state view (drops objects)."""
     if not d:
         return None
-    try:
-        return json.loads(json.dumps({k: v for k, v in d.items() if k != "day_obj"}, default=lambda o: None))
-    except (TypeError, ValueError):
-        return None
+    if isinstance(d, dict):
+        return {k: _plain_val(v) for k, v in d.items()
+                if k != "day_obj" and (k is None or isinstance(k, (str, int, float, bool)))}
+    return _plain_val(d)

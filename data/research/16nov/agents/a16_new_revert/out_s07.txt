@@ -1,0 +1,120 @@
+fbreak                       n   6 days  4 win   4 ( 67%) mean  +6.6 sumtr   +39.7 daysum   +41.0 exbest    +4.4 up/dn 2/2 worst   -3.7 | 10-21:-4 11-06:+9 11-11:-1 11-13:+37
+    2026-10-21 13:42-14:19 CE 22700 in 186.8 out 162.1  -13.2% peak  +4.1% SL    | FBRK low 22715 broken by 4, back inside in 37 s
+    2026-10-21 14:28-15:08 CE 22650 in 189.3 out 210.1  +11.0% peak +14.8% TIME  | FBRK low 22689 broken by 13, back inside in 546 s
+    2026-11-06 12:28-13:08 PE 24750 in 193.2 out 211.4   +9.4% peak +15.5% TIME  | FBRK high 24689 broken by 14, back inside in 103 s
+    2026-11-11 12:37-13:17 CE 25250 in 265.0 out 261.5   -1.3% peak  +9.6% TIME  | FBRK low 25306 broken by 7, back inside in 98 s
+    2026-11-13 10:35-11:15 PE 25300 in 199.2 out 226.7  +13.8% peak +15.8% TIME  | FBRK high 25233 broken by 10, back inside in 92 s
+    2026-11-13 14:23-14:32 CE 25050 in 148.6 out 178.4  +20.1% peak +20.1% TP    | FBRK low 25072 broken by 8, back inside in 173 s
+fbreak_loose                 n   7 days  4 win   5 ( 71%) mean  +8.6 sumtr   +60.2 daysum   +63.5 exbest   +26.8 up/dn 2/2 worst   -3.7 | 10-21:-4 11-06:+32 11-11:-1 11-13:+37
+    2026-10-21 13:42-14:19 CE 22700 in 186.8 out 162.1  -13.2% peak  +4.1% SL    | FBRK low 22715 broken by 4, back inside in 37 s
+    2026-10-21 14:28-15:08 CE 22650 in 189.3 out 210.1  +11.0% peak +14.8% TIME  | FBRK low 22689 broken by 13, back inside in 546 s
+    2026-11-06 10:36-10:54 PE 24700 in 202.6 out 244.2  +20.5% peak +20.5% TP    | FBRK high 24644 broken by 45, back inside in 476 s
+    2026-11-06 12:28-13:08 PE 24750 in 193.2 out 211.4   +9.4% peak +15.5% TIME  | FBRK high 24689 broken by 14, back inside in 103 s
+    2026-11-11 12:37-13:17 CE 25250 in 265.0 out 261.5   -1.3% peak  +9.6% TIME  | FBRK low 25306 broken by 7, back inside in 98 s
+    2026-11-13 10:35-11:15 PE 25300 in 199.2 out 226.7  +13.8% peak +15.8% TIME  | FBRK high 25233 broken by 10, back inside in 92 s
+    2026-11-13 14:23-14:32 CE 25050 in 148.6 out 178.4  +20.1% peak +20.1% TP    | FBRK low 25072 broken by 8, back inside in 173 s
+
+the live account today:
+sum +935.5 %  (without best day +403.5)  days up 8/13  worst -36.3  trades 103  winners 54  losers 49  win rate 52%  expiry +560.7 normal +374.8
+  10-19 +22  10-21 +48  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+
+fbreak pooled BEHIND the five c20 books:
+new - old: sum +93.5, mean +7.19 a day, better on 3, worse on 0, same on 10; sign-flip p 0.247
+  10-19 +0  10-21 +19  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +20  11-09 +0  11-11 +0  11-12 +0  11-13 +56  11-16 +0
+sum +1029.1 %  (without best day +497.0)  days up 9/13  worst -36.3  trades 104  winners 58  losers 46  win rate 56%  expiry +560.7 normal +468.3
+  10-19 +22  10-21 +67  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +120  11-09 +43  11-11 +9  11-12 -4  11-13 +32  11-16 -14
+  owners: {'c20_9y': 82, 'c20_9s': 9, 'c20_9t': 8, 'fbreak': 4, 'c20_9v': 1}
+  took 4 of its 6 trades on 3 days, 4 winners, their sum +54.3 %; account without its best day +497.0 (baseline +403.5)
+     2026-10-21 14:28 CE +11.0%
+     2026-11-06 12:28 PE +9.4%
+     2026-11-13 10:35 PE +13.8%
+     2026-11-13 14:23 CE +20.1%
+
+fbreak pooled AHEAD of the five c20 books:
+new - old: sum +93.5, mean +7.19 a day, better on 3, worse on 0, same on 10; sign-flip p 0.247
+  10-19 +0  10-21 +19  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +20  11-09 +0  11-11 +0  11-12 +0  11-13 +56  11-16 +0
+sum +1029.1 %  (without best day +497.0)  days up 9/13  worst -36.3  trades 104  winners 58  losers 46  win rate 56%  expiry +560.7 normal +468.3
+  10-19 +22  10-21 +67  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +120  11-09 +43  11-11 +9  11-12 -4  11-13 +32  11-16 -14
+  owners: {'c20_9y': 82, 'c20_9s': 9, 'c20_9t': 8, 'fbreak': 4, 'c20_9v': 1}
+  took 4 of its 6 trades on 3 days, 4 winners, their sum +54.3 %; account without its best day +497.0 (baseline +403.5)
+     2026-10-21 14:28 CE +11.0%
+     2026-11-06 12:28 PE +9.4%
+     2026-11-13 10:35 PE +13.8%
+     2026-11-13 14:23 CE +20.1%
+
+fbreak_loose pooled BEHIND the five c20 books:
+new - old: sum +129.2, mean +9.94 a day, better on 3, worse on 0, same on 10; sign-flip p 0.247
+  10-19 +0  10-21 +19  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +55  11-09 +0  11-11 +0  11-12 +0  11-13 +56  11-16 +0
+sum +1064.7 %  (without best day +532.7)  days up 9/13  worst -36.3  trades 104  winners 58  losers 46  win rate 56%  expiry +560.7 normal +504.0
+  10-19 +22  10-21 +67  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +155  11-09 +43  11-11 +9  11-12 -4  11-13 +32  11-16 -14
+  owners: {'c20_9y': 81, 'c20_9s': 9, 'c20_9t': 8, 'fbreak_loose': 5, 'c20_9v': 1}
+  took 5 of its 7 trades on 3 days, 5 winners, their sum +74.8 %; account without its best day +532.7 (baseline +403.5)
+     2026-10-21 14:28 CE +11.0%
+     2026-11-06 10:36 PE +20.5%
+     2026-11-06 12:28 PE +9.4%
+     2026-11-13 10:35 PE +13.8%
+     2026-11-13 14:23 CE +20.1%
+
+fbreak_loose pooled AHEAD of the five c20 books:
+new - old: sum +129.2, mean +9.94 a day, better on 3, worse on 0, same on 10; sign-flip p 0.247
+  10-19 +0  10-21 +19  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +55  11-09 +0  11-11 +0  11-12 +0  11-13 +56  11-16 +0
+sum +1064.7 %  (without best day +532.7)  days up 9/13  worst -36.3  trades 104  winners 58  losers 46  win rate 56%  expiry +560.7 normal +504.0
+  10-19 +22  10-21 +67  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +155  11-09 +43  11-11 +9  11-12 -4  11-13 +32  11-16 -14
+  owners: {'c20_9y': 81, 'c20_9s': 9, 'c20_9t': 8, 'fbreak_loose': 5, 'c20_9v': 1}
+  took 5 of its 7 trades on 3 days, 5 winners, their sum +74.8 %; account without its best day +532.7 (baseline +403.5)
+     2026-10-21 14:28 CE +11.0%
+     2026-11-06 10:36 PE +20.5%
+     2026-11-06 12:28 PE +9.4%
+     2026-11-13 10:35 PE +13.8%
+     2026-11-13 14:23 CE +20.1%
+
+previous-day levels file vs the recorded spot (same day; discovery days only):
+  2026-10-19: file hi/lo/close 23175/22845/22874   spot panel 23175/22834/22889
+  2026-10-21: file hi/lo/close 23119/22650/22738   spot panel 23247/22650/22811
+  2026-10-26: file hi/lo/close 22795/22388/22717   spot panel 22890/22389/22753
+  2026-10-27: file hi/lo/close 22858/22638/22763   spot panel 23314/22638/22750
+  2026-10-29: file hi/lo/close 22961/22658/22939   spot panel 22961/22659/22937
+  2026-11-03: file hi/lo/close 23822/23491/23731   spot panel 24113/23487/23811
+  2026-11-04: file hi/lo/close 23982/23707/23910   spot panel 24273/23706/23961
+  2026-11-06: file hi/lo/close 25045/24390/24933   spot panel 25351/24392/25030
+  2026-11-09: not in day_levels.json
+  2026-11-11: file hi/lo/close 25422/25099/25125   spot panel 25656/25098/25255
+  2026-11-12: file hi/lo/close 25379/25151/25277   spot panel 25620/25152/25299
+  2026-11-13: file hi/lo/close 25245/25055/25133   spot panel 25245/25014/25144
+
+older sessions, A0_day_extreme, by quarter: n, sessions with an event, points after 30 min, model first-touch %, % of trades > 0
+  2024Q4: n  19 days  13  pts30   -8.0  ft  -0.28   47%
+  2025Q1: n  54 days  35  pts30  +15.3  ft  +4.08   56%
+  2025Q2: n  48 days  37  pts30   +3.9  ft  +0.92   52%
+  2025Q3: n  57 days  31  pts30   +1.1  ft  -0.49   46%
+  2025Q4: n  52 days  36  pts30   +5.9  ft  +2.83   58%
+  2026Q1: n  70 days  37  pts30  +13.0  ft  +3.43   57%
+  2026Q2: n  67 days  35  pts30   +6.5  ft  +1.44   49%
+  2026Q3: n  62 days  39  pts30   +1.5  ft  +1.50   50%
+  2026Q4: n  15 days   8  pts30   +6.6  ft  +4.80   53%
+  blind buy: ft +0.10 %, 45% of trades > 0, pts30 > 0 on 50%
+
+older sessions, A_m10, by quarter: n, sessions with an event, points after 30 min, model first-touch %, % of trades > 0
+  2024Q4: n  29 days  15  pts30   -1.1  ft  +1.60   48%
+  2025Q1: n  80 days  37  pts30  +13.1  ft  +2.92   51%
+  2025Q2: n  67 days  42  pts30   +3.5  ft  +1.85   54%
+  2025Q3: n  83 days  39  pts30   -1.0  ft  -0.36   47%
+  2025Q4: n  73 days  42  pts30   +0.6  ft  +0.92   51%
+  2026Q1: n  97 days  41  pts30  +11.9  ft  +2.63   54%
+  2026Q2: n  88 days  40  pts30   +7.6  ft  +1.46   51%
+  2026Q3: n  81 days  44  pts30   +1.0  ft  +1.43   51%
+  2026Q4: n  21 days   8  pts30   +1.8  ft  +4.53   57%
+  blind buy: ft +0.10 %, 45% of trades > 0, pts30 > 0 on 50%
+
+older sessions, A_loose, by quarter: n, sessions with an event, points after 30 min, model first-touch %, % of trades > 0
+  2024Q4: n  33 days  15  pts30   -2.6  ft  +0.55   45%
+  2025Q1: n  93 days  40  pts30  +11.8  ft  +3.41   52%
+  2025Q2: n  73 days  41  pts30   +1.6  ft  +1.12   51%
+  2025Q3: n  83 days  42  pts30   +0.0  ft  +0.34   49%
+  2025Q4: n  80 days  44  pts30   +1.9  ft  +0.67   50%
+  2026Q1: n 107 days  42  pts30   +8.9  ft  +1.92   50%
+  2026Q2: n 103 days  44  pts30   +5.8  ft  +1.03   50%
+  2026Q3: n  86 days  42  pts30   +1.3  ft  +0.92   48%
+  2026Q4: n  25 days   8  pts30   -1.2  ft  +3.97   52%
+  blind buy: ft +0.10 %, 45% of trades > 0, pts30 > 0 on 50%

@@ -1,0 +1,6 @@
+fade20 arena found+judged+window normal: {'sessions': 194, 'trades': 100, 'per_day': 0.52, 'winners': np.float64(30.0), 'per_trade': np.float64(-0.76), 'day_sum': np.float64(-11.9), 't': np.float64(-0.06)}
+fade20   + pre-holdout port (calibrated): {'sessions': 574, 'trades': 341, 'per_day': 0.59, 'winners': np.float64(34.3), 'per_trade': np.float64(0.94), 'day_sum': np.float64(463.5), 't': np.float64(1.0)}
+orbfade arena found+judged+window normal: {'sessions': 194, 'trades': 193, 'per_day': 0.99, 'winners': np.float64(37.3), 'per_trade': np.float64(0.39), 'day_sum': np.float64(75.5), 't': np.float64(0.38)}
+orbfade   + pre-holdout port (calibrated): {'sessions': 574, 'trades': 573, 'per_day': 1.0, 'winners': np.float64(37.5), 'per_trade': np.float64(0.86), 'day_sum': np.float64(490.9), 't': np.float64(1.17)}
+fade60 arena found+judged+window normal: {'sessions': 194, 'trades': 130, 'per_day': 0.67, 'winners': np.float64(33.8), 'per_trade': np.float64(0.56), 'day_sum': np.float64(39.4), 't': np.float64(0.23)}
+fade60   + pre-holdout port (calibrated): {'sessions': 574, 'trades': 418, 'per_day': 0.73, 'winners': np.float64(36.8), 'per_trade': np.float64(1.04), 'day_sum': np.float64(407.3), 't': np.float64(1.05)}

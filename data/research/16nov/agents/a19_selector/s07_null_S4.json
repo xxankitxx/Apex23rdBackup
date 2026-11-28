@@ -1,0 +1,16 @@
+{
+ "cells": "S4",
+ "baseline": 935.5,
+ "selector": 1077.0,
+ "selector_diff": 141.5,
+ "n_draw": 60,
+ "null_mean_diff": 25.8,
+ "null_sd": 99.9,
+ "null_min_diff": -150.5,
+ "null_q25_diff": -41.6,
+ "null_median_diff": 21.9,
+ "null_q75_diff": 103.5,
+ "null_max_diff": 342.5,
+ "p_selector_vs_null": 0.148,
+ "null_share_above_baseline": 0.55
+}

@@ -1,0 +1,134 @@
+judged 90 normal 25 expiry
+  judged 1/115 2025-11-14 contracts 6 4s
+  judged 11/115 2025-11-28 contracts 3 27s
+  judged 21/115 2025-12-12 contracts 5 51s
+  judged 31/115 2025-12-29 contracts 4 77s
+  judged 41/115 2026-01-12 contracts 7 104s
+  judged 51/115 2026-01-28 contracts 6 124s
+  judged 61/115 2026-02-11 contracts 4 150s
+  judged 71/115 2026-02-25 contracts 5 174s
+  judged 81/115 2026-03-12 contracts 7 200s
+  judged 91/115 2026-03-27 contracts 9 227s
+  judged 101/115 2026-04-15 contracts 4 251s
+  judged 111/115 2026-04-29 contracts 8 271s
+window 14 normal 4 expiry
+  window 1/18 2026-10-19 contracts 12 283s
+  window 11/18 2026-11-03 contracts 7 308s
+saved D:\ApexOptions\data\research\14nov\agents\r2_signal_handover\trades_judged_window_final.parquet 11793 328s
+        var  split   days  trades  per_day  winners  per_trade  day_sum     t  days_up  worst_day  champ_day_sum  gain_vs_champ  pt_vs_champ  apool_day_sum  gain_vs_apool  pt_vs_apool  hand_exits  via_hand
+alone_champ judged normal     243     2.70     31.7       0.36    169.9  0.51     28.0      -49.9          169.9            0.0          NaN            NaN            NaN          NaN         0.0       0.0
+ alone_calm judged normal     181     2.01     30.4      -0.71    -99.8 -0.40     21.0      -44.0          169.9         -269.7        -0.66            NaN            NaN          NaN         0.0       0.0
+  alone_orb judged normal      87     0.97     44.8       2.71    235.7  1.57     39.0      -16.8          169.9           65.8         0.17            NaN            NaN          NaN         0.0       0.0
+alone_xfade judged normal     482     5.36     41.7       0.24    164.8  0.72     40.0      -44.3          169.9           -5.1        -0.01            NaN            NaN          NaN         0.0       0.0
+ alone_f3tp judged normal     155     1.72     48.4       0.87    167.2  0.81     45.0      -64.1          169.9           -2.7        -0.01            NaN            NaN          NaN         0.0       0.0
+   S4_apool judged normal     697     7.74     38.3       0.67    663.1  1.45     38.0      -69.6          169.9          493.3         1.46            NaN            NaN          NaN         0.0       0.0
+  S4_P_none judged normal     697     7.74     38.3       0.67    663.1  1.45     38.0      -69.6          169.9          493.3         1.46          663.1            0.0          NaN         0.0       0.0
+    S4_fcfs judged normal     710     7.89     38.0       0.50    517.2  1.17     38.0      -69.6          169.9          347.3         1.07          663.1         -146.0        -1.41         0.0       0.0
+  S4_P_prio judged normal     742     8.24     39.1       0.34    406.2  0.93     39.0      -69.6          169.9          236.3         0.93          663.1         -256.9        -1.15        60.0      60.0
+   S4_P_hAp judged normal     751     8.34     39.7       0.63    567.7  1.43     38.0      -69.6          169.9          397.8         0.96          663.1          -95.4        -0.39        41.0      41.0
+  S4_P_hApB judged normal     763     8.48     39.8       0.65    576.9  1.45     40.0      -69.6          169.9          407.0         1.00          663.1          -86.3        -0.35        55.0      55.0
+    S4_P_hB judged normal     706     7.84     38.5       0.72    714.5  1.54     38.0      -69.6          169.9          544.6         1.62          663.1           51.4         0.67        12.0      12.0
+alone_champ judged expiry     438    17.52     32.0      -1.32   -668.9 -2.72      6.0      -90.8         -668.9            0.0          NaN            NaN            NaN          NaN         0.0       0.0
+ alone_calm judged expiry      73     2.92     34.2       0.40     27.7  0.16      8.0      -42.0         -668.9          696.6         2.09            NaN            NaN          NaN         0.0       0.0
+  alone_orb judged expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN         -668.9          668.9         2.72            NaN            NaN          NaN         NaN       NaN
+alone_xfade judged expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN         -668.9          668.9         2.72            NaN            NaN          NaN         NaN       NaN
+ alone_f3tp judged expiry      45     1.80     35.6       2.23     95.5  0.53      9.0      -28.4         -668.9          764.4         2.31            NaN            NaN          NaN         0.0       0.0
+   S4_apool judged expiry     453    18.12     32.2      -1.02   -643.2 -2.63      3.0      -90.8         -668.9           25.7         0.20            NaN            NaN          NaN         0.0       0.0
+  S4_P_none judged expiry     453    18.12     32.2      -1.02   -643.2 -2.63      3.0      -90.8         -668.9           25.7         0.20         -643.2            0.0          NaN         0.0       0.0
+    S4_fcfs judged expiry     455    18.20     32.1      -1.05   -676.7 -2.94      3.0      -90.8         -668.9           -7.8        -0.07         -643.2          -33.5        -1.02         0.0       0.0
+  S4_P_prio judged expiry     459    18.36     32.2      -1.04   -649.1 -2.61      4.0      -90.8         -668.9           19.8         0.17         -643.2           -5.9        -0.15         5.0       5.0
+   S4_P_hAp judged expiry     488    19.52     34.6      -0.83   -517.5 -1.89      5.0      -89.4         -668.9          151.4         0.55         -643.2          125.7         0.54        45.0      45.0
+  S4_P_hApB judged expiry     492    19.68     34.6      -0.83   -506.5 -1.83      6.0      -90.6         -668.9          162.4         0.59         -643.2          136.7         0.58        49.0      49.0
+    S4_P_hB judged expiry     455    18.20     32.3      -0.97   -626.7 -2.53      4.0      -90.8         -668.9           42.2         0.35         -643.2           16.5         0.47         2.0       2.0
+alone_champ window normal      55     3.93     40.0       5.14    272.2  1.66     10.0      -29.4          272.2            0.0          NaN            NaN            NaN          NaN         0.0       0.0
+ alone_calm window normal      45     3.21     35.6      -1.02    -61.5 -1.09      4.0      -24.0          272.2         -333.7        -2.26            NaN            NaN          NaN         0.0       0.0
+  alone_orb window normal      11     0.79     45.5       5.30     58.3  0.88      5.0      -10.7          272.2         -214.0        -1.18            NaN            NaN          NaN         0.0       0.0
+alone_xfade window normal      73     5.21     27.4      -1.23    -86.3 -1.23      4.0      -31.6          272.2         -358.5        -2.13            NaN            NaN          NaN         0.0       0.0
+ alone_f3tp window normal      23     1.64     47.8      -1.47    -45.6 -0.59      4.0      -35.9          272.2         -317.9        -1.74            NaN            NaN          NaN         0.0       0.0
+   S4_apool window normal     118     8.43     37.3       1.58    264.8  0.95      6.0      -54.9          272.2           -7.4        -0.05            NaN            NaN          NaN         0.0       0.0
+  S4_P_none window normal     118     8.43     37.3       1.58    264.8  0.95      6.0      -54.9          272.2           -7.4        -0.05          264.8            0.0          NaN         0.0       0.0
+    S4_fcfs window normal     119     8.50     37.0       1.37    237.1  0.85      5.0      -54.9          272.2          -35.2        -0.24          264.8          -27.8        -1.00         0.0       0.0
+  S4_P_prio window normal     121     8.64     41.3       2.25    308.8  1.16      8.0      -40.6          272.2           36.6         0.30          264.8           44.0         0.49        15.0      15.0
+   S4_P_hAp window normal     129     9.21     36.4       0.64    169.5  0.61      5.0      -54.9          272.2         -102.7        -0.57          264.8          -95.3        -0.83         7.0       7.0
+  S4_P_hApB window normal     131     9.36     35.1       0.44    148.4  0.53      5.0      -54.9          272.2         -123.8        -0.70          264.8         -116.4        -1.01         8.0       8.0
+    S4_P_hB window normal     121     8.64     36.4       1.33    244.3  0.87      6.0      -54.9          272.2          -27.9        -0.19          264.8          -20.5        -0.97         2.0       2.0
+alone_champ window expiry      85    21.25     38.8       1.68     95.7  0.44      2.0      -60.9           95.7            0.0          NaN            NaN            NaN          NaN         0.0       0.0
+ alone_calm window expiry       7     1.75     14.3     -11.02    -75.5 -2.73      0.0      -30.8           95.7         -171.2        -0.72            NaN            NaN          NaN         0.0       0.0
+  alone_orb window expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN           95.7          -95.7        -0.44            NaN            NaN          NaN         NaN       NaN
+alone_xfade window expiry       0      NaN      NaN        NaN      NaN   NaN      NaN        NaN           95.7          -95.7        -0.44            NaN            NaN          NaN         NaN       NaN
+ alone_f3tp window expiry       6     1.50     50.0       8.41     62.5  0.75      1.0      -12.9           95.7          -33.2        -0.12            NaN            NaN          NaN         0.0       0.0
+   S4_apool window expiry      84    21.00     40.5       2.24    127.1  0.62      2.0      -60.9           95.7           31.4         1.00            NaN            NaN          NaN         0.0       0.0
+  S4_P_none window expiry      84    21.00     40.5       2.24    127.1  0.62      2.0      -60.9           95.7           31.4         1.00          127.1            0.0          NaN         0.0       0.0
+    S4_fcfs window expiry      84    21.00     40.5       2.38    136.1  0.67      2.0      -60.9           95.7           40.4         1.00          127.1            9.0         1.00         0.0       0.0
+  S4_P_prio window expiry      86    21.50     38.4       1.53     89.7  0.41      2.0      -60.9           95.7           -6.0        -1.00          127.1          -37.4        -1.00         1.0       1.0
+   S4_P_hAp window expiry      90    22.50     37.8      -0.10    -78.8 -0.65      1.0      -63.3           95.7         -174.5        -1.80          127.1         -205.9        -2.27         6.0       6.0
+  S4_P_hApB window expiry      92    23.00     35.9      -0.71    -94.9 -0.73      1.0      -79.3           95.7         -190.6        -2.06          127.1         -222.0        -2.43         7.0       7.0
+    S4_P_hB window expiry      86    21.50     38.4       1.53     89.7  0.41      2.0      -60.9           95.7           -6.0        -1.00          127.1          -37.4        -1.00         1.0       1.0
+                                      n   sold  own_ladder  delta_sum
+var       split  typ    fam   by                                     
+S4_P_hAp  judged expiry champ calm   45  21.15       20.09      47.96
+                 normal champ calm   11  15.83       18.73     -31.95
+                              orb    10  18.56       14.43      41.32
+                              xfade  20  10.77       10.33       8.73
+          window expiry champ calm    6  15.88       32.60    -100.29
+                 normal champ calm    3  16.81       15.93       2.65
+                              orb     2   8.46       37.28     -57.64
+                              xfade   2   9.61       20.09     -20.96
+S4_P_hApB judged expiry calm  champ   4  -5.37       -9.34      15.88
+                        champ calm   45  21.15       20.09      47.96
+                 normal calm  champ   4   0.08       -1.69       7.07
+                        champ calm   11  15.83       18.73     -31.95
+                              orb    11  18.10       15.10      32.95
+                              xfade  21  10.57       10.31       5.52
+                        orb   champ   1  -2.95       -3.96       1.00
+                        xfade champ   7   0.46        1.89      -9.99
+          window expiry calm  champ   1 -11.07       19.82     -30.89
+                        champ calm    6  15.88       32.60    -100.29
+                 normal calm  champ   1  -1.22        2.62      -3.84
+                        champ calm    3  16.81       15.93       2.65
+                              orb     2   8.46       37.28     -57.64
+                              xfade   2   9.61       20.09     -20.96
+S4_P_hB   judged expiry calm  champ   2  -6.74       -8.58       3.70
+                 normal calm  champ   4   0.08       -1.69       7.07
+                        orb   champ   1  -2.95       -3.96       1.00
+                        xfade champ   7   0.46        1.89      -9.99
+          window expiry calm  champ   1 -11.07       19.82     -30.89
+                 normal calm  champ   2  -1.80       -1.05      -1.51
+S4_P_prio judged expiry calm  champ   5  21.82       23.22      -7.01
+                 normal calm  champ  21   5.36       11.31    -124.99
+                        orb   champ   6   4.82       11.31     -38.94
+                        xfade champ  33   6.11        5.73      12.84
+          window expiry calm  champ   1 -11.07       19.82     -30.89
+                 normal calm  champ   6   2.16        5.11     -17.70
+                        orb   champ   1   2.59       13.72     -11.13
+                        xfade champ   8   5.93        6.73      -6.42
+                               count   mean     sum
+var       split  typ    fam                        
+S4_P_hAp  judged expiry calm      45  -0.74  -33.41
+                 normal calm      11  -7.47  -82.15
+                        orb       10  13.85  138.53
+                        xfade     20  -0.14   -2.89
+          window expiry calm       6 -16.16  -96.97
+                 normal calm       3   0.64    1.91
+                        orb        2   1.67    3.34
+                        xfade      2  -5.01  -10.03
+S4_P_hApB judged expiry calm      45  -0.47  -21.23
+                        champ      4  -4.19  -16.76
+                 normal calm      11  -7.47  -82.15
+                        champ     12   1.63   19.59
+                        orb       11  11.20  123.20
+                        xfade     21  -0.24   -5.05
+          window expiry calm       6 -16.16  -96.97
+                        champ      1 -15.36  -15.36
+                 normal calm       3   0.64    1.91
+                        champ      1 -11.24  -11.24
+                        orb        2   1.67    3.34
+                        xfade      2  -5.01  -10.03
+S4_P_hB   judged expiry champ      2   6.80   13.61
+                 normal champ     12   2.60   31.16
+          window expiry champ      1 -15.36  -15.36
+                 normal champ      2  -4.64   -9.28
+S4_P_prio judged expiry champ      5  -6.58  -32.92
+                 normal champ     60  -0.34  -20.27
+          window expiry champ      1 -15.36  -15.36
+                 normal champ     15   7.32  109.86

@@ -1,0 +1,70 @@
+             idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  idea_in_pool  champ_displaced  displaced_ret
+    F1_council_am  found normal        90     361     4.01     42.7       0.69    306.0  1.12       42      -44.5         -410.4           154.3        564.7         430.8               60         -120.8
+    F1_council_am  found expiry        23      93     4.04     35.5       4.54    335.3  1.71       12      -48.7         -306.8           -73.0        233.8         282.8               19          111.8
+    F1_council_am judged normal        90     420     4.67     38.1       0.10      7.7  0.03       38      -42.1          169.9           110.9        -59.0          55.0               78           -6.3
+    F1_council_am judged expiry        25     127     5.08     36.2       0.14    -64.0 -0.47        9      -51.5         -668.9          -509.1        159.8          99.8               15         -122.4
+    F1_council_am window normal        14      82     5.86     26.8      -1.40   -128.4 -1.75        6      -43.8          272.2           123.2       -149.0         -32.3               16          127.8
+    F1_council_am window expiry         4      20     5.00     20.0      -5.28   -106.0 -3.63        0      -43.5           95.7           160.7         65.0           6.6                6          -77.2
+ F2_council_am_pm  found normal        90     399     4.43     41.6       0.70    341.7  1.05       41      -44.5         -410.4           168.6        579.0         433.5               64         -112.2
+ F2_council_am_pm  found expiry        23     103     4.48     35.0       5.06    436.6  1.94       12      -48.7         -306.8          -139.4        167.4         387.8               22          166.2
+ F2_council_am_pm judged normal        90     463     5.14     37.8       0.19     -8.8 -0.03       35      -42.1          169.9           116.0        -53.9          40.8               84          -39.5
+ F2_council_am_pm judged expiry        25     134     5.36     35.1      -0.40   -146.4 -1.14        9      -51.5         -668.9          -526.7        142.2          82.6               15         -122.4
+ F2_council_am_pm window normal        14      88     6.29     27.3      -1.30   -135.4 -1.94        5      -42.2          272.2           148.6       -123.6          -8.9               16          127.8
+ F2_council_am_pm window expiry         4      22     5.50     22.7      -5.36   -113.7 -3.20        0      -43.5           95.7           118.7         23.0          -8.5                6          -77.2
+F3_council_am_hmm  found normal        90     331     3.68     46.8       0.91    343.6  1.42       46      -44.6         -410.4           149.9        560.3         444.5               50          -78.7
+F3_council_am_hmm  found expiry        23      47     2.04     42.6      10.61    487.2  2.33       10      -37.8         -306.8            58.0        364.8         428.7               15          127.4
+F3_council_am_hmm judged normal        90     374     4.16     38.0      -0.33    -76.1 -0.30       39      -55.5          169.9             9.0       -160.9         -67.0               56           67.7
+F3_council_am_hmm judged expiry        25      71     2.84     32.4       0.37     -4.4 -0.03        9      -52.0         -668.9          -633.5         35.4         116.1               10          -20.9
+F3_council_am_hmm window normal        14      71     5.07     28.2      -1.43    -95.7 -1.05        7      -48.0          272.2           430.6        158.4          87.8               13           -3.2
+F3_council_am_hmm window expiry         4       9     2.25     22.2      -3.08    -27.0 -0.46        1      -30.8           95.7           162.8         67.1          17.8                5          -70.1
+   F1_council_am found normal {"f3rt": [20, 1.84], "orbL": [27, 3.04], "s10": [157, 0.31], "thr": [14, -3.41], "xf": [143, 0.9]}
+   F1_council_am found expiry {"f3rt": [13, 10.76], "s10": [80, 3.53]}
+   F1_council_am judged normal {"f3rt": [26, 2.68], "orbL": [21, 5.78], "s10": [158, -0.81], "thr": [24, -1.5], "xf": [191, 0.08]}
+   F1_council_am judged expiry {"f3rt": [20, -1.19], "s10": [107, 0.39]}
+   F1_council_am window normal {"f3rt": [7, 5.25], "orbL": [2, -0.27], "s10": [38, -2.54], "thr": [4, 2.91], "xf": [31, -2.13]}
+   F1_council_am window expiry {"f3rt": [3, 11.23], "s10": [17, -8.19]}
+   F2_council_am_pm found normal {"f3rt": [20, 1.84], "orbL": [27, 3.04], "s10": [157, 0.31], "s60f": [38, 0.76], "thr": [14, -3.41], "xf": [143, 0.9]}
+   F2_council_am_pm found expiry {"f3rt": [13, 10.76], "s10": [80, 3.53], "s60f": [10, 9.92]}
+   F2_council_am_pm judged normal {"f3rt": [26, 2.68], "orbL": [21, 5.78], "s10": [158, -0.81], "s60f": [43, 1.0], "thr": [24, -1.5], "xf": [191, 0.08]}
+   F2_council_am_pm judged expiry {"f3rt": [20, -1.19], "s10": [107, 0.39], "s60f": [7, -10.22]}
+   F2_council_am_pm window normal {"f3rt": [7, 5.25], "orbL": [2, -0.27], "s10": [38, -2.54], "s60f": [6, -0.01], "thr": [4, 2.91], "xf": [31, -2.13]}
+   F2_council_am_pm window expiry {"f3rt": [3, 11.23], "s10": [17, -8.19], "s60f": [2, -6.21]}
+   F3_council_am_hmm found normal {"f3rt": [35, 1.78], "hmm": [64, 1.29], "orbL": [33, 1.34], "thr": [23, -1.79], "xf": [176, 0.87]}
+   F3_council_am_hmm found expiry {"f3rt": [17, 7.4], "hmm": [30, 12.43]}
+   F3_council_am_hmm judged normal {"f3rt": [37, -0.93], "hmm": [66, -2.65], "orbL": [29, 5.19], "thr": [31, -2.55], "xf": [211, 0.07]}
+   F3_council_am_hmm judged expiry {"f3rt": [22, 4.13], "hmm": [49, -1.32]}
+   F3_council_am_hmm window normal {"f3rt": [8, 1.36], "hmm": [22, -3.72], "orbL": [4, 1.26], "thr": [7, 3.58], "xf": [30, -2.02]}
+   F3_council_am_hmm window expiry {"f3rt": [3, 11.23], "hmm": [6, -10.24]}
+split   days   drop  trades  per_trade  day_sum  pooled_gain  idea_in_pool  adds_alone  adds_pooled
+found normal (none)     361       0.69    306.0        564.7         430.8         0.0          0.0
+found normal   orbL     361       0.47    208.1        481.0         338.5        97.9         83.7
+found normal   f3rt     360       0.53    273.3        460.3         350.0        32.7        104.4
+found normal    thr     357       0.78    336.8        601.6         451.8       -30.8        -36.9
+found normal    s10     298       1.24    375.7        672.4         445.8       -69.7       -107.7
+found normal     xf     268       1.58    454.7        790.3         585.0      -148.7       -225.6
+split   days   drop  trades  per_trade  day_sum  pooled_gain  idea_in_pool  adds_alone  adds_pooled
+found expiry (none)      93       4.54    335.3        233.8         282.8         0.0          0.0
+found expiry   f3rt      87       3.42    305.6         20.9         188.3        29.7        212.9
+found expiry    s10      19       5.82     97.3         75.4         100.2       238.0        158.4
+ split   days   drop  trades  per_trade  day_sum  pooled_gain  idea_in_pool  adds_alone  adds_pooled
+judged normal (none)     420       0.10      7.7        -59.0          55.0         0.0          0.0
+judged normal   orbL     414      -0.12    -83.8       -149.6         -45.6        91.5         90.6
+judged normal   f3rt     425       0.42    171.6        144.8         246.6      -163.9       -203.8
+judged normal    thr     409       0.15     16.7        -80.1          44.0        -9.0         21.1
+judged normal    s10     329       0.01     15.8       -216.5         -53.1        -8.1        157.5
+judged normal     xf     294      -0.61   -202.3       -440.7        -242.0       210.0        381.7
+ split   days   drop  trades  per_trade  day_sum  pooled_gain  idea_in_pool  adds_alone  adds_pooled
+judged expiry (none)     127       0.14    -64.0        159.8          99.8         0.0          0.0
+judged expiry   f3rt     111      -0.00    -66.6        117.4          71.9         2.6         42.4
+judged expiry    s10      24       7.52    161.8         69.0          94.1      -225.8         90.8
+ split   days   drop  trades  per_trade  day_sum  pooled_gain  idea_in_pool  adds_alone  adds_pooled
+window normal (none)      82      -1.40   -128.4       -149.0         -32.3         0.0          0.0
+window normal   orbL      81      -0.96    -94.9       -105.9           3.6       -33.5        -43.1
+window normal   f3rt      88      -1.96   -177.8       -188.0        -102.1        49.4         39.0
+window normal    thr      79      -1.75   -145.9       -185.5         -52.0        17.5         36.5
+window normal    s10      56      -1.05    -50.1        138.0         107.0       -78.3       -287.0
+window normal     xf      60       0.89     39.3         38.2          87.0      -167.7       -187.2
+ split   days   drop  trades  per_trade  day_sum  pooled_gain  idea_in_pool  adds_alone  adds_pooled
+window expiry (none)      20      -5.28   -106.0         65.0           6.6         0.0          0.0
+window expiry   f3rt      18      -7.42   -124.0         49.8          14.8        18.0         15.2
+window expiry    s10       3      11.23     33.7         35.7          -2.0      -139.7         29.3

@@ -1,0 +1,26 @@
+live account trades by owner:
+         n  days  winners  sum_ret  mean_ret     pnl_rs
+src                                                    
+c20_9s   9     5        1    -88.8      -9.9  -108868.5
+c20_9t   8     5        6      9.7       1.2     2307.5
+c20_9v   1     1        1     10.7      10.7     9340.5
+c20_9y  85    13       46    685.0       8.1  1032752.5
+
+not owned by c20_9y: 18 trades on 8 days, 8 winners, sum of trade results -68.4 %, rupees -97220
+            n  sum_ret   pnl_rs
+day                            
+2026-10-19  4    -45.9 -72263.8
+2026-10-21  1     -3.8  -3207.8
+2026-10-26  2     13.3  39767.0
+2026-11-03  4    -38.5 -33897.5
+2026-11-06  1      5.4   5996.2
+2026-11-09  3    -25.3 -55406.0
+2026-11-11  2     15.5  12450.8
+2026-11-12  1     10.7   9340.5
+
+c20_9y alone against the live pool:
+sum +1000.3 %  (without best day +468.3)  days up 7/13  worst -26.7  trades 88  winners 47  losers 41  win rate 53%  expiry +686.4 normal +313.9
+  10-19 +100  10-21 +51  10-26 +217  10-27 +532  10-29 +25  11-03 -2  11-04 -27  11-06 +94  11-09 +57  11-11 -5  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 88}
+new - old: sum +64.8, mean +4.98 a day, better on 4, worse on 4, same on 5; sign-flip p 0.602
+  10-19 +78  10-21 +3  10-26 -44  10-27 +0  10-29 +0  11-03 +34  11-04 +0  11-06 -6  11-09 +14  11-11 -14  11-12 -0  11-13 +0  11-16 +0

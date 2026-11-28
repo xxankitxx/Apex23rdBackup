@@ -1,0 +1,34 @@
+16:33:00 starting research/nightly_all.py
+16:33:05 priority unchanged: SetPriorityClass refused
+16:41:15 waiting: replay running: hold16_2026-10-22, hold16_2026-10-23, hold16_2026-10-28, hold16_2026-10-30; next check in 5 min
+16:55:02 waiting: replay running: hold16_2026-10-22, hold16_2026-10-23, hold16_2026-10-28, hold16_2026-10-30; next check in 5 min
+17:07:26 waiting: replay running: hold16_2026-10-22, hold16_2026-10-23, hold16_2026-10-28, hold16_2026-10-30; next check in 5 min
+17:13:27 days to run: 2026-11-12, 2026-11-13, 2026-11-16; steps: lab, label_parity, reprice, straddle_clock; planned end 2026-11-16 18:58:27
+17:13:40 step lab for 2026-11-12
+17:15:49 collecting 2026-11-12
+Traceback (most recent call last):
+  File "D:\ApexOptions\research/forecast_lab/nightly.py", line 970, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\ApexOptions\research/forecast_lab/nightly.py", line 950, in main
+    r = run_day(args[0], force='--force' in argv, convert='--no-convert' not in argv and not check_only,
+                online=online, check_only=check_only)
+  File "D:\ApexOptions\research/forecast_lab/nightly.py", line 772, in run_day
+    convert_and_collect(day)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\ApexOptions\research/forecast_lab/nightly.py", line 714, in convert_and_collect
+    subprocess.run([sys.executable, '-m', 'apex.forecast_lab.tape', 'collect', day], cwd=ROOT, env=ENV, check=True, timeout=timeout)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1238, in communicate
+    sts = self.wait(timeout=self._remaining_time(endtime))
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1274, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1603, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['C:\\Users\\Ankit Madhogaria\\AppData\\Local\\Programs\\Python\\Python313\\python.exe', '-m', 'apex.forecast_lab.tape', 'collect', '2026-11-12']' timed out after 1799.9999708000105 seconds
+17:46:20 step lab for 2026-11-12: fail (exit code 1), 1952.8 s
+17:46:21 finished with exit code 1

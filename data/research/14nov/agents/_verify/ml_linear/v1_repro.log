@@ -1,0 +1,8 @@
+       idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+ml_A_verify  found normal        90     183     2.03     36.6       1.78    320.6      3.56  1.31     32.0      -36.1         -361.8           -39.4        322.4            309            33.0           31.3
+ml_A_verify  found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+ml_A_verify judged normal        90     270     3.00     39.3       2.17    491.1      5.46  1.73     37.0      -48.4          375.8           755.8        380.0            432            37.5           36.2
+ml_A_verify judged expiry        11       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN            0.0             0.0          0.0              0             NaN            NaN
+ml_A_verify window normal        14      44     3.14     15.9      -4.25   -181.9    -12.99 -3.17      2.0      -41.9          272.2           145.8       -126.4             83            31.3           40.0
+ml_A_verify window expiry         4       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN           95.7            95.7          0.0             85            38.8           38.8
+213s

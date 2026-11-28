@@ -1,0 +1,249 @@
+{
+  "prior": {
+    "tot_pnl": 329420.0,
+    "n_trades": 75,
+    "n_wins": 32,
+    "n_losses": 43,
+    "win_rate": 42.66666666666667,
+    "gross_win": 660302.5,
+    "gross_loss": 330882.5,
+    "profit_factor": 1.9955800019644436,
+    "green_days": 7,
+    "red_days": 8,
+    "max_loss_day": -56829.5,
+    "max_win_day": 281297.25,
+    "avg_trade_pnl": 4392.266666666666
+  },
+  "base": {
+    "tot_pnl": 778875.5,
+    "n_trades": 155,
+    "n_wins": 89,
+    "n_losses": 66,
+    "win_rate": 57.41935483870968,
+    "gross_win": 1282905.0,
+    "gross_loss": 504029.5,
+    "profit_factor": 2.5452974478676347,
+    "green_days": 13,
+    "red_days": 3,
+    "max_loss_day": -24235.25,
+    "max_win_day": 417953.25,
+    "avg_trade_pnl": 5025.003225806452
+  },
+  "math": {
+    "tot_pnl": 989615.8674999997,
+    "n_trades": 155,
+    "n_wins": 114,
+    "n_losses": 41,
+    "win_rate": 73.54838709677419,
+    "gross_win": 1296656.3674999997,
+    "gross_loss": 307040.5,
+    "profit_factor": 4.223079259902194,
+    "green_days": 15,
+    "red_days": 1,
+    "max_loss_day": -6379.863750000026,
+    "max_win_day": 417953.25,
+    "avg_trade_pnl": 6384.618499999998
+  },
+  "daily": {
+    "2026-10-17": {
+      "prior": 0,
+      "base": 0,
+      "math": 0.0,
+      "math_trades": 0,
+      "math_wins": 0,
+      "math_losses": 0
+    },
+    "2026-10-18": {
+      "prior": 0,
+      "base": 0,
+      "math": 0.0,
+      "math_trades": 0,
+      "math_wins": 0,
+      "math_losses": 0
+    },
+    "2026-10-19": {
+      "prior": 0,
+      "base": 0,
+      "math": 0.0,
+      "math_trades": 0,
+      "math_wins": 0,
+      "math_losses": 0
+    },
+    "2026-10-21": {
+      "prior": 0,
+      "base": 0,
+      "math": 0.0,
+      "math_trades": 0,
+      "math_wins": 0,
+      "math_losses": 0
+    },
+    "2026-10-22": {
+      "prior": 0,
+      "base": 0,
+      "math": 0.0,
+      "math_trades": 0,
+      "math_wins": 0,
+      "math_losses": 0
+    },
+    "2026-10-23": {
+      "prior": 0,
+      "base": 0,
+      "math": 0.0,
+      "math_trades": 0,
+      "math_wins": 0,
+      "math_losses": 0
+    },
+    "2026-10-26": {
+      "prior": 0,
+      "base": 0,
+      "math": 0.0,
+      "math_trades": 0,
+      "math_wins": 0,
+      "math_losses": 0
+    },
+    "2026-10-27": {
+      "prior": 0,
+      "base": 0,
+      "math": 0.0,
+      "math_trades": 0,
+      "math_wins": 0,
+      "math_losses": 0
+    },
+    "2026-10-28": {
+      "prior": 0,
+      "base": 0,
+      "math": 0.0,
+      "math_trades": 0,
+      "math_wins": 0,
+      "math_losses": 0
+    },
+    "2026-10-29": {
+      "prior": 0,
+      "base": 2047.5,
+      "math": 2047.5,
+      "math_trades": 13,
+      "math_wins": 6,
+      "math_losses": 7
+    },
+    "2026-10-30": {
+      "prior": -3539.25,
+      "base": 58620.25,
+      "math": 96252.74749999997,
+      "math_trades": 21,
+      "math_wins": 16,
+      "math_losses": 5
+    },
+    "2026-11-02": {
+      "prior": 43182.75,
+      "base": -7169.5,
+      "math": 9002.272499999966,
+      "math_trades": 11,
+      "math_wins": 6,
+      "math_losses": 5
+    },
+    "2026-11-03": {
+      "prior": -56829.5,
+      "base": -24235.25,
+      "math": -6379.863750000026,
+      "math_trades": 6,
+      "math_wins": 5,
+      "math_losses": 1
+    },
+    "2026-11-04": {
+      "prior": -20075.25,
+      "base": 31547.75,
+      "math": 56768.43249999997,
+      "math_trades": 15,
+      "math_wins": 11,
+      "math_losses": 4
+    },
+    "2026-11-05": {
+      "prior": -5486.0,
+      "base": -536.25,
+      "math": 18512.42249999997,
+      "math_trades": 12,
+      "math_wins": 8,
+      "math_losses": 4
+    },
+    "2026-11-06": {
+      "prior": 99817.25,
+      "base": 37352.25,
+      "math": 65230.27874999997,
+      "math_trades": 15,
+      "math_wins": 11,
+      "math_losses": 4
+    },
+    "2026-11-09": {
+      "prior": 59663.5,
+      "base": 32168.5,
+      "math": 38128.20375,
+      "math_trades": 5,
+      "math_wins": 4,
+      "math_losses": 1
+    },
+    "2026-11-11": {
+      "prior": 7439.25,
+      "base": 471.25,
+      "math": 10576.539999999992,
+      "math_trades": 7,
+      "math_wins": 5,
+      "math_losses": 2
+    },
+    "2026-11-12": {
+      "prior": 3675.75,
+      "base": 35600.5,
+      "math": 35600.5,
+      "math_trades": 5,
+      "math_wins": 4,
+      "math_losses": 1
+    },
+    "2026-11-13": {
+      "prior": -27101.75,
+      "base": 26022.75,
+      "math": 35476.62624999999,
+      "math_trades": 5,
+      "math_wins": 3,
+      "math_losses": 2
+    },
+    "2026-11-16": {
+      "prior": -14069.25,
+      "base": 54216.5,
+      "math": 54216.5,
+      "math_trades": 6,
+      "math_wins": 5,
+      "math_losses": 1
+    },
+    "2026-11-17": {
+      "prior": 281297.25,
+      "base": 417953.25,
+      "math": 417953.25,
+      "math_trades": 7,
+      "math_wins": 7,
+      "math_losses": 0
+    },
+    "2026-11-18": {
+      "prior": -22243.0,
+      "base": 14719.25,
+      "math": 23272.72999999999,
+      "math_trades": 9,
+      "math_wins": 6,
+      "math_losses": 3
+    },
+    "2026-11-19": {
+      "prior": 15236.0,
+      "base": 67808.0,
+      "math": 75464.77249999999,
+      "math_trades": 9,
+      "math_wins": 8,
+      "math_losses": 1
+    },
+    "2026-11-20": {
+      "prior": -31547.75,
+      "base": 32288.75,
+      "math": 57492.954999999965,
+      "math_trades": 9,
+      "math_wins": 9,
+      "math_losses": 0
+    }
+  }
+}

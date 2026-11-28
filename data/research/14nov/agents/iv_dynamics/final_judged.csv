@@ -1,0 +1,4 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+F1 ivconf ZT.40 A.10,judged (covered days),normal,10,5,0.5,40.0,1.48,7.4,0.74,0.23,2,3,-15.9,21.9,35,-10.5,31.4,39,-21.9,30.8,-11.4
+F2 ivconf ZT.40 A.10 from 12:15,judged (covered days),normal,10,2,0.2,50.0,-0.92,-1.8,-0.18,-0.09,1,1,-14.7,12.8,35,-10.5,31.4,36,-32.2,30.6,-21.7
+F3 demand ZT.40 A.10 OR VP1.6,judged (covered days),normal,10,5,0.5,40.0,3.35,16.8,1.68,0.45,2,3,-15.9,22.2,35,-10.5,31.4,39,-21.9,30.8,-11.4

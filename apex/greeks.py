@@ -65,13 +65,13 @@ def _erf_pos(a):
                   + 0.254829592) * t * np.exp(-a * a)
 
 
+INV_SQRT2 = 1.0 / SQRT2
+
+
 def implied_vol(price, F, K, T, is_call, iters=40):
-    """Bisection on the Black-76 premium, 40 iterations (unchanged). T may be a scalar or a per-row
-    array (so two expiries can be solved in one call). Bit-identical to the original: the same
-    elementwise operations in the same order; log(F/K) and sqrt(T) are hoisted out of the loop (they do
-    not depend on the iterate), ncdf(-x) is formed from erf(x) by the sign symmetry the erf approximation
-    already has (sign(x) * y), and rows whose premium cannot give an IV are left out of the loop (their
-    result is NaN either way)."""
+    """Black-76 implied volatility via safeguarded Newton-Raphson + bisection bracket [0.005, 5.0].
+    T may be scalar or broadcastable to price. Rows below intrinsic + 0.05 or non-positive/non-finite
+    return NaN."""
     price = np.asarray(price, dtype=float)
     K = np.asarray(K, dtype=float)
     is_call = np.asarray(is_call, dtype=bool)
@@ -81,29 +81,63 @@ def implied_vol(price, F, K, T, is_call, iters=40):
     out = np.full(price.shape, np.nan)
     if not valid.any():
         return out
-    Tv = np.broadcast_to(np.asarray(T, dtype=float), price.shape)[valid]
-    pv, Fv, Kv, cv = price[valid], F[valid], K[valid], is_call[valid]
-    sqrtT = np.sqrt(np.maximum(Tv, 1e-8))          # math.sqrt(max(T, 1e-8)) per row, correctly rounded
-    lnFK = np.log(Fv / Kv)
-    lo = np.full(pv.shape, 0.005)
-    hi = np.full(pv.shape, 5.0)
-    for _ in range(iters):
-        mid = 0.5 * (lo + hi)
-        sig = np.maximum(mid, 1e-4)
-        sT = sig * sqrtT
-        d1 = (lnFK + 0.5 * sT * sT) / sT
-        d2 = d1 - sT
-        x1, x2 = d1 / SQRT2, d2 / SQRT2
-        e1 = np.sign(x1) * _erf_pos(np.abs(x1))
-        e2 = np.sign(x2) * _erf_pos(np.abs(x2))
-        n1, n2 = 0.5 * (1.0 + e1), 0.5 * (1.0 + e2)          # ncdf(d1), ncdf(d2)
-        m1, m2 = 0.5 * (1.0 - e1), 0.5 * (1.0 - e2)          # ncdf(-d1), ncdf(-d2): 1.0 + (-e) == 1.0 - e
-        call = Fv * n1 - Kv * n2
-        put = Kv * m2 - Fv * m1
-        below = np.where(cv, call, put) < pv
-        lo = np.where(below, mid, lo)
-        hi = np.where(below, hi, mid)
-    out[valid] = 0.5 * (lo + hi)
+    T_arr = np.broadcast_to(np.asarray(T, dtype=float), price.shape)
+    p_flat = price.ravel()
+    F_flat = F.ravel()
+    K_flat = K.ravel()
+    T_flat = T_arr.ravel()
+    c_flat = is_call.ravel()
+    out_flat = out.ravel()
+    math_sqrt = math.sqrt
+    math_log = math.log
+    math_exp = math.exp
+    math_erfc = math.erfc
+    math_isfinite = math.isfinite
+    n_iter = max(1, int(iters))
+    inv_sqrt2 = INV_SQRT2
+    inv_sqrt_2pi = INV_SQRT_2PI
+    for idx in np.flatnonzero(valid.ravel()):
+        pv = float(p_flat[idx])
+        Fv = float(F_flat[idx])
+        Kv = float(K_flat[idx])
+        Tv = float(T_flat[idx])
+        if Fv <= 0.0 or Kv <= 0.0 or not (math_isfinite(Fv) and math_isfinite(Kv) and math_isfinite(Tv)):
+            continue
+        sqrtT = math_sqrt(Tv if Tv > 1e-8 else 1e-8)
+        lnFK = math_log(Fv / Kv)
+        is_c = bool(c_flat[idx])
+        lo = 0.005
+        hi = 5.0
+        # Brenner-Subrahmanyam ATM-like seed clamped well inside [lo, hi]
+        sig = 2.506628274631 * (pv / Fv) / sqrtT if abs(lnFK) < 0.05 else 0.25
+        if sig <= lo or sig >= hi or not math_isfinite(sig):
+            sig = 0.25
+        for _ in range(n_iter):
+            s = sig if sig > 1e-4 else 1e-4
+            sT = s * sqrtT
+            d1 = (lnFK + 0.5 * sT * sT) / sT
+            d2 = d1 - sT
+            n1 = 0.5 * math_erfc(-d1 * inv_sqrt2)
+            n2 = 0.5 * math_erfc(-d2 * inv_sqrt2)
+            val = (Fv * n1 - Kv * n2) if is_c else (Kv * (1.0 - n2) - Fv * (1.0 - n1))
+            diff = val - pv
+            if diff < 0.0:
+                lo = sig
+            else:
+                hi = sig
+            if -1e-7 <= diff <= 1e-7 or (hi - lo) <= 1e-7:
+                lo = hi = sig
+                break
+            vega = Fv * sqrtT * inv_sqrt_2pi * math_exp(-0.5 * d1 * d1)
+            if vega > 1e-12:
+                cand = sig - diff / vega
+                if lo < cand < hi:
+                    sig = cand
+                else:
+                    sig = 0.5 * (lo + hi)
+            else:
+                sig = 0.5 * (lo + hi)
+        out_flat[idx] = 0.5 * (lo + hi)
     return out
 
 

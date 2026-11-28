@@ -1,0 +1,51 @@
+photograph item dte on the pool books' trades, by day type:
+            min  max  count  <lambda_0>
+expiry_day                             
+False         1    6    164           0
+True          0    0    312           0
+
+                                      account    sum  wo_best_day  expiry  normal  last5  up  worst  trades  win  lose  diff  better  worse      p  diff_wo_best_diff_day  diff_wo_27oct
+               baseline through admit (check)  935.5        403.5   560.7   374.8   10.6   8  -36.3     103   54    49   0.0       0      0 1.0000                    0.0            0.0
+                P1 stall leads on normal days  988.8        456.7   560.7   428.0   35.0   9  -36.3     104   57    47  53.2       5      0 0.0605                   29.5           53.2
+                P2 expiry: c20_9y's line only 1061.2        529.1   686.4   374.8   24.5   8  -26.7      93   51    42 125.7       3      0 0.2525                   47.8          125.7
+                  P2' expiry: c20_9y + c20_9t  949.5        417.5   574.7   374.8   10.6   8  -26.7     103   55    48  14.0       1      0 1.0000                    0.0           14.0
+P3 expiry: +60% take-profit leads (pool kept) 1045.9        442.6   671.1   374.8   32.5   8  -36.3     103   54    49 110.4       3      0 0.2524                   39.1           39.1
+                                        P1+P2 1114.4        582.4   686.4   428.0   48.9   9  -26.7      94   54    40 178.9       8      0 0.0080                  101.0          178.9
+                       P2+P3 expiry: tp alone 1189.6        586.2   814.7   374.8   51.9   8  -26.7      93   51    42 254.0       4      0 0.1282                  146.5          182.8
+                                     P1+P2+P3 1242.8        639.5   814.7   428.0   76.3   9  -26.7      94   54    40 307.3       9      0 0.0043                  199.7          236.0
+                P1+P2'+P3 (9t kept on expiry) 1113.1        509.8   685.1   428.0   56.9   9  -26.7     104   58    46 177.6       9      0 0.0043                  106.3          106.3
+
+## P1 stall leads on normal days
+sum +988.8 %  (without best day +456.7)  days up 9/13  worst -36.3  trades 104  winners 57  losers 47  win rate 55%  expiry +560.7 normal +428.0
+  10-19 +22  10-21 +53  10-26 +261  10-27 +532  10-29 +48  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 +2  11-13 -16  11-16 -3
+  owners: {'c20_9y': 55, 'st15_c20_9y': 31, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+new - old: sum +53.2, mean +4.09 a day, better on 5, worse on 0, same on 8; sign-flip p 0.060
+  10-19 +0  10-21 +5  10-26 +0  10-27 +0  10-29 +24  11-03 +0  11-04 +0  11-06 +0  11-09 +0  11-11 +0  11-12 +6  11-13 +8  11-16 +11
+
+## P2 expiry: c20_9y's line only
+sum +1061.2 %  (without best day +529.1)  days up 8/13  worst -26.7  trades 93  winners 51  losers 42  win rate 55%  expiry +686.4 normal +374.8
+  10-19 +100  10-21 +48  10-26 +261  10-27 +532  10-29 +25  11-03 -2  11-04 -27  11-06 +100  11-09 +57  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 86, 'c20_9s': 3, 'c20_9t': 3, 'c20_9v': 1}
+new - old: sum +125.7, mean +9.67 a day, better on 3, worse on 0, same on 10; sign-flip p 0.253
+  10-19 +78  10-21 +0  10-26 +0  10-27 +0  10-29 +0  11-03 +34  11-04 +0  11-06 +0  11-09 +14  11-11 +0  11-12 +0  11-13 +0  11-16 +0
+
+## P1+P2
+sum +1114.4 %  (without best day +582.4)  days up 9/13  worst -26.7  trades 94  winners 54  losers 40  win rate 57%  expiry +686.4 normal +428.0
+  10-19 +100  10-21 +53  10-26 +261  10-27 +532  10-29 +48  11-03 -2  11-04 -27  11-06 +100  11-09 +57  11-11 +9  11-12 +2  11-13 -16  11-16 -3
+  owners: {'c20_9y': 56, 'st15_c20_9y': 31, 'c20_9s': 3, 'c20_9t': 3, 'c20_9v': 1}
+new - old: sum +178.9, mean +13.76 a day, better on 8, worse on 0, same on 5; sign-flip p 0.008
+  10-19 +78  10-21 +5  10-26 +0  10-27 +0  10-29 +24  11-03 +34  11-04 +0  11-06 +0  11-09 +14  11-11 +0  11-12 +6  11-13 +8  11-16 +11
+
+## P1+P2+P3
+sum +1242.8 %  (without best day +639.5)  days up 9/13  worst -26.7  trades 94  winners 54  losers 40  win rate 57%  expiry +814.7 normal +428.0
+  10-19 +129  10-21 +53  10-26 +261  10-27 +603  10-29 +48  11-03 -2  11-04 -27  11-06 +100  11-09 +84  11-11 +9  11-12 +2  11-13 -16  11-16 -3
+  owners: {'tp_c20_9y': 56, 'st15_c20_9y': 31, 'c20_9s': 3, 'c20_9t': 3, 'c20_9v': 1}
+new - old: sum +307.3, mean +23.63 a day, better on 9, worse on 0, same on 4; sign-flip p 0.004
+  10-19 +108  10-21 +5  10-26 +0  10-27 +71  10-29 +24  11-03 +34  11-04 +0  11-06 +0  11-09 +41  11-11 +0  11-12 +6  11-13 +8  11-16 +11
+
+--- shuffle test: the expiry-day trades the account copied from a sibling, against the account's own trades ---
+veto on ['conductor']: blocks 11 of 103 trades (8 losers, 3 winners, sum -109.6 %, on 3 days); kept win rate 0.554 (all 0.524), kept mean 7.89 (all 5.99); shuffle p 0.007
+--- only those copied from c20_9s / 9v / 9x (identical to c20_9y minus the IV veto on expiry days) ---
+veto on ['conductor']: blocks 6 of 103 trades (6 losers, 0 winners, sum -100.6 %, on 3 days); kept win rate 0.557 (all 0.524), kept mean 7.39 (all 5.99); shuffle p 0.000
+--- normal days, for contrast: sibling-owned trades ---
+veto on ['conductor']: blocks 7 of 103 trades (2 losers, 5 winners, sum +41.2 %, on 5 days); kept win rate 0.51 (all 0.524), kept mean 5.99 (all 5.99); shuffle p 0.223

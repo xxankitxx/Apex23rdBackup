@@ -1,0 +1,24 @@
+
+===== A1: lab.LIVE_POOL + ['lvl_trail_re'], filler admitted when vwap_side_with is True
+sum +1093.5 %  (without best day +608.3)  days up 9/13  worst -34.2  trades 127  winners 72  losers 55  win rate 57%  expiry +638.7 normal +454.8
+  10-19 +96  10-21 +48  10-26 +310  10-27 +485  10-29 +50  11-03 -34  11-04 +1  11-06 +62  11-09 +92  11-11 +18  11-12 -4  11-13 -16  11-16 -14
+  owners: {'c20_9y': 77, 'lvl_trail_re': 32, 'c20_9t': 9, 'c20_9s': 8, 'c20_9v': 1}
+new - old: sum +158.0, mean +12.15 a day, better on 9, worse on 3, same on 1; sign-flip p 0.222
+  10-19 +74  10-21 -0  10-26 +49  10-27 -47  10-29 +25  11-03 +2  11-04 +28  11-06 -38  11-09 +48  11-11 +9  11-12 +0  11-13 +7  11-16 +1
+  sessions after the family was designed (29 Oct on, 9 sessions): sum +81.7, better 7, worse 1
+  filler trades: 32 on 12 days, 22 winners, sum +293.6 %; after the design date: 19 trades, 13 winners, sum +181.4 %
+  the item on the book's own 100 trades: True 63, False 37, missing 0
+  random thinning to the same count per day, 400 draws: account sum median +980.3, 5th-95th pct +839.2 .. +1123.3; draws at or above the VWAP-side pool (+1093.5): 41 of 400 (p 0.102); draws above the live account (+935.5): 287 of 400
+  t 49.6
+
+===== B1: lab.LIVE_POOL + ['t28_fill'], filler admitted when vwap_side_with is True
+sum +1261.3 %  (without best day +776.2)  days up 9/13  worst -34.2  trades 163  winners 92  losers 71  win rate 56%  expiry +638.7 normal +622.6
+  10-19 +96  10-21 +123  10-26 +332  10-27 +485  10-29 +14  11-03 -34  11-04 -29  11-06 +161  11-09 +92  11-11 +6  11-12 -8  11-13 -12  11-16 +35
+  owners: {'c20_9y': 76, 't28_fill': 70, 'c20_9s': 8, 'c20_9t': 8, 'c20_9v': 1}
+new - old: sum +325.8, mean +25.06 a day, better on 8, worse on 5, same on 0; sign-flip p 0.044
+  10-19 +74  10-21 +75  10-26 +72  10-27 -47  10-29 -10  11-03 +2  11-04 -2  11-06 +60  11-09 +48  11-11 -3  11-12 -4  11-13 +12  11-16 +49
+  sessions after the family was designed (29 Oct on, 9 sessions): sum +151.5, better 5, worse 4
+  filler trades: 70 on 13 days, 42 winners, sum +333.9 %; after the design date: 39 trades, 21 winners, sum +150.3 %
+  the item on the book's own 168 trades: True 110, False 58, missing 0
+  random thinning to the same count per day, 400 draws: account sum median +1014.4, 5th-95th pct +846.3 .. +1194.4; draws at or above the VWAP-side pool (+1261.3): 8 of 400 (p 0.020); draws above the live account (+935.5): 314 of 400
+  t 76.8

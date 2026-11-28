@@ -1,0 +1,21 @@
+        idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+gen_mr_union  found normal        90     248     2.76     53.2       1.50    401.3      4.46  1.89     44.0      -38.4         -361.8           343.2        705.0            343            47.2           31.3
+gen_mr_union  found expiry        22       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+gen_mr_union judged normal        90     301     3.34     42.9      -0.57   -186.3     -2.07 -1.07     34.0      -42.4          375.8           317.5        -58.3            452            40.3           36.2
+gen_mr_union judged expiry         0       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN            0.0             0.0          0.0              0             NaN            NaN
+gen_mr_union window normal        14      55     3.93     29.1      -2.92   -155.4    -11.10 -1.90      3.0      -44.4          272.2           160.8       -111.4             84            38.1           40.0
+gen_mr_union window expiry         4       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN           95.7            95.7          0.0             85            38.8           38.8
+
+          idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+gen_mr_reentry judged normal        90     284     3.16     43.0      -0.12    -77.8     -0.86 -0.48     35.0      -48.5          375.8           448.3         72.5            437            39.8           36.2
+gen_mr_reentry judged expiry         0       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN            0.0             0.0          0.0              0             NaN            NaN
+gen_mr_reentry window normal        14      52     3.71     32.7      -2.44   -129.0     -9.21 -1.71      3.0      -32.3          272.2           157.1       -115.1             84            39.3           40.0
+gen_mr_reentry window expiry         4       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN           95.7            95.7          0.0             85            38.8           38.8
+
+          idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+gen_mr_exhaust judged normal        90     145     1.61     37.9       -0.9   -144.7     -1.61 -1.13     28.0      -35.0          375.8           331.9        -43.9            337            35.9           36.2
+gen_mr_exhaust judged expiry         0       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN            0.0             0.0          0.0              0             NaN            NaN
+gen_mr_exhaust window normal        14      22     1.57     40.9       -0.3     -9.9     -0.70 -0.18      4.0      -20.2          272.2           393.8        121.6             64            45.3           40.0
+gen_mr_exhaust window expiry         4       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN           95.7            95.7          0.0             85            38.8           38.8
+
+DONE

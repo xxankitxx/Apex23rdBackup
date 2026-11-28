@@ -1,0 +1,13 @@
+  found 100 2026-09-29 97
+                 idea split   days  sessions  trades  per_day  winners  per_trade  day_sum     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_winners  champ_winners
+      cexp_dt65_champ found expiry        23     245    10.65     24.5      -2.25   -306.8 -0.77        7      -84.5         -306.8          -306.8          0.0            24.5           24.5
+            cexp_dt52 found expiry        23     244    10.61     23.8      -2.18   -316.5 -0.80        6      -84.5         -306.8          -292.9         13.9            24.5           24.5
+            cexp_dt75 found expiry        23     238    10.35     26.9      -1.88   -374.0 -1.05        5      -74.5         -306.8          -359.2        -52.4            24.3           24.5
+            cexp_dt85 found expiry        23     230    10.00     28.3      -1.99   -400.9 -1.18        4      -74.1         -306.8          -366.7        -59.9            24.0           24.5
+     cexp_dt65_late80 found expiry        23     243    10.57     25.9      -2.25   -359.9 -0.94        7      -76.7         -306.8          -359.2        -52.4            24.3           24.5
+         fade60e_dt65 found expiry        23      14     0.61     35.7       0.91     13.4  0.21        4      -24.4         -306.8          -381.9        -75.1            24.0           24.5
+         fade60e_dt80 found expiry        23      13     0.57     38.5      -1.83    -24.6 -0.69        4      -24.4         -306.8          -395.5        -88.7            24.4           24.5
+ mom_W20_g0.20_e_dt80 found expiry        23      35     1.52     20.0      -4.01   -111.4 -0.70        4      -48.1         -306.8          -502.8       -196.0            23.4           24.5
+ mom_W20_g0.30_e_dt80 found expiry        23       9     0.39     44.4      11.22     82.1  0.84        4      -18.0         -306.8          -184.3        122.5            24.5           24.5
+fade_W20_g0.05_e_dt80 found expiry        23     256    11.13     28.9      -2.91   -741.7 -5.95        2      -71.0         -306.8          -988.5       -681.7            24.6           24.5
+fade_W20_g0.15_e_dt80 found expiry        23      76     3.30     28.9      -3.03   -217.5 -1.57        6      -49.8         -306.8          -654.1       -347.3            23.9           24.5

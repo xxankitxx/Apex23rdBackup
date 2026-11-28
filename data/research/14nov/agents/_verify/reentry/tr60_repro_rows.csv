@@ -1,0 +1,7 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+rx20_tr60_verify,found,normal,90,66,0.73,51.5,5.63,429.1,4.77,1.78,17.0,22.0,-30.6,123.7,182,-361.8,31.3,217,78.8,36.9,440.6
+rx20_tr60_verify,found,expiry,23,0,,,,,,,,,,,181,-251.1,23.8,181,-251.1,23.8,0.0
+rx20_tr60_verify,judged,normal,90,100,1.11,43.0,2.16,201.1,2.23,1.13,17.0,22.0,-45.1,93.7,246,375.8,36.2,297,239.7,36.4,-136.1
+rx20_tr60_verify,judged,expiry,20,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0
+rx20_tr60_verify,window,normal,14,18,1.29,27.8,-0.02,-2.2,-0.16,-0.03,4.0,6.0,-37.4,47.2,55,272.2,40.0,62,167.2,32.3,-105.0
+rx20_tr60_verify,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0

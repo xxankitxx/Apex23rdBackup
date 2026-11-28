@@ -1,0 +1,145 @@
+   variant  split    typ  sessions  trades  per_day  winners  per_trade  day_sum     t  pooled_gain   pe
+      idea  found normal        90     243     2.70     38.7       1.64    445.5  1.33        918.2 49.8
+      idea  found expiry        23     120     5.22     39.2       4.49    520.2  1.55        672.0 50.8
+      idea  found   both       113     363     3.21     38.8       2.58    965.8  2.03       1590.2 50.1
+      idea judged normal        90     246     2.73     35.8       1.03    257.4  0.95        296.2 47.6
+      idea judged expiry        11      54     4.91     33.3       1.59     28.2  0.26         28.2 38.9
+      idea judged   both       101     300     2.97     35.3       1.13    285.6  0.99        324.4 46.0
+      idea window normal        14      57     4.07     31.6      -1.81   -121.3 -2.29         41.6 50.9
+      idea window expiry         4      24     6.00     20.8      -6.13   -141.6 -4.69        -74.2 41.7
+      idea window   both        18      81     4.50     28.4      -3.09   -262.9 -3.44        -32.6 48.1
+   delay30  found normal        90     244     2.71     41.8       2.01    551.1  1.64       1035.1 48.8
+   delay30  found expiry        23     119     5.17     36.1       1.40    250.3  0.83        245.5 50.4
+   delay30  found   both       113     363     3.21     39.9       1.81    801.4  1.79       1280.8 49.3
+   delay30 judged normal        90     250     2.78     36.8       0.94    235.6  0.88        267.1 48.0
+   delay30 judged expiry        11      53     4.82     35.8       1.29     35.5  0.30         35.5 39.6
+   delay30 judged   both       101     303     3.00     36.6       1.00    271.1  0.93        302.7 46.5
+   delay30 window normal        14      57     4.07     26.3      -1.92   -124.3 -2.05         39.3 50.9
+   delay30 window expiry         4      24     6.00     16.7      -6.42   -134.1 -2.60        -39.2 41.7
+   delay30 window   both        18      81     4.50     23.5      -3.25   -258.4 -2.94          0.1 48.1
+  delay120  found normal        90     245     2.72     39.2       2.07    565.6  1.72        846.3 49.4
+  delay120  found expiry        23     116     5.04     40.5       4.33    604.9  1.57        502.6 51.7
+  delay120  found   both       113     361     3.19     39.6       2.79   1170.5  2.30       1348.9 50.1
+  delay120 judged normal        90     251     2.79     36.7       1.46    403.5  1.36        257.4 46.2
+  delay120 judged expiry        11      55     5.00     34.5       1.93    110.4  0.56        110.4 38.2
+  delay120 judged   both       101     306     3.03     36.3       1.54    513.9  1.47        367.8 44.8
+  delay120 window normal        14      58     4.14     29.3      -2.91   -178.3 -3.15        -68.3 50.0
+  delay120 window expiry         4      23     5.75     21.7      -3.76    -85.1 -1.34        -84.0 43.5
+  delay120 window   both        18      81     4.50     27.2      -3.15   -263.4 -3.24       -152.2 48.1
+      flip  found normal        90     242     2.69     30.6      -1.66   -385.3 -1.79       -284.8 51.2
+      flip  found expiry        23     122     5.30     21.3      -6.37   -623.4 -4.34       -498.6 45.9
+      flip  found   both       113     364     3.22     27.5      -3.24  -1008.7 -3.66       -783.4 49.5
+      flip judged normal        90     249     2.77     36.1      -0.44   -157.9 -0.81       -316.5 53.4
+      flip judged expiry        11      52     4.73     28.8      -2.68   -154.4 -2.38       -154.4 57.7
+      flip judged   both       101     301     2.98     34.9      -0.83   -312.3 -1.51       -470.9 54.2
+      flip window normal        14      59     4.21     39.0       1.46     72.1  0.63        -35.3 50.8
+      flip window expiry         4      22     5.50     50.0       4.80     91.0  0.97         -6.2 59.1
+      flip window   both        18      81     4.50     42.0       2.37    163.2  1.13        -41.5 53.1
+  fade_all  found normal        90     409     4.54     35.5      -0.38   -156.0 -0.56        389.8 49.4
+  fade_all  found expiry        23     142     6.17     35.2       1.26    194.7  0.71         11.2 37.3
+  fade_all  found   both       113     551     4.88     35.4       0.05     38.7  0.10        401.1 46.3
+  fade_all judged normal        90     426     4.73     37.1       1.61    541.3  1.52        123.9 43.0
+  fade_all judged expiry        11      68     6.18     36.8       1.39     51.6  0.55         51.6 45.6
+  fade_all judged   both       101     494     4.89     37.0       1.58    592.9  1.62        175.5 43.3
+  fade_all window normal        14      94     6.71     34.0      -1.19   -133.3 -1.57       -101.1 56.4
+  fade_all window expiry         4      31     7.75     22.6      -6.83   -169.1 -3.27        -23.5 45.2
+  fade_all window   both        18     125     6.94     31.2      -2.59   -302.4 -2.68       -124.6 53.6
+follow_all  found normal        90     418     4.64     31.1      -0.80   -373.2 -1.23       -282.3 50.2
+follow_all  found expiry        23     148     6.43     27.0      -1.49   -266.1 -1.26        -26.2 54.7
+follow_all  found   both       113     566     5.01     30.0      -0.98   -639.3 -1.73       -308.3 51.4
+follow_all judged normal        90     429     4.77     38.2       0.46    271.7  0.64       -249.4 51.5
+follow_all judged expiry        11      66     6.00     27.3      -2.50   -228.5 -3.59       -228.5 54.5
+follow_all judged   both       101     495     4.90     36.8       0.07     43.2  0.10       -477.8 51.9
+follow_all window normal        14      93     6.64     34.4       0.47      5.8  0.04       -204.3 44.1
+follow_all window expiry         4      32     8.00     40.6       1.97     22.4  0.29        -43.8 50.0
+follow_all window   both        18     125     6.94     36.0       0.85     28.1  0.19       -248.1 45.6
+
+idea trades == arena.evaluate trades: True 744 744
+
+NULLS (mean / std / max over 5 seeds) vs idea
+null
+                idea                   trades            per_trade             day_sum               
+              trades per_trade day_sum   mean   std  max      mean   std   max    mean     std    max
+split  typ                                                                                           
+found  normal    243      1.64   445.5  242.4  0.89  243     -2.42  0.78 -1.61 -558.90  176.80 -373.1
+       expiry    120      4.49   520.2  117.0  0.71  118     -3.03  1.83 -0.93 -313.44  190.34  -71.2
+       both      363      2.58   965.8  359.4  1.14  361     -2.62  0.85 -1.52 -872.34  288.13 -523.4
+judged normal    246      1.03   257.4  245.4  0.55  246     -0.97  0.75 -0.36 -251.68  145.82  -93.5
+       expiry     54      1.59    28.2   54.0  0.00   54     -3.78  2.35  0.17 -168.74  147.13   93.4
+       both      300      1.13   285.6  299.4  0.55  300     -1.48  0.79 -0.54 -420.38  217.34 -142.3
+window normal     57     -1.81  -121.3   56.6  0.55   57     -3.32  1.33 -2.00 -183.10   71.25 -112.7
+       expiry     24     -6.13  -141.6   24.0  0.00   24     -5.21  3.64 -0.10 -104.10   67.16   -9.6
+       both       81     -3.09  -262.9   80.6  0.55   81     -3.89  1.44 -1.44 -287.20  101.98 -122.2
+tnull
+                idea                   trades            per_trade             day_sum               
+              trades per_trade day_sum   mean   std  max      mean   std   max    mean     std    max
+split  typ                                                                                           
+found  normal    243      1.64   445.5  242.0  1.22  243     -2.16  0.70 -1.45 -510.80  187.00 -334.9
+       expiry    120      4.49   520.2  115.8  0.45  116     -1.00  1.26  1.08 -111.52  138.65   97.0
+       both      363      2.58   965.8  357.8  1.10  359     -1.79  0.66 -0.94 -622.32  206.60 -365.2
+judged normal    246      1.03   257.4  245.0  0.00  245     -1.77  1.27 -0.48 -417.42  292.07  -71.9
+       expiry     54      1.59    28.2   53.8  0.45   54     -1.72  0.90 -0.98  -56.82   84.79   40.4
+       both      300      1.13   285.6  298.8  0.45  299     -1.76  1.07 -0.57 -474.26  336.89 -114.7
+window normal     57     -1.81  -121.3   56.8  0.45   57     -2.35  1.34 -0.85 -128.38   58.28  -51.0
+       expiry     24     -6.13  -141.6   24.0  0.00   24     -2.02  2.75  1.08  -39.10   45.85    7.9
+       both       81     -3.09  -262.9   80.8  0.45   81     -2.25  1.38 -0.79 -167.50   76.24 -103.2
+
+CONCENTRATION
+('normal',) trades 489 day_sum f+j 702.9 | top5 rets [121.6, 96.6, 82.7, 76.6, 70.3] | share by sum % 63.7 | day_sum without top5 240.6 | share by removal % 65.8
+       day  split side  i_in        ret   why  dte          tag  price
+2026-06-12  found   CE 15540 121.592734  TIME    2 hmm_follow60 realiv
+2025-12-29 judged   PE  1260  96.560284  TIME    1   hmm_fade10  model
+2026-10-01  found   PE 11100  82.710390 TRAIL    2 hmm_follow60 realiv
+2026-01-21 judged   PE  3720  76.582618 TRAIL    3 hmm_follow60  model
+2026-07-15  found   PE  8340  70.314175 TRAIL    4   hmm_fade10 realiv
+('normal', 'expiry') trades 663 day_sum f+j 1251.4 | top5 rets [133.9, 121.6, 109.1, 96.6, 83.8] | share by sum % 43.5 | day_sum without top5 640.3 | share by removal % 48.8
+       day  split side  i_in        ret        why  dte          tag  price
+2026-06-02  found   CE 11940 133.884347 PREM_TRAIL    0 hmm_follow10 realiv
+2026-06-12  found   CE 15540 121.592734       TIME    2 hmm_follow60 realiv
+2026-06-02  found   CE  3660 109.069276 PREM_TRAIL    0   hmm_fade10 realiv
+2025-12-29 judged   PE  1260  96.560284       TIME    1   hmm_fade10  model
+2026-09-29  found   CE  6660  83.786973 PREM_TRAIL    0   hmm_fade10 realiv
+
+PER COMPONENT (sum of returns, not compounded)
+                            count   mean     sum
+split  typ    tag                               
+found  expiry hmm_fade10       44   8.93  392.80
+              hmm_fade60        5  14.78   73.92
+              hmm_follow10     64   1.00   63.81
+              hmm_follow60      7   1.12    7.86
+       normal hmm_fade10      166   2.30  382.13
+              hmm_fade60       27  -3.21  -86.59
+              hmm_follow60     50   2.05  102.36
+judged expiry hmm_fade10       35   1.96   68.54
+              hmm_fade60        3  -8.59  -25.78
+              hmm_follow10     14   4.16   58.18
+              hmm_follow60      2  -7.56  -15.12
+       normal hmm_fade10      160   0.34   54.38
+              hmm_fade60       34   0.07    2.44
+              hmm_follow60     52   3.77  195.87
+window expiry hmm_fade10        7 -11.02  -77.15
+              hmm_fade60        4  -6.89  -27.54
+              hmm_follow10     11  -3.21  -35.35
+              hmm_follow60      2  -3.55   -7.09
+       normal hmm_fade10       44  -1.42  -62.40
+              hmm_fade60        6  -0.75   -4.51
+              hmm_follow60      7  -5.16  -36.15
+
+PER PRICING MODE
+                      count  mean     sum
+split  typ    price                      
+found  expiry realiv    120  4.49  538.39
+       normal realiv    243  1.64  397.90
+judged expiry realiv     54  1.59   85.81
+       normal model     156  1.70  264.93
+              realiv     90 -0.14  -12.25
+window expiry realiv     24 -6.13 -147.14
+       normal realiv     57 -1.81 -103.06
+
+TIME OF DAY (idea vs null_11), found + judged, normal
+idea i_in   (0, 3600]  (3600, 7200]  (7200, 10800]  (10800, 14400]  (14400, 18000]  (18000, 21000]
+count      70.00        113.00          76.00           85.00           78.00           67.00
+mean        1.03         -0.29           0.41            0.48            5.03            2.21
+null_11 i_in   (0, 3600]  (3600, 7200]  (7200, 10800]  (10800, 14400]  (14400, 18000]  (18000, 21000]
+count      65.00         94.00          82.00           90.00           86.00           70.00
+mean       -2.94         -1.91          -2.61            0.75           -1.72           -1.07

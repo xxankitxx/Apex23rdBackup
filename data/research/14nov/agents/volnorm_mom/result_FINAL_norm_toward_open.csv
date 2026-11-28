@@ -1,0 +1,4 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+FINAL_norm_toward_open,found,normal,90,166,1.84,31.9,0.88,114.7,1.27,0.55,31,41,-39.1,74.4,182,-361.8,31.3,293,-301.7,31.7,60.1
+FINAL_norm_toward_open,judged,normal,90,204,2.27,33.8,-0.43,-128.9,-1.43,-0.76,27,49,-34.9,47.6,246,375.8,36.2,384,51.4,34.6,-324.4
+FINAL_norm_toward_open,window,normal,14,38,2.71,39.5,-0.4,-24.7,-1.77,-0.39,6,7,-33.0,25.2,55,272.2,40.0,78,177.1,37.2,-95.1

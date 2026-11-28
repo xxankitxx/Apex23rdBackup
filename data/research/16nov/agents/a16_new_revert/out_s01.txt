@@ -1,0 +1,63 @@
+8 days x 4 classes in 58 s
+A_fbrk                       n   7 days  4 win   2 ( 29%) mean  +0.6 sumtr    +4.5 daysum    +3.8 exbest    -9.3 up/dn 2/2 worst  -11.5 | 10-21:-11 11-06:+9 11-11:-7 11-13:+13
+    2026-10-21 13:42-13:46 CE 22700 in 186.8 out 177.2   -5.1% peak  +4.1% XSTOP  | FBRK low 22715 broken by 4, back inside in 37 s
+    2026-10-21 14:28-14:46 CE 22650 in 189.3 out 176.6   -6.7% peak  +5.1% XSTOP  | FBRK low 22689 broken by 13, back inside in 546 s
+    2026-11-06 12:28-13:08 PE 24750 in 193.2 out 211.4   +9.4% peak +15.5% TIME   | FBRK high 24689 broken by 14, back inside in 103 s
+    2026-11-11 12:37-12:39 CE 25250 in 265.0 out 256.3   -3.3% peak  -0.2% XSTOP  | FBRK low 25306 broken by 7, back inside in 98 s
+    2026-11-11 13:13-13:31 CE 25250 in 258.6 out 247.9   -4.1% peak  +4.8% XSTOP  | FBRK low 25290 broken by 9, back inside in 131 s
+    2026-11-13 10:35-10:45 PE 25300 in 199.2 out 187.7   -5.8% peak  +4.3% XSTOP  | FBRK high 25233 broken by 10, back inside in 92 s
+    2026-11-13 14:23-14:32 CE 25050 in 148.6 out 178.4  +20.1% peak +20.1% TP     | FBRK low 25072 broken by 8, back inside in 173 s
+B_vstl                       n  13 days  8 win   0 (  0%) mean  -5.9 sumtr   -76.9 daysum   -74.7 exbest   -74.7 up/dn 0/8 worst  -21.4 | 10-21:-4 10-26:-17 10-29:-5 11-04:-21 11-06:-7 11-11:-4 11-12:-9 11-13:-7
+    2026-10-21 10:18-10:58 CE 22900 in 205.0 out 204.6   -0.2% peak +15.3% TIME   | VSTL -97 from the average (line 61), no new extreme for 300 s, turned 18
+    2026-10-21 11:16-11:17 CE 22900 in 204.6 out 197.2   -3.6% peak  -0.0% XSTOP  | VSTL -58 from the average (line 61), no new extreme for 310 s, turned 8
+    2026-10-26 10:04-10:06 PE 22750 in 147.9 out 128.5  -13.1% peak  +1.6% SL     | VSTL +168 from the average (line 105), no new extreme for 300 s, turned 25
+    2026-10-26 14:14-14:54 PE 22800 in 115.9 out 111.1   -4.2% peak +17.9% TIME   | VSTL +117 from the average (line 105), no new extreme for 322 s, turned 14
+    2026-10-29 13:41-13:53 PE 22950 in 176.1 out 166.9   -5.2% peak  +4.0% XSTOP  | VSTL +55 from the average (line 63), no new extreme for 328 s, turned 9
+    2026-11-04 10:35-11:01 CE 23750 in 216.9 out 193.3  -10.9% peak +12.9% XSTOP  | VSTL -62 from the average (line 75), no new extreme for 300 s, turned 34
+    2026-11-04 11:07-11:43 CE 23700 in 219.3 out 204.6   -6.7% peak +19.7% XSTOP  | VSTL -89 from the average (line 75), no new extreme for 300 s, turned 17
+    2026-11-04 13:47-14:27 PE 23950 in 191.8 out 181.3   -5.5% peak +14.8% TIME   | VSTL +78 from the average (line 75), no new extreme for 300 s, turned 26
+    2026-11-06 12:32-13:12 PE 24750 in 188.8 out 175.6   -7.0% peak +18.3% TIME   | VSTL +96 from the average (line 86), no new extreme for 304 s, turned 12
+    2026-11-11 12:44-13:11 CE 25250 in 266.9 out 255.0   -4.5% peak  +8.8% XSTOP  | VSTL -75 from the average (line 85), no new extreme for 300 s, turned 21
+    2026-11-12 12:22-12:36 CE 25200 in 210.9 out 191.5   -9.2% peak  +4.3% XSTOP  | VSTL -89 from the average (line 82), no new extreme for 300 s, turned 27
+    2026-11-13 12:31-13:11 CE 25100 in 160.3 out 159.6   -0.4% peak  +5.1% TIME   | VSTL -61 from the average (line 73), no new extreme for 300 s, turned 29
+    2026-11-13 14:09-14:20 CE 25050 in 160.4 out 150.0   -6.5% peak  +2.9% XSTOP  | VSTL -73 from the average (line 73), no new extreme for 300 s, turned 11
+C_pdrj                       n   6 days  3 win   1 ( 17%) mean  -2.0 sumtr   -11.8 daysum   -12.5 exbest   -23.3 up/dn 1/2 worst  -16.3 | 10-21:+11 11-04:-16 11-06:-7
+    2026-10-21 11:25-11:34 CE 22850 in 205.6 out 189.4   -7.9% peak  +1.3% XSTOP  | PDRJ PDC 22874 tested from above (best 22877), backed off 12
+    2026-10-21 11:49-12:14 PE 22900 in 211.1 out 254.0  +20.3% peak +20.5% TP     | PDRJ PDL 22845 tested from below (best 22842), backed off 12
+    2026-11-04 10:38-11:00 CE 23750 in 218.0 out 202.9   -6.9% peak +12.4% XSTOP  | PDRJ PDH 23822 tested from above (best 23828), backed off 12
+    2026-11-04 12:31-12:43 PE 23850 in 210.8 out 189.6  -10.1% peak  +7.5% XSTOP  | PDRJ PDH 23822 tested from below (best 23820), backed off 12
+    2026-11-06 10:27-10:42 CE 24600 in 183.6 out 176.1   -4.1% peak +18.2% XSTOP  | PDRJ PDH 24632 tested from above (best 24637), backed off 13
+    2026-11-06 11:05-11:45 PE 24650 in 195.6 out 189.6   -3.1% peak  +5.9% TIME   | PDRJ PDH 24632 tested from below (best 24629), backed off 12
+D_exhs                       n  28 days  7 win   9 ( 32%) mean  +0.7 sumtr   +20.6 daysum   +14.9 exbest    -8.1 up/dn 4/3 worst  -18.6 | 10-21:-19 10-26:+23 10-29:-18 11-04:+11 11-06:+12 11-11:+8 11-13:-3
+    2026-10-21 10:03-10:03 CE 23000 in 184.7 out 175.8   -4.8% peak  +1.1% XSTOP  | EXHS down 41 in 10 min (line 41), two lower highs
+    2026-10-21 10:11-10:11 CE 22950 in 189.6 out 180.8   -4.7% peak  -0.2% XSTOP  | EXHS down 73 in 10 min (line 41), two lower highs
+    2026-10-21 11:01-11:10 CE 22950 in 185.1 out 175.1   -5.4% peak  +8.8% XSTOP  | EXHS down 42 in 10 min (line 41), two lower highs
+    2026-10-21 11:27-11:31 CE 22850 in 202.6 out 194.1   -4.2% peak  +0.7% XSTOP  | EXHS down 85 in 10 min (line 41), two lower highs
+    2026-10-21 11:44-11:51 CE 22800 in 200.6 out 188.6   -6.0% peak  +0.7% XSTOP  | EXHS down 74 in 10 min (line 41), two lower highs
+    2026-10-21 12:26-13:06 CE 22700 in 201.0 out 211.8   +5.4% peak +13.6% TIME   | EXHS down 59 in 10 min (line 41), two lower highs
+    2026-10-26 11:37-11:59 CE 22550 in 144.3 out 172.4  +19.5% peak +21.2% TP     | EXHS down 74 in 10 min (line 70), two lower highs
+    2026-10-26 14:12-14:52 PE 22800 in 116.9 out 120.2   +2.9% peak +16.9% TIME   | EXHS up 80 in 10 min (line 70), two lower highs
+    2026-10-29 10:11-10:17 PE 22850 in 184.2 out 170.8   -7.3% peak  +1.0% XSTOP  | EXHS up 62 in 10 min (line 42), two lower highs
+    2026-10-29 11:02-11:08 CE 22800 in 179.4 out 171.7   -4.3% peak  +1.1% XSTOP  | EXHS down 43 in 10 min (line 42), two lower highs
+    2026-10-29 12:51-13:31 CE 22800 in 160.6 out 177.6  +10.6% peak +15.2% TIME   | EXHS down 61 in 10 min (line 42), two lower highs
+    2026-10-29 13:58-14:03 PE 22950 in 161.5 out 151.2   -6.4% peak  +1.6% XSTOP  | EXHS up 48 in 10 min (line 42), two lower highs
+    2026-10-29 14:29-15:08 PE 23000 in 160.2 out 143.4  -10.5% peak  +1.1% XSTOP  | EXHS up 69 in 10 min (line 42), two lower highs
+    2026-11-04 11:24-11:34 PE 23900 in 220.3 out 265.6  +20.6% peak +20.6% TP     | EXHS up 52 in 10 min (line 50), two lower highs
+    2026-11-04 11:40-11:43 CE 23750 in 194.3 out 180.7   -7.0% peak  +0.4% XSTOP  | EXHS down 63 in 10 min (line 50), two lower highs
+    2026-11-04 12:19-12:27 CE 23700 in 189.8 out 228.4  +20.4% peak +20.4% TP     | EXHS down 51 in 10 min (line 50), two lower highs
+    2026-11-04 12:33-12:41 PE 23800 in 193.6 out 169.6  -12.4% peak  +2.2% XSTOP  | EXHS up 86 in 10 min (line 50), two lower highs
+    2026-11-04 13:45-14:25 PE 23950 in 190.4 out 179.4   -5.8% peak +15.6% TIME   | EXHS up 53 in 10 min (line 50), two lower highs
+    2026-11-06 10:33-10:42 PE 24700 in 186.6 out 224.4  +20.2% peak +20.2% TP     | EXHS up 62 in 10 min (line 57), two lower highs
+    2026-11-06 11:03-11:43 CE 24550 in 188.0 out 198.1   +5.3% peak +12.1% TIME   | EXHS down 58 in 10 min (line 57), two lower highs
+    2026-11-06 12:18-12:19 PE 24700 in 181.9 out 174.8   -3.9% peak  +0.6% XSTOP  | EXHS up 70 in 10 min (line 57), two lower highs
+    2026-11-06 13:23-13:38 PE 24800 in 182.6 out 175.4   -4.0% peak  +6.2% XSTOP  | EXHS up 69 in 10 min (line 57), two lower highs
+    2026-11-06 13:54-13:59 PE 24850 in 178.8 out 172.1   -3.7% peak  +1.1% XSTOP  | EXHS up 71 in 10 min (line 57), two lower highs
+    2026-11-11 12:18-12:25 CE 25300 in 263.4 out 247.5   -6.0% peak  +1.4% XSTOP  | EXHS down 75 in 10 min (line 57), two lower highs
+    2026-11-11 13:37-13:40 CE 25200 in 256.6 out 247.9   -3.4% peak  +3.2% XSTOP  | EXHS down 76 in 10 min (line 57), two lower highs
+    2026-11-11 13:56-14:05 CE 25150 in 260.5 out 313.2  +20.2% peak +20.2% TP     | EXHS down 75 in 10 min (line 57), two lower highs
+    2026-11-11 14:24-14:26 CE 25200 in 254.6 out 251.1   -1.4% peak  +2.1% XSTOP  | EXHS down 67 in 10 min (line 57), two lower highs
+    2026-11-13 12:29-13:09 CE 25100 in 162.1 out 156.9   -3.2% peak  +3.9% TIME   | EXHS down 81 in 10 min (line 49), two lower highs
+A_fbrk                       pooled: account  +946.9 (diff  +11.4, better 2, worse 2, p 1.00) took 5 on 4 days, 2 winners, their sum +12.9 | 10-21:-8 11-06:+20 11-11:-20 11-13:+19
+B_vstl                       pooled: account  +851.8 (diff  -83.8, better 3, worse 3, p 0.40) took 9 on 6 days, 0 winners, their sum -48.7 | 10-21:+3 10-26:-79 10-29:-5 11-04:+5 11-06:-8 11-13:+1
+C_pdrj                       pooled: account  +928.6 (diff   -6.9, better 0, worse 1, p 1.00) took 1 on 1 days, 0 winners, their sum -10.1 | 11-04:-7
+D_exhs                       pooled: account  +914.2 (diff  -21.3, better 3, worse 4, p 0.64) took 19 on 7 days, 4 winners, their sum -30.0 | 10-21:-20 10-26:+28 10-29:+1 11-04:-0 11-06:-22 11-11:-11 11-13:+2

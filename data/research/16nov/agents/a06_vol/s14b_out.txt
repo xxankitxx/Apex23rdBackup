@@ -1,0 +1,35 @@
+  baseline live account: 935.5  (without best day 403.5)
+  books tested: 94 ; blind admission beats the baseline for 40 ; filtered admission beats the baseline for 51
+  the filter improves on blind admission for 79 books, hurts 11 , no change 4 ; median change 39.6 ; mean 71.4
+  by family (mean blind_vs_base, mean filt_vs_base, books where the filter helps / hurts):
+    edge      n  4  blind   -99.6  filtered   -29.5  helps 4 hurts 0
+    fade      n  5  blind   -22.2  filtered   -21.4  helps 1 hurts 1
+    fade_old  n  2  blind  -752.5  filtered  -713.4  helps 2 hurts 0
+    gen2_n    n  9  blind  -156.7  filtered  -109.1  helps 6 hurts 3
+    gen2_p    n  4  blind   -18.7  filtered   -50.7  helps 1 hurts 3
+    gen2_s    n  4  blind  -150.2  filtered   -94.9  helps 3 hurts 1
+    lvl       n  6  blind   +61.8  filtered  +181.3  helps 6 hurts 0
+    spot      n 16  blind  -217.3  filtered   -52.8  helps 15 hurts 1
+    straddle  n  1  blind  -328.4  filtered   -81.4  helps 1 hurts 0
+    t28       n 20  blind   +57.6  filtered  +138.8  helps 20 hurts 0
+    thrust    n  2  blind   -74.2  filtered   -69.6  helps 1 hurts 0
+    v1_grid   n 21  blind   -39.2  filtered   -10.9  helps 19 hurts 2
+
+  the 15 best filtered admissions (blind_b / blind_w = days better / worse than the baseline):
+                book family  blind  blind_vs_base  blind_b  blind_w  n_blind   filt  filt_vs_base  filt_b  filt_w  n_filt  filt_wo_best  filt_vs_blind  fb  fw
+           t28_dur20    t28 1126.8          191.3        8        4       51 1209.0         273.5       8       4      37         620.0           82.2   3   2
+spot_dc12_t12_nolock   spot  945.3            9.7        8        5      174 1163.6         228.1       8       5     151         593.6          218.3   5   3
+       spot_dc12_t12   spot  956.9           21.4        8        5      174 1163.5         227.9       8       5     151         593.5          206.5   4   4
+         s03_recruit gen2_s  981.0           45.4        8        5      811 1148.3         212.8      10       3     690         492.7          167.3   8   4
+     lvl_trail_rx_be    lvl 1047.6          112.0        7        5       59 1148.4         212.8       7       5      44         559.3          100.8   4   2
+          n02_ctl_mr gen2_n 1179.9          244.4        6        7      753 1140.2         204.7       6       7     638         479.6          -39.7   9   4
+              t28_ts    t28 1047.2          111.6        6        6       57 1133.7         198.1       6       6      42         544.6           86.5   4   2
+    lvl_trail_rx_c10    lvl 1029.8           94.3        6        6       56 1130.0         194.5       6       6      41         541.0          100.2   4   2
+          t28_cheapK    t28 1036.8          101.3        6        6       51 1122.6         187.1       6       6      38         533.6           85.8   5   0
+  spot_dc12_t12_r002   spot  926.1           -9.4        3        2       42 1121.8         186.2       3       2      25         551.8          195.7   2   2
+        lvl_trail_re    lvl 1024.0           88.5        6        6       56 1118.2         182.7       6       6      41         529.2           94.2   4   2
+        lvl_trail_rx    lvl 1017.4           81.9        6        6       56 1118.2         182.7       6       6      41         529.2          100.8   4   2
+          t28_gap_ts    t28 1030.0           94.5        6        6       56 1116.0         180.4       6       6      41         526.9           85.9   4   2
+        lvl_trail_be    lvl  945.4            9.9        6        6       66 1105.9         170.4       6       6      47         517.8          160.5   4   2
+         t28_bidpile    t28 1046.4          110.9        6        6       52 1102.4         166.9       6       6      39         513.4           56.0   3   2
+elapsed 23 s

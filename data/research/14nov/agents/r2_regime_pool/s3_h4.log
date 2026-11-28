@@ -1,0 +1,48 @@
+sessions 482 normal 380 expiry 102 trades 9092
+
+(a) per-trade mean by HMM state at entry (2022-12 .. 2024-11-13, 1-minute lab, model option)
+                                          count             mean             
+st                                         calm  mid busy   calm    mid  busy
+typ    grp   variant                                                         
+normal FADE  back to VWAP from 0.4 sigma    331  130  309   0.54  -1.16 -0.73
+             fade a 20m move of 0.4 sigma   121  126  535   2.03  -0.98  0.20
+             fade a 20m move of 0.6 sigma     5   16  204  10.43  16.74  2.25
+             fade a 60m move of 0.7 sigma    58   49  174   1.46   5.26  1.13
+             opening range 30m FADE         153   54  152   1.17  -0.87  0.79
+             opening range 60m FADE         154   51   95   0.66   0.35 -1.00
+       TREND breakout W10 z0.6             1269  411  952   0.35  -0.74  1.21
+             breakout W20 z1.0              526  278  671   0.62  -0.92  1.54
+             pullback W20 pb0.4             557  203  436  -0.37   2.01  1.08
+             pullback W20 pb0.5             396  143  308  -0.66   1.68  1.51
+             with the day's move at 12:30   167   27   31  -0.28   2.25  4.37
+             count              mean            
+st            calm   mid  busy  calm   mid  busy
+typ    grp                                      
+normal FADE    822   426  1469  1.03  0.52  0.38
+       TREND  2915  1062  2398  0.09  0.14  1.36
+st                   calm   mid  busy
+typ    grp   half                    
+normal FADE  2022H2  1.61  0.48 -2.82
+             2023H1  0.67  0.88  1.70
+             2023H2  3.29 -0.02  0.57
+             2024H1 -0.78  1.55 -2.48
+             2024H2  1.04 -0.28  1.92
+       TREND 2022H2 -0.10  4.26  2.60
+             2023H1  0.28  1.00  0.65
+             2023H2  0.26 -2.56  0.57
+             2024H1 -0.39  0.08  2.58
+             2024H2  0.45  1.10  1.23
+
+(b) day gauges at 10:15 (terciles) vs after-10:15 per-day sums (per family, mean per session)
+normal gap lo: trend -0.63 fade +1.13 (n 127) | mid: trend +0.85 fade +0.60 (n 126) | hi: trend +5.44 fade -1.71 (n 127)
+normal drive lo: trend +1.09 fade -0.09 (n 127) | mid: trend +2.03 fade -1.69 (n 126) | hi: trend +2.55 fade +1.79 (n 127)
+normal rv1h lo: trend -0.94 fade -0.10 (n 127) | mid: trend -0.20 fade +0.34 (n 126) | hi: trend +6.79 fade -0.22 (n 127)
+normal er1h lo: trend +3.44 fade -1.56 (n 127) | mid: trend -0.25 fade +0.54 (n 126) | hi: trend +2.47 fade +1.04 (n 127)
+normal prng lo: trend +2.73 fade -0.98 (n 127) | mid: trend +0.66 fade +0.71 (n 126) | hi: trend +2.26 fade +0.29 (n 127)
+normal pb1015 lo: trend +0.20 fade +0.61 (n 127) | mid: trend -1.21 fade +0.50 (n 126) | hi: trend +6.66 fade -1.09 (n 127)
+expiry gap lo: trend +nan fade +nan (n 34) | mid: trend +nan fade +nan (n 34) | hi: trend +nan fade +nan (n 34)
+expiry drive lo: trend +nan fade +nan (n 34) | mid: trend +nan fade +nan (n 34) | hi: trend +nan fade +nan (n 34)
+expiry rv1h lo: trend +nan fade +nan (n 34) | mid: trend +nan fade +nan (n 34) | hi: trend +nan fade +nan (n 34)
+expiry er1h lo: trend +nan fade +nan (n 34) | mid: trend +nan fade +nan (n 34) | hi: trend +nan fade +nan (n 34)
+expiry prng lo: trend +nan fade +nan (n 34) | mid: trend +nan fade +nan (n 34) | hi: trend +nan fade +nan (n 34)
+expiry pb1015 lo: trend +nan fade +nan (n 34) | mid: trend +nan fade +nan (n 34) | hi: trend +nan fade +nan (n 34)

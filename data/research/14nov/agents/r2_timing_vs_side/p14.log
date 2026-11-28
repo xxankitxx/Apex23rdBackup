@@ -1,0 +1,13 @@
+judged 0 96 2025-11-14 7
+judged 20 96 2025-12-23 34
+judged 40 96 2026-02-03 65
+judged 60 96 2026-03-09 92
+judged 80 96 2026-04-09 131
+window 0 18 2026-10-19 160
+ split   days   n  sessions  champion  coin  flip  fade60  fade60_minus_coin  t_day  fade60_hit_vs_other
+ found normal 174        67     -2.04 -1.47 -0.89    0.06               1.53   2.71                 52.9
+ found expiry 237        23     -2.38 -1.46 -0.53   -0.22               1.24   0.91                 56.1
+judged normal 236        70      0.38  0.96  1.55    2.64               1.68   2.04                 53.4
+judged expiry 438        25     -1.32 -1.04 -0.77    0.13               1.17   3.03                 54.1
+window expiry  85         4      1.68  0.48 -0.72    0.89               0.41   0.24                 44.7
+window normal  52        14      5.77  2.06 -1.65    3.10               1.04   0.03                 51.9

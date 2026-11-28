@@ -1,0 +1,7 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+F1_hmm_fadecalm_rerun,found,normal,90,175,1.94,42.9,2.45,450.2,5.0,1.8,37,42,-39.0,108.0,182,-361.8,31.3,292,360.8,40.4,722.6
+F1_hmm_fadecalm_rerun,found,expiry,23,44,1.91,45.5,8.93,407.5,17.72,2.0,10,11,-48.8,143.7,181,-251.1,23.8,206,15.1,27.2,266.2
+F1_hmm_fadecalm_rerun,judged,normal,90,178,1.98,32.6,0.03,3.4,0.04,0.01,25,49,-36.8,143.3,246,375.8,36.2,363,787.1,36.9,411.3
+F1_hmm_fadecalm_rerun,judged,expiry,8,27,3.38,40.7,2.0,34.3,4.29,0.48,3,4,-17.7,63.0,0,0.0,,27,34.3,40.7,34.3
+F1_hmm_fadecalm_rerun,window,normal,14,45,3.21,35.6,-1.02,-61.5,-4.39,-1.09,4,10,-24.0,20.0,55,272.2,40.0,72,356.1,41.7,83.9
+F1_hmm_fadecalm_rerun,window,expiry,4,7,1.75,14.3,-11.02,-75.5,-18.87,-2.73,0,3,-30.8,0.0,85,95.7,38.8,84,127.1,40.5,31.4

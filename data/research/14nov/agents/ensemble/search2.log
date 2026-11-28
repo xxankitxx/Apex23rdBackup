@@ -1,0 +1,40 @@
+
+G3 normal: 252 candidate units
+  + ('mom20_4', 'w', 'all') -> {'day_sum': np.float64(334.5), 'h1': np.float64(24.8), 'h2': np.float64(309.7), 't': np.float64(1.52), 'trades': 149, 'per_day': 1.66, 'per_trade': np.float64(2.14), 'winners': np.float64(43.6), 'days_up': 28, 'n': 90}
+  + ('orbf30', 'w', 'all') -> {'day_sum': np.float64(522.9), 'h1': np.float64(127.2), 'h2': np.float64(395.7), 't': np.float64(2.28), 'trades': 201, 'per_day': 2.23, 'per_trade': np.float64(2.54), 'winners': np.float64(48.3), 'days_up': 49, 'n': 90}
+  + ('pb', 'w', 'am') -> {'day_sum': np.float64(653.8), 'h1': np.float64(176.9), 'h2': np.float64(477.0), 't': np.float64(2.36), 'trades': 244, 'per_day': 2.71, 'per_trade': np.float64(2.45), 'winners': np.float64(48.0), 'days_up': 49, 'n': 90}
+  + ('fade10_4', 'w60', 'all') -> {'day_sum': np.float64(772.8), 'h1': np.float64(241.1), 'h2': np.float64(531.7), 't': np.float64(2.89), 'trades': 248, 'per_day': 2.76, 'per_trade': np.float64(3.03), 'winners': np.float64(49.2), 'days_up': 53, 'n': 90}
+  + ('fade60_5', 'def', 'am') -> {'day_sum': np.float64(879.3), 'h1': np.float64(280.9), 'h2': np.float64(598.4), 't': np.float64(3.07), 'trades': 258, 'per_day': 2.87, 'per_trade': np.float64(3.21), 'winners': np.float64(48.8), 'days_up': 52, 'n': 90}
+G3 normal final: {'day_sum': np.float64(879.3), 'h1': np.float64(280.9), 'h2': np.float64(598.4), 't': np.float64(3.07), 'trades': 258, 'per_day': 2.87, 'per_trade': np.float64(3.21), 'winners': np.float64(48.8), 'days_up': 52, 'n': 90}
+
+G3 expiry: 252 candidate units
+  + ('mom5_2', 'w60', 'all') -> {'day_sum': np.float64(461.8), 'h1': np.float64(126.1), 'h2': np.float64(335.7), 't': np.float64(1.29), 'trades': 82, 'per_day': 3.57, 'per_trade': np.float64(4.83), 'winners': np.float64(35.4), 'days_up': 9, 'n': 23}
+G3 expiry final: {'day_sum': np.float64(461.8), 'h1': np.float64(126.1), 'h2': np.float64(335.7), 't': np.float64(1.29), 'trades': 82, 'per_day': 3.57, 'per_trade': np.float64(4.83), 'winners': np.float64(35.4), 'days_up': 9, 'n': 23}
+N_core4 {'day_sum': np.float64(1196.5), 'h1': np.float64(661.9), 'h2': np.float64(534.5), 't': np.float64(3.96), 'trades': 402, 'per_day': 4.47, 'per_trade': np.float64(2.93), 'winners': np.float64(51.7), 'days_up': 59, 'n': 90}
+N_mr3 {'day_sum': np.float64(890.9), 'h1': np.float64(633.8), 'h2': np.float64(257.1), 't': np.float64(3.13), 'trades': 359, 'per_day': 3.99, 'per_trade': np.float64(2.33), 'winners': np.float64(52.9), 'days_up': 54, 'n': 90}
+N_g1 {'day_sum': np.float64(1606.1), 'h1': np.float64(881.7), 'h2': np.float64(724.4), 't': np.float64(4.55), 'trades': 418, 'per_day': 4.64, 'per_trade': np.float64(3.68), 'winners': np.float64(54.5), 'days_up': 60, 'n': 90}
+N_g2 {'day_sum': np.float64(1783.3), 'h1': np.float64(829.0), 'h2': np.float64(954.3), 't': np.float64(5.0), 'trades': 399, 'per_day': 4.43, 'per_trade': np.float64(4.05), 'winners': np.float64(56.6), 'days_up': 58, 'n': 90}
+N_g3 {'day_sum': np.float64(879.3), 'h1': np.float64(280.9), 'h2': np.float64(598.4), 't': np.float64(3.07), 'trades': 258, 'per_day': 2.87, 'per_trade': np.float64(3.21), 'winners': np.float64(48.8), 'days_up': 52, 'n': 90}
+E_m10w {'day_sum': np.float64(529.2), 'h1': np.float64(-1.7), 'h2': np.float64(530.9), 't': np.float64(1.64), 'trades': 50, 'per_day': 2.17, 'per_trade': np.float64(9.22), 'winners': np.float64(48.0), 'days_up': 8, 'n': 23}
+E_m5w60 {'day_sum': np.float64(461.8), 'h1': np.float64(126.1), 'h2': np.float64(335.7), 't': np.float64(1.29), 'trades': 82, 'per_day': 3.57, 'per_trade': np.float64(4.83), 'winners': np.float64(35.4), 'days_up': 9, 'n': 23}
+E_m10w_m5w60 {'day_sum': np.float64(194.2), 'h1': np.float64(94.9), 'h2': np.float64(99.2), 't': np.float64(0.77), 'trades': 90, 'per_day': 3.91, 'per_trade': np.float64(3.39), 'winners': np.float64(35.6), 'days_up': 9, 'n': 23}
+E_m5w60_m10w {'day_sum': np.float64(248.9), 'h1': np.float64(94.9), 'h2': np.float64(154.0), 't': np.float64(0.95), 'trades': 90, 'per_day': 3.91, 'per_trade': np.float64(4.03), 'winners': np.float64(35.6), 'days_up': 9, 'n': 23}
+E_m10w_m20w {'day_sum': np.float64(608.0), 'h1': np.float64(-24.7), 'h2': np.float64(632.7), 't': np.float64(1.79), 'trades': 56, 'per_day': 2.43, 'per_trade': np.float64(9.26), 'winners': np.float64(46.4), 'days_up': 7, 'n': 23}
+E_g3 {'day_sum': np.float64(461.8), 'h1': np.float64(126.1), 'h2': np.float64(335.7), 't': np.float64(1.29), 'trades': 82, 'per_day': 3.57, 'per_trade': np.float64(4.83), 'winners': np.float64(35.4), 'days_up': 9, 'n': 23}
+normal 4 units; by month: {'2026-05': 255.7, '2026-06': 260.2, '2026-07': 157.3, '2026-08': 84.5, '2026-09': 53.9, '2026-10': 384.9}
+   drop ('mrU', 'h30', 'all') 843.5
+   drop ('mom20_4', 'w', 'all') 890.9
+   drop ('qxf', 'def', 'all') 1023.9
+   drop ('vband', 'h30', 'am') 1029.4
+normal 8 units; by month: {'2026-05': 210.1, '2026-06': 452.4, '2026-07': 225.4, '2026-08': 68.5, '2026-09': 131.9, '2026-10': 517.9}
+   drop ('mrU', 'h30', 'all') 1133.3
+   drop ('mom20_4', 'w', 'all') 975.9
+   drop ('qxf', 'def', 'all') 1347.5
+   drop ('vband', 'h30', 'am') 1277.6
+   drop ('pb', 'w60', 'am') 1386.4
+   drop ('fade10_4', 'w60', 'all') 1440.3
+   drop ('mom30_5', 'def', 'all') 1482.6
+   drop ('fade20_6', 'w60', 'am') 1537.4
+expiry 1 units; by month: {'2026-05': -43.7, '2026-06': 85.3, '2026-07': -43.2, '2026-08': -42.5, '2026-09': 460.4, '2026-10': 112.9}
+   drop ('mom10_3', 'w', 'all') 0.0
+evaluations here: 2011

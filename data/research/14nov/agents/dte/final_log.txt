@@ -1,0 +1,20 @@
+      idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+dte_switch  found normal        90     101     1.12     53.5       7.11    787.5      8.75  2.68       37      -47.2         -361.8           366.6        728.4            236            40.3           31.3
+dte_switch  found expiry        23      28     1.22     42.9       7.26    325.1     14.13  0.93        5      -65.1         -251.1          -194.3         56.8            182            24.7           23.8
+dte_switch judged normal        90     107     1.19     44.9      -0.44     -4.1     -0.05 -0.02       23      -72.6          375.8            74.6       -301.2            286            39.5           36.2
+dte_switch judged expiry        20      27     1.35     11.1     -18.57   -444.2    -22.21 -3.34        1      -74.6            0.0          -444.2       -444.2             27            11.1            NaN
+dte_switch window normal        14      16     1.14     62.5       6.64     93.9      6.71  1.37        7      -29.6          272.2           312.7         40.5             58            43.1           40.0
+dte_switch window expiry         4       4     1.00     50.0       1.24    -13.3     -3.32 -0.35        2      -31.3           95.7            89.8         -5.9             85            40.0           38.8
+secs 382
+            idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+dte_switch_multi judged normal        90     152     1.69     39.5      -0.84   -137.4     -1.53 -0.51       24      -86.8          375.8             3.4       -372.4            300            37.7           36.2
+dte_switch_multi judged expiry        20      46     2.30     10.9     -19.29   -674.6    -33.73 -4.48        1      -87.7            0.0          -674.6       -674.6             46            10.9            NaN
+dte_switch_multi window normal        14      26     1.86     42.3       0.77    -19.5     -1.39 -0.20        6      -38.4          272.2           200.3        -71.9             62            40.3           40.0
+dte_switch_multi window expiry         4      13     3.25     38.5       0.54    -39.5     -9.88 -0.41        2      -63.0           95.7           -53.3       -149.0             86            38.4           38.8
+secs 493
+          idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+dte_switch_z35 judged normal        90     179     1.99     36.9      -1.33   -319.2     -3.55 -1.13       18      -68.6          375.8          -343.5       -719.3            318            35.8           36.2
+dte_switch_z35 judged expiry        21      52     2.48     17.3     -16.37   -573.5    -27.31 -2.85        2      -91.8            0.0          -573.5       -573.5             52            17.3            NaN
+dte_switch_z35 window normal        14      32     2.29     46.9       0.03    -42.8     -3.06 -0.41        5      -36.2          272.2           266.7         -5.5             62            45.2           40.0
+dte_switch_z35 window expiry         4      11     2.75     45.5       0.49     24.1      6.02  0.18        2      -76.3           95.7           -71.4       -167.1             81            38.3           38.8
+secs 617

@@ -1,0 +1,156 @@
+{
+ "run_id": "night15_D",
+ "run_dir": "D:\\ApexOptions\\data\\replay\\batch\\night15_D",
+ "started": "2026-11-15 22:04:39",
+ "git": {
+  "commit": "c489e61b84f006cc65a0d941f26026691a1a6300",
+  "dirty": true
+ },
+ "source_hash": "2c2db3928714",
+ "seed": "D:\\ApexOptions\\data",
+ "python": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+ "numpy": "2.4.3",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "switches": {
+  "APEX_RECORD_MISSED": false,
+  "APEX_FAST": true,
+  "APEX_PRIOR_LEVELS": null,
+  "REPLAY_STEP_S": 0.1,
+  "LAST_ENTRY": [
+   15,
+   15
+  ],
+  "FLATTEN_AT": [
+   15,
+   25
+  ],
+  "CAS_TEST": false,
+  "LEARN_DECIDE": false,
+  "VARIANTS_sha256": "d18a831c1b17b4d2a61a812aae1a7ae78eadfc495277f1db21a64f492fd12100",
+  "config_full_sha1": "ad38a1f6d84871e9bef4f31b7a1241541893addd"
+ },
+ "seeded": {
+  "state.json": "66eaaff3cb1b11af5120ae9782a91766058ee7d2d104594ecf04a2f399df9084",
+  "days.jsonl": "7842c536dca664a6dacfd46356c018419c8a4a401261c9a5cf58eb28ede3a407",
+  "day_levels.json": "88448f905e15fdcd810a2dcbdab0ccc5c9b0f35163ef537c922d32b5d3a2353c",
+  "strike_levels.json": "169c3ed0a658404398c4025e9fc9f87ef955ac747689a63264b4adad6f8d16aa",
+  "defects.json": "fb647196e4b0cf915b66cbdb6d65dafe2f609f6fb347d32a3ec96dc67a7fc41f",
+  "clock_norms.json": "aa7b9fc4b1fb5f24b5e7c74a1f9a4093d396dc5d9c22dcce42ba99adfddf16dc",
+  "state": {
+   "champion": "conductor",
+   "gates": [],
+   "candidates": []
+  }
+ },
+ "tapes": [
+  {
+   "path": "D:\\ApexOptions\\data\\ticks\\2026-11-09.jsonl.gz",
+   "meta": {
+    "schema": 1,
+    "apex": "1.9.0",
+    "git": "ee73e00",
+    "src": "288f395ea397",
+    "cfg": "8f9899049c8634071521b58e465d31339b1f8f86",
+    "part": 1
+   },
+   "parts": [
+    {
+     "path": "D:\\ApexOptions\\data\\ticks\\2026-11-09.jsonl.gz",
+     "sha256": "85c2b5aad6565827ed06aaf6eedb1ef31faa431fec1a05241a03eda5534033fe",
+     "bytes": 219099080
+    }
+   ]
+  },
+  {
+   "path": "D:\\ApexOptions\\data\\ticks\\2026-11-11.jsonl.gz",
+   "meta": {
+    "schema": 1,
+    "apex": "1.9.0",
+    "git": "f1d9272",
+    "src": "f8b7c2444be0",
+    "cfg": "829a5895641e9653cb9ddabb4f7ff56046930bd0",
+    "part": 1
+   },
+   "parts": [
+    {
+     "path": "D:\\ApexOptions\\data\\ticks\\2026-11-11.jsonl.gz",
+     "sha256": "0d66e86b0ebdcc0f1d30f443a1af4bf0c77bee2e56e6110891f8eb9e5efa8165",
+     "bytes": 223
+    },
+    {
+     "path": "D:\\ApexOptions\\data\\ticks\\2026-11-11.p2.jsonl.gz",
+     "sha256": "4cf9dc170fdfb52ed0db0166b728fb14460ef1cd62ea2aa6adf72f38298cd340",
+     "bytes": 224
+    },
+    {
+     "path": "D:\\ApexOptions\\data\\ticks\\2026-11-11.p3.jsonl.gz",
+     "sha256": "7e182a2bc5bb85d1e2b65b2613b0e8edd655f53aeaebcd50eef8327d9733dd37",
+     "bytes": 227
+    },
+    {
+     "path": "D:\\ApexOptions\\data\\ticks\\2026-11-11.p4.jsonl.gz",
+     "sha256": "5a704523eaaccc95431aeccd4e79ca3524a0e56d71e20e0e6bce1146e2a24cb0",
+     "bytes": 267777914
+    }
+   ]
+  },
+  {
+   "path": "D:\\ApexOptions\\data\\ticks\\2026-11-12.jsonl.gz",
+   "meta": {
+    "schema": 1,
+    "apex": "1.9.0",
+    "git": "7a3deb5",
+    "src": "60d043305211",
+    "cfg": "8d0a7c9c32c35cc6edf55308c3d262d92d87a8d7",
+    "part": 1
+   },
+   "parts": [
+    {
+     "path": "D:\\ApexOptions\\data\\ticks\\2026-11-12.jsonl.gz",
+     "sha256": "e5478ee4329101a8c885132cb8b9cecdd6aaec70cef1f2c76377380ef9807026",
+     "bytes": 222
+    },
+    {
+     "path": "D:\\ApexOptions\\data\\ticks\\2026-11-12.p2.jsonl.gz",
+     "sha256": "e4195af0c41f207f040afccb4bcaaf7e0cb3ae6fe7b0f55b7f0b3fb6d2ae9c7e",
+     "bytes": 221
+    },
+    {
+     "path": "D:\\ApexOptions\\data\\ticks\\2026-11-12.p3.jsonl.gz",
+     "sha256": "fbca3bf2d4a88e844e6072f3026612bbcef9e8b91cbb340cc7419dcc0018af13",
+     "bytes": 225
+    },
+    {
+     "path": "D:\\ApexOptions\\data\\ticks\\2026-11-12.p4.jsonl.gz",
+     "sha256": "06f6f58bc4919eed7c6115e395b1e25763a006ac52dfc6d2bb9e5c4f6fb54226",
+     "bytes": 224
+    },
+    {
+     "path": "D:\\ApexOptions\\data\\ticks\\2026-11-12.p5.jsonl.gz",
+     "sha256": "59f3a41605ce7724d437680a8f7ede8f399327683c1b42ab536d3179fe27b630",
+     "bytes": 204353018
+    }
+   ]
+  },
+  {
+   "path": "D:\\ApexOptions\\data\\ticks\\2026-11-13.jsonl.gz",
+   "meta": {
+    "schema": 1,
+    "apex": "1.9.0",
+    "git": "6e62c4b",
+    "src": "9660d9277667",
+    "cfg": "8d0a7c9c32c35cc6edf55308c3d262d92d87a8d7",
+    "part": 1
+   },
+   "parts": [
+    {
+     "path": "D:\\ApexOptions\\data\\ticks\\2026-11-13.jsonl.gz",
+     "sha256": "c679c650e5cda41ca09f1a90054b3e97385d8dd07f2a33a6ae5763a8a344a9ab",
+     "bytes": 204913690
+    }
+   ]
+  }
+ ],
+ "results": [],
+ "status": "running"
+}

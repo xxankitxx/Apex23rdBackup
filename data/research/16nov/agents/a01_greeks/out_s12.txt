@@ -1,0 +1,54 @@
+1. the items of the theme: Spearman with the result and within-day p
+                                    p                  rho              
+sample                            all expiry normal    all expiry normal
+book      item                                                          
+c20_9y    t_opp_iv_chg1_neg     0.094  0.308  0.011  0.174  0.132  0.370
+          t_own_minus_opp_chg1  0.211  0.175  0.079  0.153  0.185  0.322
+          t_rr_with             0.439  0.345  0.704  0.080  0.119 -0.077
+          t_skew_with           0.369  0.796  0.057 -0.091 -0.037 -0.375
+          w_opt_iv_chg1         0.099  0.053  0.617  0.207  0.270  0.213
+          w_opt_iv_chg5         0.012  0.003  0.297  0.262  0.379 -0.132
+          w_opt_iv_vs_atm       0.077  0.052  0.371  0.191  0.240  0.143
+          w_prem_resp1          0.094  0.265  0.150  0.209  0.144  0.329
+          w_rr100               0.067  0.065  0.461  0.237  0.169  0.356
+          w_skew_atm            0.425  0.148  0.146 -0.087 -0.208  0.176
+          w_svi_res             0.329  0.424  0.719  0.100  0.104  0.056
+conductor t_opp_iv_chg1_neg     0.013  0.069  0.014  0.251  0.222  0.305
+          t_own_minus_opp_chg1  0.235  0.146  0.043  0.128  0.178  0.240
+          t_rr_with             0.674  0.781  0.656 -0.041 -0.031 -0.077
+          t_skew_with           0.313  0.887  0.009 -0.098 -0.018 -0.336
+          w_opt_iv_chg1         0.203  0.169  0.411  0.133  0.165  0.173
+          w_opt_iv_chg5         0.607  0.466  0.383  0.052  0.089 -0.091
+          w_opt_iv_vs_atm       0.031  0.018  0.244  0.203  0.271  0.162
+          w_prem_resp1          0.267  0.914  0.149  0.104  0.014  0.286
+          w_rr100               0.027  0.058  0.531  0.206  0.142  0.333
+          w_skew_atm            0.140  0.021  0.175 -0.156 -0.289  0.142
+          w_svi_res             0.782  0.649  0.907 -0.029 -0.055 -0.020
+  composite rank of (own IV 5-min change, own IV minus ATM, minus the other leg's 1-min IV change), c20_9y, all: rho +0.301, within-day p 0.009, n 88
+  composite rank of (own IV 5-min change, own IV minus ATM, minus the other leg's 1-min IV change), c20_9y, expiry: rho +0.361, within-day p 0.007, n 56
+  composite rank of (own IV 5-min change, own IV minus ATM, minus the other leg's 1-min IV change), c20_9y, normal: rho +0.178, within-day p 0.298, n 32
+  composite rank of (own IV 5-min change, own IV minus ATM, minus the other leg's 1-min IV change), conductor, all: rho +0.239, within-day p 0.017, n 103
+  composite rank of (own IV 5-min change, own IV minus ATM, minus the other leg's 1-min IV change), conductor, expiry: rho +0.281, within-day p 0.023, n 66
+  composite rank of (own IV 5-min change, own IV minus ATM, minus the other leg's 1-min IV change), conductor, normal: rho +0.205, within-day p 0.136, n 37
+seconds 407.3
+
+2. six post-hoc yes/no versions (n / days / winners / mean / z / p on own trades; then the live account)
+  c20_9y    S1 own IV down and other leg's IV up, last minute        19 /  7 /  6 /  -0.89 / -1.20 / 0.122
+  c20_9y    S2 the same, by 0.1 point each                           10 /  4 /  3 /  -1.99 / -1.45 / 0.070
+  c20_9y    S3 own IV below ATM and other leg's IV rising            23 / 11 /  9 /  -0.39 / -1.65 / 0.041
+  c20_9y    S4 other leg's IV up 0.2 or more in the last minute      26 /  4 / 15 /  +6.65 / -0.41 / 0.335
+  c20_9y    S5 own IV down 0.5 in 5 min and other leg's IV rising     8 /  3 /  2 /  -8.03 / -1.97 / 0.015
+  c20_9y    S6 own IV below ATM by 0.2 or more                       15 /  5 /  7 /  -2.07 / -2.02 / 0.017
+  conductor S1 own IV down and other leg's IV up, last minute        24 /  8 /  8 /  -2.22 / -1.92 / 0.018
+  conductor S2 the same, by 0.1 point each                           12 /  4 /  3 /  -4.55 / -1.70 / 0.036
+  conductor S3 own IV below ATM and other leg's IV rising            26 / 10 / 10 /  -1.83 / -1.89 / 0.025
+  conductor S4 other leg's IV up 0.2 or more in the last minute      31 /  4 / 15 /  +2.78 / -0.86 / 0.212
+  conductor S5 own IV down 0.5 in 5 min and other leg's IV rising     8 /  3 /  2 /  -8.03 / -1.55 / 0.053
+  conductor S6 own IV below ATM by 0.2 or more                       18 /  5 /  8 /  -3.43 / -2.18 / 0.010
+  account S1 own IV down and other leg's IV up, last minute       sum  +825.6 (-109.9), better 5, worse 3, trades 81, winners 47, losers 34, without best day +486.8 | +89 +3 -44 -193 +0 +7 +18 +0 -6 +0 +0 +16 +0
+  account S2 the same, by 0.1 point each                          sum  +952.8 ( +17.3), better 3, worse 1, trades 94, winners 53, losers 41, without best day +495.7 | +57 +0 +0 -75 +0 +7 +0 +0 +28 +0 +0 +0 +0
+  account S3 own IV below ATM and other leg's IV rising           sum  +912.9 ( -22.7), better 8, worse 2, trades 79, winners 45, losers 34, without best day +433.5 | +46 +3 -78 -53 +16 +9 +9 +0 +11 +0 +5 +10 +0
+  account S4 other leg's IV up 0.2 or more in the last minute     sum  +559.6 (-375.9), better 3, worse 1, trades 74, winners 39, losers 35, without best day +298.7 | +5 +0 +0 -450 +0 +23 +0 +0 +46 +0 +0 +0 +0
+  account S5 own IV down 0.5 in 5 min and other leg's IV rising   sum +1009.7 ( +74.1), better 3, worse 0, trades 96, winners 52, losers 44, without best day +477.6 | +50 +0 +0 +0 +0 +7 +0 +0 +17 +0 +0 +0 +0
+  account S6 own IV below ATM by 0.2 or more                      sum  +961.5 ( +26.0), better 3, worse 2, trades 86, winners 46, losers 40, without best day +472.0 | +95 +0 -78 -42 +0 +0 +0 +0 +51 +0 +0 +0 +0
+seconds 459.6

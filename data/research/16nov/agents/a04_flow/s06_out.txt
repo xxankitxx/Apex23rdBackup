@@ -1,0 +1,135 @@
+baseline: 935.5 w/o best 403.5 first 7 sessions 824.7 last 6 110.9
+
+=== A pcr_chg30 moved WITH the trade:  block when w["pcr_chg30"] * d > 0 ===
+c20_9y: blocks 37 of 88 (14 W, 23 L, sum -20.3, mean -0.55) on 12 days, shuffle p 0.003; kept mean +13.68
+   blocked by day (n, sum): 10-19 5:-35  10-21 2:-14  10-27 7:+90  10-29 2:-24  11-03 3:-29  11-04 2:-8  11-06 2:+81  11-09 7:-50  11-11 1:-3  11-12 2:+2  11-13 3:-15  11-16 1:-15
+   days on which the blocked trades lost in sum: 9 of 12
+   siblings / twins (blocked:winners:sum, shuffle p): c20_9s 35:14W:-22 p0.01;  c20_9v 39:15W:-41 p0.00;  c20_9x 39:14W:-55 p0.00;  c20_9t 42:22W:-85 p0.02;  c20_8x 42:14W:-61 p0.01;  c20_9e 43:20W:-53 p0.02;  c20_9h 39:16W:-43 p0.08;  tp_c20_9y 37:14W:-1 p0.00;  st15_c20_9y 37:16W:+17 p0.00;  fx_c20_9y 47:26W:-67 p0.02;  pm_c20_9y 33:13W:+1 p0.01
+   ACCOUNT: sum +776.4 (-159.1 vs live), w/o best day +515.5 (live +403.5), days up 9/13, trades 64 (W 39, L 25; live 103: 54, 49), worst day -21.1
+   better on 9 days, worse on 3, same on 1; sign-flip p 0.890; first 7 sessions -161.8, last 6 +2.7
+   diff by day: 10-19 +93  10-21 +22  10-26 +0  10-27 -379  10-29 +35  11-03 +62  11-04 +6  11-06 -95  11-09 +83  11-11 -18  11-12 +8  11-13 +12  11-16 +14
+   [22s]
+
+=== B fut opposing side draining on qty AND orders:  block when w["fut_opp_q"] in DRAIN and w["fut_opp_o"] in DRAIN ===
+c20_9y: blocks 13 of 88 (4 W, 9 L, sum -40.1, mean -3.08) on 6 days, shuffle p 0.041; kept mean +9.57
+   blocked by day (n, sum): 10-19 4:+5  10-27 1:-10  11-04 2:-9  11-06 1:+10  11-09 4:-23  11-13 1:-13
+   days on which the blocked trades lost in sum: 4 of 6
+   siblings / twins (blocked:winners:sum, shuffle p): c20_9s 15:4W:-67 p0.02;  c20_9v 15:4W:-66 p0.02;  c20_9x 15:4W:-67 p0.02;  c20_9t 16:8W:+9 p0.42;  c20_8x 15:4W:-50 p0.04;  c20_9e 19:10W:-19 p0.10;  c20_9h 17:6W:-46 p0.07;  tp_c20_9y 13:4W:-19 p0.08;  st15_c20_9y 13:4W:-40 p0.04;  fx_c20_9y 27:14W:-15 p0.10;  pm_c20_9y 11:4W:-12 p0.10
+   ACCOUNT: sum +1073.9 (+138.4 vs live), w/o best day +488.5 (live +403.5), days up 8/13, trades 89 (W 50, L 39; live 103: 54, 49), worst day -36.3
+   better on 6 days, worse on 1, same on 6; sign-flip p 0.129; first 7 sessions +97.5, last 6 +40.9
+   diff by day: 10-19 +38  10-21 +0  10-26 +0  10-27 +53  10-29 +0  11-03 +0  11-04 +7  11-06 -19  11-09 +45  11-11 +5  11-12 +0  11-13 +10  11-16 +0
+   [30s]
+
+=== C fut opposing side REFILLING on qty AND orders:  block when w["fut_opp_q"] == "REFILLING" and w["fut_opp_o"] == "REFILLING" ===
+c20_9y: blocks 22 of 88 (10 W, 12 L, sum -20.6, mean -0.93) on 9 days, shuffle p 0.094; kept mean +10.57
+   blocked by day (n, sum): 10-19 3:+23  10-21 1:-2  10-27 2:+12  11-03 4:-2  11-04 2:-14  11-09 7:-24  11-11 1:+8  11-12 1:-9  11-13 1:-13
+   days on which the blocked trades lost in sum: 6 of 9
+   siblings / twins (blocked:winners:sum, shuffle p): c20_9s 21:10W:-18 p0.16;  c20_9v 23:11W:-10 p0.20;  c20_9x 23:11W:-10 p0.22;  c20_9t 25:16W:+1 p0.30;  c20_8x 25:12W:+60 p0.60;  c20_9e 29:18W:+56 p0.67;  c20_9h 27:12W:-33 p0.28;  tp_c20_9y 22:10W:-21 p0.08;  st15_c20_9y 22:10W:-20 p0.08;  fx_c20_9y 37:25W:+58 p0.53;  pm_c20_9y 20:9W:-23 p0.08
+   ACCOUNT: sum +878.9 (-56.6 vs live), w/o best day +399.6 (live +403.5), days up 8/13, trades 84 (W 44, L 40; live 103: 54, 49), worst day -33.4
+   better on 5 days, worse on 4, same on 4; sign-flip p 0.456; first 7 sessions -63.2, last 6 +6.6
+   diff by day: 10-19 -26  10-21 +3  10-26 +0  10-27 -53  10-29 +0  11-03 +3  11-04 +10  11-06 +0  11-09 -8  11-11 -6  11-12 +11  11-13 +10  11-16 +0
+   [38s]
+
+=== D opt_imb_chg30 < 0.004 on a non-expiry day:  block when w["opt_imb_chg30"] < 0.004 and not w["expiry_day"] ===
+c20_9y: blocks 16 of 88 (5 W, 11 L, sum -13.5, mean -0.84) on 8 days, shuffle p 0.046; kept mean +9.60
+   blocked by day (n, sum): 10-21 2:-4  10-26 2:+42  10-29 2:-24  11-04 3:-23  11-06 1:+6  11-11 1:-3  11-12 2:+7  11-13 3:-15
+   days on which the blocked trades lost in sum: 5 of 8
+   siblings / twins (blocked:winners:sum, shuffle p): c20_9s 9:4W:+16 p0.13;  c20_9v 14:5W:-7 p0.03;  c20_9x 14:4W:-20 p0.03;  c20_9t 17:10W:-9 p0.08;  c20_8x 14:4W:-38 p0.02;  c20_9e 14:4W:-20 p0.03;  c20_9h 14:4W:-20 p0.03;  tp_c20_9y 16:5W:-14 p0.04;  st15_c20_9y 17:8W:+16 p0.04;  fx_c20_9y 20:11W:+1 p0.10;  pm_c20_9y 16:5W:-14 p0.04
+   ACCOUNT: sum +858.3 (-77.2 vs live), w/o best day +326.3 (live +403.5), days up 8/13, trades 87 (W 48, L 39; live 103: 54, 49), worst day -36.3
+   better on 5 days, worse on 2, same on 6; sign-flip p 0.860; first 7 sessions -70.6, last 6 -6.6
+   diff by day: 10-19 +0  10-21 +5  10-26 -128  10-27 +0  10-29 +35  11-03 +0  11-04 +18  11-06 -20  11-09 +0  11-11 +0  11-12 +3  11-13 +11  11-16 +0
+   [45s]
+
+=== E with_vol_share60 > 0.83:  block when w["with_vol_share60"] > 0.83 ===
+c20_9y: blocks 14 of 88 (5 W, 9 L, sum -81.3, mean -5.81) on 5 days, shuffle p 0.007; kept mean +10.25
+   blocked by day (n, sum): 10-19 3:-46  10-27 1:-10  11-03 3:+14  11-04 1:-10  11-09 6:-30
+   days on which the blocked trades lost in sum: 4 of 5
+   siblings / twins (blocked:winners:sum, shuffle p): c20_9s 15:5W:-98 p0.02;  c20_9v 16:6W:-87 p0.03;  c20_9x 16:6W:-87 p0.03;  c20_9t 15:7W:-55 p0.08;  c20_8x 17:6W:-97 p0.02;  c20_9e 22:16W:+34 p0.57;  c20_9h 18:7W:-73 p0.10;  tp_c20_9y 14:5W:-81 p0.01;  st15_c20_9y 14:5W:-81 p0.01;  fx_c20_9y 25:16W:+6 p0.26;  pm_c20_9y 14:5W:-81 p0.01
+   ACCOUNT: sum +1184.1 (+248.6 vs live), w/o best day +598.7 (live +403.5), days up 8/13, trades 89 (W 50, L 39; live 103: 54, 49), worst day -44.5
+   better on 5 days, worse on 1, same on 7; sign-flip p 0.124; first 7 sessions +165.2, last 6 +83.4
+   diff by day: 10-19 +113  10-21 +0  10-26 +0  10-27 +53  10-29 +0  11-03 -8  11-04 +7  11-06 +0  11-09 +81  11-11 +0  11-12 +2  11-13 +0  11-16 +0
+   [52s]
+
+=== F with_vol_share300 > 0.63:  block when w["with_vol_share300"] > 0.63 ===
+c20_9y: blocks 32 of 88 (14 W, 18 L, sum -4.4, mean -0.14) on 8 days, shuffle p 0.014; kept mean +12.17
+   blocked by day (n, sum): 10-19 7:-66  10-21 2:-4  10-27 5:-18  11-03 6:-5  11-04 1:-10  11-09 8:+95  11-12 1:+10  11-13 2:-8
+   days on which the blocked trades lost in sum: 6 of 8
+   siblings / twins (blocked:winners:sum, shuffle p): c20_9s 32:13W:-48 p0.02;  c20_9v 34:15W:-26 p0.04;  c20_9x 34:14W:-39 p0.03;  c20_9t 35:20W:-8 p0.13;  c20_8x 32:13W:-60 p0.03;  c20_9e 46:30W:+62 p0.41;  c20_9h 38:17W:-78 p0.08;  tp_c20_9y 32:14W:+19 p0.02;  st15_c20_9y 32:14W:-11 p0.01;  fx_c20_9y 56:32W:-53 p0.01;  pm_c20_9y 30:14W:+10 p0.02
+   ACCOUNT: sum +1186.2 (+250.7 vs live), w/o best day +535.3 (live +403.5), days up 7/13, trades 71 (W 41, L 30; live 103: 54, 49), worst day -31.5
+   better on 7 days, worse on 2, same on 4; sign-flip p 0.371; first 7 sessions +299.2, last 6 -48.5
+   diff by day: 10-19 +184  10-21 +5  10-26 -21  10-27 +119  10-29 +0  11-03 +5  11-04 +7  11-06 +0  11-09 -56  11-11 +0  11-12 +2  11-13 +5  11-16 +0
+   [62s]
+
+=== G with_vol_share300 > 0.69:  block when w["with_vol_share300"] > 0.69 ===
+c20_9y: blocks 14 of 88 (6 W, 8 L, sum -20.0, mean -1.43) on 5 days, shuffle p 0.041; kept mean +9.42
+   blocked by day (n, sum): 10-19 4:-60  10-27 3:-3  11-03 1:+7  11-04 1:-10  11-09 5:+45
+   days on which the blocked trades lost in sum: 3 of 5
+   siblings / twins (blocked:winners:sum, shuffle p): c20_9s 15:6W:-39 p0.04;  c20_9v 16:7W:-28 p0.06;  c20_9x 16:7W:-28 p0.06;  c20_9t 16:9W:+22 p0.30;  c20_8x 14:6W:-66 p0.01;  c20_9e 22:17W:+16 p0.35;  c20_9h 17:8W:-57 p0.11;  tp_c20_9y 14:6W:-17 p0.03;  st15_c20_9y 14:6W:-20 p0.04;  fx_c20_9y 27:19W:+33 p0.26;  pm_c20_9y 14:6W:-20 p0.03
+   ACCOUNT: sum +1043.3 (+107.8 vs live), w/o best day +497.2 (live +403.5), days up 7/13, trades 88 (W 47, L 41; live 103: 54, 49), worst day -40.7
+   better on 4 days, worse on 3, same on 6; sign-flip p 0.763; first 7 sessions +158.2, last 6 -50.4
+   diff by day: 10-19 +162  10-21 +0  10-26 -21  10-27 +14  10-29 +0  11-03 -4  11-04 +7  11-06 +0  11-09 -52  11-11 +0  11-12 +2  11-13 +0  11-16 +0
+   [71s]
+
+=== H kyle_lambda > 0.00234:  block when w["kyle_lambda"] > 0.00234 ===
+c20_9y: blocks 14 of 88 (4 W, 10 L, sum -38.4, mean -2.74) on 4 days, shuffle p 0.046; kept mean +9.67
+   blocked by day (n, sum): 10-19 4:-7  10-21 1:-2  11-09 7:-24  11-12 2:-6
+   days on which the blocked trades lost in sum: 4 of 4
+   siblings / twins (blocked:winners:sum, shuffle p): c20_9s 14:4W:-38 p0.09;  c20_9v 14:4W:-38 p0.08;  c20_9x 14:4W:-38 p0.09;  c20_9t 15:12W:+15 p0.41;  c20_8x 16:4W:-68 p0.05;  c20_9e 16:9W:+8 p0.36;  c20_9h 14:6W:-2 p0.36;  tp_c20_9y 14:4W:-38 p0.04;  st15_c20_9y 14:5W:-32 p0.06;  fx_c20_9y 18:10W:-7 p0.14;  pm_c20_9y 11:3W:-26 p0.06
+   ACCOUNT: sum +940.6 (+5.0 vs live), w/o best day +408.5 (live +403.5), days up 9/13, trades 90 (W 49, L 41; live 103: 54, 49), worst day -36.3
+   better on 3 days, worse on 1, same on 9; sign-flip p 0.874; first 7 sessions +20.0, last 6 -14.9
+   diff by day: 10-19 +17  10-21 +3  10-26 +0  10-27 +0  10-29 +0  11-03 +0  11-04 +0  11-06 +0  11-09 -21  11-11 +0  11-12 +6  11-13 +0  11-16 +0
+   [78s]
+
+=== I absorb60 > 1.2e8:  block when w["absorb60"] > 1.2e8 ===
+c20_9y: blocks 14 of 88 (6 W, 8 L, sum -3.9, mean -0.28) on 9 days, shuffle p 0.143; kept mean +9.21
+   blocked by day (n, sum): 10-19 1:+20  10-26 2:+42  10-27 1:+2  10-29 1:-12  11-04 4:-21  11-11 1:-9  11-12 2:+2  11-13 1:-13  11-16 1:-15
+   days on which the blocked trades lost in sum: 5 of 9
+   siblings / twins (blocked:winners:sum, shuffle p): c20_9s 12:7W:+47 p0.41;  c20_9v 13:6W:+18 p0.22;  c20_9x 13:6W:+18 p0.22;  c20_9t 17:9W:-27 p0.08;  c20_8x 13:6W:-3 p0.15;  c20_9e 16:7W:-13 p0.09;  c20_9h 14:6W:+5 p0.22;  tp_c20_9y 14:6W:-4 p0.14;  st15_c20_9y 15:7W:+12 p0.11;  fx_c20_9y 16:8W:-2 p0.14;  pm_c20_9y 14:6W:-4 p0.14
+   ACCOUNT: sum +775.3 (-160.3 vs live), w/o best day +262.1 (live +403.5), days up 7/13, trades 89 (W 46, L 43; live 103: 54, 49), worst day -36.3
+   better on 5 days, worse on 5, same on 3; sign-flip p 0.320; first 7 sessions -149.2, last 6 -11.0
+   diff by day: 10-19 -31  10-21 +0  10-26 -132  10-27 -19  10-29 +16  11-03 +0  11-04 +16  11-06 +0  11-09 -33  11-11 -9  11-12 +8  11-13 +10  11-16 +14
+   [87s]
+
+=== J fut fresh positions AGAINST (16 Nov's signature):  block when SHORT-BUILD for a call / LONG-BUILD for a put ===
+c20_9y: blocks 22 of 88 (10 W, 12 L, sum +183.9, mean +8.36) on 9 days, shuffle p 0.853; kept mean +7.48
+   blocked by day (n, sum): 10-21 2:+79  10-26 2:+42  10-29 2:+34  11-04 5:-32  11-06 2:+81  11-11 2:+5  11-12 3:+4  11-13 3:-15  11-16 1:-15
+   days on which the blocked trades lost in sum: 3 of 9
+   siblings / twins (blocked:winners:sum, shuffle p): c20_9s 18:11W:+238 p0.93;  c20_9v 21:11W:+214 p0.89;  c20_9x 21:10W:+200 p0.87;  c20_9t 23:15W:+27 p0.45;  c20_8x 21:10W:+172 p0.79;  c20_9e 21:10W:+200 p0.87;  c20_9h 21:10W:+200 p0.87;  tp_c20_9y 22:10W:+184 p0.85;  st15_c20_9y 23:14W:+222 p0.85;  fx_c20_9y 23:16W:+115 p0.78;  pm_c20_9y 22:10W:+184 p0.85
+   ACCOUNT: sum +674.5 (-261.0 vs live), w/o best day +142.5 (live +403.5), days up 6/13, trades 82 (W 44, L 38; live 103: 54, 49), worst day -36.3
+   better on 4 days, worse on 5, same on 4; sign-flip p 0.143; first 7 sessions -178.7, last 6 -82.4
+   diff by day: 10-19 +0  10-21 -52  10-26 -128  10-27 +0  10-29 -25  11-03 +0  11-04 +27  11-06 -90  11-09 +0  11-11 -23  11-12 +6  11-13 +11  11-16 +14
+   [94s]
+
+=== K fut_buildup_with False (16 Nov's signature):  block when w["fut_buildup_with"] is False ===
+c20_9y: blocks 52 of 88 (25 W, 27 L, sum +362.0, mean +6.96) on 13 days, shuffle p 0.284; kept mean +8.76
+   blocked by day (n, sum): 10-19 4:-6  10-21 4:+65  10-26 4:+152  10-27 6:+135  10-29 4:+35  11-03 8:+0  11-04 5:-32  11-06 3:+87  11-09 2:-23  11-11 3:-4  11-12 4:-4  11-13 4:-28  11-16 1:-15
+   days on which the blocked trades lost in sum: 7 of 13
+   siblings / twins (blocked:winners:sum, shuffle p): c20_9s 51:26W:+375 p0.29;  c20_9v 55:27W:+350 p0.23;  c20_9x 55:25W:+326 p0.23;  c20_9t 63:39W:+161 p0.41;  c20_8x 61:26W:+304 p0.32;  c20_9e 64:36W:+315 p0.38;  c20_9h 58:27W:+209 p0.10;  tp_c20_9y 52:25W:+356 p0.21;  st15_c20_9y 53:29W:+409 p0.29;  fx_c20_9y 66:43W:+254 p0.52;  pm_c20_9y 49:23W:+274 p0.10
+   ACCOUNT: sum +195.7 (-739.9 vs live), w/o best day +107.9 (live +403.5), days up 5/13, trades 44 (W 24, L 20; live 103: 54, 49), worst day -14.3
+   better on 7 days, worse on 6, same on 0; sign-flip p 0.206; first 7 sessions -681.9, last 6 -58.0
+   diff by day: 10-19 +33  10-21 -34  10-26 -261  10-27 -444  10-29 -25  11-03 +22  11-04 +27  11-06 -100  11-09 +0  11-11 -9  11-12 +13  11-13 +24  11-16 +14
+   [103s]
+
+=== L pcr_chg30 with AND with_vol_share300 > 0.5:  block when w["pcr_chg30"] * d > 0 and w["with_vol_share300"] > 0.5 ===
+c20_9y: blocks 24 of 88 (8 W, 16 L, sum -103.9, mean -4.33) on 10 days, shuffle p 0.006; kept mean +12.21
+   blocked by day (n, sum): 10-19 5:-35  10-21 1:-2  10-27 3:+33  10-29 1:-12  11-03 3:-29  11-04 1:+1  11-09 5:-40  11-12 1:+10  11-13 3:-15  11-16 1:-15
+   days on which the blocked trades lost in sum: 7 of 10
+   siblings / twins (blocked:winners:sum, shuffle p): c20_9s 21:8W:-69 p0.05;  c20_9v 24:9W:-78 p0.03;  c20_9x 24:8W:-91 p0.02;  c20_9t 25:12W:-58 p0.13;  c20_8x 25:8W:-87 p0.02;  c20_9e 27:12W:-86 p0.04;  c20_9h 24:9W:-72 p0.16;  tp_c20_9y 24:8W:-84 p0.01;  st15_c20_9y 24:9W:-80 p0.00;  fx_c20_9y 32:15W:-120 p0.01;  pm_c20_9y 22:8W:-76 p0.02
+   ACCOUNT: sum +966.5 (+31.0 vs live), w/o best day +576.3 (live +403.5), days up 7/13, trades 78 (W 45, L 33; live 103: 54, 49), worst day -27.3
+   better on 7 days, worse on 4, same on 2; sign-flip p 0.862; first 7 sessions -44.4, last 6 +75.4
+   diff by day: 10-19 +58  10-21 +2  10-26 +0  10-27 -142  10-29 +16  11-03 +22  11-04 -1  11-06 -6  11-09 +74  11-11 -18  11-12 +0  11-13 +12  11-16 +14
+   [113s]
+
+                                                  cand  blk   W   L    sum  days       p    acct   diff  better  worse    p_sf  first7  last6  trades  aW  aL
+0                     A pcr_chg30 moved WITH the trade   37  14  23  -20.3    12  0.0028   776.4 -159.1       9      3  0.8897  -161.8    2.7      64  39  25
+1       B fut opposing side draining on qty AND orders   13   4   9  -40.1     6  0.0406  1073.9  138.4       6      1  0.1289    97.5   40.9      89  50  39
+2      C fut opposing side REFILLING on qty AND orders   22  10  12  -20.6     9  0.0942   878.9  -56.6       5      4  0.4563   -63.2    6.6      84  44  40
+3          D opt_imb_chg30 < 0.004 on a non-expiry day   16   5  11  -13.5     8  0.0456   858.3  -77.2       5      2  0.8597   -70.6   -6.6      87  48  39
+4                            E with_vol_share60 > 0.83   14   5   9  -81.3     5  0.0074  1184.1  248.6       5      1  0.1244   165.2   83.4      89  50  39
+5                           F with_vol_share300 > 0.63   32  14  18   -4.4     8  0.0144  1186.2  250.7       7      2  0.3708   299.2  -48.5      71  41  30
+6                           G with_vol_share300 > 0.69   14   6   8  -20.0     5  0.0406  1043.3  107.8       4      3  0.7628   158.2  -50.4      88  47  41
+7                              H kyle_lambda > 0.00234   14   4  10  -38.4     4  0.0464   940.6    5.0       3      1  0.8739    20.0  -14.9      90  49  41
+8                                   I absorb60 > 1.2e8   14   6   8   -3.9     9  0.1426   775.3 -160.3       5      5  0.3201  -149.2  -11.0      89  46  43
+9   J fut fresh positions AGAINST (16 Nov's signature)   22  10  12  183.9     9  0.8532   674.5 -261.0       4      5  0.1427  -178.7  -82.4      82  44  38
+10       K fut_buildup_with False (16 Nov's signature)   52  25  27  362.0    13  0.2844   195.7 -739.9       7      6  0.2056  -681.9  -58.0      44  24  20
+11        L pcr_chg30 with AND with_vol_share300 > 0.5   24   8  16 -103.9    10  0.0062   966.5   31.0       7      4  0.8621   -44.4   75.4      78  45  33

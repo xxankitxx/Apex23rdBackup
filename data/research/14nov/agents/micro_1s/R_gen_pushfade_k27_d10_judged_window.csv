@@ -1,0 +1,5 @@
+idea,split,days,sessions,trades,per_day,winners,per_trade,day_sum,mean_day,t,days_up,days_down,worst_day,best_day,champ_trades,champ_day_sum,champ_winners,pooled_trades,pooled_day_sum,pooled_winners,pooled_gain
+gen_pushfade_k27_d10,judged,normal,90,284,3.16,33.1,0.47,93.1,1.03,0.33,33.0,55.0,-36.4,120.7,246,375.8,36.2,437,476.2,34.8,100.4
+gen_pushfade_k27_d10,judged,expiry,22,0,,,,,,,,,,,0,0.0,,0,0.0,,0.0
+gen_pushfade_k27_d10,window,normal,14,7,0.5,42.9,-4.08,-28.0,-2.0,-1.27,2.0,3.0,-13.9,5.8,55,272.2,40.0,58,272.2,43.1,0.0
+gen_pushfade_k27_d10,window,expiry,4,0,,,,,,,,,,,85,95.7,38.8,85,95.7,38.8,0.0

@@ -1,0 +1,105 @@
+=== NORMAL days, real c20_9x class per second, model chain: 393 trades on 135 sessions 2025-11-14..2026-10-16, win 38 %, mean +0.65 %
+ the opening gap
+  WITH the gap (gap > 0)                       blocks  182 of  393 on 101 days | blocked: win  36 % mean  -0.15 sum     -27 | kept: win  40 % mean  +1.34 | days with both: kept better 40/75 | shuffle p 0.300
+  AGAINST the gap (gap < 0)                    blocks  211 of  393 on 109 days | blocked: win  40 % mean  +1.34 sum    +283 | kept: win  36 % mean  -0.15 | days with both: kept better 35/75 | shuffle p 0.700
+  with the gap, gap > 20 pts                   blocks  162 of  393 on  87 days | blocked: win  37 % mean  +0.42 sum     +68 | kept: win  39 % mean  +0.82 | days with both: kept better 36/67 | shuffle p 0.475
+  with the gap, gap > 50 pts                   blocks  131 of  393 on  67 days | blocked: win  39 % mean  +1.25 sum    +164 | kept: win  38 % mean  +0.35 | days with both: kept better 25/52 | shuffle p 0.567
+  with the gap, gap > 80 pts                   blocks  105 of  393 on  51 days | blocked: win  33 % mean  -0.19 sum     -20 | kept: win  40 % mean  +0.96 | days with both: kept better 21/40 | shuffle p 0.272
+ room to the day's extreme ahead
+  room < 0.3 x the +10 % move                  blocks   17 of  393 on  16 days | blocked: win  29 % mean  -4.31 sum     -73 | kept: win  39 % mean  +0.88 | days with both: kept better 7/15 | shuffle p 0.318
+  room < 0.5 x the +10 % move                  blocks   33 of  393 on  29 days | blocked: win  39 % mean  -2.10 sum     -69 | kept: win  38 % mean  +0.91 | days with both: kept better 11/25 | shuffle p 0.407
+  room < 0.7 x the +10 % move                  blocks   84 of  393 on  58 days | blocked: win  33 % mean  -1.92 sum    -161 | kept: win  39 % mean  +1.35 | days with both: kept better 27/47 | shuffle p 0.102
+  room < 1.0 x the +10 % move                  blocks  143 of  393 on  80 days | blocked: win  34 % mean  -1.89 sum    -271 | kept: win  40 % mean  +2.11 | days with both: kept better 35/58 | shuffle p 0.026
+  room < 1.5 x the +10 % move                  blocks  210 of  393 on 105 days | blocked: win  35 % mean  -0.74 sum    -156 | kept: win  42 % mean  +2.25 | days with both: kept better 34/63 | shuffle p 0.221
+  room < 2.0 x the +10 % move                  blocks  245 of  393 on 116 days | blocked: win  35 % mean  -0.15 sum     -37 | kept: win  43 % mean  +1.99 | days with both: kept better 28/62 | shuffle p 0.694
+  room < 5 pts                                 blocks   11 of  393 on  10 days | blocked: win  45 % mean  -3.39 sum     -37 | kept: win  38 % mean  +0.77 | days with both: kept better 3/10 | shuffle p 0.852
+  room < 10 pts                                blocks   14 of  393 on  13 days | blocked: win  36 % mean  -4.73 sum     -66 | kept: win  38 % mean  +0.85 | days with both: kept better 5/13 | shuffle p 0.584
+  room < 20 pts                                blocks   35 of  393 on  30 days | blocked: win  37 % mean  -1.86 sum     -65 | kept: win  38 % mean  +0.90 | days with both: kept better 10/24 | shuffle p 0.464
+  room < 30 pts                                blocks  114 of  393 on  79 days | blocked: win  38 % mean  +0.14 sum     +15 | kept: win  38 % mean  +0.86 | days with both: kept better 30/58 | shuffle p 0.437
+ a floor pivot ahead
+  pivot ahead < 20 pts                         blocks   51 of  393 on  43 days | blocked: win  29 % mean  -0.79 sum     -40 | kept: win  39 % mean  +0.87 | days with both: kept better 22/34 | shuffle p 0.247
+  pivot ahead < 30 pts                         blocks   80 of  393 on  60 days | blocked: win  34 % mean  -0.11 sum      -9 | kept: win  39 % mean  +0.85 | days with both: kept better 28/41 | shuffle p 0.077
+  pivot ahead < 43 pts                         blocks  116 of  393 on  80 days | blocked: win  32 % mean  -0.56 sum     -64 | kept: win  41 % mean  +1.16 | days with both: kept better 38/53 | shuffle p 0.014
+  pivot ahead < 0.75 x the +10 % move          blocks   68 of  393 on  52 days | blocked: win  24 % mean  -3.11 sum    -212 | kept: win  41 % mean  +1.44 | days with both: kept better 30/39 | shuffle p 0.007
+  pivot ahead < 1.0 x the +10 % move           blocks   95 of  393 on  66 days | blocked: win  29 % mean  -1.04 sum     -99 | kept: win  41 % mean  +1.19 | days with both: kept better 33/48 | shuffle p 0.027
+  pivot ahead < 1.25 x the +10 % move          blocks  112 of  393 on  73 days | blocked: win  30 % mean  -0.56 sum     -62 | kept: win  41 % mean  +1.13 | days with both: kept better 37/52 | shuffle p 0.030
+               n  days  win  mean     sum
+b                                        
+(-9.0, 0.5]   33    29   39 -2.10  -69.29
+(0.5, 1.0]   110    67   33 -1.83 -201.52
+(1.0, 2.0]   102    73   36  2.29  233.64
+(2.0, 4.0]    80    62   50  3.21  256.74
+(4.0, 8.0]    47    35   32 -0.01   -0.28
+(8.0, 99.0]   21    14   43  1.78   37.39
+
+=== EXPIRY days, real class per second, real option seconds: 639 trades on 48 sessions 2025-11-18..2026-10-13, win 31 %, mean -0.62 %
+ room to the day's extreme ahead
+  room < 0.2 x the +10 % move                  blocks  130 of  639 on  42 days | blocked: win  27 % mean  -2.84 sum    -369 | kept: win  32 % mean  -0.05 | days with both: kept better 23/41 | shuffle p 0.193
+  room < 0.3 x the +10 % move                  blocks  142 of  639 on  43 days | blocked: win  28 % mean  -1.59 sum    -225 | kept: win  32 % mean  -0.34 | days with both: kept better 24/42 | shuffle p 0.440
+  room < 0.4 x the +10 % move                  blocks  148 of  639 on  44 days | blocked: win  28 % mean  -1.80 sum    -266 | kept: win  32 % mean  -0.26 | days with both: kept better 24/43 | shuffle p 0.386
+  room < 0.5 x the +10 % move                  blocks  152 of  639 on  45 days | blocked: win  28 % mean  -1.83 sum    -279 | kept: win  32 % mean  -0.24 | days with both: kept better 26/44 | shuffle p 0.289
+  room < 0.6 x the +10 % move                  blocks  156 of  639 on  46 days | blocked: win  29 % mean  -1.49 sum    -233 | kept: win  32 % mean  -0.33 | days with both: kept better 26/45 | shuffle p 0.375
+  room < 0.7 x the +10 % move                  blocks  163 of  639 on  46 days | blocked: win  28 % mean  -1.97 sum    -322 | kept: win  32 % mean  -0.15 | days with both: kept better 27/45 | shuffle p 0.249
+  room < 1.0 x the +10 % move                  blocks  177 of  639 on  46 days | blocked: win  28 % mean  -1.32 sum    -233 | kept: win  32 % mean  -0.35 | days with both: kept better 27/45 | shuffle p 0.412
+  room < 1.5 x the +10 % move                  blocks  202 of  639 on  46 days | blocked: win  30 % mean  -0.77 sum    -156 | kept: win  32 % mean  -0.54 | days with both: kept better 22/45 | shuffle p 0.575
+  room < 2.0 x the +10 % move                  blocks  237 of  639 on  47 days | blocked: win  32 % mean  -0.54 sum    -128 | kept: win  31 % mean  -0.66 | days with both: kept better 24/45 | shuffle p 0.655
+  room < 3 pts                                 blocks  137 of  639 on  43 days | blocked: win  27 % mean  -2.14 sum    -293 | kept: win  32 % mean  -0.20 | days with both: kept better 24/42 | shuffle p 0.303
+  room < 5 pts                                 blocks  152 of  639 on  45 days | blocked: win  28 % mean  -1.88 sum    -285 | kept: win  32 % mean  -0.22 | days with both: kept better 27/44 | shuffle p 0.262
+  room < 8 pts                                 blocks  164 of  639 on  46 days | blocked: win  28 % mean  -1.39 sum    -228 | kept: win  32 % mean  -0.35 | days with both: kept better 26/45 | shuffle p 0.331
+  room < 12 pts                                blocks  186 of  639 on  46 days | blocked: win  27 % mean  -1.57 sum    -292 | kept: win  32 % mean  -0.22 | days with both: kept better 28/45 | shuffle p 0.297
+  room < 20 pts                                blocks  220 of  639 on  47 days | blocked: win  30 % mean  -0.44 sum     -96 | kept: win  32 % mean  -0.71 | days with both: kept better 24/45 | shuffle p 0.660
+ the opening gap
+  WITH the gap (gap > 0)                       blocks  326 of  639 on  46 days | blocked: win  29 % mean  -1.08 sum    -351 | kept: win  33 % mean  -0.14 | days with both: kept better 23/44 | shuffle p 0.372
+                n  days  win  mean     sum
+b                                         
+(-9.0, 0.25]  138    42   28 -1.40 -193.55
+(0.25, 0.5]    14    12   29 -6.07  -85.05
+(0.5, 0.75]    14    11   36  0.85   11.86
+(0.75, 1.0]    11    11   18  3.09   33.96
+(1.0, 1.5]     25    20   40  3.06   76.53
+(1.5, 2.5]     60    31   37 -2.37 -142.07
+(2.5, 4.0]     50    23   30 -2.77 -138.66
+(4.0, 8.0]    126    38   31 -0.62  -77.53
+(8.0, 99.0]   201    39   31  0.60  120.60
+  May26-Oct26: room < 0.5 x the +10 % move     blocks   73 of  235 on  22 days | blocked: win  30 % mean  +0.08 sum      +6 | kept: win  30 % mean  +0.33 | days with both: kept better 11/21 | shuffle p 0.463
+  Nov25-Apr26: room < 0.5 x the +10 % move     blocks   79 of  404 on  23 days | blocked: win  27 % mean  -3.60 sum    -284 | kept: win  33 % mean  -0.52 | days with both: kept better 15/23 | shuffle p 0.236
+ expiry days, own trades compounded all-in: sum of day results -579 -> -380 with the veto; days better 34, worse 11, same 3
+Traceback (most recent call last):
+  File "D:\ApexOptions\data\research\16nov\agents\a03_levels\s09_hist1s_check.py", line 162, in <module>
+    Ex.to_parquet(r"D:\ApexOptions\data\research\16nov\agents\a03_levels\out_s09_expiry.parquet")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\frame.py", line 3135, in to_parquet
+    return to_parquet(
+        self,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\parquet.py", line 490, in to_parquet
+    impl.write(
+    ~~~~~~~~~~^
+        df,
+        ^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\parquet.py", line 229, in write
+    self.api.parquet.write_table(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        table,
+        ^^^^^^
+    ...<3 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyarrow\parquet\core.py", line 2050, in write_table
+    writer.write_table(table, row_group_size=row_group_size)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyarrow\parquet\core.py", line 1213, in write_table
+    self.writer.write_table(table, row_group_size=row_group_size)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pyarrow/_parquet.pyx", line 2453, in pyarrow._parquet.ParquetWriter.write_table
+  File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status
+pyarrow.lib.ArrowNotImplementedError: Unsupported cast from dictionary<values=extension<pandas.interval<ArrowIntervalType>>, indices=int8, ordered=1> to struct using function cast_struct

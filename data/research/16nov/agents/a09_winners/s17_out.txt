@@ -1,0 +1,22 @@
+                    pool    sum  change  better  worse  p_exact  trades                                    owners  last5
+            c20_9y alone 1000.3    64.8       4      4    0.602      88                            {'c20_9y': 88}   10.4
+         c20_9y + c20_9t  959.2    23.7       3      1    0.250     104              {'c20_9y': 87, 'c20_9t': 17}   12.6
+         c20_9y + c20_9s  888.9   -46.6       2      4    0.500      96              {'c20_9y': 86, 'c20_9s': 10}    1.1
+         c20_9y + c20_9v  895.2   -40.3       2      4    0.594      96              {'c20_9y': 86, 'c20_9v': 10}   -1.0
+         c20_9y + c20_9x  886.8   -48.7       1      4    0.500      96              {'c20_9y': 86, 'c20_9x': 10}   -1.0
+live pool without c20_9s  943.9     8.4       1      0    1.000     103 {'c20_9y': 85, 'c20_9v': 10, 'c20_9t': 8}   10.6
+
+c20_9x trades with no c20_9y trade on the same trigger: 10 of 95, on 6 days; winners 2; sum -78.1 %, mean -7.81 %
+            n  winners  sum_ret
+expiry_day                     
+False       4        2     22.5
+True        6        0   -100.6
+c20_9x trades WITH a c20_9y trade on the same trigger: 85; winners 46; sum +679.5 %, mean +7.99 %
+
+confirmed with lab.account:
+c20_9y + c20_9t
+sum +959.2 %  (without best day +427.2)  days up 9/13  worst -26.7  trades 104  winners 57  losers 47  win rate 55%  expiry +574.7 normal +384.5
+  10-19 +22  10-21 +56  10-26 +261  10-27 +532  10-29 +25  11-03 -22  11-04 -27  11-06 +100  11-09 +43  11-11 +7  11-12 +0  11-13 -24  11-16 -14
+  owners: {'c20_9y': 87, 'c20_9t': 17}
+new - old: sum +23.7, mean +1.82 a day, better on 3, worse on 1, same on 9; sign-flip p 0.252
+  10-19 +0  10-21 +8  10-26 +0  10-27 +0  10-29 +0  11-03 +14  11-04 +0  11-06 +0  11-09 +0  11-11 -2  11-12 +4  11-13 +0  11-16 +0

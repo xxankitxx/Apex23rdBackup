@@ -1,0 +1,5 @@
+engine n02_ctl_mr 2026-11-06: 112 trades, futures points sum +96.8, mean +0.864, wins 0.554, range mode on in 0
+replica price=close smooth=0: 178 trades, futures points sum +1.8, mean +0.010, wins 0.483, range mode on in 0; entries within 3 s of an engine entry: 18 (18 of them the same side), within 10 s: 33
+replica price=hl2 smooth=0: 170 trades, futures points sum -65.6, mean -0.386, wins 0.476, range mode on in 0; entries within 3 s of an engine entry: 18 (18 of them the same side), within 10 s: 38
+replica price=close smooth=3: 171 trades, futures points sum -106.7, mean -0.624, wins 0.462, range mode on in 0; entries within 3 s of an engine entry: 27 (26 of them the same side), within 10 s: 37
+replica price=close smooth=5: 154 trades, futures points sum -193.2, mean -1.255, wins 0.435, range mode on in 0; entries within 3 s of an engine entry: 30 (30 of them the same side), within 10 s: 42

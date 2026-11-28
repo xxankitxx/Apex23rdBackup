@@ -1,0 +1,28 @@
+{
+ "secs": 1859,
+ "days": 246,
+ "gen_secs": {
+  "orb_late": 0.3,
+  "xfade": 231.0,
+  "fade3_rt60": 2.3,
+  "hmm_fadecalm": 23.3,
+  "thrust": 105.7,
+  "cusum_flip": 13.2,
+  "ml_A": 88.5,
+  "champion": 43.2
+ },
+ "price_secs": 1047.9,
+ "signals": {
+  "orb_late": 228,
+  "xfade": 3648,
+  "fade3_rt60": 581,
+  "hmm_fadecalm": 634,
+  "thrust": 228,
+  "cusum_flip": 369,
+  "ml_A": 4317,
+  "champion": 2191
+ },
+ "v2_mismatch": [],
+ "n_drops": 368,
+ "nulls": 3
+}

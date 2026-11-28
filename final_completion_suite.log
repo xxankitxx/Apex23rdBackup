@@ -1,0 +1,48 @@
+....................................................F................... [  8%]
+.................................x.............x........................ [ 17%]
+........................................................................ [ 25%]
+........................................................................ [ 34%]
+........................................................................ [ 42%]
+........................................................................ [ 51%]
+........................................................................ [ 59%]
+........................................................................ [ 68%]
+........................................................................ [ 76%]
+........................................................................ [ 85%]
+................................................x....................... [ 93%]
+............ssssssss.................x.................                  [100%]
+================================== FAILURES ===================================
+______________ test_cards_survive_an_hour_of_junk_fast_and_taped ______________
+
+    def test_cards_survive_an_hour_of_junk_fast_and_taped():
+        d = tempfile.mkdtemp()
+        b = ideas.Board("2026-10-29", out_dir=d)
+        _run(b, 3600, junk=True)
+        b.close()
+        for s in b.slots:
+>           assert not s.off, (s.name, s.off)
+E           AssertionError: ('move_clock', 'switched off: too slow (40 ms)')
+E           assert not 'switched off: too slow (40 ms)'
+E            +  where 'switched off: too slow (40 ms)' = <apex.engine.ideas._Slot object at 0x0000019D88402320>.off
+
+tests\test_c14_ideas.py:60: AssertionError
+============================== warnings summary ===============================
+tests/test_c5_cmt_entry.py::test_extend_facts_never_raises_and_is_fast
+  C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\_pytest\python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_c5_cmt_entry.py::test_extend_facts_never_raises_and_is_fast returned <class 'float'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+tests/test_c5_cmt_entry.py::test_selector_end_to_end
+  C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\_pytest\python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_c5_cmt_entry.py::test_selector_end_to_end returned <class 'list'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+tests/test_fastlab_15nov.py::test_a_short_look_back_is_not_read_across_a_gap
+  D:\ApexOptions\apex\fastlab.py:581: RuntimeWarning: divide by zero encountered in divide
+    u = np.clip((fs - K[j]) / (K[j + 1] - K[j]), 0, 1)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_c14_ideas.py::test_cards_survive_an_hour_of_junk_fast_and_taped
+1 failed, 834 passed, 8 skipped, 4 xfailed, 3 warnings in 681.19s (0:11:21)

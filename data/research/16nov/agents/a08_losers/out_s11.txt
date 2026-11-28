@@ -1,0 +1,45 @@
+
+=== c20_9y: 11 trades closed by the -15 % stop (12 sessions with a path) ===
+       day   book side  entry  held_s   ret  fwd_pts_against_at_stop  max_next10min  min_next10min  back_above_entry_10min  stop20 why20  stop25 why25  stop30 why30
+2026-10-19 c20_9y   PE  92.40      49 -16.2                     23.5           68.9          -16.3                    True    37.7 TRAIL    37.7 TRAIL    37.7 TRAIL
+2026-10-19 c20_9y   PE  77.05      61 -15.6                     18.3            2.8          -26.0                    True   -22.0    SL   -22.3 TRAIL   -22.3 TRAIL
+2026-10-19 c20_9y   PE  73.80      81 -14.0                     17.9            0.5          -16.1                    True     3.5  TIME     3.5  TIME     3.5  TIME
+2026-10-19 c20_9y   CE 105.60      94 -14.6                     22.9          -14.0          -51.8                   False   -14.8 TRAIL   -14.8 TRAIL   -14.8 TRAIL
+2026-10-19 c20_9y   PE  69.95     300 -14.0                     12.0           -4.7          -19.3                   False   -15.3  TIME   -15.3  TIME   -15.3  TIME
+2026-10-19 c20_9y   PE  73.60     777 -15.6                     14.6            4.8          -35.0                    True   -15.6 TRAIL   -15.6 TRAIL   -15.6 TRAIL
+2026-10-27 c20_9y   PE  87.95      81 -14.6                     19.2          -10.6          -33.1                   False   -20.2    SL   -19.8 TRAIL   -19.8 TRAIL
+2026-11-03 c20_9y   CE  90.90     456 -16.1                     22.8           -1.4          -16.1                   False   -15.8 TRAIL   -15.8 TRAIL   -15.8 TRAIL
+2026-11-09 c20_9y   PE 113.30      34 -14.3                     27.5            8.4          -23.2                    True   -12.7 TRAIL   -12.7 TRAIL   -12.7 TRAIL
+2026-11-09 c20_9y   PE  88.15      65 -14.3                     19.5           -3.1          -53.0                   False   -17.1 TRAIL   -17.1 TRAIL   -17.1 TRAIL
+2026-11-09 c20_9y   CE 107.55     104 -14.4                     23.3           -6.4          -38.0                   False   -15.5 TRAIL   -15.5 TRAIL   -15.5 TRAIL
+sum as traded -163.7 %;  with a stop at -20 %: -107.8;  -25 %: -107.7;  -30 %: -107.7
+  stop -20 %: better on 4 trades, worse on 6, net +55.9 %; exits: {'TRAIL': 7, 'SL': 2, 'TIME': 2}; days better 2, worse 2
+  stop -25 %: better on 4 trades, worse on 6, net +56.0 %; exits: {'TRAIL': 9, 'TIME': 2}; days better 2, worse 2
+  stop -30 %: better on 4 trades, worse on 6, net +56.0 %; exits: {'TRAIL': 9, 'TIME': 2}; days better 2, worse 2
+  back above the entry price within 10 minutes of the stop: 5 of 11;  median forward points against at the stop: 19.5;  stopped inside 2 minutes: 8
+
+=== the live account: 18 trades closed by the -15 % stop (12 sessions with a path) ===
+       day   book side  entry  held_s   ret  fwd_pts_against_at_stop  max_next10min  min_next10min  back_above_entry_10min  stop20 why20  stop25 why25  stop30 why30
+2026-10-19 c20_9y   PE  92.40      49 -16.2                     23.5           68.9          -16.3                    True    37.7 TRAIL    37.7 TRAIL    37.7 TRAIL
+2026-10-19 c20_9s   CE  41.60      51 -16.1                     11.1           13.7          -31.7                    True   -20.4    SL   -26.1    SL   -30.0    SL
+2026-10-19 c20_9y   PE  77.05      61 -15.6                     18.3            2.8          -26.0                    True   -22.0    SL   -22.3 TRAIL   -22.3 TRAIL
+2026-10-19 c20_9y   PE  73.80      81 -14.0                     17.9            0.5          -16.1                    True     3.5  TIME     3.5  TIME     3.5  TIME
+2026-10-19 c20_9y   CE 105.60      94 -14.6                     22.9          -14.0          -51.8                   False   -14.8 TRAIL   -14.8 TRAIL   -14.8 TRAIL
+2026-10-19 c20_9y   PE  69.95     300 -14.0                     12.0           -4.7          -19.3                   False   -15.3  TIME   -15.3  TIME   -15.3  TIME
+2026-10-19 c20_9y   PE  73.60     777 -15.6                     14.6            4.8          -35.0                    True   -15.6 TRAIL   -15.6 TRAIL   -15.6 TRAIL
+2026-10-19 c20_9t   CE  74.55     864 -15.0                     17.2           -8.0          -26.4                   False   -18.0  TIME   -18.0  TIME   -18.0  TIME
+2026-10-27 c20_9y   PE  87.95      81 -14.6                     19.2          -10.6          -33.1                   False   -20.2    SL   -19.8 TRAIL   -19.8 TRAIL
+2026-11-03 c20_9s   PE  63.30      53 -13.9                     12.7            3.8          -20.2                    True   -20.2    SL    -1.8  TIME    -1.8  TIME
+2026-11-03 c20_9s   PE  48.25     138 -20.2                     13.2           12.0          -39.1                    True   -20.2    SL   -26.9    SL   -31.3    SL
+2026-11-03 c20_9s   PE  47.35     331 -15.1                      8.7            6.2          -53.5                    True   -20.8    SL   -27.1    SL   -27.5 TRAIL
+2026-11-03 c20_9y   CE  90.90     456 -16.1                     22.8           -1.4          -16.1                   False   -15.8 TRAIL   -15.8 TRAIL   -15.8 TRAIL
+2026-11-09 c20_9y   PE 113.30      34 -14.3                     27.5            8.4          -23.2                    True   -12.7 TRAIL   -12.7 TRAIL   -12.7 TRAIL
+2026-11-09 c20_9y   PE  88.15      65 -14.3                     19.5           -3.1          -53.0                   False   -17.1 TRAIL   -17.1 TRAIL   -17.1 TRAIL
+2026-11-09 c20_9t   CE  83.15      66 -16.5                     16.1           50.0          -18.9                    True    82.0 TRAIL    82.0 TRAIL    82.0 TRAIL
+2026-11-09 c20_9y   CE 107.55     104 -14.4                     23.3           -6.4          -38.0                   False   -15.5 TRAIL   -15.5 TRAIL   -15.5 TRAIL
+2026-11-09 c20_9s   PE  78.70     114 -16.6                     23.9           -5.5          -28.5                   False   -18.8 TRAIL   -18.8 TRAIL   -18.8 TRAIL
+sum as traded -277.1 %;  with a stop at -20 %: -144.2;  -25 %: -144.4;  -30 %: -153.1
+  stop -20 %: better on 5 trades, worse on 11, net +132.9 %; exits: {'TRAIL': 9, 'SL': 6, 'TIME': 3}; days better 2, worse 2
+  stop -25 %: better on 6 trades, worse on 11, net +132.7 %; exits: {'TRAIL': 11, 'TIME': 4, 'SL': 3}; days better 2, worse 2
+  stop -30 %: better on 6 trades, worse on 11, net +124.0 %; exits: {'TRAIL': 12, 'TIME': 4, 'SL': 2}; days better 2, worse 2
+  back above the entry price within 10 minutes of the stop: 10 of 18;  median forward points against at the stop: 18.1;  stopped inside 2 minutes: 12

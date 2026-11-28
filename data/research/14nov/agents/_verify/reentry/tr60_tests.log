@@ -1,0 +1,102 @@
+            idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+rx20_tr60_verify  found normal        90      66     0.73     51.5       5.63    429.1      4.77  1.78     17.0      -30.6         -361.8            78.8        440.6            217            36.9           31.3
+rx20_tr60_verify  found expiry        23       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN         -251.1          -251.1          0.0            181            23.8           23.8
+rx20_tr60_verify judged normal        90     100     1.11     43.0       2.16    201.1      2.23  1.13     17.0      -45.1          375.8           239.7       -136.1            297            36.4           36.2
+rx20_tr60_verify judged expiry        20       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN            0.0             0.0          0.0              0             NaN            NaN
+rx20_tr60_verify window normal        14      18     1.29     27.8      -0.02     -2.2     -0.16 -0.03      4.0      -37.4          272.2           167.2       -105.0             62            32.3           40.0
+rx20_tr60_verify window expiry         4       0      NaN      NaN        NaN      NaN       NaN   NaN      NaN        NaN           95.7            95.7          0.0             85            38.8           38.8
+evaluate secs 320
+claimant vs verify trades: {'both': 171, 'right_only': 13, 'left_only': 11}
+same trade, different ret: 8
+           day   i_in side price_c price_v      ret_c      ret_v  why_c  why_v
+17  2026-01-12  12460   CE   model  realiv -15.469748 -15.447022     SL     SL
+21  2026-01-14  10830   PE   model  realiv -14.608361 -15.176269     SL     SL
+26  2026-01-21   4271   PE   model  realiv  50.517627  58.830649  FLOOR  FLOOR
+27  2026-01-21   7111   CE   model  realiv  -0.132505  26.109803  FLOOR  FLOOR
+50  2026-01-28   5095   CE   model  realiv  10.133124   1.288048   TIME   TIME
+51  2026-01-28  11277   PE   model  realiv  14.021439  27.771578  FLOOR   TIME
+55  2026-01-30  14092   PE   model  realiv  -8.959171  -6.154830  TRAIL  TRAIL
+56  2026-01-30  16148   CE   model  realiv  15.616996   1.376894  FLOOR  TRAIL
+           day   i_in side      _merge
+16  2026-01-07   6100   CE  right_only
+18  2026-01-12  15468   CE  right_only
+19  2026-01-12  15540   CE   left_only
+20  2026-01-12  19258   PE  right_only
+22  2026-01-16  13688   PE   left_only
+23  2026-01-16  14285   PE  right_only
+24  2026-01-16  15388   CE  right_only
+25  2026-01-16  15429   CE   left_only
+28  2026-01-21  10089   CE   left_only
+29  2026-01-21  11586   PE   left_only
+30  2026-01-21  12179   CE  right_only
+31  2026-01-21  12884   CE   left_only
+32  2026-01-21  15847   CE   left_only
+33  2026-01-21  15858   CE  right_only
+34  2026-01-21  16684   PE   left_only
+35  2026-01-21  17800   PE  right_only
+44  2026-01-23   3081   CE  right_only
+45  2026-01-23  11124   CE  right_only
+46  2026-01-23  13995   PE   left_only
+47  2026-01-23  14526   PE  right_only
+48  2026-01-23  18054   CE  right_only
+49  2026-01-23  19552   CE   left_only
+52  2026-01-28  17020   CE  right_only
+57  2026-01-30  19662   PE   left_only
+active seconds 2224 20494 minutes 37 341
+found done 557
+judged done 1104
+window done 1150
+variant  split  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  days_down  worst_day  best_day
+   base  found        90      66     0.73     51.5       5.63    429.1      4.77  1.78       17         22      -30.6     123.7
+   base judged        90     100     1.11     43.0       2.15    199.6      2.22  1.13       17         22      -45.1      93.7
+   base window        14      18     1.29     27.8      -0.02     -2.2     -0.16 -0.03        4          6      -37.4      47.2
+   flip  found        90      63     0.70     22.2      -3.85   -218.5     -2.43 -1.68       10         29      -48.2      47.3
+   flip judged        90      87     0.97     32.2       1.39     92.7      1.03  0.53       13         26      -29.7      92.9
+   flip window        14      18     1.29     27.8      -4.03    -61.3     -4.38 -0.87        2          8      -36.2      44.1
+    d30  found        90      65     0.72     53.8       5.15    386.8      4.30  1.75       19         20      -32.6     133.6
+    d30 judged        90     100     1.11     43.0       2.12    224.2      2.49  1.19       19         20      -49.3     108.5
+    d30 window        14      18     1.29     33.3       1.21     18.7      1.33  0.26        4          6      -35.8      47.2
+   d120  found        90      66     0.73     48.5       4.69    349.3      3.88  1.60       15         24      -32.6     117.4
+   d120 judged        90      97     1.08     47.4       2.72    261.9      2.91  1.58       18         21      -60.9      86.2
+   d120 window        14      18     1.29     33.3       0.40      1.7      0.12  0.02        4          6      -35.9      46.3
+ null11  found        90      66     0.73     40.9       0.88     66.6      0.74  0.38       15         24      -45.0     114.3
+ null11 judged        90     100     1.11     39.0       3.93    344.3      3.83  1.70       21         18      -54.7      77.2
+ null11 window        14      18     1.29     22.2      -6.52   -113.2     -8.09 -2.40        2          8      -38.4       5.8
+ null23  found        90      66     0.73     42.4       4.28    245.5      2.73  1.70       18         21      -16.4     100.8
+ null23 judged        90      99     1.10     34.3      -1.89   -205.1     -2.28 -1.70       14         25      -45.0      40.7
+ null23 window        14      18     1.29     50.0       1.46     20.5      1.47  0.35        6          4      -26.6      41.5
+ null37  found        90      66     0.73     39.4       0.87     49.2      0.55  0.35       16         23      -44.5      71.7
+ null37 judged        90      99     1.10     36.4      -0.05    -20.0     -0.22 -0.13       16         23      -42.3      67.5
+ null37 window        14      18     1.29     38.9       1.46     38.6      2.76  0.31        3          7      -40.3     104.3
+ null41  found        90      66     0.73     40.9       1.89    131.1      1.46  0.76       16         23      -33.7     100.6
+ null41 judged        90     100     1.11     40.0      -0.83    -35.0     -0.39 -0.18       15         24      -64.3     114.9
+ null41 window        14      18     1.29      0.0     -11.64   -194.1    -13.87 -3.93        0         10      -39.0       0.0
+ null53  found        90      66     0.73     27.3      -2.44   -159.0     -1.77 -1.36       11         28      -34.6      63.4
+ null53 judged        90      98     1.09     34.7       0.91    111.7      1.24  0.49       18         21      -48.3     113.9
+ null53 window        14      18     1.29     33.3       2.63     43.6      3.12  0.40        3          7      -40.0      68.9
+ tod101  found        90      66     0.73     42.4       1.42     85.6      0.95  0.57       19         20      -39.8      74.8
+ tod101 judged        90      99     1.10     37.4       0.65     79.1      0.88  0.46       18         21      -47.5      78.2
+ tod101 window        14      18     1.29     22.2      -5.27    -91.7     -6.55 -1.45        1          9      -25.2      43.8
+ tod202  found        90      66     0.73     43.9       3.04    184.1      2.05  1.31       21         18      -29.9      55.9
+ tod202 judged        90     100     1.11     38.0       0.32     -8.7     -0.10 -0.06       16         23      -39.4      56.8
+ tod202 window        14      18     1.29     22.2      -4.57    -64.6     -4.61 -0.73        2          8      -39.8      49.8
+ tod303  found        90      66     0.73     40.9       0.87     49.7      0.55  0.36       18         21      -34.7      57.0
+ tod303 judged        90      99     1.10     34.3      -0.09      5.8      0.06  0.03       16         23      -54.9      97.3
+ tod303 window        14      18     1.29     38.9      11.05    215.2     15.37  1.30        4          6      -16.9     145.8
+ tod404  found        90      66     0.73     24.2      -3.25   -201.4     -2.24 -1.20       11         28      -41.4     128.7
+ tod404 judged        90      99     1.10     35.4       1.10     78.6      0.87  0.46       16         23      -58.5      95.6
+ tod404 window        14      18     1.29     44.4       0.74      4.9      0.35  0.06        4          6      -20.2      69.2
+ tod505  found        90      66     0.73     28.8      -2.30   -163.8     -1.82 -1.44       12         27      -45.2      42.4
+ tod505 judged        90     100     1.11     38.0       0.24     11.9      0.13  0.08       18         21      -46.2      59.7
+ tod505 window        14      18     1.29     55.6       8.34    145.6     10.40  1.60        7          3      -30.1      61.4
+null shortfall (trades a null could not place): {11: 0, 23: 1, 37: 1, 41: 0, 53: 2, 101: 1, 202: 0, 303: 1, 404: 1, 505: 0}
+null found mean per_trade 1.1 sd 2.42 mean day_sum 66.7 sd 147.8 max day_sum 245.5
+null judged mean per_trade 0.41 sd 2.22 mean day_sum 39.2 sd 204.3 max day_sum 344.3
+null window mean per_trade -2.52 sd 6.27 mean day_sum -40.9 sd 107.2 max day_sum 43.6
+tod found mean per_trade -0.04 sd 2.64 mean day_sum -9.2 sd 166.3 max day_sum 184.1
+tod judged mean per_trade 0.44 sd 0.45 mean day_sum 33.3 sd 42.2 max day_sum 79.1
+tod window mean per_trade 2.06 sd 7.41 mean day_sum 41.9 sd 133.6 max day_sum 215.2
+found+judged day_sum 628.7 top5 [{'split': 'found', 'day': '2026-06-12', 'i_in': 15127, 'side': 'CE', 'ret': 101.16722503385844, 'why': 'TIME'}, {'split': 'found', 'day': '2026-10-01', 'i_in': 10512, 'side': 'PE', 'ret': 82.89473080038876, 'why': 'FLOOR'}, {'split': 'found', 'day': '2026-09-30', 'i_in': 15290, 'side': 'PE', 'ret': 65.68689883929312, 'why': 'FLOOR'}, {'split': 'judged', 'day': '2026-01-23', 'i_in': 14526, 'side': 'PE', 'ret': 64.84861512854867, 'why': 'FLOOR'}, {'split': 'judged', 'day': '2026-01-21', 'i_in': 4271, 'side': 'PE', 'ret': 58.83064943695071, 'why': 'FLOOR'}]
+share% (sum of top5 rets / total) 59.4 | day_sum without top5 260.8 share% (removal) 58.5
+exit reasons base found+judged: {'FLOOR': 58, 'SL': 41, 'TRAIL': 37, 'TIME': 22, 'FLAT': 8}
+secs 1156

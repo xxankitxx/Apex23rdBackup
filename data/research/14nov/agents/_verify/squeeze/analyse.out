@@ -1,0 +1,408 @@
+{
+ "base": {
+  "found": {
+   "trades": 410,
+   "per_day": 4.56,
+   "winners": 46.3,
+   "per_trade": 0.88,
+   "day_sum": 405.0,
+   "t": 1.99,
+   "worst_day": -38.8,
+   "best_day": 57.3
+  },
+  "judged": {
+   "trades": 483,
+   "per_day": 5.37,
+   "winners": 41.0,
+   "per_trade": 0.15,
+   "day_sum": 119.5,
+   "t": 0.53,
+   "worst_day": -44.3,
+   "best_day": 112.3
+  },
+  "window": {
+   "trades": 73,
+   "per_day": 5.21,
+   "winners": 27.4,
+   "per_trade": -1.23,
+   "day_sum": -86.3,
+   "t": -1.23,
+   "worst_day": -31.6,
+   "best_day": 26.2
+  }
+ },
+ "delay": {
+  "d30": {
+   "found": {
+    "trades": 417,
+    "per_day": 4.63,
+    "winners": 45.3,
+    "per_trade": 0.53,
+    "day_sum": 236.0,
+    "t": 1.22,
+    "worst_day": -41.3,
+    "best_day": 59.2
+   },
+   "judged": {
+    "trades": 477,
+    "per_day": 5.3,
+    "winners": 40.9,
+    "per_trade": 0.16,
+    "day_sum": 127.8,
+    "t": 0.55,
+    "worst_day": -48.5,
+    "best_day": 129.6
+   },
+   "window": {
+    "trades": 72,
+    "per_day": 5.14,
+    "winners": 23.6,
+    "per_trade": -2.48,
+    "day_sum": -165.5,
+    "t": -2.33,
+    "worst_day": -38.2,
+    "best_day": 30.1
+   }
+  },
+  "d120": {
+   "found": {
+    "trades": 468,
+    "per_day": 5.2,
+    "winners": 40.2,
+    "per_trade": -0.41,
+    "day_sum": -194.5,
+    "t": -1.12,
+    "worst_day": -52.7,
+    "best_day": 48.2
+   },
+   "judged": {
+    "trades": 551,
+    "per_day": 6.12,
+    "winners": 38.7,
+    "per_trade": -0.35,
+    "day_sum": -123.3,
+    "t": -0.53,
+    "worst_day": -63.1,
+    "best_day": 109.7
+   },
+   "window": {
+    "trades": 85,
+    "per_day": 6.07,
+    "winners": 32.9,
+    "per_trade": -0.93,
+    "day_sum": -53.3,
+    "t": -0.45,
+    "worst_day": -38.0,
+    "best_day": 92.5
+   }
+  }
+ },
+ "nullU": {
+  "found": {
+   "per_seed_per_trade": [
+    -1.97,
+    -1.93,
+    -1.17,
+    -1.56,
+    -2.06
+   ],
+   "per_seed_day_sum": [
+    -736.4,
+    -739.3,
+    -448.4,
+    -592.4,
+    -809.4
+   ],
+   "per_seed_trades": [
+    410,
+    410,
+    410,
+    410,
+    410
+   ],
+   "per_seed_winners": [
+    34.9,
+    34.4,
+    34.4,
+    33.2,
+    31.5
+   ],
+   "mean_per_trade": -1.738,
+   "sd_per_trade": 0.37,
+   "mean_day_sum": -665.2,
+   "sd_day_sum": 144.6,
+   "mean_winners": 33.7,
+   "welch_z_per_trade": 5.41
+  },
+  "judged": {
+   "per_seed_per_trade": [
+    -1.54,
+    -1.28,
+    -1.35,
+    -1.55,
+    -1.88
+   ],
+   "per_seed_day_sum": [
+    -671.4,
+    -599.5,
+    -551.9,
+    -695.8,
+    -847.5
+   ],
+   "per_seed_trades": [
+    483,
+    483,
+    483,
+    483,
+    483
+   ],
+   "per_seed_winners": [
+    33.5,
+    30.8,
+    32.5,
+    31.9,
+    29.6
+   ],
+   "mean_per_trade": -1.52,
+   "sd_per_trade": 0.233,
+   "mean_day_sum": -673.2,
+   "sd_day_sum": 113.0,
+   "mean_winners": 31.7,
+   "welch_z_per_trade": 3.83
+  },
+  "window": {
+   "per_seed_per_trade": [
+    -2.32,
+    -1.13,
+    -0.8,
+    -3.73,
+    -1.01
+   ],
+   "per_seed_day_sum": [
+    -159.7,
+    -90.0,
+    -57.7,
+    -244.5,
+    -66.4
+   ],
+   "per_seed_trades": [
+    73,
+    73,
+    73,
+    73,
+    73
+   ],
+   "per_seed_winners": [
+    28.8,
+    30.1,
+    32.9,
+    20.5,
+    28.8
+   ],
+   "mean_per_trade": -1.798,
+   "sd_per_trade": 1.232,
+   "mean_day_sum": -123.7,
+   "sd_day_sum": 78.5,
+   "mean_winners": 28.2
+  }
+ },
+ "nullT": {
+  "found": {
+   "per_seed_per_trade": [
+    -2.15,
+    -1.76,
+    -1.99,
+    -2.38,
+    -1.52
+   ],
+   "per_seed_day_sum": [
+    -834.2,
+    -664.0,
+    -760.3,
+    -921.7,
+    -549.2
+   ],
+   "per_seed_trades": [
+    410,
+    410,
+    410,
+    410,
+    410
+   ],
+   "per_seed_winners": [
+    29.8,
+    32.9,
+    30.5,
+    29.5,
+    33.7
+   ],
+   "mean_per_trade": -1.96,
+   "sd_per_trade": 0.334,
+   "mean_day_sum": -745.9,
+   "sd_day_sum": 145.2,
+   "mean_winners": 31.3,
+   "welch_z_per_trade": 5.91
+  },
+  "judged": {
+   "per_seed_per_trade": [
+    -2.16,
+    -2.16,
+    -1.48,
+    -2.32,
+    -2.36
+   ],
+   "per_seed_day_sum": [
+    -1004.9,
+    -945.2,
+    -675.6,
+    -1039.6,
+    -1052.7
+   ],
+   "per_seed_trades": [
+    483,
+    483,
+    483,
+    483,
+    483
+   ],
+   "per_seed_winners": [
+    29.6,
+    29.6,
+    31.3,
+    25.7,
+    27.3
+   ],
+   "mean_per_trade": -2.096,
+   "sd_per_trade": 0.356,
+   "mean_day_sum": -943.6,
+   "sd_day_sum": 155.5,
+   "mean_winners": 28.7,
+   "welch_z_per_trade": 5.15
+  },
+  "window": {
+   "per_seed_per_trade": [
+    -1.25,
+    -1.74,
+    -2.2,
+    -1.49,
+    -2.06
+   ],
+   "per_seed_day_sum": [
+    -92.2,
+    -132.4,
+    -156.6,
+    -127.2,
+    -139.8
+   ],
+   "per_seed_trades": [
+    73,
+    73,
+    73,
+    73,
+    73
+   ],
+   "per_seed_winners": [
+    30.1,
+    27.4,
+    28.8,
+    30.1,
+    30.1
+   ],
+   "mean_per_trade": -1.748,
+   "sd_per_trade": 0.393,
+   "mean_day_sum": -129.6,
+   "sd_day_sum": 23.7,
+   "mean_winners": 29.3
+  }
+ },
+ "concentration": {
+  "total_day_sum": 524.5,
+  "without_top5": 288.8,
+  "share_pct": 44.9,
+  "top5_ret_sum": 202.7,
+  "top5": [
+   {
+    "day": "2026-04-27",
+    "i_in": 1415,
+    "side": "CE",
+    "ret": 43.870248686558774,
+    "why": "TIME",
+    "tag": "xf5"
+   },
+   {
+    "day": "2026-02-19",
+    "i_in": 369,
+    "side": "PE",
+    "ret": 41.0362327291844,
+    "why": "TIME",
+    "tag": "xf5"
+   },
+   {
+    "day": "2026-06-29",
+    "i_in": 431,
+    "side": "PE",
+    "ret": 40.67241322087334,
+    "why": "FLOOR",
+    "tag": "xf5"
+   },
+   {
+    "day": "2026-06-05",
+    "i_in": 5422,
+    "side": "CE",
+    "ret": 38.86877116529228,
+    "why": "TIME",
+    "tag": "xf5"
+   },
+   {
+    "day": "2026-02-02",
+    "i_in": 7715,
+    "side": "CE",
+    "ret": 38.26560321208081,
+    "why": "TRAIL",
+    "tag": "xf20"
+   }
+  ]
+ }
+}
+             count  mean
+split  tag              
+found  xf10    116  0.41
+       xf20     60  1.68
+       xf30     34  2.71
+       xf5     200  0.60
+judged xf10     93  0.31
+       xf20     81  0.09
+       xf30     52  0.44
+       xf5     257  0.06
+window xf10     22 -0.97
+       xf20      9 -3.81
+       xf30      2 -2.10
+       xf5      40 -0.74
+             count  mean
+split  side             
+found  CE      180  1.11
+       PE      230  0.70
+judged CE      254  0.23
+       PE      229  0.07
+window CE       26  0.33
+       PE       47 -2.09
+             count   mean
+split  hour              
+found  0       160   0.70
+       1        80   1.69
+       2        52   0.52
+       3        61   1.07
+       4        32   0.76
+       5        25  -0.13
+judged 0       193  -0.37
+       1        83   0.27
+       2        54   0.36
+       3        63   0.75
+       4        54   0.89
+       5        36   0.22
+window 0        39  -1.29
+       1        11  -1.04
+       2         7  -4.37
+       3         8  -2.78
+       4         6  -0.60
+       5         2  14.18

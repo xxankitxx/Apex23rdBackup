@@ -1,0 +1,34 @@
+the live account's 102 trades on the 12 fastlab sessions, by the day's move at the entry
+  all          day move >= 0.00 %: WITH  59 trades, 32 winners, sum  +452.6, mean  +7.7 | AGAINST  43 trades, 22 winners, sum  +179.0, mean  +4.2
+  all          day move >= 0.15 %: WITH  56 trades, 29 winners, sum  +362.1, mean  +6.5 | AGAINST  39 trades, 20 winners, sum  +162.1, mean  +4.2
+  all          day move >= 0.40 %: WITH  37 trades, 20 winners, sum  +187.4, mean  +5.1 | AGAINST  25 trades, 12 winners, sum   -10.8, mean  -0.4
+  normal days  day move >= 0.00 %: WITH  19 trades,  7 winners, sum  +158.8, mean  +8.4 | AGAINST  17 trades, 11 winners, sum  +146.0, mean  +8.6
+  normal days  day move >= 0.15 %: WITH  19 trades,  7 winners, sum  +158.8, mean  +8.4 | AGAINST  13 trades,  9 winners, sum  +129.2, mean  +9.9
+  normal days  day move >= 0.40 %: WITH  13 trades,  5 winners, sum   +74.0, mean  +5.7 | AGAINST  10 trades,  6 winners, sum   +23.8, mean  +2.4
+  expiry days  day move >= 0.00 %: WITH  40 trades, 25 winners, sum  +293.8, mean  +7.3 | AGAINST  26 trades, 11 winners, sum   +32.9, mean  +1.3
+  expiry days  day move >= 0.15 %: WITH  37 trades, 22 winners, sum  +203.4, mean  +5.5 | AGAINST  26 trades, 11 winners, sum   +32.9, mean  +1.3
+  expiry days  day move >= 0.40 %: WITH  24 trades, 15 winners, sum  +113.4, mean  +4.7 | AGAINST  15 trades,  6 winners, sum   -34.7, mean  -2.3
+  normal days, minutes 0-45 after 09:15, day move >= 0.40 %: WITH   0 trades | AGAINST   0 trades
+  normal days, minutes 45-165 after 09:15, day move >= 0.40 %: WITH   4 trades,  1 winners, sum   -19.2, mean  -4.8 | AGAINST   8 trades,  5 winners, sum   +35.1, mean  +4.4
+  normal days, minutes 165-400 after 09:15, day move >= 0.40 %: WITH   9 trades,  4 winners, sum   +93.2, mean +10.4 | AGAINST   2 trades,  1 winners, sum   -11.3, mean  -5.6
+  by session, normal days, day move >= 0.40 %, AGAINST the day:
+    2026-10-26:   2 trades,  2 winners, sum   +38.0, mean +19.0
+    2026-10-29:   2 trades,  0 winners, sum   -24.0, mean -12.0
+    2026-11-04:   3 trades,  1 winners, sum   -11.9, mean  -4.0
+    2026-11-06:   2 trades,  2 winners, sum   +11.0, mean  +5.5
+    2026-11-12:   1 trades,  1 winners, sum   +10.7, mean +10.7
+
+photograph items that could say the same thing: ['w_mins_open', 'w_vix_chg_open', 'w_gap_pts', 'w_gap_filled', 'w_basket_gap', 'w_gaps_today', 'w_oi_own_chg_open', 'w_gap_s_today', 'w_open_side_min', 'w_strad_vs_open_pct', 'w_eng_step_gap_s', 'w_opt_path_gap_n300', 'w_opt_path_gap_max_s']
+  w_mins_open: filled on 103 of 103 live-account trades; sample [10.55, 13.83, 20.25]
+  w_vix_chg_open: filled on 103 of 103 live-account trades; sample [0.4, 0.63, 0.45]
+  w_gap_pts: filled on 103 of 103 live-account trades; sample [4.2, 4.2, -4.2]
+  w_gap_filled: filled on 103 of 103 live-account trades; sample [True, True, True]
+  w_basket_gap: filled on 103 of 103 live-account trades; sample [3.417, 5.883, -3.786]
+  w_gaps_today: filled on 103 of 103 live-account trades; sample [0, 0, 0]
+  w_oi_own_chg_open: filled on 103 of 103 live-account trades; sample [6199765.0, 3003455.0, 4180930.0]
+  w_gap_s_today: filled on 103 of 103 live-account trades; sample [0.0, 0.0, 0.0]
+  w_open_side_min: filled on 103 of 103 live-account trades; sample [2.3, 5.6, 12.0]
+  w_strad_vs_open_pct: filled on 103 of 103 live-account trades; sample [23.91, 49.13, 44.94]
+  w_eng_step_gap_s: filled on 103 of 103 live-account trades; sample [0.1, 0.1, 0.1]
+  w_opt_path_gap_n300: filled on 103 of 103 live-account trades; sample [0, 0, 0]
+  w_opt_path_gap_max_s: filled on 103 of 103 live-account trades; sample [0.0, 0.0, 0.0]

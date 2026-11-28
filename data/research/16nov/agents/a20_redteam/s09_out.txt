@@ -1,0 +1,48 @@
+
+=== re-dealt photographs, mode shuffle: 132 re-deals of the whole search ===
+  best veto's account improvement (points over 13 days)                                           real   259.100 | chance: median   281.275  5%-95% [ 217.803,  372.725]  max  439.791 | share of re-deals at least as good as real 0.667
+  99th percentile of the account improvement over all conditions                                  real   101.954 | chance: median   109.630  5%-95% [  78.975,  172.164]  max  190.113 | share of re-deals at least as good as real 0.636
+  share of conditions that improve the account                                                    real     0.066 | chance: median     0.073  5%-95% [   0.054,    0.105]  max    0.125 | share of re-deals at least as good as real 0.727
+  conditions passing the bar without the shuffle clause                                           real   146.000 | chance: median   200.500  5%-95% [ 127.550,  297.200]  max  379.000 | share of re-deals at least as good as real 0.879
+  conditions passing EVERY clause of the brief's veto bar                                         real    54.000 | chance: median    87.000  5%-95% [  41.850,  173.500]  max  260.000 | share of re-deals at least as good as real 0.848
+  different items with a condition passing every clause                                           real    18.000 | chance: median    28.000  5%-95% [  18.550,   42.450]  max   49.000 | share of re-deals at least as good as real 0.962
+  best account improvement among those passing every clause                                       real   259.100 | chance: median   263.962  5%-95% [ 190.571,  358.188]  max  420.550 | share of re-deals at least as good as real 0.523
+  passing every clause AND better on 2+ more days than worse AND positive without the best day    real    35.000 | chance: median    58.000  5%-95% [  23.000,  121.000]  max  180.000 | share of re-deals at least as good as real 0.856
+  smallest shuffle p in the search                                                                real     0.000 | chance: median     0.000  5%-95% [   0.000,    0.001]  max    0.001 | share of re-deals at least as good as real 0.841
+  largest (days better - days worse)                                                              real     9.000 | chance: median     8.000  5%-95% [   7.000,   10.000]  max   10.000 | share of re-deals at least as good as real 0.280
+  re-deals with at least ONE condition passing every clause: 1.000;  with 10+: 1.000;  with one passing the strict form: 1.000
+  single random vetoes under chance: 105600 draws (a random item, then a random threshold)
+    account improvement quantiles: {0.5: -261.1, 0.9: -18.1, 0.95: 30.6, 0.99: 115.6, 0.999: 215.9}  share > 0: 0.08  share passing the whole bar: 0.0066
+    best 1 % by account improvement (>= +115.6): median improvement +147.6; shuffle p median 0.0408, share with p <= 0.05 0.560; days better median 4, worse median 1; share passing the whole bar 0.245
+    shuffle p under chance: share <= 0.05 0.0497, <= 0.01 0.0106  (a fair test gives 0.05 and 0.01)
+    an agent who tries   20 random vetoes: best account improvement median   +52.0, 95th pct  +177.1; smallest shuffle p median 0.0355; finds at least one that passes every clause with probability 0.126
+    an agent who tries   50 random vetoes: best account improvement median   +98.7, 95th pct  +217.8; smallest shuffle p median 0.0135; finds at least one that passes every clause with probability 0.284
+    an agent who tries  100 random vetoes: best account improvement median  +133.6, 95th pct  +242.6; smallest shuffle p median 0.0065; finds at least one that passes every clause with probability 0.491
+    an agent who tries  200 random vetoes: best account improvement median  +165.1, 95th pct  +271.6; smallest shuffle p median 0.0035; finds at least one that passes every clause with probability 0.736
+    an agent who tries  500 random vetoes: best account improvement median  +201.9, 95th pct  +301.2; smallest shuffle p median 0.0015; finds at least one that passes every clause with probability 0.958
+    an agent who tries 1000 random vetoes: best account improvement median  +235.3, 95th pct  +337.6; smallest shuffle p median 0.0005; finds at least one that passes every clause with probability 1.000
+
+=== re-dealt photographs, mode shift: 30 re-deals of the whole search ===
+  best veto's account improvement (points over 13 days)                                           real   259.100 | chance: median   277.408  5%-95% [ 212.886,  346.507]  max  434.094 | share of re-deals at least as good as real 0.767
+  99th percentile of the account improvement over all conditions                                  real   101.954 | chance: median   107.281  5%-95% [  75.473,  146.425]  max  164.151 | share of re-deals at least as good as real 0.600
+  share of conditions that improve the account                                                    real     0.066 | chance: median     0.071  5%-95% [   0.055,    0.099]  max    0.102 | share of re-deals at least as good as real 0.600
+  conditions passing the bar without the shuffle clause                                           real   146.000 | chance: median   193.500  5%-95% [ 143.800,  330.500]  max  389.000 | share of re-deals at least as good as real 0.933
+  conditions passing EVERY clause of the brief's veto bar                                         real    54.000 | chance: median    87.000  5%-95% [  58.900,  197.200]  max  257.000 | share of re-deals at least as good as real 1.000
+  different items with a condition passing every clause                                           real    18.000 | chance: median    28.000  5%-95% [  20.000,   46.300]  max   50.000 | share of re-deals at least as good as real 1.000
+  best account improvement among those passing every clause                                       real   259.100 | chance: median   272.520  5%-95% [ 181.551,  335.746]  max  434.094 | share of re-deals at least as good as real 0.667
+  passing every clause AND better on 2+ more days than worse AND positive without the best day    real    35.000 | chance: median    66.000  5%-95% [  35.000,  139.750]  max  218.000 | share of re-deals at least as good as real 0.967
+  smallest shuffle p in the search                                                                real     0.000 | chance: median     0.000  5%-95% [   0.000,    0.001]  max    0.001 | share of re-deals at least as good as real 0.800
+  largest (days better - days worse)                                                              real     9.000 | chance: median     8.000  5%-95% [   7.000,    9.000]  max    9.000 | share of re-deals at least as good as real 0.200
+  re-deals with at least ONE condition passing every clause: 1.000;  with 10+: 1.000;  with one passing the strict form: 1.000
+  single random vetoes under chance: 24000 draws (a random item, then a random threshold)
+    account improvement quantiles: {0.5: -262.2, 0.9: -18.9, 0.95: 26.2, 0.99: 114.5, 0.999: 219.4}  share > 0: 0.078  share passing the whole bar: 0.009
+    best 1 % by account improvement (>= +114.5): median improvement +150.0; shuffle p median 0.0325, share with p <= 0.05 0.622; days better median 5, worse median 1; share passing the whole bar 0.411
+    shuffle p under chance: share <= 0.05 0.0487, <= 0.01 0.0105  (a fair test gives 0.05 and 0.01)
+    an agent who tries   20 random vetoes: best account improvement median   +49.5, 95th pct  +187.0; smallest shuffle p median 0.0345; finds at least one that passes every clause with probability 0.166
+    an agent who tries   50 random vetoes: best account improvement median   +96.6, 95th pct  +220.9; smallest shuffle p median 0.0140; finds at least one that passes every clause with probability 0.375
+    an agent who tries  100 random vetoes: best account improvement median  +132.0, 95th pct  +253.4; smallest shuffle p median 0.0065; finds at least one that passes every clause with probability 0.603
+    an agent who tries  200 random vetoes: best account improvement median  +171.3, 95th pct  +289.5; smallest shuffle p median 0.0030; finds at least one that passes every clause with probability 0.833
+    an agent who tries  500 random vetoes: best account improvement median  +204.9, 95th pct  +337.7; smallest shuffle p median 0.0010; finds at least one that passes every clause with probability 0.992
+    an agent who tries 1000 random vetoes: best account improvement median  +241.3, 95th pct  +343.5; smallest shuffle p median 0.0005; finds at least one that passes every clause with probability 1.000
+
+real data, for reference: conditions passing every clause 50 on 16 items; best 259.1

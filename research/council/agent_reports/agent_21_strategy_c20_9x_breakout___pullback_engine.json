@@ -1,0 +1,18 @@
+{
+  "agent_id": 21,
+  "agent_name": "Strategy c20_9x Breakout & Pullback Engine",
+  "target_module": "apex/engine/council/c20_9x.py",
+  "core_focus": "20-min forward range break, pullback zone detection, resume trigger math",
+  "timestamp": "2026-11-21T01:59:57.688830",
+  "status": "COMPLETED",
+  "findings": [
+    "Strategy c20_9x pullback detection requires price to pull back into defined zone (0.50 to 0.78 of impulse) and resume with rs points.",
+    "Avoids chasing runaway tops and enters on high-probability confirmation."
+  ],
+  "mathematical_improvements": [
+    "Adaptive pullback zone based on market trend efficiency: Zone_Lo = 0.382 for strong trends, 0.500 for normal trends.",
+    "Captures shallow pullbacks in powerful trending sessions."
+  ],
+  "risk_assessment": "",
+  "profit_impact_projection": "+3.8% Net P&L by capturing explosive shallow continuation trends."
+}

@@ -1,0 +1,37 @@
+cut 0.4: c20_9y blocks 4 (3 L, 1 W) on 4 days, sum -28.0, mean -7.01, p 0.1926
+cut 0.5: c20_9y blocks 5 (4 L, 1 W) on 5 days, sum -37.1, mean -7.41, p 0.1018 | account +26.8, better 4, worse 2
+cut 0.6: c20_9y blocks 9 (8 L, 1 W) on 6 days, sum -74.5, mean -8.28, p 0.0124 | account +49.5, better 5, worse 2
+cut 0.75: c20_9y blocks 11 (9 L, 2 W) on 6 days, sum -62.4, mean -5.67, p 0.0128
+cut 0.9: c20_9y blocks 13 (9 L, 4 W) on 7 days, sum +28.1, mean +2.16, p 0.0360 | account -62.5, better 4, worse 4
+cut 1.0: c20_9y blocks 14 (10 L, 4 W) on 7 days, sum +15.3, mean +1.09, p 0.0148 | account -51.3, better 4, worse 4
+cut 1.25: c20_9y blocks 14 (10 L, 4 W) on 7 days, sum +15.3, mean +1.09, p 0.0148
+
+P2 at 0.75, the blocked trades:
+       day  time_in rr  strike  entry  ret_pct            reason  f_ext_ahead  f_piv_next_ahead  f_need10_pts  f_ext_ahead_x10  f_piv_next_ahead_x10
+2026-10-21 09:46:49 CE 23050.0 195.10   -12.20 COUNCIL FWD_TRAIL        38.55              2.65         35.54             1.08                  0.07
+2026-10-21 13:16:29 PE 22800.0 212.10    -1.91 COUNCIL FWD_TRAIL        19.95             87.95         37.92             0.53                  2.32
+2026-10-21 14:34:54 PE 22750.0 192.95    -1.66 COUNCIL FWD_TRAIL        23.50             51.30         35.37             0.66                  1.45
+2026-10-29 11:15:48 PE 22900.0 179.05   -11.78 COUNCIL FWD_TRAIL       180.60             17.80         32.49             5.56                  0.55
+2026-10-29 12:59:58 PE 22900.0 176.25   -12.23 COUNCIL FWD_TRAIL       171.60              8.80         31.21             5.50                  0.28
+2026-10-29 14:12:39 CE 22850.0 174.55    13.78 COUNCIL RAMP_LOCK        19.40             49.40         30.39             0.64                  1.63
+2026-11-04 10:54:25 CE 23800.0 202.75   -11.15 COUNCIL FWD_TRAIL        94.60             20.73         37.72             2.51                  0.55
+2026-11-11 14:00:35 PE 25300.0 264.90    -9.02 COUNCIL FWD_TRAIL        50.00             24.50         49.95             1.00                  0.49
+2026-11-12 10:08:22 CE 25350.0 223.60    -8.70 COUNCIL FWD_TRAIL        16.00            174.72         41.72             0.38                  4.19
+2026-11-13 09:41:19 CE 25150.0 176.00     5.08 COUNCIL FWD_TRAIL        39.90              1.10         33.53             1.19                  0.03
+2026-11-13 10:53:35 CE 25200.0 182.50   -12.58 COUNCIL FWD_TRAIL        19.15             43.10         33.57             0.57                  1.28
+
+P1 at 0.5, the blocked trades:
+       day  time_in rr  strike  entry  ret_pct            reason  f_ext_ahead  f_need10_pts  f_ext_ahead_x10
+2026-10-19 12:16:20 PE 22950.0  77.05   -15.57        COUNCIL SL         0.95         12.75             0.07
+2026-10-19 12:41:36 PE 22950.0  73.80   -13.96        COUNCIL SL         5.05         12.15             0.42
+2026-10-19 12:50:10 PE 22950.0  73.60   -15.62        COUNCIL SL         4.95         11.86             0.42
+2026-10-27 09:28:07 CE 22650.0 128.60     2.60 COUNCIL FWD_TRAIL         0.40         20.19             0.02
+2026-10-27 09:40:34 CE 22700.0 114.80    -9.67 COUNCIL FWD_TRAIL         3.95         18.62             0.21
+2026-10-27 10:00:37 CE 22700.0 121.30     5.24 COUNCIL FWD_TRAIL         0.40         18.29             0.02
+2026-10-27 14:15:03 PE 22700.0  68.95    -0.36   COUNCIL BE_LOCK         2.85          9.59             0.30
+2026-11-03 09:26:00 CE 23550.0  94.45     0.58   COUNCIL BE_LOCK        -2.95         15.43            -0.19
+2026-11-03 09:48:05 CE 23550.0 110.55   -13.48 COUNCIL FWD_TRAIL        -1.50         16.46            -0.09
+2026-11-03 13:16:51 CE 23650.0  84.20     5.70      COUNCIL TIME         0.35         11.92             0.03
+2026-11-12 10:08:22 CE 25350.0 223.60    -8.70 COUNCIL FWD_TRAIL        16.00         41.72             0.38
+
+normal days: 32 trades; P2 keeps 21: kept winners 12, kept sum +317.9 (all +255.6)

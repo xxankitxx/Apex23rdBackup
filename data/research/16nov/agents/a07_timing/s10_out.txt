@@ -1,0 +1,70 @@
+
+================ c20_9y_st15: 419 trades on 135 normal days, 2025-11-14 .. 2026-10-16; winners 38 %, mean +0.14 % ================
+Q1 gap
+   with the gap                                 n  196 days 101 win  39 % mean  -0.14 sum    -27.7 | rest n  223 win  37 % mean  +0.39 | Welch t -0.40
+   with the gap, not filled                     n  132 days  66 win  45 % mean  +0.33 sum    +44.1 | rest n  287 win  35 % mean  +0.05 | Welch t +0.22
+   with the gap, |gap| >= 20                    n  174 days  87 win  40 % mean  +0.33 sum    +57.4 | rest n  195 win  37 % mean  -0.08 | Welch t +0.31
+   by quarter (mean ret, against / with):
+             n        mean      
+with_gap False True  False True 
+q                               
+2025Q4      14    19  3.39 -2.97
+2026Q1      77    71  0.26  1.87
+2026Q2      93    72 -0.88 -1.15
+2026Q3      21    24  2.51 -2.84
+2026Q4      18    10  2.72  4.68
+Q2 / Q3 the side that already lost
+   this side already lost today (>=1)           n  156 days  71 win  37 % mean  -0.19 sum    -29.1 | rest n  263 win  38 % mean  +0.34 | Welch t -0.38
+   right after a loss, same side                n   76 days  57 win  41 % mean  -1.06 sum    -80.2 | rest n  343 win  37 % mean  +0.41 | Welch t -0.99
+   right after a loss (any side)                n  182 days  83 win  39 % mean  +0.58 sum   +106.2 | rest n  237 win  37 % mean  -0.20 | Welch t +0.59
+Q4 day stops: the trades that a stop would have removed
+   after 1 losing trade(s)                      n  231 days  83 win  36 % mean  -0.13 sum    -30.0 | rest n  188 win  40 % mean  +0.48 | Welch t -0.45
+   after 2 losing trade(s)                      n  122 days  53 win  39 % mean  +1.08 sum   +131.5 | rest n  297 win  37 % mean  -0.24 | Welch t +0.87
+   after 3 losing trade(s)                      n   55 days  30 win  40 % mean  +1.12 sum    +61.8 | rest n  364 win  38 % mean  -0.01 | Welch t +0.53
+Q5 first vs later
+   first trade of the day                       n  135 days 135 win  39 % mean  -0.13 sum    -17.3 | rest n  284 win  37 % mean  +0.27 | Welch t -0.27
+Q6 clock
+   1 open30                                     n   14 days  14 win  43 % mean  +3.34 sum    +46.8 | rest n  405 win  38 % mean  +0.03 | Welch t +0.74
+   2 morning                                    n  188 days 108 win  38 % mean  +0.38 sum    +72.1 | rest n  231 win  38 % mean  -0.06 | Welch t +0.33
+   3 midday                                     n  100 days  74 win  40 % mean  -0.26 sum    -25.6 | rest n  319 win  37 % mean  +0.27 | Welch t -0.35
+   4 afternoon                                  n   76 days  61 win  34 % mean  -0.80 sum    -61.0 | rest n  343 win  39 % mean  +0.35 | Welch t -0.67
+   5 last hour                                  n   41 days  40 win  39 % mean  +0.66 sum    +27.2 | rest n  378 win  38 % mean  +0.09 | Welch t +0.26
+   first 45 min                                 n   39 days  39 win  41 % mean  -0.26 sum    -10.1 | rest n  380 win  38 % mean  +0.18 | Welch t -0.22
+Q7 the session before expiry
+   session before expiry                        n  119 days  35 win  40 % mean  +1.83 sum   +217.3 | rest n  300 win  37 % mean  -0.53 | Welch t +1.31
+   day sums: before expiry 35 days mean +6.21 (43 % up) | other normal 100 days mean -1.58 (37 % up) | t +1.37
+
+================ c20_9x: 393 trades on 135 normal days, 2025-11-14 .. 2026-10-16; winners 38 %, mean +0.65 % ================
+Q1 gap
+   with the gap                                 n  182 days 101 win  36 % mean  -0.15 sum    -26.7 | rest n  211 win  40 % mean  +1.34 | Welch t -0.97
+   with the gap, not filled                     n  122 days  66 win  37 % mean  -0.04 sum     -4.7 | rest n  271 win  39 % mean  +0.96 | Welch t -0.66
+   with the gap, |gap| >= 20                    n  162 days  87 win  37 % mean  +0.42 sum    +67.7 | rest n  184 win  40 % mean  +0.99 | Welch t -0.36
+   by quarter (mean ret, against / with):
+             n        mean      
+with_gap False True  False True 
+q                               
+2025Q4      14    19  1.63 -4.90
+2026Q1      72    68  1.61  3.16
+2026Q2      86    65  0.16 -1.29
+2026Q3      21    20  4.10 -5.36
+2026Q4      18    10  2.49  4.23
+Q2 / Q3 the side that already lost
+   this side already lost today (>=1)           n  143 days  73 win  40 % mean  +0.82 sum   +116.7 | rest n  250 win  37 % mean  +0.56 | Welch t +0.16
+   right after a loss, same side                n   68 days  55 win  41 % mean  -0.59 sum    -40.4 | rest n  325 win  38 % mean  +0.91 | Welch t -0.92
+   right after a loss (any side)                n  173 days  85 win  44 % mean  +2.37 sum   +410.5 | rest n  220 win  34 % mean  -0.70 | Welch t +1.99
+Q4 day stops: the trades that a stop would have removed
+   after 1 losing trade(s)                      n  222 days  85 win  41 % mean  +1.21 sum   +269.4 | rest n  171 win  35 % mean  -0.07 | Welch t +0.83
+   after 2 losing trade(s)                      n  111 days  52 win  45 % mean  +2.68 sum   +297.6 | rest n  282 win  35 % mean  -0.15 | Welch t +1.61
+   after 3 losing trade(s)                      n   40 days  23 win  40 % mean  +3.38 sum   +135.1 | rest n  353 win  38 % mean  +0.34 | Welch t +1.02
+Q5 first vs later
+   first trade of the day                       n  135 days 135 win  33 % mean  -0.52 sum    -69.8 | rest n  258 win  41 % mean  +1.27 | Welch t -1.08
+Q6 clock
+   1 open30                                     n   14 days  14 win  43 % mean  +3.44 sum    +48.1 | rest n  379 win  38 % mean  +0.55 | Welch t +0.64
+   2 morning                                    n  183 days 108 win  38 % mean  +0.95 sum   +173.6 | rest n  210 win  38 % mean  +0.40 | Welch t +0.36
+   3 midday                                     n   91 days  71 win  35 % mean  -0.15 sum    -13.9 | rest n  302 win  39 % mean  +0.90 | Welch t -0.62
+   4 afternoon                                  n   67 days  57 win  37 % mean  -0.04 sum     -3.0 | rest n  326 win  38 % mean  +0.80 | Welch t -0.39
+   5 last hour                                  n   38 days  37 win  45 % mean  +1.36 sum    +51.8 | rest n  355 win  37 % mean  +0.58 | Welch t +0.30
+   first 45 min                                 n   39 days  39 win  38 % mean  -0.15 sum     -6.0 | rest n  354 win  38 % mean  +0.74 | Welch t -0.40
+Q7 the session before expiry
+   session before expiry                        n  118 days  35 win  42 % mean  +2.56 sum   +301.9 | rest n  275 win  36 % mean  -0.16 | Welch t +1.40
+   day sums: before expiry 35 days mean +8.63 (49 % up) | other normal 100 days mean -0.45 (41 % up) | t +1.58

@@ -1,0 +1,51 @@
+         idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+verify FINAL2  found expiry        23      69     3.00     37.7      11.81    618.3     26.88  3.25       13      -35.1         -251.1           126.6        377.7            230            26.5           23.8
+verify FINAL2 judged expiry        16      46     2.88     30.4      -0.79    -56.0     -3.50 -0.34        3      -44.7            0.0           -56.0        -56.0             46            30.4            NaN
+verify FINAL2 window expiry         4      16     4.00      6.2     -12.95   -131.8    -32.96 -2.01        0      -82.2           95.7            38.9        -56.8             94            36.2           38.8
+[   74.6s] A done
+[   75.3s] normal day 2026-05-07 signals 0
+[   75.8s] normal day 2026-05-08 signals 0
+[   87.2s] found 2026-05-12 sig 0 trades 0 d30 0 d120 0 tab 310 wall 8 wall&nf 0 causal_bad 0
+[   98.1s] found 2026-05-19 sig 0 trades 0 d30 0 d120 0 tab 310 wall 6 wall&nf 0 causal_bad 0
+[  108.9s] found 2026-05-26 sig 14 trades 5 d30 5 d120 4 tab 310 wall 32 wall&nf 14 causal_bad 0
+[  120.8s] found 2026-06-02 sig 29 trades 7 d30 6 d120 7 tab 309 wall 29 wall&nf 29 causal_bad 0
+[  131.6s] found 2026-06-09 sig 21 trades 5 d30 5 d120 3 tab 310 wall 21 wall&nf 21 causal_bad 0
+[  142.6s] found 2026-06-16 sig 16 trades 4 d30 4 d120 4 tab 310 wall 19 wall&nf 16 causal_bad 0
+[  154.1s] found 2026-06-23 sig 3 trades 2 d30 1 d120 1 tab 310 wall 26 wall&nf 3 causal_bad 0
+[  165.8s] found 2026-06-30 sig 24 trades 7 d30 6 d120 7 tab 310 wall 40 wall&nf 24 causal_bad 0
+[  175.8s] found 2026-07-07 sig 14 trades 3 d30 3 d120 3 tab 310 wall 14 wall&nf 14 causal_bad 0
+[  185.7s] found 2026-07-14 sig 5 trades 1 d30 2 d120 2 tab 310 wall 17 wall&nf 5 causal_bad 0
+[  197.1s] found 2026-07-21 sig 20 trades 2 d30 2 d120 4 tab 310 wall 20 wall&nf 20 causal_bad 0
+[  208.3s] found 2026-07-28 sig 13 trades 2 d30 3 d120 2 tab 310 wall 13 wall&nf 13 causal_bad 0
+[  219.9s] found 2026-08-04 sig 31 trades 3 d30 4 d120 4 tab 310 wall 49 wall&nf 31 causal_bad 0
+[  231.3s] found 2026-08-11 sig 20 trades 2 d30 2 d120 2 tab 310 wall 20 wall&nf 20 causal_bad 0
+[  241.5s] found 2026-08-18 sig 9 trades 0 d30 0 d120 0 tab 310 wall 9 wall&nf 9 causal_bad 0
+[  252.0s] found 2026-08-25 sig 37 trades 9 d30 9 d120 9 tab 310 wall 37 wall&nf 37 causal_bad 0
+[  263.5s] found 2026-09-01 sig 19 trades 3 d30 3 d120 2 tab 310 wall 25 wall&nf 19 causal_bad 0
+[  274.7s] found 2026-09-08 sig 11 trades 3 d30 2 d120 3 tab 310 wall 11 wall&nf 11 causal_bad 0
+[  285.6s] found 2026-09-15 sig 0 trades 0 d30 0 d120 0 tab 307 wall 13 wall&nf 0 causal_bad 0
+[  296.7s] found 2026-09-22 sig 15 trades 3 d30 3 d120 2 tab 310 wall 18 wall&nf 15 causal_bad 0
+[  307.3s] found 2026-09-29 sig 15 trades 3 d30 3 d120 3 tab 310 wall 15 wall&nf 15 causal_bad 0
+[  318.0s] found 2026-10-06 sig 0 trades 0 d30 0 d120 0 tab 310 wall 4 wall&nf 0 causal_bad 0
+[  328.9s] found 2026-10-13 sig 18 trades 5 d30 5 d120 4 tab 309 wall 18 wall&nf 18 causal_bad 0
+[  338.7s] judged 2026-01-20 sig 6 trades 2 d30 2 d120 2 tab 310 wall 24 wall&nf 6 causal_bad 0
+[  349.1s] judged 2026-01-27 sig 11 trades 5 d30 5 d120 5 tab 310 wall 11 wall&nf 11 causal_bad 0
+[  360.4s] judged 2026-02-03 sig 18 trades 4 d30 3 d120 2 tab 310 wall 30 wall&nf 18 causal_bad 0
+[  371.4s] judged 2026-02-10 sig 15 trades 3 d30 4 d120 3 tab 310 wall 18 wall&nf 15 causal_bad 0
+[  381.5s] judged 2026-02-17 sig 12 trades 2 d30 2 d120 2 tab 310 wall 12 wall&nf 12 causal_bad 0
+[  390.4s] judged 2026-02-24 sig 7 trades 0 d30 0 d120 0 tab 310 wall 27 wall&nf 7 causal_bad 0
+[  402.9s] judged 2026-03-02 sig 6 trades 3 d30 2 d120 3 tab 310 wall 15 wall&nf 6 causal_bad 0
+[  415.1s] judged 2026-03-10 sig 20 trades 6 d30 6 d120 6 tab 310 wall 20 wall&nf 20 causal_bad 0
+[  427.4s] judged 2026-03-17 sig 29 trades 4 d30 4 d120 5 tab 310 wall 29 wall&nf 29 causal_bad 0
+[  439.2s] judged 2026-03-24 sig 33 trades 8 d30 7 d120 8 tab 310 wall 33 wall&nf 33 causal_bad 0
+[  450.3s] judged 2026-03-30 sig 4 trades 1 d30 1 d120 1 tab 310 wall 4 wall&nf 4 causal_bad 0
+[  461.0s] judged 2026-04-07 sig 4 trades 2 d30 2 d120 2 tab 310 wall 4 wall&nf 4 causal_bad 0
+[  472.0s] judged 2026-04-13 sig 0 trades 0 d30 0 d120 0 tab 310 wall 0 wall&nf 0 causal_bad 0
+[  483.5s] judged 2026-04-21 sig 0 trades 0 d30 0 d120 0 tab 310 wall 0 wall&nf 0 causal_bad 0
+[  494.4s] judged 2026-04-28 sig 0 trades 0 d30 0 d120 0 tab 310 wall 12 wall&nf 0 causal_bad 0
+[  504.7s] judged 2026-05-05 sig 28 trades 6 d30 7 d120 6 tab 310 wall 28 wall&nf 28 causal_bad 0
+[  515.4s] window 2026-10-19 sig 1 trades 1 d30 1 d120 1 tab 309 wall 1 wall&nf 1 causal_bad 0
+[  526.4s] window 2026-10-27 sig 12 trades 1 d30 1 d120 1 tab 304 wall 12 wall&nf 12 causal_bad 0
+[  537.3s] window 2026-11-03 sig 4 trades 2 d30 2 d120 2 tab 310 wall 5 wall&nf 4 causal_bad 0
+[  548.5s] window 2026-11-09 sig 26 trades 12 d30 9 d120 10 tab 310 wall 26 wall&nf 26 causal_bad 0
+[  548.5s] B done; causality failures: 0

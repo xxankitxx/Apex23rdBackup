@@ -1,0 +1,9 @@
+        idea split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day    t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+orb_late_m45 found normal        90      88     0.98     46.6       1.08    103.7      1.15 0.72       38      -16.4         -361.8          -188.2        173.6            239            36.4           31.3
+[orb_late_m45] 68s
+        idea split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day    t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+orb_late_m75 found normal        90      41     0.46     61.0       5.26    215.8       2.4 1.93       25      -16.4         -361.8          -141.6        220.2            209            36.4           31.3
+[orb_late_m75] 46s
+          idea split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day    t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+orb_late_45_90 found normal        90     101     1.12     47.5       3.58    356.7      3.96 2.11       40      -19.3         -361.8           -76.8        285.0            244            35.7           31.3
+[orb_late_45_90] 68s

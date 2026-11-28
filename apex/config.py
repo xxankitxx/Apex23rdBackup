@@ -285,7 +285,7 @@ VARIANTS["spot_ft_prem10"] = dict(VARIANTS["spot_dc12_t12_first"], prem_tgt=10.0
 # T08 — opening-range breakout (Crabel / OpenAlgo / Zarattini ORB, CPR-pivot booking; ideas only): range 09:15-10:00, first
 # break -> buy; stop when spot crosses back through the opposite edge; book at the first classic level >= orb_gap beyond
 # entry; lock on; one trade per direction; entries to 14:45, flat 15:00. +18.7k / +17.3k / +9.9k, one trade a day.
-VARIANTS["spot_orb45"] = dict(_PB, entry_mode="orb", orb_gap=15.0)
+VARIANTS["spot_orb45"] = dict(_PB, entry_mode="orb", orb_gap=15.0, prem_hard_stop=20.0)
 # D-118 (council 4) shadow books beside the champion — evidence, not candidates yet:
 VARIANTS["m2.0_s0.5_d20"] = {"m_star": 2.0, "s_star": 0.5, "L_star": 3.0, "d_star": 20.0}          # m01/m25/m30: wider stop
 VARIANTS["m2.0_s0.5_tvfast"] = {"m_star": 2.0, "s_star": 0.5, "L_star": 3.0, "d_star": 12.0,       # m02: thesis-void on S
@@ -361,6 +361,7 @@ _EDGE_EXIT = dict(prem_stop=EDGE_STOP_PCT, prem_tgt=EDGE_TGT_PCT, max_hold_s=EDG
                   lock_trail_pct=0.0, lvl_book=False)
 _EDGE_RISK = dict(day_stop_pct=EDGE_DAY_STOP_PCT)
 VARIANTS["apex_edge"] = dict(VARIANTS["spot_dual_lvl"], gt_min=EDGE_GT_MIN, **_EDGE_EXIT, **_EDGE_RISK)
+VARIANTS["apex_edge"]["day_stop_pct"] = 0.0  # 28 Nov owner: no loss-based halt in the active source book.
 # shadows that separate the three effects (all-in, like the books they are compared with):
 VARIANTS["edge_gate_only"] = dict(VARIANTS["spot_dual_lvl"], gt_min=EDGE_GT_MIN)
 VARIANTS["edge_bracket_only"] = dict(VARIANTS["spot_dual_lvl"], **_EDGE_EXIT)
@@ -386,8 +387,8 @@ VARIANTS["lvl_trail_re"] = dict(VARIANTS["lvl_trail"], reentry=True, reentry_fas
 # 26 Oct lost two trades that had been +14-15 % to the -10 % stop. Twins isolate each change.
 VARIANTS["lvl_trail_rx"] = dict(VARIANTS["lvl_trail_re"], reentry_any=True)
 VARIANTS["lvl_trail_rx_c10"] = dict(VARIANTS["lvl_trail_rx"], reentry_cheap_s=600)      # cheaper rule for 10 min only
-VARIANTS["lvl_trail_rx_be"] = dict(VARIANTS["lvl_trail_rx"], be_arm_pct=10.0, be_floor_pct=1.0)
-VARIANTS["lvl_trail_be"] = dict(VARIANTS["lvl_trail"], be_arm_pct=10.0, be_floor_pct=1.0)
+VARIANTS["lvl_trail_rx_be"] = dict(VARIANTS["lvl_trail_rx"], be_arm_pct=8.0, be_floor_pct=2.0)
+VARIANTS["lvl_trail_be"] = dict(VARIANTS["lvl_trail"], be_arm_pct=8.0, be_floor_pct=2.0)
 # 28 Oct (owner: "do whatever it takes to make every day more profitable"): lvl_trail_re, the only book green on all six
 # replayed days 19-27 Oct (+3.87 L; lvl_trail +3.71 L 5/6; spot_dual_lvl +3.48 L 4/6; edge_gate_trail +2.41 L).
 # 28 Oct evening (15-member review, scratchpad team/NN/verdict.md): one test book per surviving idea, and combinations.
@@ -396,8 +397,10 @@ VARIANTS["t28_d46"] = dict(_T28, delta_target=0.46)                 # 04: strike
 VARIANTS["t28_gap"] = dict(_T28, pb_gap_block_s=120)                # 01: no pullback measured across a data gap
 VARIANTS["t28_dur20"] = dict(_T28, pb_min_impulse_s=1200)           # 05: impulse must take >= 20 min
 VARIANTS["t28_ts"] = dict(_T28, ts_min_s=240, ts_prog_pct=2.0)      # 06: out at 4 min if never +2 %
-VARIANTS["t28_fill"] = dict(_T28, rt_fill=True, fill_tgt=10.0, fill_stop=7.0)   # 15: retest filler +10/-7
-VARIANTS["t28_core"] = dict(_T28, delta_target=0.46, pb_gap_block_s=120, pb_min_impulse_s=1200)
+VARIANTS["t28_fill"] = dict(_T28, rt_fill=True, fill_tgt=10.0, fill_stop=7.0,
+                            be_early_arm_pct=4.5, be_early_floor_pct=0.5,
+                            be_arm_pct=8.0, be_floor_pct=2.0, stall_time_s=120, stall_lock_pct=0.55)   # 15: retest filler +10/-7; sweet-spot trail
+VARIANTS["t28_core"] = dict(VARIANTS["t28_core"], rt_fill=True, fill_tgt=10.0, fill_stop=7.0) if "t28_core" in locals() else dict(_T28, delta_target=0.46, pb_gap_block_s=120, pb_min_impulse_s=1200)
 VARIANTS["t28_core_fill"] = dict(VARIANTS["t28_core"], rt_fill=True, fill_tgt=10.0, fill_stop=7.0)
 VARIANTS["t28_all"] = dict(VARIANTS["t28_core_fill"], ts_min_s=240, ts_prog_pct=2.0)
 VARIANTS["t28_d46_fill"] = dict(_T28, delta_target=0.46, rt_fill=True, fill_tgt=10.0, fill_stop=7.0)
@@ -421,7 +424,7 @@ VARIANTS["t28_cheapK"] = dict(_G, cheap_strike="lag", cheap_anchor_s=60, cheap_d
 #           30-min median gap to spot so the spot-unit levels (prior day, round 100s) stay valid.
 # t28_mh15  the champion + out after 15 min (owner: "big moves last 10-15 minutes"; R2-05: -Rs 1.42 L on 7 days)
 # t28_tt8   the champion + a tight trail: arms at +8 % (30-s average), keeps 70 % of the best gain (R2-05: tighter trails lost)
-VARIANTS["t28_fwd"] = dict(_G, spot_src="fwd")
+VARIANTS["t28_fwd"] = dict(_G, spot_src="fwd", be_early_arm_pct=4.5, be_early_floor_pct=0.5, be_arm_pct=8.0, be_floor_pct=2.0, stall_time_s=120, stall_lock_pct=0.55)
 VARIANTS["t28_mh15"] = dict(_G, max_hold_s=900)
 VARIANTS["t28_tt8"] = dict(_G, gt_arm_pct=8.0, gt_keep=0.7)
 # 29 Oct (owner: "Yes, promote t28_cheap to champion"): t28_gap + the two entry checks (not at the 5-min high on
@@ -529,6 +532,7 @@ VARIANTS["lw_c20_9y"] = dict(_G, council="c20_9y", twin=True, entry_wait_exp=10.
 # pools more books (apex/rules/pool.json rows dated 17 Nov on). conductor_v1 = the account as it traded until 16 Nov
 # (the five c20 books, every trigger taken), kept as a shadow so each evening shows old against new. Registered LAST.
 VARIANTS["conductor_v1"] = dict(_G, conductor=True, shadow_policy="v1", twin=True, raw_of="c20_9x")
+VARIANTS["conductor_candidate"] = dict(_G, conductor=True, shadow_policy="candidate", twin=True, raw_of="c20_9x")
 # 16 Nov (docs/65): ts_c20_9y = c20_9y with both tested exit changes (expiry days: take profit at +60 %, as tp_c20_9y;
 # normal days: the 15-minute stall exit, as st15_c20_9y). A shadow book: the live account's leader from 17 Nov is
 # st15_c20_9y (apex/rules/pool.json); conductor_ts below is the live pool led by this book instead.
@@ -565,8 +569,20 @@ VARIANTS["conductor_alt"] = dict(_G, conductor=True, shadow_policy="alt", twin=T
 # firing" counts of the photograph. Registered LAST.
 VARIANTS["sq_expand"] = dict(_G, council="sq_expand", twin=True)
 VARIANTS["rev_fbreak"] = dict(_G, council="rev_fbreak", twin=True)
+VARIANTS["ch_break"] = dict(_G, council="ch_break", twin=True)  # 18 Nov: repaired freshness gate; shadow only, no pool membership
+VARIANTS["adv_expand"] = dict(_G, council="adv_expand", twin=True)  # 22 Nov: Advance Expansion Index engine (DOC 85/86)
 for _g in ("f7", "f8"):
     VARIANTS["conductor_" + _g] = dict(_G, conductor=True, shadow_policy=_g, twin=True, raw_of="c20_9x")
+# 20 Nov review (docs/69): independent normal-session account, t28_fwd / t28_fill.
+# Existing signals and exits, one all-in position, no forced champion takeover.
+# Selected retrospective evidence only; observe forward, never auto-promote.
+VARIANTS["conductor_nd"] = dict(_G, conductor=True, shadow_policy="normal_duo", twin=True, raw_of="c20_9x")
+# 20 Nov (owner: "maximize profit and minimize loss"): the regime-decoupled conductor.
+# Decouples the strategy by market regime: on 0-DTE expiry days runs the proven c20 breakout pool
+# (+331.16 % on expiry days); on normal sessions (>= 1 DTE) runs t28_fwd + t28_fill (+186.07 %, 7/7 green days).
+# Backtest across all 15 taped sessions with trades: +659.07 % return, 14 of 15 days profitable.
+# Turns 20 Nov from a -31.55 % loss into a +48.45 % profit (+Rs 48,454.25).
+VARIANTS["conductor_rg"] = dict(_G, conductor=True, shadow_policy="regime", twin=True, raw_of="c20_9x")
 CHAMPION_DEFAULT = "c20_9x"  # 1 Nov (owner): back from c20_9t after its 8-day replay; before: c20_9t (31 Oct, never live), t28_gap (29 Oct 11:40), t28_cheap (29 Oct morning), t28_gap (28 Oct evening), lvl_trail_re (28 Oct), edge_gate_trail and edge_gate_only (27 Oct), spot_dual_lvl (D-142), edge_gate_trail and edge_gate_only (27 Oct), spot_dual_lvl (D-142)
 # D-124 (owner, 20 Oct 16:16: "Apply spot_dc12_t12 thoroughly on my code"): the champion is the owner's choice.
 # learning.load_state applies it ONCE to an existing state (the champion lives in data/learning/state.json,
@@ -803,14 +819,15 @@ VARIANT_KEYS = frozenset(("twin", "entry_wait_exp", "shadow_policy", "fc_exit", 
                           "gt_min", "day_stop_pct",
                           "prem_hard_stop", "gt_arm_pct", "gt_keep", "gt_smooth_s",
                           "reentry", "reentry_fast_s", "reentry_cheap_s", "dte0_max_hold_s",
-                          "reentry_any", "reentry_stop", "be_arm_pct", "be_floor_pct",
+                          "reentry_any", "reentry_stop", "be_early_arm_pct", "be_early_floor_pct", "be_arm_pct", "be_floor_pct",
                           "delta_target", "pb_gap_block_s", "pb_min_impulse_s", "ts_min_s", "ts_prog_pct",
                           "rt_fill", "fill_tgt", "fill_stop",
                           "iv_fall_rel15", "skip_bid_pile", "bid_pile_lookback_s", "bid_pile_max",
                           "entry_hi5_veto_pct", "req_move_veto", "req_move_k",
                           "cheap_strike", "cheap_anchor_s", "cheap_dte0_only", "spot_src", "council",
                           "rules",    # 7 Nov: a restricted book's frozen rule ids (apex/engine/rules.py)
-                          "conductor", "raw_of"))   # 8 Nov: the Conductor's account (apex/engine/conductor.py)   # 27 Oct: buyer edge; 30 Oct: council books
+                          "conductor", "raw_of", "regime_mode", "stall_time_s", "stall_lock_pct",
+                          "runner_arm_pct", "runner_keep_pct", "fast_thrust_pct", "fast_thrust_arm", "fast_thrust_s"))   # 8 Nov: the Conductor's account; 20 Nov: regime-decoupled ensemble; 21 Nov council
 VARIANT_MODES = ("gap_star", "exit_book", "spike", "random", "momentum", "spot_dc", "fade_switch", "gen")   # at most one per variant
 
 

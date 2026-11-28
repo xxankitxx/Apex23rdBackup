@@ -1,0 +1,65 @@
+{
+  "retest_fill_path": {
+    "helper_calls": 0,
+    "earned_floor": null,
+    "pending": null,
+    "still_held": true
+  },
+  "constant_fresh_price_timer": {
+    "gt_peak": 14.16,
+    "gt_peak_t": 1240.0,
+    "earned_floor_pct": 2.0,
+    "now": 1240.0,
+    "unrounded_gain": 14.164904862579286
+  },
+  "unobserved_gap_floor": 8.25,
+  "reason_at_1pct": "BREAKEVEN (was +9.0 %, now +9.0 %, 30-s average)",
+  "historical_normal_floor": {
+    "day": "2026-11-20",
+    "arm": 0.15,
+    "floor_after_stall": [
+      111.00000000000001,
+      "STALL_LOCK"
+    ]
+  },
+  "new_live_fastlab_floor_at20pct": {
+    "live": [
+      102.0,
+      "BE_LOCK"
+    ],
+    "fastlab_sweet": 110.00000000000001
+  },
+  "follow_floor_fields": {
+    "earned_floor_pct": null,
+    "gt_peak_t": null,
+    "pending": {
+      "reason": "STALL_LOCK",
+      "since": 1795494600.0
+    }
+  },
+  "published_hold_fields": {
+    "earned_floor_pct": null,
+    "stall_s": null,
+    "exit_pending": null,
+    "held_s": null,
+    "level": "EXITING"
+  },
+  "rendered_hold_commentary": "Waiting for an account decision. The account is following t28_fwd; that book owns the entry and the active exit rules. Time in the trade is not, by itself, a new exit instruction. A modest gain is not secured unless an active exit rule protects it and the sale actually fills. The Forecast Lab describes a separate market view; the live Conductor does not read it. Heavyweight, sister-index and Greek observations are not additional entry permissions unless the owning book or its admitted rule explicitly uses them. No probability of profit is implied by this commentary.",
+  "floor_wording": "Waiting for an account decision. The account is following the owning book; that book owns the entry and the active exit rules. The position has secured an earned trailing floor of +2.0 %; it cannot fall back below this level. Time in the trade is not, by itself, a new exit instruction. A modest gain is not secured unless an active exit rule protects it and the sale actually fills. The Forecast Lab describes a separate market view; the live Conductor does not read it. Heavyweight, sister-index and Greek observations are not additional entry permissions unless the owning book or its admitted rule explicitly uses them. No probability of profit is implied by this commentary.",
+  "normal_session_ui_lead": "c20_9y",
+  "generic_simulator_policy_leak": {
+    "plain_live_admit": null,
+    "default_sim_trades": 0
+  },
+  "source_sha256": {
+    "apex/config.py": "e20d3ef7af8e4513a81ddf7c358196142c5e344c7ac298d721ebc00c65ab249a",
+    "apex/engine/paper.py": "eb3f6aad0d193319e3563d550539085ba89cf76780623dec1d82cefdf7d1710e",
+    "apex/engine/conductor.py": "35cbc8fcace26274524e59f5549da1e4308b333a993aaddc7b9ab844ad0d4a4a",
+    "apex/engine/council/c20_9x.py": "039c130c32fe96205a8e4e52f1ae0f4c2287573418d9cb1b145606ff446454ab",
+    "apex/engine/voice.py": "d015001664592fb8d26cdb49dca3c708d930893f587f8c7c3df072931f4b299b",
+    "apex/engine/decision_commentary.py": "e314061adcfedd0cfa886da914bc478a615388093d68986db71f49f7b165a369",
+    "apex/conductor/account_sim.py": "74d9829dbab2c9505a8a6b463d7fa84660ca1a85951e1cbbe6799d5c161c225f",
+    "apex/fastlab.py": "b8323bf30e01375130062573be87d738249faf1c58117941a335508c226fdec3",
+    "docs/73_REGIME_ENSEMBLE_REPAIRS_21NOV.md": "0bf723b9f4c5244dfcbe87f6cfb37b59c9cc440af671050de37078a5ead26518"
+  }
+}

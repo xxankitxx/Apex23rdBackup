@@ -1,0 +1,74 @@
+============================== A: n02_ctl_mr while range mode is on ==============================
+
+A at the engine's fills (LTP)
+  account sum +1412.1 (baseline +935.5): diff +476.5, without its best day +235.1, better 8 / worse 2, sign-flip p 0.012; book trades taken 232 on 10 days (136 winners); account trades 331, worst day -36.3
+  diff by day:  10-19 +66  10-21 +20  10-26 +2  10-27 +241  10-29 +0  11-03 +0  11-04 -6  11-06 +0  11-09 +91  11-11 -5  11-12 +14  11-13 +14  11-16 +39
+  as a RATIO of the day's capital: sum +235.4 %, up 8 / down 2, best +63.4, worst -7.8, without the best +172.0
+  ratio by day: 10-19 +54.2  10-21 +13.8  10-26 +0.6  10-27 +38.2  10-29 +0.0  11-03 +0.0  11-04 -7.8  11-06 +0.0  11-09 +63.4  11-11 -4.9  11-12 +14.9  11-13 +17.9  11-16 +45.1
+  first seven sessions diff +324.4, last six +152.3; ratio first seven +99.0, last six +136.3
+
+A re-priced at ask-in / bid-out
+  account sum +1342.8 (baseline +935.5): diff +407.3, without its best day +203.9, better 8 / worse 2, sign-flip p 0.022; book trades taken 232 on 10 days (134 winners); account trades 331, worst day -36.3
+  diff by day:  10-19 +59  10-21 +19  10-26 +5  10-27 +203  10-29 +0  11-03 +0  11-04 -9  11-06 +0  11-09 +84  11-11 -8  11-12 +10  11-13 +9  11-16 +34
+  as a RATIO of the day's capital: sum +196.3 %, up 8 / down 2, best +59.0, worst -12.7, without the best +137.3
+  ratio by day: 10-19 +48.7  10-21 +13.0  10-26 +1.4  10-27 +32.2  10-29 +0.0  11-03 +0.0  11-04 -12.7  11-06 +0.0  11-09 +59.0  11-11 -7.6  11-12 +10.5  11-13 +12.2  11-16 +39.7
+  first seven sessions diff +277.8, last six +129.7; ratio first seven +82.6, last six +113.7
+
+A at ask-in / bid-out minus 0.25 % charges a trade
+  account sum +1228.4 (baseline +935.5): diff +292.9, without its best day +131.0, better 8 / worse 2, sign-flip p 0.098; book trades taken 232 on 10 days (131 winners); account trades 331, worst day -43.0
+  diff by day:  10-19 +54  10-21 +8  10-26 +2  10-27 +162  10-29 +0  11-03 +0  11-04 -16  11-06 +0  11-09 +66  11-11 -21  11-12 +3  11-13 +6  11-16 +29
+  as a RATIO of the day's capital: sum +125.6 %, up 8 / down 2, best +45.7, worst -22.3, without the best +79.9
+  ratio by day: 10-19 +43.9  10-21 +5.6  10-26 +0.6  10-27 +25.6  10-29 +0.0  11-03 +0.0  11-04 -22.3  11-06 +0.0  11-09 +45.7  11-11 -19.1  11-12 +3.2  11-13 +8.3  11-16 +33.9
+  first seven sessions diff +209.7, last six +83.3; ratio first seven +53.5, last six +72.1
+
+============================== A: neighbours of 'range mode on' (engine fills) ==============================
+                                         neighbour    sum   diff  diff_wo_best  better  worse      p  book_trades  book_days  book_wins  worst_day
+  range mode on AND 30+ pts from both day extremes 1332.3  396.8         201.3       8      2 0.0194          203         10        118      -36.3
+    30+ pts from both day extremes (no range flag) 1854.1  918.5          81.3       8      5 0.2636          469         13        252      -40.2
+            position in the day's range 0.2 to 0.8 1581.3  645.8          87.1       9      4 0.1918          377         13        202      -35.7
+61.8 % of the day's leg given back (give >= 0.618)  833.3 -102.2        -115.9       7      3 0.6546           66         10         38      -36.3
+    half of the day's leg given back (give >= 0.5) 1153.7  218.2         136.5       8      2 0.0216          129         10         78      -36.3
+                        range mode on, after 10:30 1319.9  384.4         151.5       5      2 0.0618          180          7        106      -36.3
+
+============================== A walk-forward: range-mode fades admitted on a day only if the cell's EARLIER days sum > 0 ==============================
+  record of the cell on earlier days (ask-bid sum %, trades): {'10-19': (0.0, 0), '10-21': (34.1, 15), '10-26': (46.4, 22), '10-27': (50.1, 31), '10-29': (75.5, 71), '11-03': (75.5, 71), '11-04': (75.5, 71), '11-06': (50.8, 123), '11-09': (50.8, 123), '11-11': (80.3, 181), '11-12': (76.7, 221), '11-13': (76.1, 265), '11-16': (87.6, 285)}
+  days on which the rule is switched on: ['10-26', '10-27', '10-29', '11-03', '11-04', '11-06', '11-09', '11-11', '11-12', '11-13', '11-16']
+
+A walk-forward (needs 20+ earlier range-mode trades with a positive ask-bid sum)
+  account sum +1325.7 (baseline +935.5): diff +390.2, without its best day +148.8, better 6 / worse 2, sign-flip p 0.052; book trades taken 215 on 8 days (122 winners); account trades 314, worst day -36.3
+  diff by day:  10-19 +0  10-21 +0  10-26 +2  10-27 +241  10-29 +0  11-03 +0  11-04 -6  11-06 +0  11-09 +91  11-11 -5  11-12 +14  11-13 +14  11-16 +39
+  as a RATIO of the day's capital: sum +167.4 %, up 6 / down 2, best +63.4, worst -7.8, without the best +104.0
+  ratio by day: 10-19 +0.0  10-21 +0.0  10-26 +0.6  10-27 +38.2  10-29 +0.0  11-03 +0.0  11-04 -7.8  11-06 +0.0  11-09 +63.4  11-11 -4.9  11-12 +14.9  11-13 +17.9  11-16 +45.1
+  first seven sessions diff +238.0, last six +152.3; ratio first seven +31.1, last six +136.3
+
+============================== B: p02_top1, no scenario ==============================
+
+B at the engine's fills (LTP)
+  account sum +1066.9 (baseline +935.5): diff +131.3, without its best day +54.9, better 5 / worse 2, sign-flip p 0.255; book trades taken 56 on 7 days (35 winners); account trades 158, worst day -23.5
+  diff by day:  10-19 +0  10-21 +0  10-26 +0  10-27 +76  10-29 -2  11-03 +27  11-04 +10  11-06 -41  11-09 +50  11-11 +0  11-12 +0  11-13 +0  11-16 +10
+  as a RATIO of the day's capital: sum +93.3 %, up 5 / down 2, best +41.7, worst -20.3, without the best +51.6
+  ratio by day: 10-19 +0.0  10-21 +0.0  10-26 +0.0  10-27 +12.1  10-29 -1.8  11-03 +41.7  11-04 +14.2  11-06 -20.3  11-09 +35.2  11-11 +0.0  11-12 +0.0  11-13 +0.0  11-16 +12.3
+  first seven sessions diff +111.1, last six +20.2; ratio first seven +66.2, last six +27.1
+
+B re-priced at ask-in / bid-out
+  account sum +1059.8 (baseline +935.5): diff +124.3, without its best day +47.7, better 5 / worse 2, sign-flip p 0.255; book trades taken 56 on 7 days (35 winners); account trades 158, worst day -23.5
+  diff by day:  10-19 +0  10-21 +0  10-26 +0  10-27 +77  10-29 -2  11-03 +19  11-04 +9  11-06 -30  11-09 +44  11-11 +0  11-12 +0  11-13 +0  11-16 +8
+  as a RATIO of the day's capital: sum +77.5 %, up 5 / down 2, best +30.5, worst -14.9, without the best +47.0
+  ratio by day: 10-19 +0.0  10-21 +0.0  10-26 +0.0  10-27 +12.1  10-29 -1.8  11-03 +30.1  11-04 +12.0  11-06 -14.9  11-09 +30.5  11-11 +0.0  11-12 +0.0  11-13 +0.0  11-16 +9.4
+  first seven sessions diff +102.3, last six +21.9; ratio first seven +52.5, last six +25.0
+
+B at ask-in / bid-out minus 0.25 % charges a trade
+  account sum +1030.5 (baseline +935.5): diff +94.9, without its best day +23.5, better 5 / worse 2, sign-flip p 0.321; book trades taken 56 on 7 days (35 winners); account trades 158, worst day -23.5
+  diff by day:  10-19 +0  10-21 +0  10-26 +0  10-27 +71  10-29 -3  11-03 +14  11-04 +8  11-06 -40  11-09 +37  11-11 +0  11-12 +0  11-13 +0  11-16 +8
+  as a RATIO of the day's capital: sum +57.0 %, up 5 / down 2, best +25.6, worst -20.1, without the best +31.3
+  ratio by day: 10-19 +0.0  10-21 +0.0  10-26 +0.0  10-27 +11.3  10-29 -2.4  11-03 +22.7  11-04 +11.1  11-06 -20.1  11-09 +25.6  11-11 +0.0  11-12 +0.0  11-13 +0.0  11-16 +8.9
+  first seven sessions diff +90.9, last six +4.0; ratio first seven +42.6, last six +14.4
+
+============================== A and B together (engine fills) ==============================
+
+A + B
+  account sum +1570.5 (baseline +935.5): diff +634.9, without its best day +284.8, better 10 / worse 3, sign-flip p 0.041; book trades taken 231 on 10 days (135 winners); account trades 380, worst day -21.2
+  diff by day:  10-19 +66  10-21 +20  10-26 +2  10-27 +350  10-29 -2  11-03 +27  11-04 +6  11-06 -41  11-09 +138  11-11 -5  11-12 +14  11-13 +14  11-16 +46
+  as a RATIO of the day's capital: sum +329.2 %, up 10 / down 3, best +96.5, worst -20.3, without the best +232.7
+  ratio by day: 10-19 +54.2  10-21 +13.8  10-26 +0.6  10-27 +55.4  10-29 -1.8  11-03 +41.7  11-04 +7.5  11-06 -20.3  11-09 +96.5  11-11 -4.9  11-12 +14.9  11-13 +17.9  11-16 +53.9
+  first seven sessions diff +468.6, last six +166.5; ratio first seven +171.3, last six +157.9

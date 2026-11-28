@@ -1,0 +1,185 @@
+{
+ "frozen_at": "2026-11-14 21:02:48",
+ "champion_sig_file": [
+  250,
+  246
+ ],
+ "champion_sig_now": [
+  400,
+  300
+ ],
+ "sig_matches": false,
+ "champion_parquet_mtime": "2026-11-14 18:52:06",
+ "champion_trades_by_split": [
+  {
+   "split": "found",
+   "price": "realiv",
+   "n": 420
+  },
+  {
+   "split": "holdout",
+   "price": "model",
+   "n": 2
+  },
+  {
+   "split": "judged",
+   "price": "realiv",
+   "n": 681
+  },
+  {
+   "split": "window",
+   "price": "realiv",
+   "n": 140
+  }
+ ],
+ "champion_days_by_split": {
+  "found": 90,
+  "holdout": 2,
+  "judged": 96,
+  "window": 18
+ },
+ "n_wx_files": 246,
+ "n_feat_files": 246,
+ "n_mythos_files": 145,
+ "arena_py_mtime": "2026-11-14 13:38:57",
+ "arena_py_sha1": "0bae8999844d9f55",
+ "secs": 160.7,
+ "by_split": [
+  {
+   "split": "found",
+   "typ": "expiry",
+   "sessions": 23,
+   "rec": 0,
+   "fut1s": 23,
+   "has_wx": 23,
+   "feat": 23,
+   "in_eval": 23,
+   "realiv": 23,
+   "model": 0,
+   "skip": 0,
+   "strikes_min": 9.0,
+   "strikes_med": 13.0,
+   "days_fwd_below_kmin": 2,
+   "days_fwd_above_kmax": 2
+  },
+  {
+   "split": "found",
+   "typ": "normal",
+   "sessions": 90,
+   "rec": 0,
+   "fut1s": 90,
+   "has_wx": 90,
+   "feat": 90,
+   "in_eval": 90,
+   "realiv": 90,
+   "model": 0,
+   "skip": 0,
+   "strikes_min": 7.0,
+   "strikes_med": 13.0,
+   "days_fwd_below_kmin": 5,
+   "days_fwd_above_kmax": 1
+  },
+  {
+   "split": "holdout",
+   "typ": "expiry",
+   "sessions": 33,
+   "rec": 0,
+   "fut1s": 33,
+   "has_wx": 11,
+   "feat": 0,
+   "in_eval": 11,
+   "realiv": 11,
+   "model": 0,
+   "skip": 22,
+   "strikes_min": 10.0,
+   "strikes_med": 13.0,
+   "days_fwd_below_kmin": 0,
+   "days_fwd_above_kmax": 0
+  },
+  {
+   "split": "holdout",
+   "typ": "normal",
+   "sessions": 121,
+   "rec": 0,
+   "fut1s": 121,
+   "has_wx": 43,
+   "feat": 0,
+   "in_eval": 121,
+   "realiv": 43,
+   "model": 78,
+   "skip": 0,
+   "strikes_min": 2.0,
+   "strikes_med": 13.0,
+   "days_fwd_below_kmin": 1,
+   "days_fwd_above_kmax": 1
+  },
+  {
+   "split": "judged",
+   "typ": "expiry",
+   "sessions": 25,
+   "rec": 0,
+   "fut1s": 25,
+   "has_wx": 25,
+   "feat": 25,
+   "in_eval": 25,
+   "realiv": 25,
+   "model": 0,
+   "skip": 0,
+   "strikes_min": 13.0,
+   "strikes_med": 13.0,
+   "days_fwd_below_kmin": 1,
+   "days_fwd_above_kmax": 2
+  },
+  {
+   "split": "judged",
+   "typ": "normal",
+   "sessions": 90,
+   "rec": 0,
+   "fut1s": 90,
+   "has_wx": 90,
+   "feat": 90,
+   "in_eval": 90,
+   "realiv": 90,
+   "model": 0,
+   "skip": 0,
+   "strikes_min": 13.0,
+   "strikes_med": 13.0,
+   "days_fwd_below_kmin": 6,
+   "days_fwd_above_kmax": 5
+  },
+  {
+   "split": "window",
+   "typ": "expiry",
+   "sessions": 4,
+   "rec": 4,
+   "fut1s": 0,
+   "has_wx": 4,
+   "feat": 4,
+   "in_eval": 4,
+   "realiv": 4,
+   "model": 0,
+   "skip": 0,
+   "strikes_min": 13.0,
+   "strikes_med": 13.0,
+   "days_fwd_below_kmin": 0,
+   "days_fwd_above_kmax": 0
+  },
+  {
+   "split": "window",
+   "typ": "normal",
+   "sessions": 14,
+   "rec": 14,
+   "fut1s": 1,
+   "has_wx": 14,
+   "feat": 14,
+   "in_eval": 14,
+   "realiv": 14,
+   "model": 0,
+   "skip": 0,
+   "strikes_min": 13.0,
+   "strikes_med": 13.0,
+   "days_fwd_below_kmin": 2,
+   "days_fwd_above_kmax": 2
+  }
+ ]
+}

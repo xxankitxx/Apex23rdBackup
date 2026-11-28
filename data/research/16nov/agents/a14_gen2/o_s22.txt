@@ -1,0 +1,20 @@
+identical trade lists:
+   ['gap3_s0.4', 'gap3_s0.4_r003'] trades 7
+   ['m1.5_s0.4', 'm1.5_s0.4_r003', 'm2.0_s0.4', 'm2.5_s0.4'] trades 20
+   ['m1.5_s0.5', 'm2.0_s0.5', 'm2.5_s0.5'] trades 18
+   ['m1.5_s0.6', 'm2.0_s0.6', 'm2.5_s0.6'] trades 15
+nearly the same (share of trades in common >= 0.6):
+   ('n01_ctl_price', 'n01_ctl_price_ind', 0.99, 866, 867)
+   ('m1.5_s0.5', 'm2.0_s0.5_ivinterp', 0.95, 18, 19)
+   ('m2.0_s0.5', 'm2.0_s0.5_ivinterp', 0.95, 18, 19)
+   ('m2.0_s0.5_ivinterp', 'm2.5_s0.5', 0.95, 19, 18)
+   ('gap3_s0.4', 'gap3_s0.4_r002', 0.86, 7, 6)
+   ('gap3_s0.4_r002', 'gap3_s0.4_r003', 0.86, 6, 7)
+   ('m1.5_s0.5', 'm2.0_s0.5_trend', 0.74, 18, 15)
+   ('m2.0_s0.5', 'm2.0_s0.5_trend', 0.74, 18, 15)
+   ('m2.0_s0.5_trend', 'm2.5_s0.5', 0.74, 15, 18)
+   ('m2.0_s0.5_ivinterp', 'm2.0_s0.5_trend', 0.7, 19, 15)
+distinct trade lists among the 42 charter books: 34
+
+live account, minutes in a position by day: {'10-19': 102.9, '10-21': 164.4, '10-26': 102.9, '10-27': 119.0, '10-29': 171.3, '11-03': 102.4, '11-04': 48.8, '11-06': 114.2, '11-09': 110.6, '11-11': 78.1, '11-12': 108.7, '11-13': 79.0, '11-16': 20.2}
+mean 101.7 of about 360 tradable minutes; trades a day 7.9

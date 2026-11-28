@@ -1,0 +1,22 @@
+P1 quiet retest (rv_ratio<1.0)               sum  +1046.7 noBest  +580.7 up  9 worst  -45.5 | d  +111.2 (noBestDiff   +26.4) b/w 8/5 p 0.470 dSimple  +116.7 | add  89 on 13d W41/L48 sum  +178.1 d+  9 | lost c20  4 ( +61.4) last5  +55.2 BAR
+     new by day:  10-19 +106  10-21 +31  10-26 +259  10-27 +466  10-29 +33  11-03 -46  11-04 -22  11-06 +164  11-09 +44  11-11 +9  11-12 -9  11-13 -20  11-16 +31
+     diff by day: 10-19 +85  10-21 -17  10-26 -2  10-27 -66  10-29 +8  11-03 -9  11-04 +5  11-06 +64  11-09 +1  11-11 +0  11-12 -5  11-13 +4  11-16 +45
+     account trades 188 W 92 L 96 win rate 0.489; added 89 W 41 L 48; last five sessions +55.2 (base +10.6)
+P2 quiet retest, last two sessions of the contract sum  +1052.1 noBest  +586.1 up  9 worst  -45.5 | d  +116.5 (noBestDiff   +31.9) b/w 4/3 p 0.484 dSimple  +106.0 | add  50 on  7d W26/L24 sum  +167.5 d+  5 | lost c20  4 ( +61.4) last5  +56.6 BAR
+     new by day:  10-19 +106  10-21 +48  10-26 +259  10-27 +466  10-29 +25  11-03 -46  11-04 -27  11-06 +164  11-09 +44  11-11 +9  11-12 -4  11-13 -24  11-16 +31
+     diff by day: 10-19 +85  10-21 +0  10-26 -2  10-27 -66  10-29 +0  11-03 -9  11-04 +0  11-06 +64  11-09 +1  11-11 +0  11-12 +0  11-13 +0  11-16 +45
+     account trades 149 W 77 L 72 win rate 0.517; added 50 W 26 L 24; last five sessions +56.6 (base +10.6)
+P1b quiet retest (rv_ratio<0.9)              sum  +1130.4 noBest  +535.6 up  9 worst  -37.3 | d  +194.9 (noBestDiff  +130.2) b/w 8/5 p 0.087 dSimple  +133.2 | add  52 on 13d W26/L26 sum  +133.6 d+  8 | lost c20  3 (  +0.3) last5  +61.2 BAR
+     new by day:  10-19 +86  10-21 +44  10-26 +252  10-27 +595  10-29 +27  11-03 -37  11-04 -21  11-06 +124  11-09 +38  11-11 +10  11-12 -7  11-13 -18  11-16 +38
+     diff by day: 10-19 +65  10-21 -4  10-26 -9  10-27 +63  10-29 +2  11-03 -1  11-04 +6  11-06 +23  11-09 -5  11-11 +1  11-12 -4  11-13 +6  11-16 +53
+     account trades 152 W 78 L 74 win rate 0.513; added 52 W 26 L 26; last five sessions +61.2 (base +10.6)
+
+behind other pools:
+   pool c20_9y                       base  +1000.3 -> P1  +1147.1  d  +146.7 (without best diff   +17.1) b/w 8/5 p 0.453; added 99 W 44 sum +156.6
+   pool c20_9y                       base  +1000.3 -> P2  +1143.6  d  +143.3 (without best diff   +13.7) b/w 4/3 p 0.469; added 56 W 28 sum +150.6
+   pool tp_c20_9y                    base  +1128.7 -> P1  +1277.6  d  +148.9 (without best diff    +3.1) b/w 8/5 p 0.491; added 99 W 44 sum +156.6
+   pool tp_c20_9y                    base  +1128.7 -> P2  +1274.1  d  +145.5 (without best diff    -0.3) b/w 4/3 p 0.511; added 56 W 28 sum +150.6
+   pool st15_c20_9y                  base  +1051.7 -> P1  +1201.8  d  +150.1 (without best diff   +20.4) b/w 7/6 p 0.450; added 101 W 44 sum +152.3
+   pool st15_c20_9y                  base  +1051.7 -> P2  +1203.2  d  +151.5 (without best diff   +21.9) b/w 4/3 p 0.469; added 56 W 28 sum +150.6
+   pool c20_9y+c20_9s+c20_9v+c20_9x+ base   +935.5 -> P1  +1046.7  d  +111.2 (without best diff   +26.4) b/w 8/5 p 0.476; added 89 W 41 sum +178.1
+   pool c20_9y+c20_9s+c20_9v+c20_9x+ base   +935.5 -> P2  +1052.1  d  +116.5 (without best diff   +31.9) b/w 4/3 p 0.485; added 50 W 26 sum +167.5

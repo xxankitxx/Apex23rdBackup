@@ -1,0 +1,35 @@
+2026-10-19 EXP [('c20_9y', 14, 103.3305), ('c20_9y_pr5', 14, 103.3305)]
+2026-10-21 NORMAL [('c20_9y', 5, 34.7523), ('c20_9y_pr5', 5, 69.186)]
+2026-10-22 NORMAL [('c20_9y', 4, 24.0013), ('c20_9y_pr5', 7, 3.133)]
+2026-10-23 NORMAL [('c20_9y', 5, 23.01), ('c20_9y_pr5', 6, -17.732)]
+2026-10-26 NORMAL [('c20_9y', 4, 208.1105), ('c20_9y_pr5', 6, 141.739)]
+2026-10-27 EXP [('c20_9y', 13, 699.6372), ('c20_9y_pr5', 13, 699.6372)]
+2026-10-28 NORMAL [('c20_9y', 3, 53.2382), ('c20_9y_pr5', 4, 11.908)]
+2026-10-29 NORMAL [('c20_9y', 4, 22.5387), ('c20_9y_pr5', 4, -8.1315)]
+2026-10-30 NORMAL [('c20_9y', 3, -6.162), ('c20_9y_pr5', 3, 15.132)]
+2026-11-02 NORMAL [('c20_9y', 4, 41.8113), ('c20_9y_pr5', 4, 25.1063)]
+2026-11-03 EXP [('c20_9y', 9, -6.8965), ('c20_9y_pr5', 9, -6.8965)]
+2026-11-04 NORMAL [('c20_9y', 5, -25.3793), ('c20_9y_pr5', 5, -19.9973)]
+2026-11-05 NORMAL [('c20_9y', 1, -5.252), ('c20_9y_pr5', 1, 1.898)]
+2026-11-06 NORMAL [('c20_9y', 3, 93.6163), ('c20_9y_pr5', 3, 16.1623)]
+2026-11-09 EXP [('c20_9y', 21, 31.7102), ('c20_9y_pr5', 21, 31.7102)]
+2026-11-11 NORMAL [('c20_9y', 3, 3.9585), ('c20_9y_pr5', 3, 3.9585)]
+2026-11-12 NORMAL [('c20_9y', 3, 3.0615), ('c20_9y_pr5', 3, 7.384)]
+2026-11-13 NORMAL [('c20_9y', 3, -18.174), ('c20_9y_pr5', 3, -17.0365)]
+D:\ApexOptions\apex\fastlab.py:204: RuntimeWarning: All-NaN slice encountered
+  rough = np.nanmedian(syn, axis=1)
+D:\ApexOptions\apex\fastlab.py:206: RuntimeWarning: All-NaN slice encountered
+  fwd = np.nanmedian(np.where(near, syn, np.nan), axis=1)
+2026-11-16 NORMAL [('c20_9y', 1, -14.4072), ('c20_9y_pr5', 1, -14.4072)]
+D:\ApexOptions\apex\fastlab.py:204: RuntimeWarning: All-NaN slice encountered
+  rough = np.nanmedian(syn, axis=1)
+2026-11-17 EXP [('c20_9y', 10, 303.498), ('c20_9y_pr5', 10, 303.498)]
+D:\ApexOptions\apex\fastlab.py:206: RuntimeWarning: All-NaN slice encountered
+  fwd = np.nanmedian(np.where(near, syn, np.nan), axis=1)
+2026-11-18 NORMAL [('c20_9y', 7, -30.784), ('c20_9y_pr5', 7, -20.4393)]
+D:\ApexOptions\apex\fastlab.py:204: RuntimeWarning: All-NaN slice encountered
+  rough = np.nanmedian(syn, axis=1)
+D:\ApexOptions\apex\fastlab.py:206: RuntimeWarning: All-NaN slice encountered
+  fwd = np.nanmedian(np.where(near, syn, np.nan), axis=1)
+2026-11-19 NORMAL [('c20_9y', 1, 15.002), ('c20_9y_pr5', 1, 3.874)]
+2026-11-20 NORMAL [('c20_9y', 3, -25.3727), ('c20_9y_pr5', 3, -7.0557)]

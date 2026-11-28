@@ -1,0 +1,62 @@
+books tried: 111
+account gain from ONE extra book behind the pool, no condition (points over 13 days): quantiles {0.0: -780.3, 0.05: -611.8, 0.25: -66.9, 0.5: -14.4, 0.75: 37.3, 0.9: 101.3, 0.95: 111.2, 0.99: 189.2, 1.0: 244.4}
+share of books that raise the account: 0.369  share passing the brief's admission bar: 0.072  mean chance of passing docs/65's bar on six normal days: 0.225  (one-sided sign-flip p <= 0.05 instead): 0.008
+gain on the 9 normal days: median 0.0  on the last 5 sessions: median 5.0  share > 0 on the last 5: 0.505
+by family:
+          books  median_gain   best  share_up   bar  pass6
+family                                                    
+apex          1        63.30   63.3      1.00  0.00   0.01
+c20           5        -9.70    0.0      0.00  0.00   0.00
+c20_twin      8         0.00    0.0      0.00  0.00   0.00
+control       3      -449.50 -101.1      0.00  0.00   0.20
+edge          4       -81.75  101.9      0.50  0.00   0.16
+fade          5         7.40   17.2      0.60  0.00   0.13
+fade_old      2      -752.55 -724.8      0.00  0.00   0.02
+gen2_n        9       -40.80  244.4      0.22  0.00   0.19
+gen2_p        4        28.70  170.4      0.50  0.25   0.26
+gen2_s        4      -146.85   45.4      0.25  0.25   0.21
+lvl           6        85.20  112.0      0.83  0.17   0.55
+spot         16       -99.45  107.3      0.38  0.06   0.33
+straddle      1      -328.40 -328.4      0.00  0.00   0.00
+t28          20        69.90  191.3      0.85  0.20   0.40
+thrust        2       -74.20  -49.3      0.00  0.00   0.16
+v1_grid      21       -42.30   20.8      0.10  0.00   0.12
+
+the 20 best and the controls:
+              book family  own_trades  own_days  own_sum_ret  sum_diff  better  worse  wo_best  taken  taken_days  taken_win  normal_diff  expiry_diff  last5_diff  pass6_doc65  pass6_signflip   bar
+        n02_ctl_mr gen2_n         980        13        174.8     244.4       6      7     39.7    753          13        383         39.6        204.8       116.1        0.524           0.000 False
+         t28_dur20    t28          94        13        362.7     191.3       8      4     84.5     51          12         30        123.8         67.5        70.2        0.917           0.155  True
+      p05_adaptive gen2_p         332        10          3.5     170.4       6      4    -61.9    254          10        124        -27.1        197.5       -19.7        0.083           0.024 False
+          p02_top1 gen2_p          96         7        118.0     131.3       5      2     54.9     56           7         35        -22.1        153.4        60.9        0.321           0.000  True
+   lvl_trail_rx_be    lvl         101        13        316.4     112.0       7      5     13.4     59          12         31         51.1         60.9        58.9        0.798           0.024  True
+            t28_ts    t28         101        13        375.5     111.6       6      6     13.0     57          12         33         44.1         67.5        88.6        0.571           0.000  True
+       t28_bidpile    t28          94        13        324.4     110.9       6      6    -13.9     52          12         30         17.2         93.7        61.7        0.512           0.000 False
+          t28_fill    t28         168        13        424.8     110.7       8      5     12.1    114          13         59         43.2         67.5       130.8        0.655           0.083  True
+spot_dc12_t12_1130   spot         209        13        200.2     107.3       8      5     52.0    149          13         59         47.0         60.3        27.4        0.833           0.012  True
+           t28_tt8    t28         103        13        300.4     102.2       8      4      3.6     59          12         35         50.7         51.6        87.5        0.762           0.155  True
+     edge_breakout   edge          56        13         21.2     101.9       6      6    -91.7     43          12         17       -115.4        217.3       -21.8        0.036           0.000 False
+        t28_cheapK    t28          97        13        342.6     101.3       6      6     -4.0     51          12         30          6.4         94.9       -10.3        0.452           0.000 False
+        t28_gap_ts    t28         100        13        362.1      94.5       6      6     -4.1     56          12         32         27.0         67.5        71.5        0.548           0.000 False
+  lvl_trail_rx_c10    lvl          99        13        342.7      94.3       6      6    -15.9     56          12         32         21.0         73.3        59.7        0.524           0.000 False
+        t28_nohigh    t28          93        13        287.3      91.8       6      6    -33.0     54          12         28          6.4         85.5        70.7        0.452           0.000 False
+      lvl_trail_re    lvl         100        13        342.5      88.5       6      6    -10.1     56          12         32         21.0         67.5        65.5        0.524           0.000 False
+      lvl_trail_rx    lvl          98        13        330.9      81.9       6      6    -16.7     56          12         32         21.0         60.9        58.9        0.524           0.000 False
+           t28_gap    t28          99        13        329.0      73.9       6      6    -24.7     55          12         31          6.4         67.5        50.9        0.452           0.000 False
+          t28_mh15    t28         104        13        325.5      72.3       8      4    -26.3     58          12         33          4.8         67.5        78.7        0.500           0.083 False
+           t28_all    t28         174        13        396.8      67.5       2      2    -31.1     35           4         18          0.0         67.5        48.4        0.000           0.000 False
+            book  family  own_trades  own_days  own_sum_ret  sum_diff  better  worse  wo_best  taken  taken_days  taken_win  normal_diff  expiry_diff  last5_diff  pass6_doc65  pass6_signflip   bar
+      n02_ctl_mr  gen2_n         980        13        174.8     244.4       6      7     39.7    753          13        383         39.6        204.8       116.1        0.524           0.000 False
+       t28_dur20     t28          94        13        362.7     191.3       8      4     84.5     51          12         30        123.8         67.5        70.2        0.917           0.155  True
+        t28_fill     t28         168        13        424.8     110.7       8      5     12.1    114          13         59         43.2         67.5       130.8        0.655           0.083  True
+    lvl_trail_re     lvl         100        13        342.5      88.5       6      6    -10.1     56          12         32         21.0         67.5        65.5        0.524           0.000 False
+         t28_gap     t28          99        13        329.0      73.9       6      6    -24.7     55          12         31          6.4         67.5        50.9        0.452           0.000 False
+   spot_dc12_t12    spot         260        13        270.9      21.4       8      5   -141.8    174          13         70         47.0        -25.7        66.8        0.833           0.012 False
+          fade3x    fade           5         3         51.1      16.3       1      1     -0.0      2           2          1          0.0         16.3        16.4        0.000           0.000 False
+         orbfade    fade           9         9         15.2       7.4       3      4    -51.0      7           7          3          7.4          0.0        58.8        0.393           0.000 False
+          fade20    fade           6         3        -24.7      -2.1       1      1     -2.8      3           2          1         -2.1          0.0         0.0        0.250           0.000 False
+    random_entry control          75        13         74.4    -101.1       6      7   -145.7     49          13         25         62.7       -163.8        71.3        0.595           0.000 False
+          fade60    fade           7         4        -48.5    -149.8       0      3   -149.8      5           3          1       -149.8          0.0         0.0        0.000           0.000 False
+    futures_only control         158        13         48.3    -449.5       3     10   -471.3    113          13         46       -108.0       -341.5       -53.1        0.000           0.000 False
+premium_momentum control         231        13        -72.9    -746.3       2     11   -942.5    191          13         74       -353.2       -393.1       186.2        0.000           0.000 False
+
+rank of the control random_entry: [87] of 111

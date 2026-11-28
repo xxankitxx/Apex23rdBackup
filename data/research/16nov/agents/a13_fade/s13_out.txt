@@ -1,0 +1,102 @@
+
+=== fade_switch: 714 trades; half A 367 trades mean -0.31 %; half B 347 trades mean -0.60 % sum -208
+   conditions built 740, scored 691; of the scored, share with meanA > 0: 0.23; with meanB > 0: 0.06; correlation of meanA with meanB across conditions: +0.02
+                       cond  nA  meanA   tA  daysA  nB  meanB    sumB  winB  daysB
+    atm_iv_day_pos >= 0.649 124   1.11 2.80      4   9  -2.25  -20.28  0.44      2
+               vix <= 15.72 123   1.19 2.79      4  15   0.51    7.67  0.53      1
+       vix_day_pos >= 0.713 125   1.05 2.42      5 149  -0.43  -64.11  0.43      3
+    last_fire_other_s >= 70 125   0.60 1.97      7 111  -0.49  -54.51  0.43      6
+            vomma >= 0.0178 123   1.34 1.74      7  40  -0.39  -15.49  0.48      4
+       range_vs_pd >= 0.796 125   0.88 1.69      5  78  -0.20  -15.76  0.45      3
+  strad_vs_open_pct >= 5.96 123   0.65 1.62      6   0    NaN    0.00   NaN      0
+    range_vs_strad >= 1.295 162   0.75 1.49      4  15  -1.67  -25.07  0.20      1
+     opt_opp_q == 'HOLDING' 105   0.80 1.36      7  92  -0.59  -54.31  0.45      6
+             er30 <= 0.1266 105   0.91 1.34      7 108  -0.39  -42.22  0.48      6
+              chop30 >= 7.9 105   0.91 1.34      7 108  -0.39  -42.22  0.48      6
+     fut_vol_surge <= 0.949 123   0.63 1.34      7 113  -0.34  -38.87  0.50      6
+   all_last_same_s <= 63.27 121   0.94 1.29      7  88  -0.66  -57.82  0.41      6
+        adv_regime == False  45   1.07 1.20      7  44  -0.76  -33.24  0.41      6
+          prem_rv5 <= 1.433 123   0.39 1.19      5 217  -0.40  -87.06  0.42      6
+       basis_chg60 <= -1.75 124   1.00 1.14      7 129  -1.70 -218.68  0.39      6
+             hmm_p <= 0.804 123   0.94 1.10      7 130  -0.40  -52.42  0.45      6
+       opt_vol1 <= 3.22e+05 123   0.67 1.08      6 102  -0.92  -94.03  0.38      6
+         wall_room >= 268.5 101   0.56 1.01      7  92  -0.78  -72.09  0.49      5
+oi_net_help30 <= -3.626e+06 118   0.28 1.00      7  96  -1.08 -103.94  0.41      6
+   top 20 on A -> on B: 1 of 19 positive; trade-weighted mean on B -0.62 % (the book's plain half-B mean -0.60 %); median meanB -0.49
+
+=== fade_switch_r002: 497 trades; half A 248 trades mean -0.26 %; half B 249 trades mean -0.73 % sum -181
+   conditions built 746, scored 687; of the scored, share with meanA > 0: 0.31; with meanB > 0: 0.09; correlation of meanA with meanB across conditions: +0.06
+                       cond  nA  meanA   tA  daysA  nB  meanB    sumB  winB  daysB
+    fut_vol_surge <= 0.9633  83   1.52 5.59      7  72  -0.50  -36.11  0.50      6
+oi_net_help30 <= -3.643e+06  79   0.81 4.03      7  66  -1.51  -99.37  0.36      6
+       vix_day_pos >= 0.712  83   1.55 3.19      5  75  -0.67  -50.53  0.41      3
+              po_b >= 30.07  83   0.35 2.98      4 145  -0.31  -44.70  0.43      4
+               vix <= 15.58  83   1.30 2.94      4   5   2.47   12.36  0.80      1
+      all_last_same_s <= 63  83   1.69 2.68      7  63  -1.04  -65.74  0.40      6
+        best_today <= 6.859 101   0.64 2.67      6 170  -0.69 -116.73  0.42      6
+          prem_rv5 <= 1.396  83   0.84 2.65      5 158  -0.32  -50.44  0.44      5
+          bn300 <= -0.04967  83   0.69 2.52      7  87  -0.25  -21.86  0.45      6
+     opt_opp_q == 'HOLDING'  75   1.28 2.49      7  72  -0.97  -69.79  0.40      6
+         wall_room >= 259.7  64   1.14 2.39      7  69  -1.24  -85.50  0.45      5
+        atm_iv_med <= 16.93  83   0.31 2.38      4  74   0.06    4.15  0.46      3
+   strad_expanding == False  60   1.33 2.36      7  81  -0.31  -25.50  0.49      6
+        expiry_day == False 113   0.29 2.34      4 171  -0.31  -52.27  0.44      5
+     strad_excess <= 0.4367  70   1.12 2.28      7  98  -0.61  -59.64  0.47      6
+        fires30_other >= 43  86   0.57 2.26      7 115  -1.17 -134.82  0.42      6
+        own_vol_oi <= 12.06  83   0.82 2.22      7  87  -1.04  -90.67  0.38      6
+      vwap_side_min >= 84.7  85   0.96 1.91      7  70  -0.24  -16.65  0.44      5
+            bp_sig >= 1.137  83   1.18 1.88      7  72  -1.60 -115.08  0.42      5
+  with_vol_share60 <= 0.362  84   1.31 1.85      7 108  -0.31  -33.29  0.45      6
+   top 20 on A -> on B: 2 of 20 positive; trade-weighted mean on B -0.62 % (the book's plain half-B mean -0.73 %); median meanB -0.56
+
+=== premium_momentum: 231 trades; half A 144 trades mean -0.94 %; half B 87 trades mean +0.71 % sum +62
+   conditions built 741, scored 697; of the scored, share with meanA > 0: 0.30; with meanB > 0: 0.64; correlation of meanA with meanB across conditions: -0.14
+                     cond  nA  meanA   tA  daysA  nB  meanB   sumB  winB  daysB
+win_share_today <= 0.3653  46   2.99 4.95      6  40  -0.48 -19.39  0.40      5
+    vwap_side_min <= 17.9  49   3.09 4.89      7  39  -0.39 -15.19  0.46      6
+           basis <= 13.05  48   1.54 4.06      4  13   2.37  30.78  0.54      2
+  fut_imb_t_chg30 >= 0.02  51   3.98 3.52      7  22   0.81  17.92  0.45      6
+           give >= 0.3253  48   2.32 3.04      5  36   2.80 100.92  0.47      6
+ atm_iv_day_pos <= 0.2307  48   2.00 3.01      4  55  -0.87 -48.08  0.42      6
+  sl_room_dn_pct <= 2.197  48   3.81 2.89      7  28  -1.41 -39.38  0.39      5
+        inside_pd == True  91   0.61 2.77      6  62   1.24  76.82  0.47      5
+     iv_vs_med <= -0.4933  48   2.07 2.74      6  29   0.86  24.80  0.52      4
+       pair_chg1 >= 1.747  48   3.35 2.14      7  26   0.62  16.01  0.46      6
+         svi_res <= -0.02  50   2.41 2.07      6  42   0.44  18.53  0.43      5
+            flip_n15 <= 9  51   2.12 1.98      7  16   2.77  44.38  0.56      6
+  range_vs_strad <= 1.137  55   3.76 1.91      6  82   0.73  60.06  0.45      6
+        er_day <= 0.06203  46   2.55 1.76      5  44   2.17  95.47  0.52      5
+     range_vs_pd <= 0.715  56   3.65 1.68      7  52   2.38 123.88  0.56      5
+       range_now <= 191.9  51   3.67 1.62      6  38  -0.74 -27.97  0.37      5
+      opt_is_atm == False  82   1.38 1.60      7  68  -0.07  -4.97  0.43      6
+   ep_first == 'HDFCBANK'  37   3.08 1.54      7  24   3.16  75.76  0.62      6
+     wmove60_bank >= 3.37  48   2.09 1.48      7  38   0.58  21.89  0.47      6
+       bar1_body >= 11.13  48   2.18 1.48      7  28   0.14   3.99  0.50      6
+   top 20 on A -> on B: 14 of 20 positive; trade-weighted mean on B +0.71 % (the book's plain half-B mean +0.71 %); median meanB +0.67
+
+=== straddle_spike: 61 trades; half A 39 trades mean -1.63 %; half B 22 trades mean -3.90 % sum -86
+   conditions built 738, scored 415; of the scored, share with meanA > 0: 0.38; with meanB > 0: 0.12; correlation of meanA with meanB across conditions: +0.04
+                        cond  nA  meanA   tA  daysA  nB  meanB   sumB  winB  daysB
+             hmm_p <= 0.7477  13   5.25 3.25      4   7  -0.46  -3.24  0.43      3
+            hk_ratio <= 1.21  15   6.09 3.06      4  12  -3.01 -36.07  0.33      2
+       opt_iv_vs_atm >= 0.55  13   6.96 2.93      4   4 -10.44 -41.77  0.25      1
+           hk_sell >= 0.2293  13  12.63 2.64      4  12  -3.01 -36.07  0.33      2
+        atm_switch_n15 >= 19  14  10.94 2.47      4   6 -10.72 -64.34  0.00      1
+         own_oi <= 1.341e+07  13   8.87 2.46      5   7  -3.14 -22.00  0.43      3
+        iv_vs_med <= -0.1767  13   6.05 2.36      4   8   0.39   3.13  0.50      3
+                 streak >= 0  14   4.68 2.24      5   9  -2.24 -20.16  0.33      3
+         term_chg5 <= 0.2483  13   3.73 2.01      5   5  -9.36 -46.82  0.20      2
+        max_adv1_15 >= 11.88  12   6.09 2.01      4  12  -2.79 -33.47  0.42      1
+oi_own_chg_open <= 9.415e+06  13   8.95 1.97      5   7  -3.14 -22.00  0.43      3
+            opt_run >= 0.373  13   5.01 1.92      4   8  -0.99  -7.94  0.50      3
+       fut_oi_chg5 >= -411.7  13   6.72 1.83      4  18  -3.50 -62.91  0.33      3
+    fut_buildup_with == True  13   6.72 1.83      4  18  -3.50 -62.91  0.33      3
+            e_iv_rv <= 2.553  13   9.54 1.80      5  10  -3.76 -37.64  0.30      3
+            ep_n_cross <= 10  13   6.61 1.79      4   7  -1.11  -7.80  0.43      2
+         opt_iv_chg5 <= 0.61  13   7.72 1.79      5   7  -0.76  -5.32  0.43      2
+           e_iv_chg5 <= 0.27  13   7.16 1.77      4   4  -9.55 -38.21  0.25      1
+      vwap_side_min <= 13.83  13   5.82 1.71      4  14  -3.68 -51.47  0.36      2
+     hw_stale_max_s >= 1.633  13   6.28 1.64      4   4  -4.30 -17.18  0.25      3
+   top 20 on A -> on B: 1 of 17 positive; trade-weighted mean on B -3.10 % (the book's plain half-B mean -3.90 %); median meanB -3.01
+
+conditions built in total: 2965

@@ -44,8 +44,8 @@ STEPS = (
     ('label_parity', 'research/predict/label_parity.py', (), 1800, ('data/paper/forecasts_{day}.jsonl', 'data/paper/outcomes_{day}.jsonl'), None),
     ('lab_parity', 'research/forecast_lab/decision_card.py', ('--parity',), 1800, (), None),
     ('standard', 'research/conductor/standard_nightly.py', (), 3600, (), None),
-    ('reprice', 'research/forecast_lab/reprice_study.py', (), 1800, (), None),
-    ('straddle_clock', 'research/forecast_lab/straddle_clock.py', (), 1800, (), None),
+    ('reprice', 'research/forecast_lab/reprice_study.py', ('--out', 'data/forecast_lab/reprice_days/{day}.json', '--days'), 1800, (), None),
+    ('straddle_clock', 'research/forecast_lab/straddle_clock.py', ('--out', 'data/forecast_lab/straddle_days/{day}.json', '--days'), 1800, (), None),
     ('replay_parity', 'research/conductor/parity.py', (), 3 * 3600, (), 'replay_parity'),
 )
 
@@ -228,7 +228,7 @@ def run_step(name, script, extra, day, limit, root=ROOT, env=None, runner=subpro
     path = os.path.join(root, script)
     t0 = time.time()
     try:
-        r = runner([sys.executable, path, *extra, day], cwd=root, env=env, timeout=limit)   # output: inherited (the log)
+        r = runner([sys.executable, path, *(s.format(day=day) for s in extra), day], cwd=root, env=env, timeout=limit)
     except subprocess.TimeoutExpired:
         return dict(status='fail', secs=round(time.time() - t0, 1), why=f'time limit {limit} s reached')
     secs = round(time.time() - t0, 1)
@@ -250,7 +250,13 @@ def main(argv=None, now=None, data=None, root=ROOT, sleep=time.sleep, runner=sub
     prev = read_json(status_p)
     st = dict(day=now.strftime('%Y-%m-%d'), started=now.strftime('%Y-%m-%d %H:%M:%S'), steps={}, missed_days=[],
               processed_days=[], outcome='running', end_t=None, notes=[],
-              history=(prev or {}).get('history', {}) if isinstance(prev, dict) else {})
+              history=(prev or {}).get('history', {}) if isinstance(prev, dict) else {},
+              pending_steps=dict((prev or {}).get('pending_steps') or {}))
+    # Learning's decision ledger does not imply ancillary steps succeeded. Retain
+    # failed steps across restarts, including statuses written by older runners.
+    for key, value in (prev or {}).get('steps', {}).items():
+        if value.get('status') == 'fail':
+            st['pending_steps'][key] = value
 
     def save(outcome=None):
         if outcome:
@@ -282,6 +288,8 @@ def main(argv=None, now=None, data=None, root=ROOT, sleep=time.sleep, runner=sub
                 days, notes = [argv[argv.index('--day') + 1]], []
             else:
                 days, notes = NT.missing_days(lab_dir, ticks=ticks or NT.TICKS, now=now)
+                retries = [key.split(' ')[0] for key in st['pending_steps']]
+                days = sorted(set(days) | {d for d in retries if d < now.strftime('%Y-%m-%d')})
             st['notes'] += notes
         ok_owner = read_json(os.path.join(data, 'nightly_owner_ok.json')) or {}
         names = [s[0] for s in STEPS if os.path.exists(os.path.join(root, s[1])) and (s[5] is None or ok_owner.get(s[5]))]
@@ -329,6 +337,9 @@ def main(argv=None, now=None, data=None, root=ROOT, sleep=time.sleep, runner=sub
                 st['steps'][key] = res
                 if res['status'] == 'ok':
                     st['history'][name] = res['secs']
+                    st['pending_steps'].pop(key, None)
+                elif res['status'] == 'fail':
+                    st['pending_steps'][key] = res
                 say(f"step {name} for {day}: {res['status']}" + (f" ({res['why']})" if res['why'] else '') + f", {res['secs']} s")
                 save()
                 if name == 'lab' and res['status'] != 'ok':

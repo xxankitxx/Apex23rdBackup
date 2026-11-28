@@ -1,0 +1,63 @@
+total day_sum found+judged 266.7   per split {'found': np.float64(63.1), 'judged': np.float64(203.7)}
+top5 trades:
+        day  split side  minute       ret   why
+2026-03-16 judged   CE     101 69.008115 TRAIL
+2026-02-02 judged   CE     319 60.844250  FLAT
+2026-09-30  found   PE     283 56.957000 FLOOR
+2026-03-16 judged   CE     301 54.870592 TRAIL
+2026-04-27 judged   CE     143 38.323229 FLOOR
+top5 ret sum 280.0 share % 105.0
+day_sum without top5 -25.0  removal share % 109.4
+best 5 days:
+ split   day       
+judged  2026-03-16    167.3
+found   2026-07-09     52.3
+judged  2026-04-27     38.3
+        2026-03-11     34.8
+found   2026-09-30     34.0
+per split without its best day: {'found': np.float64(10.8), 'judged': np.float64(36.4)}
+median trade ret {'found': -3.31, 'judged': -3.36}
+side mix              count  mean
+split  side             
+found  CE       34 -0.54
+       PE       38  2.46
+judged CE       44  5.70
+       PE       30 -2.44
+entry hour (0 = 09:15)            count  mean     sum
+split  hr                     
+found  0      11  1.84   20.25
+       1      14  9.07  127.04
+       2      11 -3.19  -35.08
+       3      17 -1.07  -18.20
+       4      13 -1.51  -19.67
+       5       6  0.11    0.65
+judged 0       8  1.79   14.32
+       1       9  4.05   36.48
+       2      10 -0.12   -1.20
+       3      15  3.68   55.22
+       4      16 -1.41  -22.51
+       5      16  5.95   95.23
+per month          count  mean     sum
+mon                         
+2026-01      1  4.25    4.25
+2026-02     22 -0.55  -12.12
+2026-03     24  6.69  160.63
+2026-04     22  3.02   66.54
+2026-05     31 -2.38  -73.84
+2026-06     14  1.63   22.83
+2026-07      7  9.52   66.66
+2026-08      5  0.77    3.83
+2026-09      9  5.96   53.64
+2026-10     11 -3.63  -39.88
+    var  split  trades  winners  per_trade  day_sum     t
+tnull11  found      72     23.6      -3.88   -282.2 -3.09
+tnull11 judged      74     31.1      -0.42    -15.4 -0.11
+tnull23  found      72     25.0      -3.77   -281.8 -2.90
+tnull23 judged      74     20.3      -3.73   -271.8 -3.19
+tnull37  found      72     20.8      -2.71   -217.9 -2.32
+tnull37 judged      74     28.4       0.09    -13.4 -0.10
+tnull41  found      72     22.2      -4.15   -294.8 -2.88
+tnull41 judged      74     21.6      -3.25   -227.7 -2.10
+tnull53  found      72     26.4      -3.49   -244.1 -2.76
+tnull53 judged      74     29.7      -1.19   -107.9 -1.27
+tnull mean {'per_trade': {'found': -3.6, 'judged': -1.7}, 'day_sum': {'found': -264.16, 'judged': -127.24}}

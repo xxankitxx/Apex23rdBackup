@@ -1,21 +1,63 @@
 {
- "day": "2026-11-13",
- "started": "2026-11-13 17:13:18",
+ "day": "2026-11-27",
+ "started": "2026-11-27 16:30:01",
  "steps": {
-  "2026-11-12 lab": {
-   "status": "fail",
-   "secs": 7460.3,
-   "why": "exit code 1"
+  "2026-11-27 lab": {
+   "status": "ok",
+   "secs": 98.7,
+   "why": null
+  },
+  "2026-11-27 hazard": {
+   "status": "ok",
+   "secs": 133.8,
+   "why": null
+  },
+  "2026-11-27 label_parity": {
+   "status": "ok",
+   "secs": 3.9,
+   "why": null
+  },
+  "2026-11-27 lab_parity": {
+   "status": "skip",
+   "secs": 0,
+   "why": "research/forecast_lab/decision_card.py not present"
+  },
+  "2026-11-27 standard": {
+   "status": "ok",
+   "secs": 16.9,
+   "why": null
+  },
+  "2026-11-27 reprice": {
+   "status": "ok",
+   "secs": 8.0,
+   "why": null
+  },
+  "2026-11-27 straddle_clock": {
+   "status": "ok",
+   "secs": 1.6,
+   "why": null
+  },
+  "2026-11-27 replay_parity": {
+   "status": "skip",
+   "secs": 0,
+   "why": "research/conductor/parity.py not present"
   }
  },
- "missed_days": [
-  "2026-11-12",
-  "2026-11-13"
+ "missed_days": [],
+ "processed_days": [
+  "2026-11-27"
  ],
- "processed_days": [],
- "outcome": "failed: 2026-11-12 lab",
- "end_t": "2026-11-13 19:56:42",
+ "outcome": "ok",
+ "end_t": "2026-11-27 16:34:26",
  "notes": [],
- "history": {},
- "planned_end": "2026-11-13 18:55:32"
+ "history": {
+  "lab": 98.7,
+  "label_parity": 3.9,
+  "reprice": 8.0,
+  "straddle_clock": 1.6,
+  "hazard": 133.8,
+  "standard": 16.9
+ },
+ "pending_steps": {},
+ "planned_end": "2026-11-27 16:42:08"
 }

@@ -1,0 +1,62 @@
+..............FF.......F....F.....F.F.....F..............                [100%]
+================================== FAILURES ===================================
+________ test_the_pool_from_17_nov_is_the_main_family_then_the_filler _________
+tests\test_doc65_16nov.py:360: in test_the_pool_from_17_nov_is_the_main_family_then_the_filler
+    assert [(m["book"], m.get("rule"), cond.tier_of(m)) for m in new] == [
+E   AssertionError: assert [('c20_9y', N...9t', None, 1)] == [('st15_c20_9..., 'R-022', 2)]
+E     
+E     At index 0 diff: ('c20_9y', None, 1) != ('st15_c20_9y', None, 1)
+E     Right contains one more item: ('lvl_trail_re', 'R-022', 2)
+E     Use -v to get more diff
+____ test_the_main_family_alone_and_the_five_guards_run_as_shadow_accounts ____
+tests\test_doc65_16nov.py:388: in test_the_main_family_alone_and_the_five_guards_run_as_shadow_accounts
+    assert [x["book"] for x in m.members] == ["st15_c20_9y", "c20_9s", "c20_9v", "c20_9x", "c20_9t"]   # no filler
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert ['c20_9y', 'c...9x', 'c20_9t'] == ['st15_c20_9y...9x', 'c20_9t']
+E     
+E     At index 0 diff: 'c20_9y' != 'st15_c20_9y'
+E     Use -v to get more diff
+______ test_the_same_pool_under_the_combined_leader_is_a_shadow_account _______
+tests\test_doc65_16nov.py:587: in test_the_same_pool_under_the_combined_leader_is_a_shadow_account
+    assert [m["book"] for m in ts.members] == ["ts_c20_9y"] + [m["book"] for m in live[1:]] and live[0]["book"] == "st15_c20_9y"
+E   AssertionError: assert (['ts_c20_9y',...9x', 'c20_9t'] == ['ts_c20_9y',...9x', 'c20_9t']
+E     
+E     Use -v to get more diff and 'c20_9y' == 'st15_c20_9y'
+E     
+E     - st15_c20_9y
+E     + c20_9y)
+________ test_older_shadow_accounts_keep_their_meaning_on_the_new_pool ________
+tests\test_doc65_16nov.py:728: in test_older_shadow_accounts_keep_their_meaning_on_the_new_pool
+    assert cond.benched_member(f2.members[-1]) and cond.benched_member(f2.members[-2])   # the fillers behind a rule are benched
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert (True and False)
+E    +  where True = <function benched_member at 0x00000224411E5DA0>({'book': 'orbfade', 'rule': 'R-029', 'standing': 'low', 'ret_per_trade': 0.0, ...})
+E    +    where <function benched_member at 0x00000224411E5DA0> = cond.benched_member
+E    +  and   False = <function benched_member at 0x00000224411E5DA0>({'book': 'c20_9t', 'rule': None, 'standing': 'low', 'ret_per_trade': 4.385, ...})
+E    +    where <function benched_member at 0x00000224411E5DA0> = cond.benched_member
+_______ test_the_evening_names_the_refusals_and_marks_a_back_filled_day _______
+tests\test_doc65_16nov.py:869: in test_the_evening_names_the_refusals_and_marks_a_back_filled_day
+    assert any("BENCH RECORD MISSING OR UNREADABLE" in x for x in c.describe())
+E   assert False
+E    +  where False = any(<generator object test_the_evening_names_the_refusals_and_marks_a_back_filled_day.<locals>.<genexpr> at 0x000002243F1B3D30>)
+_______ test_the_forward_brake_counts_ten_sessions_against_the_old_pool _______
+tests\test_doc65_16nov.py:900: in test_the_forward_brake_counts_ten_sessions_against_the_old_pool
+    assert "No session since 2026-11-17 yet" in "\n".join(learning.brake_lines(days))
+E   AssertionError: assert 'No session since 2026-11-17 yet' in '\n## Candidate activation: rejected\n\nThe six-session test failed (docs/65 section 6; docs/66). The proposed pool wa...ol; conductor_candidate records the rejected proposal in shadow. The ten-session live-promotion brake has not started.'
+E    +  where '\n## Candidate activation: rejected\n\nThe six-session test failed (docs/65 section 6; docs/66). The proposed pool wa...ol; conductor_candidate records the rejected proposal in shadow. The ten-session live-promotion brake has not started.' = <built-in method join of str object at 0x00007FFD597ACF60>(['', '## Candidate activation: rejected', '', 'The six-session test failed (docs/65 section 6; docs/66). The proposed ...l; conductor_candidate records the rejected proposal in shadow. The ten-session live-promotion brake has not started.'])
+E    +    where <built-in method join of str object at 0x00007FFD597ACF60> = '\n'.join
+E    +    and   ['', '## Candidate activation: rejected', '', 'The six-session test failed (docs/65 section 6; docs/66). The proposed ...l; conductor_candidate records the rejected proposal in shadow. The ten-session live-promotion brake has not started.'] = <function brake_lines at 0x000002243EFDF100>({'conductor': {}, 'conductor_v1': {}, 'c20_9y': {}})
+E    +      where <function brake_lines at 0x000002243EFDF100> = learning.brake_lines
+_ test_the_start_up_check_names_a_withdrawn_rule_and_the_evening_reads_no_file_for_an_empty_day _
+tests\test_doc65_16nov.py:1037: in test_the_start_up_check_names_a_withdrawn_rule_and_the_evening_reads_no_file_for_an_empty_day
+    assert "| 2026-11-17 |" in text and "| 2026-11-26 |" in text and "| 2026-11-27 |" not in text and "After 10 of 10 sessions" in text
+E   AssertionError: assert ('| 2026-11-17 |' in '\n## Candidate activation: rejected\n\nThe six-session test failed (docs/65 section 6; docs/66). The proposed pool wa...ol; conductor_candidate records the rejected proposal in shadow. The ten-session live-promotion brake has not started.')
+=========================== short test summary info ===========================
+FAILED tests/test_doc65_16nov.py::test_the_pool_from_17_nov_is_the_main_family_then_the_filler
+FAILED tests/test_doc65_16nov.py::test_the_main_family_alone_and_the_five_guards_run_as_shadow_accounts
+FAILED tests/test_doc65_16nov.py::test_the_same_pool_under_the_combined_leader_is_a_shadow_account
+FAILED tests/test_doc65_16nov.py::test_older_shadow_accounts_keep_their_meaning_on_the_new_pool
+FAILED tests/test_doc65_16nov.py::test_the_evening_names_the_refusals_and_marks_a_back_filled_day
+FAILED tests/test_doc65_16nov.py::test_the_forward_brake_counts_ten_sessions_against_the_old_pool
+FAILED tests/test_doc65_16nov.py::test_the_start_up_check_names_a_withdrawn_rule_and_the_evening_reads_no_file_for_an_empty_day
+7 failed, 50 passed in 29.57s

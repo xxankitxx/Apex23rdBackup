@@ -220,13 +220,21 @@ def er_day(ts, ps, t, step=60, min_marks=15):
     if n < min_marks:
         return None
     marks = []
+    hi = i
     for k in range(n + 1):
-        v = value_at(ts, ps, t - k * step, step)        # holes up to a minute are bridged here (a day-long view)
-        if v is not None:
-            marks.append(v)
+        x = t - k * step
+        hi = bisect_right(ts, x, 0, hi)
+        if hi == 0:
+            break
+        if x - ts[hi - 1] <= step:        # holes up to a minute are bridged here (a day-long view)
+            marks.append(ps[hi - 1])
     if len(marks) < min_marks:
         return None
-    path = sum(abs(marks[k - 1] - marks[k]) for k in range(1, len(marks)))
+    path = 0.0
+    prev = marks[0]
+    for m in marks[1:]:
+        path += abs(prev - m)
+        prev = m
     return abs(marks[0] - marks[-1]) / path if path > 0 else None
 
 
@@ -469,11 +477,16 @@ class Weather:
         or30 = self._orange(ts, ps, t, 30, open_s) if open_s else None
         c15, c15b = change(ts, ps, t, 15), change(ts, ps, t - 15, 15)
         g = self.hw_g
-        grp = {}
-        for name, sel in (("bank", ("bank",)), ("it", ("it",)), ("energy", ("energy",))):
-            grp[name] = None if g is None else np.isin(g, sel)
-        if g is not None:
-            grp["other"] = ~np.isin(g, ("bank", "it", "energy"))
+        if g is None:
+            grp = {"bank": None, "it": None, "energy": None}
+        else:
+            cache = getattr(self, "_hw_grp_cache", None)
+            if cache is None or cache[0] is not g or len(g) != cache[1]:
+                grp = {name: np.isin(g, sel) for name, sel in (("bank", ("bank",)), ("it", ("it",)), ("energy", ("energy",)))}
+                grp["other"] = ~np.isin(g, ("bank", "it", "energy"))
+                self._hw_grp_cache = (g, len(g), grp)
+            else:
+                grp = cache[2]
         bn_now = value_at(self.bn_t, self.bn_p, t)
         bn = {lag: (100 * (bn_now / value_at(self.bn_t, self.bn_p, t - lag) - 1)
                     if bn_now and value_at(self.bn_t, self.bn_p, t - lag) else None) for lag in (60, 300)}
@@ -522,7 +535,12 @@ class Weather:
         now_ = lambda k, tol=TOL_S: value_at(*S(k), t, tol)                               # noqa: E731
         out = {}
         out["or45"] = self._orange(ts, ps, t, 45, open_s) if open_s else None
-        marks = [value_at(ts, ps, t - 60 * k) for k in range(61)]
+        marks = []
+        hi_m = bisect_right(ts, t)
+        for k in range(61):
+            x = t - 60 * k
+            hi_m = bisect_right(ts, x, 0, hi_m)
+            marks.append(ps[hi_m - 1] if hi_m > 0 and x - ts[hi_m - 1] <= TOL_S else None)
         rev = None
         if all(m is not None for m in marks):
             sg = [1 if x > 0 else -1 for x in (marks[k - 1] - marks[k] for k in range(1, 61)) if x != 0]
@@ -540,9 +558,21 @@ class Weather:
         i = bisect_right(et, t) - 1
         out["vwap_side_min"] = None
         if i >= 0 and t - et[i] <= TOL_S and ev[i] != 0:
-            s0, j = (ev[i] > 0), i
-            while j > 0 and (ev[j - 1] > 0) == s0 and ev[j - 1] != 0 and et[j] - et[j - 1] <= 120:
-                j -= 1
+            c = getattr(self, "_ext_run_c", None)
+            if c is not None and c[0] is et and i == c[1] and c[3] == et[i] and c[4] == ev[i]:
+                j = c[2]
+            elif c is not None and c[0] is et and i > c[1] and c[1] >= 0 and c[3] == et[c[1]] and c[4] == ev[c[1]]:
+                s0, j, pi, pj = (ev[i] > 0), i, c[1], c[2]
+                while j > 0 and (ev[j - 1] > 0) == s0 and ev[j - 1] != 0 and et[j] - et[j - 1] <= 120:
+                    j -= 1
+                    if j == pi and (ev[pi] > 0) == s0 and ev[pi] != 0:
+                        j = pj
+                        break
+            else:
+                s0, j = (ev[i] > 0), i
+                while j > 0 and (ev[j - 1] > 0) == s0 and ev[j - 1] != 0 and et[j] - et[j - 1] <= 120:
+                    j -= 1
+            self._ext_run_c = (et, i, j, et[i], ev[i])
             out["vwap_side_min"] = _r((t - et[j]) / 60.0, 1)
         out["skew_chg300"], out["term_chg300"] = _r(chg("skew", 300), 3), _r(chg("term", 300), 3)
         out["pcr"], out["pcr_chg30"] = _r(now_("pcr", 200), 3), _r(chg("pcr", 1800, 200), 3)

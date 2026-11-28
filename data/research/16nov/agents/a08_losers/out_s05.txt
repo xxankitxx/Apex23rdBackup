@@ -1,0 +1,85 @@
+account trades copied from a book other than c20_9y:
+       day  expiry  time_in  owner rr  entry  ret_pct     reason                      c20_9y_then  iv_vs_med  wall_ahead  wall_room  mins_open
+2026-10-19    True 09:28:51 c20_9s PE 131.75    -18.6  FWD_TRAIL  flat, 135 s after its last exit      25.61        70.3      491.0      13.83
+2026-10-19    True 12:26:31 c20_9t CE  74.55    -15.0         SL  flat, 549 s after its last exit       1.61        62.9        NaN     191.50
+2026-10-19    True 13:03:21 c20_9t CE  65.10      3.8 RENT_TRAIL   flat, 13 s after its last exit       1.03        68.3        NaN     228.33
+2026-10-19    True 14:33:20 c20_9s CE  41.60    -16.1         SL flat, 2624 s after its last exit       4.91        33.8       31.9     318.32
+2026-10-21   False 10:39:47 c20_9s CE 187.95     -3.8  FWD_TRAIL flat, 2913 s after its last exit       0.02        12.1       35.0      84.77
+2026-10-26   False 11:44:44 c20_9t PE 136.55      6.0 RENT_TRAIL  flat, 497 s after its last exit      -1.05       113.9       62.9     149.72
+2026-10-26   False 14:17:43 c20_9t CE 127.55      7.3 RENT_TRAIL  flat, 390 s after its last exit      -2.52        47.7       17.7     302.70
+2026-11-03    True 13:54:06 c20_9s PE  63.30    -13.9         SL flat, 1334 s after its last exit       3.77        13.8       13.0     279.08
+2026-11-03    True 14:18:35 c20_9s PE  48.25    -20.2         SL flat, 2803 s after its last exit       7.43        31.5        NaN     303.57
+2026-11-03    True 14:24:49 c20_9s PE  47.35    -15.1         SL flat, 3177 s after its last exit       7.53        28.9        NaN     309.80
+2026-11-03    True 14:34:43 c20_9t CE  60.95     10.7 RENT_TRAIL flat, 3771 s after its last exit       6.38         2.4        NaN     319.70
+2026-11-06   False 11:05:12 c20_9t PE 188.40      5.4 RENT_TRAIL  flat, 122 s after its last exit      -0.22       110.8        NaN     110.18
+2026-11-09    True 10:26:14 c20_9t PE 124.60      7.9 RENT_TRAIL  flat, 100 s after its last exit      -1.62        22.9      424.1      71.22
+2026-11-09    True 14:05:35 c20_9t CE  83.15    -16.5         SL  flat, 120 s after its last exit       1.85        42.2       59.5     290.57
+2026-11-09    True 14:30:40 c20_9s PE  78.70    -16.6         SL flat, 1625 s after its last exit      10.11        94.5      480.7     315.65
+2026-11-11   False 13:20:11 c20_9s PE 279.80     23.4  FWD_TRAIL flat, 1818 s after its last exit       0.23       315.0      290.7     245.17
+2026-11-11   False 14:15:15 c20_9s CE 245.70     -7.9  FWD_TRAIL  flat, 618 s after its last exit       0.05       223.0      269.6     300.23
+2026-11-12   False 11:12:40 c20_9v PE 223.50     10.7  FWD_TRAIL flat, 3689 s after its last exit      -0.22         4.9        0.7     117.65
+
+               n  winners    sum  mean
+expiry owner                          
+False  c20_9s  3        1   11.7   3.9
+       c20_9t  3        3   18.7   6.2
+       c20_9v  1        1   10.7  10.7
+True   c20_9s  6        0 -100.5 -16.8
+       c20_9t  5        3   -9.1  -1.8
+
+         n  winners    sum  mean
+expiry                          
+False    7        5   41.1   5.9
+True    11        3 -109.6 -10.0
+
+                                         n  winners   sum
+expiry c20_9y_then                                       
+False  flat, 122 s after its last exit   1        1   5.4
+       flat, 1818 s after its last exit  1        1  23.4
+       flat, 2913 s after its last exit  1        0  -3.8
+       flat, 3689 s after its last exit  1        1  10.7
+       flat, 390 s after its last exit   1        1   7.3
+       flat, 497 s after its last exit   1        1   6.0
+       flat, 618 s after its last exit   1        0  -7.9
+True   flat, 100 s after its last exit   1        1   7.9
+       flat, 120 s after its last exit   1        0 -16.5
+       flat, 13 s after its last exit    1        1   3.8
+       flat, 1334 s after its last exit  1        0 -13.9
+       flat, 135 s after its last exit   1        0 -18.6
+       flat, 1625 s after its last exit  1        0 -16.6
+       flat, 2624 s after its last exit  1        0 -16.1
+       flat, 2803 s after its last exit  1        0 -20.2
+       flat, 3177 s after its last exit  1        0 -15.1
+       flat, 3771 s after its last exit  1        1  10.7
+       flat, 549 s after its last exit   1        0 -15.0
+
+pool against c20_9y alone, by day:
+day         expiry  pool    9y_alone  diff   pool_trades  9y_trades
+2026-10-19  True     +21.8    +99.6   +77.9    18   14
+2026-10-21  False    +48.1    +51.1    +3.0     5    4
+2026-10-26  False   +260.9   +217.2   -43.8     6    4
+2026-10-27  True    +532.0   +532.0    +0.0    13   13
+2026-10-29  False    +24.8    +24.8    +0.0     4    4
+2026-11-03  True     -36.3     -2.4   +33.9    13    9
+2026-11-04  False    -26.7    -26.7    +0.0     5    5
+2026-11-06  False   +100.2    +94.2    -6.0     4    3
+2026-11-09  True     +43.2    +57.1   +13.9    22   20
+2026-11-11  False     +9.0     -4.8   -13.8     4    3
+2026-11-12  False     -4.0     -4.3    -0.3     4    4
+2026-11-13  False    -23.5    -23.5    +0.0     4    4
+2026-11-16  False    -14.1    -14.1    +0.0     1    1
+
+c20_9y alone against the pool:
+new - old: sum +64.8, mean +4.98 a day, better on 4, worse on 4, same on 5; sign-flip p 0.602
+  10-19 +78  10-21 +3  10-26 -44  10-27 +0  10-29 +0  11-03 +34  11-04 +0  11-06 -6  11-09 +14  11-11 -14  11-12 -0  11-13 +0  11-16 +0
+expiry days only:
+new - old: sum +125.7, mean +31.41 a day, better on 3, worse on 0, same on 1; sign-flip p 0.247
+  10-19 +78  10-27 +0  11-03 +34  11-09 +14
+normal days only:
+new - old: sum -60.9, mean -6.76 a day, better on 1, worse on 4, same on 4; sign-flip p 0.185
+  10-21 +3  10-26 -44  10-29 +0  11-04 +0  11-06 -6  11-11 -14  11-12 -0  11-13 +0  11-16 +0
+
+c20_9y trades the pooled account did not take:
+  2026-11-09 10:27:17 PE entry 102.5 ret -14.6 COUNCIL FWD_TRAIL
+  2026-11-11 14:17:26 CE entry 263.2 ret -3.4 COUNCIL FWD_TRAIL
+  2026-11-12 11:49:21 PE entry 224.2 ret +10.3 COUNCIL FWD_TRAIL

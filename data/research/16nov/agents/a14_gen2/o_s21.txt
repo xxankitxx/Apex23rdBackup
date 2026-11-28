@@ -1,0 +1,26 @@
+BASELINE
+sum +935.5 %  (without best day +403.5)  days up 8/13  worst -36.3  trades 103  winners 54  losers 49  win rate 52%  expiry +560.7 normal +374.8
+  10-19 +22  10-21 +48  10-26 +261  10-27 +532  10-29 +25  11-03 -36  11-04 -27  11-06 +100  11-09 +43  11-11 +9  11-12 -4  11-13 -24  11-16 -14
+  owners: {'c20_9y': 85, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+
+A: n02_ctl_mr behind the c20 books, only while range mode is on
+sum +1412.1 %  (without best day +638.6)  days up 10/13  worst -36.3  trades 331  winners 189  losers 142  win rate 57%  expiry +958.9 normal +453.2
+  10-19 +88  10-21 +68  10-26 +263  10-27 +773  10-29 +25  11-03 -36  11-04 -32  11-06 +100  11-09 +134  11-11 +4  11-12 +10  11-13 -10  11-16 +25
+  owners: {'n02_ctl_mr': 232, 'c20_9y': 81, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+new - old: sum +476.5, mean +36.66 a day, better on 8, worse on 2, same on 3; sign-flip p 0.014
+  10-19 +66  10-21 +20  10-26 +2  10-27 +241  10-29 +0  11-03 +0  11-04 -6  11-06 +0  11-09 +91  11-11 -5  11-12 +14  11-13 +14  11-16 +39
+
+B: p02_top1 behind the c20 books
+sum +1066.9 %  (without best day +458.4)  days up 8/13  worst -23.5  trades 158  winners 89  losers 69  win rate 56%  expiry +714.1 normal +352.7
+  10-19 +22  10-21 +48  10-26 +261  10-27 +608  10-29 +22  11-03 -10  11-04 -16  11-06 +60  11-09 +94  11-11 +9  11-12 -4  11-13 -24  11-16 -4
+  owners: {'c20_9y': 84, 'p02_top1': 56, 'c20_9s': 9, 'c20_9t': 8, 'c20_9v': 1}
+new - old: sum +131.3, mean +10.10 a day, better on 5, worse on 2, same on 6; sign-flip p 0.258
+  10-19 +0  10-21 +0  10-26 +0  10-27 +76  10-29 -2  11-03 +27  11-04 +10  11-06 -41  11-09 +50  11-11 +0  11-12 +0  11-13 +0  11-16 +10
+
+A, the shuffle test on the fade's own trades (block = range mode off or unknown):
+veto on ['n02_ctl_mr']: blocks 676 of 980 trades (349 losers, 327 winners, sum +19.8 %, on 13 days); kept win rate 0.549 (all 0.504), kept mean 0.51 (all 0.18); shuffle p 0.078
+  blocked by day: {'2026-10-19': [22, 23.5], '2026-10-21': [79, 24.0], '2026-10-26': [75, -14.2], '2026-10-27': [40, 32.0], '2026-10-29': [58, -17.8], '2026-11-03': [52, -75.9], '2026-11-04': [29, -5.7], '2026-11-06': [112, 61.9], '2026-11-09': [46, -45.5], '2026-11-11': [58, -10.6], '2026-11-12': [39, 14.5], '2026-11-13': [37, -7.1], '2026-11-16': [29, 40.7]}
+
+last five sessions: baseline 10.6  A 162.8  B 71.6
+A: n02_ctl_mr trades taken 232 on 10 days, winners 136, losers 96, mean +0.84 % a trade; account losers 142 of 331 trades (baseline 49 of 103)
+B: p02_top1 trades taken 56 on 7 days, winners 35, losers 21, mean +1.59 % a trade; account losers 69 of 158 trades (baseline 49 of 103)

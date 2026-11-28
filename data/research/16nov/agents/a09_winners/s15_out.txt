@@ -1,0 +1,22 @@
+c20_9y     expiry er_day cut 0.05: below n  17 mean  +9.60 sum  +163.2 winners  9 | at or above n  35 mean  +6.26 sum  +219.1 winners 21 | days with both sides 3, 'below' better on 2 | within-day p (one-sided) 0.519
+c20_9y     expiry er_day cut 0.08: below n  27 mean +14.18 sum  +382.8 winners 18 | at or above n  25 mean  -0.02 sum    -0.6 winners 12 | days with both sides 3, 'below' better on 3 | within-day p (one-sided) 0.024
+c20_9y     expiry er_day cut 0.12: below n  35 mean +11.08 sum  +387.7 winners 21 | at or above n  17 mean  -0.32 sum    -5.4 winners  9 | days with both sides 2, 'below' better on 2 | within-day p (one-sided) 0.077
+c20_9y     normal er_day cut 0.05: below n   7 mean  +7.71 sum   +54.0 winners  2 | at or above n  25 mean  +8.06 sum  +201.6 winners 12 | days with both sides 5, 'below' better on 2 | within-day p (one-sided) 0.146
+c20_9y     normal er_day cut 0.08: below n  14 mean  +9.37 sum  +131.2 winners  5 | at or above n  18 mean  +6.91 sum  +124.4 winners  9 | days with both sides 5, 'below' better on 3 | within-day p (one-sided) 0.087
+c20_9y     normal er_day cut 0.12: below n  20 mean  +6.95 sum  +138.9 winners  8 | at or above n  12 mean  +9.72 sum  +116.7 winners  6 | days with both sides 5, 'below' better on 4 | within-day p (one-sided) 0.095
+
+c20_9x     expiry er_day cut 0.05: below n  18 mean  +8.14 sum  +146.5 winners  9 | at or above n  39 mean  +3.94 sum  +153.8 winners 21 | days with both sides 3, 'below' better on 2 | within-day p (one-sided) 0.552
+c20_9x     expiry er_day cut 0.08: below n  28 mean +13.08 sum  +366.2 winners 18 | at or above n  29 mean  -2.27 sum   -65.9 winners 12 | days with both sides 3, 'below' better on 3 | within-day p (one-sided) 0.024
+c20_9x     expiry er_day cut 0.12: below n  39 mean  +8.20 sum  +319.7 winners 21 | at or above n  18 mean  -1.07 sum   -19.3 winners  9 | days with both sides 3, 'below' better on 2 | within-day p (one-sided) 0.231
+c20_9x     normal er_day cut 0.05: below n   9 mean  +7.72 sum   +69.5 winners  3 | at or above n  24 mean  +8.78 sum  +210.6 winners 12 | days with both sides 4, 'below' better on 1 | within-day p (one-sided) 0.179
+c20_9x     normal er_day cut 0.08: below n  15 mean +10.36 sum  +155.4 winners  6 | at or above n  18 mean  +6.93 sum  +124.7 winners  9 | days with both sides 5, 'below' better on 3 | within-day p (one-sided) 0.134
+c20_9x     normal er_day cut 0.12: below n  21 mean  +7.78 sum  +163.5 winners  9 | at or above n  12 mean  +9.72 sum  +116.7 winners  6 | days with both sides 5, 'below' better on 4 | within-day p (one-sided) 0.150
+
+conductor  expiry er_day cut 0.05: below n  19 mean  +6.84 sum  +130.0 winners  9 | at or above n  42 mean  +4.19 sum  +175.8 winners 24 | days with both sides 3, 'below' better on 2 | within-day p (one-sided) 0.616
+conductor  expiry er_day cut 0.08: below n  31 mean +10.92 sum  +338.5 winners 19 | at or above n  30 mean  -1.09 sum   -32.6 winners 14 | days with both sides 3, 'below' better on 3 | within-day p (one-sided) 0.063
+conductor  expiry er_day cut 0.12: below n  43 mean  +7.04 sum  +302.7 winners 23 | at or above n  18 mean  +0.18 sum    +3.2 winners 10 | days with both sides 3, 'below' better on 2 | within-day p (one-sided) 0.286
+conductor  normal er_day cut 0.05: below n  10 mean  +7.55 sum   +75.5 winners  4 | at or above n  27 mean  +7.94 sum  +214.4 winners 14 | days with both sides 6, 'below' better on 2 | within-day p (one-sided) 0.220
+conductor  normal er_day cut 0.08: below n  18 mean  +8.87 sum  +159.7 winners  8 | at or above n  19 mean  +6.85 sum  +130.2 winners 10 | days with both sides 5, 'below' better on 3 | within-day p (one-sided) 0.231
+conductor  normal er_day cut 0.12: below n  24 mean  +6.99 sum  +167.8 winners 11 | at or above n  13 mean  +9.39 sum  +122.1 winners  7 | days with both sides 5, 'below' better on 4 | within-day p (one-sided) 0.189
+
+tests in this script: up to 18

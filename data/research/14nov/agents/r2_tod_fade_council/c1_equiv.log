@@ -1,0 +1,6 @@
+arena 74 bank 74
+{'both': 74, 'left_only': 0, 'right_only': 0}
+max |ret diff| 0.0 i_out equal True
+Empty DataFrame
+Columns: [day, i_in, i_out_a, side, ret_a, i_out_b, ret_b, _merge]
+Index: []

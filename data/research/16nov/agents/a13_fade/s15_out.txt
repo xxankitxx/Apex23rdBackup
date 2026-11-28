@@ -1,0 +1,35 @@
+thrust only after 11:15 (no idle gate)         sum   +909.3 diff   -26.2 (w/o best day  -112.7) better 1 worse 2 p 0.75 | acct trades 119 W57 L62 c20 99 | extra 20 (W 7, 3 days, own sum +121)
+        diff by day: 10-26 -104  11-06 +86  11-16 -9
+thrust only after 11:45 (no idle gate)         sum  +1000.3 diff   +64.8 (w/o best day   -24.1) better 1 worse 2 p 1.00 | acct trades 118 W58 L60 c20 100 | extra 18 (W 7, 3 days, own sum +146)
+        diff by day: 10-26 -15  11-06 +89  11-16 -9
+thrust only after 12:15 (no idle gate)         sum  +1012.4 diff   +76.8 (w/o best day   -15.4) better 2 worse 1 p 0.75 | acct trades 114 W57 L57 c20 100 | extra 14 (W 6, 3 days, own sum +116)
+        diff by day: 10-26 +16  11-06 +92  11-16 -31
+thrust only after 12:45 (no idle gate)         sum  +1002.6 diff   +67.1 (w/o best day   -42.9) better 1 worse 2 p 1.00 | acct trades 111 W57 L54 c20 100 | extra 11 (W 6, 3 days, own sum +134)
+        diff by day: 10-26 -32  11-06 +110  11-16 -11
+thrust only after 13:15 (no idle gate)         sum   +833.0 diff  -102.6 (w/o best day  -102.6) better 0 worse 3 p 0.25 | acct trades 108 W54 L54 c20 100 | extra 8 (W 3, 3 days, own sum +56)
+        diff by day: 10-26 -87  11-06 -5  11-16 -11
+thrust 150-300 min after the open (no idle gate) sum  +1059.6 diff  +124.1 (w/o best day   +35.2) better 2 worse 1 p 0.50 | acct trades 116 W58 L58 c20 101 | extra 15 (W 6, 3 days, own sum +155)
+        diff by day: 10-26 +44  11-06 +89  11-16 -9
+thrust 165-330 min after the open (no idle gate) sum  +1002.7 diff   +67.2 (w/o best day    -2.6) better 2 worse 1 p 0.75 | acct trades 115 W58 L57 c20 100 | extra 15 (W 7, 3 days, own sum +161)
+        diff by day: 10-26 -15  11-06 +70  11-16 +12
+thrust 135-285 min after the open (no idle gate) sum   +965.4 diff   +29.9 (w/o best day   -68.7) better 1 worse 2 p 1.00 | acct trades 116 W57 L59 c20 101 | extra 15 (W 5, 3 days, own sum +64)
+        diff by day: 10-26 -60  11-06 +99  11-16 -9
+idle>=30 and after 150 min                     sum   +951.8 diff   +16.2 (w/o best day   -91.0) better 2 worse 1 p 0.75 | acct trades 109 W55 L54 c20 101 | extra 8 (W 3, 3 days, own sum +76)
+        diff by day: 10-26 -103  11-06 +107  11-16 +12
+idle>=30 and after 120 min                     sum   +951.8 diff   +16.2 (w/o best day   -91.0) better 2 worse 1 p 0.75 | acct trades 109 W55 L54 c20 101 | extra 8 (W 3, 3 days, own sum +76)
+        diff by day: 10-26 -103  11-06 +107  11-16 +12
+idle>=45 and after 120 min                     sum   +939.8 diff    +4.2 (w/o best day    -8.1) better 2 worse 1 p 0.75 | acct trades 108 W56 L52 c20 102 | extra 6 (W 3, 3 days, own sum +86)
+        diff by day: 10-26 +1  11-06 -9  11-16 +12
+idle>=60 and after 120 min                     sum  +1148.1 diff  +212.6 (w/o best day   +89.1) better 3 worse 0 p 0.25 | acct trades 108 W58 L50 c20 103 | extra 5 (W 4, 3 days, own sum +108)
+        diff by day: 10-26 +70  11-06 +124  11-16 +19
+no c20 pool trigger in the last 45 min         sum  +1003.8 diff   +68.2 (w/o best day   -22.5) better 1 worse 2 p 1.00 | acct trades 116 W58 L58 c20 100 | extra 16 (W 7, 3 days, own sum +136)
+        diff by day: 10-26 -2  11-06 +91  11-16 -21
+no c20 pool trigger in the last 60 min         sum   +986.5 diff   +51.0 (w/o best day   -41.2) better 2 worse 1 p 0.75 | acct trades 114 W59 L55 c20 101 | extra 13 (W 7, 3 days, own sum +140)
+        diff by day: 10-26 -47  11-06 +92  11-16 +5
+no c20 pool trigger in the last 75 min         sum   +988.7 diff   +53.1 (w/o best day   -56.9) better 1 worse 2 p 1.00 | acct trades 112 W57 L55 c20 101 | extra 11 (W 5, 3 days, own sum +132)
+        diff by day: 10-26 -48  11-06 +110  11-16 -9
+no c20 pool trigger in the last 90 min         sum   +938.2 diff    +2.7 (w/o best day  -107.3) better 1 worse 2 p 1.00 | acct trades 111 W56 L55 c20 101 | extra 10 (W 4, 3 days, own sum +113)
+        diff by day: 10-26 -98  11-06 +110  11-16 -9
+no c20 pool trigger in the last 120 min        sum   +959.6 diff   +24.0 (w/o best day    -5.2) better 1 worse 1 p 1.00 | acct trades 108 W57 L51 c20 102 | extra 6 (W 4, 2 days, own sum +99)
+        diff by day: 11-06 -5  11-16 +29
+variants: 17

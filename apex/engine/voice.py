@@ -105,10 +105,40 @@ class Voice:
 
     def _lead(self, eng):
         c = getattr(eng, "conductor", None)
+        if c is None:
+            return None, None
+        from .conductor import BOOK
+        day = getattr(c, "day", None)
+        regime_mode = getattr(c, "regime_mode", False) or (getattr(c, "name", None) == BOOK and day and day >= "2026-11-21")
+        dte0 = getattr(eng, "dte0", False)
+        if not dte0:
+            for ad in (getattr(eng, "_council_ad", {}) or {}).values():
+                if getattr(getattr(ad, "D", None), "dte0", False):
+                    dte0 = True
+                    break
+
+        from .conductor import ONLY_POOL, REGIME_V2_FROM, REGIME_V2_NORMAL_BOOKS, REGIME_V2_EXPIRY_BOOKS
+        v2 = bool(day and str(day) >= REGIME_V2_FROM)
         for m in (c.members if c is not None else ()):
-            ad = self._adapter(eng, m["book"])
+            book = m["book"]
+            if v2 and (regime_mode or getattr(c, "name", None) == BOOK):
+                allowed = REGIME_V2_EXPIRY_BOOKS if dte0 else REGIME_V2_NORMAL_BOOKS
+                if book not in allowed:
+                    continue
+                ad = self._adapter(eng, book)
+                if ad is not None and getattr(ad, "strat", None) is not None:
+                    return book, ad
+                return book, ad
+            if regime_mode and day and day >= "2026-11-21":
+                if not dte0 and book not in ("t28_fill", "t28_fwd", "adv_expand"):
+                    continue
+                if dte0 and book in ("t28_fill", "t28_fwd"):
+                    continue
+            ad = self._adapter(eng, book)
             if ad is not None and getattr(ad, "strat", None) is not None:
-                return m["book"], ad
+                return book, ad
+            elif regime_mode and not dte0 and book in ("t28_fill", "t28_fwd"):
+                return book, ad
         return None, None
 
     def _trigger(self, s, D, i):
@@ -249,6 +279,15 @@ class Voice:
     # ── the held position ──────────────────────────────────────────────────────
     def _hold(self, ctx, pos, now):
         r = pos.get("rules") or {}
+        policy = (pos.get("conviction") or {}).get("execution_policy") or {}
+        if not r and policy.get("source") == "apex_edge":
+            e = float(pos["entry"])
+            stop = policy.get("premium_stop_pct")
+            held = max(0.0, now - float(pos["t_in"]))
+            hold = policy.get("max_hold_s")
+            r = {"sl_pct": stop, "sl_px": e * (1 - stop / 100) if stop is not None else None,
+                 "clock_left_s": max(0.0, hold - held) if hold else None,
+                 "held_s": held, "peak_pct": 100 * float(pos.get("peak_pts") or 0) / e}
         o = (ctx.get("by_key") or {}).get(pos.get("key")) or {}
         bid = o.get("bid")
         age = o.get("age")
@@ -269,6 +308,10 @@ class Voice:
         dl = abs(o.get("delta") or 0.5)
         ret = 100.0 * (bid / e - 1.0) if bid else None
         ex = []
+        if policy.get("source") == "apex_edge" and policy.get("premium_target_pct") is not None:
+            target = float(policy["premium_target_pct"])
+            ex.append({"kind": "TARGET", "label": f"premium target +{target:g} %",
+                       "px": e * (1 + target / 100)})
         if _fin(r.get("sl_px")):
             ex.append({"kind": "SL", "label": f"premium stop -{r.get('sl_pct') or 15:.0f} %", "px": _f(r["sl_px"], 2),
                        "away_px": _f(bid - r["sl_px"], 2) if bid else None})
@@ -314,12 +357,26 @@ class Voice:
         else:
             self._level = (shown, cand, now)
         floor_arm = r.get("be_arm_pct")
+        earned_fl = pos.get("earned_floor_pct")
+        if earned_fl is None and _fin(r.get("floor_pct")):
+            earned_fl = r["floor_pct"]
+        gt_t = pos.get("gt_peak_t")
+        stall_s = int(now - gt_t) if (gt_t is not None and now >= gt_t) else None
+        held_s = r.get("held_s")
+        if held_s is None and pos.get("t_in") is not None:
+            held_s = max(0.0, now - float(pos["t_in"]))
+        exit_pending = bool(pos.get("pending"))
         return {"key": pos.get("key"), "rr": pos.get("rr"), "strike": pos.get("strike"), "lots": pos.get("lots"),
                 "entry": _f(e, 2), "bid": _f(bid, 2), "ret_pct": _f(ret), "peak_pct": _f(r.get("peak_pct")),
-                "since": pos.get("time_in"), "src": pos.get("src"), "held_s": _f(r.get("held_s"), 0),
+                "since": pos.get("time_in"), "src": pos.get("src"), "held_s": _f(held_s, 0) if _fin(held_s) else None,
                 "exits": ex, "nearest": near_kind, "level": self._level[0],
                 "stale": stale, "quote_age_s": _f(age, 0) if _fin(age) else None,
                 "floor_arms_pct": _f(floor_arm, 0) if not _fin(r.get("floor_px")) else None,
+                "earned_floor_pct": _f(earned_fl, 2) if _fin(earned_fl) else None,
+                "stall_s": stall_s,
+                "exit_pending": exit_pending,
+                "exit_requested": exit_pending,
+                "conviction": pos.get("conviction"),
                 "mode": r.get("mode")}
 
     # ── words ──────────────────────────────────────────────────────────────────
@@ -338,7 +395,9 @@ class Voice:
         firsts = []
         for x in h["exits"]:
             if x["kind"] == "SL":
-                firsts.append(f"bid {x['px']:.2f} (my -15 % stop)")
+                firsts.append(f"bid {x['px']:.2f} ({x.get('label') or 'configured premium stop'})")
+            elif x["kind"] == "TARGET":
+                firsts.append(f"premium {x['px']:.2f} ({x['label']})")
             elif x["kind"] == "FWD_TRAIL":
                 firsts.append(f"forward back to {x['fwd_level']:,.0f}" +
                               (f" ({x['away_fwd']:.0f} pts away)" if x.get("away_fwd") is not None else ""))
@@ -361,6 +420,12 @@ class Voice:
             lines.append("My floor is above my entry: this trade can no longer lose much.")
         elif not stale:
             lines.append("Nothing says sell yet. I hold.")
+        if not stale and h.get("conviction"):
+            cv = h["conviction"]
+            lines.insert(0, f"Directive: {cv.get('directive')}. {cv.get('guidance_detail')}")
+            plan_text = (cv.get("premium_plan") or {}).get("commentary")
+            if not plan_text:
+                lines.insert(1, "Target probabilities are not calibrated; a heuristic score does not establish a +20% or +30% runner.")
         if stale == "gap":
             lines.insert(0, "The data has a gap. The price I show is old, and I can sell only on a fresh one.")
         elif stale == "old":
@@ -421,15 +486,121 @@ class Voice:
             lines.append(f"From here I fired within 10 minutes {_odds_words(p)} ({P_FIRE_NOTE}).")
         return head, lines[:4]
 
+    def _view_non_council(self, eng, ctx, cb, now, name):
+        """Render truthful live status when the lead pool book is non-council (ad is None),
+        so the Conductor card never claims 'The Conductor is not running.' while trading."""
+        from datetime import datetime
+        c = getattr(eng, "conductor", None)
+        i = int(now)
+        if self._last_i == i:
+            return self.v
+        self._last_i = i
+        self.v = None
+        now_dt = ctx.get("now_dt") or getattr(eng, "now_dt", None)
+        if now_dt is None:
+            now_dt = datetime.fromtimestamp(now, config.IST)
+        hm = now_dt.hour * 60 + now_dt.minute + now_dt.second / 60.0
+        out = {"v": 1, "t": now, "time": now_dt.strftime("%H:%M:%S"), "lead": name or "conductor",
+               "capital": round(float(cb.capital)), "day": self._day(cb),
+               "recent": list(getattr(c, "recent", ()) or ())[-5:]}
+        if cb.pos:
+            h = self._hold(ctx, cb.pos, now)
+            out["hold"] = h
+            out["mode"] = "EXITING" if h["level"] == "EXITING" else "HOLDING"
+            out["headline"], out["lines"] = self._say_hold(h)
+            self._closed = None
+        elif cb.ctl.get("owner"):
+            own = cb.ctl["owner"]
+            self._level = (None, None, 0.0)
+            out["mode"] = "PENDING"
+            out["headline"] = f"My trigger fired at {own.get('time') or ''} via {own.get('book')}. I am buying at the next print."
+            out["lines"] = [str(own.get("why") or "")]
+        else:
+            self._level = (None, None, 0.0)
+            t = cb.trades[-1] if cb.trades else None
+            if t is not None and (self._closed is None or self._closed[0] != t.get("t_out")):
+                self._closed = (t.get("t_out"), t)
+            bo = (ctx.get("blackout") or {}).get("on")
+            if hm >= config.mins(config.MARKET_CLOSE):
+                out["mode"], out["headline"], out["lines"] = "STOOD_DOWN", "The session is over. I am done for today.", []
+            elif hm < config.mins(config.MARKET_OPEN):
+                out["mode"], out["headline"], out["lines"] = "STOOD_DOWN", "The market is not open yet.", []
+            elif bo:
+                out["mode"], out["headline"], out["lines"] = "PAUSED", "The data has a gap. I take no entry until it is clean.", []
+            elif ctx.get("kill"):
+                out["mode"], out["headline"], out["lines"] = "PAUSED", "The kill switch is on. I take no entries.", []
+            elif hm < 9 * 60 + 16:
+                out["mode"], out["headline"], out["lines"] = "STOOD_DOWN", "I start watching at 09:16.", []
+            elif hm >= config.mins(config.LAST_ENTRY):
+                out["mode"] = "STOOD_DOWN"
+                out["headline"] = f"I take no new entries after {config.LAST_ENTRY[0]:02d}:{config.LAST_ENTRY[1]:02d}. I am done for today."
+                out["lines"] = []
+            elif ctx.get("spot") is None and ctx.get("fut") is None:
+                out["mode"], out["headline"], out["lines"] = "PAUSED", "The spot and futures quotes are missing. I wait.", []
+            else:
+                pb = (ctx.get("pb") or getattr(eng, "_pb_view", None) or {})
+                day = ctx.get("day") or {}
+                dte0 = bool(getattr(eng, "dte0", False))
+                books = []
+                for m in (c.members if c is not None else ()):
+                    bn = m["book"]
+                    b = eng.books.get(bn) if getattr(eng, "books", None) else None
+                    row = {"book": bn, "ready": True, "veto": None, "text": "ready"}
+                    if b is None:
+                        row.update(ready=False, text="not running")
+                    elif b.pos or b.ctl.get("pending_entry"):
+                        row.update(ready=False, text="holding its own copy")
+                    books.append(row)
+                mode = "WAITING"
+                lines = []
+                sp = ctx.get("spot")
+                if pb.get("ok") and pb.get("rng"):
+                    imp_pts = pb.get("rng") or 0.0
+                    d_imp = pb.get("d") or 1
+                    side_word = "CALL" if d_imp > 0 else "PUT"
+                    ext_px = pb.get("hi") if d_imp > 0 else pb.get("lo")
+                    if sp is not None and ext_px is not None and imp_pts > 0:
+                        ret_f = (ext_px - sp) * d_imp / imp_pts
+                        if ret_f >= 0.45:
+                            mode = "ARMED"
+                            head = f"Watching a {imp_pts:.0f}-pt impulse for a {side_word} pullback entry (pullback {ret_f * 100:.0f}%)."
+                        else:
+                            head = f"Active ({'expiry' if dte0 else 'normal'} session). Monitoring {side_word} impulse of {imp_pts:.0f} pts via {', '.join(m['book'] for m in c.members)}."
+                    else:
+                        head = f"Active ({'expiry' if dte0 else 'normal'} session). Waiting for an eligible signal across {', '.join(m['book'] for m in c.members)}."
+                else:
+                    head = f"Active ({'expiry' if dte0 else 'normal'} session). Waiting for an eligible trigger across {', '.join(m['book'] for m in c.members)}."
+                if day.get("or_done") and day.get("or_hi") and day.get("or_lo"):
+                    lines.append(f"Opening range: {day['or_lo']:.1f} – {day['or_hi']:.1f}" + (f" (spot {sp:.1f})." if sp else "."))
+                elif getattr(c, "reason", None):
+                    lines.append(str(c.reason))
+                out.update(mode=mode, books=books, headline=head, lines=lines)
+            if self._closed is not None and now - float(self._closed[0] or 0) < 120 and _fin(self._closed[1].get("exit")):
+                t = self._closed[1]
+                out["closed"] = {"exit": t.get("exit"), "ret_pct": _f(t.get("ret_pct")), "reason": t.get("reason"),
+                                 "time": t.get("time_out")}
+                out["lines"].insert(0, f"I sold at {t.get('exit'):.2f} ({_f(t.get('ret_pct')) or 0.0:+.1f} %) at {t.get('time_out')}, "
+                                       f"{_reason_words(t.get('reason'))}.")
+        out["lines"] = [x for x in out.get("lines") or [] if x][:5]
+        from .decision_commentary import paragraph
+        out["commentary"] = paragraph(out, getattr(c, "reason", None))
+        self.v = out
+        return out
+
     # ── once a second ──────────────────────────────────────────────────────────
     def view(self, eng, ctx):
         from . import conductor as conductor_mod
         now = float(ctx.get("now_s") or time.time())
         cb = eng.books.get(conductor_mod.BOOK) if getattr(eng, "books", None) else None
+        c = getattr(eng, "conductor", None)
         name, ad = self._lead(eng)
-        if cb is None or ad is None:
+        if cb is None or c is None or not getattr(c, "members", None):
             self.v = {"v": 1, "mode": "OFF", "headline": "The Conductor is not running.", "lines": []}
+            from .decision_commentary import paragraph
+            self.v["commentary"] = paragraph(self.v)
             return self.v
+        if ad is None:
+            return self._view_non_council(eng, ctx, cb, now, name)
         D, s = ad.D, ad.strat
         i = int(now - D.t_open)
         if self._last_i == i:
@@ -513,6 +684,8 @@ class Voice:
                 out["lines"].insert(0, f"I sold at {t.get('exit'):.2f} ({_f(t.get('ret_pct')) or 0.0:+.1f} %) at {t.get('time_out')}, "
                                        f"{_reason_words(t.get('reason'))}.")
         out["lines"] = [x for x in out.get("lines") or [] if x][:5]
+        from .decision_commentary import paragraph
+        out["commentary"] = paragraph(out, getattr(c, "reason", None))
         self.v = out
         return out
 

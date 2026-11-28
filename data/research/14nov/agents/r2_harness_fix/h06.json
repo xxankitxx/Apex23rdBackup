@@ -1,0 +1,70 @@
+{
+ "legacy_equals_arena": {
+  "fixed_legacy": 73,
+  "arena": 73,
+  "identical": true
+ },
+ "fixed_window": [
+  {
+   "idea": "xfade (fixed harness)",
+   "split": "window",
+   "days": "normal",
+   "sessions": 14,
+   "trades": 86,
+   "per_day": 6.14,
+   "winners": 26.7,
+   "per_trade": -1.1,
+   "day_sum": -88.5,
+   "mean_day": -6.32,
+   "t": -1.16,
+   "days_up": 5.0,
+   "days_down": 9.0,
+   "worst_day": -33.8,
+   "best_day": 24.8,
+   "champ_trades": 56,
+   "champ_day_sum": 329.8,
+   "champ_winners": 41.1,
+   "pooled_trades": 108,
+   "pooled_day_sum": 326.8,
+   "pooled_winners": 39.8,
+   "pooled_gain": -3.0,
+   "preempted": 10,
+   "pooled_gain_first": -62.3,
+   "null_gain": 41.8,
+   "null_sd": 86.0,
+   "gain_z": -0.52
+  },
+  {
+   "idea": "xfade (fixed harness)",
+   "split": "window",
+   "days": "expiry",
+   "sessions": 4,
+   "trades": 0,
+   "per_day": null,
+   "winners": null,
+   "per_trade": null,
+   "day_sum": null,
+   "mean_day": null,
+   "t": null,
+   "days_up": null,
+   "days_down": null,
+   "worst_day": null,
+   "best_day": null,
+   "champ_trades": 90,
+   "champ_day_sum": -82.2,
+   "champ_winners": 35.6,
+   "pooled_trades": 90,
+   "pooled_day_sum": -82.2,
+   "pooled_winners": 35.6,
+   "pooled_gain": 0.0,
+   "preempted": 0,
+   "pooled_gain_first": 0.0,
+   "null_gain": 0.0,
+   "null_sd": 0.0,
+   "gain_z": null
+  }
+ ],
+ "drops_fixed": {
+  "no_strike": 28
+ }
+}

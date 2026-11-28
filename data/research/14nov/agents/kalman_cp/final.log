@@ -1,0 +1,11 @@
+         idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+F1_cusum_flip judged normal        90     128     1.42     39.8       1.48    211.3      2.35  1.03       28      -37.4          375.8           451.3         75.5            331            37.2           36.2
+F1_cusum_flip judged expiry         5       4     0.80      0.0     -10.69    -42.2     -8.43 -2.27        0      -18.5            0.0           -42.2        -42.2              4             0.0            NaN
+F1_cusum_flip window normal        14      37     2.64     40.5      -1.06    -46.6     -3.33 -0.70        5      -29.2          272.2           352.0         79.8             76            46.1           40.0
+F1_cusum_flip window expiry         4      18     4.50     38.9       0.54    -10.6     -2.66 -0.34        2      -24.6           95.7           155.0         59.3             85            37.6           38.8
+             idea  split   days  sessions  trades  per_day  winners  per_trade  day_sum  mean_day     t  days_up  worst_day  champ_day_sum  pooled_day_sum  pooled_gain  pooled_trades  pooled_winners  champ_winners
+F2_drift_reversal judged normal        90     193     2.14     35.8       0.86    177.4      1.97  0.67       25      -38.1          375.8           450.7         74.9            374            35.0           36.2
+F2_drift_reversal judged expiry         5       5     1.00      0.0      -8.72    -43.0     -8.60 -2.38        0      -18.5            0.0           -43.0        -43.0              5             0.0            NaN
+F2_drift_reversal window normal        14      53     3.79     43.4       0.45     -9.7     -0.69 -0.16        5      -21.9          272.2           344.1         71.9             82            43.9           40.0
+F2_drift_reversal window expiry         4      18     4.50     38.9       0.54    -10.6     -2.66 -0.34        2      -24.6           95.7           155.0         59.3             85            37.6           38.8
+done final

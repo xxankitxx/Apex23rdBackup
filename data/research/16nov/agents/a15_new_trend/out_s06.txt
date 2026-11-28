@@ -1,0 +1,27 @@
+(1) fast path equals the class on all 12 sessions: True 26 trades
+
+(2) neighbourhood (default: W 900, G 60, C 0.6, M0 0.0015, BUF 1.0, REARM 900)
+default          trades  26 days 12 up  6 win  46 % mean +7.36 day-sum  +216.5 w/o best   +51.3 normal   +40.7 expiry  +175.8 | pooled diff   +51.8 (better 4, worse 6) took 20
+W=600 C=0.5      trades  36 days 12 up  7 win  47 % mean +7.92 day-sum  +327.8 w/o best  +137.7 normal  +126.8 expiry  +201.0 | pooled diff  -182.2 (better 3, worse 8) took 26
+W=600 C=0.6      trades  48 days 12 up  9 win  48 % mean +7.43 day-sum  +396.6 w/o best  +229.7 normal  +202.6 expiry  +193.9 | pooled diff   +89.2 (better 5, worse 7) took 37
+W=600 C=0.7      trades  64 days 12 up  7 win  42 % mean +4.56 day-sum  +336.6 w/o best  +180.2 normal  +171.3 expiry  +165.3 | pooled diff  +150.9 (better 5, worse 7) took 45
+W=900 C=0.5      trades  19 days 10 up  5 win  47 % mean +8.63 day-sum  +206.1 w/o best   +41.0 normal   -18.6 expiry  +224.7 | pooled diff  +110.6 (better 4, worse 4) took 13
+W=900 C=0.7      trades  37 days 12 up  7 win  43 % mean +6.58 day-sum  +255.3 w/o best  +131.0 normal  +131.3 expiry  +124.1 | pooled diff   +10.4 (better 4, worse 7) took 26
+W=1200 C=0.5     trades   8 days  6 up  2 win  38 % mean +3.68 day-sum   +27.6 w/o best   -16.0 normal   -16.0 expiry   +43.6 | pooled diff   +29.0 (better 2, worse 2) took 6
+W=1200 C=0.6     trades  14 days  8 up  3 win  43 % mean +1.76 day-sum   +21.9 w/o best   -32.0 normal   -14.0 expiry   +35.8 | pooled diff    +5.8 (better 2, worse 4) took 9
+W=1200 C=0.7     trades  23 days 11 up  5 win  39 % mean +1.43 day-sum   +21.5 w/o best   -32.3 normal   -14.9 expiry   +36.4 | pooled diff  -154.9 (better 2, worse 6) took 12
+M0=0.0           trades  31 days 12 up  6 win  42 % mean +5.06 day-sum  +172.1 w/o best    +7.0 normal   +18.8 expiry  +153.3 | pooled diff  -127.3 (better 3, worse 7) took 23
+M0=0.001         trades  27 days 12 up  6 win  44 % mean +6.70 day-sum  +204.5 w/o best   +39.3 normal   +28.7 expiry  +175.8 | pooled diff   +51.8 (better 4, worse 6) took 20
+M0=0.002         trades  26 days 12 up  6 win  46 % mean +7.36 day-sum  +216.5 w/o best   +51.3 normal   +40.7 expiry  +175.8 | pooled diff   +51.8 (better 4, worse 6) took 20
+M0=0.003         trades  24 days 12 up  5 win  42 % mean +5.46 day-sum  +164.0 w/o best    -1.2 normal   +40.7 expiry  +123.3 | pooled diff    +3.2 (better 4, worse 6) took 18
+G=30             trades  26 days 11 up  6 win  46 % mean +7.70 day-sum  +224.0 w/o best   +61.3 normal   +50.7 expiry  +173.3 | pooled diff   +54.6 (better 4, worse 5) took 20
+G=120            trades  23 days 11 up  6 win  43 % mean +7.47 day-sum  +158.1 w/o best   +82.5 normal   +47.5 expiry  +110.6 | pooled diff   +55.7 (better 4, worse 5) took 16
+BUF=0.5          trades  27 days 12 up  6 win  44 % mean +5.34 day-sum  +180.5 w/o best   +11.3 normal   +16.9 expiry  +163.6 | pooled diff    -1.7 (better 4, worse 7) took 22
+BUF=2.0          trades  25 days 12 up  6 win  44 % mean +7.19 day-sum  +170.9 w/o best   +63.8 normal   +54.0 expiry  +116.9 | pooled diff   -38.0 (better 4, worse 6) took 18
+BUF=3.0          trades  27 days 12 up  6 win  41 % mean +5.38 day-sum  +148.5 w/o best   +30.8 normal   +30.5 expiry  +117.9 | pooled diff   -32.9 (better 4, worse 6) took 20
+REARM=600        trades  26 days 12 up  6 win  46 % mean +7.36 day-sum  +216.5 w/o best   +51.3 normal   +40.7 expiry  +175.8 | pooled diff   +51.8 (better 4, worse 6) took 20
+REARM=1800       trades  25 days 12 up  6 win  48 % mean +8.09 day-sum  +231.9 w/o best   +66.7 normal   +56.1 expiry  +175.8 | pooled diff   +76.8 (better 4, worse 6) took 19
+C=0.4            trades   7 days  5 up  2 win  43 % mean +9.25 day-sum   +72.4 w/o best   -22.5 normal   -22.5 expiry   +94.9 | pooled diff   +40.0 (better 1, worse 2) took 5
+C=0.8            trades  45 days 12 up  7 win  40 % mean +4.42 day-sum  +223.9 w/o best   +99.6 normal  +123.9 expiry  +100.1 | pooled diff   -37.9 (better 4, worse 7) took 30
+C=1.0            trades  55 days 12 up  8 win  40 % mean +5.13 day-sum  +278.7 w/o best  +171.9 normal  +119.6 expiry  +159.1 | pooled diff   +96.3 (better 4, worse 7) took 36
+C=9.9            trades  65 days 12 up  7 win  38 % mean +3.58 day-sum  +235.0 w/o best  +128.3 normal  +115.5 expiry  +119.5 | pooled diff   +98.4 (better 4, worse 7) took 40

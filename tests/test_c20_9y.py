@@ -82,6 +82,19 @@ def test_call_wall_just_ahead_refuses_a_ce_buy_on_normal_days_only():
     assert _run(D, 900)[1][0] == "BUY"
 
 
+def test_counter_range_veto_on_0dte():
+    D = _D(N=1200, dte0=True)
+    # Build 100 pt established range: high 23900 at t=100..400, then drop to low 23800 at t=800..900
+    D.spot[:400] = 23900.0
+    D.spot[400:800] = np.linspace(23900, 23805, 400)
+    D.spot[800:901] = 23805.0  # pos_in_range = 5/100 = 0.05 < 0.12
+    D.fwd[:] = D.spot[:]
+    s, out = _run(D, 900)
+    # Buying CE at the very low of the day should be vetoed by counter_range_low
+    assert out is None
+    assert set(s.blocked) == {"counter_range_low"}
+
+
 def test_wall_ahead_sign():
     D = _D(fwd=23830.0)
     D.oi[:, 2] = 9000.0

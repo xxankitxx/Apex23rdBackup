@@ -1,0 +1,48 @@
+{"t": "08:02:13", "k": "SYSTEM", "x": "day 2026-11-16 \u00b7 champion conductor \u00b7 gates none \u00b7 capital \u20b9100,000", "mkt_t": 1794796333.131643}
+{"t": "09:15:00", "k": "GAP", "x": "data gap: feed stale: futures quote 359 s old \u2014 entries paused until 20 s of fresh data", "mkt_t": 1794800700.0319917}
+{"t": "09:15:20", "k": "GAP", "x": "data back after 21 s (feed stale: futures quote 359 s old); entries resume", "mkt_t": 1794800720.7092257}
+{"t": "09:17:01", "k": "SHIFT", "x": "ATM rolled 25200 \u2192 25300: straddle 237.5 \u2192 224.9 (spot settled at the new strike)", "mkt_t": 1794800821.8541656}
+{"t": "09:27:28", "k": "SHIFT", "x": "ATM rolled 25300 \u2192 25200: straddle 225.1 \u2192 219.2 (spot settled at the new strike)", "mkt_t": 1794801448.5138147}
+{"t": "09:32:33", "k": "SHIFT", "x": "ATM rolled 25200 \u2192 25300: straddle 221.7 \u2192 211.5 (spot settled at the new strike)", "mkt_t": 1794801753.7242396}
+{"t": "09:45:04", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1794802504.864714}
+{"t": "09:46:05", "k": "GAP", "x": "data back after 60 s (feed stale: futures quote 32 s old); entries resume", "mkt_t": 1794802565.2551541}
+{"t": "10:00:08", "k": "SHIFT", "x": "ATM rolled 25300 \u2192 25350: straddle 211.4 \u2192 208.6 (spot settled at the new strike)", "mkt_t": 1794803408.369264}
+{"t": "10:03:41", "k": "RAW-ENTRY", "x": "BUY 13 lots NIFTY 25300 CE (2026-11-17) @ 111.50 \u00b7 COUNCIL NORM pb v=+21", "mkt_t": 1794803621.0193353}
+{"t": "10:03:41", "k": "ENTRY", "x": "BUY 13 lots NIFTY 25300 CE (2026-11-17) @ 111.50 \u00b7 COUNCIL NORM pb v=+21 \u00b7 via c20_9y", "mkt_t": 1794803621.0193353}
+{"t": "10:14:54", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1794804294.2321506}
+{"t": "10:15:22", "k": "GAP", "x": "data back after 28 s (feed stale: futures quote 13 s old); entries resume", "mkt_t": 1794804322.6162596}
+{"t": "10:17:06", "k": "SHIFT", "x": "ATM rolled 25350 \u2192 25300: straddle 204.9 \u2192 201.8 (spot settled at the new strike)", "mkt_t": 1794804426.390746}
+{"t": "10:23:52", "k": "RAW-EXIT", "x": "CE 25300 13 lots \u00b7 111.50 \u2192 94.85 = -16.65 pts / \u20b9-14,069 \u00b7 COUNCIL SL \u00b7 capital \u20b985,931", "mkt_t": 1794804832.0497866}
+{"t": "10:23:52", "k": "EXIT", "x": "CE 25300 13 lots \u00b7 111.50 \u2192 94.85 = -16.65 pts / \u20b9-14,069 \u00b7 COUNCIL SL \u00b7 via c20_9y \u00b7 capital \u20b985,931", "mkt_t": 1794804832.0497866}
+{"t": "10:27:28", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1794805048.2926254}
+{"t": "10:27:56", "k": "GAP", "x": "data back after 28 s (feed stale: futures quote 13 s old); entries resume", "mkt_t": 1794805076.7484763}
+{"t": "10:34:31", "k": "SHIFT", "x": "ATM rolled 25300 \u2192 25200: straddle 208.6 \u2192 202.1 (spot settled at the new strike)", "mkt_t": 1794805471.0292835}
+{"t": "10:39:13", "k": "SYSTEM", "x": "engine slow: median step 158 ms in the last minute (311 steps); most time in books 20 %, greeks 19 %", "mkt_t": 1794805753.7186522}
+{"t": "10:44:13", "k": "SYSTEM", "x": "engine slow: median step 170 ms in the last minute (283 steps); most time in greeks 19 %, books 19 %", "mkt_t": 1794806053.747761}
+{"t": "10:50:13", "k": "SYSTEM", "x": "engine slow: median step 155 ms in the last minute (313 steps); most time in books 19 %, greeks 19 %", "mkt_t": 1794806413.4768877}
+{"t": "10:56:13", "k": "SYSTEM", "x": "engine slow: median step 213 ms in the last minute (238 steps); most time in books 19 %, greeks 19 %", "mkt_t": 1794806773.4382744}
+{"t": "11:08:48", "k": "SHIFT", "x": "ATM rolled 25200 \u2192 25250: straddle 197.6 \u2192 193.3 (spot settled at the new strike)", "mkt_t": 1794807528.9088411}
+{"t": "11:21:13", "k": "SYSTEM", "x": "engine slow: median step 190 ms in the last minute (234 steps); most time in books 28 %, greeks 15 %", "mkt_t": 1794808273.6467774}
+{"t": "11:27:13", "k": "SYSTEM", "x": "engine slow: median step 226 ms in the last minute (221 steps); most time in books 24 %, greeks 17 %", "mkt_t": 1794808633.4906213}
+{"t": "11:32:13", "k": "SYSTEM", "x": "engine slow: median step 175 ms in the last minute (273 steps); most time in greeks 19 %, books 18 %", "mkt_t": 1794808933.7247076}
+{"t": "12:10:01", "k": "SPIKE", "x": "straddle 25250 +11.0 over theta in 5 min \u2014 CE leg carries it (119.1, delta 0.518\u21920.578, gamma 0.00165)", "mkt_t": 1794811201.437307}
+{"t": "12:11:39", "k": "SPIKE", "x": "straddle 25250 +17.4 over theta in 5 min \u2014 CE leg carries it (128.3, delta 0.527\u21920.595, gamma 0.00159)", "mkt_t": 1794811299.9141176}
+{"t": "12:13:52", "k": "SPIKE", "x": "straddle 25250 +11.2 over theta in 5 min \u2014 CE leg carries it (123.7, delta 0.547\u21920.589, gamma 0.00163)", "mkt_t": 1794811432.0474007}
+{"t": "12:18:45", "k": "SHIFT", "x": "ATM rolled 25250 \u2192 25300: straddle 189.4 \u2192 186.7 (spot settled at the new strike)", "mkt_t": 1794811725.1627274}
+{"t": "13:25:17", "k": "SHIFT", "x": "ATM rolled 25300 \u2192 25250: straddle 178.5 \u2192 176.4 (spot settled at the new strike)", "mkt_t": 1794815717.9076486}
+{"t": "13:53:31", "k": "SPIKE", "x": "straddle 25250 +10.9 over theta in 5 min \u2014 PE leg carries it (111.0, delta -0.51\u2192-0.565, gamma 0.00173)", "mkt_t": 1794817411.6189456}
+{"t": "13:55:08", "k": "SPIKE", "x": "straddle 25250 +11.6 over theta in 5 min \u2014 PE leg carries it (114.3, delta -0.505\u2192-0.574, gamma 0.00172)", "mkt_t": 1794817508.941059}
+{"t": "14:04:00", "k": "SPIKE", "x": "straddle 25250 +13.7 over theta in 5 min \u2014 PE leg carries it (131.2, delta -0.544\u2192-0.617, gamma 0.00166)", "mkt_t": 1794818040.847894}
+{"t": "14:07:48", "k": "SPIKE", "x": "straddle 25250 +11.0 over theta in 5 min \u2014 PE leg carries it (128.4, delta -0.57\u2192-0.611, gamma 0.00167)", "mkt_t": 1794818268.3653038}
+{"t": "14:09:02", "k": "SHIFT", "x": "ATM rolled 25250 \u2192 25200: straddle 189.2 \u2192 181.8 (spot settled at the new strike)", "mkt_t": 1794818342.7017214}
+{"t": "14:40:06", "k": "SHIFT", "x": "ATM rolled 25200 \u2192 25250: straddle 177.7 \u2192 175.6 (spot settled at the new strike)", "mkt_t": 1794820206.9519997}
+{"t": "15:16:28", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 89 s while the future moved +7", "mkt_t": 1794822388.728414}
+{"t": "15:16:36", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1794822396.9202082}
+{"t": "15:20:01", "k": "DATA", "x": "NIFTY index not trusted: spot 25404.3 is -175 pts off its usual spread to the future", "mkt_t": 1794822601.7261853}
+{"t": "15:25:00", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1794822900.7993274}
+{"t": "15:29:48", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 35 s while the future moved +6", "mkt_t": 1794823188.6833394}
+{"t": "15:40:00", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1794823800.0259871}
+{"t": "15:40:17", "k": "SHIFT", "x": "ATM rolled 25250 \u2192 25300: straddle 172.1 \u2192 168.0 (spot settled at the new strike)", "mkt_t": 1794823817.1934853}
+{"t": "15:41:00", "k": "LEARN", "x": "2026-11-16: champion next session conductor, gates none, status COLLECTING", "mkt_t": 1794823860.0170445}
+{"t": "15:41:27", "k": "GAP", "x": "data gap: engine paused 27 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1794823887.3401847}
+{"t": "15:41:47", "k": "GAP", "x": "data back after 20 s (engine paused 27 s); entries resume", "mkt_t": 1794823907.4807115}
