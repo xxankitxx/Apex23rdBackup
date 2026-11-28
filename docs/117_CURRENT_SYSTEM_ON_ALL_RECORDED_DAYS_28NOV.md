@@ -108,6 +108,26 @@ before the recording: +0.73 % a trade before charges, about half the days up. In
 +4.9 % a trade. The 14 November four-year test found the same about the older pullback books: this window was their
 best quarter of 17. I would plan on the year's figure, not on this table.
 
+## 4a. Corrections after the 29 November review
+
+A review of this report and its script found three things the text above does not say. The headline numbers
+themselves match the stored output.
+
+1. **Most of version B's lead over version A is not the stop.** B is 70.2 points ahead. Three trades that A never
+   had account for it: an opening-range call on 30 October (+39.1 %), a pullback on 2 November (+20.1 %) and a
+   pullback on 25 November (+6.2 %). They exist in B only because the earlier stop left the account free, and they
+   assume the books would have made the same later entries after an earlier exit. That is untested. The stop itself
+   is applied fairly (sold at the real bid one second after the mid first shows −20 %; fills −20.2 to −22.0 %), but
+   two of the "four large losers cut" (12 November −37.1 %, 13 November −50.6 %) were never in the account in
+   either version.
+2. **On 12 of the 24 days no veto of any kind could be applied**, not only the VWAP ones. Trades before 9 November
+   carry none of the fields the vetoes read, so the falling-knife veto (five of the seven refusals) could not fire
+   on 23 October to 6 November either.
+3. **The engine replay does not reproduce live fills.** On 27 November the replay bought the opening-range put at
+   190.40 where live paid 193.35; that armed the lock 20 minutes earlier and the day ended near Rs 1,06,685 against
+   Rs 1,20,494 live (docs/118 section 6). The overnight replay of every tape will therefore not line up with this
+   report trade for trade, and neither is what live would have made.
+
 ## 5. Every trade (version A)
 
 | Day | In → out | Book | Option | Paid → sold | Result % | Lots | Rs | Account after | Exit |

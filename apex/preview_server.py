@@ -54,7 +54,7 @@ class _PreviewBook:
 
     def __init__(self):
         self.p = config.VARIANTS["apex_edge"]
-        self.ctl = {"pb_trade": {"rng": 58.0, "f": 0.6}}
+        self.ctl = {"pb_trade": {"rng": 58.0, "f": 0.6}, "ep_type": "SPOT-PULLBACK"}
 
 
 def build_sample_state(sim_t: float) -> dict:
@@ -108,7 +108,8 @@ def build_sample_state(sim_t: float) -> dict:
         "spot_hi": 23680.0,
         "spot_lo": 23450.0,
         "pb_trade": {"rng": 58.0},
-        "edge": {"v_min30": 85.0},                    # Nifty's speed over the last 30 min, as the engine records it
+        "edge": {"v_min30": 68.0},                    # Nifty's speed over the last 30 min, as the engine records it
+        "now_dt": datetime.datetime(2026, 11, 24, 10, 15),   # two days before the sample option's expiry
         "now_s": float(_SIM_MEMORY["t_in"]), "pb": {"ext_t": float(_SIM_MEMORY["t_in"]) - 150.0},   # as at the entry
         "pressure": {"fut_ofi": 0.75, "bid_depth": 68.0, "ask_depth": 32.0},
         "advisors": [],

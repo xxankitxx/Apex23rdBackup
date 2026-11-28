@@ -360,15 +360,20 @@ def compute_trade_conviction(
         rc = None
     p_out = {"10": None, "20": None, "30": None}
     prob_status = "uncalibrated"
+    chips = None
+    horizon_txt = "15-minute scenario; actual exit follows strategy policy"
     if rc and rc.get("status") != "unavailable":
         p_out.update({k: rc["p"].get(k) for k in p_out})
         prob_status = rc["status"]
         guidance_detail = rc["commentary"]
-        directive = f"{rc.get('cls') or 'MARKET SPEED'}: +20 % IS {rc['p']['20']:.0f} IN 100 BY SPEED ALONE"
-        cls = rc.get("cls") or "NORMAL MARKET"            # by the +20 % chance: 28+ fast, under 18 slow
+        chips = rc.get("chips")
+        cls = rc.get("cls") or "ODDS AT ENTRY"
+        directive = rc.get("headline") or f"+20 % BEFORE THE STOP: {rc['p']['20']:.0f} IN 100"
         tier = cls.replace(" ", "-")
-        badge = f"{cls}: +20 % IS {rc['p']['20']:.0f} IN 100"
-        badge_class = {"FAST MARKET": "cv-trend", "SLOW MARKET": "cv-risk"}.get(cls, "cv-scalp")
+        badge = f"{cls} AT ENTRY: {rc['p']['20']:.0f} IN 100"
+        badge_class = "cv-scalp"                          # one colour: the class is not a statement of risk (docs/118)
+        horizon_txt = rc.get("clock_text") or horizon_txt
+        trail_elasticity = rc.get("exit_text") or trail_elasticity
     return {
         "score": round(score, 1),
         "tier": tier,
@@ -380,13 +385,14 @@ def compute_trade_conviction(
         "expected_peak": None,
         "probability_status": prob_status,
         "reach": rc,
+        "chips": chips,
         "heuristic_target_scores": {"10": round(p_10 * 100, 1), "20": round(p_20 * 100, 1), "30": round(p_30 * 100, 1)},
         "premium_plan": plan,
         "execution_policy": {"source": book_name, "premium_stop_pct": prem_stop,
                              "premium_target_pct": prem_tgt, "max_hold_s": max_hold_s},
         "directive": directive,
         "guidance_detail": guidance_detail,
-        "holding_horizon": "15-minute scenario; actual exit follows strategy policy",
+        "holding_horizon": horizon_txt,
         "trail_elasticity": trail_elasticity,
         "scratch_rule": scratch_rule,
         "explanation": {
@@ -420,7 +426,8 @@ def get_live_holding_status(pos: Dict[str, Any], ltp: float) -> Dict[str, Any]:
 
     status_tag = "FRESH ENTRY"
     status_tone = "neutral"
-    live_msg = cv.get("guidance_detail", "Holding position.")
+    # 29 Nov: a reach card is a statement AT ENTRY and already shown above; it is not repeated as the live message
+    live_msg = "Holding position." if cv.get("chips") else cv.get("guidance_detail", "Holding position.")
 
     if floor_kind == "STALL_LOCK":
         status_tag = "STALL DETECTED · HARVEST NOW"

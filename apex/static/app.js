@@ -713,40 +713,44 @@ function bandTemplate(p, b) {
   const ex = (cv && cv.explanation) || p.explanation || {};
   const ls = p.live_status || getClientLiveStatus(p, p.entry, 0, 0);
 
+  // 29 Nov (docs/118): with a reach card the three chips are the card's own (label, chance in 100), set at entry
+  const cvChip3 = (i, lbl, v) => (cv.chips && cv.chips[i]) ? [cv.chips[i][0], cv.chips[i][1]] : [lbl, v];
+  const c10 = cvChip3(0, "P(≥10%)", cv.p_10), c20 = cvChip3(1, "P(≥20%)", cv.p_20), c30 = cvChip3(2, "P(≥30%)", cv.p_30);
+  const needPts = (cv.reach && cv.reach.need && cv.reach.need['20'] != null) ? cv.reach.need['20'] : cv.premium_plan?.required_underlying_points?.['20']?.['0.0'];
   const hudHtml = `
   <div class="pb-hud ${cv.badge_class || 'cv-trend'}">
     <div class="hud-top">
       <div class="hud-left">
         <div class="hud-tag-row">
           <span class="hud-badge">${cv.badge || "HOLDING CONVICTION"}</span>
-          <span class="hud-score">Score: <b>${cv.score ?? 50}</b>/100</span>
+          ${cv.chips ? "" : `<span class="hud-score">Score: <b>${cv.score ?? 50}</b>/100</span>`}
         </div>
         <b class="hud-directive" id="huddirective">${cv.directive || "HOLD FOR TARGET EXPANSION"}</b>
         <span class="hud-guidance" id="hudguidance">${cv.guidance_detail || ""}</span>
       </div>
       <div class="hud-mid">
-        <span class="hud-subhead">${nil(cv.p_20) ? "TARGET ODDS NOT CALIBRATED" : (cv.probability_status === "first_passage_v2" ? "CHANCE BY MARKET SPEED (CHECKED ON A YEAR)" : (cv.probability_status === "first_passage_v2_shown" ? "CHANCE THE PREMIUM SHOWS IT BEFORE THE STOP (CHECKED ON A YEAR)" : "CHANCE BY MARKET SPEED (GUIDE, NOT CHECKED FOR THIS ENTRY)"))}</span>
+        <span class="hud-subhead">${nil(cv.p_20) ? "TARGET ODDS NOT CALIBRATED" : (cv.probability_status === "first_passage_v3" ? "BASE RATE AT ENTRY (TWO YEARS OF HISTORY)" : (cv.probability_status === "first_passage_v3_shown" ? "BASE RATE AT ENTRY, IF HELD TO THE STOP OR THE FLATTEN" : "ROUGH GUIDE AT ENTRY (OUTSIDE WHAT THE HISTORY COVERED)"))}</span>
         <div class="hud-triad">
           <div class="triad-chip">
-            <span class="lbl">P(≥10%)</span>
-            <b class="val" id="hudp10">${nil(cv.p_10) ? "Unavailable" : fmt(cv.p_10, 0) + "%"}</b>
-            <div class="triad-bar"><i style="width:${nil(cv.p_10) ? 0 : Math.max(0, Math.min(100, cv.p_10))}%"></i></div>
+            <span class="lbl">${c10[0]}</span>
+            <b class="val" id="hudp10">${nil(c10[1]) ? "Unavailable" : fmt(c10[1], 0) + (cv.chips ? " in 100" : "%")}</b>
+            <div class="triad-bar"><i style="width:${nil(c10[1]) ? 0 : Math.max(0, Math.min(100, c10[1]))}%"></i></div>
           </div>
           <div class="triad-chip">
-            <span class="lbl">P(≥20%)</span>
-            <b class="val" id="hudp20">${nil(cv.p_20) ? "Unavailable" : fmt(cv.p_20, 0) + "%"}</b>
-            <div class="triad-bar"><i style="width:${nil(cv.p_20) ? 0 : Math.max(0, Math.min(100, cv.p_20))}%"></i></div>
+            <span class="lbl">${c20[0]}</span>
+            <b class="val" id="hudp20">${nil(c20[1]) ? "Unavailable" : fmt(c20[1], 0) + (cv.chips ? " in 100" : "%")}</b>
+            <div class="triad-bar"><i style="width:${nil(c20[1]) ? 0 : Math.max(0, Math.min(100, c20[1]))}%"></i></div>
           </div>
           <div class="triad-chip">
-            <span class="lbl">P(≥30%)</span>
-            <b class="val" id="hudp30">${nil(cv.p_30) ? "Unavailable" : fmt(cv.p_30, 0) + "%"}</b>
-            <div class="triad-bar"><i style="width:${nil(cv.p_30) ? 0 : Math.max(0, Math.min(100, cv.p_30))}%"></i></div>
+            <span class="lbl">${c30[0]}</span>
+            <b class="val" id="hudp30">${nil(c30[1]) ? "Unavailable" : fmt(c30[1], 0) + (cv.chips ? " in 100" : "%")}</b>
+            <div class="triad-bar"><i style="width:${nil(c30[1]) ? 0 : Math.max(0, Math.min(100, c30[1]))}%"></i></div>
           </div>
         </div>
       </div>
       <div class="hud-right">
-        <span class="hud-subhead">+20% NEEDS (FLAT IV SCENARIO)</span>
-        <b class="hud-peak" id="hudpeak">${cv.premium_plan?.required_underlying_points?.['20']?.['0.0'] != null ? fmt(cv.premium_plan.required_underlying_points['20']['0.0'], 1) + ' pts' : 'Unavailable'}</b>
+        <span class="hud-subhead">${cv.chips ? "+20 % NEEDS (NIFTY POINTS)" : "+20% NEEDS (FLAT IV SCENARIO)"}</span>
+        <b class="hud-peak" id="hudpeak">${needPts != null ? fmt(needPts, 1) + ' pts' : 'Unavailable'}</b>
         <span class="hud-horizon">${cv.holding_horizon || "Multi-minute hold"}</span>
         <span class="hud-elasticity">${cv.trail_elasticity || "Standard leash"}</span>
       </div>
@@ -754,7 +758,7 @@ function bandTemplate(p, b) {
     <div class="hud-bot">
       <div class="hud-live-status">
         <span class="hud-live-tag ${ls.status_tone || 'neutral'}" id="hudlivetag">${ls.status_tag || "FRESH ENTRY"}</span>
-        <span class="hud-live-msg" id="hudlivemsg">${ls.live_msg || cv.guidance_detail || "Monitoring position."}</span>
+        <span class="hud-live-msg" id="hudlivemsg">${ls.live_msg || (cv.chips ? "" : cv.guidance_detail) || "Monitoring position."}</span>
       </div>
       <div class="hud-ratchet-map" id="hudratchetmap">${ratchetMapHtml(p, typeof S !== "undefined" ? S : null)}</div>
     </div>
@@ -1565,7 +1569,7 @@ function renderTrades(s) {
     const hold = Math.max(0, Number.isFinite(rawHold) ? rawHold : 0);
     const qty = t.qty || t.lots * LOT, dep = t.entry * qty, ret = nil(t.ret_pct) ? t.pnl_pts / t.entry * 100 : t.ret_pct;
     const cv = t.conviction || {};
-    const cvChip = cv.tier ? `<span class="chip-cv ${cv.badge_class || ''}" title="Heuristic entry score, not calibrated target odds">${(cv.tier === 'SUPER-RUNNER' ? 'LEGACY HIGH SCORE' : cv.tier).replace('-', ' ')}</span>` : "";
+    const cvChip = cv.tier ? `<span class="chip-cv ${cv.badge_class || ''}" title="Class at entry: the odds of +20 % where a reach card exists, otherwise a heuristic score">${(cv.tier === 'SUPER-RUNNER' ? 'LEGACY HIGH SCORE' : cv.tier).replace('-', ' ')}</span>` : "";
     return `<tr class="t r-${code(t.reason).replace(/[^A-Z-]/g, "")} ${t.pnl_rs > 0 ? "win" : t.pnl_rs < 0 ? "loss" : ""} ${(t.rr || "").toLowerCase()}">
       <td>${t.time_in}<small>→ ${t.time_out}</small></td><td class="r">${dur(hold)}</td><td class="ct">${t.strike} ${t.rr}${cvChip}</td>
       <td class="r">${t.lots} lots<small>${qty} qty</small></td><td class="r">${inr(dep)}</td><td class="r">${fmt(t.entry)}<small>→ ${fmt(t.exit)}</small></td>

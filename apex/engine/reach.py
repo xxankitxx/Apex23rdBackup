@@ -1,42 +1,47 @@
-"""28 Nov (docs/116, docs/118): REACH — how likely is the premium target, from the market's own speed.
+"""28-29 Nov (docs/116, docs/118): REACH — a base rate for the premium target, from the market's own speed.
 
-A premium target is a distance in Nifty points (delta-gamma expansion, after the spread). Nifty's recent speed (the
-buyer-edge gate's v_min30: mean squared 1-minute change of spot over 30 min) says how far it travels in the holding
-time. The chance of reaching the target distance before the stop distance inside the clock is a textbook
-first-passage problem (two absorbing barriers, finite time); its answer is the eigenfunction series below.
+A premium target is a distance in Nifty points (delta-gamma expansion). Nifty's recent speed (the buyer-edge gate's
+v_min30: mean squared 1-minute change of spot over 30 min) says how far it travels in the holding time. The chance
+of reaching the target distance before the stop distance inside the clock is a first-passage problem (two absorbing
+barriers, finite time, a steady drag from time decay).
 
-Version 2 (28 Nov evening, docs/118) corrects three things version 1 got wrong:
-  * time decay is a steady drag (|theta| / |delta| Nifty points a minute against the trade), not a lump paid up
-    front. Over the opening-range book's hours-long hold the lump pushed every target out of reach.
-  * after a PULLBACK entry Nifty moves at 0.82 x the speed of the 30 minutes before it (those minutes hold the
-    impulse itself) and bounces 0.24 sigma the trade's way in the first minutes. Both were measured on Nifty's
-    movement in the first half-year (466 entries), not on hit rates. Version 1 ignored them and so overstated the
-    stop: 56-60 predicted, 45-48 happened.
-  * the opening-range book has its own stop (premium -20 %, or Nifty back through the far edge of the range) and
-    its own clock (the 15:00 flatten). Its numbers are the chance the premium SHOWS +X % before that stop.
+Version 3 (29 Nov, after a ten-reviewer audit of version 2; docs/118 lists every fault):
+  * the sum is done differently. Version 2 added 60 terms of a series that converges like 1/n and multiplied the
+    remainder by exp(drag x distance / speed^2): in a quiet market with a far stop it returned a stop chance of 40
+    where the truth was 84. Now: the no-clock answer in closed form minus a fast-converging remainder, and
+    one-barrier formulas where the clock is short or the drag dominates.
+  * speed is put on the futures' scale. The engine measures v_min30 on the spot index; the history the card is
+    compared with is futures, whose 1-minute variance is 1.25 x the index's (18 recorded days, research an13).
+  * no spread term. The engine enters and exits on the last traded price, so the spread is not a cost to it, and a
+    stale bid could push the card anywhere.
+  * time decay: theta_min spreads a calendar day's decay over the 375 trading minutes. Measured on recorded quotes
+    (an13) real premiums lose 0.8-1.0 of that inside the session on ordinary days (kept as 1.0) and 0.22 on expiry
+    days (no night remains): expiry day uses the calendar share 375 / 1440.
+  * the clock never runs past the book's flatten; a +20 / -10 / 30-min card needs a 20 % target as well.
+  * "matched" is claimed only where the history covers the trade: not on expiry day, not for a deep strike.
 
-Checked (research/first_passage an7-an10), chances in 100, predicted -> happened:
-  pullback book, +20 / -10 / 30 min, the half-year NOT used for the two constants (410 twin trades):
-      +10 %  46 -> 46      +20 %  21 -> 20      +30 %  10 -> 10      stop first  46 -> 45
-  the 56 trades the book actually took 28 Oct - 27 Nov:  +20 %  22 -> 32      stop first  48 -> 29
-  opening-range book, nothing fitted, two half-years (286 and 310 breaks):
-      +10 %  64 -> 63, 63 -> 61      +20 %  46 -> 46, 44 -> 39      +30 %  34 -> 35, 32 -> 29
-  its 28 live trades (path followed to the stop or 15:00): +20 %  45 -> 57; while the book held them: 25.
-So the year fits and the recorded month ran better than the year on both books. apex/reach_score.py keeps the
-running live count so that gap is watched, not assumed.
+What it was compared with, and how well it fits, is in docs/118 section 2. In short: on two years of futures
+history with a model option the averages agree within about 5 in 100 for both live books, in-sample for the pullback
+book's two constants; the recorded month and the live trades ran better than the card. It is a base rate that
+orders trades, not a forecast of one trade.
 
 This module only describes a trade. It is not a gate and changes no entry, exit or size.
 """
 import math
 
-VERSION = 2
-FAST_PTS_MIN = 11.0        # a pullback that retraced at 11+ Nifty points a minute: an unconfirmed lead, recorded only
-PB_SPEED_AFTER = 0.82      # Nifty's speed after a pullback entry / its speed in the 30 minutes before (H1, 466 entries)
-PB_BOUNCE = 0.24           # early move the trade's way after a pullback entry, in sigmas (points = 0.24 x sigma)
-VERIFIED = "first_passage_v2"                  # pullback entry on the +20 / -10 / 30-min bracket
-VERIFIED_SHOWN = "first_passage_v2_shown"      # opening-range book: the premium SHOWS +X % before its stop, by the flatten
-UNVERIFIED = "first_passage_v2_unverified"
-CHECKED = (VERIFIED, VERIFIED_SHOWN)
+VERSION = 3
+FAST_PTS_MIN = 11.0          # a pullback that retraced at 11+ Nifty points a minute: an unconfirmed lead, recorded only
+FUT_OVER_SPOT_VAR = 1.25     # futures 1-minute variance / spot-index 1-minute variance (an13: 18 days, middle half 1.14-1.40)
+PB_SPEED_AFTER = 0.85        # Nifty's speed after a pullback entry / before it (an14: both years pooled; 0.82 and 0.89 apart)
+PB_BOUNCE = 0.19             # early move the trade's way after a pullback entry, in sigmas (an14: 0.24 and 0.15 apart)
+ORB_SPEED_AFTER = 0.87       # the same ratio after an opening-range break (an14: pooled; 0.90 and 0.83 apart)
+EXPIRY_THETA_SHARE = 375.0 / 1440.0   # on expiry day no night remains: the session carries only its own share of theta
+MAX_DELTA_MATCHED = 0.62     # the history used strikes near 0.52 delta; a deeper strike is a guide only
+MATCHED = "first_passage_v3"                   # pullback entry on the +20 / -10 / 30-min bracket
+MATCHED_SHOWN = "first_passage_v3_shown"       # opening-range book: the premium SHOWS +X % before its stop, by the flatten
+GUIDE = "first_passage_v3_guide"
+CHECKED = (MATCHED, MATCHED_SHOWN)
+VERIFIED, VERIFIED_SHOWN, UNVERIFIED = MATCHED, MATCHED_SHOWN, GUIDE      # the version-2 names
 
 
 def _f(x):
@@ -61,28 +66,64 @@ def need_points(prem_pts, delta, gamma, favourable=True):
     return (b - math.sqrt(disc)) / (2.0 * a) if disc > 0 else b / (2.0 * a)
 
 
+def _log_phi(x):
+    """log of the normal distribution function, safe far in the left tail."""
+    if x > -30.0:
+        return math.log(max(0.5 * math.erfc(-x / math.sqrt(2.0)), 1e-300))
+    return -0.5 * x * x - math.log(-x) - 0.9189385332046727
+
+
+def _touch(d, sig, minutes, mu):
+    """P(a path with speed sig and push mu is ever d or more above its start within the clock) — one barrier."""
+    s = sig * math.sqrt(minutes)
+    p = math.exp(_log_phi((mu * minutes - d) / s))
+    e = 2.0 * mu * d / (sig * sig) + _log_phi((-d - mu * minutes) / s)
+    return min(p + (math.exp(e) if e < 0.0 else 1.0), 1.0)
+
+
+def _ever(a, b, sig, mu):
+    """P(+a is reached before -b), no clock."""
+    th = 2.0 * mu / (sig * sig)
+    if abs(th) * (a + b) < 1e-9:
+        return b / (a + b)
+    if th < 0.0:                                         # the push is against the target
+        if -th * a > 700.0:
+            return 0.0
+        return (1.0 - math.exp(th * b)) / (math.exp(-th * a) - math.exp(th * b))
+    return -math.expm1(-th * b) / -math.expm1(-th * (a + b))
+
+
 def first_passage(a, b, sig, minutes, mu=0.0, terms=60):
     """A path from 0 with speed sig (points per root-minute) and push mu (points per minute); target at +a, stop at -b,
     clock `minutes`. Returns (P target first, P stop first, P the clock runs out)."""
     if not (a and b and sig) or a <= 0 or b <= 0 or sig <= 0 or minutes <= 0:
         return None
     L, s2 = a + b, sig * sig
+    ever_up = _ever(a, b, sig, mu)
+    spread = sig * math.sqrt(minutes) / L                # how much of the corridor the path covers inside the clock
+    if spread >= 0.25 and abs(mu) * max(a, b) / s2 <= 20.0:
+        # the corridor is felt as a whole: the no-clock answer minus what has not happened yet (a series whose terms
+        # die like exp(-n^2), unlike the raw series of version 2)
 
-    def upper(x0, m):
-        ex = m * (L - x0) / s2
-        if ex > 600.0:                                  # the push alone carries it there
-            return 1.0
-        if ex < -600.0:
-            return 0.0
-        tot = 0.0
-        for n in range(1, terms + 1):
-            lam = 0.5 * s2 * (n * math.pi / L) ** 2 + m * m / (2.0 * s2)
-            c = (n * math.pi * s2 / (L * L)) * math.sin(n * math.pi * x0 / L) * (1.0 if n % 2 else -1.0)
-            tot += c * (1.0 - math.exp(-lam * minutes)) / lam
-        return min(max(math.exp(ex) * tot, 0.0), 1.0)
+        def late(x0, m):
+            tot = 0.0
+            for n in range(1, terms + 1):
+                lam = 0.5 * s2 * (n * math.pi / L) ** 2 + m * m / (2.0 * s2)
+                if lam * minutes > 60.0:
+                    break
+                c = (n * math.pi * s2 / (L * L)) * math.sin(n * math.pi * x0 / L) * (1.0 if n % 2 else -1.0)
+                tot += c * math.exp(-lam * minutes) / lam
+            return math.exp(m * (L - x0) / s2) * tot
 
-    pu, pd = upper(b, mu), upper(a, -mu)
-    if pu + pd > 1.0:                                   # rounding of the series, never a real excess
+        pu = ever_up - late(b, mu)
+        pd = (1.0 - ever_up) - late(a, -mu)
+    else:
+        # a short clock or a dominant push: the two ends hardly interact. Each end's own touch chance, never more than
+        # its no-clock chance of coming first.
+        pu = min(_touch(a, sig, minutes, mu), ever_up)
+        pd = min(_touch(b, sig, minutes, -mu), 1.0 - ever_up)
+    pu, pd = min(max(pu, 0.0), 1.0), min(max(pd, 0.0), 1.0)
+    if pu + pd > 1.0:
         pu, pd = pu / (pu + pd), pd / (pu + pd)
     return pu, pd, max(0.0, 1.0 - pu - pd)
 
@@ -108,11 +149,19 @@ def _minutes_to(ctx, hhmm):
         return None
 
 
+def _expiry_day(ctx, opt):
+    """True on the option's expiry day, False on another day, None when it cannot be told."""
+    try:
+        return str(opt.get("expiry"))[:10] == ctx["now_dt"].date().isoformat()
+    except Exception:
+        return None
+
+
 def reach(ctx, opt, entry, book=None):
     """The reach card of one entry. Missing inputs give status 'unavailable' and no numbers."""
     p = getattr(book, "p", None) or {}
     ctl, pos = getattr(book, "ctl", None) or {}, getattr(book, "pos", None) or {}
-    e, bid = _f(entry), _f(opt.get("bid"))
+    e = _f(entry)
     dl, gm, th = _f(opt.get("delta")), _f(opt.get("gamma")), _f(opt.get("theta_min"))
     v = _f((ctx.get("edge") or {}).get("v_min30"))
     out = {"version": VERSION, "model": "first_passage_theta_drag", "status": "unavailable", "p": {}, "need": {}}
@@ -120,101 +169,112 @@ def reach(ctx, opt, entry, book=None):
         out["speed"] = pullback_speed(ctx, book)
     except Exception:
         out["speed"] = None
-    if None in (e, dl, gm, th, v) or e <= 0 or v <= 0 or not 0 < abs(dl) <= 1:
-        out["commentary"] = "Reach is unavailable: the entry quote, the greeks or 30 minutes of Nifty history are missing."
+    if None in (e, dl, gm, th, v) or e <= 0 or v <= 0 or gm <= 0 or th == 0 or not 0 < abs(dl) < 0.98:
+        out["commentary"] = "Reach is unavailable: the entry price, the greeks or 30 minutes of Nifty history are missing."
         return out
     bracket = bool(p.get("prem_tgt") and p.get("prem_stop") and p.get("max_hold_s"))
-    is_pb = bool(ctl.get("pb_trade") or pos.get("pb"))
+    ep = ctl.get("ep_type") or pos.get("ep_type")
+    is_pb = bool(ctl.get("pb_trade") or pos.get("pb")) and ep in (None, "SPOT-PULLBACK")
     orb = (ctl.get("orb_trade") or pos.get("orb")) if p.get("entry_mode") == "orb" else None
     stop_pct = _f(p.get("prem_stop")) or _f(p.get("prem_hard_stop")) or 10.0
     minutes = (_f(p.get("max_hold_s")) or 1800.0) / 60.0
+    left = _minutes_to(ctx, tuple(p["pb_flatten"])) if p.get("pb_flatten") else None
     kind, edge_pts = "other", None
     if bracket and is_pb:
         kind = "pullback"
-    elif orb and not bracket:
-        left = _minutes_to(ctx, tuple(p.get("pb_flatten") or (15, 0)))
-        sp, st = _f(ctx.get("spot")), _f(orb.get("stop"))
-        if left is not None and left > 1.0 and sp is not None and st is not None and abs(sp - st) > 0:
+    elif orb and not bracket and left is not None and left > 1.0:
+        sp, st, d = _f(ctx.get("spot")), _f(orb.get("stop")), _f(orb.get("d"))
+        if sp is not None and st is not None and (sp - st) * (d or (1.0 if sp > st else -1.0)) > 0:
             kind, minutes, edge_pts = "orb", left, abs(sp - st)
-    c, s = (PB_SPEED_AFTER, PB_BOUNCE) if kind == "pullback" else (1.0, 0.0)
-    sig0 = math.sqrt(v)
+    if left is not None and 1.0 < left < minutes:
+        minutes = left                                    # the book is flattened then, whatever its own clock says
+    c, s = {"pullback": (PB_SPEED_AFTER, PB_BOUNCE), "orb": (ORB_SPEED_AFTER, 0.0)}.get(kind, (1.0, 0.0))
+    sig0 = math.sqrt(v * FUT_OVER_SPOT_VAR)               # the option follows the futures, which move more than the index
     sig = c * sig0
-    friction = max(e - bid, 0.0) if bid else 0.0
-    drag = abs(th) / abs(dl)                              # theta, as Nifty points a minute against the trade
-    b = need_points(max(stop_pct / 100.0 * e - friction, 0.5), dl, gm, False)
+    dte0 = _expiry_day(ctx, opt)
+    drag = abs(th) / abs(dl) * (EXPIRY_THETA_SHARE if dte0 else 1.0)     # theta, as Nifty points a minute against the trade
+    b = need_points(stop_pct / 100.0 * e, dl, gm, False)
     if edge_pts is not None:
         b = min(b, edge_pts)
-    checked = None
-    if kind == "pullback" and abs(stop_pct - 10.0) < 1e-9 and abs(minutes - 30.0) < 1e-9:
-        checked = VERIFIED
-    elif kind == "orb" and abs(stop_pct - 20.0) < 1e-9:
-        checked = VERIFIED_SHOWN
-    out.update(status=checked or UNVERIFIED, kind=kind, sigma_pts_root_min=round(sig0, 2),
-               one_sigma_pts=round(sig0 * math.sqrt(30.0), 1), speed_after=c, bounce_pts=round(s * sig0, 1),
+    covered = dte0 is False and abs(dl) <= MAX_DELTA_MATCHED
+    status = GUIDE
+    if covered and kind == "pullback" and abs(stop_pct - 10.0) < 1e-9 and abs(_f(p.get("prem_tgt")) - 20.0) < 1e-9 \
+            and abs(_f(p.get("max_hold_s")) - 1800.0) < 1e-9:
+        status = MATCHED
+    elif covered and kind == "orb" and abs(stop_pct - 20.0) < 1e-9:
+        status = MATCHED_SHOWN
+    out.update(status=status, kind=kind, expiry_day=dte0, sigma_pts_root_min=round(sig0, 2),
+               one_sigma_pts=round(sig * math.sqrt(minutes), 1), speed_after=c, bounce_pts=round(s * sig0, 1),
                theta_drag_pts_min=round(drag, 3), minutes=round(minutes, 1), stop_pct=stop_pct)
     out["need"]["stop"] = round(b, 1)
+    last = 101.0
     for tgt in (10, 20, 30):
-        a = need_points(tgt / 100.0 * e + friction, dl, gm, True)
+        a = need_points(tgt / 100.0 * e, dl, gm, True)
         fp = first_passage(max(a - s * sig0, 0.5), b + s * sig0, sig, minutes, mu=-drag)
         if fp is None:
             continue
+        last = min(last, 100.0 * fp[0])                   # a farther target is never likelier
         out["need"][str(tgt)] = round(a, 1)
-        out["p"][str(tgt)] = round(100.0 * fp[0], 1)
+        out["p"][str(tgt)] = round(last, 1)
         if tgt == 20:
             out["p_stop_first"] = round(100.0 * fp[1], 1)
-            out["p_clock"] = round(100.0 * fp[2], 1)
-            out["z20"] = round(a / (sig * math.sqrt(minutes)), 2)
+            out["p_clock"] = round(max(100.0 - last - 100.0 * fp[1], 0.0), 1)
     if "20" not in out["p"]:
         out["status"] = "unavailable"
         out["commentary"] = "Reach is unavailable: the target distance could not be worked out."
         return out
     p10, p20, p30 = out["p"].get("10", 0), out["p"]["20"], out["p"].get("30", 0)
-    if kind == "orb":                                     # in the year test only the lowest third (under 40) stood apart
-        out["cls"] = "SLOW MARKET" if p20 < 40.0 else "NORMAL MARKET"
-        txt = (f"For the premium to show +20 %, Nifty must travel {out['need']['20']:.0f} points beyond the break before "
-               f"{out['need']['stop']:.0f} against it (the -{stop_pct:.0f} % stop or the far edge of the opening range, "
-               f"whichever is nearer), by the flatten {minutes:.0f} minutes away. Nifty has been covering about "
-               f"{out['one_sigma_pts']:.0f} points per 30 minutes. Chance the premium shows +10 % {p10:.0f} in 100, "
-               f"+20 % {p20:.0f} in 100, +30 % {p30:.0f} in 100; the stop comes before +20 % {out['p_stop_first']:.0f} in "
-               "100. Checked on a year of opening-range breaks: +20 % 44-46 predicted, 39-46 happened. These are for "
-               "holding to the stop or the flatten. The book books at the first level ahead and locks gains, so it often "
-               "banks less: its 28 live trades showed +20 % in 25 of 100 while held, 57 of 100 if followed to the end.")
+    out["go_on_after_10"] = round(100.0 * p20 / p10, 0) if p10 >= 1.0 else None
+    cover = ("" if status in CHECKED else
+             " This entry is outside what the history covered (expiry day, a deep strike, or other exits): a guide only.")
+    if kind == "orb":
+        out["cls"] = "LOWER ODDS" if p20 < 40.0 else "HIGHER ODDS"       # history: under 40 showed it 14-17, the rest 43-50
+        out["clock_text"] = f"To its stop, a level, its lock or the flatten ({minutes:.0f} min at entry)"
+        out["exit_text"] = f"Stop: premium -{stop_pct:.0f} % or Nifty back through the range"
+        out["headline"] = f"PREMIUM SHOWS +20 % BEFORE THE STOP {p20:.0f} IN 100, IF HELD TO THE FLATTEN"
+        out["chips"] = [["SHOWS +10 %", round(p10)], ["SHOWS +20 %", round(p20)], ["STOP BEFORE +20 %", round(out["p_stop_first"])]]
+        txt = (f"At entry. If held to its stop or the flatten ({minutes:.0f} minutes away), the premium shows +10 % "
+               f"{p10:.0f} in 100 and +20 % {p20:.0f} in 100; the stop comes before +20 % {out['p_stop_first']:.0f} in 100. "
+               f"+20 % needs {out['need']['20']:.0f} Nifty points beyond the break; the stop is {out['need']['stop']:.0f} "
+               "points back. The book usually leaves earlier, at the first level ahead or on its lock, and then banks "
+               "less than these numbers. Base rate from two years of history, not a forecast of this trade." + cover)
     else:
-        out["cls"] = "FAST MARKET" if p20 >= 28.0 else ("SLOW MARKET" if p20 < 18.0 else "NORMAL MARKET")
-        txt = (f"+20 % needs Nifty to travel {out['need']['20']:.0f} points with the trade before {out['need']['stop']:.0f} "
-               f"against it, inside {minutes:.0f} minutes. Nifty has been covering about {out['one_sigma_pts']:.0f} points "
-               "per 30 minutes. ")
-        if kind == "pullback":
-            txt += (f"After a pullback entry it has moved at about {c:.1f} of that speed, with an early bounce of about "
-                    f"{out['bounce_pts']:.0f} points the trade's way; both are counted, and time decay as a steady drag. ")
-        txt += (f"Chances: +10 % {p10:.0f} in 100, +20 % {p20:.0f} in 100, +30 % {p30:.0f} in 100; the -{stop_pct:.0f} % "
-                f"stop first {out['p_stop_first']:.0f} in 100; the clock {out['p_clock']:.0f} in 100. ")
-        txt += ("Checked on a half-year not used to set it: +20 % 21 predicted, 20 happened; stop 46 predicted, 45 "
-                "happened. The 56 live trades to 27 Nov did better than this (+20 % 32 in 100, stop 29 in 100). "
-                if out["status"] == VERIFIED else
-                "This entry or this book's exits are not what the numbers were checked on; read them as a guide. ")
+        # history supports two classes only: 28 or more reached +20 % 32 in 100 in both years, everything under it
+        # 12-14 in 100 whether the card said 10 or 23
+        out["cls"] = "HIGHER ODDS" if p20 >= 28.0 else "LOWER ODDS"
+        out["clock_text"] = f"{minutes:.0f}-minute clock from entry"
+        out["exit_text"] = (f"Fixed exits: +{_f(p.get('prem_tgt')) or 20:.0f} % target, -{stop_pct:.0f} % stop, no trail"
+                            if bracket else "Exits follow the book's own rules")
+        out["headline"] = f"+20 % TARGET BEFORE THE STOP: {p20:.0f} IN 100"
+        out["chips"] = [["TOUCHES +10 %", round(p10)], ["+20 % TARGET FIRST", round(p20)],
+                        [f"-{stop_pct:.0f} % STOP FIRST", round(out["p_stop_first"])]]
+        txt = (f"At entry. +20 % needs {out['need']['20']:.0f} Nifty points with the trade before {out['need']['stop']:.0f} "
+               f"against it, inside {minutes:.0f} minutes. The target comes first {p20:.0f} in 100, the stop "
+               f"{out['p_stop_first']:.0f} in 100, the clock {out['p_clock']:.0f} in 100. ")
+        if out["go_on_after_10"] is not None:
+            txt += (f"The premium touches +10 % {p10:.0f} in 100; of those, about {out['go_on_after_10']:.0f} in 100 go on "
+                    "to +20 % and the rest come back. ")
+        txt += "Base rate from two years of history, not a forecast of this trade." + cover
         sp = out.get("speed")
         if sp:
-            txt += (f"The pullback came back at {sp['pts_per_min']:.0f} points a minute ({sp['cls'].lower()}; fast is "
-                    f"{FAST_PTS_MIN:.0f} or more). Recorded for a forward check only: the year test favoured fast pullbacks, "
-                    "the live fills so far do not.")
+            txt += f" Pullback speed {sp['pts_per_min']:.0f} points a minute (recorded for a later check; not used)."
     out["commentary"] = txt
     return out
 
 
 def outcome(trade):
-    """What a closed trade says about its own card: (predicted, happened) pairs in 100, or None when it carries no
-    version-2 card. Pullback bracket: the exit reason. Opening-range book: only the stop and what the premium showed
-    while held (a lower bound on 'shown before the stop', because the book books early)."""
+    """What a closed trade says about its own card: predicted and happened, or None when it carries no matched
+    version-3 card. Pullback bracket: the exit reason. Opening-range book: only whether the premium showed +20 % while
+    held, which reads low against the card because the book leaves early; its stop is not comparable and is left out."""
     rc = ((trade.get("conviction") or {}).get("reach")) or {}
     if rc.get("version") != VERSION or rc.get("status") not in CHECKED:
         return None
     why = str(trade.get("reason") or "")
     p = rc.get("p") or {}
-    if rc["status"] == VERIFIED:
-        return {"kind": "pullback", "p20": p.get("20"), "hit20": why.startswith("TARGET"),
-                "p_stop": rc.get("p_stop_first"), "stopped": why.startswith("STOP")}
+    if rc["status"] == MATCHED:
+        return {"kind": "pullback", "p20": p.get("20"), "hit20": why.startswith("TARGET (premium"),
+                "p_stop": rc.get("p_stop_first"), "stopped": why.startswith("STOP (premium")}
     e, best = _f(trade.get("entry")), _f(trade.get("best_prem"))
     shown = 100.0 * (best / e - 1.0) if e and best else None
     return {"kind": "orb", "p20": p.get("20"), "hit20": None if shown is None else shown >= 20.0,
-            "p_stop": rc.get("p_stop_first"), "stopped": why.startswith("STOP")}
+            "p_stop": None, "stopped": None}

@@ -4,6 +4,7 @@ One run folder per tape, data/replay/batch/today28_<day>/ (apex.replay_batch: pr
 APEX_DATA inside the folder, seeded from the live learning files), four tapes side by side, never more.
 APEX_RULE_TODAY=1 + APEX_POOL_ASOF=2026-11-27: the account trades the pool and the admission rule of 27 Nov on every
 day. Safe to start again: a tape whose folder already exists is skipped."""
+import json
 import glob, os, queue, subprocess, sys, threading, time
 ROOT = r"D:\ApexOptions"
 TICKS = os.path.join(ROOT, "data", "ticks")
@@ -27,6 +28,18 @@ def tapes():
     return first + [d for d in reversed(real) if d not in first]
 
 
+FAILED = []
+QUARANTINED = {"2026-10-19"}      # data/learning/defects.json: call quotes frozen until 10:57 - replayed, never counted
+
+
+def _status(rid):
+    try:
+        with open(os.path.join(BATCH, rid, "manifest.json"), encoding="utf-8") as f:
+            return str(json.load(f).get("status"))
+    except (OSError, ValueError):
+        return "no manifest"
+
+
 def work(q):
     env = dict(os.environ, APEX_RULE_TODAY="1", APEX_POOL_ASOF="2026-11-27", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
                MKL_NUM_THREADS="1", PYTHONIOENCODING="utf-8")
@@ -37,7 +50,15 @@ def work(q):
             return
         rid = f"today28_{d}"
         if os.path.exists(os.path.join(BATCH, rid)):
-            log(f"{d}: folder exists, skipped")
+            # 29 Nov (review): a folder is not proof of a finished run. replay_batch creates it before the first tick,
+            # so a killed or crashed tape used to be skipped as done for good.
+            st = _status(rid)
+            if st == "done":
+                log(f"{d}: finished earlier, skipped")
+            else:
+                FAILED.append(d)
+                log(f"{d}: folder exists but its manifest says '{st}' - NOT a finished run and NOT rerun here; "
+                    f"move {rid} away and start again to redo it")
             continue
         t0 = time.time()
         log(f"{d}: start")
@@ -45,7 +66,11 @@ def work(q):
             r = subprocess.run([sys.executable, "-m", "apex.replay_batch", os.path.join(TICKS, d + ".jsonl.gz"),
                                 "--run-id", rid, "--seed", os.path.join(ROOT, "data")],
                                cwd=ROOT, env=env, stdout=fo, stderr=subprocess.STDOUT)
-        log(f"{d}: done rc={r.returncode} in {(time.time() - t0) / 60:.0f} min")
+        st = _status(rid)
+        if r.returncode != 0 or st != "done":
+            FAILED.append(d)
+        log(f"{d}: {'done' if r.returncode == 0 and st == 'done' else 'FAILED'} rc={r.returncode} manifest={st} "
+            f"in {(time.time() - t0) / 60:.0f} min" + ("  [QUARANTINED day: not evidence]" if d in QUARANTINED else ""))
 
 
 if __name__ == "__main__":
@@ -65,4 +90,5 @@ if __name__ == "__main__":
         t.start(); time.sleep(20)                       # stagger the starts: each child parses its tape header first
     for t in th:
         t.join()
-    log("driver finished")
+    log("driver finished" + (f"; NOT finished: {' '.join(sorted(FAILED))}" if FAILED else "; every tape finished")
+        + f"; quarantined, not to be counted: {' '.join(sorted(QUARANTINED))}")
