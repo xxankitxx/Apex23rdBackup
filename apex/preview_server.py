@@ -47,6 +47,16 @@ _SIM_MEMORY = {
     "peak_ret": 0.0,
 }
 
+class _PreviewBook:
+    """28 Nov (docs/118): a stand-in for the pullback book, so the preview shows the real reach card."""
+    name = "apex_edge"
+    pos = None
+
+    def __init__(self):
+        self.p = config.VARIANTS["apex_edge"]
+        self.ctl = {"pb_trade": {"rng": 58.0, "f": 0.6}}
+
+
 def build_sample_state(sim_t: float) -> dict:
     now_dt = datetime.datetime.now()
     now_s = now_dt.hour * 3600 + now_dt.minute * 60 + now_dt.second
@@ -98,6 +108,8 @@ def build_sample_state(sim_t: float) -> dict:
         "spot_hi": 23680.0,
         "spot_lo": 23450.0,
         "pb_trade": {"rng": 58.0},
+        "edge": {"v_min30": 85.0},                    # Nifty's speed over the last 30 min, as the engine records it
+        "now_s": float(_SIM_MEMORY["t_in"]), "pb": {"ext_t": float(_SIM_MEMORY["t_in"]) - 150.0},   # as at the entry
         "pressure": {"fut_ofi": 0.75, "bid_depth": 68.0, "ask_depth": 32.0},
         "advisors": [],
     }
@@ -111,9 +123,11 @@ def build_sample_state(sim_t: float) -> dict:
         "bid": entry_px - 0.2,
         "ask": entry_px + 0.2,
         "delta": 0.53,
+        "gamma": 0.0012,
+        "theta_min": -0.045,
         "iv": 14.1,
     }
-    cv = compute_trade_conviction(sample_ctx, sample_opt, None, "spot breakout R1")
+    cv = compute_trade_conviction(sample_ctx, dict(sample_opt, entry=entry_px), _PreviewBook(), "CE pullback")
 
     pos = {
         "key": "NIFTY26NOV23550CE",

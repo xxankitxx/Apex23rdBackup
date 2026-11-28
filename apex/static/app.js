@@ -725,7 +725,7 @@ function bandTemplate(p, b) {
         <span class="hud-guidance" id="hudguidance">${cv.guidance_detail || ""}</span>
       </div>
       <div class="hud-mid">
-        <span class="hud-subhead">${nil(cv.p_20) ? "TARGET ODDS NOT CALIBRATED" : (cv.probability_status === "first_passage_v1" ? "CHANCE BY MARKET SPEED (CHECKED BASE RATE)" : "CHANCE BY MARKET SPEED (GUIDE, NOT CHECKED FOR THIS BOOK)")}</span>
+        <span class="hud-subhead">${nil(cv.p_20) ? "TARGET ODDS NOT CALIBRATED" : (cv.probability_status === "first_passage_v2" ? "CHANCE BY MARKET SPEED (CHECKED ON A YEAR)" : (cv.probability_status === "first_passage_v2_shown" ? "CHANCE THE PREMIUM SHOWS IT BEFORE THE STOP (CHECKED ON A YEAR)" : "CHANCE BY MARKET SPEED (GUIDE, NOT CHECKED FOR THIS ENTRY)"))}</span>
         <div class="hud-triad">
           <div class="triad-chip">
             <span class="lbl">P(≥10%)</span>

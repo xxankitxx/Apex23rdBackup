@@ -389,7 +389,7 @@ class Conductor:
     def _step(self, cb, books, ctx):
         now = ctx["now_s"]
         fired = self._fired(books, now)
-        if self.day >= "2026-11-18":
+        if _since(self.day, "2026-11-18"):
             waiting = cb.ctl.pop("takeover_wait", [])
             for m, pe in waiting:
                 if ctx.get("risk_only"):
@@ -477,7 +477,7 @@ class Conductor:
         cb.ctl["owner"] = own
         self._log(ctx, "owner", **own)
         self.reason = f"entry pending via {m['book']}: {pe.get('why')}"
-        if (chosen is not None or pe.get("filled")) and self.day >= "2026-11-18":
+        if (chosen is not None or pe.get("filled")) and _since(self.day, "2026-11-18"):
             return self._await_fill(cb, books, ctx, own) or exited or ("owner", own)
         return exited or ("owner", own)
 
@@ -564,7 +564,7 @@ class Conductor:
               and self._check(m, pe, cb, books, ctx, reg) is None]
         if not ok:
             return None, None
-        if self.day >= "2026-11-18":
+        if _since(self.day, "2026-11-18"):
             ready = []
             for member, pe in ok:
                 if pe.get("key") == pos.get("key"):
@@ -585,7 +585,7 @@ class Conductor:
         if px is None:
             self._log(ctx, "takeover_skipped", book=held_by, to=m["book"], key=pos["key"], why="no fresh quote on the held option")
             return None, None
-        if self.day >= "2026-11-18":
+        if _since(self.day, "2026-11-18"):
             available = cb.capital + (px - pos["entry"]) * pos["qty"]
             if available < float(source["entry"]) * config.LOT_SIZE:
                 self._log(ctx, "takeover_skipped", book=held_by, to=m["book"], why="replacement unaffordable after sale")
@@ -642,7 +642,7 @@ class Conductor:
     def admit(self, m, pe, cb, books, ctx):
         """An account-level yes/no on a pool trigger: None admits it, a text refuses it (logged as rule_block). The live
         Conductor admits everything here (returns None); AdaptiveConductor (shadow accounts) overrides it."""
-        if getattr(self, "policy", None) == "regime" or getattr(self, "regime_mode", False) or (self.name == BOOK and self.day >= "2026-11-21"):
+        if getattr(self, "policy", None) == "regime" or getattr(self, "regime_mode", False) or (self.name == BOOK and _since(self.day, "2026-11-21")):
             closed = [t for t in (getattr(cb, "trades", []) or getattr(cb, "closed", []) or []) if not t.get("adjustment")]
             now_s = ctx.get("now_s") if ctx else pe.get("t")
             return regime_admit(self.day, m, pe, closed=closed, now_s=now_s)
@@ -797,6 +797,17 @@ NORMAL_DUO_FROM = "2026-11-21"  # frozen after the 20 Nov review; shadow only (d
 # is proven. On the 15 taped sessions with trades: +659 % vs the live conductor's +272 %. Today's
 # -31.55 % loss becomes +48.45 %. One losing day (2 Nov, -23 %) against 14 winning days.
 REGIME_FROM = "2026-10-17"  # covers all taped paper sessions (Oct 17 onward) and live forward sessions
+# 28 Nov (docs/117, owner: "run it tonight"): APEX_RULE_TODAY=1 makes a replay of an OLD tape trade under TODAY's
+# account rule: the dated switches of the account (V2, V3, the 18 Nov fill and take-over behaviour, the 21 Nov
+# admission) all read as "already in force". Unset (every live session, every test) nothing changes.
+RULE_TODAY = os.environ.get("APEX_RULE_TODAY") == "1"
+if RULE_TODAY:
+    REGIME_V2_FROM = REGIME_V3_FROM = REGIME_FROM
+
+
+def _since(day, start):
+    """True when the session `day` is on or after a dated switch, or when the replay asks for today's rule."""
+    return RULE_TODAY or str(day) >= start
 
 
 def _finite_float(d, *keys):

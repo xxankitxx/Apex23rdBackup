@@ -1,0 +1,68 @@
+"""28 Nov night (owner: "Run it tonight"): the full engine, today's code and today's account rule, on every tape.
+
+One run folder per tape, data/replay/batch/today28_<day>/ (apex.replay_batch: private shared memory, its own port,
+APEX_DATA inside the folder, seeded from the live learning files), four tapes side by side, never more.
+APEX_RULE_TODAY=1 + APEX_POOL_ASOF=2026-11-27: the account trades the pool and the admission rule of 27 Nov on every
+day. Safe to start again: a tape whose folder already exists is skipped."""
+import glob, os, queue, subprocess, sys, threading, time
+ROOT = r"D:\ApexOptions"
+TICKS = os.path.join(ROOT, "data", "ticks")
+BATCH = os.path.join(ROOT, "data", "replay", "batch")
+LOG = os.path.join(BATCH, "today28_driver.log")
+WORKERS = 4
+
+
+def log(msg):
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(time.strftime("%Y-%m-%d %H:%M:%S ") + msg + "\n")
+
+
+def tapes():
+    days = {}
+    for p in glob.glob(os.path.join(TICKS, "2026-*.jsonl.gz")):
+        d = os.path.basename(p)[:10]
+        days[d] = days.get(d, 0) + os.path.getsize(p)
+    real = sorted(d for d, n in days.items() if n > 5_000_000)
+    first = [d for d in ("2026-11-27", "2026-11-26", "2026-10-19", "2026-10-21", "2026-10-22") if d in real]
+    return first + [d for d in reversed(real) if d not in first]
+
+
+def work(q):
+    env = dict(os.environ, APEX_RULE_TODAY="1", APEX_POOL_ASOF="2026-11-27", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
+               MKL_NUM_THREADS="1", PYTHONIOENCODING="utf-8")
+    while True:
+        try:
+            d = q.get_nowait()
+        except queue.Empty:
+            return
+        rid = f"today28_{d}"
+        if os.path.exists(os.path.join(BATCH, rid)):
+            log(f"{d}: folder exists, skipped")
+            continue
+        t0 = time.time()
+        log(f"{d}: start")
+        with open(os.path.join(BATCH, rid + ".driver.out"), "w", encoding="utf-8") as fo:
+            r = subprocess.run([sys.executable, "-m", "apex.replay_batch", os.path.join(TICKS, d + ".jsonl.gz"),
+                                "--run-id", rid, "--seed", os.path.join(ROOT, "data")],
+                               cwd=ROOT, env=env, stdout=fo, stderr=subprocess.STDOUT)
+        log(f"{d}: done rc={r.returncode} in {(time.time() - t0) / 60:.0f} min")
+
+
+if __name__ == "__main__":
+    os.makedirs(BATCH, exist_ok=True)
+    try:                                                # keep Windows from idle-sleeping while this process lives
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)
+    except Exception:
+        pass
+    ts = tapes()
+    log(f"driver start: {len(ts)} tapes, {WORKERS} at a time: {' '.join(ts)}")
+    q = queue.Queue()
+    for d in ts:
+        q.put(d)
+    th = [threading.Thread(target=work, args=(q,)) for _ in range(WORKERS)]
+    for i, t in enumerate(th):
+        t.start(); time.sleep(20)                       # stagger the starts: each child parses its tape header first
+    for t in th:
+        t.join()
+    log("driver finished")

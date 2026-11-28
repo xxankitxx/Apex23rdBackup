@@ -350,7 +350,8 @@ def compute_trade_conviction(
     if not fill_tgt and not prem_tgt:
         holding_plan = holding_plan.replace(tgt_desc, "Target reachability: see the conditional Greek scenarios; no calibrated peak forecast is available.")
     # 28 Nov (docs/116): the chance of each target from the market's own speed (apex/engine/reach.py). A first-passage
-    # base rate, checked on 950 pullback trades for the +20 / -10 / 30-min bracket; None whenever its inputs are missing.
+    # base rate (version 2, docs/118): checked on a year for the pullback bracket and for the opening-range book's own
+    # stop and clock; marked unverified for any other entry; None whenever its inputs are missing.
     rc = None
     try:
         from .reach import reach as _reach
