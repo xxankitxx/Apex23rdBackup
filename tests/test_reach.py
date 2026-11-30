@@ -274,11 +274,11 @@ def test_reach_score_counts_each_live_book_once(tmp_path):
            "conductor": {"trades": [dict(won, src="apex_edge"), dict(lost, src="apex_edge")]},
            "spot_orb45": {"trades": [orb]}, "spot_orb45_r002": {"trades": [orb]},
            "old_book": {"trades": [{"reason": "TIME"}]}}
-    (tmp_path / "2026-12-01.json").write_text(json.dumps(day), encoding="utf-8")
-    (tmp_path / "2026-12-02.json").write_text("{ not json", encoding="utf-8")
+    (tmp_path / "2026-11-26.json").write_text(json.dumps(day), encoding="utf-8")     # fixed past days: this test
+    (tmp_path / "2026-11-27.json").write_text("{ not json", encoding="utf-8")         # broke on 1 Dec when it used that date
     (tmp_path / (datetime.date.today().isoformat() + ".json")).write_text(json.dumps(day), encoding="utf-8")
     found, bad = S.collect(str(tmp_path))
-    assert sorted(found) == [("apex_edge", "pullback"), ("spot_orb45", "orb")] and bad == ["2026-12-02.json"]
+    assert sorted(found) == [("apex_edge", "pullback"), ("spot_orb45", "orb")] and bad == ["2026-11-27.json"]
     assert len(found[("apex_edge", "pullback")]) == 4                # today's file is left alone
     assert len(S.collect(str(tmp_path), today=True)[0][("apex_edge", "pullback")]) == 8
     n, pred, hap, se = S.tally(found[("apex_edge", "pullback")], "p20", "hit20")
@@ -288,6 +288,6 @@ def test_reach_score_counts_each_live_book_once(tmp_path):
     assert S.tally(found[("spot_orb45", "orb")], "p_stop", "stopped") is None
     txt = S.report(found, bad)
     assert "apex_edge: 4 trades" in txt and "happened 1 of 4 trades (25 in 100" in txt and "happened 2 of 4 trades (50 in 100" in txt
-    assert "too few to judge" in txt and "WHILE HELD" in txt and "2026-12-02.json" in txt
+    assert "too few to judge" in txt and "WHILE HELD" in txt and "2026-11-27.json" in txt
     assert txt.count("spot_orb45") == 1 and "stop first" not in txt.split("spot_orb45")[1]
     assert "No closed trade" in S.report(*S.collect(str(tmp_path), "2027"))

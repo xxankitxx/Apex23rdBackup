@@ -323,3 +323,44 @@ def test_the_engine_runs_with_the_conductor_as_the_owners_champion():
     finally:
         config.FILL_NEXT_PRINT = shipped
         rig.close()
+
+
+def test_two_refusals_are_off_from_their_date_and_earlier_days_keep_their_rule(monkeypatch):
+    """1 Dec (docs/119 4a, docs/120): the VWAP-dispersion and opening-range blow-off refusals are off from
+    config.REGIME_VETO_OFF_FROM; the falling-knife refusal stays; a day before that date is refused as it was."""
+    monkeypatch.setattr(cond, "VETO_OFF", None)                      # no replay override in force
+    monkeypatch.setattr(cond, "VETO_OFF_FROM", config.REGIME_VETO_OFF_FROM)
+    assert config.REGIME_VETO_OFF == ("vwap", "blowoff") and config.REGIME_VETO_OFF_FROM == "2026-12-01"
+    pb = {"expiry": "2026-12-08", "weather_trig": {"vwap_z": -2.5}, "signal_trig": {"z": -0.4}}
+    orb = {"expiry": "2026-12-08", "weather_trig": {"vwap_z": 5.26}}
+    knife = {"expiry": "2026-12-08", "weather_trig": {"vwap_z": 0.3}, "signal_trig": {"z": -1.65}}
+    for day in ("2026-12-01", "2026-12-02"):
+        assert cond.regime_admit(day, {"book": "apex_edge"}, pb) is None
+        assert cond.regime_admit(day, {"book": "spot_orb45"}, {**orb, "weather_trig": {"vwap_z": -2.5}}) is None
+        assert cond.regime_admit(day, {"book": "spot_orb45"}, orb) is None
+        assert "falling knife" in cond.regime_admit(day, {"book": "apex_edge"}, knife)
+        # a book outside the pool is still refused, and so is an expired contract
+        assert cond.regime_admit(day, {"book": "t28_fill"}, pb) is not None
+        assert cond.regime_admit(day, {"book": "apex_edge"}, {**pb, "expiry": "2026-11-24"}) == "regime: expired contract"
+    # the last session before the change, with a contract that was live then
+    old_pb, old_orb = {**pb, "expiry": "2026-12-01"}, {**orb, "expiry": "2026-12-01"}
+    assert "vwap dispersion" in cond.regime_admit("2026-11-30", {"book": "apex_edge"}, old_pb)
+    assert "ORB blowoff" in cond.regime_admit("2026-11-30", {"book": "spot_orb45"}, old_orb)
+    # config () puts both back
+    monkeypatch.setattr(config, "REGIME_VETO_OFF", ())
+    assert "vwap dispersion" in cond.regime_admit("2026-12-01", {"book": "apex_edge"}, pb)
+    assert "ORB blowoff" in cond.regime_admit("2026-12-01", {"book": "spot_orb45"}, orb)
+
+
+def test_the_replay_switch_overrides_the_dated_setting_for_every_day(monkeypatch):
+    pb = {"expiry": "2026-12-08", "weather_trig": {"vwap_z": -2.5}, "signal_trig": {"z": -1.65}}
+    orb = {"expiry": "2026-12-08", "weather_trig": {"vwap_z": 5.26}}
+    monkeypatch.setattr(cond, "VETO_OFF", frozenset())               # APEX_VETO_OFF=none: nothing is off, any day
+    assert "vwap dispersion" in cond.regime_admit("2026-12-01", {"book": "apex_edge"}, pb)
+    assert "ORB blowoff" in cond.regime_admit("2026-12-01", {"book": "spot_orb45"}, orb)
+    monkeypatch.setattr(cond, "VETO_OFF", frozenset({"vwap", "blowoff", "knife"}))
+    assert cond.regime_admit("2026-12-01", {"book": "apex_edge"}, pb) is None
+    assert cond.regime_admit("2026-11-27", {"book": "apex_edge"}, {**pb, "expiry": "2026-12-01"}) is None
+    monkeypatch.setattr(cond, "VETO_OFF", frozenset({"vwap"}))
+    assert "falling knife" in cond.regime_admit("2026-12-01", {"book": "apex_edge"}, pb)
+    assert "ORB blowoff" in cond.regime_admit("2026-12-01", {"book": "spot_orb45"}, orb)

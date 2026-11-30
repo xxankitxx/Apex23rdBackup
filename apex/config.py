@@ -362,6 +362,11 @@ _EDGE_EXIT = dict(prem_stop=EDGE_STOP_PCT, prem_tgt=EDGE_TGT_PCT, max_hold_s=EDG
 _EDGE_RISK = dict(day_stop_pct=EDGE_DAY_STOP_PCT)
 VARIANTS["apex_edge"] = dict(VARIANTS["spot_dual_lvl"], gt_min=EDGE_GT_MIN, **_EDGE_EXIT, **_EDGE_RISK)
 VARIANTS["apex_edge"]["day_stop_pct"] = 0.0  # 28 Nov owner: no loss-based halt in the active source book.
+# 1 Dec (docs/119 4a, docs/120): the account's entry refusals that are switched off, and from which session day.
+# Names as in conductor.regime_admit: "vwap" (extreme adverse VWAP dispersion), "blowoff" (opening-range blow-off),
+# "knife" (falling knife). To put both back: REGIME_VETO_OFF = ().
+REGIME_VETO_OFF = ("vwap", "blowoff")
+REGIME_VETO_OFF_FROM = "2026-12-01"
 # shadows that separate the three effects (all-in, like the books they are compared with):
 VARIANTS["edge_gate_only"] = dict(VARIANTS["spot_dual_lvl"], gt_min=EDGE_GT_MIN)
 VARIANTS["edge_bracket_only"] = dict(VARIANTS["spot_dual_lvl"], **_EDGE_EXIT)
