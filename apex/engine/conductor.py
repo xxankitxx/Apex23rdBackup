@@ -805,6 +805,12 @@ if RULE_TODAY:
     REGIME_V2_FROM = REGIME_V3_FROM = REGIME_FROM
 
 
+# 29 Nov (docs/119 section 4, owner: "Yes, run it"): a REPLAY-ONLY test switch. APEX_VETO_OFF=vwap,blowoff,knife
+# turns the named entry refusals of regime_admit off, to measure what each one is worth. Unset (every live session,
+# every test) nothing changes.
+VETO_OFF = frozenset(x.strip() for x in os.environ.get("APEX_VETO_OFF", "").split(",") if x.strip())
+
+
 def _since(day, start):
     """True when the session `day` is on or after a dated switch, or when the replay asks for today's rule."""
     return RULE_TODAY or str(day) >= start
@@ -886,9 +892,9 @@ def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breaker
     if w_trig:
         vwap_z = _finite_float(w_trig, "vwap_z")
         side = _side_of(trade)
-        if vwap_z is not None and vwap_z < -2.0:
+        if vwap_z is not None and vwap_z < -2.0 and "vwap" not in VETO_OFF:
             return f"regime: quant veto (extreme adverse vwap dispersion: vwap_z {vwap_z:.2f} < -2.0 for {side})"
-        if v3 and book == "spot_orb45" and vwap_z is not None and vwap_z > 3.5:
+        if v3 and book == "spot_orb45" and vwap_z is not None and vwap_z > 3.5 and "blowoff" not in VETO_OFF:
             return f"regime: quant veto (ORB blowoff overextension: vwap_z {vwap_z:.2f} > 3.50 for {side})"
 
     # 28 Nov owner: no clock-based ORB ban or arbitrary post-target trading pause.
@@ -898,7 +904,7 @@ def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breaker
         dom_z = _finite_float(sig_tr, "z")
         if dom_z is None and w_trig:
             dom_z = _finite_float(w_trig, "dom_z")
-        if dom_z is not None and dom_z < -1.5:
+        if dom_z is not None and dom_z < -1.5 and "knife" not in VETO_OFF:
             return f"regime: quant veto (falling knife: domino z {dom_z:.2f} < -1.50)"
 
     # Quantitative Kaufman Efficiency Ratio Regime Sieve:
