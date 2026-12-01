@@ -53,6 +53,14 @@ POL = {
     "W40":   dict(tgt=40.0, stop=10.0, hold=1800, floor=("ladder", [(20, 0)])),
     "W60":   dict(tgt=60.0, stop=10.0, hold=1800, floor=("ladder", [(20, 0)])),
     "W40H":  dict(tgt=40.0, stop=10.0, hold=1800, floor=("ladder", [(20, 0)]), run_hold=3600),   # at most an hour more
+    # fifth group, 1 Dec evening (before their results): buying cheaper, and buying only after the option confirms
+    "LIM1":  dict(tgt=20.0, stop=10.0, hold=1800, limit=(1.0, 120)),
+    "LIM2":  dict(tgt=20.0, stop=10.0, hold=1800, limit=(2.0, 120)),
+    "LIM2L": dict(tgt=20.0, stop=10.0, hold=1800, limit=(2.0, 600)),
+    "LIM3L": dict(tgt=20.0, stop=10.0, hold=1800, limit=(3.0, 600)),
+    "CF60":  dict(tgt=20.0, stop=10.0, hold=1800, confirm=(60, 0.0)),
+    "CF120": dict(tgt=20.0, stop=10.0, hold=1800, confirm=(120, 0.0)),
+    "CF120M": dict(tgt=20.0, stop=10.0, hold=1800, confirm=(120, -2.0)),
     "E300":  dict(tgt=20.0, stop=10.0, hold=1800, cut=(300, -3.0)),                          # 5 min in and under -3 %: out
 }
 
@@ -127,6 +135,26 @@ def run_day(S, P):
         e = L.entry_facts(S, st, i, side, o)
         if e is None or e["gt"] is None or e["gt"] < 0.5:
             continue
+        # 1 Dec (docs/122): two ways to "buy cheaper". limit=(x %, wait s): a bid x % under the signal's ask; no fill in
+        # the wait = no trade. confirm=(n s, level %): buy n seconds later, only if the option's bid is then at or above
+        # level % over the signal's ask. The impulse is spent either way, as when the engine's gate refuses.
+        if P.get("limit") is not None:
+            x, wait = P["limit"]
+            a_ = o["ask"][i + 2: i + 2 + int(wait)]
+            with np.errstate(invalid="ignore"):
+                hit = np.flatnonzero(a_ <= e["entry"] * (1.0 - x / 100.0))
+            if not len(hit):
+                continue
+            i = i + 1 + int(hit[0]); e["entry"] = float(o["ask"][i + 1])
+        if P.get("confirm") is not None:
+            n_s, lv = P["confirm"]
+            b_ = o["bid"][min(i + int(n_s), N - 1)]
+            if not np.isfinite(b_) or b_ < e["entry"] * (1.0 + lv / 100.0) or i + n_s >= R_END:
+                continue
+            i = i + int(n_s); px_ = o["ask"][i + 1]
+            if not np.isfinite(px_):
+                continue
+            e["entry"] = float(px_)
         chain = 0
         while True:
             j0 = i + 2
