@@ -364,3 +364,63 @@ def test_the_replay_switch_overrides_the_dated_setting_for_every_day(monkeypatch
     monkeypatch.setattr(cond, "VETO_OFF", frozenset({"vwap"}))
     assert "falling knife" in cond.regime_admit("2026-12-01", {"book": "apex_edge"}, pb)
     assert "ORB blowoff" in cond.regime_admit("2026-12-01", {"book": "spot_orb45"}, orb)
+
+
+def test_v4_puts_c20_9y_back_in_the_account_from_2_dec(monkeypatch):
+    """1 Dec (owner, docs/121): from 2 Dec the account mirrors c20_9y beside spot_orb45 and apex_edge, every session,
+    without the c20 chop sieve; 1 Dec and earlier keep the two-book rule."""
+    monkeypatch.setattr(cond, "VETO_OFF", None)
+    monkeypatch.setattr(cond, "VETO_OFF_FROM", config.REGIME_VETO_OFF_FROM)
+    monkeypatch.setattr(cond, "REGIME_V4_FROM", "2026-12-02")
+    assert cond.REGIME_V4_BOOKS == ("c20_9y", "spot_orb45", "apex_edge")
+    pool = cond.load_pool()
+    assert not cond.pool_problems(pool)
+    assert {e["book"] for e in cond.active_entries(pool, "2026-12-01", asof="")} == {"spot_orb45", "apex_edge"}
+    for day in ("2026-12-02", "2026-12-08"):
+        ents = cond.active_entries(pool, day, asof="")
+        assert {e["book"] for e in ents} == {"spot_orb45", "apex_edge", "c20_9y"}
+        assert all(e.get("standing") == "full" and cond.tier_of(e) == 1 for e in ents)
+    chop = {"weather_trig": {"er60": 0.01, "vwap_z": 0.4}}
+    # a normal session (2 Dec, contract of 8 Dec) and an expiry session (8 Dec): all three admitted, chop or not
+    for day, exp in (("2026-12-02", "2026-12-08"), ("2026-12-08", "2026-12-08")):
+        for book in ("c20_9y", "spot_orb45", "apex_edge"):
+            assert cond.regime_admit(day, {"book": book}, {"expiry": exp, **chop}) is None, (day, book)
+        assert cond.regime_admit(day, {"book": "c20_9x"}, {"expiry": exp}) is not None      # the family is not back, one book is
+        assert cond.regime_admit(day, {"book": "t28_fill"}, {"expiry": exp}) is not None
+        knife = {"expiry": exp, "signal_trig": {"z": -1.65}}
+        assert "falling knife" in cond.regime_admit(day, {"book": "apex_edge"}, knife)
+        assert cond.regime_admit(day, {"book": "c20_9y"}, knife) is None                    # that refusal is the pullback book's
+    # c20_9y trades as itself: the level-rejection gate (a same-side loser at the same spot in the last 45 min) is
+    # the two other books' only
+    t0 = datetime(2026, 12, 8, 11, 0, 0, tzinfo=config.IST).timestamp()
+    lost = [{"t_out": t0 - 600.0, "pnl_rs": -500.0, "rr": "CE", "spot_in": 26000.0, "key": "NIFTY|OPT|2026-12-08|26000|CE"}]
+    again = {"expiry": "2026-12-08", "rr": "CE", "spot_in": 26002.0, "key": "NIFTY|OPT|2026-12-08|26000|CE"}
+    assert cond.regime_admit("2026-12-08", {"book": "c20_9y"}, again, closed=lost, now_s=t0) is None
+    assert "level rejection" in cond.regime_admit("2026-12-08", {"book": "spot_orb45"}, again, closed=lost, now_s=t0)
+    # the day before: c20_9y is still outside the account, on a normal and on an expiry contract
+    assert cond.regime_admit("2026-12-01", {"book": "c20_9y"}, {"expiry": "2026-12-01"}) is not None
+    assert cond.regime_admit("2026-11-30", {"book": "c20_9y"}, {"expiry": "2026-12-01"}) is not None
+    assert cond.regime_admit("2026-12-01", {"book": "spot_orb45"}, {"expiry": "2026-12-01"}) is None
+
+
+def test_v4_account_takes_c20_9y_trades_offline(monkeypatch):
+    """the offline account (the oracle of the engine path) with the 2 Dec pool: a c20_9y trigger is taken when flat,
+    and an opening-range trigger while it is held is 'occupied'."""
+    monkeypatch.setattr(cond, "VETO_OFF", None)
+    monkeypatch.setattr(cond, "REGIME_V4_FROM", "2026-12-02")
+    day = "2026-12-02"
+    t0 = datetime(2026, 12, 2, 10, 0, 0, tzinfo=config.IST).timestamp()
+
+    def tr(dt, hold, entry, exit_, key):
+        return {"key": key, "strike": 26000.0, "rr": "CE", "expiry": "2026-12-08", "trigger_t": t0 + dt, "t_in": t0 + dt + 1,
+                "t_out": t0 + dt + hold, "entry": entry, "exit": exit_, "qty": 65, "ret_pct": 100.0 * (exit_ / entry - 1),
+                "pnl_rs": (exit_ - entry) * 65, "reason": "x", "delta_in": 0.55, "weather_trig": {"delta": 0.55}}
+    books = {"c20_9y": {"trades": [tr(0, 300, 200.0, 240.0, "A")]},
+             "spot_orb45": {"trades": [tr(60, 300, 210.0, 190.0, "B"), tr(600, 120, 205.0, 215.0, "C")]},
+             "apex_edge": {"trades": []}}
+    mem = [dict(e) for e in cond.active_entries(cond.load_pool(), day, asof="")]
+    order = {m["book"]: i for i, m in enumerate(mem)}
+    res = account_sim.simulate_day(day, books, mem, order,
+                                   admit=lambda trig, m, t, closed, bk: cond.regime_admit(day, m, t, closed=closed, now_s=trig))
+    assert [x["src"] for x in res["trades"]] == ["c20_9y", "spot_orb45"]
+    assert [x["key"] for x in res["trades"]] == ["A", "C"] and res["counts"]["occupied"] == 1 and res["counts"]["rule_block"] == 0

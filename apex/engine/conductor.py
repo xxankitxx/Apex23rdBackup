@@ -313,7 +313,10 @@ class Conductor:
         """Lines for the day's first log: the live guards, and whether each filler may trade today by its own record."""
         out = []
         if getattr(self, "regime_mode", False):
-            if str(self.day or "") >= REGIME_V3_FROM:
+            if str(self.day or "") >= REGIME_V4_FROM:
+                out.append("REGIME V4 active: all sessions trade c20_9y + spot_orb45 (20% hard stop) + apex_edge; "
+                           "the falling-knife refusal applies to apex_edge only.")
+            elif str(self.day or "") >= REGIME_V3_FROM:
                 out.append("REGIME V3 active: all sessions trade spot_orb45 (20% hard stop, AM<=13:00, vz<=3.5) + apex_edge with domino falling-knife and post-target cooldown guards.")
             elif str(self.day or "") >= REGIME_V2_FROM:
                 out.append("REGIME V2 active: expiry sessions trade spot_orb45 + apex_edge; normal sessions trade apex_edge + t28_dur20 + t28_fill with quant risk gates.")
@@ -787,6 +790,14 @@ REGIME_V2_NORMAL_BOOKS = ("apex_edge", "t28_dur20", "t28_fill")
 REGIME_V2_EXPIRY_BOOKS = ("spot_orb45", "apex_edge")
 REGIME_V3_FROM = "2026-11-27"
 REGIME_V3_BOOKS = ("spot_orb45", "apex_edge")
+# 1 Dec (owner: "My previous code which had c20_9y book running ... performed much better"; docs/121): c20_9y is back
+# in the account beside the two V3 books, every session, from 2 Dec. On 1 Dec (expiry day) the account took one losing
+# opening-range trade (-19.5 %) while c20_9y, running in shadow, made +132.8 % in 16 trades. Offline account on the
+# books' own trades (research/winners/pools.py): the three together +1,933.7 against +535.7 for the V3 two on the 26
+# replayed days, and +690.8 against +288.4 on the 17 live days on which all three existed. IN-SAMPLE; most of it is
+# three expiry days; the worst day goes from -19.8 to -68.5. The c20 chop sieve is not applied (it cost in both sets).
+REGIME_V4_FROM = "2026-12-02"
+REGIME_V4_BOOKS = ("c20_9y", "spot_orb45", "apex_edge")
 ONLY_POOL = {"fadeonly": ("fade20", "fade60"), "normal_duo": ("t28_fwd", "t28_fill"),
              "regime": ("t28_fwd", "t28_fill", "adv_expand")}
 NORMAL_DUO_FROM = "2026-11-21"  # frozen after the 20 Nov review; shadow only (docs/69)
@@ -802,7 +813,7 @@ REGIME_FROM = "2026-10-17"  # covers all taped paper sessions (Oct 17 onward) an
 # admission) all read as "already in force". Unset (every live session, every test) nothing changes.
 RULE_TODAY = os.environ.get("APEX_RULE_TODAY") == "1"
 if RULE_TODAY:
-    REGIME_V2_FROM = REGIME_V3_FROM = REGIME_FROM
+    REGIME_V2_FROM = REGIME_V3_FROM = REGIME_V4_FROM = REGIME_FROM
 
 
 # 1 Dec (docs/119 section 4a, docs/120): two of regime_admit's entry refusals are OFF from config.REGIME_VETO_OFF_FROM:
@@ -857,6 +868,7 @@ def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breaker
     - Through 2026-11-25: Expiry sessions (0-DTE) trade c20 pool + adv_expand; normal sessions trade t28 duo + adv_expand.
     - 2026-11-26 (REGIME_V2_FROM, C2): Expiry sessions trade spot_orb45 + apex_edge; normal sessions trade apex_edge + t28_dur20 + t28_fill.
     - From 2026-11-27 (REGIME_V3_FROM, C3): All sessions trade protected spot_orb45 (15% prem_hard_stop) + apex_edge only.
+    - From 2026-12-02 (REGIME_V4_FROM): All sessions trade c20_9y + spot_orb45 + apex_edge; no chop sieve on c20_9y.
     Unknown expiry or expired contracts fail closed."""
     if day < REGIME_FROM:
         return "regime: before its observation window"
@@ -870,9 +882,13 @@ def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breaker
         return "regime: expired contract"
     is_expiry = (exp_date == session_date)
     book = m.get("book") if isinstance(m, dict) else str(m)
+    v4 = str(day) >= REGIME_V4_FROM
     v3 = str(day) >= REGIME_V3_FROM
     v2 = str(day) >= REGIME_V2_FROM
-    if v3:
+    if v4:
+        normal_books = REGIME_V4_BOOKS
+        expiry_books = REGIME_V4_BOOKS
+    elif v3:
         normal_books = REGIME_V3_BOOKS
         expiry_books = REGIME_V3_BOOKS
     else:
@@ -928,7 +944,7 @@ def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breaker
         er_val = _finite_float(w_trig, "er60", "eff_ratio")
         if er_val is not None:
             if (book in ("c20_9y", "c20_9s", "c20_9v", "c20_9x", "c20_9t", "c20_8x", "adv_expand")
-                    or (book == "spot_orb45" and str(day) < REGIME_V3_FROM)) and er_val < 0.08:
+                    or (book == "spot_orb45" and str(day) < REGIME_V3_FROM)) and er_val < 0.08 and not v4:
                 return f"regime: quant veto (chop noise sieve: ER60 {er_val:.3f} < 0.08 for breakout {book})"
             elif book in ("t28_fill", "t28_core_fill") and er_val > 0.20:
                 return f"regime: quant veto (trend runaway sieve: ER60 {er_val:.3f} > 0.20 for pullback {book})"
@@ -962,7 +978,10 @@ def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breaker
                     tag = "dual-side losses" if _side_of(a) != _side_of(b) else "consecutive losses"
                     return f"regime: quant veto (whipsaw pause: {tag}, {left_m} min left)"
 
-    if closed:
+    # 1 Dec (V4): c20_9y trades as itself. On 1 Dec the level-rejection gate below would have turned the book's
+    # +132.8 % day into +16.5 % for the account; over the 17 live days it cost 52 points, on the replayed days it was
+    # neutral (research/winners/pools.py). The two other books keep it.
+    if closed and not (v4 and book == "c20_9y"):
         trig_t = now_s if now_s is not None else float(trade.get("trigger_t") or trade.get("t_in") or 0.0)
         # Gate 6: Resistance Rejection / Price Level Memory (+/- 5.0 pts within 45 min)
         # Prevents re-entering the same side at a price level that was just rejected
@@ -1225,7 +1244,9 @@ def shadow_members(policy, members, order, day, name):
         # provide BOTH sets so both books are running: the c20 books for expiry triggers and the
         # t28 books for normal triggers. The admit() callback enforces which fires.
         existing = {m.get("book") for m in ms}
-        if str(day) >= REGIME_V3_FROM:
+        if str(day) >= REGIME_V4_FROM:
+            regime_pool = REGIME_V4_BOOKS
+        elif str(day) >= REGIME_V3_FROM:
             regime_pool = REGIME_V3_BOOKS
         elif str(day) >= REGIME_V2_FROM:
             regime_pool = tuple(dict.fromkeys(REGIME_V2_EXPIRY_BOOKS + REGIME_V2_NORMAL_BOOKS))

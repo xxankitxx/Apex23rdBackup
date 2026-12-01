@@ -266,6 +266,16 @@
    "ret_basis": "20-day 51-trade archive with domino falling-knife (dom_z>=-1.5) & 15m post-TARGET cooldown guards",
    "from": "2026-11-27",
    "note": "C3 all-session primary pullback book (10% stop, 20% target, 30m hold) guarded against active falling knives (dom_z<-1.5) and immediate post-target chasing"
+  },
+  {
+   "book": "c20_9y",
+   "rule": null,
+   "standing": "full",
+   "tier": 1,
+   "ret_per_trade": 5.69,
+   "ret_basis": "doc 119 full-engine replay, 26 counted days, 142 trades of the book alone (in-sample)",
+   "from": "2026-12-02",
+   "note": "V4 (owner, 1 Dec): back in the account beside spot_orb45 and apex_edge, every session. 1 Dec live: account -19.5 % in one trade, c20_9y in shadow +132.8 % in 16. Offline account, the three together against the V3 two: +1,934 vs +536 on the 26 replayed days, +691 vs +288 on 17 live days (docs/121). In-sample; worst day -69 against -20. No chop sieve and no level-rejection gate on this book."
   }
  ],
  "guards": [
