@@ -313,7 +313,7 @@ def test_c20_9y_y_upto_parity_and_liveday_cache():
 def test_c3_upgrade_scoping_and_orb45_hard_stop_27nov():
     pool = conductor.load_pool()
     assert conductor.pool_problems(pool) == []
-    assert config.VARIANTS["spot_orb45"].get("prem_hard_stop") == 20.0
+    assert config.VARIANTS["spot_orb45"].get("prem_hard_stop") == 10.0     # 1 Dec (owner): 10 %, was 20 %
 
     # 2026-11-27+ C3 pool retires choppy t28_dur20 / churny t28_fill and unifies protected spot_orb45 + apex_edge
     ents27 = conductor.active_entries(pool, "2026-11-27")
@@ -411,7 +411,7 @@ def test_c3_upgrade_scoping_and_orb45_hard_stop_27nov():
         held_ctx["now_s"] += 0.5
         held_ctx["now_dt"] = datetime.fromtimestamp(held_ctx["now_s"], config.IST)
         res = paper.check_exit(b, held_ctx)
-    assert res is not None and "hard stop -20 %" in str(res.get("reason") or "")
+    assert res is not None and "hard stop -10 %" in str(res.get("reason") or "")     # 1 Dec: 10 %, was 20 %
 
 
 def test_voice_non_council_pool_never_reports_off():

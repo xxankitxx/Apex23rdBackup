@@ -314,7 +314,7 @@ class Conductor:
         out = []
         if getattr(self, "regime_mode", False):
             if str(self.day or "") >= REGIME_V4_FROM:
-                out.append("REGIME V4 active: all sessions trade c20_9y + spot_orb45 (20% hard stop) + apex_edge; "
+                out.append("REGIME V4 active: all sessions trade c20_9y + spot_orb45 (10% hard stop) + apex_edge; "
                            "the falling-knife refusal applies to apex_edge only.")
             elif str(self.day or "") >= REGIME_V3_FROM:
                 out.append("REGIME V3 active: all sessions trade spot_orb45 (20% hard stop, AM<=13:00, vz<=3.5) + apex_edge with domino falling-knife and post-target cooldown guards.")

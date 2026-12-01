@@ -285,7 +285,12 @@ VARIANTS["spot_ft_prem10"] = dict(VARIANTS["spot_dc12_t12_first"], prem_tgt=10.0
 # T08 — opening-range breakout (Crabel / OpenAlgo / Zarattini ORB, CPR-pivot booking; ideas only): range 09:15-10:00, first
 # break -> buy; stop when spot crosses back through the opposite edge; book at the first classic level >= orb_gap beyond
 # entry; lock on; one trade per direction; entries to 14:45, flat 15:00. +18.7k / +17.3k / +9.9k, one trade a day.
-VARIANTS["spot_orb45"] = dict(_PB, entry_mode="orb", orb_gap=15.0, prem_hard_stop=20.0)
+# 1 Dec (owner: "change the spot_orb45's stop from -20% to 10%"): the premium hard stop is 10 %, was 20 % since 27 Nov.
+# Offline on the recorded trades (research/winners/orb_stop.py, docs/121 section 9): 9 losers are cut from about -20 %
+# to about -10 %, and 7 trades that dipped past -10 % and then won become stops. The V4 account: +1,964.8 against
+# +2,038.4 on 28 days, +612.4 against +690.8 on the 17 live days; one day (17 Nov) is more than the whole difference.
+# The reach card is checked for a 20 % stop only, so it shows this book's card as a guide from now on.
+VARIANTS["spot_orb45"] = dict(_PB, entry_mode="orb", orb_gap=15.0, prem_hard_stop=10.0)
 # D-118 (council 4) shadow books beside the champion — evidence, not candidates yet:
 VARIANTS["m2.0_s0.5_d20"] = {"m_star": 2.0, "s_star": 0.5, "L_star": 3.0, "d_star": 20.0}          # m01/m25/m30: wider stop
 VARIANTS["m2.0_s0.5_tvfast"] = {"m_star": 2.0, "s_star": 0.5, "L_star": 3.0, "d_star": 12.0,       # m02: thesis-void on S

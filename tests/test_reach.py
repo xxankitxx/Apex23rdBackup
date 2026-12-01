@@ -29,7 +29,9 @@ class _Orb:
     pos = None
 
     def __init__(self, d=-1, stop=25905.0, **over):
-        self.p = dict(config.VARIANTS["spot_orb45"], **over)
+        # 1 Dec: the live book's stop is 10 % now (owner). The card is checked for a 20 % stop only, so these tests
+        # hold the stop at 20 % unless a test passes its own; the live value is tested below as a guide.
+        self.p = dict(config.VARIANTS["spot_orb45"], **{"prem_hard_stop": 20.0, **over})
         self.ctl = {"orb_trade": {"d": d, "stop": stop, "or_hi": 25905.0, "or_lo": 25801.0}, "ep_type": "ORB"}
 
 
@@ -164,6 +166,7 @@ def test_what_makes_a_card_matched_and_what_makes_it_a_guide():
     assert ok(_Book(), now_dt=None) == R.GUIDE                       # cannot tell whether it is expiry day
     assert ok(_Orb()) == R.MATCHED_SHOWN
     assert ok(_Orb(prem_hard_stop=15.0)) == R.GUIDE
+    assert ok(_Orb(prem_hard_stop=config.VARIANTS["spot_orb45"]["prem_hard_stop"])) == R.GUIDE    # the live book, 10 %
     assert ok(_Orb(), dict(PE, expiry="2026-11-27")) == R.GUIDE
     assert ok(_Orb(prem_tgt=20.0, prem_stop=10.0, max_hold_s=1800)) == R.GUIDE      # a bracketed opening-range book is neither
     b = _Book()

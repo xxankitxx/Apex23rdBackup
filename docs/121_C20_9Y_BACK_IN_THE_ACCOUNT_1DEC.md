@@ -164,3 +164,27 @@ choice is different, and you should tell me.
 - `apex/rules/pool.json` — the c20_9y row from 2026-12-02.
 - `tests/test_conductor.py` — `test_v4_puts_c20_9y_back_in_the_account_from_2_dec`,
   `test_v4_account_takes_c20_9y_trades_offline`.
+
+## 9. The opening-range stop at 10 % (your instruction, 1 December evening)
+
+Changed: `spot_orb45` stops at −10 % of premium, was −20 %. It applies from the next session.
+
+How it would have performed, worked out offline: each recorded opening-range trade is walked over the recorded
+option quotes, out at the first second the mid is 10 % under entry, sold at the bid a second later; the account is
+then recomputed (`research/winners/orb_stop.py`). No replay.
+
+| | Account, 28 days | Account, 17 live days | Opening-range book alone, 28 days |
+|---|---:|---:|---:|
+| Stop −20 % | +2,038.4 | +690.8 | +194.4 (22 up, 5 down) |
+| Stop −10 % | +1,964.8 | +612.4 | +96.9 (15 up, 12 down) |
+
+On the 28 days the 10 % stop changes 16 opening-range trades: 9 losers are cut from about −20 % to about −10 %
+(−181.5 becomes −92.3), and 7 trades that dipped past −10 % and then won become stops (+112.3 becomes −75.6).
+
+One day is more than the whole difference. On 17 November the opening-range trade dipped past −10 % and then made
++17.1 %; stopped, the account's expiry day is +239.7 instead of +349.2. Leaving that day out, the 10 % stop is
+ahead by 36 points on the 28 days and by 58 on the live record.
+
+Limits: a trade stopped earlier leaves the book flat earlier, and it might then take a break the other way that it
+missed while holding; only a replay shows that. 1 December has no quote arrays yet, so its trade is taken as stopped
+at −10.2 %. The reach card is checked for a 20 % stop only, so it now shows this book's card as a guide.
