@@ -1571,11 +1571,11 @@ function renderTrades(s) {
     const cv = t.conviction || {};
     const cvChip = cv.tier ? `<span class="chip-cv ${cv.badge_class || ''}" title="Class at entry: the odds of +20 % where a reach card exists, otherwise a heuristic score">${(cv.tier === 'SUPER-RUNNER' ? 'LEGACY HIGH SCORE' : cv.tier).replace('-', ' ')}</span>` : "";
     return `<tr class="t r-${code(t.reason).replace(/[^A-Z-]/g, "")} ${t.pnl_rs > 0 ? "win" : t.pnl_rs < 0 ? "loss" : ""} ${(t.rr || "").toLowerCase()}">
-      <td>${t.time_in}<small>→ ${t.time_out}</small></td><td class="r">${dur(hold)}</td><td class="ct">${t.strike} ${t.rr}${cvChip}</td>
+      <td>${t.time_in}<small>→ ${t.time_out}</small></td><td class="r">${dur(hold)}</td><td class="bk" title="${t.src || ""}">${typeof bookName === "function" && t.src ? bookName(t.src).replace(/ \(.*/, "") : (t.src || "—")}<small>${t.src || ""}</small></td><td class="ct">${t.strike} ${t.rr}${cvChip}</td>
       <td class="r">${t.lots} lots<small>${qty} qty</small></td><td class="r">${inr(dep)}</td><td class="r">${fmt(t.entry)}<small>→ ${fmt(t.exit)}</small></td>
       <td class="r rs ${tone(t.pnl_rs)}">${sinr(t.pnl_rs)}<small><span class="pts ${tone(t.pnl_pts)}">${sgn(t.pnl_pts)} pts</span> <span class="ret">· ${sgn(ret, 1)}%</span></small></td>
       <td class="why" title="${(t.reason || "").replace(/"/g, "'")}">${why(t.reason)}</td><td class="r">${inr(t.capital_after)}</td></tr>`; }).join("")
-    : `<tr><td colspan="9" class="empty">No trades yet today. Entries appear here the moment the triangle closes.</td></tr>`;
+    : `<tr><td colspan="10" class="empty">No trades yet today. Entries appear here the moment the triangle closes.</td></tr>`;
   if (html !== tradesSig) { tradesSig = html; $("tt").querySelector("tbody").innerHTML = html; }
 }
 

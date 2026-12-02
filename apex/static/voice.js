@@ -56,6 +56,47 @@ function voiceBooks(bs) {
     `<span class="v-book ${b.veto ? "veto" : b.ready ? "ready" : "busy"}" title="${vesc(b.text)}">${vesc(b.book)}${b.veto ? " · no" : ""}</span>`).join("") + `</div>`;
 }
 
+// 2 Dec (owner: "let me know which side to enter", "which book gave that trade", "the time the trade was held"):
+// the side the four readings give now (apex/engine/sidenow.py), the contract on that side and its counted record.
+const BOOK_NAME = { ts_c20_9y: "Leader", c20_9y: "Leader (plain exits)", spot_orb45: "Opening-range book",
+                    apex_edge: "Pullback book", noise_brk: "Breakout book" };
+const bookName = (b) => b ? (BOOK_NAME[b] ? `${BOOK_NAME[b]} (${b})` : b) : "";
+const vheld = (s) => (s === null || s === undefined) ? "" : `${Math.floor(s / 60)} min ${String(Math.floor(s % 60)).padStart(2, "0")} s`;
+
+function voiceNow(v) {
+  const n = v.now;
+  if (!n) return "";
+  const word = n.side === "CE" ? "CALL" : n.side === "PE" ? "PUT" : "NO CLEAR SIDE";
+  const cls = n.side === "CE" ? "sn-ce" : n.side === "PE" ? "sn-pe" : "sn-none";
+  const k = Math.abs(n.score), b = n.buy, r = n.record;
+  const chips = (n.readings || []).map(x =>
+    `<span class="sn-r ${x.dir > 0 ? "ce" : x.dir < 0 ? "pe" : "flat"}"><b>${x.dir > 0 ? "▲ CALL" : x.dir < 0 ? "▼ PUT" : "– neither"}</b>` +
+    `<small>${vesc(x.name)}</small><em>${vesc(x.text)}</em></span>`).join("");
+  const buy = !n.side ? `<p class="sn-buy">The readings are flat or disagree. No side has the lean right now.</p>` :
+    b ? `<p class="sn-buy">To enter now: buy <b>${b.strike} ${b.rr}</b> at about ${vnum(b.ask, 2)} · ${b.lots} lots · ${inr(b.cost_rs)}</p>` :
+      `<p class="sn-buy">To enter now: a ${word.toLowerCase()} near the money (no fresh quote to name the strike).</p>`;
+  const rec = !n.side ? "" : r ?
+    `<p class="sn-rec">Counted on ${r.days} recorded days (${n.expiry ? "expiry" : "normal"} days): buying this side with ${k === 4 ? "all 4 readings" : k + " more readings"} its way ` +
+    `<b>won ${r.won_pct} % of ${r.n} buys</b>, average ${r.mean > 0 ? "+" : ""}${vnum(r.mean, 1)} % a buy. ` +
+    (r.base_won_pct !== null && r.base_won_pct !== undefined ? `Any buy at any time: ${r.base_won_pct} %, ${r.base_mean > 0 ? "+" : ""}${vnum(r.base_mean, 1)} %. ` : "") +
+    (r.won_pct < 50 ? "More of these buys lost than won: it is a lean, not a promise." : "It is a lean, not a promise.") + `</p>` :
+    `<p class="sn-rec">No counted record for this reading yet.</p>`;
+  return `<div class="sidenow ${cls}"><div class="sn-main"><small>WHICH SIDE NOW</small><b class="sn-word">${word}</b>` +
+    `<span class="sn-k">${n.side ? `${k === 4 ? "all 4" : k + " more"} of 4 readings this way` : "for an entry of your own"}</span></div>` +
+    `<div class="sn-mid">${buy}${rec}</div><div class="sn-rs">${chips}</div></div>`;
+}
+
+function voiceFrom(h) {
+  if (!h) return "";
+  const f = h.from || {};
+  return `<div class="v-from"><span><small>GIVEN BY</small><b>${vesc(f.name || h.src || "unknown")}</b>${f.book ? ` <i>${vesc(f.book)}</i>` : ""}</span>` +
+    `<span><small>WHAT IT DOES</small>${vesc(f.what || "—")}</span>` +
+    `<span><small>ENTERED</small><b>${vesc(h.since || "—")}</b></span>` +
+    `<span><small>HELD FOR</small><b>${vheld(h.held_s) || "—"}</b></span></div>` +
+    (h.record ? `<p class="v-record"><small>CHANCE OF WINNING, AS COUNTED</small>${vesc(h.record)}</p>` :
+      `<p class="v-record"><small>CHANCE OF WINNING, AS COUNTED</small>Too few live trades of this book to count a record yet.</p>`);
+}
+
 function renderVoice(s) {
   const el = $("voicecard");
   if (!el) return;
@@ -72,7 +113,9 @@ function renderVoice(s) {
   el.innerHTML =
     `<div class="v-head"><span class="v-pill">${word}</span><h2>What I would do now</h2>` +
     `<span class="v-day">today ${d.trades || 0} trade${d.trades === 1 ? "" : "s"}, ${d.won || 0} won, ${inr(d.pnl_rs)} · capital ${inr(v.capital)} · ${vesc(v.time || "")}</span></div>` +
-    `<p class="v-headline">${vesc(v.headline)}</p>` +
+    voiceNow(v) +
+    `<p class="v-own"><small>${h ? "THE ACCOUNT'S OPEN TRADE" : "THE ACCOUNT'S OWN NEXT TRADE"}</small></p>` +
+    `<p class="v-headline">${vesc(v.headline)}</p>` + voiceFrom(h) +
     (v.commentary ? `<div class="v-commentary"><strong>Current situation and next action</strong><p>${vesc(v.commentary)}</p><small>Account decision as of ${vesc(v.time || "unknown")}; display-only explanation.</small></div>` : "") +
     `<div class="v-body"><div class="v-left">` +
     (v.lines && v.lines.length ? `<ul class="v-lines">${v.lines.map(x => `<li>${vesc(x)}</li>`).join("")}</ul>` : "") +
@@ -80,7 +123,7 @@ function renderVoice(s) {
     (h ? voiceLadder(h) : voiceTrigger(v)) +
     (wb ? `<p class="v-buy">I would buy <b>${wb.strike} ${wb.rr}</b> @ ${vnum(wb.ask, 2)} · ${wb.lots} lots · ${inr(wb.cost_rs)}${wb.approx ? " (expiry picker: about)" : ""}</p>` : "") +
     voiceBooks(v.books) + `</div></div>` +
-    (v.recent && v.recent.length ? `<p class="v-recent">Last: ${v.recent.slice(-3).reverse().map(r => `${vesc(r.time)} ${vesc(r.event)}${r.book ? " " + vesc(r.book) : ""}${r.ret_pct !== null && r.ret_pct !== undefined ? ` ${(+r.ret_pct).toFixed(1)} %` : ""}`).join(" · ")}</p>` : "");
+    (v.recent && v.recent.length ? `<p class="v-recent">Last: ${v.recent.slice(-3).reverse().map(r => `${vesc(r.time)} ${vesc(r.event)}${r.book ? " " + vesc(bookName(r.book)) : ""}${r.ret_pct !== null && r.ret_pct !== undefined ? ` ${(+r.ret_pct).toFixed(1)} %` : ""}`).join(" · ")}</p>` : "");
 }
 
 // ── 13 Nov: the Forecast Lab's stand banner (core.stand): the word, the strength, how the market is behaving, and

@@ -31,6 +31,21 @@ P_FIRE = {
 }
 P_FIRE_NOTE = "normal days 19 Oct to 11 Nov; slower in the last week"
 
+# 2 Dec (owner: "I don't understand fully well which book gave that trade"): each pool book in plain words.
+BOOK_WORDS = {
+    "ts_c20_9y": ("Leader", "buys a pullback inside a strong 20-minute move"),
+    "c20_9y": ("Leader (plain exits)", "buys a pullback inside a strong 20-minute move"),
+    "spot_orb45": ("Opening-range book", "buys a break of the first 45 minutes' high or low"),
+    "apex_edge": ("Pullback book", "buys a pullback to a level after an impulse"),
+    "noise_brk": ("Breakout book", "buys when Nifty leaves its usual range for the time of day"),
+}
+
+
+def book_words(name):
+    w = BOOK_WORDS.get(name or "")
+    return {"book": name, "name": w[0] if w else (name or "unknown book"), "what": w[1] if w else ""}
+
+
 MODES = ("WAITING", "IMPULSE", "ARMED", "ZONE", "PENDING", "HOLDING", "EXITING", "CLOSED", "STOOD_DOWN", "PAUSED", "OFF")
 
 
@@ -97,6 +112,7 @@ class Voice:
         self._level = (None, None, 0.0)   # (shown level, candidate, candidate since) for the exit ladder
         self._level_pk = None             # the position that level belongs to (key, t_in)
         self._closed = None               # the last closed trade, said for 2 minutes after the exit
+        self._sn = (None, None, {})       # which side now: (day, the day's band, the day's memo)
 
     # ── reading the strategy objects (read only) ────────────────────────────────
     @staticmethod
@@ -276,6 +292,35 @@ class Voice:
         return {"strike": k, "rr": side, "ask": _f(ask, 2), "delta": _f(o.get("delta"), 2), "lots": lots,
                 "cost_rs": round(lots * ask * config.LOT_SIZE), "approx": bool(D.dte0)}
 
+    # ── which side now (2 Dec, apex/engine/sidenow.py): display only ─────────────────────────────
+    def _side_now(self, eng, ctx, cb, D=None, i=None):
+        """The four readings, the side they give, the contract to buy on it and the counted record. None outside
+        the session or without a forward. Never raises."""
+        try:
+            from . import sidenow
+            if D is None:
+                for ad in (getattr(eng, "_council_ad", None) or {}).values():
+                    if getattr(ad, "D", None) is not None:
+                        D = ad.D
+                        break
+                if D is None:
+                    return None
+                i = int(float(ctx.get("now_s") or time.time()) - D.t_open)
+            if not (0 <= i < len(D.hm)) or D.hm[i] >= config.mins(config.MARKET_CLOSE):
+                return None
+            if self._sn[0] != D.day:
+                from .council import noise_brk
+                self._sn = (D.day, noise_brk.band_for(D.day)[0], {})
+            r = sidenow.read(i, D.fwd, self._sn[1], self._sn[2])
+            if r is None:
+                return None
+            r["expiry"] = bool(D.dte0)
+            r["record"] = sidenow.record(r["score"], D.dte0) if r["side"] else None
+            r["buy"] = self._would_buy(eng, ctx, D, i, r["side"], cb) if r["side"] else None
+            return r
+        except Exception:
+            return None
+
     # ── the held position ──────────────────────────────────────────────────────
     def _hold(self, ctx, pos, now):
         r = pos.get("rules") or {}
@@ -368,7 +413,8 @@ class Voice:
         exit_pending = bool(pos.get("pending"))
         return {"key": pos.get("key"), "rr": pos.get("rr"), "strike": pos.get("strike"), "lots": pos.get("lots"),
                 "entry": _f(e, 2), "bid": _f(bid, 2), "ret_pct": _f(ret), "peak_pct": _f(r.get("peak_pct")),
-                "since": pos.get("time_in"), "src": pos.get("src"), "held_s": _f(held_s, 0) if _fin(held_s) else None,
+                "since": pos.get("time_in"), "src": pos.get("src"), "from": book_words(pos.get("src")),
+                "record": self._record(pos), "why": pos.get("why"), "held_s": _f(held_s, 0) if _fin(held_s) else None,
                 "exits": ex, "nearest": near_kind, "level": self._level[0],
                 "stale": stale, "quote_age_s": _f(age, 0) if _fin(age) else None,
                 "floor_arms_pct": _f(floor_arm, 0) if not _fin(r.get("floor_px")) else None,
@@ -378,6 +424,15 @@ class Voice:
                 "exit_requested": exit_pending,
                 "conviction": pos.get("conviction"),
                 "mode": r.get("mode")}
+
+    @staticmethod
+    def _record(pos):
+        """the counted record of this book's live trades with the same readings (apex/engine/track.py), or None."""
+        try:
+            from . import track
+            return track.line(pos, pos.get("src"))
+        except Exception:
+            return None
 
     # ── words ──────────────────────────────────────────────────────────────────
     @staticmethod
@@ -391,6 +446,9 @@ class Voice:
         if h["peak_pct"] is not None:
             head += f", best {h['peak_pct']:+.1f} %"
         head += "."
+        fr = h.get("from") or {}
+        if fr.get("book"):
+            head += f" The {fr['name'].lower()} ({fr['book']}) gave this trade" + (f": it {fr['what']}." if fr.get("what") else ".")
         lines = []
         firsts = []
         for x in h["exits"]:
@@ -513,7 +571,8 @@ class Voice:
             own = cb.ctl["owner"]
             self._level = (None, None, 0.0)
             out["mode"] = "PENDING"
-            out["headline"] = f"My trigger fired at {own.get('time') or ''} via {own.get('book')}. I am buying at the next print."
+            out["headline"] = (f"My trigger fired at {own.get('time') or ''} from the {book_words(own.get('book'))['name'].lower()} "
+                               f"({own.get('book')}). I am buying at the next print.")
             out["lines"] = [str(own.get("why") or "")]
         else:
             self._level = (None, None, 0.0)
@@ -582,6 +641,7 @@ class Voice:
                 out["lines"].insert(0, f"I sold at {t.get('exit'):.2f} ({_f(t.get('ret_pct')) or 0.0:+.1f} %) at {t.get('time_out')}, "
                                        f"{_reason_words(t.get('reason'))}.")
         out["lines"] = [x for x in out.get("lines") or [] if x][:5]
+        out["now"] = self._side_now(eng, ctx, cb)
         from .decision_commentary import paragraph
         out["commentary"] = paragraph(out, getattr(c, "reason", None))
         self.v = out
@@ -622,7 +682,8 @@ class Voice:
             own = cb.ctl["owner"]
             self._level = (None, None, 0.0)
             out["mode"] = "PENDING"
-            out["headline"] = f"My trigger fired at {own.get('time') or ''} via {own.get('book')}. I am buying at the next print."
+            out["headline"] = (f"My trigger fired at {own.get('time') or ''} from the {book_words(own.get('book'))['name'].lower()} "
+                               f"({own.get('book')}). I am buying at the next print.")
             out["lines"] = [str(own.get("why") or "")]
         else:
             self._level = (None, None, 0.0)
@@ -684,6 +745,7 @@ class Voice:
                 out["lines"].insert(0, f"I sold at {t.get('exit'):.2f} ({_f(t.get('ret_pct')) or 0.0:+.1f} %) at {t.get('time_out')}, "
                                        f"{_reason_words(t.get('reason'))}.")
         out["lines"] = [x for x in out.get("lines") or [] if x][:5]
+        out["now"] = self._side_now(eng, ctx, cb, D, i)
         from .decision_commentary import paragraph
         out["commentary"] = paragraph(out, getattr(c, "reason", None))
         self.v = out

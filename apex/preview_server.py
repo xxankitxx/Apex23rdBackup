@@ -223,7 +223,40 @@ def build_sample_state(sim_t: float) -> dict:
         },
     }
 
+    # 2 Dec: the "what I would do now" card with the side reading, so the preview shows the real layout
+    import numpy as _np
+    from apex.engine import sidenow as _sn, voice as _voice
+    _i = 4200 + int(sim_t) % 600
+    _f = _np.full(_i + 1, 25800.0)
+    _f[1500:] = 25800.0 - _np.minimum(_np.arange(_i + 1 - 1500) * 0.08, 150.0)
+    _now = _sn.read(_i, _f, {"prof": [0.002] * 375, "pc": 25790.0})
+    _now.update(expiry=False, record=_sn.record(_now["score"], False),
+                buy={"strike": 25650, "rr": "PE", "ask": 212.4, "lots": 7, "cost_rs": 96642, "approx": False} if _now["side"] else None)
+    _hold_on = int(sim_t) % 40 < 20
+    _h = {"rr": "CE", "strike": 23550, "lots": lots, "entry": entry_px, "bid": ltp, "ret_pct": ret_pct, "peak_pct": peak_ret,
+          "since": _SIM_MEMORY["entry_time_str"], "src": "ts_c20_9y", "from": _voice.book_words("ts_c20_9y"),
+          "record": ("Checked record, live trades of ts_c20_9y to 2026-12-02: 41 trades, 46 % won, average +1.7 %. "
+                     "Forecast says target first 48 %: with 45 % or more, 22 trades, 55 % won, average +3.1 % "
+                     "(the other side: 19 trades, 37 % won, average +0.1 %). No reading has always won."),
+          "held_s": int(sim_t), "exits": [{"kind": "SL", "label": "premium stop -15 %", "px": round(entry_px * 0.85, 2),
+                                           "away_px": round(ltp - entry_px * 0.85, 2)},
+                                          {"kind": "TIME", "label": "forced flat", "at": "15:20"}],
+          "nearest": None, "level": "HOLD", "stale": None, "floor_arms_pct": 8.0}
+    _vhead, _vlines = _voice.Voice._say_hold(dict(_h, conviction=None))
+    voice_sample = {"v": 1, "time": now_dt.strftime("%H:%M:%S"), "lead": "ts_c20_9y", "capital": 185000,
+                    "day": {"trades": 2, "won": 2, "pnl_rs": 20775}, "now": _now,
+                    "recent": [{"time": "10:06", "event": "exit", "book": "spot_orb45", "ret_pct": 9.2}]}
+    if _hold_on:
+        voice_sample.update(mode="HOLDING", hold=_h, headline=_vhead, lines=_vlines)
+    else:
+        voice_sample.update(mode="WAITING", headline="I am flat. I need a 40-pt move of the forward in 20 min to a new 20-min high or low.",
+                            lines=["The forward has moved -31 pts and sits 4 pts over its low. 20-min range 58 pts."],
+                            books=[{"book": b, "ready": True, "veto": None, "text": "ready"}
+                                   for b in ("ts_c20_9y", "spot_orb45", "apex_edge", "noise_brk")])
+    closed_trade_1["src"], closed_trade_2["src"] = "spot_orb45", "noise_brk"
+
     return {
+        "voice": voice_sample,
         "mode": "PAPER",
         "now": now_dt.strftime("%Y-%m-%d %H:%M:%S"),
         "feed": "LIVE",
