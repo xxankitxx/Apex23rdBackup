@@ -268,14 +268,24 @@
    "note": "C3 all-session primary pullback book (10% stop, 20% target, 30m hold) guarded against active falling knives (dom_z<-1.5) and immediate post-target chasing"
   },
   {
-   "book": "c20_9y",
+   "book": "ts_c20_9y",
    "rule": null,
    "standing": "full",
    "tier": 1,
-   "ret_per_trade": 5.69,
-   "ret_basis": "doc 119 full-engine replay, 26 counted days, 142 trades of the book alone (in-sample)",
+   "ret_per_trade": 5.94,
+   "ret_basis": "doc 119 full-engine replay, 26 counted days, 149 trades of the book alone (in-sample)",
    "from": "2026-12-02",
-   "note": "V4 (owner, 1 Dec): back in the account beside spot_orb45 and apex_edge, every session. 1 Dec live: account -19.5 % in one trade, c20_9y in shadow +132.8 % in 16. Offline account, the three together against the V3 two: +1,934 vs +536 on the 26 replayed days, +691 vs +288 on 17 live days (docs/121). In-sample; worst day -69 against -20. No chop sieve and no level-rejection gate on this book."
+   "note": "V4 leader (owner, 1 Dec evening: 'Yes, switch to ts'): c20_9y's entries with the +60 % expiry take-profit and the 15-minute stall exit; as leader it is ahead of c20_9y by +142.6 on the 26 replayed days (+49.9 without the 3 best days) and +39.8 on its 10 live days (research/winners/addbook.py; in-sample, small). The figures that follow are c20_9y's, set that morning. V4 (owner, 1 Dec): c20_9y back in the account beside spot_orb45 and apex_edge, every session. 1 Dec live: account -19.5 % in one trade, c20_9y in shadow +132.8 % in 16. Offline account, the three together against the V3 two: +1,934 vs +536 on the 26 replayed days, +691 vs +288 on 17 live days (docs/121). In-sample; worst day -69 against -20. No chop sieve and no level-rejection gate on this book."
+  },
+  {
+   "book": "noise_brk",
+   "rule": null,
+   "standing": "full",
+   "tier": 1,
+   "ret_per_trade": 0.76,
+   "ret_basis": "two years of real option bars, 372 sessions, 771 trades of the pattern alone (research/published/pub6.py)",
+   "from": "2026-12-03",
+   "note": "Fourth book (owner, 2 Dec evening: 'Yes, add it'): the noise-area breakout, normal days only, last in the order so it takes the account only while it is flat. 2 Dec live in shadow: +21.9 % in 2 trades (put at 09:21) while the account made -2.8 % in 3 and gave no signal before 10:00. Real bars: +0.76 % a trade, both halves up; about zero on the 29 recorded days, where it slightly lowered the leader's account. The leader's same-side rule does not cover it; the level-rejection gate does."
   }
  ],
  "guards": [

@@ -372,30 +372,31 @@ def test_v4_puts_c20_9y_back_in_the_account_from_2_dec(monkeypatch):
     monkeypatch.setattr(cond, "VETO_OFF", None)
     monkeypatch.setattr(cond, "VETO_OFF_FROM", config.REGIME_VETO_OFF_FROM)
     monkeypatch.setattr(cond, "REGIME_V4_FROM", "2026-12-02")
-    assert cond.REGIME_V4_BOOKS == ("c20_9y", "spot_orb45", "apex_edge")
+    assert cond.REGIME_V4_BOOKS == ("ts_c20_9y", "spot_orb45", "apex_edge")
     pool = cond.load_pool()
     assert not cond.pool_problems(pool)
     assert {e["book"] for e in cond.active_entries(pool, "2026-12-01", asof="")} == {"spot_orb45", "apex_edge"}
     for day in ("2026-12-02", "2026-12-08"):
         ents = cond.active_entries(pool, day, asof="")
-        assert {e["book"] for e in ents} == {"spot_orb45", "apex_edge", "c20_9y"}
+        assert {e["book"] for e in ents} - {"noise_brk"} == {"spot_orb45", "apex_edge", "ts_c20_9y"}      # noise_brk from 3 Dec
         assert all(e.get("standing") == "full" and cond.tier_of(e) == 1 for e in ents)
     chop = {"weather_trig": {"er60": 0.01, "vwap_z": 0.4}}
     # a normal session (2 Dec, contract of 8 Dec) and an expiry session (8 Dec): all three admitted, chop or not
     for day, exp in (("2026-12-02", "2026-12-08"), ("2026-12-08", "2026-12-08")):
-        for book in ("c20_9y", "spot_orb45", "apex_edge"):
+        for book in ("ts_c20_9y", "spot_orb45", "apex_edge"):
             assert cond.regime_admit(day, {"book": book}, {"expiry": exp, **chop}) is None, (day, book)
-        assert cond.regime_admit(day, {"book": "c20_9x"}, {"expiry": exp}) is not None      # the family is not back, one book is
+        assert cond.regime_admit(day, {"book": "c20_9x"}, {"expiry": exp}) is not None
+        assert cond.regime_admit(day, {"book": "c20_9y"}, {"expiry": exp}) is not None      # 1 Dec evening: its exit twin leads, not the book itself      # the family is not back, one book is
         assert cond.regime_admit(day, {"book": "t28_fill"}, {"expiry": exp}) is not None
         knife = {"expiry": exp, "signal_trig": {"z": -1.65}}
         assert "falling knife" in cond.regime_admit(day, {"book": "apex_edge"}, knife)
-        assert cond.regime_admit(day, {"book": "c20_9y"}, knife) is None                    # that refusal is the pullback book's
+        assert cond.regime_admit(day, {"book": "ts_c20_9y"}, knife) is None                    # that refusal is the pullback book's
     # c20_9y trades as itself: the level-rejection gate (a same-side loser at the same spot in the last 45 min) is
     # the two other books' only
     t0 = datetime(2026, 12, 8, 11, 0, 0, tzinfo=config.IST).timestamp()
     lost = [{"t_out": t0 - 600.0, "pnl_rs": -500.0, "rr": "CE", "spot_in": 26000.0, "key": "NIFTY|OPT|2026-12-08|26000|CE"}]
     again = {"expiry": "2026-12-08", "rr": "CE", "spot_in": 26002.0, "key": "NIFTY|OPT|2026-12-08|26000|CE"}
-    assert cond.regime_admit("2026-12-08", {"book": "c20_9y"}, again, closed=lost, now_s=t0) is None
+    assert cond.regime_admit("2026-12-08", {"book": "ts_c20_9y"}, again, closed=lost, now_s=t0) is None
     assert "level rejection" in cond.regime_admit("2026-12-08", {"book": "spot_orb45"}, again, closed=lost, now_s=t0)
     # the day before: c20_9y is still outside the account, on a normal and on an expiry contract
     assert cond.regime_admit("2026-12-01", {"book": "c20_9y"}, {"expiry": "2026-12-01"}) is not None
@@ -415,12 +416,49 @@ def test_v4_account_takes_c20_9y_trades_offline(monkeypatch):
         return {"key": key, "strike": 26000.0, "rr": "CE", "expiry": "2026-12-08", "trigger_t": t0 + dt, "t_in": t0 + dt + 1,
                 "t_out": t0 + dt + hold, "entry": entry, "exit": exit_, "qty": 65, "ret_pct": 100.0 * (exit_ / entry - 1),
                 "pnl_rs": (exit_ - entry) * 65, "reason": "x", "delta_in": 0.55, "weather_trig": {"delta": 0.55}}
-    books = {"c20_9y": {"trades": [tr(0, 300, 200.0, 240.0, "A")]},
+    books = {"ts_c20_9y": {"trades": [tr(0, 300, 200.0, 240.0, "A")]},
              "spot_orb45": {"trades": [tr(60, 300, 210.0, 190.0, "B"), tr(600, 120, 205.0, 215.0, "C")]},
              "apex_edge": {"trades": []}}
     mem = [dict(e) for e in cond.active_entries(cond.load_pool(), day, asof="")]
     order = {m["book"]: i for i, m in enumerate(mem)}
     res = account_sim.simulate_day(day, books, mem, order,
                                    admit=lambda trig, m, t, closed, bk: cond.regime_admit(day, m, t, closed=closed, now_s=trig))
-    assert [x["src"] for x in res["trades"]] == ["c20_9y", "spot_orb45"]
+    assert [x["src"] for x in res["trades"]] == ["ts_c20_9y", "spot_orb45"]
     assert [x["key"] for x in res["trades"]] == ["A", "C"] and res["counts"]["occupied"] == 1 and res["counts"]["rule_block"] == 0
+
+
+def test_same_side_after_the_leaders_losing_trade_from_2_dec(monkeypatch):
+    """1 Dec night (owner: "Apply it live", docs/121 section 11): after the leader's losing trade the account refuses
+    the leader's next entry on the same side; the other side, a winner, the two other books and earlier days are
+    untouched, and the replay switch can turn it off."""
+    monkeypatch.setattr(cond, "VETO_OFF", None)
+    monkeypatch.setattr(cond, "REGIME_V4_FROM", "2026-12-02")
+    monkeypatch.setattr(cond, "SAME_SIDE_FROM", config.REGIME_SAME_SIDE_FROM)
+    assert config.REGIME_SAME_SIDE_FROM == "2026-12-02"
+    L = cond.REGIME_V4_LEAD
+    day, exp = "2026-12-02", "2026-12-08"
+    t0 = datetime(2026, 12, 2, 11, 0, 0, tzinfo=config.IST).timestamp()
+
+    def done(src, rr, pnl, dt):
+        return {"src": src, "rr": rr, "pnl_rs": pnl, "t_out": t0 - dt, "spot_in": 26000.0 + dt, "key": f"NIFTY|OPT|{exp}|26000|{rr}"}
+    ce, pe = {"expiry": exp, "rr": "CE", "spot_in": 26100.0}, {"expiry": exp, "rr": "PE", "spot_in": 26100.0}
+    lost_ce = [done(L, "CE", -900.0, 600)]
+    assert "same side" in cond.regime_admit(day, {"book": L}, ce, closed=lost_ce, now_s=t0)
+    assert cond.regime_admit(day, {"book": L}, pe, closed=lost_ce, now_s=t0) is None                 # the other side trades
+    assert cond.regime_admit(day, {"book": "spot_orb45"}, ce, closed=lost_ce, now_s=t0) is None      # the leader's rule only
+    assert cond.regime_admit(day, {"book": "apex_edge"}, ce, closed=lost_ce, now_s=t0) is None
+    assert cond.regime_admit(day, {"book": L}, ce, closed=[done(L, "CE", 400.0, 600)], now_s=t0) is None      # after a winner
+    # another book's loser on that side does not count; the leader's own last trade decides
+    assert cond.regime_admit(day, {"book": L}, ce, closed=[done("spot_orb45", "CE", -900.0, 600)], now_s=t0) is None
+    then_pe = lost_ce + [done(L, "PE", -500.0, 300)]                     # it traded the other side (and lost there)
+    assert cond.regime_admit(day, {"book": L}, ce, closed=then_pe, now_s=t0) is None
+    assert "same side" in cond.regime_admit(day, {"book": L}, pe, closed=then_pe, now_s=t0)
+    mixed = lost_ce + [done("apex_edge", "CE", 300.0, 200)]              # a pullback winner in between changes nothing
+    assert "same side" in cond.regime_admit(day, {"book": L}, ce, closed=mixed, now_s=t0)
+    assert cond.regime_admit(day, {"book": L}, ce, closed=[], now_s=t0) is None
+    # not before its day, and the replay switch turns it off
+    monkeypatch.setattr(cond, "SAME_SIDE_FROM", "2026-12-03")
+    assert cond.regime_admit(day, {"book": L}, ce, closed=lost_ce, now_s=t0) is None
+    monkeypatch.setattr(cond, "SAME_SIDE_FROM", "2026-12-02")
+    monkeypatch.setattr(cond, "VETO_OFF", frozenset({"sameside"}))
+    assert cond.regime_admit(day, {"book": L}, ce, closed=lost_ce, now_s=t0) is None

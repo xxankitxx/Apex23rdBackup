@@ -372,6 +372,12 @@ VARIANTS["apex_edge"]["day_stop_pct"] = 0.0  # 28 Nov owner: no loss-based halt 
 # "knife" (falling knife). To put both back: REGIME_VETO_OFF = ().
 REGIME_VETO_OFF = ("vwap", "blowoff")
 REGIME_VETO_OFF_FROM = "2026-12-01"
+# 1 Dec night (owner: "Apply it live"): after the leader's losing trade the account skips the leader's next entry on
+# the same side (conductor.regime_admit). The session day it starts; "9999-12-31" switches it off.
+REGIME_SAME_SIDE_FROM = "2026-12-02"
+# 2 Dec evening (owner: "Yes, add it"): noise_brk is the account's fourth book from this day (conductor.v4_books).
+# Off: "9999-12-31".
+REGIME_NOISE_FROM = "2026-12-03"
 # shadows that separate the three effects (all-in, like the books they are compared with):
 VARIANTS["edge_gate_only"] = dict(VARIANTS["spot_dual_lvl"], gt_min=EDGE_GT_MIN)
 VARIANTS["edge_bracket_only"] = dict(VARIANTS["spot_dual_lvl"], **_EDGE_EXIT)
@@ -593,6 +599,11 @@ VARIANTS["conductor_nd"] = dict(_G, conductor=True, shadow_policy="normal_duo", 
 # Backtest across all 15 taped sessions with trades: +659.07 % return, 14 of 15 days profitable.
 # Turns 20 Nov from a -31.55 % loss into a +48.45 % profit (+Rs 48,454.25).
 VARIANTS["conductor_rg"] = dict(_G, conductor=True, shadow_policy="regime", twin=True, raw_of="c20_9x")
+# 2 Dec (owner: "Yes, build shadow"; research/published, memory published-strategies-test-1dec): noise_brk = the
+# noise-area breakout (Zarattini, Aziz, Barbon 2024) as an option buy, normal days only. On 372 sessions of real
+# option minute bars it made +0.76 % a trade (both halves up); on the 29 recorded sessions about zero. Shadow only,
+# in no pool, registered LAST. Its band comes from data/learning/noise_band.json (research/conductor/noise_band.py).
+VARIANTS["noise_brk"] = dict(_G, council="noise_brk", twin=True)
 CHAMPION_DEFAULT = "c20_9x"  # 1 Nov (owner): back from c20_9t after its 8-day replay; before: c20_9t (31 Oct, never live), t28_gap (29 Oct 11:40), t28_cheap (29 Oct morning), t28_gap (28 Oct evening), lvl_trail_re (28 Oct), edge_gate_trail and edge_gate_only (27 Oct), spot_dual_lvl (D-142), edge_gate_trail and edge_gate_only (27 Oct), spot_dual_lvl (D-142)
 # D-124 (owner, 20 Oct 16:16: "Apply spot_dc12_t12 thoroughly on my code"): the champion is the owner's choice.
 # learning.load_state applies it ONCE to an existing state (the champion lives in data/learning/state.json,

@@ -61,6 +61,12 @@ POL = {
     "CF60":  dict(tgt=20.0, stop=10.0, hold=1800, confirm=(60, 0.0)),
     "CF120": dict(tgt=20.0, stop=10.0, hold=1800, confirm=(120, 0.0)),
     "CF120M": dict(tgt=20.0, stop=10.0, hold=1800, confirm=(120, -2.0)),
+    # sixth group, 1 Dec evening (before their results): a lower bid that buys at the market if it is not filled
+    "CH1_30":  dict(tgt=20.0, stop=10.0, hold=1800, limit=(1.0, 30), chase=True),
+    "CH2_30":  dict(tgt=20.0, stop=10.0, hold=1800, limit=(2.0, 30), chase=True),
+    "CH1_60":  dict(tgt=20.0, stop=10.0, hold=1800, limit=(1.0, 60), chase=True),
+    "CH2_60":  dict(tgt=20.0, stop=10.0, hold=1800, limit=(2.0, 60), chase=True),
+    "CH2_120": dict(tgt=20.0, stop=10.0, hold=1800, limit=(2.0, 120), chase=True),
     "E300":  dict(tgt=20.0, stop=10.0, hold=1800, cut=(300, -3.0)),                          # 5 min in and under -3 %: out
 }
 
@@ -143,9 +149,12 @@ def run_day(S, P):
             a_ = o["ask"][i + 2: i + 2 + int(wait)]
             with np.errstate(invalid="ignore"):
                 hit = np.flatnonzero(a_ <= e["entry"] * (1.0 - x / 100.0))
-            if not len(hit):
+            if not len(hit) and not P.get("chase"):
                 continue
-            i = i + 1 + int(hit[0]); e["entry"] = float(o["ask"][i + 1])
+            i = i + 1 + int(hit[0]) if len(hit) else i + int(wait)     # chase: no fill in the wait -> buy at the ask then
+            if not np.isfinite(o["ask"][min(i + 1, N - 1)]) or i >= R_END:
+                continue
+            e["entry"] = float(o["ask"][i + 1])
         if P.get("confirm") is not None:
             n_s, lv = P["confirm"]
             b_ = o["bid"][min(i + int(n_s), N - 1)]

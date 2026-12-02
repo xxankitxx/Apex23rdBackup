@@ -188,3 +188,72 @@ ahead by 36 points on the 28 days and by 58 on the live record.
 Limits: a trade stopped earlier leaves the book flat earlier, and it might then take a break the other way that it
 missed while holding; only a replay shows that. 1 December has no quote arrays yet, so its trade is taken as stopped
 at −10.2 %. The reach card is checked for a 20 % stop only, so it now shows this book's card as a guide.
+
+## 10. The leader is ts_c20_9y (your instruction, 1 December evening)
+
+Step 1 of the improvement plan (`research/winners/addbook.py`, no replay) asked two things of the recorded trades.
+
+**Does any other book earn a fourth place in the pool? No.** Each of 118 other books was added as the fourth
+book. About 100 lower the account: while the extra book holds the account, c20_9y fires and is missed. Only 3 add
+in both halves of the replay days; when each book's trades are dealt to days they did not happen on, 16 pass that
+test by luck (4 to 53 in 20 shuffles). The two largest gains are not real: `p05_adaptive` is +406 on the replay but
+−108 without the three best days, on about 20 trades a day averaging +0.03 % before charges, with a forecast fitted
+on these sessions; `p02_top1` is +431 on the replay and −15 on the live record.
+
+**Is one of c20_9y's exit twins a better leader? One, slightly.** `ts_c20_9y` is c20_9y's entries with two exit
+changes: on expiry days it sells at +60 %, on other days a trade that never reached +8 % and sits within 4 % of its
+entry after 15 minutes is sold. Of 18 c20-family books in c20_9y's place it is the only one ahead in both halves of
+the replay and both halves of the live record.
+
+| | c20_9y leads | ts_c20_9y leads | Change | Days better / worse |
+|---|---:|---:|---:|---:|
+| Replay, 26 days | +1,933.7 | +2,076.3 | +142.6 | 11 / 3 |
+| Replay without its 3 best days | | | +49.9 | |
+| Live, the 10 days the twin existed | +673.2 | +713.0 | +39.8 | 3 / 0 |
+
+1 December: +116 instead of +97. Worst day unchanged (−68.5, 23 November). In-sample, about 7 %, and the live
+difference rests on three days.
+
+**What is changed.** `conductor.REGIME_V4_LEAD = "ts_c20_9y"`; the 2 December pool row names it; it trades as itself
+(no chop sieve, no level-rejection gate), as c20_9y was to. c20_9y keeps running in shadow, so every evening shows
+the two side by side. To go back: `REGIME_V4_LEAD = "c20_9y"` and the pool row's book. Tests: 949 pass.
+Not checked: no live session has run under it.
+
+## 11. Same side after the leader's losing trade (your instruction, 1 December night)
+
+You asked for loops until something both raises profit and avoids losing trades. Five loops, about 50 rules on the
+leader's 157 recorded entries (`research/losers/loop1.py`, `loop2.py`; fastlab, no replay), each fixed before its
+result: premium stops 6–20 %, early exits, Nifty-points exits, deeper strikes, trail, clock, take-profits, trade
+caps. None makes more money in both halves of the days. One cuts losing trades and holds on data it was never
+tuned on, and you said "Apply it live".
+
+**The rule.** After the leader's losing trade, the account does not take the leader's next entry on the same side.
+The side is free again once the account has taken a leader trade on the other side. The other side and the two other
+books trade on; it is not a pause.
+
+**The earlier year** (14 Nov 2025 to 16 Oct 2026, the trade lists of the 14 November study, filtered in sequence):
+
+| | Without | With | Losing trades |
+|---|---:|---:|---:|
+| Normal days, 135 (modelled option price) | +249 | +321 | 243 → 199 |
+| Expiry days, 48 (real option seconds) | −741 | −31 | 443 → 297 |
+
+Both halves of the year improve in both rows.
+
+**The recorded window, the three-book account through the engine's own rule:**
+
+| | Without | With | Trades | Losing trades | Worst day |
+|---|---:|---:|---:|---:|---:|
+| Replay, 26 days | +2,076.3 | +2,039.2 | 192 → 163 | 83 → 65 | −68.5 → −22.7 |
+| Live, 10 days | +713.0 | +718.5 | 84 → 70 | 36 → 27 | −59.3 → −5.9 |
+
+Day by day it is mixed: 23 November −68 → +23; 9 November +84 → −23; 1 December (live) +116 → +54. In a good
+period it costs some profit and trades; in a bad one it saves much more.
+
+**Limits.** The earlier-year test filters recorded trade lists, it is not the engine; normal days there use a
+modelled option. Three versions were looked at (after 1, 2, 3 losers); "after 1" is the one that holds. No live
+session has run under it.
+
+**What is changed.** `config.REGIME_SAME_SIDE_FROM = "2026-12-02"`; the check is in `conductor.regime_admit`.
+Off: set it to `"9999-12-31"`; in a replay, `APEX_VETO_OFF=sameside`. Each refusal is logged as a rule block with
+the words "same side after the leader's losing trade".

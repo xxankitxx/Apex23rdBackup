@@ -24,6 +24,9 @@ def variants():
     v = {"the book's own entry seconds": ("base", None)}
     for x, w in ((1.0, 30), (1.0, 120), (2.0, 120), (2.0, 600), (3.0, 600), (5.0, 600)):
         v[f"bid {x:.0f} % lower, wait {w} s, else no trade"] = ("limit", (x, w))
+    # a bid under the price that is NOT left to miss the trade: no fill in the wait -> buy at the ask then
+    for x, w in ((0.5, 10), (1.0, 10), (1.0, 30), (2.0, 30), (1.0, 60), (2.0, 60), (3.0, 60), (2.0, 120)):
+        v[f"bid {x:g} % lower for {w} s, then buy at the market"] = ("chase", (x, w))
     for n, lv in ((30, 0.0), (60, 0.0), (120, 0.0), (60, 2.0), (120, -2.0)):
         v[f"buy {n} s later only if the option is {lv:+.0f} % or better"] = ("confirm", (n, lv))
     return v
@@ -50,6 +53,11 @@ def signals(D, T, kind, arg):
                 hit = np.flatnonzero(ask[r0 + 2: r0 + 2 + w] <= e * (1 - x / 100.0))
             if len(hit):
                 out.append((r0 + 1 + int(hit[0]), side, "x"))
+        elif kind == "chase":
+            x, w = arg
+            with np.errstate(invalid="ignore"):
+                hit = np.flatnonzero(ask[r0 + 2: r0 + 2 + w] <= e * (1 - x / 100.0))
+            out.append((r0 + 1 + int(hit[0]) if len(hit) else r0 + w, side, "x"))
         else:
             n, lv = arg
             b = bid[min(r0 + n, FL.N - 1)]

@@ -531,6 +531,13 @@ class Commentary:
                     try:
                         card = fn(f)
                         if card:
+                            # 1 Dec (owner: "mention such things when giving a trade"): the third line is the checked
+                            # record of this book's live trades with the same reading (apex/engine/track.py), in
+                            # place of the frozen 19 Oct reference; the old line stays on the tape as ref_line
+                            from . import track as _track
+                            rl = _track.line(book.pos, book.pos.get("src") or book.name)
+                            if rl and len(card.get("lines") or []) >= 3:
+                                card = dict(card, ref_line=card["lines"][2], lines=list(card["lines"][:2]) + [rl], record=rl)
                             self.entry_card = dict(card, time=ctx["now_dt"].strftime("%H:%M:%S"))
                             self._tape(ctx, {"kind": "entry_card", "trade_id": f["trade_id"], **card})
                     except Exception as e:

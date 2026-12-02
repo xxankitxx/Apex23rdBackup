@@ -314,8 +314,10 @@ class Conductor:
         out = []
         if getattr(self, "regime_mode", False):
             if str(self.day or "") >= REGIME_V4_FROM:
-                out.append("REGIME V4 active: all sessions trade c20_9y + spot_orb45 (10% hard stop) + apex_edge; "
+                out.append("REGIME V4 active: all sessions trade ts_c20_9y (c20_9y with the +60 % expiry take-profit and the 15-minute stall exit) + spot_orb45 (10% hard stop) + apex_edge; "
                            "the falling-knife refusal applies to apex_edge only.")
+                if str(self.day or "") >= REGIME_NOISE_FROM:
+                    out.append("From 3 Dec the account also trades noise_brk (the noise-area breakout, normal days only), last in the order: it takes the account only while it is flat.")
             elif str(self.day or "") >= REGIME_V3_FROM:
                 out.append("REGIME V3 active: all sessions trade spot_orb45 (20% hard stop, AM<=13:00, vz<=3.5) + apex_edge with domino falling-knife and post-target cooldown guards.")
             elif str(self.day or "") >= REGIME_V2_FROM:
@@ -797,7 +799,27 @@ REGIME_V3_BOOKS = ("spot_orb45", "apex_edge")
 # replayed days, and +690.8 against +288.4 on the 17 live days on which all three existed. IN-SAMPLE; most of it is
 # three expiry days; the worst day goes from -19.8 to -68.5. The c20 chop sieve is not applied (it cost in both sets).
 REGIME_V4_FROM = "2026-12-02"
-REGIME_V4_BOOKS = ("c20_9y", "spot_orb45", "apex_edge")
+# 1 Dec evening (owner: "Yes, switch to ts"): the leader is ts_c20_9y, c20_9y's entries with two exit changes (expiry
+# days: take profit at +60 %; other days: the 15-minute stall exit). research/winners/addbook.py, docs/121 section 10.
+REGIME_V4_LEAD = "ts_c20_9y"
+REGIME_V4_BOOKS = (REGIME_V4_LEAD, "spot_orb45", "apex_edge")
+# 2 Dec evening (owner: "Yes, add it"): the noise-area breakout book (apex/engine/council/noise_brk.py) is the account's
+# fourth book from 3 Dec. On 2 Dec the three books gave four signals and none before 10:00, after Nifty had fallen 184
+# points; noise_brk, in shadow, bought a put at 09:21 and made +21.9 % in two trades. It is the one book that trades
+# the first 45 minutes. Evidence: two years of real option bars, 372 sessions, 771 trades, +0.76 % a trade, both
+# halves up (research/published/pub6.py); about zero on the 29 recorded days, where it slightly lowered the leader's
+# account. It trades normal days only (its own rule), comes last in the order (lowest return per trade in pool.json)
+# and so takes the account only while it is flat. The same-side rule is the leader's and does not cover it.
+# Off: config.REGIME_NOISE_FROM = "9999-12-31".
+REGIME_NOISE_BOOK = "noise_brk"
+REGIME_NOISE_FROM = config.REGIME_NOISE_FROM
+
+
+def v4_books(day):
+    """the V4 account's books on a session day: the three, and noise_brk from REGIME_NOISE_FROM."""
+    return REGIME_V4_BOOKS + ((REGIME_NOISE_BOOK,) if str(day) >= REGIME_NOISE_FROM else ())
+
+
 ONLY_POOL = {"fadeonly": ("fade20", "fade60"), "normal_duo": ("t28_fwd", "t28_fill"),
              "regime": ("t28_fwd", "t28_fill", "adv_expand")}
 NORMAL_DUO_FROM = "2026-11-21"  # frozen after the 20 Nov review; shadow only (docs/69)
@@ -814,6 +836,8 @@ REGIME_FROM = "2026-10-17"  # covers all taped paper sessions (Oct 17 onward) an
 RULE_TODAY = os.environ.get("APEX_RULE_TODAY") == "1"
 if RULE_TODAY:
     REGIME_V2_FROM = REGIME_V3_FROM = REGIME_V4_FROM = REGIME_FROM
+    if REGIME_NOISE_FROM < "9999":
+        REGIME_NOISE_FROM = REGIME_FROM
 
 
 # 1 Dec (docs/119 section 4a, docs/120): two of regime_admit's entry refusals are OFF from config.REGIME_VETO_OFF_FROM:
@@ -827,6 +851,7 @@ _VETO_ENV = os.environ.get("APEX_VETO_OFF")
 VETO_OFF = (frozenset(x.strip() for x in _VETO_ENV.split(",") if x.strip() and x.strip() != "none")
             if _VETO_ENV is not None else None)
 VETO_OFF_FROM = REGIME_FROM if RULE_TODAY else config.REGIME_VETO_OFF_FROM
+SAME_SIDE_FROM = REGIME_FROM if RULE_TODAY else config.REGIME_SAME_SIDE_FROM
 
 
 def veto_off(day, name):
@@ -868,7 +893,8 @@ def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breaker
     - Through 2026-11-25: Expiry sessions (0-DTE) trade c20 pool + adv_expand; normal sessions trade t28 duo + adv_expand.
     - 2026-11-26 (REGIME_V2_FROM, C2): Expiry sessions trade spot_orb45 + apex_edge; normal sessions trade apex_edge + t28_dur20 + t28_fill.
     - From 2026-11-27 (REGIME_V3_FROM, C3): All sessions trade protected spot_orb45 (15% prem_hard_stop) + apex_edge only.
-    - From 2026-12-02 (REGIME_V4_FROM): All sessions trade c20_9y + spot_orb45 + apex_edge; no chop sieve on c20_9y.
+    - From 2026-12-02 (REGIME_V4_FROM): All sessions trade ts_c20_9y + spot_orb45 + apex_edge; no chop sieve on the leader.
+    - From 2026-12-03 (REGIME_NOISE_FROM): noise_brk as well (v4_books).
     Unknown expiry or expired contracts fail closed."""
     if day < REGIME_FROM:
         return "regime: before its observation window"
@@ -886,8 +912,7 @@ def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breaker
     v3 = str(day) >= REGIME_V3_FROM
     v2 = str(day) >= REGIME_V2_FROM
     if v4:
-        normal_books = REGIME_V4_BOOKS
-        expiry_books = REGIME_V4_BOOKS
+        normal_books = expiry_books = v4_books(day)
     elif v3:
         normal_books = REGIME_V3_BOOKS
         expiry_books = REGIME_V3_BOOKS
@@ -978,10 +1003,20 @@ def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breaker
                     tag = "dual-side losses" if _side_of(a) != _side_of(b) else "consecutive losses"
                     return f"regime: quant veto (whipsaw pause: {tag}, {left_m} min left)"
 
-    # 1 Dec (V4): c20_9y trades as itself. On 1 Dec the level-rejection gate below would have turned the book's
+    # 1 Dec night (owner: "Apply it live"; docs/121 section 11, research/losers/loop1.py): after the LEADER's losing
+    # trade the account does not take the leader's next entry on the same side; the side is free again once the
+    # account has taken a leader trade on the other side (or a winning one). Not a pause: the other side, and the two
+    # other books, trade on. Earlier year, never used to tune it: 48 expiry days -741 -> -31, 135 normal days +249 ->
+    # +321, a third fewer losing trades. Off: config.REGIME_SAME_SIDE_FROM = "9999-12-31".
+    if closed and book == REGIME_V4_LEAD and str(day) >= SAME_SIDE_FROM and not veto_off(day, "sameside"):
+        mine = [x for x in closed if x.get("src") == REGIME_V4_LEAD]
+        if mine and (mine[-1].get("pnl_rs") or 0) <= 0 and _side_of(mine[-1]) == _side_of(trade):
+            return f"regime: same side after the leader's losing trade ({_side_of(trade)}; free after its next trade on the other side)"
+
+    # 1 Dec (V4): the leader (c20_9y that day, ts_c20_9y since the evening) trades as itself. On 1 Dec the level-rejection gate below would have turned the book's
     # +132.8 % day into +16.5 % for the account; over the 17 live days it cost 52 points, on the replayed days it was
     # neutral (research/winners/pools.py). The two other books keep it.
-    if closed and not (v4 and book == "c20_9y"):
+    if closed and not (v4 and book == REGIME_V4_LEAD):
         trig_t = now_s if now_s is not None else float(trade.get("trigger_t") or trade.get("t_in") or 0.0)
         # Gate 6: Resistance Rejection / Price Level Memory (+/- 5.0 pts within 45 min)
         # Prevents re-entering the same side at a price level that was just rejected
@@ -1245,7 +1280,7 @@ def shadow_members(policy, members, order, day, name):
         # t28 books for normal triggers. The admit() callback enforces which fires.
         existing = {m.get("book") for m in ms}
         if str(day) >= REGIME_V4_FROM:
-            regime_pool = REGIME_V4_BOOKS
+            regime_pool = v4_books(day)
         elif str(day) >= REGIME_V3_FROM:
             regime_pool = REGIME_V3_BOOKS
         elif str(day) >= REGIME_V2_FROM:

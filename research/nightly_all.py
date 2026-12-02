@@ -35,7 +35,7 @@ POLL_S = 300
 REPLAY_FRESH_S = 45 * 60
 MARKET = ('09:00', '15:40')
 DEFAULT_SECS = dict(lab=900, hazard=1200, label_parity=300, lab_parity=300, standard=900, reprice=600,
-                    straddle_clock=300, replay_parity=3600)
+                    straddle_clock=300, prob_record=120, noise_band=120, replay_parity=3600)
 
 # name, script (repo-relative), extra args before the day, time limit (s), files that must exist ({day}), owner OK key
 STEPS = (
@@ -46,6 +46,8 @@ STEPS = (
     ('standard', 'research/conductor/standard_nightly.py', (), 3600, (), None),
     ('reprice', 'research/forecast_lab/reprice_study.py', ('--out', 'data/forecast_lab/reprice_days/{day}.json', '--days'), 1800, (), None),
     ('straddle_clock', 'research/forecast_lab/straddle_clock.py', ('--out', 'data/forecast_lab/straddle_days/{day}.json', '--days'), 1800, (), None),
+    ('prob_record', 'research/conductor/prob_record.py', (), 900, (), None),
+    ('noise_band', 'research/conductor/noise_band.py', (), 900, (), None),   # 2 Dec: tomorrow's band for the noise_brk shadow
     ('replay_parity', 'research/conductor/parity.py', (), 3 * 3600, (), 'replay_parity'),
 )
 
