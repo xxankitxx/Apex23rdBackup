@@ -1,0 +1,36 @@
+{
+ "built": "2026-12-03T16:59:32+05:30",
+ "rows": [
+  {
+   "part": "2026-12-03.npz",
+   "day": "2026-12-03",
+   "expiry": "2026-12-08",
+   "dte": 5,
+   "bucket": "3+",
+   "strike": 25700.0,
+   "minutes": 75,
+   "factor": 6.794,
+   "k_mean": 5.285,
+   "gamma_pnl": 6.62,
+   "net_decay": -12.22,
+   "calendar_decay": -1.8
+  },
+  {
+   "part": "2026-12-03.p2.npz",
+   "day": "2026-12-03",
+   "expiry": "2026-12-08",
+   "dte": 5,
+   "bucket": "3+",
+   "strike": 25700.0,
+   "minutes": 174,
+   "factor": 2.088,
+   "k_mean": 5.773,
+   "gamma_pnl": 10.11,
+   "net_decay": -8.6,
+   "calendar_decay": -4.12
+  }
+ ],
+ "expiry_ok": false,
+ "why": "no expiry-day parts",
+ "secs": 0.9
+}

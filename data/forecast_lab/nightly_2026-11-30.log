@@ -1,0 +1,113 @@
+16:30:02 starting research/nightly_all.py
+16:30:03 priority unchanged: SetPriorityClass refused
+16:30:03 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+16:35:03 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+16:40:03 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+16:45:04 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+16:50:04 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+16:55:05 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+17:00:05 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+17:05:05 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+17:10:06 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+17:15:06 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+17:20:06 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+17:25:07 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+17:30:07 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+17:35:08 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+17:40:08 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+17:45:08 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+17:50:09 waiting: replay running: vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29, vetooff29_2026-10-30; next check in 5 min
+17:55:15 waiting: replay running: vetooff29_2026-10-26, vetooff29_2026-10-27, vetooff29_2026-10-28, vetooff29_2026-10-29; next check in 5 min
+18:00:16 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+18:05:16 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+18:10:16 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+18:15:16 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+18:20:16 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+18:25:17 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+18:30:18 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+18:35:19 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+18:40:19 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+18:45:20 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+18:50:20 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+18:55:20 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+19:00:21 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+19:05:22 waiting: replay running: vetooff29_2026-10-23, vetooff29_2026-10-26; next check in 5 min
+19:10:22 waiting: replay running: vetooff29_2026-10-26; next check in 5 min
+19:15:23 waiting: replay running: vetooff29_2026-10-26; next check in 5 min
+19:20:23 days to run: 2026-11-30; steps: lab, hazard, label_parity, standard, reprice, straddle_clock; planned end 2026-11-30 19:24:46
+19:20:23 step lab for 2026-11-30
+19:20:23 converting 2026-11-30
+{"part": "2026-11-30", "rows": 22482, "packets": 3241777, "disorder": 0, "tape_end_marker": true, "tape_torn": false, "expiry": "2026-12-01", "expiry2": "2026-12-08", "strikes": 38, "strikes2": 22, "stocks": 14, "stock_futures": 14}
+19:21:38 collecting 2026-11-30
+2026-11-30 origins 4376 seconds 22482 iv rows 4496
+19:27:15 2026-11-30 P-candidate  offline: 5-min 80 % range score 52.54, caught 81.3 %, QLIKE raw 0.1320 corrected 0.1398
+19:27:15 2026-11-30 P-incumbent  offline: 5-min 80 % range score 52.54, caught 81.3 %, QLIKE raw 0.1320 corrected 0.1398
+19:27:15 2026-11-30 P-plain-cal  offline: 5-min 80 % range score 52.43, caught 82.0 %, QLIKE raw 0.1731 corrected 0.1673
+19:27:15 2026-11-30 P-clock      offline: 5-min 80 % range score 58.29, caught 85.6 %, QLIKE raw 0.2657 corrected 0.2540
+19:27:15 HELD-OUT CHECK (fitted through 2026-11-27, scored on 2026-11-30): passed: weights finite; its 80 % range caught 81 % on the unseen day
+19:27:15 fitting on 28 sessions through 2026-11-30
+19:28:40 DECISION 2026-11-30 (PR-003): tomorrow runs P-candidate; installed 617b537b1084 (trained through 2026-11-30). the live trained layer lost to the plain clock on 2 of the last 5 days on the 5-minute 80 % range score
+19:28:42 step lab for 2026-11-30: ok, 498.8 s
+19:28:42 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+19:33:43 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+19:38:44 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+19:43:44 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+19:48:44 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+19:53:45 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+19:58:45 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+20:03:45 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+20:08:46 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+20:13:46 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+20:18:46 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+20:23:47 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+20:29:15 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+20:34:37 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+20:44:54 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+20:59:27 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+21:07:35 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+21:12:36 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+21:19:34 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+21:24:52 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+21:30:18 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+21:35:52 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+21:41:03 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+21:46:10 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+21:51:15 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+21:57:02 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+22:02:32 waiting: replay running: vetooff29_2026-11-26; next check in 5 min
+22:07:48 step hazard for 2026-11-30
+23:07:53 step hazard for 2026-11-30: fail (time limit 3600 s reached), 3605.2 s
+23:07:54 step label_parity for 2026-11-30
+{"day": "2026-11-30", "live_samples": 10051, "with_outcome": 10001, "compared": 9847, "not_on_tape": 154, "fill_same": 8375, "fill_diff": 1472}
+  horizon  30 s: same 8245, different 99 (1.19 %), kinds {'N->T': 13, 'N->A': 17, 'U->N': 52, 'A->N': 6, 'T->N': 3, 'N->U': 5, 'T->U': 3}
+  horizon  60 s: same 8151, different 193 (2.31 %), kinds {'N->A': 26, 'N->T': 26, 'U->N': 82, 'U->A': 4, 'A->N': 18, 'T->N': 19, 'U->T': 3, 'N->U': 7, 'A->U': 4, 'T->U': 4}
+  horizon 180 s: same 7976, different 368 (4.41 %), kinds {'A->N': 29, 'T->N': 26, 'N->T': 35, 'U->T': 49, 'U->A': 54, 'U->N': 108, 'T->A': 4, 'N->A': 30, 'A->T': 1, 'N->U': 2, 'A->U': 18, 'T->U': 12}
+  horizon 300 s: same 7914, different 430 (5.15 %), kinds {'A->N': 19, 'U->N': 78, 'U->A': 98, 'U->T': 94, 'A->T': 8, 'T->A': 16, 'T->N': 19, 'N->T': 29, 'N->A': 21, 'N->U': 2, 'A->U': 32, 'T->U': 14}
+   {'kind': 'first180', 't': 1796011245, 'inst': '26000|PE', 'live': 'A', 'offline': 'N', 'live_t_hit': 136.98855590820312, 'off_t_hit': 185.0}
+   {'kind': 'first180', 't': 1796011245, 'inst': '25750|CE', 'live': 'T', 'offline': 'N', 'live_t_hit': 136.98855590820312, 'off_t_hit': 186.0}
+   {'kind': 'first60', 't': 1796011380, 'inst': '25950|PE', 'live': 'N', 'offline': 'A', 'live_t_hit': 109.99198150634766, 'off_t_hit': 59.0}
+   {'kind': 'first60', 't': 1796011380, 'inst': '25750|CE', 'live': 'N', 'offline': 'T', 'live_t_hit': 108.98608803749084, 'off_t_hit': 59.0}
+   {'kind': 'fill', 't': 1796011440, 'inst': '25950|CE', 'live': 'L', 'offline': 'ok'}
+   {'kind': 'fill', 't': 1796011440, 'inst': '25950|PE', 'live': 'L', 'offline': 'ok'}
+   {'kind': 'first300', 't': 1796011470, 'inst': '25750|CE', 'live': 'A', 'offline': 'N', 'live_t_hit': 183.03278827667236, 'off_t_hit': None}
+   {'kind': 'first180', 't': 1796011470, 'inst': '25800|CE', 'live': 'A', 'offline': 'N', 'live_t_hit': 179.0037009716034, 'off_t_hit': 185.0}
+   {'kind': 'first60', 't': 1796011680, 'inst': '25950|CE', 'live': 'N', 'offline': 'T', 'live_t_hit': 218.03520941734314, 'off_t_hit': 46.0}
+   {'kind': 'first180', 't': 1796011680, 'inst': '25950|CE', 'live': 'N', 'offline': 'T', 'live_t_hit': 218.03520941734314, 'off_t_hit': 46.0}
+   {'kind': 'first60', 't': 1796011740, 'inst': '25900|CE', 'live': 'N', 'offline': 'A', 'live_t_hit': 107.01171636581421, 'off_t_hit': 33.0}
+   {'kind': 'first180', 't': 1796011740, 'inst': '25850|CE', 'live': 'A', 'offline': 'N', 'live_t_hit': 109.96622776985168, 'off_t_hit': 283.0}
+23:08:12 step label_parity for 2026-11-30: ok, 17.7 s
+23:08:12 step standard for 2026-11-30
+D:\ApexOptions\data\conductor\standard\2026-11-30.json
+23:33:59 step standard for 2026-11-30: ok, 1546.9 s
+23:34:00 step reprice for 2026-11-30
+2026-11-30.npz 197s
+1|900 naive mae 9.77 bias +0.40 | delta mae 1.79 bias +0.41 | calendar mae 1.64 bias +0.43 | trade384 mae 1.75 bias -0.96 | business mae 1.63 bias -0.53 | business_mny mae 1.58 bias -0.49 | business_beta mae 1.70 bias -0.65
+PR-004 NOT PASSED 15-min |bias|: business no worse than calendar on 0 of 1 sessions (0%; needs 67 %); expiry days, 15 min: no expiry-day checks
+IV noise (vol points, 5/15/30 min): {'1-2': [0.217, 0.376, 0.48]}
+written data/forecast_lab/reprice_days/2026-11-30.json in 197.1 s
+23:37:28 step reprice for 2026-11-30: ok, 208.3 s
+23:37:31 step straddle_clock for 2026-11-30
+2026-11-30.npz 1-2 factor +1.37 business k 2.901 [8s]
+NOT PASSED: no expiry-day parts
+written data/forecast_lab/straddle_days/2026-11-30.json in 8.1 s
+23:37:54 step straddle_clock for 2026-11-30: ok, 22.9 s

@@ -18,7 +18,9 @@ import numpy as np
 
 from . import c20_20 as _c20   # engine copy: C20_20 -> C20_08 core, unchanged
 
-LEVELS_PATH = r"D:\ApexOptions\data\learning\day_levels.json"
+# 9 Dec: relative to this checkout (was the fixed D:\ApexOptions path, so a clone elsewhere ran without the levels)
+LEVELS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+                           "data", "learning", "day_levels.json")
 ADDONS = ("iv", "orb", "gr", "cap", "pm", "exh", "lvl", "rw", "pbg", "d52", "seq", "th1", "orbx", "pex")
 # pex = A8_06 premium exits: once bid >= +60 %, exit below entry*(1+0.7*peak gain); once bid >= +15 %, exit at entry.
 # round-8 colleagues: rw = A8_01 expiry range-width guard (prev-600-s range of fs >= RW_MULT*vmin, vetoed breakout stays

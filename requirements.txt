@@ -7,3 +7,6 @@ wsproto>=1.2
 truststore>=0.9
 pygame>=2.5
 python-engineio>=4.8,<5   # D-106: feed_breeze.install_sync_dispatch patches Client._receive_packet (checked at start)
+pandas>=2.2            # 9 Dec: indicator panels (apex/engine/indicators.py, phases.py, setups.py), Forecast Lab
+scikit-learn>=1.5      # nightly only: research/reprice7dec/prob_fit.py refits the premium panel chances
+joblib>=1.4            # Forecast Lab brain and collected days

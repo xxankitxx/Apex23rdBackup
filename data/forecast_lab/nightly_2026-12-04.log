@@ -1,0 +1,101 @@
+16:30:01 starting research/nightly_all.py
+16:30:01 priority unchanged: SetPriorityClass refused
+16:30:01 days to run: 2026-12-04; steps: lab, hazard, label_parity, standard, reprice, straddle_clock, prob_record, noise_band, side_now, conditions; planned end 2026-12-04 16:59:03
+16:30:01 step lab for 2026-12-04
+16:30:01 converting 2026-12-04
+{"part": "2026-12-04", "rows": 22454, "packets": 2781579, "disorder": 0, "tape_end_marker": true, "tape_torn": false, "expiry": "2026-12-08", "expiry2": "2026-12-15", "strikes": 25, "strikes2": 9, "stocks": 14, "stock_futures": 14}
+16:30:23 collecting 2026-12-04
+2026-12-04 origins 4369 seconds 22454 iv rows 4488
+16:30:55 2026-12-04 P-candidate  offline: 5-min 80 % range score 87.38, caught 77.1 %, QLIKE raw 0.3023 corrected 0.2625
+16:30:55 2026-12-04 P-incumbent  offline: 5-min 80 % range score 87.38, caught 77.1 %, QLIKE raw 0.3023 corrected 0.2625
+16:30:55 2026-12-04 P-plain-cal  offline: 5-min 80 % range score 87.04, caught 80.8 %, QLIKE raw 0.2649 corrected 0.2506
+16:30:55 2026-12-04 P-clock      offline: 5-min 80 % range score 95.17, caught 83.5 %, QLIKE raw 0.2849 corrected 0.2717
+16:30:55 HELD-OUT CHECK (fitted through 2026-12-03, scored on 2026-12-04): passed: weights finite; its 80 % range caught 80 % on the unseen day
+16:30:55 fitting on 32 sessions through 2026-12-04
+16:31:09 DECISION 2026-12-04 (PR-003): tomorrow runs P-plain; installed 65b50cb5b5e6 (trained through 2026-12-04). the live trained layer lost to the plain clock on 4 of the last 5 days on the 5-minute 80 % range score (rule: 4 of 5)
+16:31:09 step lab for 2026-12-04: ok, 67.9 s
+16:31:09 step hazard for 2026-12-04
+D:\ApexOptions\data\predict\nightly\hazard_2026-12-04_82ede11d7352.json
+16:33:04 step hazard for 2026-12-04: ok, 115.5 s
+16:33:04 step label_parity for 2026-12-04
+{"day": "2026-12-04", "live_samples": 8704, "with_outcome": 8601, "compared": 8456, "not_on_tape": 145, "fill_same": 7374, "fill_diff": 1082}
+  horizon  30 s: same 7225, different 102 (1.39 %), kinds {'N->T': 15, 'A->N': 8, 'U->N': 33, 'U->T': 3, 'U->A': 3, 'T->N': 5, 'N->A': 20, 'A->T': 1, 'T->A': 2, 'N->U': 12}
+  horizon  60 s: same 7145, different 182 (2.48 %), kinds {'N->A': 25, 'T->N': 11, 'A->N': 12, 'U->T': 14, 'U->A': 16, 'N->T': 15, 'A->T': 1, 'T->A': 3, 'U->N': 61, 'N->U': 24}
+  horizon 180 s: same 6941, different 386 (5.27 %), kinds {'T->A': 4, 'A->N': 19, 'U->A': 38, 'U->T': 29, 'N->A': 28, 'N->T': 17, 'T->N': 20, 'A->T': 3, 'U->N': 177, 'N->U': 51}
+  horizon 300 s: same 6784, different 543 (7.41 %), kinds {'T->A': 12, 'U->N': 249, 'U->A': 72, 'U->T': 55, 'A->T': 9, 'A->N': 21, 'N->T': 12, 'N->A': 12, 'T->N': 13, 'N->U': 87, 'A->U': 1}
+   {'kind': 'fill', 't': 1796356275, 'inst': '25750|PE', 'live': 'L', 'offline': 'ok'}
+   {'kind': 'fill', 't': 1796356320, 'inst': '25750|PE', 'live': 'L', 'offline': 'ok'}
+   {'kind': 'first60', 't': 1796356485, 'inst': '25750|PE', 'live': 'N', 'offline': 'A', 'live_t_hit': 60.00919318199158, 'off_t_hit': 60.0}
+   {'kind': 'fill', 't': 1796356575, 'inst': '25850|PE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'fill', 't': 1796356605, 'inst': '25800|PE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'fill', 't': 1796356620, 'inst': '25800|CE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'first30', 't': 1796356635, 'inst': '25800|CE', 'live': 'N', 'offline': 'T', 'live_t_hit': 31.023707151412964, 'off_t_hit': 12.0}
+   {'kind': 'first60', 't': 1796357145, 'inst': '25750|CE', 'live': 'T', 'offline': 'N', 'live_t_hit': 43.94643783569336, 'off_t_hit': 102.0}
+   {'kind': 'first180', 't': 1796357145, 'inst': '25750|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 43.94643783569336, 'off_t_hit': 102.0}
+   {'kind': 'first300', 't': 1796357145, 'inst': '25750|CE', 'live': 'T', 'offline': 'A', 'live_t_hit': 43.94643783569336, 'off_t_hit': 102.0}
+   {'kind': 'first300', 't': 1796357415, 'inst': '25750|PE', 'live': 'U', 'offline': 'N', 'live_t_hit': None, 'off_t_hit': None}
+   {'kind': 'first300', 't': 1796357415, 'inst': '25800|PE', 'live': 'U', 'offline': 'N', 'live_t_hit': None, 'off_t_hit': None}
+16:33:07 step label_parity for 2026-12-04: ok, 2.5 s
+16:33:07 step standard for 2026-12-04
+D:\ApexOptions\data\conductor\standard\2026-12-04.json
+16:33:22 step standard for 2026-12-04: ok, 15.4 s
+16:33:22 step reprice for 2026-12-04
+2026-12-04.npz 4s
+2+|900 naive mae 8.97 bias +0.45 | delta mae 1.56 bias +0.45 | calendar mae 1.32 bias +0.83 | trade384 mae 1.16 bias +0.47 | business mae 1.09 bias +0.14 | business_mny mae 1.28 bias +0.21 | business_beta mae 1.08 bias +0.14
+PR-004 NOT PASSED 15-min |bias|: business no worse than calendar on 1 of 1 sessions (100%; needs 67 %); expiry days, 15 min: no expiry-day checks
+IV noise (vol points, 5/15/30 min): {'3+': [0.14, 0.183, 0.228]}
+written data/forecast_lab/reprice_days/2026-12-04.json in 4.3 s
+16:33:27 step reprice for 2026-12-04: ok, 4.8 s
+16:33:27 step straddle_clock for 2026-12-04
+2026-12-04.npz 3+ factor +6.32 business k 6.328 [0s]
+NOT PASSED: no expiry-day parts
+written data/forecast_lab/straddle_days/2026-12-04.json in 0.3 s
+16:33:28 step straddle_clock for 2026-12-04: ok, 0.7 s
+16:33:28 step prob_record for 2026-12-04
+D:\ApexOptions\data\learning\prob_record.json: 34 days, 122 books
+16:33:35 step prob_record for 2026-12-04: ok, 7.3 s
+16:33:35 step noise_band for 2026-12-04
+D:\ApexOptions\apex\fastlab.py:206: RuntimeWarning: All-NaN slice encountered
+  rough = np.nanmedian(syn, axis=1)
+D:\ApexOptions\apex\fastlab.py:208: RuntimeWarning: All-NaN slice encountered
+  fwd = np.nanmedian(np.where(near, syn, np.nan), axis=1)
+noise band: 32 sessions, next made after 2026-12-04
+16:33:43 step noise_band for 2026-12-04: ok, 7.4 s
+16:33:43 step side_now for 2026-12-04
+32 recorded days to 2026-12-04, a sample every 5 minutes
+normal days
+  either side, any time         3390 buys,  35 % won, average -0.00 %
+  the side the readings gave    1066 buys,  38 % won, average +1.65 %
+  the other side                1066 buys,  31 % won, average -1.38 %
+  2 more readings one way        534 buys,  36 % won, average +0.55 %
+  3                              367 buys,  41 % won, average +3.54 %
+  all 4                          165 buys,  35 % won, average +0.97 %
+expiry days
+  either side, any time          964 buys,  34 % won, average +0.35 %
+  the side the readings gave     352 buys,  34 % won, average -1.44 %
+  the other side                 352 buys,  32 % won, average -0.01 %
+  2 more readings one way        161 buys,  31 % won, average -1.52 %
+  3                              122 buys,  35 % won, average -1.02 %
+  all 4                           69 buys,  38 % won, average -2.01 %
+first half of the days (normal and expiry together)
+  either side, any time         2174 buys,  35 % won, average +0.79 %
+  the side the readings gave     704 buys,  35 % won, average +1.02 %
+  the other side                 704 buys,  34 % won, average +0.11 %
+  2 more readings one way        352 buys,  33 % won, average +0.45 %
+  3                              238 buys,  38 % won, average +2.52 %
+  all 4                          114 buys,  32 % won, average -0.35 %
+second half of the days (normal and expiry together)
+  either side, any time         2180 buys,  34 % won, average -0.64 %
+  the side the readings gave     714 buys,  39 % won, average +0.75 %
+  the other side                 714 buys,  29 % won, average -2.17 %
+  2 more readings one way        343 buys,  37 % won, average -0.31 %
+  3                              251 buys,  41 % won, average +2.30 %
+  all 4                          120 buys,  39 % won, average +0.52 %
+16:34:00 step side_now for 2026-12-04: ok, 17.8 s
+16:34:00 step conditions for 2026-12-04
+32 days, 193 trades of c20_9y, 53 % ended as losers
+  AGAINST    75 trades, 55 % lost, still to come +5.9 %, fell further 53 %
+  FAVOUR    162 trades, 46 % lost, still to come +4.9 %, fell further 52 %
+wrote D:\ApexOptions\data\learning\conditions.json
+16:35:28 step conditions for 2026-12-04: ok, 87.1 s
+16:35:28 finished with exit code 0
