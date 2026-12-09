@@ -36,7 +36,8 @@ class DayState:
         self.or_late = False                 # 7 Nov (8.2): the session started without us; the OR is unknown
         self.give = None                     # 7 Nov (8.3): share of the day's leg given back (observer)
         self.last = None
-        self.close = None                    # last trusted print before the 15:15 index freeze (D-132)
+        self.close = None                    # last trusted print before the index freezes for the auction (D-132)
+        self._cash_end = config.mins(config.session_clock(day)["cas_start"])   # 15:30 from 7 Dec 2026, 15:15 before
         self.prior = prior or {}             # {"day", "hi", "lo", "close"} of the previous recorded session
 
     # ── per second ───────────────────────────────────────────────────────────
@@ -47,7 +48,7 @@ class DayState:
             open_m = config.mins(config.MARKET_OPEN)
             self.or_late = hm is not None and (hm - open_m) * 60 > OR_LATE_S
         self.last = sp
-        if hm is None or hm < config.mins((15, 15)):
+        if hm is None or hm < self._cash_end:
             self.close = sp
         if not self.or_late and t - self.t0 <= config.OR_WINDOW_S:
             self.or_hi = sp if self.or_hi is None else max(self.or_hi, sp)

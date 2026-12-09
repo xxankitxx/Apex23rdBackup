@@ -143,7 +143,7 @@ class Quarantine:
         return w + [(a, b, ref or "declared", why) for a, b, ref, why in self.declared.get(day, [])]
 
     def whole_day(self, day):
-        o, c = config.mins(config.MARKET_OPEN) * 60, config.mins(config.MARKET_CLOSE) * 60
+        o, c = config.mins(config.MARKET_OPEN) * 60, config.mins(config.session_clock(day)["close"]) * 60   # that day's close
         return any(a <= o and b >= c for a, b, _, _ in self.declared.get(day, []))             or any(a <= o and b >= c for a, b, _ in self.auto.get(day, []))      # 7 Nov (review 7.3)
 
     def reason(self, day, t):

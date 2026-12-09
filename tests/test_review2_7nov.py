@@ -56,9 +56,10 @@ def test_tape_parts_are_all_listed():
 
 def test_full_config_hash_sees_the_clock(monkeypatch):
     h0, old = feed_core.config_hash_full(), feed_core.config_hash()
+    was = config.LAST_ENTRY
     monkeypatch.setattr(config, "LAST_ENTRY", (15, 29))
     assert feed_core.config_hash_full() != h0 and feed_core.config_hash() == old
-    monkeypatch.setattr(config, "LAST_ENTRY", (15, 15))
+    monkeypatch.setattr(config, "LAST_ENTRY", was)
     monkeypatch.setattr(config, "PORT", 9999)                  # plumbing does not change a trade
     assert feed_core.config_hash_full() == h0
 
@@ -81,12 +82,12 @@ def test_quarantine_windows_cluster_by_time():
 def test_session_long_auto_window_is_a_whole_day():
     prior = {"time_in": "15:00:00", "time_out": "15:20:00", "trade_age_in": 86400 * 2, "trade_age_out": 1}
     q = defects.Quarantine([{"day": "2026-11-06", "book": "a", "trades": [prior]}], declared={})
-    old = config.MARKET_CLOSE
+    old = config._CLOCK_V1["close"]               # 6 Nov is read on the clock of its own day (7 Dec: session_clock)
     try:
-        config.MARKET_CLOSE = (15, 20)
+        config._CLOCK_V1["close"] = (15, 20)
         assert q.whole_day("2026-11-06")
     finally:
-        config.MARKET_CLOSE = old
+        config._CLOCK_V1["close"] = old
 
 
 def _feed(ds, start_hm, n=3000):

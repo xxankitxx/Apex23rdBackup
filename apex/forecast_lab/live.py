@@ -6,7 +6,7 @@ re-create the table. It talks to the engine only through one read of /api/state 
 one thread.
 
 Usage: py -3.13 -m apex.forecast_lab.live          (APEX_PORT and APEX_DATA as the live session: normally unset)
-Stops by itself at 15:40 IST, on Ctrl+C, on a console close, or when data/forecast_lab/STOP is created after it
+Stops by itself at 15:45 IST, on Ctrl+C, on a console close, or when data/forecast_lab/STOP is created after it
 started (it saves its learning and exits). A STOP file older than the start is removed at start.
 One runner at a time: data/forecast_lab/live.lock is locked for the life of the process (the OS frees it on death);
 it holds the pid and the start time.
@@ -49,7 +49,7 @@ LOCKF = os.path.join(STATE_DIR, "live.lock")
 STOPF = os.path.join(STATE_DIR, "STOP")          # create this file to stop the runner cleanly (it saves and exits)
 NIGHTLY = os.path.join(config.DATA_DIR, "nightly_status.json")
 LOCK_AT = 1 << 20                                  # the locked byte sits far past the pid text, so readers never touch it
-STOP_AT = (15, 40)
+STOP_AT = (15, 45)            # derivatives close (15:40 before 7 Dec 2026)
 NO_TABLE_WAIT_S = 5.0                              # no shared table: try again this often
 ENGINE_MAX_AGE_S = 20.0                            # an engine report older than this is not used
 STATUS_EVERY_S = 600.0

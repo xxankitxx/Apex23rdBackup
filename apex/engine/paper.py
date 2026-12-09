@@ -11,12 +11,12 @@ v1 trigger (D-033), evaluated every 100 ms by each variant's book:
   2. structure : weighted basket synchrony S_d >= s*
   3. not late  : |futures move since episode onset| <= L* x sigma15, and
                  ATM IV up <= 1.5 vol points since onset
-  plus: flat, inside 09:25-LAST_ENTRY (15:15; 15:29 during the 19 Oct CAS test) (0DTE: no entries after 14:45), once per episode.
+  plus: flat, inside 09:25-LAST_ENTRY (15:30 from 7 Dec 2026; 15:15 before) (0DTE: no entries after 14:45), once per episode.
 Exits (the only four):
   * stop      : futures moves d* against the entry
   * trail     : once futures is +d* (1R) in favour, stop = best - d*
   * thesis    : synchrony flips — opposite-direction S >= s* with z >= 1 against
-  * time      : flat at FLATTEN_AT (15:25; 15:35 during the 19 Oct CAS test); 0DTE flat at 15:00 unless |delta| >= 0.9
+  * time      : flat at FLATTEN_AT (15:40 from 7 Dec 2026; 15:25 before, and still 15:25 for a contract on its expiry day); 0DTE flat at 15:00 unless |delta| >= 0.9
 Advisors' would-have verdicts are stored with every trade for the learning loop.
 """
 import json
@@ -1135,7 +1135,7 @@ def evaluate_entry(book, ctx, gates):
         return False, "in position"
     if book.ctl.get("pending_entry"):
         return False, "entry pending"
-    if hmn < config.mins(config.SUPPRESS_UNTIL) or hmn >= config.mins(config.LAST_ENTRY):
+    if hmn < config.mins(config.SUPPRESS_UNTIL) or hmn >= config.mins(config.last_entry(now)):
         return False, "outside entry window"
     bo = ctx.get("blackout") or {}
     if bo.get("on"):                         # D-063: no entry on frozen or just-resumed data
@@ -1257,7 +1257,7 @@ def random_schedule(day, name):
     uniformly inside the entry window — reproducible in replay."""
     rng = random.Random(f"{day}:{name}")
     lo = config.mins(config.SUPPRESS_UNTIL) * 60
-    hi = config.mins(config.LAST_ENTRY) * 60
+    hi = config.mins(config.last_entry(day)) * 60
     n, t = 0, 0.0
     lam = config.RANDOM_ENTRIES_PER_DAY
     while True:                              # Poisson count by exponential gaps on [0, 1)
@@ -1419,7 +1419,7 @@ def try_fill_entry(book, ctx):
     too_late = waited > late_cap                      # even a printed option is not bought this long after its signal
     kill = bool(ctx.get("kill"))                      # D-117: the kill switch stops an entry that has not filled yet
     if bo.get("on") or kill or too_late or (waited > max_s and not (printed and stalled)) or (
-            ctx.get("now_dt") is not None and config.hm(ctx["now_dt"]) >= config.mins(config.LAST_ENTRY)):
+            ctx.get("now_dt") is not None and config.hm(ctx["now_dt"]) >= config.mins(config.last_entry(ctx["now_dt"]))):
         book.ctl.pop("pending_entry", None)
         for k in ("fire_id", "ep_type", "dir", "leg", "pb_trade", "orb_trade", "trig_str", "trig_unit"):
             book.ctl.pop(k, None)
@@ -1679,8 +1679,9 @@ def check_exit(book, ctx):
         reason = "TIME (max hold %d min)" % (mh // 60)   # 27 Oct: the move did not come in time; theta wins from here
     if reason is None and p.get("pb_flatten") and hmn >= config.mins(tuple(p["pb_flatten"])):
         reason = "TIME (%02d:%02d book flatten)" % tuple(p["pb_flatten"])
-    if reason is None and hmn >= config.mins(config.FLATTEN_AT):
-        reason = "TIME (%02d:%02d flatten)" % config.FLATTEN_AT
+    flat = config.flatten_at(now, expiring=zero_dte)   # 7 Dec 2026: 15:40; an expiring contract stops at 15:30, so 15:25
+    if reason is None and hmn >= config.mins(flat):
+        reason = "TIME (%02d:%02d flatten)" % flat
     if reason is None and zero_dte and hmn >= config.mins(config.ZERO_DTE_FLATTEN):
         if not (o and o.get("delta") is not None and abs(o["delta"]) >= 0.9):
             reason = "TIME (0DTE 15:00)"

@@ -82,6 +82,14 @@
 </header>
 
 <main>
+  <div class="tradeflash" id="tradeflash" role="alert" aria-live="assertive" hidden></div>
+  <!-- 7 Dec: an option that costs MORE on the index's return to a level than it did there before (the opposite of
+       decay). apex/engine/revisit.py, panels.js. Display only: nothing here trades. /static/live/premium_hold.json -->
+  <section class="phold" id="phold" aria-label="Premium held up">
+    <div class="sec-head"><h2>Premium held up <small>an option dearer on a return to the same index level, when decay says cheaper · display only</small></h2><span id="pholdhint"></span></div>
+    <div id="pholdbody"><p class="ph-none">Waiting for the session's first minutes.</p></div>
+  </section>
+
   <section class="pos is-flat" id="posband" aria-label="Paper position">
     <div id="pos"></div>
     <span id="posann" class="sr-only" aria-live="polite"></span>
@@ -93,6 +101,17 @@
   <section class="voicecard v-wait" id="voicecard" aria-label="What I would do now" aria-live="polite" hidden></section>
   <section class="heldcard" id="heldcard" aria-label="Held trade" hidden></section>
   <section class="lab-glance" id="labglance" aria-label="Forecast at a glance"><span class="lab-chip"><small>Forecaster</small><b>waiting</b></span></section>
+
+  <!-- 6 Dec: the indicator count and the indicator breaches (apex/engine/indicators.py, setups.py, panels.js).
+       Display only: nothing here trades. Filled from /static/live/indicators.json once a minute. -->
+  <section class="indc" id="indc" aria-label="Indicator count">
+    <div class="sec-head"><h2>Indicator count <small class="id-note">how many readings lean bullish, bearish or sideways · display only, no book reads it</small></h2><span id="indchint"></span></div>
+    <div id="indcbody"><p class="pn-wait">Waiting for the first finished minute of the session.</p></div>
+  </section>
+  <section class="indb" id="indb" aria-label="Indicator breaches">
+    <div class="sec-head"><h2>Indicator breaches and setups <small class="id-note">each reading that turned, newest first, with what followed such a turn on the recorded days</small></h2><span id="indbhint"></span></div>
+    <div id="indbbody"><p class="pn-wait">Waiting for the first finished minute of the session.</p></div>
+  </section>
 
   <!-- 11 Nov: the Forecast Lab (apex/forecast_lab, a separate process). Display only: nothing here trades. -->
   <section class="forecast" id="fcsec" aria-label="Forecast">
@@ -181,6 +200,12 @@
     <p id="futbook" class="small"></p>
   </section>
 
+  <!-- 6 Dec: every shadow book's trades today, book by book, with its counted record (panels.js). -->
+  <section class="shadow" id="shadow" aria-label="Shadow books">
+    <div class="sec-head"><h2>Shadow books today <small class="id-note">every book but the account, each on its own paper money · click a book for its trades</small></h2><span id="shhint"></span></div>
+    <div id="shbody"><p class="pn-wait">No shadow book has traded yet today.</p></div>
+  </section>
+
   <section class="ideas" aria-label="Ideas board">
     <div class="sec-head"><h2>Ideas board <small class="id-note">watching only · never trades</small></h2><span id="idhint"></span></div>
     <div id="idgrid" class="id-grid"></div>
@@ -240,6 +265,7 @@
 <script src="/static/app.js"></script>
 <script src="/static/commentary.js"></script>
 <script src="/static/voice.js"></script>
+<script src="/static/panels.js"></script>
 <script src="/static/held.js" defer onerror="this.remove()"></script>
 </body>
 </html>

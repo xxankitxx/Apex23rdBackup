@@ -16,6 +16,7 @@ import math
 import os
 
 import sys
+import threading
 import time
 import traceback
 from collections import deque
@@ -46,6 +47,7 @@ from .engine.weather import Weather   # 7 Nov: stage 2, the weather photograph (
 from .engine import weather as weather_mod
 from .engine import weather5                  # 10 Nov: photo v5 (docs/38 section 6)
 from .engine import conductor as conductor_mod   # 8 Nov: the Conductor's account (docs/28 §7)
+from .engine import avwap as avwap_mod           # 5 Dec: the five-day AVWAP (card line, shadow account conductor_av)
 from .engine.daystate import DayState, load_prior, save_day
 from .engine import strike_levels as sl_mod
 from .engine import ideas as ideas_mod
@@ -376,6 +378,20 @@ class Engine:
         if conductor_mod.BOOK in books:
             self.conductor = conductor_mod.Conductor(day, list(books))
         # 13 Nov: shadow Conductors (books with a shadow_policy), stepped right after the live one, never the champion
+        self.avwap = None                                # 5 Dec: today's minute bars of the future (card, conductor_av)
+        try:
+            self.avwap = avwap_mod.Live(day)
+        except Exception:
+            log("AVWAP: could not start (the card line and conductor_av have no reading today)")
+        self.indpanel = None                             # 6 Dec: the indicator panel (apex/engine/indpanel.py)
+        try:
+            from .engine import indpanel as indpanel_mod
+            # the panel's two files are written by the live engine and by any run that has a dashboard to show them
+            # (a replay or a simulator on its own port writes indicators_<port>.json); never by a --fast replay or a test
+            shown = self.mode == "live" or (not config.REPLAY_FAST and "PYTEST_CURRENT_TEST" not in os.environ)
+            self.indpanel = indpanel_mod.Panel(day, spawn=shown)
+        except Exception:
+            log("indicator panel: could not start (the dashboard's indicator panel has no reading today)")
         self.shadow_conductors = {n: conductor_mod.AdaptiveConductor(day, list(books), b.p["shadow_policy"], n)
                                   for n, b in books.items() if b.p.get("conductor") and b.p.get("shadow_policy")
                                   and n != conductor_mod.BOOK}
@@ -568,7 +584,7 @@ class Engine:
         elif day != self.day:
             self.end_day()
             self.start_day(day)
-        elif config.hm(self.now_dt) >= config.mins(config.MARKET_CLOSE) + 1:   # D-094: F&O close 15:40
+        elif config.hm(self.now_dt) >= config.mins(config.MARKET_CLOSE) + 1:   # F&O close (15:45 from 7 Dec 2026)
             self.end_day()
 
         self._lap("day")
@@ -594,6 +610,8 @@ class Engine:
                 self._safe("weather feed", lambda: self._weather_feed(now_s, snap), None)
             if getattr(self, "gen2", None) is not None and in_session(self.now_dt):   # 9 Nov: 1 Hz, observer of the tape
                 self._safe("gen2", lambda: self._gen2_feed(now_s, snap), None)
+            if getattr(self, "avwap", None) is not None and in_session(self.now_dt):  # 5 Dec: the future's minute bars
+                self._safe("avwap", lambda: self._avwap_feed(now_s, snap), None)
             if getattr(self, "gen3", None) is not None and in_session(self.now_dt):   # 10 Nov: 1 Hz, observer
                 self._safe("gen3", lambda: self._gen3_feed(now_s, snap), None)
             if np.isfinite(spot) and in_session(self.now_dt) and self._spot_age(snap) <= config.SPOT_STALE_S:
@@ -724,6 +742,7 @@ class Engine:
                                if (ep and ep.get("iv0_interp") and self.atm_iv_interp) else None),
             "blackout": self.guard.view(now_s), "fut_age": fut_age, "tainted_spikes": self.tainted_spikes,
             "regime": self.regime.view(),
+            "avwap": getattr(self, "avwap", None),
             "fut_r60": (float(self.m.change(self.m.ltp, 60)[fid]) if fid is not None
                         and np.isfinite(self.m.change(self.m.ltp, 60)[fid]) else None),
             "spot_hi": spot_rng[0], "spot_lo": spot_rng[1],   # D-116: previous SPOT_DC_S range
@@ -886,7 +905,7 @@ class Engine:
         if champ.p.get("spot_dc") or champ.p.get("fade_switch"):
             return                                   # D-124: the Triangle is the domino books' setup, not this champion's
         hmn = config.hm(ctx["now_dt"])
-        if hmn < config.mins(config.SUPPRESS_UNTIL) or hmn >= config.mins(config.LAST_ENTRY):
+        if hmn < config.mins(config.SUPPRESS_UNTIL) or hmn >= config.mins(config.last_entry(ctx["now_dt"])):
             return                                  # the trigger itself can't fire here either
         d = ep["dir"]
         push = (dom.get("z", 0.0) * d) / champ.p["m_star"]
@@ -1081,6 +1100,102 @@ class Engine:
         self.gen2.update(now_s, float(snap["bid"][fid]), float(snap["ask"][fid]), float(snap["ltp"][fid]),
                          float(snap["ttq"][fid]), bq, aq, hw[0], hw[1], hw[2], ok=not self._gap_on,
                          q_age=q_age, depth_lvl=lvl, hw_age=hw_age)
+
+    def _avwap_feed(self, now_s, snap):
+        """5 Dec: one second of the future's mid price and its cumulative volume into today's one-minute bars
+        (apex/engine/avwap.py): the five-day AVWAP line on the trade card and the shadow account conductor_av."""
+        fid = self.fut_id
+        if fid is None or self._gap_on:
+            return
+        b, a = float(snap["bid"][fid]), float(snap["ask"][fid])
+        px = (b + a) / 2.0 if (b > 0 and a > 0 and a >= b) else float(snap["ltp"][fid])
+        self.avwap.update(now_s, px, float(snap["ttq"][fid]))
+        ip = getattr(self, "indpanel", None)
+        if ip is not None:                               # 6 Dec: the same second into the indicator panel's bars
+            ip.second(now_s, px, float(snap["ttq"][fid]), float(snap["bqty"][fid]), float(snap["aqty"][fid]))
+            L = None
+            if self.w0:
+                from .engine import council
+                L = council._DAYS.get((self.day, self.w0))      # the council's shared day, if a council book runs
+            fa = float(snap["avg"][fid])
+            ip.tick(now_s, L, fa if fa > 0 else None)
+            try:
+                self._revisit_feed(now_s, L, ip.live)
+            except Exception as e:                       # a display reading must never stop the engine's second
+                if not getattr(self, "_rv_warned", False):
+                    self._rv_warned = True
+                    log(f"premium-held-up panel: {e!r} (the panel has no reading; trading is not affected)")
+            if ip.live and now_s - getattr(self, "_shadow_t", 0.0) >= self.SHADOW_EVERY_S:
+                self._shadow_t = now_s
+                self._shadow_write()
+
+    def _revisit_feed(self, now_s, L, write):
+        """7 Dec (owner: the 25750 CE that cost more on the index's return to 25741 and then ran): once a minute, every
+        option near the money against what it cost the last time the index stood here (apex/engine/revisit.py). The
+        dashboard's top panel reads apex/static/live/premium_hold.json (premium_hold_<port>.json off the live port)."""
+        if L is None or not self.w0:
+            return
+        rv = getattr(self, "revisit", None)
+        if rv is None or rv.day != self.day or rv.expiry != self.w0:
+            from .engine import revisit as rvm, indpanel as ipm
+            rec = {}
+            try:
+                with open(os.path.join(config.LEARN_DIR, "premium_hold.json"), encoding="utf-8") as f:
+                    rec = json.load(f)
+            except (OSError, ValueError):
+                pass
+            from .engine import revprob
+            rv = self.revisit = rvm.Live(self.day, self.w0, rec, revprob.Model.load(os.path.join(config.LEARN_DIR, "premium_prob.json")))
+            self._rv_m = -1
+            self._rv_path = os.path.join(ipm.LIVE_DIR, ipm.live_name("premium_hold"))
+        for line in getattr(self, "_rv_lines", ()):               # events the worker thread found: said on the engine's thread
+            self.ev("PREMIUM", line)
+        if getattr(self, "_rv_lines", None):                      # 7 Dec, owner: a very loud, different sound for a growth event
+            audio.play("premium")
+        self._rv_lines = []
+        m = int(now_s - L.t_open) // 60 - 1                   # the minute that has just closed
+        if m <= self._rv_m or m < 0 or getattr(self, "_rv_busy", False):
+            return
+        self._rv_m = m
+        self._rv_busy = True
+        path = self._rv_path
+
+        def work():                                           # off the engine's thread: about 30 ms of pricing a minute
+            try:
+                before = len(rv.events)
+                rv.minute(m, L)                               # reads rows the engine has already written, writes nothing
+                out = ["%d %s costs %.1f at index %.0f; it cost %.1f here at %s%s. %+.1f more than decay allows" % (
+                    e["strike"], e["side"], e["p_start"], e["level"], e["p_then"], rv.hhmm(e["m_then"]),
+                    " and the index has sat here since" if e.get("mode") == "sat" else "", e["extra_start"])
+                    for e in rv.events[before:]]
+                if write:
+                    from .engine import indpanel as ipm
+                    ipm.write_json(path, ipm._clean(rv.view(m)))
+                self._rv_lines = getattr(self, "_rv_lines", []) + out
+            except Exception as e:
+                rv.err = repr(e)
+            finally:
+                self._rv_busy = False
+        if self.mode == "live":
+            threading.Thread(target=work, name="premium-hold", daemon=True).start()
+        else:
+            work()                                            # a replay stays in step with its own clock
+
+    SHADOW_EVERY_S = 5.0
+
+    def _shadow_write(self):
+        """6 Dec (owner: "show me all kinds of trades taken by other shadow books separately along with their
+        probability to win"): every book but the account, what it holds and did today, with its counted record on
+        earlier live days. Built here (a few ms every 5 s), encoded and written by a thread, read by the dashboard
+        from apex/static/live/shadow_books.json (shadow_books_<port>.json on any port but the default)."""
+        from .engine import indpanel as ipm, track, learning as learning_mod
+        if getattr(self, "_shadow_cache", None) is None:
+            self._shadow_cache = {}
+        v = ipm.shadow_view(self.books, self.champion, track.load(), accounts=learning_mod.SHADOW_ACCOUNTS, cache=self._shadow_cache)
+        v["t"] = self.now_dt.strftime("%H:%M:%S")
+        v["day"] = self.day
+        path = os.path.join(ipm.LIVE_DIR, ipm.live_name("shadow_books"))
+        threading.Thread(target=lambda: ipm.write_json(path, ipm._clean(v)), name="shadow-books", daemon=True).start()
 
     def _gen3_feed(self, now_s, snap):
         """10 Nov (docs/38 section 7): one second of the Nifty future's quote and, per heavyweight, its cash price and
@@ -1361,6 +1476,21 @@ class Engine:
                     while bh and now_s - bh[0][0] > 1800:
                         bh.popleft()
                     self._basis_ref = (sorted(b for _, b in bh)[len(bh) // 2] if len(bh) >= 60 else config.SPOT_BASIS_REF)
+                    # 3 Dec: the fixed starting spread (20) deadlocked the guard. The new month's future sat ~100 pts over
+                    # the index, so every print was "80 off", no valid second was ever stored, and the index stayed
+                    # untrusted 09:15:55-15:20 (16 index books blind all session). Until 60 valid seconds are held, the
+                    # reference is the median of the last minutes' spread AS SEEN, provided that spread has been steady
+                    # (a wild print is not steady; a frozen print is caught by the unchanged-spot test below).
+                    br = getattr(self, "_basis_raw", None)
+                    if br is None:
+                        br = self._basis_raw = deque()
+                    br.append((now_s, float(fut) - float(spot)))
+                    while br and now_s - br[0][0] > config.SPOT_BASIS_SEED_S:
+                        br.popleft()
+                    if len(bh) < 60 and len(br) >= 60:
+                        rb = sorted(x for _, x in br)
+                        if rb[(9 * len(rb)) // 10] - rb[len(rb) // 10] <= config.SPOT_BASIS_SEED_SPREAD:
+                            self._basis_ref = rb[len(rb) // 2]
                     self._basis_due = True
                 ref = getattr(self, "_basis_ref", config.SPOT_BASIS_REF)
                 basis = float(fut) - float(spot)
@@ -1821,13 +1951,13 @@ class Engine:
                 changed = True
                 if self._is_priority_book(name):
                     pri_changed = True
-                if name == self.champion:
-                    audio.play("win" if t["pnl_pts"] > 0 else "loss")
-                    self._safe("publish exit", self.publish)
                 if name in (self.champion, "RAW"):
                     tag = "EXIT" if name == self.champion else "RAW-EXIT"
                     self.ev(tag, f"{t['rr']} {t['strike']:.0f} {t['lots']} lots · {t['entry']:.2f} → {t['exit']:.2f} "
                                  f"= {t['pnl_pts']:+.2f} pts / ₹{t['pnl_rs']:+,.0f} · {t['reason']} · capital ₹{b.capital:,.0f}")
+                if name == self.champion:              # 6 Dec: the event is on the tape BEFORE the push, so the screen's
+                    audio.play("win" if t["pnl_pts"] > 0 else "loss")      # line and its sound come with the trade
+                    self._safe("publish exit", self.publish)
             try:
                 e_ch = self._entry(name, b, bctx)
                 if e_ch:
@@ -1906,19 +2036,19 @@ class Engine:
             return False
         kind, x = res
         if kind == "entry":
-            if champ:
-                audio.play("entry")
-                self._safe("publish entry", self.publish)
             self.ev("ENTRY" if champ else "COND-ENTRY",
                     f"BUY {x['lots']} lots NIFTY {x['strike']:.0f} {x['rr']} ({x['expiry']}) @ {x['entry']:.2f} · "
                     f"{x.get('why')} · via {x.get('src')}" + (f" [{x['rule']}]" if x.get("rule") else ""))
+            if champ:                                  # 6 Dec: event first, then the sound and the push
+                audio.play("entry")
+                self._safe("publish entry", self.publish)
         elif kind == "exit":
-            if champ:
-                audio.play("win" if x["pnl_pts"] > 0 else "loss")
-                self._safe("publish exit", self.publish)
             self.ev("EXIT" if champ else "COND-EXIT",
                     f"{x['rr']} {x['strike']:.0f} {x['lots']} lots · {x['entry']:.2f} → {x['exit']:.2f} "
                     f"= {x['pnl_pts']:+.2f} pts / ₹{x['pnl_rs']:+,.0f} · {x['reason']} · via {x.get('src')} · capital ₹{cb.capital:,.0f}")
+            if champ:
+                audio.play("win" if x["pnl_pts"] > 0 else "loss")
+                self._safe("publish exit", self.publish)
         return True                                    # an owner set / released must survive a restart too
 
     def _conductor_view(self):
@@ -2051,13 +2181,13 @@ class Engine:
                 if name == self.champion:
                     self.last_reason = b.blocked or "entry rejected"      # D-124: never show "Entering" for a rejected entry
                 return False
-        if name == self.champion:
-            audio.play("entry")
-            self._safe("publish entry", self.publish)
         if name in (self.champion, "RAW"):
             tag = "ENTRY" if name == self.champion else "RAW-ENTRY"
             self.ev(tag, f"BUY {pos['lots']} lots NIFTY {pos['strike']:.0f} {pos['rr']} "
                          f"({pos['expiry']}) @ {pos['entry']:.2f} · {why}")
+        if name == self.champion:
+            audio.play("entry")
+            self._safe("publish entry", self.publish)
         return True
 
     def _council(self, name, b, ctx):
@@ -2078,21 +2208,21 @@ class Engine:
         champ = name == self.champion
         if len(b.trades) > n0:                         # closed a position
             t = b.trades[-1]
-            if champ:
-                audio.play("win" if t["pnl_pts"] > 0 else "loss")
-                self._safe("publish exit", self.publish)
             self.ev("EXIT" if champ else "RAW-EXIT",
                     f"{t['rr']} {t['strike']:.0f} {t['lots']} lots · {t['entry']:.2f} → {t['exit']:.2f} "
                     f"= {t['pnl_pts']:+.2f} pts / ₹{t['pnl_rs']:+,.0f} · {t['reason']} · capital ₹{b.capital:,.0f}")
+            if champ:
+                audio.play("win" if t["pnl_pts"] > 0 else "loss")
+                self._safe("publish exit", self.publish)
         if b.pos and b.pos is not had:                 # opened a position
             pos = b.pos
-            if champ:
-                audio.play("entry")
-                self._safe("publish entry", self.publish)
-                self.last_reason = pos.get("why") or "council entry"
             self.ev("ENTRY" if champ else "RAW-ENTRY",
                     f"BUY {pos['lots']} lots NIFTY {pos['strike']:.0f} {pos['rr']} "
                     f"({pos['expiry']}) @ {pos['entry']:.2f} · {pos.get('why', 'COUNCIL')}")
+            if champ:
+                self.last_reason = pos.get("why") or "council entry"
+                audio.play("entry")
+                self._safe("publish entry", self.publish)
         return traded
 
     def _exit_signature(self):
@@ -2314,7 +2444,7 @@ class Engine:
                        hold_s=fnum(self.now_s - p["t_in"], 0),
                        ret_pct=fnum(100.0 * (last - p["entry"]) / p["entry"], 2) if p["entry"] else None,
                        time_exit=(p.get("rules") or {}).get("flat_at") if council else
-                                 "%02d:%02d" % (config.ZERO_DTE_FLATTEN if zero_dte else config.FLATTEN_AT))
+                                 "%02d:%02d" % (config.ZERO_DTE_FLATTEN if zero_dte else config.flatten_at(self.now_dt)))
             if pos.get("conviction"):
                 try:
                     from .engine.trade_conviction import get_live_holding_status
@@ -2323,8 +2453,11 @@ class Engine:
                     pass
         state = {
             "mode": self.mode, "now": self.now_dt.strftime("%Y-%m-%d %H:%M:%S"),
-            "phase": config.session_phase(self.now_dt), "cas_test": bool(getattr(config, "CAS_TEST", False)),
-            "entry_window": "%02d:%02d-%02d:%02d" % (config.SUPPRESS_UNTIL + config.LAST_ENTRY),
+            "phase": config.session_phase(self.now_dt),
+            "fo_close": "%02d:%02d" % config.MARKET_CLOSE,
+            "expiry_close": ("%02d:%02d" % config.EXPIRY_CLOSE) if str(self.w0)[:10] == self.now_dt.date().isoformat() else None,
+            "cas_test": bool(getattr(config, "CAS_TEST", False)),
+            "entry_window": "%02d:%02d-%02d:%02d" % (config.SUPPRESS_UNTIL + config.last_entry(self.now_dt)),
             "feed": FEED_STATES.get(int(self.t.c("feed_state")), "?"),
             "health": self._safe("health", lambda: self._health_published(snap), None),
             "hot_p50": fnum(self.t.c("hot_p50_us"), 1), "hot_p99": fnum(self.t.c("hot_p99_us"), 1),
@@ -2375,7 +2508,7 @@ class Engine:
             "commentary": self.commentary.view() if getattr(self, "commentary", None) else None,   # council 5
             "spot_prev": fnum(snap["close"][self.spot_id], 2) if self.spot_id is not None and snap["close"][self.spot_id] > 0 else None,
             "vix_prev": None,
-            "flatten_at": "%02d:%02d" % config.FLATTEN_AT, "lock_pct": config.LOCK_PCT, "lock_trail_pct": config.LOCK_TRAIL_PCT,
+            "flatten_at": "%02d:%02d" % config.flatten_at(self.now_dt), "lock_pct": config.LOCK_PCT, "lock_trail_pct": config.LOCK_TRAIL_PCT,
             "book": champ.stats() if champ else None, "pos": pos, "pos_pending": pos_pending,
             "trades": [{k: t.get(k) for k in ("time_in", "time_out", "rr", "strike", "lots", "entry", "exit",
                                               "pnl_pts", "pnl_rs", "reason", "capital_after", "ep_type",
@@ -2448,14 +2581,14 @@ class Engine:
     def day_is_over(self):
         """True when nothing more can trade today, so a stop may close and learn the day. 10 Nov: on 9 Nov the session
         was stopped at 15:32, before the 15:40 close, so the day was neither closed nor learned. After the flatten
-        time (15:25) with every book flat there is nothing left to wait for: a restart the same day reloads the same
+        time (15:40 from 7 Dec) with every book flat there is nothing left to wait for: a restart the same day reloads the same
         books and end_day() never learns a day twice."""
         if self.mode != "live":
             return True
         hm = config.hm(self.now_dt)
         if hm >= config.mins(config.MARKET_CLOSE):
             return True
-        return hm >= config.mins(config.FLATTEN_AT) and not any(b.pos for b in self.books.values())
+        return hm >= config.mins(config.flatten_at(self.now_dt)) and not any(b.pos for b in self.books.values())
 
     def stop_path(self):
         """The clean stop: books to disk first (verified), then the logs, then the day if it is over. Every stage says

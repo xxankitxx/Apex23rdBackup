@@ -29,6 +29,110 @@ app = FastAPI(title="ApexOptions UI Preview")
 
 # Mount static directory
 STATIC_DIR = config.STATIC_DIR
+
+# 6 Dec: sample files for the indicator panels and the shadow-book panel, made from the newest recorded session and
+# the newest saved day of paper books (read only). Registered before the static mount so they are served from memory.
+_SAMPLES = {}
+_SAMPLES_LOCK = __import__("threading").Lock()
+
+
+def _make_samples():
+    import glob as _glob
+    from fastapi.responses import Response  # noqa: F401
+    try:
+        from apex import fastlab as FL
+        from apex.engine import avwap as _av, indicators as IND, indpanel as IP
+        day = FL.days()[-1]
+        D = FL.load_day(day)
+        L = FL.live_day(D)
+        bars = _av.load_bars()
+        B = IND.Book(day, [bars[d] for d in sorted(bars) if d < day][-_av.LOOK:])
+        n = IND.NB * 60
+        B.sec["px"][:n + 1] = FL._ffill0(D["fmid"])[:n + 1]
+        B.sec["cv"][:n + 1] = FL._ffill0(D["fvol"])[:n + 1]
+        B.sec["bq"][:n + 1], B.sec["aq"][:n + 1] = D["fbq"][:n + 1], D["faq"][:n + 1]
+        for b in range(200):
+            B.close(b, L)
+        v = IP._clean(IP.build_view(*B.cols(200), day, 200, IP.load_record()))
+        v["made"] = time.time() + 86400
+        _SAMPLES["indicators.json"] = v
+    except Exception as e:
+        _SAMPLES["indicators.json"] = {"ok": False, "err": repr(e)}
+    try:                                                 # 7 Dec: the premium-held-up panel on the day the owner saw it
+        import numpy as _np
+        from apex import fastlab as FL
+        from apex.engine import revisit as RV
+        day = "2026-12-07"
+        D = FL.load_day(day)
+        L = FL.live_day(D)
+        sp = _np.load(os.path.join(config.ROOT, "research", "reprice7dec", "out", f"spot_{day}.npz"))["spot"].astype(float)
+        L.spot[:] = FL._ffill0(sp)[:len(L.spot)]
+        rec = {}
+        try:
+            with open(os.path.join(config.LEARN_DIR, "premium_hold.json"), encoding="utf-8") as f:
+                rec = json.load(f)
+        except (OSError, ValueError):
+            pass
+        from apex.engine import revprob as _RP
+        rv = RV.Live(day, str(D["expiry"]), rec, _RP.Model.load(os.path.join(config.LEARN_DIR, "premium_prob.json")))
+        try:                                             # the day's open interest, so the sample shows the support tags
+            z = _np.load(os.path.join(config.ROOT, "research", "itm5dec", "out", f"opt_{day}.npz"))
+            oi = _np.full(L.bid.shape, _np.nan)
+            for jk, kk in enumerate(z["K"]):
+                for cc, rr in enumerate(("CE", "PE")):
+                    col = L.col.get((int(kk), rr))
+                    if col is not None:
+                        oi[:, col] = FL._ffill0(z["oi"][:len(oi), jk, cc].astype(float))
+            L.oi = oi
+        except Exception:
+            pass
+        for m in range(329):                             # to 14:44, the minute before the run
+            L.i = m * 60 + 60
+            rv.minute(m, L)
+        _SAMPLES["premium_hold.json"] = rv.view()
+    except Exception as e:
+        _SAMPLES["premium_hold.json"] = {"ok": False, "err": repr(e)}
+    try:
+        from apex.engine import indpanel as IP, track, learning as _lg
+        fs = sorted(f for f in _glob.glob(os.path.join(config.PAPER_DIR, "20??-??-??.json")))
+        with open(fs[-1], "r", encoding="utf-8") as f:
+            raw = json.load(f)
+
+        class _B:
+            def __init__(self, d):
+                self.trades, self.pos = d.get("trades") or [], d.get("pos")
+        books = {k: _B(x) for k, x in raw.items() if isinstance(x, dict)}
+        some = [k for k in books if books[k].trades][:3]
+        for k in some:                                   # the preview shows a few books holding
+            t = dict(books[k].trades[-1])
+            t["last"] = t.get("exit")
+            books[k].pos = t
+        v = IP._clean(IP.shadow_view(books, "conductor", track.load(), accounts=_lg.SHADOW_ACCOUNTS))
+        v["made"] = time.time() + 86400
+        v["t"], v["day"] = "preview", os.path.basename(fs[-1])[:10]
+        _SAMPLES["shadow_books.json"] = v
+    except Exception as e:
+        _SAMPLES["shadow_books.json"] = {"ok": False, "err": repr(e)}
+
+
+@app.get("/static/live/{name}")
+def live_sample(name: str):
+    from fastapi.responses import JSONResponse
+    import re as _re
+    name = _re.sub(r"_\d+\.json$", ".json", name)        # the page asks for <stem>_<port>.json off the live port
+    if name in ("indicators.json", "shadow_books.json", "premium_hold.json"):
+        with _SAMPLES_LOCK:                              # one build, however many panels ask at once
+            if not _SAMPLES:
+                _make_samples()
+        return JSONResponse(_SAMPLES.get(name) or {"ok": False}, headers={"Cache-Control": "no-store"})
+    p = os.path.join(STATIC_DIR, "live", name)
+    if not os.path.exists(p):
+        return JSONResponse({"ok": False}, status_code=404)
+    with open(p, "rb") as f:
+        from fastapi.responses import Response
+        return Response(f.read(), media_type="application/json")
+
+
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 @app.get("/")
@@ -242,10 +346,36 @@ def build_sample_state(sim_t: float) -> dict:
                                            "away_px": round(ltp - entry_px * 0.85, 2)},
                                           {"kind": "TIME", "label": "forced flat", "at": "15:20"}],
           "nearest": None, "level": "HOLD", "stale": None, "floor_arms_pct": 8.0}
+    # 3 Dec: the conditions line for the held trade, from the real module on a made-up day (heavyweights and Bank
+    # Nifty falling against a held call)
+    from types import SimpleNamespace as _NS
+    from apex.engine import conditions as _cn
+    _r = _np.clip((_np.arange(_i + 1) - (_i - 600)) / 600.0, 0.0, 1.0)          # the last 10 minutes fall
+    _hw = _np.log(_np.full((_i + 1, 4), 1000.0)) - 1.6e-3 * _r[:, None]
+    _bn = 59000.0 * _np.exp(-1.2e-3 * _r)
+    _c = _cn.read(_i, _NS(fwd=_f - 40.0 * _r, bnf=_bn, hwl=_hw, hww=_np.array([0.4, 0.3, 0.2, 0.1])), "CE", {})
+    if _c:
+        _c.update(first={"AGAINST": "10:41:07"} if _c["state"] == "AGAINST" else {}, record=_cn.record(_c["state"]) if _c["state"] != "MIXED" else None)
+    _h["cond"] = _c
     _vhead, _vlines = _voice.Voice._say_hold(dict(_h, conviction=None))
     voice_sample = {"v": 1, "time": now_dt.strftime("%H:%M:%S"), "lead": "ts_c20_9y", "capital": 185000,
                     "day": {"trades": 2, "won": 2, "pnl_rs": 20775}, "now": _now,
                     "recent": [{"time": "10:06", "event": "exit", "book": "spot_orb45", "ret_pct": 9.2}]}
+    # 5 Dec: the five-day AVWAP line, from the real module on made-up bars (five earlier sessions drifting down, today
+    # falling as above; the held call sits just above the average since the five-day low)
+    try:
+        from apex.engine import avwap as _av
+        _days = ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"]
+        _pr = []
+        for _k, _d in enumerate(_days):
+            _cl = 25600.0 + 10.0 * _k + 30.0 * _np.sin(_np.arange(375) / 50.0 + _k)
+            _pr.append((_d, _cl + 6.0, _cl - 6.0, _cl, _np.full(375, 9000.0)))
+        _lv = _av.Live("2026-12-07", t_open=0.0, prior=_pr, persist=False)
+        _m = _f[: (_i // 60) * 60].reshape(-1, 60)
+        _lv.h[: len(_m)], _lv.l[: len(_m)], _lv.c[: len(_m)], _lv.v[: len(_m)] = _m.max(1), _m.min(1), _m[:, -1], 12000.0
+        voice_sample["avwap"] = _av.card(_lv, float(_i), "CE" if _hold_on else None, float(_i - 900) if _hold_on else None)
+    except Exception:
+        voice_sample["avwap"] = None
     if _hold_on:
         voice_sample.update(mode="HOLDING", hold=_h, headline=_vhead, lines=_vlines)
     else:

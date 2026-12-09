@@ -11,6 +11,16 @@ Cues (original chiptune-style synthesis, loud, nothing borrowed from any game or
   loss  — game over: four descending notes, the last one sagging and wobbling    (SOLD at a loss)
   learn — stage clear: a bright two-bell chime with a sparkle on top             (the day was learned)
 
+7 Dec 2026 (owner: "the sound for entry trigger is feeble, I want a very loud sound ... a very loud and different
+sound whenever such a growth-event occurs ... download any good mp3"): two recorded alarms replace / join the
+synthesised cues. Both are from mixkit.co (Mixkit Sound Effects Free License), cut, made mono, compressed and limited
+to full scale with ffmpeg, and kept in apex/static/sounds as .wav (engine) and .mp3 (browser):
+  entry   — entry_alarm:   "Vintage warning alarm" (mixkit 990), first 3.0 s: a fast high beeping at 1.3 kHz
+  premium — premium_alarm: "Emergency alert alarm" (mixkit 1007), 4.2 s: a continuous two-tone alert
+            (an option near the money is growing while the index is at the same level, apex/engine/revisit.py)
+Most of their energy sits between 1 and 5 kHz, where small speakers and the ear are strongest. If a file is missing
+the synthesised cue plays instead.
+
 Each cue is rendered once at init() with numpy at 44.1 kHz, peak-normalised and soft-clipped (loud, no
 distortion). The browser (static/app.js, sfx()) plays the same four recipes through Web Audio.
 Set config.AUDIO = False to silence the engine entirely.
@@ -72,7 +82,8 @@ def _render(parts, total_ms, sr=SR):
         if j > i:
             out[i:j] += snd[:j - i]
     pk = float(np.max(np.abs(out))) or 1.0
-    out = np.tanh(1.6 * out / pk) / math.tanh(1.6)                   # loud, rounded, never clips
+    d = float(getattr(config, "AUDIO_DRIVE", 3.5))                   # 6 Dec (owner: "loud enough"): was 1.6. More drive
+    out = np.tanh(d * out / pk) / math.tanh(d)                       # lifts the quiet tail of every note; never clips
     return (out * 32767 * 0.98).astype("<i2").tobytes()
 
 
@@ -85,7 +96,8 @@ def cue_entry():
         t += 48.0
     parts.append((t, voice(hz("C7"), 320, "square", 0.6, decay=1.0, vib_hz=18.0, vib=0.006)))
     parts.append((t, voice(hz("C6"), 320, "triangle", 0.3, decay=1.0)))
-    return _render(parts, t + 340)
+    # 6 Dec: the cue was 0.6 s and easy to miss; the same figure is played twice
+    return _render(parts + [(st + t + 380.0, snd) for st, snd in parts], 2 * (t + 380) )
 
 
 def cue_win():
@@ -126,7 +138,45 @@ def cue_learn():
     return _render(parts, 980)
 
 
-CUES = {"entry": cue_entry, "win": cue_win, "loss": cue_loss, "learn": cue_learn}
+def cue_premium():
+    """Fallback when premium_alarm.wav is missing: a two-tone siren, four swings."""
+    parts, t = [], 0.0
+    for _ in range(4):
+        parts.append((t, voice(hz("A5"), 190, "square", 0.6, decay=0.1)))
+        parts.append((t + 190.0, voice(hz("E6"), 190, "square", 0.6, decay=0.1)))
+        t += 380.0
+    return _render(parts, t)
+
+
+CUES = {"entry": cue_entry, "win": cue_win, "loss": cue_loss, "learn": cue_learn, "premium": cue_premium}
+FILES = {"entry": "entry_alarm.wav", "premium": "premium_alarm.wav"}        # recorded alarms, louder than any synth cue
+
+
+def recorded(kind):
+    """the recorded alarm for this cue as mono 16-bit bytes at SR, or None (no file, or not a 16-bit PCM wav)."""
+    import os
+    import wave
+    name = FILES.get(kind)
+    if not name:
+        return None
+    try:
+        with wave.open(os.path.join(config.STATIC_DIR, "sounds", name), "rb") as w:
+            if w.getsampwidth() != 2:
+                return None
+            a = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float)
+            if w.getnchannels() > 1:
+                a = a.reshape(-1, w.getnchannels()).mean(axis=1)
+            if w.getframerate() != SR:
+                n = int(len(a) * SR / w.getframerate())
+                a = np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a)
+        return a.astype("<i2").tobytes() if len(a) else None
+    except (OSError, wave.Error, EOFError, ValueError):
+        return None
+
+
+def sound_bytes(kind):
+    """what plays for this cue: the recorded alarm when there is one, else the synthesised cue."""
+    return recorded(kind) or CUES[kind]()
 
 _ready = False
 _sounds = {}
@@ -165,11 +215,11 @@ def init(log=print):
         if not got:
             return None
         for kind, fn in CUES.items():
-            snd = pygame.mixer.Sound(buffer=_fit(fn(), got))
+            snd = pygame.mixer.Sound(buffer=_fit(sound_bytes(kind), got))
             snd.set_volume(1.0)
             _sounds[kind] = snd
         _ready = True
-        return "synth " + ", ".join(f"{k} {_sounds[k].get_length():.1f}s" for k in CUES)
+        return ", ".join(f"{k} {_sounds[k].get_length():.1f}s{' (recorded alarm)' if recorded(k) else ''}" for k in CUES)
     except Exception as e:
         log(f"audio disabled ({e}); pip install pygame numpy to enable")
         return None

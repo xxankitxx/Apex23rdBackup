@@ -16,7 +16,7 @@ from apex.engine.trade_conviction import compute_trade_conviction, get_live_hold
 
 def test_config_validate_clean_and_variant_count():
     assert config.validate() == []
-    assert len(config.VARIANTS) == 149      # +noise_brk (2 Dec, shadow)
+    assert len(config.VARIANTS) == 151      # +noise_brk (2 Dec, shadow)
 
 
 def test_conviction_no_false_armed_claims_and_honest_plans():

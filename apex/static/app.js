@@ -346,14 +346,14 @@ function renderHeader(s, now) {
   const [w0, w1] = (s.entry_window || ENTRY_WINDOW).split("-");          // "09:25-15:29"
   const open = hms("09:15"), e0 = hms(w0), e1 = hms(w1);
   const flat = hms((s.pos && s.pos.time_exit) || s.flatten_at || H.FLATTEN);
-  const close = hms("15:40");
+  const foClose = s.fo_close || "15:45", close = hms(foClose);          // 7 Dec 2026: F&O to 15:45
   let ph, frac = 0, ringTxt = "", sub = "";
   if (s.phase === "PRE" || now < open)        { ph = "PRE";    frac = 0;                                ringTxt = `${mins(open - now)}m`; sub = `open 09:15`; }
   else if (now < e0)                          { ph = "PRE";    frac = (now - open) / (e0 - open);       ringTxt = `${mins(e0 - now)}m`;   sub = `entries ${w0}`; }
   else if (now < e1)                          { ph = "CTS";    frac = (now - e0) / (e1 - e0);           ringTxt = `${mins(e1 - now)}m`;   sub = `until ${w1}`; }
   else if (now < flat)                        { ph = "LATE";   frac = (now - e1) / (flat - e1);         ringTxt = `${mins(flat - now)}m`; sub = `flat by ${hhmm(flat)}`; }
-  else if (s.phase === "CAS-ENTRY" || s.phase === "CAS-MATCH") { ph = "CAS"; frac = 1; ringTxt = "CAS"; sub = s.phase === "CAS-MATCH" ? "matching" : "stocks in auction"; }
-  else if (now < close)                       { ph = "POST";   frac = 1;                                ringTxt = `${mins(close - now)}m`; sub = "F&O to 15:40"; }
+  else if (s.phase === "CAS-ENTRY" || s.phase === "CAS-MATCH") { ph = "CAS"; frac = 1; ringTxt = "CAS"; sub = (s.phase === "CAS-MATCH" ? "matching" : "stocks in auction") + (s.expiry_close ? ` · expiring options ended ${s.expiry_close}` : ` · F&O to ${foClose}`); }
+  else if (now < close)                       { ph = "POST";   frac = 1;                                ringTxt = `${mins(close - now)}m`; sub = s.expiry_close ? `expiring options end ${s.expiry_close}` : `F&O to ${foClose}`; }
   else                                        { ph = "CLOSED"; frac = 1;                                ringTxt = "—";                    sub = "session over"; }
   if (ph === "CTS" && e1 - now <= 15 * 60) ph = "LATE";          // last 15 min of entries: amber
   const tc = $("t-clock"), tcc = `ht ht-clock ph-${ph}`;
@@ -372,10 +372,11 @@ function renderHeader(s, now) {
 
 // ── state → page ───────────────────────────────────────────────────────────
 let ENTRY_WINDOW = "09:25-15:15";
-const PHASE_TXT = { "CAS-ENTRY": "Closing auction · stocks not trading", "CAS-MATCH": "Closing auction · matching", POST: "Cash closed · F&O open" };
+const PHASE_TXT = { "CAS-ENTRY": "Closing auction · stocks not trading · F&O open", "CAS-MATCH": "Closing auction · matching · F&O open", POST: "Cash closed · F&O open" };
 const clockSecs = (s) => { const t = (s || "").slice(11).split(":").map(Number); return t.length === 3 ? t[0] * 3600 + t[1] * 60 + t[2] : 0; };
 
 function render(s) {
+  try { tapeSound(s); } catch (e) { console.log(e); }      // first: the cue and the banner never wait for a panel
   const now = clockSecs(s.now);
   $("mode").textContent = s.mode === "live" ? "paper · live data" : s.mode === "sim" ? "paper · simulated market" : "paper · replay";
   if (!nil(s.fut_ltp)) $("fut").title = `Bid/ask midpoint (what the system trades on). Last traded: ${fmt(s.fut_ltp, 2)}`;
@@ -1598,18 +1599,43 @@ function renderBooks(s) {
 function renderTape(s) {
   const ev = s.events || [];
   const names = { ENTRY: "Bought", EXIT: "Sold", "RAW-ENTRY": "RAW bought", "RAW-EXIT": "RAW sold", SYSTEM: "System", LEARN: "Learned", ARMED: "Armed",
-                  SPIKE: "Straddle spike", SHIFT: "ATM rolled", GAP: "Data gap" };
+                  SPIKE: "Straddle spike", SHIFT: "ATM rolled", GAP: "Data gap", PREMIUM: "Premium growing" };
   $("ev").innerHTML = ev.map(e => `<li class="${e.k}"><span class="t">${e.t}</span><span class="k">${names[e.k] || e.k}</span><span>${e.x}</span></li>`).join("");
-  // Sound only for a trade of the champion (ENTRY, EXIT) and the day's learning — never for ARMED, SPIKE or
-  // anything the commentary says (2 Nov, owner: "no unnecessary sound if there was no event like an entry").
-  const top = ev.find(e => e.k === "ENTRY" || e.k === "EXIT" || e.k === "LEARN");
-  const key = top ? top.t + top.k + top.x : "";
-  if (tapePrimed && key && key !== lastEvKey) {
-    if (top.k === "ENTRY") sfx("entry");
-    else if (top.k === "LEARN") sfx("learn");
-    else { const m = /= ([+-])([\d.]+) pts/.exec(top.x); sfx(m && m[1] === "+" && +m[2] > 0 ? "win" : "loss"); }
+}
+
+// Sound and the on-screen flash for a trade of the account (ENTRY, EXIT) and the day's learning: never for ARMED,
+// SPIKE or anything the commentary says (2 Nov, owner: "no unnecessary sound if there was no event like an entry").
+// 6 Dec (owner: "the sounds do not come at the correct time"; "the UI should immediately display entry/exit along
+// with the sound"): this runs FIRST in render() and on its own, so a fault in any panel can no longer swallow the
+// cue; EVERY new event is played in order (an exit and a re-entry in one push used to give one sound); and each one
+// puts a banner on the screen at the same moment.
+const seenEv = new Set();
+function tapeSound(s) {
+  const ev = (s.events || []).filter(e => e.k === "ENTRY" || e.k === "EXIT" || e.k === "LEARN" || e.k === "PREMIUM");
+  const fresh = [];
+  for (let i = ev.length - 1; i >= 0; i--) {     // oldest first
+    const key = ev[i].t + ev[i].k + ev[i].x;
+    if (!seenEv.has(key)) { seenEv.add(key); if (tapePrimed) fresh.push(ev[i]); }
   }
-  lastEvKey = key; tapePrimed = true;           // the tape as first seen is history, not news
+  tapePrimed = true;                             // the tape as first seen is history, not news
+  let at = 0;
+  for (const e of fresh.slice(-3)) {
+    const m = /= ([+-])([\d.]+) pts/.exec(e.x);
+    const kind = e.k === "PREMIUM" ? "premium" : e.k === "ENTRY" ? "entry" : e.k === "LEARN" ? "learn" : (m && m[1] === "+" && +m[2] > 0 ? "win" : "loss");
+    setTimeout(() => { sfx(kind); tradeFlash(e, kind); }, at);
+    at += kind === "premium" ? 4400 : kind === "entry" ? 3200 : 1700;      // the two recorded alarms are 4.2 s and 3.0 s
+  }
+}
+function tradeFlash(e, kind) {
+  const el = $("tradeflash");
+  if (!el) return;
+  const head = { entry: "BOUGHT", win: "SOLD IN PROFIT", loss: "SOLD AT A LOSS", learn: "DAY LEARNED", premium: "PREMIUM GROWING, INDEX AT THE SAME LEVEL" }[kind];
+  el.className = "tradeflash tf-" + kind;
+  el.innerHTML = `<b>${head}</b><span>${String(e.x).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</span><small>${e.t}${sound ? (actx && actx.state === "running" ? "" : " · sound is blocked by the browser: click the page once") : " · sound is off"}</small>`;
+  el.hidden = false;
+  clearTimeout(tradeFlash.t);
+  tradeFlash.t = setTimeout(() => { el.hidden = true; }, 12000);
+  el.onclick = () => { el.hidden = true; };
 }
 
 // ---- Sound: four chiptune-style cues, the same recipes the engine plays on the speaker (apex/audio.py) ----
@@ -1619,8 +1645,8 @@ function audioCtx() {
   if (!actx) {
     actx = new AudioContext();
     const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 7000;     // takes the edge off square waves
-    const comp = actx.createDynamicsCompressor(); comp.threshold.value = -10; comp.knee.value = 8; comp.ratio.value = 8;
-    master = actx.createGain(); master.gain.value = 1.0;
+    const comp = actx.createDynamicsCompressor(); comp.threshold.value = -6; comp.knee.value = 4; comp.ratio.value = 16; comp.attack.value = 0.002;
+    master = actx.createGain(); master.gain.value = 2.6;        // 6 Dec (owner: louder): was 1.0; the compressor below is the limiter
     master.connect(lp); lp.connect(comp); comp.connect(actx.destination);
   }
   if (actx.state === "suspended") actx.resume();
@@ -1663,18 +1689,54 @@ const SFX = {
   },
   ui() { voice(0, hz("E6"), 45, "square", .3, { decay: .8 }); },   // the toggle's own click
 };
-function sfx(kind) { if (!sound || !SFX[kind]) return; try { SFX[kind](); } catch (e) { } }
+// 7 Dec (owner: "very loud" entry sound, and a different very loud one for a growth event): two recorded alarms
+// (apex/static/sounds, see apex/audio.py). They are already at full scale, so they go straight to the speaker at gain 1:
+// through the master chain the limiter would only squash them. Until a file has loaded the synth cue plays instead.
+const ALARM = { entry: "/static/sounds/entry_alarm.mp3", premium: "/static/sounds/premium_alarm.mp3" };
+const alarmBuf = {};
+function loadAlarms() {
+  for (const [k, url] of Object.entries(ALARM)) {
+    if (alarmBuf[k]) continue;
+    alarmBuf[k] = "loading";
+    fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(b => audioCtx().decodeAudioData(b)).then(buf => { alarmBuf[k] = buf; }).catch(() => { alarmBuf[k] = null; });
+  }
+}
+function playAlarm(kind) {
+  const buf = alarmBuf[kind];
+  if (!buf || buf === "loading") return false;
+  const c = audioCtx(), src = c.createBufferSource(), g = c.createGain();
+  src.buffer = buf; g.gain.value = 1.0; src.connect(g); g.connect(c.destination); src.start();
+  window.__lastAlarm = { kind, at: Date.now(), seconds: buf.duration };
+  return true;
+}
+SFX.premium = () => { for (let i = 0; i < 4; i++) { voice(i * 380, hz("A5"), 190, "square", .6, { decay: .1 }); voice(i * 380 + 190, hz("E6"), 190, "square", .6, { decay: .1 }); } };
+function sfx(kind) { if (!sound || !SFX[kind]) return; try { if (!playAlarm(kind)) SFX[kind](); } catch (e) { } }
 
+// 6 Dec: a browser will not play any sound after a reload until the page has had one click or key press. The button
+// used to read "Sound on" all the same and the cues were silently dropped; now it says so until the page is unlocked.
+function soundLabel() {
+  const b = $("snd"); if (!b) return;
+  const blocked = sound && !(actx && actx.state === "running");
+  b.textContent = !sound ? "Sound off" : blocked ? "Sound on · click once to enable" : "Sound on";
+  b.classList.toggle("snd-blocked", blocked);
+}
+function unlockSound() {
+  if (!sound) return;
+  try { const c = audioCtx(); const p = c.resume && c.resume(); if (p && p.then) p.then(soundLabel); loadAlarms(); } catch (e) { }
+  soundLabel();
+}
 function setSound(on, click) {
   sound = on; const b = $("snd");
-  b.setAttribute("aria-pressed", on); b.textContent = on ? "Sound on" : "Sound off";
+  b.setAttribute("aria-pressed", on); if (on && click) unlockSound(); soundLabel();
   try { localStorage.setItem(SOUND_KEY, on ? "1" : "0"); } catch (e) { }
   if (on && click) sfx("ui");
 }
 $("snd").onclick = () => setSound(!sound, true);
 try { if (localStorage.getItem(SOUND_KEY) === "1") setSound(true, false); } catch (e) { }
 // a restored "on" needs one gesture anywhere before the browser lets audio play
-window.addEventListener("pointerdown", () => { if (sound) try { audioCtx(); } catch (e) { } }, { once: true });
+for (const evn of ["pointerdown", "keydown", "touchstart"]) window.addEventListener(evn, unlockSound, { passive: true });
+setInterval(soundLabel, 2000);
 window.addEventListener("resize", () => S && render(S));
 
 // One-time snapshot from /api/state so the page is painted before the first /ws/state frame lands

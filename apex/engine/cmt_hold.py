@@ -337,7 +337,7 @@ def extend_facts(f, ctx, eng, book, memo):
     zd = bool(f.get("zero_dte"))
     f["hold_lunch"] = bool(LUNCH[0] <= hm < LUNCH[1])
     f["hold_last_hour"] = bool(hm >= (LAST_HOUR_0DTE if zd else LAST_HOUR))
-    le = config.ZERO_DTE_NO_ENTRY if zd else config.LAST_ENTRY
+    le = config.ZERO_DTE_NO_ENTRY if zd else config.last_entry(dt)
     f["hold_no_reentry"] = bool(hm >= config.mins(le))
     f["hold_last_entry_hms"] = "%02d:%02d" % le
     mtf = f.get("min_to_flatten")

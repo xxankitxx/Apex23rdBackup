@@ -1,7 +1,7 @@
 """One nightly runner for ApexOptions (12 Nov 2026; docs/53). Called by research/forecast_lab/nightly_today.py.
 
   - One run at a time: an OS lock on data/nightly.lock (the OS frees it if the process dies).
-  - Refuses 09:00-15:40 on trading days unless --force, and a catch-up stops before the next day once that time is
+  - Refuses 09:00-15:45 on trading days unless --force, and a catch-up stops before the next day once that time is
     reached (the remaining days go to missed_days for the next run).
   - Never collides with a replay or the live Forecast Lab: while a replay manifest says "running" (and its folder
     changed in the last 45 minutes) or data/forecast_lab/live.lock is held, it waits, checking every 5 minutes, up
@@ -33,9 +33,9 @@ IST = timezone(timedelta(hours=5, minutes=30))
 LOCK_AT = 1 << 20
 POLL_S = 300
 REPLAY_FRESH_S = 45 * 60
-MARKET = ('09:00', '15:40')
+MARKET = ('09:00', '15:45')
 DEFAULT_SECS = dict(lab=900, hazard=1200, label_parity=300, lab_parity=300, standard=900, reprice=600,
-                    straddle_clock=300, prob_record=120, noise_band=120, side_now=180, replay_parity=3600)
+                    straddle_clock=300, prob_record=120, noise_band=120, side_now=180, conditions=180, avwap=240, replay_parity=3600)
 
 # name, script (repo-relative), extra args before the day, time limit (s), files that must exist ({day}), owner OK key
 STEPS = (
@@ -49,6 +49,16 @@ STEPS = (
     ('prob_record', 'research/conductor/prob_record.py', (), 900, (), None),
     ('noise_band', 'research/conductor/noise_band.py', (), 900, (), None),   # 2 Dec: tomorrow's band for the noise_brk shadow
     ('side_now', 'research/conductor/side_now.py', (), 900, (), None),       # 2 Dec: the counted record of the "which side now" card
+    ('conditions', 'research/conductor/conditions.py', (), 900, (), None),   # 3 Dec: the counted record of the held trade's conditions line
+    ('avwap', 'research/conductor/avwap.py', (), 900, (), None),   # 5 Dec: the future's minute bars and the AVWAP card's counted record
+    ('opt_extract', 'research/itm5dec/extract.py', (), 900, (), None),        # 6 Dec: the day's option ticks (OI, traded and resting quantities) for the indicator study
+    ('indicators', 'research/indicators/study.py', (), 1800, (), None),       # 6 Dec: the counted record beside every indicator turn and setup on the dashboard
+    ('spot_extract', 'research/reprice7dec/extract_spot.py', (), 900, (), None),     # 7 Dec: the index print per second
+    ('premium_hold', 'research/reprice7dec/study.py', (), 1800, (), None),          # ... and the premium-held-up record
+    ('premium_pcr', 'research/reprice7dec/pcr.py', (), 900, (), None),                # ... with the put-call ratio beside it
+    ('premium_sat', 'research/reprice7dec/sat.py', (), 900, (), None),                # ... and the same event while the index sits
+    ('premium_grid', 'research/reprice7dec/grid_build.py', (), 1200, (), None),       # ... every candidate minute with its context
+    ('premium_prob', 'research/reprice7dec/prob_fit.py', (), 1200, (), None),         # ... and the checked win-chance model for the cards
     ('replay_parity', 'research/conductor/parity.py', (), 3 * 3600, (), 'replay_parity'),
 )
 
@@ -272,7 +282,7 @@ def main(argv=None, now=None, data=None, root=ROOT, sleep=time.sleep, runner=sub
         return 0
     try:
         if market_hours(now) and not force:
-            say('refused: market hours (09:00-15:40 on a trading day); use --force to run anyway')
+            say('refused: market hours (09:00-15:45 on a trading day); use --force to run anyway')
             save('refused: market hours')
             return 0
         os.environ['OMP_NUM_THREADS'] = '1'

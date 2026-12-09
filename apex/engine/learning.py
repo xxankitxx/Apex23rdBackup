@@ -82,7 +82,7 @@ SHADOW_ACCOUNTS = ("conductor", "conductor_v1", "conductor_candidate", "conducto
                    "conductor_rt", "conductor_fd", "conductor_fo", "conductor_d1", "conductor_sl", "conductor_wp60",
                    "conductor_xs")
 SHADOW_BOOKS = ("fade20", "fade60", "orbfade", "fade60x", "fade3x", "thr_sis", "thr_hw", "st15_c20_9y", "tp_c20_9y", "pgb_c20_9y", "pm_c20_9y",
-                "lw_c20_9y", "ts_c20_9y", "c20_9y", "lvl_trail_re", "sq_expand", "rev_fbreak", "noise_brk")
+                "lw_c20_9y", "ts_c20_9y", "c20_9y", "lvl_trail_re", "sq_expand", "rev_fbreak", "noise_brk", "itm_vw")
 SHADOW_FROM = "2026-11-16"     # the first session with every 13 and 14 Nov shadow loaded (docs/59)
 
 
@@ -576,7 +576,8 @@ def is_cas_trade(t):
     if pi:
         return pi not in ("CTS", "PRE")
     ti = t.get("time_in") or ""
-    return ti[:5] >= "%02d:%02d" % config.CAS_START
+    # rows without phase_in are from before 19 Oct 2026, when the auction began at 15:15; every later trade carries it
+    return ti[:5] >= "%02d:%02d" % config.session_clock(t.get("day") or "2026-10-19")["cas_start"]
 
 
 def cas_lines(days_all):
@@ -601,8 +602,8 @@ def cas_lines(days_all):
     if not rows:
         return head + ["No trade has been entered at or after %02d:%02d yet." % config.CAS_START]
     return head + [f"Entries allowed until {config.LAST_ENTRY[0]:02d}:{config.LAST_ENTRY[1]:02d}, flatten "
-                   f"{config.FLATTEN_AT[0]:02d}:{config.FLATTEN_AT[1]:02d}. The heavyweights stop printing at 15:15 "
-                   "(auction), so synchrony is blind in this window.", "",
+                   f"{config.FLATTEN_AT[0]:02d}:{config.FLATTEN_AT[1]:02d}. The heavyweights stop printing when the auction "
+                   "starts (15:15 until 4 Dec 2026, 15:30 from 7 Dec), so synchrony is blind in this window.", "",
                    "| book | trades | mean ret % | win | worst / best % | TIME exits | entered in |",
                    "|---|---|---|---|---|---|---|"] + rows
 

@@ -34,7 +34,7 @@ import re
 from datetime import datetime
 
 from .. import config
-from . import paper, rules
+from . import avwap, paper, rules
 
 POOL = os.environ.get("APEX_POOL_FILE") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                                         "rules", "pool.json")   # APEX_POOL_FILE: a test / smoke pool
@@ -1343,7 +1343,7 @@ class AdaptiveConductor(Conductor):
 
     def __init__(self, day, book_order, policy, name, **kw):
         super().__init__(day, book_order, name=name, **kw)
-        if policy not in ("sidelock", "whipsaw", "prexp", "fade", "fadeonly", "normal_duo", "regime", "xswitch", "rtfirst", "v1", "main", "candidate") + tuple(GUARDS) + tuple(SHADOW_FILLERS) \
+        if policy not in ("sidelock", "whipsaw", "prexp", "fade", "fadeonly", "normal_duo", "regime", "xswitch", "rtfirst", "v1", "main", "candidate", "avwap") + tuple(GUARDS) + tuple(SHADOW_FILLERS) \
                 + tuple(LEADER_SWAP):
             raise ValueError(f"unknown shadow Conductor policy {policy!r}")
         self.policy = policy
@@ -1390,6 +1390,17 @@ class AdaptiveConductor(Conductor):
             return regime_admit(self.day, m, pe, closed=ts, now_s=ctx.get("now_s"))
         if self.policy == "normal_duo":
             return normal_duo_block(self.day, pe)
+        if self.policy == "avwap":                                  # 5 Dec: the live account's own admission, then the
+            ts = [t for t in cb.trades if not t.get("adjustment")]  # leader only beside the five-day AVWAP
+            no = regime_admit(self.day, m, pe, closed=ts, now_s=ctx.get("now_s"))
+            if no is not None or m.get("book") != AVWAP_LEADER:
+                return no
+            live = ctx.get("avwap")
+            lv = live.read(ctx.get("now_s")) if live is not None and ctx.get("now_s") is not None else None
+            no = avwap.refusal(lv, _side_of(pe), self.day)
+            self._log(ctx, "avwap", book=m.get("book"), key=pe.get("key"), side=_side_of(pe), gap=avwap.gap(lv, _side_of(pe)),
+                      hi=(lv or {}).get("hi"), lo=(lv or {}).get("lo"), px=(lv or {}).get("px"), took=no is None)
+            return no
         if self.policy in EXTRA_POOL or self.policy in ONLY_POOL or self.policy in FIRST_BOOK or self.policy in ("v1", "main", "candidate") \
                 or self.policy in SHADOW_FILLERS or self.policy in LEADER_SWAP:   # a filler's own rule is on its pool row
             return None
@@ -1425,6 +1436,17 @@ class AdaptiveConductor(Conductor):
                 if left > 0:
                     return f"whipsaw pause: two losses on opposite sides, {int(left // 60)} min left"
         return None
+
+
+AVWAP_LEADER = REGIME_V4_LEAD    # the account's leader: the one book the shadow rule reads
+
+
+def _offline_avwap(trig, m, t, taken, books):
+    day = datetime.fromtimestamp(float(trig), config.IST).date().isoformat()
+    no = regime_admit(day, m, t, closed=taken, now_s=float(trig))
+    if no is not None or m.get("book") != AVWAP_LEADER:
+        return no
+    return avwap.refusal(avwap.offline(day, trig), _side_of(t), day)
 
 
 def offline_admit(policy):
@@ -1466,6 +1488,7 @@ def offline_admit(policy):
                 datetime.fromtimestamp(float(trig), config.IST).date().isoformat(), t),
             "regime": lambda trig, m, t, taken, books: regime_admit(
                 datetime.fromtimestamp(float(trig), config.IST).date().isoformat(), m, t, closed=taken, now_s=float(trig)),
+            "avwap": _offline_avwap,
             "fade": lambda trig, m, t, taken, books: None,
             "fadeonly": lambda trig, m, t, taken, books: None, "xswitch": xswitch,
             "rtfirst": lambda trig, m, t, taken, books: None, "v1": lambda trig, m, t, taken, books: None,

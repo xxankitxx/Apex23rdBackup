@@ -723,7 +723,7 @@ def _photo_v2(out, ctx, d, opt, book, b, dv, sp):
         if exp:
             close = datetime(exp.year, exp.month, exp.day, 15, 30, tzinfo=now.tzinfo)
             out["hrs_to_expiry"] = _r((close - now).total_seconds() / 3600.0, 3)
-        flat = config.ZERO_DTE_FLATTEN if out.get("expiry_day") else config.FLATTEN_AT
+        flat = config.ZERO_DTE_FLATTEN if out.get("expiry_day") else config.flatten_at(now)
         m = now.hour * 60 + now.minute + now.second / 60.0
         out["mins_to_flat"] = _r(flat[0] * 60 + flat[1] - m, 2)
         mo = m - config.mins(config.MARKET_OPEN)

@@ -86,6 +86,61 @@ function voiceNow(v) {
     `<div class="sn-mid">${buy}${rec}</div><div class="sn-rs">${chips}</div></div>`;
 }
 
+// market conditions for the held trade (apex/engine/conditions.py): the word, the five readings and the counted
+// record. Display only. The record is printed beside the word because the word is not a forecast.
+function voiceCond(h) {
+  const c = h && h.cond;
+  if (!c) return "";
+  const word = c.state === "AGAINST" ? "CONDITIONS AGAINST THIS TRADE" : c.state === "FAVOUR" ? "CONDITIONS IN FAVOUR OF THIS TRADE" : "CONDITIONS MIXED";
+  const cls = c.state === "AGAINST" ? "cn-bad" : c.state === "FAVOUR" ? "cn-good" : "cn-mixed";
+  const w = (c.readings || []).filter(x => x.dir > 0).length, a = (c.readings || []).filter(x => x.dir < 0).length;
+  const chips = (c.readings || []).map(x =>
+    `<span class="sn-r ${x.dir > 0 ? "ce" : x.dir < 0 ? "pe" : "flat"}"><b>${x.dir > 0 ? "✔ WITH IT" : x.dir < 0 ? "✘ AGAINST IT" : "– neither"}</b>` +
+    `<small>${vesc(x.name)}</small><em>${vesc(x.text)}</em></span>`).join("");
+  const r = c.record, f = c.first || {};
+  const seen = [f.AGAINST ? `first read against at ${vesc(f.AGAINST)}` : "", f.FAVOUR ? `first read in favour at ${vesc(f.FAVOUR)}` : ""].filter(Boolean).join(" · ");
+  const rec = c.state === "MIXED" ? `<p class="sn-rec">Neither side of the market has three readings more than the other.</p>` : r ?
+    `<p class="sn-rec">Counted on the leader's trades over ${r.days} recorded days: of ${r.n} trades that read this way, <b>${r.lost_pct} % ended as losers</b> ` +
+    `(all trades: ${r.all_lost_pct} %). From the first such second the option still changed by <b>${r.after > 0 ? "+" : ""}${vnum(r.after, 1)} %</b> of the entry price on average, ` +
+    `and fell further in ${r.fell_pct} % of them. It describes the market now; it has not told what comes next.</p>` :
+    `<p class="sn-rec">No counted record for this reading yet.</p>`;
+  return `<div class="cond ${cls}"><div class="sn-main"><small>MARKET CONDITIONS FOR THIS TRADE</small><b class="cn-word">${word}</b>` +
+    `<span class="sn-k">${w} with it, ${a} against it, of 5 readings${seen ? " · " + seen : ""}</span></div>` +
+    `<div class="sn-mid">${rec}</div><div class="sn-rs">${chips}</div></div>`;
+}
+
+function voiceAvwap(v) {
+  const a = v && v.avwap;
+  if (!a || (a.hi === null && a.lo === null)) return "";
+  const n1 = x => x === null || x === undefined ? "—" : (+x).toLocaleString("en-IN", {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+  const chip = (cls, head, name, text) => `<span class="sn-r ${cls}"><b>${head}</b><small>${name}</small><em>${text}</em></span>`;
+  const chips = chip("pe", `AVERAGE ${n1(a.hi)}`, "since the five-day HIGH", `high ${n1(a.hi_px)} on ${vesc(a.hi_at)}`) +
+    chip("ce", `AVERAGE ${n1(a.lo)}`, "since the five-day LOW", `low ${n1(a.lo_px)} on ${vesc(a.lo_at)}`) +
+    chip("flat", `FUTURE ${n1(a.px)}`, "last finished minute", a.stale ? `only ${a.n_prior} earlier session${a.n_prior === 1 ? "" : "s"} on file: not the full five days` : "five earlier sessions and today");
+  const recs = (a.record || []).map(r =>
+    `${vesc(cap(r.label))}: <b>${r.n} trades, ${r.lost_pct} % lost, ${r.per_trade > 0 ? "+" : ""}${vnum(r.per_trade, 1)} % a trade</b>`).join(". ");
+  const signs = new Set((a.record || []).map(r => r.per_trade > 0));
+  let word, cls, sub, mid;
+  if (a.side && a.band) {
+    const what = a.side === "CE" ? "CALL" : "PUT", dirn = a.side === "CE" ? "above" : "below";
+    word = a.band === "near" ? "ENTRY NEAR THE 5-DAY AVERAGE" : a.band === "far" ? "ENTRY STRETCHED FROM THE 5-DAY AVERAGE" : "ENTRY ON THE WRONG SIDE OF THE 5-DAY AVERAGE";
+    cls = a.band === "near" ? "cn-good" : "cn-mixed";
+    sub = a.band === "wrong" ? `this ${what} was taken ${vnum(Math.abs(a.gap_in), 0)} points ${a.side === "CE" ? "below" : "above"} the average since the five-day ${a.anchor}` :
+      `this ${what} was taken ${vnum(a.gap_in, 0)} points ${dirn} the average since the five-day ${a.anchor}` ;
+    if (a.gap_now !== null && a.gap_now !== undefined) sub += ` · now ${vnum(Math.abs(a.gap_now), 0)} points ${a.gap_now >= 0 ? dirn : (a.side === "CE" ? "below" : "above")}`;
+    mid = `<p class="sn-rec">Counted on the leader's entries ${vesc(a.band_text || "")}. ${recs || "No counted record yet"}.` +
+      (signs.size > 1 ? ` <b>The two records disagree</b>, so this is a reading and not a forecast.` : ` It has not told which single trade wins.`) + `</p>`;
+  } else {
+    word = "5-DAY AVERAGE PRICES"; cls = "cn-mixed";
+    sub = "volume-weighted average of the future since the five-day high and low";
+    mid = `<p class="sn-rec">Over two years of real option prices the leader made money only on entries within ${vnum(a.band_pts, 0)} points beside the supportive average ` +
+      `(a call just above the lower one, a put just below the upper one), and most of those trades still lost. The recorded days do not agree. A shadow account takes only those entries; the real account is unchanged.</p>`;
+  }
+  return `<div class="cond avw ${cls}"><div class="sn-main"><small>FIVE-DAY AVWAP</small><b class="cn-word">${word}</b><span class="sn-k">${sub}</span></div>` +
+    `<div class="sn-mid">${mid}</div><div class="sn-rs">${chips}</div></div>`;
+}
+
 function voiceFrom(h) {
   if (!h) return "";
   const f = h.from || {};
@@ -115,7 +170,7 @@ function renderVoice(s) {
     `<span class="v-day">today ${d.trades || 0} trade${d.trades === 1 ? "" : "s"}, ${d.won || 0} won, ${inr(d.pnl_rs)} · capital ${inr(v.capital)} · ${vesc(v.time || "")}</span></div>` +
     voiceNow(v) +
     `<p class="v-own"><small>${h ? "THE ACCOUNT'S OPEN TRADE" : "THE ACCOUNT'S OWN NEXT TRADE"}</small></p>` +
-    `<p class="v-headline">${vesc(v.headline)}</p>` + voiceFrom(h) +
+    `<p class="v-headline">${vesc(v.headline)}</p>` + voiceCond(h) + voiceAvwap(v) + voiceFrom(h) +
     (v.commentary ? `<div class="v-commentary"><strong>Current situation and next action</strong><p>${vesc(v.commentary)}</p><small>Account decision as of ${vesc(v.time || "unknown")}; display-only explanation.</small></div>` : "") +
     `<div class="v-body"><div class="v-left">` +
     (v.lines && v.lines.length ? `<ul class="v-lines">${v.lines.map(x => `<li>${vesc(x)}</li>`).join("")}</ul>` : "") +

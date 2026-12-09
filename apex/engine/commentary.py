@@ -305,7 +305,7 @@ def build_facts(ctx, eng, book, memo: _TradeMemo) -> dict:
     # clocks
     from .. import config
     hm_now = config.hm(ctx["now_dt"]) + ctx["now_dt"].second / 60.0
-    flat = config.ZERO_DTE_FLATTEN if f["zero_dte"] else config.FLATTEN_AT
+    flat = config.ZERO_DTE_FLATTEN if f["zero_dte"] else config.flatten_at(ctx["now_dt"])
     f.update(min_to_flatten=config.mins(flat) - hm_now, flatten_hms="%02d:%02d" % flat,
              min_to_0dte=(config.mins(config.ZERO_DTE_FLATTEN) - hm_now) if f["zero_dte"] else None)
     # the day so far

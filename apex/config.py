@@ -30,6 +30,7 @@ for _d in (DATA_DIR, TICKS_DIR, PAPER_DIR, LEARN_DIR, LOG_DIR, SECRETS_DIR):
 # ── mode ─────────────────────────────────────────────────────────────────────
 PAPER_ONLY = True          # v1 never places a broker order. Owner decision 17 Oct 2026.
 AUDIO = True               # speaker cues from the engine: champion entry / win / loss, day learned (apex/audio.py)
+AUDIO_DRIVE = 3.5         # 6 Dec (owner: louder): soft-clip drive of every cue (1.6 before); higher = louder and harsher
 
 # ── web ──────────────────────────────────────────────────────────────────────
 HOST = "127.0.0.1"
@@ -87,19 +88,50 @@ RECENTER_HOLD_S = 30       # D-104: ... and has stayed there this long, in marke
 
 # ── session clock (IST) ──────────────────────────────────────────────────────
 MARKET_OPEN = (9, 15)
-# D-094: NSE equity derivatives trade until 15:40 since 3 Aug 2026 (the Closing Auction Session
-# launch). The cash market ends continuous trading at 15:15 for CAS stocks (every heavyweight).
-MARKET_CLOSE = (15, 40)
+# D-094: NSE equity derivatives traded until 15:40 from 3 Aug 2026 (the Closing Auction Session launch), and the cash
+# market ended continuous trading at 15:15 for CAS stocks (every heavyweight).
+# 7 Dec 2026, the revised framework (SEBI circular of 15 Oct 2026, NSE circulars of 6 Nov 2026):
+#   * cash continuous trading runs to 15:30 for every stock; the auction is 15:30-15:40 (15:30-15:31 reference price
+#     and transition, orders 15:31-15:40 with a random close 15:38-15:40), matching 15:40-15:45, post-close 15:50-16:00;
+#   * index and stock derivatives trade to 15:45, EXCEPT index contracts on their own expiry day, which stop at 15:30;
+#   * expiring contracts settle on the 15:00-15:30 VWAP of the constituents, not on the auction price.
+# The constants below are the clock in force now; session_clock(day) gives the clock of any day, so a tape or a trade
+# from before 7 Dec is still read on the clock it traded under.
+CAS_V2_FROM = date(2026, 12, 7)
+MARKET_CLOSE = (15, 45)
+EXPIRY_CLOSE = (15, 30)    # an index contract on its own expiry day stops here (was MARKET_CLOSE before 7 Dec)
 SUPPRESS_UNTIL = (9, 25)   # overnight repricing: synchrony meaningless (G1)
 # 7 Nov 2026 (owner): back to the production clock. The 19 Oct Closing Auction Session test (entries
 # to 15:29, flatten 15:35) is over; set (15, 29) / (15, 35) and CAS_TEST = True to run it again.
-LAST_ENTRY = (15, 15)
-FLATTEN_AT = (15, 25)
+# 6 Dec 2026 (owner): from 7 Dec the stocks trade to 15:30, so entries run to 15:30 and the flatten is 15:40 (the
+# derivatives close is 15:45). Sessions before 7 Dec keep 15:15 / 15:25: last_entry(day) / flatten_at(day).
+LAST_ENTRY = (15, 30)
+FLATTEN_AT = (15, 40)
+EXPIRY_FLATTEN = (15, 25)  # a position in a contract on its own expiry day is out by here: it stops trading at 15:30
 CAS_TEST = False           # True exactly when LAST_ENTRY reaches into the closing auction (validated below)
 # Cash-market Closing Auction Session phases (NSE, CAS stocks — the whole heavyweight basket).
-CAS_START = (15, 15)       # 15:15-15:20 reference price (VWAP 15:00-15:15) and transition
-CAS_MATCH = (15, 30)       # order entry closes (randomly in the last 2 min); 15:30-15:35 matching
-CAS_END = (15, 35)         # 15:35-15:50 transition to the post-close session
+CAS_START = (15, 30)       # 15:30-15:31 reference price (VWAP 15:15-15:30) and transition; orders 15:31-15:40
+CAS_MATCH = (15, 40)       # order entry closes (randomly 15:38-15:40); 15:40-15:45 matching
+CAS_END = (15, 45)         # 15:45-15:50 transition to the post-close session
+_CLOCK_V1 = {"last_entry": (15, 15), "flatten": (15, 25), "close": (15, 40), "expiry_close": (15, 40), "cas_start": (15, 15), "cas_match": (15, 30), "cas_end": (15, 35)}
+
+
+def session_clock(day=None) -> dict:
+    """The exchange clock of a session day: close (derivatives), expiry_close (an index contract on its expiry day),
+    cas_start (cash continuous trading ends), cas_match, cas_end. Before 7 Dec 2026 the first auction framework."""
+    if isinstance(day, str):
+        try:
+            day = date.fromisoformat(day[:10])
+        except ValueError:
+            day = None                           # not a date: the clock in force now
+    if isinstance(day, datetime):
+        day = day.date()
+    if day is not None and day < CAS_V2_FROM:
+        return dict(_CLOCK_V1)
+    return {"last_entry": LAST_ENTRY, "flatten": FLATTEN_AT, "close": MARKET_CLOSE, "expiry_close": EXPIRY_CLOSE, "cas_start": CAS_START, "cas_match": CAS_MATCH,
+            "cas_end": CAS_END}
+
+
 ZERO_DTE_FLATTEN = (15, 0) # 0DTE flat by 15:00 unless delta >= 0.9 (I-7)
 ZERO_DTE_NO_ENTRY = (14, 45)
 ZERO_DTE_NEXTWEEK_FROM = (13, 0)
@@ -225,6 +257,8 @@ RETEST_WINDOW_S = 300
 # +501 pts, basis -486 against a normal -13..+39). Receipt time kept looking fresh, so the D-124 staleness nets never fired.
 SPOT_BASIS_MAX = 80.0       # spot is INVALID when |future - spot - its 30-min median basis| exceeds this
 SPOT_BASIS_REF = 20.0       # basis used until 60 valid seconds are held
+SPOT_BASIS_SEED_S = 300.0   # 3 Dec: with fewer than 60 valid seconds, the reference is the median spread seen over this window ...
+SPOT_BASIS_SEED_SPREAD = 30.0   # ... when its 10th-90th percentile spread is within this many points (steady, so not a wild print)
 SPOT_FLAT_S = 20.0          # ... or when the spot value has not changed for this long while the future moved SPOT_FLAT_FUT_PTS
 SPOT_FLAT_FUT_PTS = 6.0
 _SPOT = {"m_star": 2.0, "s_star": 0.5, "L_star": 3.0, "d_star": 12.0, "lock_pct": LOCK_PCT, "lock_trail_pct": LOCK_TRAIL_PCT,
@@ -599,6 +633,16 @@ VARIANTS["conductor_nd"] = dict(_G, conductor=True, shadow_policy="normal_duo", 
 # Backtest across all 15 taped sessions with trades: +659.07 % return, 14 of 15 days profitable.
 # Turns 20 Nov from a -31.55 % loss into a +48.45 % profit (+Rs 48,454.25).
 VARIANTS["conductor_rg"] = dict(_G, conductor=True, shadow_policy="regime", twin=True, raw_of="c20_9x")
+# 5 Dec (owner: "Yes, build both"): conductor_av = the live account, except that the leader's trigger is taken only
+# when its entry sits 0 to 40 points beside the supportive five-day AVWAP (apex/engine/avwap.py). A shadow account:
+# its record builds beside the real one and it never trades the real account. Two years of real option prices
+# favour this band; the recorded days do not (docs: research/tapes3dec/out/avwap_real.txt).
+VARIANTS["conductor_av"] = dict(_G, conductor=True, shadow_policy="avwap", twin=True, raw_of="c20_9x")
+# 5 Dec (owner: "Yes, build it"; research/itm5dec): itm_vw = on expiry days, buy with the in-the-money call, the
+# in-the-money put and the future when all three sit on one side of their own VWAP (apex/engine/council/itm_vw.py).
+# 101 expiry days of real option minute bars: +1.05 % a trade, both halves up, 71 % of trades lost; it loses on normal
+# sessions, so it trades expiry days only. Shadow only, in no pool.
+VARIANTS["itm_vw"] = dict(_G, council="itm_vw", twin=True)
 # 2 Dec (owner: "Yes, build shadow"; research/published, memory published-strategies-test-1dec): noise_brk = the
 # noise-area breakout (Zarattini, Aziz, Barbon 2024) as an option buy, normal days only. On 372 sessions of real
 # option minute bars it made +0.76 % a trade (both halves up); on the 29 recorded sessions about zero. Shadow only,
@@ -715,32 +759,47 @@ def _roll_back(d: date) -> date:
     return d
 
 
+def last_entry(day=None) -> tuple:
+    """No new entry at or after this time on that session day (15:30 from 7 Dec 2026, 15:15 before)."""
+    return session_clock(day)["last_entry"]
+
+
+def flatten_at(day=None, expiring=False) -> tuple:
+    """Every position is closed at this time on that session day (15:40 from 7 Dec 2026, 15:25 before); a position in
+    a contract that expires that day never later than EXPIRY_FLATTEN."""
+    f = session_clock(day)["flatten"]
+    return min(f, EXPIRY_FLATTEN) if expiring else f
+
+
 def session_phase(now: datetime) -> str:
     """Which market phase a clock time falls in, as seen by the HEAVYWEIGHT basket:
-    PRE (before 9:15) · CTS (continuous) · CAS-ENTRY (15:15-15:30: stocks in the closing auction,
-    no continuous prints, only indicative prices) · CAS-MATCH (15:30-15:35: the auction uncrosses,
-    one closing print per stock) · POST (15:35-15:40: cash is closed, F&O still trades) · CLOSED."""
+    PRE (before 9:15) · CTS (continuous) · CAS-ENTRY (stocks in the closing auction, no continuous prints, only
+    indicative prices) · CAS-MATCH (the auction uncrosses, one closing print per stock) · POST (cash is closed, F&O
+    still trades) · CLOSED. From 7 Dec 2026: CTS to 15:30, CAS-ENTRY 15:30-15:40, CAS-MATCH 15:40-15:45, no POST
+    (derivatives close with the matching, 15:45). Before: 15:15 / 15:30 / 15:35 / 15:40 (session_clock)."""
     t = hm(now)
+    k = session_clock(now)
     if t < mins(MARKET_OPEN):
         return "PRE"
-    if t < mins(CAS_START):
+    if t < mins(k["cas_start"]):
         return "CTS"
-    if t < mins(CAS_MATCH):
+    if t < mins(k["cas_match"]):
         return "CAS-ENTRY"
-    if t < mins(CAS_END):
+    if t < mins(k["cas_end"]):
         return "CAS-MATCH"
-    if t < mins(MARKET_CLOSE):
+    if t < mins(k["close"]):
         return "POST"
     return "CLOSED"
 
 
 def _after_close(now: datetime) -> bool:
-    return hm(now) >= mins(MARKET_CLOSE)          # D-094: expiring contracts trade to 15:40
+    """Only asked about a contract on its own expiry day: from 7 Dec 2026 it stops at 15:30 (15:40 before)."""
+    return hm(now) >= mins(session_clock(now)["expiry_close"])
 
 
 def weekly_expiries(now: datetime, n: int = 2) -> list:
     """Next n live weekly Nifty expiries (Tuesday, holiday-shifted to the previous
-    trading day; today's expiry rolls off at MARKET_CLOSE, 15:40)."""
+    trading day; today's expiry rolls off at its last trade, 15:30 from 7 Dec 2026)."""
     today = now.date()
     t = today + timedelta(days=(1 - today.weekday()) % 7)
     out = []
@@ -884,6 +943,8 @@ def validate() -> list:
         bad.append("session clock out of order (open < suppress < 0DTE times < last entry < flatten < close)")
     if not (mins(MARKET_OPEN) < mins(CAS_START) < mins(CAS_MATCH) < mins(CAS_END) <= mins(MARKET_CLOSE)):
         bad.append("CAS phases out of order (open < CAS start < match < end <= close)")
+    if not (mins(ZERO_DTE_FLATTEN) <= mins(EXPIRY_FLATTEN) < mins(EXPIRY_CLOSE)):
+        bad.append("EXPIRY_FLATTEN must lie before the expiring contract stops trading (EXPIRY_CLOSE)")
     if not (0 <= DAILY_LOSS_STOP_PCT < 100 and LOSS_STREAK_N >= 0 and LOSS_STREAK_PAUSE_S >= 0 and TREND_MIN_PTS >= 0):
         bad.append("D-113/D-114 brake and trend parameters out of range")
     if SIGMA15_FLOOR <= 0 or MIN_IMPULSE_PTS < 0:

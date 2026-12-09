@@ -272,7 +272,7 @@ def _n(x):
     return round(x, 2)
 
 
-_LIVE_RE = re.compile(r"^forecast_lab(_\d+)?\.json$")
+_LIVE_RE = re.compile(r"^(forecast_lab|indicators|shadow_books|premium_hold)(_\d+)?\.json$")   # 6 Dec: the two new panels' files
 LAB_MEM = {}               # 13 Nov (R13 idea 3): name -> (bytes, wall time); the Forecast Lab posts here once a second
 LAB_FRESH_S = 30.0
 LAB_MAX_BYTES = 4_000_000

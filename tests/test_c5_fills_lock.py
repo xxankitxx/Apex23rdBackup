@@ -91,11 +91,12 @@ def test_entry_lapses_without_a_print_and_in_a_gap():
 
 def test_entry_pending_does_not_outlive_the_entry_window():
     b = _book()
-    late = datetime(2026, 10, 21, config.LAST_ENTRY[0], config.LAST_ENTRY[1] - 1, 59, tzinfo=config.IST)
+    le = config.last_entry("2026-10-21")                       # a session is read on the clock of its own day
+    late = datetime(2026, 10, 21, le[0], le[1] - 1, 59, tzinfo=config.IST)
     c = _ctx(25201.0, now_s=1000.0, now_dt=late)
     assert paper.evaluate_entry(b, c, [])[0]
     paper.request_entry(b, c, _q(150.0), "t")
-    after = datetime(2026, 10, 21, config.LAST_ENTRY[0], config.LAST_ENTRY[1], 0, tzinfo=config.IST)
+    after = datetime(2026, 10, 21, le[0], le[1], 0, tzinfo=config.IST)
     pos, why = paper.try_fill_entry(b, _held(25201.0, 1001.0, ltp=150.0, age=0.1, now_dt=after))
     assert pos is None and why.startswith("entry lapsed")
 

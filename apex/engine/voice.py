@@ -38,6 +38,7 @@ BOOK_WORDS = {
     "spot_orb45": ("Opening-range book", "buys a break of the first 45 minutes' high or low"),
     "apex_edge": ("Pullback book", "buys a pullback to a level after an impulse"),
     "noise_brk": ("Breakout book", "buys when Nifty leaves its usual range for the time of day"),
+    "itm_vw": ("ITM VWAP book", "on expiry days, buys when the in-the-money call, put and the future are on one side of their VWAPs"),
 }
 
 
@@ -113,6 +114,7 @@ class Voice:
         self._level_pk = None             # the position that level belongs to (key, t_in)
         self._closed = None               # the last closed trade, said for 2 minutes after the exit
         self._sn = (None, None, {})       # which side now: (day, the day's band, the day's memo)
+        self._cn = (None, {}, None, None)  # conditions for the held trade: (day, the day's memo, position, first seen)
 
     # ── reading the strategy objects (read only) ────────────────────────────────
     @staticmethod
@@ -317,6 +319,54 @@ class Voice:
             r["expiry"] = bool(D.dte0)
             r["record"] = sidenow.record(r["score"], D.dte0) if r["side"] else None
             r["buy"] = self._would_buy(eng, ctx, D, i, r["side"], cb) if r["side"] else None
+            return r
+        except Exception:
+            return None
+
+    # ── conditions for the held trade (3 Dec, apex/engine/conditions.py): display only ───────────────
+    def _avwap(self, eng, pos, now):
+        """5 Dec: the two five-day AVWAP levels, and for a held trade how far its entry sat from the supportive one
+        with both counted records (apex/engine/avwap.py). None without a reading. Never raises."""
+        try:
+            from . import avwap
+            live = getattr(eng, "avwap", None)
+            if live is None:
+                return None
+            pos = pos or {}
+            return avwap.card(live, now, pos.get("rr"), pos.get("trigger_t") or pos.get("t_in"))
+        except Exception:
+            return None
+
+    def _conditions(self, eng, pos, D=None, i=None, now=None):
+        """The five readings signed to the held trade, AGAINST / FAVOUR / MIXED, when each was first seen in this
+        trade, and the counted record. None without a council day or a forward. Never raises."""
+        try:
+            from . import conditions
+            if D is None:
+                for ad in (getattr(eng, "_council_ad", None) or {}).values():
+                    if getattr(ad, "D", None) is not None:
+                        D = ad.D
+                        break
+                if D is None:
+                    return None
+                i = int(float(now or time.time()) - D.t_open)
+            if not (0 <= i < len(D.hm)):
+                return None
+            day, memo, pk, first = self._cn
+            if day != D.day:
+                memo, pk, first = {}, None, None
+            key = (pos.get("key"), pos.get("t_in"))
+            if pk != key:
+                pk, first = key, {}
+            r = conditions.read(i, D, pos.get("rr"), memo)
+            if r is None:
+                self._cn = (D.day, memo, pk, first)
+                return None
+            if r["state"] != "MIXED" and r["state"] not in first:
+                first[r["state"]] = time.strftime("%H:%M:%S", time.localtime(D.t_open + i))
+            self._cn = (D.day, memo, pk, first)
+            r["first"] = dict(first)
+            r["record"] = conditions.record(r["state"]) if r["state"] != "MIXED" else None
             return r
         except Exception:
             return None
@@ -561,8 +611,10 @@ class Voice:
         out = {"v": 1, "t": now, "time": now_dt.strftime("%H:%M:%S"), "lead": name or "conductor",
                "capital": round(float(cb.capital)), "day": self._day(cb),
                "recent": list(getattr(c, "recent", ()) or ())[-5:]}
+        out["avwap"] = self._avwap(eng, cb.pos, now)
         if cb.pos:
             h = self._hold(ctx, cb.pos, now)
+            h["cond"] = self._conditions(eng, cb.pos, now=now)
             out["hold"] = h
             out["mode"] = "EXITING" if h["level"] == "EXITING" else "HOLDING"
             out["headline"], out["lines"] = self._say_hold(h)
@@ -590,9 +642,9 @@ class Voice:
                 out["mode"], out["headline"], out["lines"] = "PAUSED", "The kill switch is on. I take no entries.", []
             elif hm < 9 * 60 + 16:
                 out["mode"], out["headline"], out["lines"] = "STOOD_DOWN", "I start watching at 09:16.", []
-            elif hm >= config.mins(config.LAST_ENTRY):
+            elif hm >= config.mins(config.last_entry(ctx.get("now_dt"))):
                 out["mode"] = "STOOD_DOWN"
-                out["headline"] = f"I take no new entries after {config.LAST_ENTRY[0]:02d}:{config.LAST_ENTRY[1]:02d}. I am done for today."
+                out["headline"] = "I take no new entries after %02d:%02d. I am done for today." % config.last_entry(ctx.get("now_dt"))
                 out["lines"] = []
             elif ctx.get("spot") is None and ctx.get("fut") is None:
                 out["mode"], out["headline"], out["lines"] = "PAUSED", "The spot and futures quotes are missing. I wait.", []
@@ -672,8 +724,10 @@ class Voice:
                "capital": round(float(cb.capital)), "day": self._day(cb)}
         c = eng.conductor
         out["recent"] = list(getattr(c, "recent", ()) or ())[-5:]
+        out["avwap"] = self._avwap(eng, cb.pos, now)
         if cb.pos:
             h = self._hold(ctx, cb.pos, now)
+            h["cond"] = self._conditions(eng, cb.pos, D, i)
             out["hold"] = h
             out["mode"] = "EXITING" if h["level"] == "EXITING" else "HOLDING"
             out["headline"], out["lines"] = self._say_hold(h)

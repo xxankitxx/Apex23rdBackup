@@ -26,7 +26,8 @@ N_ROWS = 6 * 3600 + 15 * 60 + 1          # 09:15:00 .. 15:30:00
 
 
 MAXC = 96                                  # option columns kept (the nearest weekly is ~60-80 contracts)
-FIELDS = ("bid", "ask", "ltp", "mid", "age", "iv", "delta", "gamma", "theta", "vega", "oi", "ttq", "tbq", "tsq")
+FIELDS = ("bid", "ask", "ltp", "mid", "age", "iv", "delta", "gamma", "theta", "vega", "oi", "ttq", "tbq", "tsq",
+          "avg")                             # 5 Dec: the exchange's average traded price of the day (each option's own VWAP)
 
 
 class LiveDay:
@@ -49,6 +50,7 @@ class LiveDay:
         # 14 Nov (docs/57): the sister indices and the heavyweights, one row a second, for the pre-expiry thrust books
         self.bnf = np.full(N_ROWS, np.nan)      # BANKNIFTY futures mid (quote at most PEER_AGE_S old)
         self.fin = np.full(N_ROWS, np.nan)      # FINNIFTY index
+        self.fvw = np.full(N_ROWS, np.nan)      # 5 Dec: the Nifty future's session VWAP (the exchange's average traded price)
         self.hwl = None                         # (N_ROWS, stocks) log last prices; a stock older than HW_AGE_S keeps its last
         self.hww = None                         # their Nifty weights
         for f in FIELDS:
@@ -76,7 +78,7 @@ class LiveDay:
             for f in FIELDS:
                 a = getattr(self, f)
                 a[last + 1:i + 1] = a[last]
-            for a in (self.fwd, self.spot, self.fut, self.bnf, self.fin):
+            for a in (self.fwd, self.spot, self.fut, self.bnf, self.fin) + ((self.fvw,) if getattr(self, "fvw", None) is not None else ()):
                 a[last + 1:i + 1] = a[last]
             if self.hwl is not None:
                 self.hwl[last + 1:i + 1] = self.hwl[last]
@@ -95,6 +97,11 @@ class LiveDay:
             self.spot[i] = float(ctx["spot"])
         if ctx.get("fut"):
             self.fut[i] = float(ctx["fut"])
+        fid = getattr(eng, "fut_id", None)
+        if snap is not None and fid is not None:
+            fa = float(snap["avg"][fid])
+            if fa == fa and fa > 0 and getattr(self, "fvw", None) is not None:
+                self.fvw[i] = fa
         new = False
         for o in ctx.get("options") or ():
             if o.get("expiry") != w0 or o.get("rr") not in ("CE", "PE"):
@@ -123,9 +130,9 @@ class LiveDay:
             if snap is not None:
                 q = o["id"]
                 vals.update(oi=float(snap["oi"][q]), ttq=float(snap["ttq"][q]), tbq=float(snap["tbq"][q]),
-                            tsq=float(snap["tsq"][q]))
+                            tsq=float(snap["tsq"][q]), avg=float(snap["avg"][q]))
             for f, v in vals.items():
-                if v is not None and v == v and not (f in ("bid", "ask", "ltp", "mid") and v <= 0):
+                if v is not None and v == v and not (f in ("bid", "ask", "ltp", "mid", "avg") and v <= 0):
                     getattr(self, f)[i, c] = v
             if self.age[i, c] != self.age[i, c] or vals["age"] is None:
                 self.age[i, c] = 9e9

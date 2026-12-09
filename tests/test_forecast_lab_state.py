@@ -318,7 +318,7 @@ def test_stop_time_override(monkeypatch):
     monkeypatch.setenv("APEX_LAB_STOP_AT", "21:05")
     assert L.stop_at() == (21, 5)
     monkeypatch.delenv("APEX_LAB_STOP_AT")
-    assert L.stop_at() == (15, 40)
+    assert L.stop_at() == (15, 45)
 
 
 def test_save_keeps_the_previous_file(tmp_path):

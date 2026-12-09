@@ -274,10 +274,11 @@ class Sim:
             m = Ts == T
             prices[m] = greeks.b76_price(F0, ks[m], T, skew[m], isc[m])
         d = self.ep["dir"] if (self.ep and speed > 0.2) else 0
-        # D-094: the cash market's Closing Auction Session. From 15:15 the heavyweights stop printing
+        # D-094: the cash market's Closing Auction Session. When it starts the heavyweights stop printing
         # (orders collect in the auction; only indicative prices exist), the cash indices hold their
-        # last value, and between 15:30 and 15:35 every stock prints ONCE at its auction price — a
-        # 15-minute move in a single tick. Futures, stock futures and options trade on until 15:40.
+        # last value, and in the matching window every stock prints ONCE at its auction price — the
+        # whole auction's move in a single tick. Futures, stock futures and options trade on to the close.
+        # From 7 Dec 2026: auction 15:30, matching 15:40-15:45, close 15:45 (config.session_clock).
         phase = config.session_phase(now_dt)
         cash_live = phase == "CTS"
         auction_now = False
@@ -414,7 +415,7 @@ class Sim:
             self.rec.put("reg", self.vns, self.reg.items)
             self.chain(self.vns)
             tsec = 9 * 3600 + 15 * 60
-            end = config.mins(config.MARKET_CLOSE) * 60      # D-094: F&O trade until 15:40
+            end = config.mins(config.MARKET_CLOSE) * 60      # F&O trade until 15:45 (7 Dec 2026)
             last_chain = tsec
             real0 = time.perf_counter()
             v0 = tsec
