@@ -1,0 +1,356 @@
+{"t": 1796354706.1474276, "time": "08:55:06", "event": "flat", "why": "flat: data blackout"}
+{"t": 1796354726.029286, "time": "08:55:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796354786.0796225, "time": "08:56:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796354846.1171978, "time": "08:57:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796354906.1566327, "time": "08:58:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796354966.2206314, "time": "08:59:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355026.2742453, "time": "09:00:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355086.3306797, "time": "09:01:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355146.3794103, "time": "09:02:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355206.4430254, "time": "09:03:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355266.497896, "time": "09:04:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355326.5547805, "time": "09:05:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355386.6003172, "time": "09:06:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355446.6531906, "time": "09:07:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355506.7057488, "time": "09:08:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355566.761752, "time": "09:09:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355626.821975, "time": "09:10:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355686.896419, "time": "09:11:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355746.971755, "time": "09:12:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355807.0243554, "time": "09:13:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355867.083469, "time": "09:14:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355900.0179207, "time": "09:15:00", "event": "flat", "why": "flat: data blackout"}
+{"t": 1796355920.3114464, "time": "09:15:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796355980.3911319, "time": "09:16:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356040.4874678, "time": "09:17:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356100.4948611, "time": "09:18:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356160.5549018, "time": "09:19:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356220.6238506, "time": "09:20:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356280.6655872, "time": "09:21:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356340.6677704, "time": "09:22:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356400.7625866, "time": "09:23:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356460.8509557, "time": "09:24:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356520.941161, "time": "09:25:20", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356581.006476, "time": "09:26:21", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356641.0510342, "time": "09:27:21", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356701.0848699, "time": "09:28:21", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356761.1265938, "time": "09:29:21", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356821.1330042, "time": "09:30:21", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356881.142518, "time": "09:31:21", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796356941.1813452, "time": "09:32:21", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796357001.266633, "time": "09:33:21", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796357061.339722, "time": "09:34:21", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796357066.919946, "time": "09:34:26", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25600|CE", "why": "CE: 111-pt impulse 25568.5 -> 25679.8 pulled back 50 % to 25623.9; stop 25568.5, target 25791.2", "tier": 1}
+{"t": 1796357067.8508086, "time": "09:34:27", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25600|CE", "entry": 212.45, "lots": 7, "why": "CE: 111-pt impulse 25568.5 -> 25679.8 pulled back 50 % to 25623.9; stop 25568.5, target 25791.2", "fill_delay_s": 0.93}
+{"t": 1796357144.1856844, "time": "09:35:44", "event": "occupied", "book": "t28_fwd", "rule": null, "key": "NIFTY|OPT|2026-12-08|25600|CE", "by": "t28_fill", "since": "09:34:27"}
+{"t": 1796357573.9688308, "time": "09:42:53", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25600|CE", "exit": 191.55, "reason": "STOP (premium -10.1 %, hard stop -10 %)", "pnl_rs": -9509.5, "ret_pct": -9.838, "capital": 90490.5}
+{"t": 1796357573.9688308, "time": "09:42:53", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796357634.059038, "time": "09:43:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796357694.1654727, "time": "09:44:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796357706.6958725, "time": "09:45:06", "event": "flat", "why": "flat: data blackout"}
+{"t": 1796357728.2469413, "time": "09:45:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796357788.2857418, "time": "09:46:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796357848.3661492, "time": "09:47:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796357908.45167, "time": "09:48:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796357968.5463765, "time": "09:49:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358028.6413603, "time": "09:50:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358088.7281556, "time": "09:51:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358148.7580388, "time": "09:52:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358208.8298728, "time": "09:53:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358268.9061382, "time": "09:54:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358328.9919367, "time": "09:55:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358389.0402653, "time": "09:56:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358449.109974, "time": "09:57:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358509.1151235, "time": "09:58:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358569.1368058, "time": "09:59:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358629.14711, "time": "10:00:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358689.1652653, "time": "10:01:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358749.2536514, "time": "10:02:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358809.2721932, "time": "10:03:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358869.3010383, "time": "10:04:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358929.3662834, "time": "10:05:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796358989.3812456, "time": "10:06:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359006.7481632, "time": "10:06:46", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25650|PE", "why": "spot 25567.2 came back to the broken 12-min low 25569.0 and held (+1.9 pts) after running 5+", "tier": 1}
+{"t": 1796359008.1383636, "time": "10:06:48", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25650|PE", "entry": 184.7, "lots": 7, "why": "spot 25567.2 came back to the broken 12-min low 25569.0 and held (+1.9 pts) after running 5+", "fill_delay_s": 1.39}
+{"t": 1796359008.1383636, "time": "10:06:48", "event": "occupied", "book": "t28_fwd", "rule": null, "key": "NIFTY|OPT|2026-12-08|25650|PE", "by": "t28_fill"}
+{"t": 1796359039.417292, "time": "10:07:19", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25650|PE", "exit": 167.3, "reason": "STOP (filler premium -9.4 %)", "pnl_rs": -7917.0, "ret_pct": -9.421, "capital": 82573.5}
+{"t": 1796359039.417292, "time": "10:07:19", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359099.4223726, "time": "10:08:19", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359159.4415915, "time": "10:09:19", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359200.8819113, "time": "10:10:00", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25650|CE", "why": "spot 25679.5 came back to the broken 12-min high 25678.3 and held (+1.2 pts) after running 5+", "tier": 1}
+{"t": 1796359201.0888772, "time": "10:10:01", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25650|CE", "entry": 197.05, "lots": 6, "why": "spot 25679.5 came back to the broken 12-min high 25678.3 and held (+1.2 pts) after running 5+", "fill_delay_s": 0.21}
+{"t": 1796359283.1976156, "time": "10:11:23", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25650|CE", "exit": 180.15, "reason": "STOP (filler premium -8.6 %)", "pnl_rs": -6591.0, "ret_pct": -8.577, "capital": 75982.5}
+{"t": 1796359283.1976156, "time": "10:11:23", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359343.2144678, "time": "10:12:23", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359403.2176168, "time": "10:13:23", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359463.2242491, "time": "10:14:23", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359523.2664757, "time": "10:15:23", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359540.857098, "time": "10:15:40", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25650|CE", "why": "spot 25682.7 came back to the broken 12-min high 25680.8 and held (+1.9 pts) after running 5+", "tier": 1}
+{"t": 1796359541.6604164, "time": "10:15:41", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25650|CE", "entry": 194.85, "lots": 5, "why": "spot 25682.7 came back to the broken 12-min high 25680.8 and held (+1.9 pts) after running 5+", "fill_delay_s": 0.8}
+{"t": 1796359603.3844862, "time": "10:16:43", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25650|CE", "exit": 189.75, "reason": "EARLY_CUSHION (was +4.5 %, now +0.4 %, 30-s average)", "pnl_rs": -1657.5, "ret_pct": -2.617, "capital": 74325.0}
+{"t": 1796359603.3844862, "time": "10:16:43", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359663.44541, "time": "10:17:43", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359723.496745, "time": "10:18:43", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359783.5457332, "time": "10:19:43", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359843.5867143, "time": "10:20:43", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359903.635633, "time": "10:21:43", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796359963.6774666, "time": "10:22:43", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796360006.8554454, "time": "10:23:26", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25700|CE", "why": "spot 25701.5 came back to the broken 12-min high 25699.5 and held (+2.0 pts) after running 5+", "tier": 1}
+{"t": 1796360007.4584486, "time": "10:23:27", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25700|CE", "entry": 185.25, "lots": 6, "why": "spot 25701.5 came back to the broken 12-min high 25699.5 and held (+2.0 pts) after running 5+", "fill_delay_s": 0.6}
+{"t": 1796360119.2524157, "time": "10:25:19", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25700|CE", "exit": 171.05, "reason": "STOP (filler premium -7.7 %)", "pnl_rs": -5538.0, "ret_pct": -7.665, "capital": 68787.0}
+{"t": 1796360119.2524157, "time": "10:25:19", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796360179.296441, "time": "10:26:19", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796360207.4132342, "time": "10:26:47", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25750|PE", "why": "spot 25657.0 came back to the broken 12-min low 25657.8 and held (+0.9 pts) after running 5+", "tier": 1}
+{"t": 1796360207.616313, "time": "10:26:47", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25750|PE", "entry": 189.6, "lots": 5, "why": "spot 25657.0 came back to the broken 12-min low 25657.8 and held (+0.9 pts) after running 5+", "fill_delay_s": 0.2}
+{"t": 1796360304.5235076, "time": "10:28:24", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25750|PE", "exit": 177.2, "reason": "STOP (filler premium -7.0 %)", "pnl_rs": -4030.0, "ret_pct": -6.54, "capital": 64757.0}
+{"t": 1796360304.5235076, "time": "10:28:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796360364.5770712, "time": "10:29:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796360424.6154497, "time": "10:30:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796360484.6581483, "time": "10:31:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796360544.7117262, "time": "10:32:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796360604.7718625, "time": "10:33:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796360664.8320475, "time": "10:34:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796360724.8908453, "time": "10:35:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796360743.7686865, "time": "10:35:43", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25700|CE", "why": "spot 25708.0 came back to the broken 12-min high 25707.4 and held (+0.6 pts) after running 5+", "tier": 1}
+{"t": 1796360743.96973, "time": "10:35:43", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25700|CE", "entry": 188.0, "lots": 5, "why": "spot 25708.0 came back to the broken 12-min high 25707.4 and held (+0.6 pts) after running 5+", "fill_delay_s": 0.2}
+{"t": 1796360954.66661, "time": "10:39:14", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25700|CE", "exit": 208.15, "reason": "TARGET (filler premium +10.7 %)", "pnl_rs": 6548.75, "ret_pct": 10.718, "capital": 71305.75}
+{"t": 1796360954.66661, "time": "10:39:14", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796361001.5705516, "time": "10:40:01", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25750|CE", "why": "spot 25746.6 came back to the broken 12-min high 25745.0 and held (+1.5 pts) after running 5+", "tier": 1}
+{"t": 1796361001.9723701, "time": "10:40:01", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25750|CE", "entry": 179.6, "lots": 6, "why": "spot 25746.6 came back to the broken 12-min high 25745.0 and held (+1.5 pts) after running 5+", "fill_delay_s": 0.4}
+{"t": 1796361397.1906462, "time": "10:46:37", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25750|CE", "exit": 198.6, "reason": "TARGET (filler premium +10.6 %)", "pnl_rs": 7410.0, "ret_pct": 10.579, "capital": 78715.75}
+{"t": 1796361397.1906462, "time": "10:46:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796361426.5129309, "time": "10:47:06", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25800|CE", "why": "spot 25780.9 came back to the broken 12-min high 25778.9 and held (+2.0 pts) after running 5+", "tier": 1}
+{"t": 1796361426.7142708, "time": "10:47:06", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|CE", "entry": 167.45, "lots": 7, "why": "spot 25780.9 came back to the broken 12-min high 25778.9 and held (+2.0 pts) after running 5+", "fill_delay_s": 0.2}
+{"t": 1796361629.0659285, "time": "10:50:29", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|CE", "exit": 155.05, "reason": "STOP (filler premium -7.4 %)", "pnl_rs": -5642.0, "ret_pct": -7.405, "capital": 73073.75}
+{"t": 1796361629.0659285, "time": "10:50:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796361689.1300964, "time": "10:51:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796361749.1904187, "time": "10:52:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796361809.25045, "time": "10:53:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796361869.3059988, "time": "10:54:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796361929.3515067, "time": "10:55:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796361989.3997378, "time": "10:56:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796362049.445568, "time": "10:57:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796362109.522292, "time": "10:58:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796362169.5473886, "time": "10:59:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796362229.604033, "time": "11:00:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796362289.6525826, "time": "11:01:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796362349.7201107, "time": "11:02:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796362409.7284353, "time": "11:03:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796362469.7931726, "time": "11:04:29", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796362518.3732173, "time": "11:05:18", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25850|PE", "why": "spot 25755.0 came back to the broken 12-min low 25756.9 and held (+1.9 pts) after running 5+", "tier": 1}
+{"t": 1796362519.5229726, "time": "11:05:19", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25850|PE", "entry": 189.2, "lots": 5, "why": "spot 25755.0 came back to the broken 12-min low 25756.9 and held (+1.9 pts) after running 5+", "fill_delay_s": 1.15}
+{"t": 1796362614.4545546, "time": "11:06:54", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25850|PE", "exit": 184.3, "reason": "EARLY_CUSHION (was +4.5 %, now +0.3 %, 30-s average)", "pnl_rs": -1592.5, "ret_pct": -2.59, "capital": 71481.25}
+{"t": 1796362614.4545546, "time": "11:06:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796362674.4932752, "time": "11:07:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796362734.5076933, "time": "11:08:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796362794.5212457, "time": "11:09:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796362800.9090006, "time": "11:10:00", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25750|CE", "why": "spot 25781.5 came back to the broken 12-min high 25779.7 and held (+1.8 pts) after running 5+", "tier": 1}
+{"t": 1796362801.5189383, "time": "11:10:01", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25750|CE", "entry": 189.95, "lots": 5, "why": "spot 25781.5 came back to the broken 12-min high 25779.7 and held (+1.8 pts) after running 5+", "fill_delay_s": 0.61}
+{"t": 1796363173.4039843, "time": "11:16:13", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25750|CE", "exit": 192.2, "reason": "EARLY_CUSHION (was +4.5 %, now +0.5 %, 30-s average)", "pnl_rs": 731.25, "ret_pct": 1.185, "capital": 72212.5}
+{"t": 1796363173.4039843, "time": "11:16:13", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796363233.5232933, "time": "11:17:13", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796363293.5450797, "time": "11:18:13", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796363353.6746674, "time": "11:19:13", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796363413.6994865, "time": "11:20:13", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796363473.7034998, "time": "11:21:13", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796363533.7578435, "time": "11:22:13", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796363593.7812865, "time": "11:23:13", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796363653.8777633, "time": "11:24:13", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796363713.9500744, "time": "11:25:13", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796363774.0126913, "time": "11:26:14", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796363834.0135493, "time": "11:27:14", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796363894.1373217, "time": "11:28:14", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796363954.1424758, "time": "11:29:14", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796364014.1805341, "time": "11:30:14", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796364074.2355137, "time": "11:31:14", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796364132.533911, "time": "11:32:12", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25800|CE", "why": "spot 25789.2 came back to the broken 12-min high 25787.3 and held (+1.9 pts) after running 5+", "tier": 1}
+{"t": 1796364133.2817016, "time": "11:32:13", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|CE", "entry": 164.7, "lots": 6, "why": "spot 25789.2 came back to the broken 12-min high 25787.3 and held (+1.9 pts) after running 5+", "fill_delay_s": 0.75}
+{"t": 1796364403.4018366, "time": "11:36:43", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|CE", "exit": 153.45, "reason": "STOP (filler premium -7.0 %)", "pnl_rs": -4387.5, "ret_pct": -6.831, "capital": 67825.0}
+{"t": 1796364403.4018366, "time": "11:36:43", "event": "owner", "book": "t28_fwd", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25750|CE", "why": "CE: 71-pt impulse 25730.5 -> 25801.3 pulled back 50 % to 25765.7; stop 25730.5, target 25872.1", "tier": 1}
+{"t": 1796364404.0821278, "time": "11:36:44", "event": "entry", "book": "t28_fwd", "rule": null, "key": "NIFTY|OPT|2026-12-08|25750|CE", "entry": 180.8, "lots": 5, "why": "CE: 71-pt impulse 25730.5 -> 25801.3 pulled back 50 % to 25765.7; stop 25730.5, target 25872.1", "fill_delay_s": 0.68}
+{"t": 1796364848.8549776, "time": "11:44:08", "event": "occupied", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25850|PE", "by": "t28_fwd", "since": "11:36:44"}
+{"t": 1796365126.0854285, "time": "11:48:46", "event": "exit", "book": "t28_fwd", "rule": null, "key": "NIFTY|OPT|2026-12-08|25750|CE", "exit": 163.8, "reason": "STOP (impulse origin 25730.5)", "pnl_rs": -5525.0, "ret_pct": -9.403, "capital": 62300.0}
+{"t": 1796365126.0854285, "time": "11:48:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796365186.208837, "time": "11:49:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796365246.2731495, "time": "11:50:46", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796365286.5857477, "time": "11:51:26", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25800|PE", "why": "spot 25706.8 came back to the broken 12-min low 25707.4 and held (+0.7 pts) after running 5+", "tier": 1}
+{"t": 1796365286.9547405, "time": "11:51:26", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "entry": 189.0, "lots": 5, "why": "spot 25706.8 came back to the broken 12-min low 25707.4 and held (+0.7 pts) after running 5+", "fill_delay_s": 0.37}
+{"t": 1796366057.4114087, "time": "12:04:17", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "exit": 173.3, "reason": "STOP (filler premium -8.3 %)", "pnl_rs": -5102.5, "ret_pct": -8.307, "capital": 57197.5}
+{"t": 1796366057.4114087, "time": "12:04:17", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796366117.4691427, "time": "12:05:17", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796366177.6597276, "time": "12:06:17", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796366237.670412, "time": "12:07:17", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796366297.7275534, "time": "12:08:17", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796366357.8736947, "time": "12:09:17", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796366373.26696, "time": "12:09:33", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25800|PE", "why": "spot 25691.4 came back to the broken 12-min low 25693.0 and held (+1.5 pts) after running 5+", "tier": 1}
+{"t": 1796366373.9297762, "time": "12:09:33", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "entry": 191.3, "lots": 4, "why": "spot 25691.4 came back to the broken 12-min low 25693.0 and held (+1.5 pts) after running 5+", "fill_delay_s": 0.66}
+{"t": 1796366753.8369136, "time": "12:15:53", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "exit": 177.65, "reason": "STOP (filler premium -7.1 %)", "pnl_rs": -3549.0, "ret_pct": -7.135, "capital": 53648.5}
+{"t": 1796366753.8369136, "time": "12:15:53", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796366813.9111161, "time": "12:16:53", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796366874.0058742, "time": "12:17:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796366934.0336072, "time": "12:18:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796366994.2036517, "time": "12:19:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796367054.2104926, "time": "12:20:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796367114.3266976, "time": "12:21:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796367174.3282123, "time": "12:22:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796367234.3921664, "time": "12:23:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796367294.4349844, "time": "12:24:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796367354.477475, "time": "12:25:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796367414.5562935, "time": "12:26:54", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796367468.6332247, "time": "12:27:48", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25800|PE", "why": "spot 25687.7 came back to the broken 12-min low 25689.7 and held (+2.0 pts) after running 5+", "tier": 1}
+{"t": 1796367469.2766025, "time": "12:27:49", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "entry": 186.45, "lots": 4, "why": "spot 25687.7 came back to the broken 12-min low 25689.7 and held (+2.0 pts) after running 5+", "fill_delay_s": 0.64}
+{"t": 1796367994.5545187, "time": "12:36:34", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "exit": 170.9, "reason": "STOP (filler premium -8.3 %)", "pnl_rs": -4043.0, "ret_pct": -8.34, "capital": 49605.5}
+{"t": 1796367994.5545187, "time": "12:36:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368054.6087775, "time": "12:37:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368114.6287708, "time": "12:38:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368174.6741877, "time": "12:39:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368234.7081513, "time": "12:40:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368294.736003, "time": "12:41:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368354.789613, "time": "12:42:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368414.86271, "time": "12:43:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368474.9442835, "time": "12:44:34", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368506.442078, "time": "12:45:06", "event": "flat", "why": "flat: data blackout"}
+{"t": 1796368526.9964013, "time": "12:45:26", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368587.1350436, "time": "12:46:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368647.2328203, "time": "12:47:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368707.3022063, "time": "12:48:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368767.4651504, "time": "12:49:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368827.5637312, "time": "12:50:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368887.5843475, "time": "12:51:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796368947.6598282, "time": "12:52:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796369007.78071, "time": "12:53:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796369067.8543649, "time": "12:54:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796369127.8945823, "time": "12:55:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796369187.9700232, "time": "12:56:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796369189.2327318, "time": "12:56:29", "event": "owner", "book": "t28_fwd", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25800|PE", "why": "PE: 68-pt impulse 25728.7 -> 25661.0 pulled back 50 % to 25695.0; stop 25728.7, target 25593.4", "tier": 1}
+{"t": 1796369190.1024768, "time": "12:56:30", "event": "entry", "book": "t28_fwd", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "entry": 176.4, "lots": 4, "why": "PE: 68-pt impulse 25728.7 -> 25661.0 pulled back 50 % to 25695.0; stop 25728.7, target 25593.4", "fill_delay_s": 0.87}
+{"t": 1796369478.4434965, "time": "13:01:18", "event": "exit", "book": "t28_fwd", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "exit": 175.9, "reason": "BOOK at OR HIGH 25679.8 (best 25683.9 could not break it)", "pnl_rs": -130.0, "ret_pct": -0.283, "capital": 49475.5}
+{"t": 1796369478.4434965, "time": "13:01:18", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796369538.6086838, "time": "13:02:18", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796369598.6641011, "time": "13:03:18", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796369658.7190106, "time": "13:04:18", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796369718.8044205, "time": "13:05:18", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796369778.8120728, "time": "13:06:18", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796369838.8216095, "time": "13:07:18", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796369898.9728165, "time": "13:08:18", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796369955.8715012, "time": "13:09:15", "event": "owner", "book": "t28_fwd", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25800|PE", "why": "PE: 69-pt impulse 25728.7 -> 25659.3 pulled back 50 % to 25694.3; stop 25728.7, target 25590.0", "tier": 1}
+{"t": 1796369956.574391, "time": "13:09:16", "event": "entry", "book": "t28_fwd", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "entry": 176.6, "lots": 4, "why": "PE: 69-pt impulse 25728.7 -> 25659.3 pulled back 50 % to 25694.3; stop 25728.7, target 25590.0", "fill_delay_s": 0.7}
+{"t": 1796370015.684924, "time": "13:10:15", "event": "occupied", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25700|CE", "by": "t28_fwd", "since": "13:09:16"}
+{"t": 1796370167.7369742, "time": "13:12:47", "event": "exit", "book": "t28_fwd", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "exit": 158.4, "reason": "STOP (impulse origin 25728.7)", "pnl_rs": -4732.0, "ret_pct": -10.306, "capital": 44743.5}
+{"t": 1796370167.7369742, "time": "13:12:47", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796370224.2227068, "time": "13:13:44", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25750|CE", "why": "spot 25725.5 came back to the broken 12-min high 25723.6 and held (+2.0 pts) after running 5+", "tier": 1}
+{"t": 1796370224.7431817, "time": "13:13:44", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25750|CE", "entry": 159.35, "lots": 4, "why": "spot 25725.5 came back to the broken 12-min high 25723.6 and held (+2.0 pts) after running 5+", "fill_delay_s": 0.52}
+{"t": 1796370609.7872138, "time": "13:20:09", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25750|CE", "exit": 148.1, "reason": "STOP (filler premium -7.1 %)", "pnl_rs": -2925.0, "ret_pct": -7.06, "capital": 41818.5}
+{"t": 1796370609.7872138, "time": "13:20:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796370669.8843734, "time": "13:21:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796370729.979322, "time": "13:22:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796370772.659274, "time": "13:22:52", "event": "owner", "book": "t28_fwd", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25700|CE", "why": "CE: 85-pt impulse 25659.3 -> 25744.2 pulled back 50 % to 25701.7; stop 25659.3, target 25829.1", "tier": 1}
+{"t": 1796370773.04922, "time": "13:22:53", "event": "entry", "book": "t28_fwd", "rule": null, "key": "NIFTY|OPT|2026-12-08|25700|CE", "entry": 170.55, "lots": 3, "why": "CE: 85-pt impulse 25659.3 -> 25744.2 pulled back 50 % to 25701.7; stop 25659.3, target 25829.1", "fill_delay_s": 0.39}
+{"t": 1796370838.8530793, "time": "13:23:58", "event": "occupied", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "by": "t28_fwd", "since": "13:22:53"}
+{"t": 1796371295.9637535, "time": "13:31:35", "event": "exit", "book": "t28_fwd", "rule": null, "key": "NIFTY|OPT|2026-12-08|25700|CE", "exit": 169.25, "reason": "EARLY_CUSHION (was +4.5 %, now +0.5 %, 30-s average)", "pnl_rs": -253.5, "ret_pct": -0.762, "capital": 41565.0}
+{"t": 1796371295.9637535, "time": "13:31:35", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796371356.0460951, "time": "13:32:36", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796371416.3528852, "time": "13:33:36", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796371476.556714, "time": "13:34:36", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796371536.630721, "time": "13:35:36", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796371597.0104792, "time": "13:36:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796371657.0982106, "time": "13:37:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796371717.1455672, "time": "13:38:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796371777.2859554, "time": "13:39:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796371837.3644514, "time": "13:40:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796371897.4324744, "time": "13:41:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796371957.4999545, "time": "13:42:37", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796371981.1638432, "time": "13:43:01", "event": "flat", "why": "flat: data blackout"}
+{"t": 1796372008.692587, "time": "13:43:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796372068.726225, "time": "13:44:28", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796372105.777863, "time": "13:45:05", "event": "flat", "why": "flat: data blackout"}
+{"t": 1796372127.0198824, "time": "13:45:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796372187.1154797, "time": "13:46:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796372232.8991091, "time": "13:47:12", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25750|CE", "why": "CE: 77-pt impulse 25671.5 -> 25748.2 pulled back 51 % to 25709.5; stop 25671.5, target 25824.8", "tier": 1}
+{"t": 1796372234.7789488, "time": "13:47:14", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25750|CE", "entry": 147.65, "lots": 4, "why": "CE: 77-pt impulse 25671.5 -> 25748.2 pulled back 51 % to 25709.5; stop 25671.5, target 25824.8", "fill_delay_s": 1.88}
+{"t": 1796372236.0081964, "time": "13:47:16", "event": "occupied", "book": "t28_fwd", "rule": null, "key": "NIFTY|OPT|2026-12-08|25700|CE", "by": "t28_fill", "since": "13:47:14"}
+{"t": 1796373084.5602975, "time": "14:01:24", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25750|CE", "exit": 155.3, "reason": "STALL_LOCK (kept +7.2 % of a +13.2 % peak gain after 370 s stall, 30-s average)", "pnl_rs": 1989.0, "ret_pct": 5.181, "capital": 43554.0}
+{"t": 1796373084.5602975, "time": "14:01:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373144.6575477, "time": "14:02:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373204.7028682, "time": "14:03:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373264.7861927, "time": "14:04:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373324.8388662, "time": "14:05:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373384.875352, "time": "14:06:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373444.9734004, "time": "14:07:24", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373505.0348408, "time": "14:08:25", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373565.1530352, "time": "14:09:25", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373625.3779643, "time": "14:10:25", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373685.3919153, "time": "14:11:25", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373745.4100335, "time": "14:12:25", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373805.4603324, "time": "14:13:25", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373845.6276171, "time": "14:14:05", "event": "flat", "why": "flat: data blackout"}
+{"t": 1796373867.5750635, "time": "14:14:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373927.629025, "time": "14:15:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796373987.6954646, "time": "14:16:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796374047.793182, "time": "14:17:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796374107.7961316, "time": "14:18:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796374167.852684, "time": "14:19:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796374227.8723385, "time": "14:20:27", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796374233.6793942, "time": "14:20:33", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25800|PE", "why": "spot 25709.8 came back to the broken 12-min low 25711.8 and held (+2.0 pts) after running 5+", "tier": 1}
+{"t": 1796374234.3135173, "time": "14:20:34", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "entry": 152.3, "lots": 4, "why": "spot 25709.8 came back to the broken 12-min low 25711.8 and held (+2.0 pts) after running 5+", "fill_delay_s": 0.63}
+{"t": 1796374397.8430943, "time": "14:23:17", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "exit": 168.4, "reason": "TARGET (filler premium +10.6 %)", "pnl_rs": 4186.0, "ret_pct": 10.571, "capital": 47740.0}
+{"t": 1796374397.8430943, "time": "14:23:17", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796374457.878713, "time": "14:24:17", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796374517.9744012, "time": "14:25:17", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796374537.1103332, "time": "14:25:37", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25800|PE", "why": "spot 25690.5 came back to the broken 12-min low 25692.5 and held (+1.9 pts) after running 5+", "tier": 1}
+{"t": 1796374538.0460727, "time": "14:25:38", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "entry": 170.55, "lots": 4, "why": "spot 25690.5 came back to the broken 12-min low 25692.5 and held (+1.9 pts) after running 5+", "fill_delay_s": 0.94}
+{"t": 1796374991.5925672, "time": "14:33:11", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "exit": 171.1, "reason": "EARLY_CUSHION (was +4.5 %, now +0.4 %, 30-s average)", "pnl_rs": 143.0, "ret_pct": 0.322, "capital": 47883.0}
+{"t": 1796374991.5925672, "time": "14:33:11", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796375051.6016662, "time": "14:34:11", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796375111.833323, "time": "14:35:11", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796375171.89061, "time": "14:36:11", "event": "owner", "book": "t28_fill", "rule": null, "standing": "low", "key": "NIFTY|OPT|2026-12-08|25800|PE", "why": "PE: 62-pt impulse 25733.5 -> 25671.2 pulled back 50 % to 25702.4; stop 25733.5, target 25608.9", "tier": 1}
+{"t": 1796375174.1560407, "time": "14:36:14", "event": "entry", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "entry": 158.7, "lots": 4, "why": "PE: 62-pt impulse 25733.5 -> 25671.2 pulled back 50 % to 25702.4; stop 25733.5, target 25608.9", "fill_delay_s": 2.27}
+{"t": 1796375174.1560407, "time": "14:36:14", "event": "occupied", "book": "t28_fwd", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "by": "t28_fill"}
+{"t": 1796376247.6008537, "time": "14:54:07", "event": "exit", "book": "t28_fill", "rule": null, "key": "NIFTY|OPT|2026-12-08|25800|PE", "exit": 142.35, "reason": "STOP (premium -10.3 %, hard stop -10 %)", "pnl_rs": -4251.0, "ret_pct": -10.302, "capital": 43632.0}
+{"t": 1796376247.6008537, "time": "14:54:07", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796376307.6975684, "time": "14:55:07", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796376367.7231665, "time": "14:56:07", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796376427.730139, "time": "14:57:07", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796376487.766793, "time": "14:58:07", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796376547.886768, "time": "14:59:07", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796376607.9672437, "time": "15:00:07", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796376668.1459455, "time": "15:01:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796376728.206379, "time": "15:02:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796376788.2127929, "time": "15:03:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796376848.485109, "time": "15:04:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796376908.539994, "time": "15:05:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796376968.6212106, "time": "15:06:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377028.716427, "time": "15:07:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377088.7186508, "time": "15:08:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377148.8121052, "time": "15:09:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377208.882652, "time": "15:10:08", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377269.1020732, "time": "15:11:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377329.1777935, "time": "15:12:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377389.3606782, "time": "15:13:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377449.5916083, "time": "15:14:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377509.6308982, "time": "15:15:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377569.7382183, "time": "15:16:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377629.7545724, "time": "15:17:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377689.7722085, "time": "15:18:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377749.824972, "time": "15:19:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377809.8993058, "time": "15:20:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377869.9931748, "time": "15:21:09", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377930.0516884, "time": "15:22:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796377990.1511397, "time": "15:23:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378050.20863, "time": "15:24:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378110.2392879, "time": "15:25:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378170.2464757, "time": "15:26:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378230.2821407, "time": "15:27:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378290.3532522, "time": "15:28:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378350.4031968, "time": "15:29:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378410.463406, "time": "15:30:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378470.5097303, "time": "15:31:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378530.551787, "time": "15:32:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378590.5971847, "time": "15:33:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378650.641837, "time": "15:34:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378710.7252572, "time": "15:35:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378770.7775292, "time": "15:36:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378830.8182988, "time": "15:37:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378890.8856614, "time": "15:38:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796378950.946638, "time": "15:39:10", "event": "flat", "why": "flat: no eligible trigger"}
+{"t": 1796379011.0369637, "time": "15:40:11", "event": "flat", "why": "flat: no eligible trigger"}
