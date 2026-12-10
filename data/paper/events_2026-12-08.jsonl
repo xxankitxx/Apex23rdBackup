@@ -1,0 +1,173 @@
+{"t": "08:28:54", "k": "SYSTEM", "x": "day 2026-12-08 \u00b7 champion conductor \u00b7 gates none \u00b7 capital \u20b9100,000", "mkt_t": 1796698734.4820352}
+{"t": "09:15:00", "k": "DATA", "x": "NIFTY index not trusted: spot 25885.2 is +127 pts off its usual spread to the future", "mkt_t": 1796701500.0330064}
+{"t": "09:15:00", "k": "GAP", "x": "data gap: feed stale: futures quote 410 s old \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796701500.0330064}
+{"t": "09:15:20", "k": "GAP", "x": "data back after 21 s (feed stale: futures quote 410 s old); entries resume", "mkt_t": 1796701520.9247558}
+{"t": "09:15:59", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796701559.084927}
+{"t": "09:32:05", "k": "ENTRY", "x": "BUY 12 lots NIFTY 25850 CE (2026-12-08) @ 126.35 \u00b7 spot 25947.7 came back to the broken 12-min high 25946.2 and held (+1.5 pts) after running 5+ \u00b7 via apex_edge", "mkt_t": 1796702525.717746}
+{"t": "09:33:42", "k": "SPIKE", "x": "straddle 25900 +9.6 over theta in 5 min \u2014 CE leg carries it (98.0, delta 0.612\u21920.668, gamma 0.00249)", "mkt_t": 1796702622.4788263}
+{"t": "09:33:44", "k": "RAW-ENTRY", "x": "BUY 15 lots NIFTY 25900 CE (2026-12-08) @ 96.85 \u00b7 COUNCIL EXP brk v=+20", "mkt_t": 1796702624.0513053}
+{"t": "09:35:07", "k": "SHIFT", "x": "ATM rolled 25900 \u2192 25950: straddle 129.5 \u2192 117.5 (spot settled at the new strike)", "mkt_t": 1796702707.3017652}
+{"t": "09:39:01", "k": "PREMIUM", "x": "25950 CE costs 63.0 at index 25949; it cost 59.0 here at 09:33. +2.2 more than decay allows", "mkt_t": 1796702941.1006966}
+{"t": "09:45:06", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796703306.544486}
+{"t": "09:45:29", "k": "GAP", "x": "data back after 23 s (feed silent: no quote on any instrument for 6 s); entries resume", "mkt_t": 1796703329.1294336}
+{"t": "09:48:44", "k": "RAW-EXIT", "x": "CE 25900 15 lots \u00b7 96.85 \u2192 101.75 = +4.90 pts / \u20b9+4,778 \u00b7 COUNCIL TIME \u00b7 capital \u20b9104,778", "mkt_t": 1796703524.0761116}
+{"t": "09:49:15", "k": "EXIT", "x": "CE 25850 12 lots \u00b7 126.35 \u2192 153.30 = +26.95 pts / \u20b9+21,021 \u00b7 TARGET (premium +21.3 %) \u00b7 via apex_edge \u00b7 capital \u20b9121,021", "mkt_t": 1796703555.0650969}
+{"t": "09:54:39", "k": "RAW-ENTRY", "x": "BUY 21 lots NIFTY 26000 PE (2026-12-08) @ 73.45 \u00b7 COUNCIL EXP brk v=-20", "mkt_t": 1796703879.0259051}
+{"t": "09:54:39", "k": "ENTRY", "x": "BUY 25 lots NIFTY 26000 PE (2026-12-08) @ 73.45 \u00b7 COUNCIL EXP brk v=-20 \u00b7 via ts_c20_9y", "mkt_t": 1796703879.0259051}
+{"t": "09:57:01", "k": "PREMIUM", "x": "26000 CE costs 46.5 at index 25972; it cost 46.0 here at 09:51. +1.9 more than decay allows", "mkt_t": 1796704021.6228056}
+{"t": "09:58:03", "k": "RAW-EXIT", "x": "PE 26000 21 lots \u00b7 73.45 \u2192 62.00 = -11.45 pts / \u20b9-15,629 \u00b7 COUNCIL SL \u00b7 capital \u20b989,148", "mkt_t": 1796704083.0516062}
+{"t": "09:58:03", "k": "EXIT", "x": "PE 26000 25 lots \u00b7 73.45 \u2192 62.00 = -11.45 pts / \u20b9-18,606 \u00b7 COUNCIL SL \u00b7 via ts_c20_9y \u00b7 capital \u20b9102,415", "mkt_t": 1796704083.0516062}
+{"t": "10:05:45", "k": "SHIFT", "x": "ATM rolled 25950 \u2192 26000: straddle 110.5 \u2192 106.0 (spot settled at the new strike)", "mkt_t": 1796704545.7113748}
+{"t": "10:09:01", "k": "ENTRY", "x": "BUY 13 lots NIFTY 25900 CE (2026-12-08) @ 117.60 \u00b7 spot 25989.7 broke the opening range high 25989.5 \u00b7 via spot_orb45", "mkt_t": 1796704741.075999}
+{"t": "10:15:01", "k": "PREMIUM", "x": "26000 CE costs 53.7 at index 25994; it cost 50.2 here at 10:10 and the index has sat here since. +3.2 more than decay allows", "mkt_t": 1796705101.9264405}
+{"t": "10:15:05", "k": "SPIKE", "x": "straddle 26000 +7.0 over theta in 5 min \u2014 CE leg carries it (66.4, delta 0.497\u21920.579, gamma 0.00297)", "mkt_t": 1796705105.3967497}
+{"t": "10:15:05", "k": "RAW-ENTRY", "x": "BUY 13 lots NIFTY 25950 CE (2026-12-08) @ 99.95 \u00b7 COUNCIL EXP brk v=+21", "mkt_t": 1796705105.3967497}
+{"t": "10:16:45", "k": "SPIKE", "x": "straddle 26000 +21.8 over theta in 5 min \u2014 CE leg carries it (89.0, delta 0.477\u21920.652, gamma 0.00258)", "mkt_t": 1796705205.6123781}
+{"t": "10:18:21", "k": "SPIKE", "x": "straddle 26000 +24.8 over theta in 5 min \u2014 CE leg carries it (94.8, delta 0.485\u21920.681, gamma 0.00254)", "mkt_t": 1796705301.6753776}
+{"t": "10:20:11", "k": "SPIKE", "x": "straddle 26000 +15.4 over theta in 5 min \u2014 CE leg carries it (94.2, delta 0.609\u21920.674, gamma 0.00253)", "mkt_t": 1796705411.486211}
+{"t": "10:21:22", "k": "SHIFT", "x": "ATM rolled 26000 \u2192 26100: straddle 133.2 \u2192 114.8 (spot settled at the new strike)", "mkt_t": 1796705482.8003776}
+{"t": "10:26:02", "k": "EXIT", "x": "CE 25900 13 lots \u00b7 117.60 \u2192 226.55 = +108.95 pts / \u20b9+92,063 \u00b7 BOOK at 26100 26100.0 (locked +18 % at 10:15:05) \u00b7 via spot_orb45 \u00b7 capital \u20b9194,478", "mkt_t": 1796705762.7713206}
+{"t": "10:26:23", "k": "SPIKE", "x": "straddle 26100 +18.0 over theta in 5 min \u2014 CE leg carries it (77.2, delta 0.434\u21920.564, gamma 0.00246)", "mkt_t": 1796705783.7530909}
+{"t": "10:28:15", "k": "SPIKE", "x": "straddle 26100 +23.7 over theta in 5 min \u2014 CE leg carries it (88.4, delta 0.449\u21920.604, gamma 0.00236)", "mkt_t": 1796705895.425759}
+{"t": "10:29:08", "k": "RAW-EXIT", "x": "CE 25950 13 lots \u00b7 99.95 \u2192 192.95 = +93.00 pts / \u20b9+78,585 \u00b7 COUNCIL PREM_TRAIL \u00b7 capital \u20b9167,733", "mkt_t": 1796705948.0948536}
+{"t": "10:30:46", "k": "SPIKE", "x": "straddle 26100 +7.5 over theta in 5 min \u2014 CE leg carries it (76.8, delta 0.53\u21920.564, gamma 0.00248)", "mkt_t": 1796706046.490119}
+{"t": "10:37:01", "k": "PREMIUM", "x": "26100 CE costs 65.7 at index 26091; it cost 66.5 here at 10:26. +1.7 more than decay allows", "mkt_t": 1796706421.7403064}
+{"t": "10:39:01", "k": "PREMIUM", "x": "26050 PE costs 40.2 at index 26079; it cost 39.8 here at 10:25. +2.1 more than decay allows", "mkt_t": 1796706541.8007853}
+{"t": "10:39:14", "k": "RAW-ENTRY", "x": "BUY 27 lots NIFTY 26150 PE (2026-12-08) @ 95.35 \u00b7 COUNCIL EXP brk v=-20", "mkt_t": 1796706554.3793733}
+{"t": "10:39:43", "k": "ENTRY", "x": "BUY 24 lots NIFTY 26200 PE (2026-12-08) @ 122.65 \u00b7 spot 26081.9 came back to the broken 12-min low 26083.8 and held (+1.9 pts) after running 5+ \u00b7 via apex_edge", "mkt_t": 1796706583.7030761}
+{"t": "10:41:54", "k": "EXIT", "x": "PE 26200 24 lots \u00b7 122.65 \u2192 147.95 = +25.30 pts / \u20b9+39,468 \u00b7 TARGET (premium +20.6 %) \u00b7 via apex_edge \u00b7 capital \u20b9233,946", "mkt_t": 1796706714.868166}
+{"t": "10:43:06", "k": "RAW-EXIT", "x": "PE 26150 27 lots \u00b7 95.35 \u2192 98.60 = +3.25 pts / \u20b9+5,704 \u00b7 COUNCIL BE_LOCK \u00b7 capital \u20b9173,437", "mkt_t": 1796706786.3433812}
+{"t": "10:49:19", "k": "RAW-ENTRY", "x": "BUY 30 lots NIFTY 26050 CE (2026-12-08) @ 87.90 \u00b7 COUNCIL EXP brk v=+24", "mkt_t": 1796707159.4727824}
+{"t": "10:49:19", "k": "ENTRY", "x": "BUY 40 lots NIFTY 26050 CE (2026-12-08) @ 87.90 \u00b7 COUNCIL EXP brk v=+24 \u00b7 via ts_c20_9y", "mkt_t": 1796707159.4727824}
+{"t": "10:56:30", "k": "RAW-EXIT", "x": "CE 26050 30 lots \u00b7 87.90 \u2192 90.60 = +2.70 pts / \u20b9+5,265 \u00b7 COUNCIL BE_LOCK \u00b7 capital \u20b9178,702", "mkt_t": 1796707590.045697}
+{"t": "10:56:30", "k": "EXIT", "x": "CE 26050 40 lots \u00b7 87.90 \u2192 90.60 = +2.70 pts / \u20b9+7,020 \u00b7 COUNCIL BE_LOCK \u00b7 via ts_c20_9y \u00b7 capital \u20b9240,966", "mkt_t": 1796707590.045697}
+{"t": "11:04:06", "k": "SPIKE", "x": "straddle 26100 +7.5 over theta in 5 min \u2014 CE leg carries it (62.7, delta 0.525\u21920.549, gamma 0.00292)", "mkt_t": 1796708046.0459661}
+{"t": "11:11:01", "k": "PREMIUM", "x": "26150 CE costs 40.9 at index 26104; it cost 39.3 here at 10:56. +1.9 more than decay allows", "mkt_t": 1796708461.8352308}
+{"t": "11:20:02", "k": "PREMIUM", "x": "26100 PE costs 42.5 at index 26107; it cost 42.8 here at 11:07. +2.3 more than decay allows", "mkt_t": 1796709002.1384637}
+{"t": "11:20:02", "k": "PREMIUM", "x": "26100 PE costs 42.5 at index 26107; it cost 43.0 here at 11:10 and the index has sat here since. +2.2 more than decay allows", "mkt_t": 1796709002.1384637}
+{"t": "11:21:56", "k": "SPIKE", "x": "straddle 26100 +7.8 over theta in 5 min \u2014 CE leg carries it (71.8, delta 0.548\u21920.591, gamma 0.00283)", "mkt_t": 1796709116.6472929}
+{"t": "11:28:05", "k": "SPIKE", "x": "straddle 26100 +9.6 over theta in 5 min \u2014 CE leg carries it (79.8, delta 0.592\u21920.627, gamma 0.00275)", "mkt_t": 1796709485.4630232}
+{"t": "11:28:22", "k": "RAW-ENTRY", "x": "BUY 33 lots NIFTY 26100 CE (2026-12-08) @ 82.15 \u00b7 COUNCIL EXP brk v=+21", "mkt_t": 1796709502.5251021}
+{"t": "11:28:22", "k": "ENTRY", "x": "BUY 45 lots NIFTY 26100 CE (2026-12-08) @ 82.15 \u00b7 COUNCIL EXP brk v=+21 \u00b7 via ts_c20_9y", "mkt_t": 1796709502.5251021}
+{"t": "11:29:57", "k": "SPIKE", "x": "straddle 26100 +8.6 over theta in 5 min \u2014 CE leg carries it (82.7, delta 0.585\u21920.649, gamma 0.00276)", "mkt_t": 1796709597.2030976}
+{"t": "11:32:28", "k": "SPIKE", "x": "straddle 26100 +8.7 over theta in 5 min \u2014 CE leg carries it (85.3, delta 0.589\u21920.673, gamma 0.00279)", "mkt_t": 1796709748.4378645}
+{"t": "11:36:01", "k": "SHIFT", "x": "ATM rolled 26100 \u2192 26150: straddle 109.2 \u2192 100.1 (spot settled at the new strike)", "mkt_t": 1796709961.5930445}
+{"t": "11:37:12", "k": "RAW-EXIT", "x": "CE 26100 33 lots \u00b7 82.15 \u2192 69.40 = -12.75 pts / \u20b9-27,349 \u00b7 COUNCIL SL \u00b7 capital \u20b9151,353", "mkt_t": 1796710032.0085647}
+{"t": "11:37:12", "k": "EXIT", "x": "CE 26100 45 lots \u00b7 82.15 \u2192 69.40 = -12.75 pts / \u20b9-37,294 \u00b7 COUNCIL SL \u00b7 via ts_c20_9y \u00b7 capital \u20b9203,672", "mkt_t": 1796710032.0085647}
+{"t": "11:44:01", "k": "PREMIUM", "x": "26150 CE costs 40.9 at index 26112; it cost 39.3 here at 11:38 and the index has sat here since. +2.5 more than decay allows", "mkt_t": 1796710441.7331774}
+{"t": "11:45:06", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796710506.2074714}
+{"t": "11:45:27", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 4 s); entries resume", "mkt_t": 1796710527.1589384}
+{"t": "11:48:01", "k": "PREMIUM", "x": "26150 CE costs 42.6 at index 26116; it cost 39.9 here at 11:40. +1.7 more than decay allows", "mkt_t": 1796710681.3503647}
+{"t": "11:51:04", "k": "SPIKE", "x": "straddle 26150 +8.4 over theta in 5 min \u2014 PE leg carries it (71.3, delta -0.564\u2192-0.618, gamma 0.00304)", "mkt_t": 1796710864.603155}
+{"t": "11:52:01", "k": "PREMIUM", "x": "26100 PE costs 43.4 at index 26100; it cost 40.6 here at 11:43. +3.3 more than decay allows", "mkt_t": 1796710921.763393}
+{"t": "11:52:55", "k": "RAW-ENTRY", "x": "BUY 30 lots NIFTY 26150 PE (2026-12-08) @ 77.50 \u00b7 COUNCIL EXP brk v=-20", "mkt_t": 1796710975.496088}
+{"t": "11:52:55", "k": "ENTRY", "x": "BUY 40 lots NIFTY 26150 PE (2026-12-08) @ 77.50 \u00b7 COUNCIL EXP brk v=-20 \u00b7 via ts_c20_9y", "mkt_t": 1796710975.496088}
+{"t": "11:53:44", "k": "SPIKE", "x": "straddle 26150 +8.8 over theta in 5 min \u2014 PE leg carries it (74.5, delta -0.575\u2192-0.64, gamma 0.00304)", "mkt_t": 1796711024.9775844}
+{"t": "11:56:36", "k": "SHIFT", "x": "ATM rolled 26150 \u2192 26050: straddle 118.5 \u2192 103.3 (spot settled at the new strike)", "mkt_t": 1796711196.6991682}
+{"t": "12:03:02", "k": "PREMIUM", "x": "26050 PE costs 41.2 at index 26060; it cost 40.5 here at 11:57 and the index has sat here since. +1.6 more than decay allows", "mkt_t": 1796711582.0701318}
+{"t": "12:03:21", "k": "EXIT", "x": "PE 26150 40 lots \u00b7 77.50 \u2192 126.60 = +49.10 pts / \u20b9+127,660 \u00b7 COUNCIL TP \u00b7 via ts_c20_9y \u00b7 capital \u20b9331,332", "mkt_t": 1796711601.0593216}
+{"t": "12:04:22", "k": "ENTRY", "x": "BUY 56 lots NIFTY 26100 PE (2026-12-08) @ 90.75 \u00b7 COUNCIL EXP brk v=-35 \u00b7 via ts_c20_9y", "mkt_t": 1796711662.1018758}
+{"t": "12:05:29", "k": "RAW-EXIT", "x": "PE 26150 30 lots \u00b7 77.50 \u2192 121.55 = +44.05 pts / \u20b9+85,898 \u00b7 COUNCIL PREM_TRAIL \u00b7 capital \u20b9237,251", "mkt_t": 1796711729.0132363}
+{"t": "12:05:46", "k": "EXIT", "x": "PE 26100 56 lots \u00b7 90.75 \u2192 76.40 = -14.35 pts / \u20b9-52,234 \u00b7 COUNCIL SL \u00b7 via ts_c20_9y \u00b7 capital \u20b9279,098", "mkt_t": 1796711746.099044}
+{"t": "12:09:01", "k": "SPIKE", "x": "straddle 26050 +8.8 over theta in 5 min \u2014 PE leg carries it (67.8, delta -0.496\u2192-0.587, gamma 0.00298)", "mkt_t": 1796711941.4353848}
+{"t": "12:09:44", "k": "RAW-ENTRY", "x": "BUY 52 lots NIFTY 26050 PE (2026-12-08) @ 69.85 \u00b7 COUNCIL EXP brk v=-22", "mkt_t": 1796711984.0554366}
+{"t": "12:10:47", "k": "RAW-EXIT", "x": "PE 26050 52 lots \u00b7 69.85 \u2192 58.70 = -11.15 pts / \u20b9-37,687 \u00b7 COUNCIL SL \u00b7 capital \u20b9199,564", "mkt_t": 1796712047.0264304}
+{"t": "12:11:01", "k": "PREMIUM", "x": "26000 PE costs 36.5 at index 26026; it cost 34.0 here at 12:05. +1.9 more than decay allows", "mkt_t": 1796712061.2703464}
+{"t": "12:11:22", "k": "SPIKE", "x": "straddle 26050 +8.1 over theta in 5 min \u2014 PE leg carries it (60.9, delta -0.513\u2192-0.559, gamma 0.00311)", "mkt_t": 1796712082.715318}
+{"t": "12:14:02", "k": "PREMIUM", "x": "26050 CE costs 46.4 at index 26033; it cost 42.7 here at 12:09. +2.5 more than decay allows", "mkt_t": 1796712242.07437}
+{"t": "12:18:01", "k": "PREMIUM", "x": "26050 CE costs 47.0 at index 26037; it cost 46.1 here at 12:13 and the index has sat here since. +2.0 more than decay allows", "mkt_t": 1796712481.6968591}
+{"t": "12:20:14", "k": "SPIKE", "x": "straddle 26050 +8.6 over theta in 5 min \u2014 PE leg carries it (68.1, delta -0.53\u2192-0.596, gamma 0.00303)", "mkt_t": 1796712614.2723227}
+{"t": "12:20:14", "k": "RAW-ENTRY", "x": "BUY 45 lots NIFTY 26050 PE (2026-12-08) @ 67.60 \u00b7 COUNCIL EXP brk v=-20", "mkt_t": 1796712614.2723227}
+{"t": "12:23:04", "k": "SPIKE", "x": "straddle 26050 +8.8 over theta in 5 min \u2014 PE leg carries it (67.0, delta -0.519\u2192-0.597, gamma 0.00309)", "mkt_t": 1796712784.781798}
+{"t": "12:25:30", "k": "RAW-EXIT", "x": "PE 26050 45 lots \u00b7 67.60 \u2192 57.30 = -10.30 pts / \u20b9-30,128 \u00b7 COUNCIL SL \u00b7 capital \u20b9169,436", "mkt_t": 1796712930.0551238}
+{"t": "12:28:02", "k": "PREMIUM", "x": "26050 CE costs 55.8 at index 26048; it cost 50.7 here at 12:06. +7.6 more than decay allows", "mkt_t": 1796713082.038459}
+{"t": "12:35:02", "k": "PREMIUM", "x": "26000 PE costs 32.9 at index 26027; it cost 32.4 here at 12:26. +2.3 more than decay allows", "mkt_t": 1796713502.0071685}
+{"t": "12:41:01", "k": "PREMIUM", "x": "26050 CE costs 42.9 at index 26035; it cost 41.6 here at 12:33 and the index has sat here since. +1.5 more than decay allows", "mkt_t": 1796713861.6265318}
+{"t": "12:45:06", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796714106.5160275}
+{"t": "12:45:26", "k": "GAP", "x": "data back after 20 s (feed silent: no quote on any instrument for 3 s); entries resume", "mkt_t": 1796714126.7763672}
+{"t": "12:47:01", "k": "PREMIUM", "x": "26000 PE costs 28.2 at index 26031; it cost 25.3 here at 12:42. +2.1 more than decay allows", "mkt_t": 1796714221.2387292}
+{"t": "12:59:07", "k": "RAW-ENTRY", "x": "BUY 46 lots NIFTY 26050 PE (2026-12-08) @ 56.15 \u00b7 COUNCIL EXP brk v=-20", "mkt_t": 1796714947.1289952}
+{"t": "12:59:37", "k": "SPIKE", "x": "straddle 26050 +7.7 over theta in 5 min \u2014 PE leg carries it (58.8, delta -0.514\u2192-0.601, gamma 0.00356)", "mkt_t": 1796714977.0850961}
+{"t": "13:01:37", "k": "SPIKE", "x": "straddle 26050 +14.7 over theta in 5 min \u2014 PE leg carries it (67.2, delta -0.526\u2192-0.654, gamma 0.00346)", "mkt_t": 1796715097.2675443}
+{"t": "13:02:51", "k": "RAW-EXIT", "x": "PE 26050 46 lots \u00b7 56.15 \u2192 61.15 = +5.00 pts / \u20b9+14,950 \u00b7 COUNCIL BE_LOCK \u00b7 capital \u20b9184,386", "mkt_t": 1796715171.0878975}
+{"t": "13:03:42", "k": "SPIKE", "x": "straddle 26050 +8.9 over theta in 5 min \u2014 PE leg carries it (58.5, delta -0.558\u2192-0.617, gamma 0.0037)", "mkt_t": 1796715222.3398573}
+{"t": "13:05:02", "k": "PREMIUM", "x": "26050 CE costs 32.5 at index 26022; it cost 28.9 here at 13:00. +2.7 more than decay allows", "mkt_t": 1796715302.0870733}
+{"t": "13:08:10", "k": "SPIKE", "x": "straddle 26050 +8.4 over theta in 5 min \u2014 PE leg carries it (66.9, delta -0.618\u2192-0.659, gamma 0.0035)", "mkt_t": 1796715490.3070955}
+{"t": "13:09:52", "k": "SPIKE", "x": "straddle 26050 +8.5 over theta in 5 min \u2014 PE leg carries it (59.7, delta -0.574\u2192-0.624, gamma 0.00368)", "mkt_t": 1796715592.7392232}
+{"t": "13:11:01", "k": "PREMIUM", "x": "26000 PE costs 34.8 at index 26010; it cost 33.5 here at 13:03 and the index has sat here since. +1.9 more than decay allows", "mkt_t": 1796715661.549089}
+{"t": "13:13:25", "k": "RAW-ENTRY", "x": "BUY 33 lots NIFTY 26000 CE (2026-12-08) @ 83.70 \u00b7 COUNCIL EXP brk v=+26", "mkt_t": 1796715805.6118288}
+{"t": "13:13:25", "k": "ENTRY", "x": "BUY 51 lots NIFTY 26000 CE (2026-12-08) @ 83.70 \u00b7 COUNCIL EXP brk v=+26 \u00b7 via ts_c20_9y", "mkt_t": 1796715805.6118288}
+{"t": "13:13:44", "k": "RAW-EXIT", "x": "CE 26000 33 lots \u00b7 83.70 \u2192 86.05 = +2.35 pts / \u20b9+5,041 \u00b7 COUNCIL BE_LOCK \u00b7 capital \u20b9189,427", "mkt_t": 1796715824.0056655}
+{"t": "13:13:44", "k": "EXIT", "x": "CE 26000 51 lots \u00b7 83.70 \u2192 86.05 = +2.35 pts / \u20b9+7,790 \u00b7 COUNCIL BE_LOCK \u00b7 via ts_c20_9y \u00b7 capital \u20b9286,888", "mkt_t": 1796715824.0056655}
+{"t": "13:18:41", "k": "SPIKE", "x": "straddle 26050 +7.8 over theta in 5 min \u2014 PE leg carries it (51.8, delta -0.369\u2192-0.582, gamma 0.00386)", "mkt_t": 1796716121.009696}
+{"t": "13:19:01", "k": "PREMIUM", "x": "26000 PE costs 28.4 at index 26023; it cost 24.0 here at 13:13. +4.9 more than decay allows", "mkt_t": 1796716141.9005973}
+{"t": "13:21:54", "k": "SPIKE", "x": "straddle 26050 +14.5 over theta in 5 min \u2014 PE leg carries it (65.1, delta -0.474\u2192-0.65, gamma 0.00354)", "mkt_t": 1796716314.8859684}
+{"t": "13:28:01", "k": "PREMIUM", "x": "26050 CE costs 27.6 at index 26011; it cost 25.6 here at 13:21 and the index has sat here since. +3.1 more than decay allows", "mkt_t": 1796716681.4677238}
+{"t": "13:28:31", "k": "RAW-ENTRY", "x": "BUY 50 lots NIFTY 26000 CE (2026-12-08) @ 57.75 \u00b7 COUNCIL EXP brk v=+20", "mkt_t": 1796716711.1730418}
+{"t": "13:28:31", "k": "ENTRY", "x": "BUY 76 lots NIFTY 26000 CE (2026-12-08) @ 57.75 \u00b7 COUNCIL EXP brk v=+20 \u00b7 via ts_c20_9y", "mkt_t": 1796716711.1730418}
+{"t": "13:29:04", "k": "RAW-EXIT", "x": "CE 26000 50 lots \u00b7 57.75 \u2192 48.55 = -9.20 pts / \u20b9-29,900 \u00b7 COUNCIL SL \u00b7 capital \u20b9159,527", "mkt_t": 1796716744.0203187}
+{"t": "13:29:04", "k": "EXIT", "x": "CE 26000 76 lots \u00b7 57.75 \u2192 48.55 = -9.20 pts / \u20b9-45,448 \u00b7 COUNCIL SL \u00b7 via ts_c20_9y \u00b7 capital \u20b9241,440", "mkt_t": 1796716744.0203187}
+{"t": "13:31:03", "k": "SPIKE", "x": "straddle 26050 +8.2 over theta in 5 min \u2014 PE leg carries it (60.3, delta -0.613\u2192-0.659, gamma 0.00389)", "mkt_t": 1796716863.2546551}
+{"t": "13:32:44", "k": "SPIKE", "x": "straddle 26050 +11.3 over theta in 5 min \u2014 PE leg carries it (65.7, delta -0.606\u2192-0.681, gamma 0.00369)", "mkt_t": 1796716964.2619858}
+{"t": "13:34:20", "k": "SYSTEM", "x": "engine slow: median step 193 ms in the last minute (223 steps); most time in books 21 %, pre-books 14 %", "mkt_t": 1796717060.148354}
+{"t": "13:34:38", "k": "SPIKE", "x": "straddle 26050 +8.8 over theta in 5 min \u2014 PE leg carries it (62.9, delta -0.627\u2192-0.682, gamma 0.00386)", "mkt_t": 1796717078.7863564}
+{"t": "13:36:27", "k": "SPIKE", "x": "straddle 26050 +13.8 over theta in 5 min \u2014 PE leg carries it (78.1, delta -0.687\u2192-0.733, gamma 0.0035)", "mkt_t": 1796717187.3312247}
+{"t": "13:37:36", "k": "ENTRY", "x": "BUY 54 lots NIFTY 26050 PE (2026-12-08) @ 68.40 \u00b7 spot 25989.5 came back to the broken 12-min low 25991.3 and held (+1.8 pts) after running 5+ \u00b7 via apex_edge", "mkt_t": 1796717256.1430135}
+{"t": "13:38:57", "k": "SHIFT", "x": "ATM rolled 26050 \u2192 26000: straddle 82.0 \u2192 71.0 (spot settled at the new strike)", "mkt_t": 1796717337.2624168}
+{"t": "13:42:42", "k": "EXIT", "x": "PE 26050 54 lots \u00b7 68.40 \u2192 60.10 = -8.30 pts / \u20b9-29,133 \u00b7 STOP (premium -12.1 %) \u00b7 via apex_edge \u00b7 capital \u20b9212,307", "mkt_t": 1796717562.124704}
+{"t": "13:43:02", "k": "RAW-ENTRY", "x": "BUY 60 lots NIFTY 26000 CE (2026-12-08) @ 40.70 \u00b7 COUNCIL EXP brk v=+20", "mkt_t": 1796717582.461639}
+{"t": "13:43:04", "k": "PREMIUM", "x": "26000 CE costs 40.1 at index 25994; it cost 38.5 here at 13:35. +3.5 more than decay allows", "mkt_t": 1796717584.9687}
+{"t": "13:45:26", "k": "RAW-EXIT", "x": "CE 26000 60 lots \u00b7 40.70 \u2192 41.70 = +1.00 pts / \u20b9+3,900 \u00b7 COUNCIL BE_LOCK \u00b7 capital \u20b9163,427", "mkt_t": 1796717726.5759149}
+{"t": "13:48:01", "k": "PREMIUM", "x": "25950 PE costs 16.1 at index 25989; it cost 12.7 here at 13:43. +2.8 more than decay allows", "mkt_t": 1796717881.4358532}
+{"t": "13:51:01", "k": "PREMIUM", "x": "26000 CE costs 35.8 at index 25997; it cost 37.1 here at 13:46 and the index has sat here since. +1.8 more than decay allows", "mkt_t": 1796718061.6095347}
+{"t": "14:04:51", "k": "RAW-ENTRY", "x": "BUY 62 lots NIFTY 26000 PE (2026-12-08) @ 40.15 \u00b7 COUNCIL EXP brk v=-20", "mkt_t": 1796718891.3065662}
+{"t": "14:04:51", "k": "ENTRY", "x": "BUY 81 lots NIFTY 26000 PE (2026-12-08) @ 40.15 \u00b7 COUNCIL EXP brk v=-20 \u00b7 via ts_c20_9y", "mkt_t": 1796718891.3065662}
+{"t": "14:05:29", "k": "RAW-EXIT", "x": "PE 26000 62 lots \u00b7 40.15 \u2192 34.20 = -5.95 pts / \u20b9-23,978 \u00b7 COUNCIL SL \u00b7 capital \u20b9139,448", "mkt_t": 1796718929.064871}
+{"t": "14:05:29", "k": "EXIT", "x": "PE 26000 81 lots \u00b7 40.15 \u2192 34.20 = -5.95 pts / \u20b9-31,327 \u00b7 COUNCIL SL \u00b7 via ts_c20_9y \u00b7 capital \u20b9180,980", "mkt_t": 1796718929.064871}
+{"t": "14:09:02", "k": "PREMIUM", "x": "25950 PE costs 13.5 at index 25984; it cost 13.1 here at 14:00 and the index has sat here since. +1.8 more than decay allows", "mkt_t": 1796719142.110951}
+{"t": "14:12:01", "k": "PREMIUM", "x": "26000 CE costs 28.6 at index 25982; it cost 25.3 here at 14:07. +3.8 more than decay allows", "mkt_t": 1796719321.8845017}
+{"t": "14:19:04", "k": "RAW-ENTRY", "x": "BUY 55 lots NIFTY 26000 PE (2026-12-08) @ 38.90 \u00b7 COUNCIL EXP brk v=-21", "mkt_t": 1796719744.3381295}
+{"t": "14:19:06", "k": "SPIKE", "x": "straddle 26000 +10.0 over theta in 5 min \u2014 PE leg carries it (39.8, delta -0.546\u2192-0.63, gamma 0.00558)", "mkt_t": 1796719746.37359}
+{"t": "14:19:57", "k": "RAW-EXIT", "x": "PE 26000 55 lots \u00b7 38.90 \u2192 40.10 = +1.20 pts / \u20b9+4,290 \u00b7 COUNCIL BE_LOCK \u00b7 capital \u20b9143,738", "mkt_t": 1796719797.0672824}
+{"t": "14:20:58", "k": "RAW-ENTRY", "x": "BUY 43 lots NIFTY 26000 PE (2026-12-08) @ 51.05 \u00b7 COUNCIL EXP brk v=-28", "mkt_t": 1796719858.392919}
+{"t": "14:21:02", "k": "SPIKE", "x": "straddle 26000 +18.0 over theta in 5 min \u2014 PE leg carries it (50.8, delta -0.503\u2192-0.721, gamma 0.00503)", "mkt_t": 1796719862.8190677}
+{"t": "14:22:29", "k": "RAW-EXIT", "x": "PE 26000 43 lots \u00b7 51.05 \u2192 42.50 = -8.55 pts / \u20b9-23,897 \u00b7 COUNCIL SL \u00b7 capital \u20b9119,841", "mkt_t": 1796719949.3970735}
+{"t": "14:22:45", "k": "SPIKE", "x": "straddle 26000 +11.0 over theta in 5 min \u2014 PE leg carries it (41.2, delta -0.522\u2192-0.649, gamma 0.00558)", "mkt_t": 1796719965.7431026}
+{"t": "14:25:02", "k": "PREMIUM", "x": "25950 PE costs 16.2 at index 25964; it cost 15.8 here at 14:20. +2.0 more than decay allows", "mkt_t": 1796720102.330955}
+{"t": "14:28:20", "k": "SYSTEM", "x": "engine slow: median step 178 ms in the last minute (218 steps); most time in books 19 %, pre-books 15 %", "mkt_t": 1796720300.0529838}
+{"t": "14:29:15", "k": "RAW-ENTRY", "x": "BUY 69 lots NIFTY 26000 CE (2026-12-08) @ 26.40 \u00b7 COUNCIL EXP brk v=+23", "mkt_t": 1796720355.907386}
+{"t": "14:29:15", "k": "ENTRY", "x": "BUY 105 lots NIFTY 26000 CE (2026-12-08) @ 26.40 \u00b7 COUNCIL EXP brk v=+23 \u00b7 via ts_c20_9y", "mkt_t": 1796720355.907386}
+{"t": "14:30:05", "k": "RAW-EXIT", "x": "CE 26000 69 lots \u00b7 26.40 \u2192 25.85 = -0.55 pts / \u20b9-2,467 \u00b7 COUNCIL BE_LOCK \u00b7 capital \u20b9117,374", "mkt_t": 1796720405.6586416}
+{"t": "14:30:05", "k": "EXIT", "x": "CE 26000 105 lots \u00b7 26.40 \u2192 25.85 = -0.55 pts / \u20b9-3,754 \u00b7 COUNCIL BE_LOCK \u00b7 via ts_c20_9y \u00b7 capital \u20b9177,226", "mkt_t": 1796720405.6586416}
+{"t": "14:34:20", "k": "SYSTEM", "x": "engine slow: median step 189 ms in the last minute (232 steps); most time in books 20 %, market 13 %", "mkt_t": 1796720660.104118}
+{"t": "14:40:20", "k": "SYSTEM", "x": "engine slow: median step 170 ms in the last minute (217 steps); most time in books 19 %, market 12 %", "mkt_t": 1796721020.0121248}
+{"t": "14:42:04", "k": "SPIKE", "x": "straddle 26000 +10.5 over theta in 5 min \u2014 PE leg carries it (29.6, delta -0.569\u2192-0.6, gamma 0.00705)", "mkt_t": 1796721124.355283}
+{"t": "14:50:07", "k": "SPIKE", "x": "straddle 26000 +11.8 over theta in 5 min \u2014 PE leg carries it (35.0, delta -0.521\u2192-0.695, gamma 0.00712)", "mkt_t": 1796721607.9043274}
+{"t": "14:50:19", "k": "SYSTEM", "x": "engine slow: median step 194 ms in the last minute (229 steps); most time in books 19 %, market 14 %", "mkt_t": 1796721619.0293036}
+{"t": "14:53:16", "k": "SPIKE", "x": "straddle 26000 +13.4 over theta in 5 min \u2014 PE leg carries it (39.5, delta -0.527\u2192-0.752, gamma 0.00664)", "mkt_t": 1796721796.066069}
+{"t": "14:55:20", "k": "SYSTEM", "x": "engine slow: median step 156 ms in the last minute (225 steps); most time in books 18 %, pre-books 14 %", "mkt_t": 1796721920.1991715}
+{"t": "15:00:21", "k": "SPIKE", "x": "straddle 26000 +14.9 over theta in 5 min \u2014 PE leg carries it (53.8, delta -0.786\u2192-0.875, gamma 0.00465)", "mkt_t": 1796722221.8904757}
+{"t": "15:02:14", "k": "SPIKE", "x": "straddle 26000 +34.1 over theta in 5 min \u2014 PE leg carries it (66.2, delta -0.703\u2192-0.914, gamma 0.00334)", "mkt_t": 1796722334.6808965}
+{"t": "15:02:20", "k": "SYSTEM", "x": "engine slow: median step 245 ms in the last minute (188 steps); most time in books 18 %, pre-books 14 %", "mkt_t": 1796722340.3008778}
+{"t": "15:03:44", "k": "SHIFT", "x": "ATM rolled 26000 \u2192 25900: straddle 80.1 \u2192 32.8 (spot settled at the new strike)", "mkt_t": 1796722424.633205}
+{"t": "15:08:01", "k": "PREMIUM", "x": "25950 CE costs 5.0 at index 25927; it cost 4.6 here at 15:02. +2.2 more than decay allows", "mkt_t": 1796722681.2953417}
+{"t": "15:08:46", "k": "SPIKE", "x": "straddle 25900 +13.5 over theta in 5 min \u2014 CE leg carries it (39.6, delta 0.749\u21920.899, gamma 0.0059)", "mkt_t": 1796722726.7078521}
+{"t": "15:13:59", "k": "SPIKE", "x": "straddle 25900 +12.8 over theta in 5 min \u2014 CE leg carries it (47.0, delta 0.887\u21920.94, gamma 0.00399)", "mkt_t": 1796723039.6622615}
+{"t": "15:16:04", "k": "SHIFT", "x": "ATM rolled 25900 \u2192 25950: straddle 38.3 \u2192 19.1 (spot settled at the new strike)", "mkt_t": 1796723164.6528158}
+{"t": "15:30:54", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 54 s while the future moved +6", "mkt_t": 1796724054.648971}
+{"t": "15:30:55", "k": "SPIKE", "x": "straddle 25950 +47.6 over theta in 5 min \u2014 CE leg carries it (0.4, delta 0.067\u21920.99, gamma 0.0)", "mkt_t": 1796724055.5219405}
+{"t": "15:30:56", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796724056.139851}
+{"t": "15:31:02", "k": "DATA", "x": "NIFTY index not trusted: spot 26066.7 is -151 pts off its usual spread to the future", "mkt_t": 1796724062.4394019}
+{"t": "15:31:59", "k": "DATA", "x": "no trade for 120 s on hero contract(s): 26000 CE, 26000 PE, 26050 CE, 26050 PE, 26100 CE, 26100 PE, 26150 CE, 26150 PE, 26200 CE, 26200 PE", "mkt_t": 1796724119.0021052}
+{"t": "15:32:01", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796724121.456261}
+{"t": "15:32:02", "k": "DATA", "x": "no trade for 120 s on hero contract(s): 25900 CE, 25900 PE, 25950 CE, 25950 PE", "mkt_t": 1796724122.2537298}
+{"t": "15:32:08", "k": "DATA", "x": "no trade for 120 s on hero contract(s): 25850 CE, 25850 PE", "mkt_t": 1796724128.5063355}
+{"t": "15:32:41", "k": "DATA", "x": "no trade for 120 s on hero contract(s): 25800 CE, 25800 PE", "mkt_t": 1796724161.8730187}
+{"t": "15:32:43", "k": "DATA", "x": "no trade for 120 s on hero contract(s): 26050 CE, 26050 PE", "mkt_t": 1796724163.974394}
+{"t": "15:33:32", "k": "DATA", "x": "no trade for 120 s on hero contract(s): 25800 CE, 25800 PE", "mkt_t": 1796724212.1625242}
+{"t": "15:33:48", "k": "DATA", "x": "no trade for 120 s on hero contract(s): 26050 CE, 26050 PE", "mkt_t": 1796724228.863613}
+{"t": "15:34:11", "k": "DATA", "x": "no trade for 120 s on hero contract(s): 25800 CE, 25800 PE", "mkt_t": 1796724251.8900375}
+{"t": "15:34:18", "k": "DATA", "x": "no trade for 120 s on hero contract(s): 26050 CE, 26050 PE", "mkt_t": 1796724258.0861404}
+{"t": "15:34:22", "k": "DATA", "x": "no trade for 120 s on hero contract(s): 25800 CE, 25800 PE", "mkt_t": 1796724262.2307904}
+{"t": "15:34:23", "k": "DATA", "x": "no trade for 120 s on hero contract(s): 26050 CE, 26050 PE", "mkt_t": 1796724263.2938218}
+{"t": "15:41:06", "k": "LEARN", "x": "2026-12-08: champion next session conductor, gates none, status COLLECTING", "mkt_t": 1796724666.0436683}
