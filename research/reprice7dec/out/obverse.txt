@@ -1,0 +1,62 @@
+
+================ calls: 289 events; opposite option known for 289 ================
+opposite option: fell beyond decay in 88% of events, median -3.12 pts; fell by more than this one grew in 46%
+--- all days
+  all                                   n= 289  lost  42.9%  won  43.6%  30-min   -3.7%  | halves won   47% of 133 /   41% of 156
+  opposite fell faster than this grew   n= 133  lost  41.4%  won  42.1%  30-min   -0.1%  | halves won   43% of  58 /   41% of  75
+  opposite fell, but by less            n= 120  lost  45.0%  won  45.0%  30-min   -3.7%  | halves won   50% of  54 /   41% of  66
+  opposite also dearer than fair        n=  36  lost  41.7%  won  44.4%  30-min  -17.6%  | halves won   48% of  21 /   40% of  15
+  panel word: lean (fell 1/2 bar+)      n= 228  lost  42.1%  won  43.9%  30-min   -2.2%  | halves won   47% of 103 /   42% of 125
+  panel word: alone (about fair)        n=  37  lost  48.6%  won  40.5%  30-min   -0.9%  | halves won   46% of  13 /   38% of  24
+  panel word: both (dearer too)         n=  24  lost  41.7%  won  45.8%  30-min  -23.0%  | halves won   47% of  17 /   43% of   7
+  third, fell most (below -4.3)        n=  97  lost  33.0%  won  45.4%  30-min   +0.1%  | halves won   37% of  41 /   52% of  56
+  third, middle                         n=  96  lost  52.1%  won  39.6%  30-min   -2.2%  | halves won   53% of  45 /   27% of  51
+  third, fell least (above -2.0)       n=  96  lost  43.8%  won  45.8%  30-min   -9.2%  | halves won   49% of  47 /   43% of  49
+  rank correlation, opposite's extra with the 30-minute result: -0.114
+--- non-expiry days
+  all                                   n= 221  lost  42.1%  won  40.3%  30-min   +0.9%  | halves won   43% of  96 /   38% of 125
+  opposite fell faster than this grew   n= 115  lost  40.0%  won  40.9%  30-min   +1.9%  | halves won   43% of  47 /   40% of  68
+  opposite fell, but by less            n=  90  lost  45.6%  won  41.1%  30-min   -1.3%  | halves won   45% of  40 /   38% of  50
+  opposite also dearer than fair        n=  16  lost  37.5%  won  31.2%  30-min   +5.9%  | halves won   33% of   9 /   29% of   7
+  panel word: lean (fell 1/2 bar+)      n= 188  lost  41.5%  won  41.5%  30-min   +1.2%  | halves won   44% of  81 /   39% of 107
+  panel word: alone (about fair)        n=  24  lost  50.0%  won  33.3%  30-min   -5.2%  | halves won   33% of   9 /   33% of  15
+  panel word: both (dearer too)         n=   9  lost  33.3%  won  33.3%  30-min  +10.7%  | halves won   33% of   6 /   33% of   3
+--- expiry days
+  all                                   n=  68  lost  45.6%  won  54.4%  30-min  -18.8%  | halves won   57% of  37 /   52% of  31
+  opposite fell faster than this grew   n=  18  lost  50.0%  won  50.0%  30-min  -12.7%  | halves won   45% of  11 /   57% of   7
+  opposite fell, but by less            n=  30  lost  43.3%  won  56.7%  30-min  -10.7%  | halves won   64% of  14 /   50% of  16
+  opposite also dearer than fair        n=  20  lost  45.0%  won  55.0%  30-min  -36.4%  | halves won   58% of  12 /   50% of   8
+  panel word: lean (fell 1/2 bar+)      n=  40  lost  45.0%  won  55.0%  30-min  -18.0%  | halves won   55% of  22 /   56% of  18
+  panel word: alone (about fair)        n=  13  lost  46.2%  won  53.8%  30-min   +7.0%  | halves won   75% of   4 /   44% of   9
+  panel word: both (dearer too)         n=  15  lost  46.7%  won  53.3%  30-min  -43.3%  | halves won   55% of  11 /   50% of   4
+
+================ puts: 231 events; opposite option known for 231 ================
+opposite option: fell beyond decay in 82% of events, median -3.02 pts; fell by more than this one grew in 49%
+--- all days
+  all                                   n= 231  lost  49.8%  won  38.1%  30-min   -3.4%  | halves won   38% of 115 /   38% of 116
+  opposite fell faster than this grew   n= 113  lost  47.8%  won  36.3%  30-min   -1.7%  | halves won   37% of  54 /   36% of  59
+  opposite fell, but by less            n=  77  lost  53.2%  won  36.4%  30-min   -4.6%  | halves won   38% of  40 /   35% of  37
+  opposite also dearer than fair        n=  41  lost  48.8%  won  46.3%  30-min   -6.1%  | halves won   43% of  21 /   50% of  20
+  panel word: lean (fell 1/2 bar+)      n= 169  lost  48.5%  won  36.7%  30-min   -1.6%  | halves won   37% of  82 /   37% of  87
+  panel word: alone (about fair)        n=  35  lost  60.0%  won  31.4%  30-min  -10.1%  | halves won   33% of  18 /   29% of  17
+  panel word: both (dearer too)         n=  27  lost  44.4%  won  55.6%  30-min   -6.6%  | halves won   53% of  15 /   58% of  12
+  third, fell most (below -4.1)        n=  77  lost  45.5%  won  36.4%  30-min   +2.3%  | halves won   38% of  34 /   35% of  43
+  third, middle                         n=  77  lost  51.9%  won  35.1%  30-min   -3.6%  | halves won   35% of  40 /   35% of  37
+  third, fell least (above -1.5)       n=  77  lost  51.9%  won  42.9%  30-min   -9.1%  | halves won   41% of  41 /   44% of  36
+  rank correlation, opposite's extra with the 30-minute result: -0.081
+--- non-expiry days
+  all                                   n= 177  lost  50.3%  won  33.9%  30-min   -4.7%  | halves won   32% of  84 /   35% of  93
+  opposite fell faster than this grew   n=  99  lost  48.5%  won  33.3%  30-min   -3.6%  | halves won   34% of  47 /   33% of  52
+  opposite fell, but by less            n=  53  lost  52.8%  won  32.1%  30-min   -4.3%  | halves won   28% of  25 /   36% of  28
+  opposite also dearer than fair        n=  25  lost  52.0%  won  40.0%  30-min   -9.5%  | halves won   33% of  12 /   46% of  13
+  panel word: lean (fell 1/2 bar+)      n= 140  lost  50.0%  won  32.1%  30-min   -4.1%  | halves won   30% of  66 /   34% of  74
+  panel word: alone (about fair)        n=  23  lost  52.2%  won  34.8%  30-min   -4.1%  | halves won   27% of  11 /   42% of  12
+  panel word: both (dearer too)         n=  14  lost  50.0%  won  50.0%  30-min  -11.0%  | halves won   57% of   7 /   43% of   7
+--- expiry days
+  all                                   n=  54  lost  48.1%  won  51.9%  30-min   +0.5%  | halves won   55% of  31 /   48% of  23
+  opposite fell faster than this grew   n=  14  lost  42.9%  won  57.1%  30-min  +11.9%  | halves won   57% of   7 /   57% of   7
+  opposite fell, but by less            n=  24  lost  54.2%  won  45.8%  30-min   -5.3%  | halves won   53% of  15 /   33% of   9
+  opposite also dearer than fair        n=  16  lost  43.8%  won  56.2%  30-min   -0.7%  | halves won   56% of   9 /   57% of   7
+  panel word: lean (fell 1/2 bar+)      n=  29  lost  41.4%  won  58.6%  30-min  +10.8%  | halves won   62% of  16 /   54% of  13
+  panel word: alone (about fair)        n=  12  lost  75.0%  won  25.0%  30-min  -21.5%  | halves won   43% of   7 /    0% of   5
+  panel word: both (dearer too)         n=  13  lost  38.5%  won  61.5%  30-min   -1.9%  | halves won   50% of   8 /   80% of   5

@@ -1,0 +1,29 @@
+A. THE ACCOUNT AS IT STANDS, 31 recorded days 2026-10-21 to 2026-12-04 (in-sample for the system; halves by date)
+rule                               trades losing  lost per trade   day sum  1st half  2nd half lost 1st lost 2nd  a day
+all trades (today)                    222     97   44%    +4.95%   +2080.9   +1407.9    +672.9      48%      39%   7.16
+day: take only WITH                    99     39   39%    +4.93%    +502.3    +414.5     +87.8      40%      38%   3.19
+day: refuse AGAINST                   191     83   43%    +4.98%   +1813.2   +1350.6    +462.5      48%      39%   6.16
+5-day: take only WITH                  76     30   39%    +4.74%    +411.4    +223.9    +187.6      44%      33%   2.45
+5-day: refuse AGAINST                 200     87   44%    +4.14%   +1169.2    +613.4    +555.8      48%      39%   6.45
+both: take only WITH                   45     17   38%    +5.73%    +260.4    +173.6     +86.8      42%      29%   1.45
+near support, day                      49     23   47%    +7.54%    +407.8    +274.6    +133.3      52%      42%   1.58
+near support, 5-day                    21     11   52%    +2.37%     +48.3     -10.1     +58.4      67%      33%   0.68
+-- only the AGAINST trades, day        31     14   45%    +4.78%    +181.9     -15.1    +197.0      50%      41%   1.00
+-- only the BETWEEN trades, day        92     44   48%    +5.04%    +749.2    +427.2    +322.0      57%      39%   2.97
+-- only the AGAINST trades, 5-day      22     10   45%   +12.31%    +296.7    +202.9     +93.8      50%      42%   0.71
+-- only the BETWEEN trades, 5-day     124     57   46%    +3.78%    +519.6    +236.2    +283.4      51%      42%   4.00
+
+B. THE LEADER'S PATTERN ON FOUR YEARS, 690 sessions 2022-11-30 to 2026-10-16 (model option; 1st half = before 2025, 2nd = 2025-26)
+rule                               trades losing  lost per trade   day sum  1st half  2nd half lost 1st lost 2nd  a day
+all trades (today)                   2547   1680   66%    +0.15%    +228.2    +652.2    -424.0      65%      67%   3.69
+day: take only WITH                   915    607   66%    +0.16%     -63.2     -45.2     -18.0      65%      68%   1.33
+day: refuse AGAINST                  2437   1619   66%    +0.04%     -39.4    +623.7    -663.1      65%      68%   3.53
+5-day: take only WITH                 743    490   66%    -0.22%    -288.5    +154.6    -443.1      63%      70%   1.08
+5-day: refuse AGAINST                2158   1421   66%    +0.26%    +384.9   +1067.4    -682.6      64%      68%   3.13
+both: take only WITH                  391    261   67%    -0.56%    -281.6      -6.6    -275.0      63%      70%   0.57
+near support, day                     822    548   67%    -0.28%    -264.8     +20.6    -285.4      66%      68%   1.19
+near support, 5-day                   273    162   59%    +2.66%    +711.5    +414.8    +296.7      60%      58%   0.40
+-- only the AGAINST trades, day       110     61   55%    +2.57%    +294.7      +7.9    +286.8      56%      55%   0.16
+-- only the BETWEEN trades, day      1520   1011   67%    -0.04%    +161.6    +777.4    -615.9      66%      68%   2.20
+-- only the AGAINST trades, 5-day     389    259   67%    -0.44%    -188.9    -424.1    +235.2      71%      62%   0.56
+-- only the BETWEEN trades, 5-day    1413    930   66%    +0.50%    +795.5    +903.2    -107.7      65%      67%   2.05

@@ -1,0 +1,14 @@
+48 earlier expiry days, 2025-11-18 to 2026-10-13 (halves split at 2026-05-05); 659 recorded entries, 0 without a cached window, 0 whose re-walk differs from the recorded result
+exit                                       trades losing  won   mean    day sum   1st half 2nd half  worst | same-side rule: trades losing  day sum   1st / 2nd
+as recorded (c20_9y on expiry day)           659    443  33%  -0.79    -741.3    -557.5   -183.7  -83.1 |                  451    297    -30.6   -189.2 /  +158.6
+take profit +40 %                            659    439  33%  -0.41    -706.7    -331.6   -375.1  -81.1 |                  451    296   -172.9   -142.6 /   -30.3
+take profit +60 % (the live leader)          659    443  33%  -0.69    -742.1    -538.4   -203.8  -81.8 |                  451    297    -71.5   -197.1 /  +125.7
+take profit +100 %                           659    443  33%  -0.71    -688.1    -555.4   -132.7  -83.1 |                  451    297    +29.7   -181.8 /  +211.5
+floor keeps 70 % from +40 % (was +60 %)      659    439  33%  -0.57    -669.7    -498.5   -171.2  -81.8 |                  451    296    -13.2   -248.3 /  +235.0
+floor keeps 85 % from +60 %                  659    443  33%  -0.83    -768.7    -587.5   -181.2  -82.6 |                  451    297   -123.9   -265.5 /  +141.6
+break-even floor from +8 % (was +15 %)       659    457  31%  -0.72    -430.8    -519.8    +89.0  -88.0 |                  438    303     -4.8    -77.0 /   +72.2
+no premium trail (forward trail only)        659    443  33%  -1.00    -849.5    -588.3   -261.3  -83.1 |                  451    297   -138.1   -223.2 /   +85.1
+stop 10 % (was 15 %)                         659    486  26%  -0.81    -562.1    -639.8    +77.7  -75.4 |                  434    314    +62.9   -291.4 /  +354.3
+stop 20 %                                    659    430  35%  -0.94    -818.2    -549.3   -268.9  -88.9 |                  461    292   +192.0   -124.0 /  +315.9
+forward trail 15 points (was 25)             659    430  35%  -0.27    -273.6    -441.2   +167.6  -70.8 |                  452    291    +63.2   -371.8 /  +435.0
+forward trail 40 points                      659    457  31%  -0.63    -776.8    -588.2   -188.6  -77.4 |                  452    309   -220.7   -294.5 /   +73.8

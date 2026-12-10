@@ -1,0 +1,36 @@
+
+the leader's pattern, same-side rule: found 1094 trades (mean +0.38 %), judged 1035 trades (mean +0.02 %)
+  options cheap or dear against recent movement (VIX's implied day move / usual range): thirds cut at 0.91 and 1.10
+    lowest third   found:  365 trades  36 % won  +1.32 | judged:  221 trades  37 % won  +0.89
+    middle third   found:  364 trades  34 % won  +0.04 | judged:  373 trades  29 % won  -0.80
+    highest third  found:  365 trades  35 % won  -0.21 | judged:  441 trades  34 % won  +0.28
+  the VIX level: thirds cut at 12.75 and 15.10
+    lowest third   found:  365 trades  35 % won  +0.52 | judged:  316 trades  35 % won  +0.95
+    middle third   found:  367 trades  35 % won  +0.81 | judged:  138 trades  31 % won  -0.00
+    highest third  found:  362 trades  35 % won  -0.19 | judged:  581 trades  32 % won  -0.48   <== below zero in both
+  VIX against its 14-day middle: thirds cut at -0.04 and 0.08
+    lowest third   found:  367 trades  35 % won  +0.80 | judged:  409 trades  34 % won  +0.85
+    middle third   found:  362 trades  35 % won  +0.23 | judged:  380 trades  29 % won  -1.27
+    highest third  found:  365 trades  35 % won  +0.13 | judged:  246 trades  37 % won  +0.66
+  yesterday's range against the usual: thirds cut at 0.95 and 1.29
+    lowest third   found:  365 trades  38 % won  +0.96 | judged:  341 trades  34 % won  +0.14
+    middle third   found:  367 trades  35 % won  +0.34 | judged:  374 trades  35 % won  +0.57
+    highest third  found:  362 trades  32 % won  -0.15 | judged:  320 trades  30 % won  -0.73   <== below zero in both
+
+the noise-area breakout: found 820 trades (mean +0.60 %), judged 713 trades (mean +0.95 %)
+  options cheap or dear against recent movement (VIX's implied day move / usual range): thirds cut at 0.92 and 1.11
+    lowest third   found:  276 trades  38 % won  +2.96 | judged:  187 trades  39 % won  +2.53   <== above +1 % in both
+    middle third   found:  273 trades  27 % won  -1.65 | judged:  248 trades  32 % won  +0.06
+    highest third  found:  271 trades  34 % won  +0.45 | judged:  278 trades  38 % won  +0.67
+  the VIX level: thirds cut at 11.78 and 14.42
+    lowest third   found:  274 trades  36 % won  +1.08 | judged:  246 trades  37 % won  +2.33   <== above +1 % in both
+    middle third   found:  273 trades  33 % won  +1.00 | judged:  118 trades  36 % won  +2.07
+    highest third  found:  273 trades  30 % won  -0.29 | judged:  349 trades  36 % won  -0.41   <== below zero in both
+  VIX against its 14-day middle: thirds cut at -0.06 and 0.05
+    lowest third   found:  275 trades  34 % won  +0.06 | judged:  255 trades  44 % won  +3.03
+    middle third   found:  274 trades  34 % won  +0.45 | judged:  247 trades  32 % won  -0.60
+    highest third  found:  271 trades  31 % won  +1.29 | judged:  211 trades  32 % won  +0.24
+  yesterday's range against the usual: thirds cut at 0.93 and 1.29
+    lowest third   found:  274 trades  37 % won  +1.25 | judged:  233 trades  37 % won  +0.86
+    middle third   found:  274 trades  35 % won  +1.99 | judged:  277 trades  39 % won  +2.51   <== above +1 % in both
+    highest third  found:  272 trades  27 % won  -1.47 | judged:  203 trades  31 % won  -1.09   <== below zero in both

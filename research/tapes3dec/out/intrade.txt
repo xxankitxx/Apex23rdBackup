@@ -1,0 +1,24 @@
+31 taped days, the leader's 188 trades (99 losing); own exit = today's behaviour
+
+decision                           acted losing    total  1st half  2nd half no best day worst day helped  hurt
+own exit (today)                             99  +1550.1   +1333.1    +217.0      +839.7     -67.4
+AGAINST (-4): sell                    43    109  +1067.0    +954.7    +112.2      +356.6     -64.3     21    22
+AGAINST (-4): 3 % trail from then     41    104  +1068.9    +941.3    +127.6      +358.5     -63.6     20    21
+AGAINST (-4): sell if under entry     36    111  +1273.0   +1139.6    +133.4      +562.6     -64.3     18    18
+AGAINST (-5): sell                    23    103  +1393.5   +1205.3    +188.2      +683.1     -63.6     13    10
+AGAINST (-5): 3 % trail from then     23    101  +1420.1   +1225.5    +194.6      +709.7     -65.4     14     9
+AGAINST (-5): sell if under entry     20    105  +1414.7   +1230.4    +184.4      +704.4     -67.4     11     9
+IN FAVOUR (+4): sell                 143     85   +333.6    +166.5    +167.1      +163.1     -27.1     77    66
+IN FAVOUR (+4): 3 % trail from then   143     84   +368.9    +227.0    +141.9      +181.2     -49.6     82    61
+IN FAVOUR (+4): sell if under entry    51    120   +926.0    +800.6    +125.3      +525.1     -46.1     29    22
+IN FAVOUR (+5): sell                 109     80   +490.0    +272.6    +217.3      +249.4     -53.5     58    51
+IN FAVOUR (+5): 3 % trail from then   109     85   +595.8    +439.7    +156.1      +304.6     -52.1     61    48
+IN FAVOUR (+5): sell if under entry    26    109  +1059.2    +838.1    +221.1      +747.7     -58.7     15    11
+
+FOR THE SCREEN: after the first such second, what the option still did up to the trade's own exit (% of the entry price)
+reading          trades of them lost at that second still to come fell further  1st half  2nd half median s into trade
+AGAINST (-4)         43          63%          -3.8%         +9.3%          49%    +11.5%     +5.3%                 122
+AGAINST (-5)         23          70%          -4.5%         +3.0%          57%     +4.2%     -1.4%                 140
+IN FAVOUR (+4)      144          45%          +3.5%         +4.9%          53%     +9.2%     -0.4%                  81
+IN FAVOUR (+5)      109          41%          +6.0%         +5.6%          53%     +9.4%     -0.6%                 148
+neither reading: 27 trades, 74 % lost, mean -4.8 %;   all trades: 53 % lost, mean +5.2 %

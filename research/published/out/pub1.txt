@@ -1,0 +1,14 @@
+741 non-expiry sessions, 2022-12-20 to 2026-10-16; found before 2025-01-01, judged after
+  strategy                                                   | found: trades  won   mean   t   day sum | judged: trades  won   mean    t   day sum | by year (mean % a trade)
+  N noise-area break, checked every minute                   |    820  33 %  +0.60  +0.9   +541.8 |    713  36 %  +0.95  +1.5   +746.4 | 2022:+9.1 2023:+0.2 2024:+0.7 2025:+0.8 2026:+1.2   <== above zero in both
+  N noise-area break, checked on the half hours              |    379  35 %  +0.31  +0.3    +80.9 |    310  40 %  +1.83  +1.9   +560.2 | 2022:+14.2 2023:-0.6 2024:+1.0 2025:+1.1 2026:+2.9   <== above zero in both
+  N noise-area break, half hours, band x 1.5                 |    244  39 %  +1.70  +1.3   +407.8 |    216  40 %  +1.21  +1.2   +249.4 | 2022:-0.7 2023:+2.1 2024:+1.4 2025:-0.2 2026:+3.2   <== above zero in both
+  N noise-area break, half hours, held to the close          |    349  26 %  +2.51  +1.2   +826.2 |    290  32 %  +2.35  +1.2   +687.5 | 2022:+49.3 2023:+2.1 2024:+1.8 2025:+1.8 2026:+3.2   <== above zero in both
+  N noise-area break, half hours, stop only + 60 % target    |    352  28 %  +0.99  +0.7   +324.1 |    291  34 %  +2.02  +1.3   +541.8 | 2022:+59.8 2023:+1.1 2024:-0.5 2025:+1.4 2026:+2.9   <== above zero in both
+  G first half hour gives the side of the last half hour     |    393  45 %  -0.36  -0.5   -140.5 |    348  44 %  -0.55  -0.9   -192.0 | 2022:-11.0 2023:+0.2 2024:-0.5 2025:-1.6 2026:+0.8
+  B the day to 14:55 gives the side of the last half hour    |    393  43 %  -0.21  -0.3    -81.6 |    348  47 %  -0.16  -0.3    -55.7 | 2022:-7.1 2023:+0.4 2024:-0.6 2025:-0.7 2026:+0.5
+  B the same, only after a move over 0.5 of a usual range    |    211  43 %  -0.09  -0.1    -19.9 |    200  43 %  -0.28  -0.3    -55.6 | 2022:-3.8 2023:+0.2 2024:-0.2 2025:-1.1 2026:+0.7
+  B the same, only after a move over 1.0 of a usual range    |     83  48 %  +2.03  +0.9   +168.3 |     96  47 %  +0.97  +0.7    +92.7 | 2022:-0.2 2023:+4.1 2024:+0.3 2025:+0.7 2026:+1.3   <== above zero in both
+  G+B first half hour and the rest of the day agree          |    208  45 %  -0.39  -0.4    -81.9 |    186  45 %  -0.26  -0.3    -49.2 | 2022:-0.2 2023:-0.6 2024:-0.1 2025:-0.7 2026:+0.3
+  F first 5-minute candle's direction, break of its range    |    339  30 %  -1.30  -1.4   -440.8 |    294  36 %  +0.68  +0.7   +201.2 | 2022:+9.0 2023:-1.5 2024:-1.2 2025:+2.0 2026:-1.0
+  F the same, held to the close                              |    339  22 %  +0.80  +0.4   +270.3 |    294  29 %  +3.87  +1.8  +1138.6 | 2022:-15.1 2023:+0.2 2024:+1.7 2025:+5.4 2026:+1.9   <== above zero in both

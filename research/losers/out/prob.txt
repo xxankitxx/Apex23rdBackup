@@ -1,0 +1,506 @@
+REPLAY c20_9y: 142 trades on 26 days, won 48.6 %, mean +5.69 %; with a score 142, with a reach card 142, with the forecast brain 111
+    conviction score  (142 trades)
+      stated     0 to    40 (mean  29.1):   11 trades, won    7 =  63.6 %, mean result  +6.45 %
+      stated    40 to    50 (mean  45.2):   10 trades, won    8 =  80.0 %, mean result +10.09 %
+      stated    50 to    60 (mean  56.2):   21 trades, won   11 =  52.4 %, mean result +10.34 %
+      stated    60 to    70 (mean  65.7):   25 trades, won    9 =  36.0 %, mean result  +1.60 %
+      stated    70 to    80 (mean  74.6):   38 trades, won   19 =  50.0 %, mean result  +6.56 %
+      stated    80 to   101 (mean  86.3):   37 trades, won   15 =  40.5 %, mean result  +3.49 %
+      tier HIGHER-ODDS       :   87 trades, won  50.6 %, mean  +6.50 %
+      tier LOWER-ODDS        :   55 trades, won  45.5 %, mean  +4.41 %
+    reach card: chance of +10 % before the stop  (142 trades)
+      stated     0 to    20 (mean  17.1):    2 trades, won    1 =  50.0 %, mean result  +3.35 %; reached +10 %: 100.0 % of them (stated  17.1, gap  +83.0)
+      stated    20 to    30 (mean  25.7):    5 trades, won    1 =  20.0 %, mean result  -4.67 %; reached +10 %:  20.0 % of them (stated  25.7, gap   -5.7)
+      stated    30 to    40 (mean  35.7):   14 trades, won    6 =  42.9 %, mean result  -1.13 %; reached +10 %:  35.7 % of them (stated  35.7, gap   +0.0)
+      stated    40 to    50 (mean  47.4):   76 trades, won   40 =  52.6 %, mean result  +6.90 %; reached +10 %:  68.4 % of them (stated  47.4, gap  +21.0)
+      stated    50 to    60 (mean  50.7):   45 trades, won   21 =  46.7 %, mean result  +7.02 %; reached +10 %:  64.4 % of them (stated  50.7, gap  +13.8)
+    reach card: chance of +20 % before the stop  (142 trades)
+      stated     0 to    20 (mean  10.1):   36 trades, won   15 =  41.7 %, mean result  +2.42 %; reached +20 %:  25.0 % of them (stated  10.1, gap  +14.9)
+      stated    20 to    30 (mean  25.3):   28 trades, won   15 =  53.6 %, mean result  +5.86 %; reached +20 %:  35.7 % of them (stated  25.3, gap  +10.4)
+      stated    30 to    40 (mean  32.9):   78 trades, won   39 =  50.0 %, mean result  +7.13 %; reached +20 %:  38.5 % of them (stated  32.9, gap   +5.5)
+    reach card: chance of +30 % before the stop  (142 trades)
+      stated     0 to    20 (mean   8.5):   76 trades, won   34 =  44.7 %, mean result  +3.07 %; reached +30 %:  13.2 % of them (stated   8.5, gap   +4.6)
+      stated    20 to    30 (mean  24.4):   66 trades, won   35 =  53.0 %, mean result  +8.70 %; reached +30 %:  34.8 % of them (stated  24.4, gap  +10.4)
+    target score 10  (142 trades)
+      stated     0 to    20 (mean  10.6):    2 trades, won    2 = 100.0 %, mean result  +5.00 %; reached +10 %:  50.0 % of them (stated  10.6, gap  +39.5)
+      stated    20 to    40 (mean  27.8):    9 trades, won    5 =  55.6 %, mean result  +6.78 %; reached +10 %:  66.7 % of them (stated  27.8, gap  +38.8)
+      stated    40 to    60 (mean  50.8):   19 trades, won   13 =  68.4 %, mean result  +7.45 %; reached +10 %:  68.4 % of them (stated  50.8, gap  +17.6)
+      stated    60 to    80 (mean  70.5):   45 trades, won   18 =  40.0 %, mean result  +4.60 %; reached +10 %:  60.0 % of them (stated  70.5, gap  -10.5)
+      stated    80 to   101 (mean  88.3):   67 trades, won   31 =  46.3 %, mean result  +5.79 %; reached +10 %:  62.7 % of them (stated  88.3, gap  -25.6)
+    target score 20  (142 trades)
+      stated     0 to    20 (mean  10.9):   11 trades, won    7 =  63.6 %, mean result  +6.45 %; reached +20 %:  27.3 % of them (stated  10.9, gap  +16.4)
+      stated    20 to    40 (mean  31.4):   31 trades, won   19 =  61.3 %, mean result +10.26 %; reached +20 %:  41.9 % of them (stated  31.4, gap  +10.5)
+      stated    40 to    60 (mean  51.0):   35 trades, won   13 =  37.1 %, mean result  +1.03 %; reached +20 %:  25.7 % of them (stated  51.0, gap  -25.3)
+      stated    60 to    80 (mean  68.0):   41 trades, won   22 =  53.7 %, mean result  +9.20 %; reached +20 %:  41.5 % of them (stated  68.0, gap  -26.5)
+      stated    80 to   101 (mean  85.5):   24 trades, won    8 =  33.3 %, mean result  +0.21 %; reached +20 %:  29.2 % of them (stated  85.5, gap  -56.3)
+    target score 30  (142 trades)
+      stated     0 to    20 (mean  11.5):   44 trades, won   26 =  59.1 %, mean result  +8.51 %; reached +30 %:  27.3 % of them (stated  11.5, gap  +15.8)
+      stated    20 to    40 (mean  30.5):   54 trades, won   24 =  44.4 %, mean result  +4.02 %; reached +30 %:  18.5 % of them (stated  30.5, gap  -12.0)
+      stated    40 to    60 (mean  50.4):   24 trades, won   12 =  50.0 %, mean result  +8.97 %; reached +30 %:  29.2 % of them (stated  50.4, gap  -21.3)
+      stated    60 to    80 (mean  66.7):   18 trades, won    7 =  38.9 %, mean result  +0.81 %; reached +30 %:  22.2 % of them (stated  66.7, gap  -44.4)
+      stated    80 to   101 (mean  88.8):    2 trades, won    0 =   0.0 %, mean result  -6.97 %; reached +30 %:   0.0 % of them (stated  88.8, gap  -88.8)
+    forecast brain: chance the target comes first (x100)  (111 trades)
+      stated     0 to    40 (mean  29.8):   37 trades, won   13 =  35.1 %, mean result  +2.41 %
+      stated    40 to    45 (mean  43.3):   22 trades, won    8 =  36.4 %, mean result  +1.44 %
+      stated    45 to    50 (mean  47.2):   45 trades, won   23 =  51.1 %, mean result  +5.43 %
+      stated    50 to    55 (mean  52.0):    7 trades, won    5 =  71.4 %, mean result +15.16 %
+    forecast brain: edge (x100)  (111 trades)
+      stated  -100 to    -5 (mean -10.8):   63 trades, won   28 =  44.4 %, mean result  +5.85 %
+      stated    -5 to     0 (mean  -3.0):   27 trades, won    8 =  29.6 %, mean result  -2.64 %
+      stated     0 to     5 (mean   1.9):   16 trades, won   11 =  68.8 %, mean result  +9.37 %
+      stated     5 to    10 (mean   8.5):    4 trades, won    2 =  50.0 %, mean result  +6.23 %
+      stated    10 to   100 (mean  10.8):    1 trades, won    0 =   0.0 %, mean result  -0.67 %
+    advisors saying no  (132 trades)
+      stated     0 to     1 (mean   0.0):    3 trades, won    2 =  66.7 %, mean result  +2.42 %
+      stated     1 to     2 (mean   1.0):   15 trades, won    7 =  46.7 %, mean result  +5.90 %
+      stated     2 to     3 (mean   2.0):   32 trades, won   14 =  43.8 %, mean result  +3.44 %
+      stated     3 to     4 (mean   3.0):   40 trades, won   17 =  42.5 %, mean result  +3.97 %
+      stated     4 to    20 (mean   4.3):   42 trades, won   26 =  61.9 %, mean result +11.30 %
+
+REPLAY ts_c20_9y: 149 trades on 26 days, won 51.0 %, mean +5.94 %; with a score 149, with a reach card 149, with the forecast brain 115
+    conviction score  (149 trades)
+      stated     0 to    40 (mean  29.7):   13 trades, won   10 =  76.9 %, mean result  +8.09 %
+      stated    40 to    50 (mean  44.7):   10 trades, won    8 =  80.0 %, mean result  +9.45 %
+      stated    50 to    60 (mean  56.1):   22 trades, won   11 =  50.0 %, mean result +12.68 %
+      stated    60 to    70 (mean  65.5):   27 trades, won   11 =  40.7 %, mean result  +1.68 %
+      stated    70 to    80 (mean  74.5):   40 trades, won   21 =  52.5 %, mean result  +6.48 %
+      stated    80 to   101 (mean  86.3):   37 trades, won   15 =  40.5 %, mean result  +2.75 %
+      tier HIGHER-ODDS       :   87 trades, won  50.6 %, mean  +6.76 %
+      tier LOWER-ODDS        :   62 trades, won  51.6 %, mean  +4.78 %
+    reach card: chance of +10 % before the stop  (149 trades)
+      stated     0 to    20 (mean  17.1):    2 trades, won    1 =  50.0 %, mean result  +3.35 %; reached +10 %: 100.0 % of them (stated  17.1, gap  +83.0)
+      stated    20 to    30 (mean  26.0):    6 trades, won    1 =  16.7 %, mean result  -4.25 %; reached +10 %:  16.7 % of them (stated  26.0, gap   -9.4)
+      stated    30 to    40 (mean  36.0):   17 trades, won   11 =  64.7 %, mean result  -0.06 %; reached +10 %:  23.5 % of them (stated  36.0, gap  -12.5)
+      stated    40 to    50 (mean  47.3):   79 trades, won   42 =  53.2 %, mean result  +7.27 %; reached +10 %:  62.0 % of them (stated  47.3, gap  +14.7)
+      stated    50 to    60 (mean  50.7):   45 trades, won   21 =  46.7 %, mean result  +7.35 %; reached +10 %:  64.4 % of them (stated  50.7, gap  +13.8)
+    reach card: chance of +20 % before the stop  (149 trades)
+      stated     0 to    20 (mean  10.1):   42 trades, won   20 =  47.6 %, mean result  +2.26 %; reached +20 %:  14.3 % of them (stated  10.1, gap   +4.2)
+      stated    20 to    30 (mean  25.3):   29 trades, won   17 =  58.6 %, mean result  +7.25 %; reached +20 %:  34.5 % of them (stated  25.3, gap   +9.2)
+      stated    30 to    40 (mean  32.9):   78 trades, won   39 =  50.0 %, mean result  +7.43 %; reached +20 %:  38.5 % of them (stated  32.9, gap   +5.5)
+    reach card: chance of +30 % before the stop  (149 trades)
+      stated     0 to    20 (mean   8.1):   83 trades, won   41 =  49.4 %, mean result  +3.61 %; reached +30 %:  13.3 % of them (stated   8.1, gap   +5.2)
+      stated    20 to    30 (mean  24.4):   66 trades, won   35 =  53.0 %, mean result  +8.87 %; reached +30 %:  34.8 % of them (stated  24.4, gap  +10.4)
+    target score 10  (149 trades)
+      stated     0 to    20 (mean  10.6):    2 trades, won    2 = 100.0 %, mean result  +5.00 %; reached +10 %:  50.0 % of them (stated  10.6, gap  +39.5)
+      stated    20 to    40 (mean  28.1):   11 trades, won    8 =  72.7 %, mean result  +8.65 %; reached +10 %:  63.6 % of them (stated  28.1, gap  +35.5)
+      stated    40 to    60 (mean  50.7):   20 trades, won   13 =  65.0 %, mean result  +7.39 %; reached +10 %:  60.0 % of them (stated  50.7, gap   +9.3)
+      stated    60 to    80 (mean  70.6):   48 trades, won   20 =  41.7 %, mean result  +5.21 %; reached +10 %:  52.1 % of them (stated  70.6, gap  -18.5)
+      stated    80 to   101 (mean  88.2):   68 trades, won   33 =  48.5 %, mean result  +5.62 %; reached +10 %:  58.8 % of them (stated  88.2, gap  -29.3)
+    target score 20  (149 trades)
+      stated     0 to    20 (mean  11.2):   13 trades, won   10 =  76.9 %, mean result  +8.09 %; reached +20 %:  30.8 % of them (stated  11.2, gap  +19.5)
+      stated    20 to    40 (mean  31.2):   32 trades, won   19 =  59.4 %, mean result +11.67 %; reached +20 %:  37.5 % of them (stated  31.2, gap   +6.3)
+      stated    40 to    60 (mean  50.8):   38 trades, won   15 =  39.5 %, mean result  +0.79 %; reached +20 %:  18.4 % of them (stated  50.8, gap  -32.4)
+      stated    60 to    80 (mean  67.9):   42 trades, won   24 =  57.1 %, mean result  +8.84 %; reached +20 %:  38.1 % of them (stated  67.9, gap  -29.8)
+      stated    80 to   101 (mean  85.5):   24 trades, won    8 =  33.3 %, mean result  +0.21 %; reached +20 %:  29.2 % of them (stated  85.5, gap  -56.3)
+    target score 30  (149 trades)
+      stated     0 to    20 (mean  11.2):   47 trades, won   29 =  61.7 %, mean result  +9.88 %; reached +30 %:  27.7 % of them (stated  11.2, gap  +16.5)
+      stated    20 to    40 (mean  30.3):   58 trades, won   28 =  48.3 %, mean result  +4.12 %; reached +30 %:  17.2 % of them (stated  30.3, gap  -13.1)
+      stated    40 to    60 (mean  50.4):   24 trades, won   12 =  50.0 %, mean result  +7.55 %; reached +30 %:  29.2 % of them (stated  50.4, gap  -21.3)
+      stated    60 to    80 (mean  66.7):   18 trades, won    7 =  38.9 %, mean result  +0.81 %; reached +30 %:  22.2 % of them (stated  66.7, gap  -44.4)
+      stated    80 to   101 (mean  88.8):    2 trades, won    0 =   0.0 %, mean result  -6.97 %; reached +30 %:   0.0 % of them (stated  88.8, gap  -88.8)
+    forecast brain: chance the target comes first (x100)  (115 trades)
+      stated     0 to    40 (mean  29.8):   40 trades, won   18 =  45.0 %, mean result  +3.80 %
+      stated    40 to    45 (mean  43.2):   23 trades, won    8 =  34.8 %, mean result  +2.20 %
+      stated    45 to    50 (mean  47.2):   45 trades, won   23 =  51.1 %, mean result  +6.05 %
+      stated    50 to    55 (mean  52.0):    7 trades, won    5 =  71.4 %, mean result +12.16 %
+    forecast brain: edge (x100)  (115 trades)
+      stated  -100 to    -5 (mean -10.9):   63 trades, won   30 =  47.6 %, mean result  +7.28 %
+      stated    -5 to     0 (mean  -3.0):   30 trades, won   10 =  33.3 %, mean result  -2.30 %
+      stated     0 to     5 (mean   2.0):   17 trades, won   12 =  70.6 %, mean result  +8.58 %
+      stated     5 to    10 (mean   8.5):    4 trades, won    2 =  50.0 %, mean result  +6.23 %
+      stated    10 to   100 (mean  10.8):    1 trades, won    0 =   0.0 %, mean result  -0.67 %
+    advisors saying no  (139 trades)
+      stated     0 to     1 (mean   0.0):    3 trades, won    2 =  66.7 %, mean result  +2.42 %
+      stated     1 to     2 (mean   1.0):   16 trades, won    8 =  50.0 %, mean result  +5.88 %
+      stated     2 to     3 (mean   2.0):   34 trades, won   16 =  47.1 %, mean result  +4.07 %
+      stated     3 to     4 (mean   3.0):   44 trades, won   18 =  40.9 %, mean result  +3.93 %
+      stated     4 to    20 (mean   4.3):   42 trades, won   27 =  64.3 %, mean result +11.61 %
+
+REPLAY apex_edge: 80 trades on 26 days, won 60.0 %, mean +4.18 %; with a score 80, with a reach card 80, with the forecast brain 0
+    conviction score  (80 trades)
+      stated     0 to    40 (mean  33.9):    8 trades, won    5 =  62.5 %, mean result  +2.78 %
+      stated    40 to    50 (mean  44.1):    9 trades, won    7 =  77.8 %, mean result  +7.90 %
+      stated    50 to    60 (mean  54.8):   14 trades, won    8 =  57.1 %, mean result  +5.96 %
+      stated    60 to    70 (mean  65.5):   26 trades, won   15 =  57.7 %, mean result  +2.68 %
+      stated    70 to    80 (mean  75.4):   16 trades, won    8 =  50.0 %, mean result  +2.32 %
+      stated    80 to   101 (mean  82.4):    7 trades, won    5 =  71.4 %, mean result  +7.25 %
+      tier HIGHER-ODDS       :   32 trades, won  53.1 %, mean  +4.79 %
+      tier LOWER-ODDS        :   48 trades, won  64.6 %, mean  +3.77 %
+    reach card: chance of +10 % before the stop  (80 trades)
+      stated    30 to    40 (mean  34.6):    9 trades, won    7 =  77.8 %, mean result  +4.02 %
+      stated    40 to    50 (mean  45.4):   27 trades, won   19 =  70.4 %, mean result  +5.25 %
+      stated    50 to    60 (mean  53.8):   42 trades, won   20 =  47.6 %, mean result  +2.75 %
+      stated    60 to    70 (mean  61.0):    2 trades, won    2 = 100.0 %, mean result +20.44 %
+    reach card: chance of +20 % before the stop  (80 trades)
+      stated     0 to    20 (mean  12.8):   33 trades, won   23 =  69.7 %, mean result  +4.00 %
+      stated    20 to    30 (mean  25.0):   17 trades, won    8 =  47.1 %, mean result  +1.72 %
+      stated    30 to    40 (mean  35.3):   26 trades, won   14 =  53.8 %, mean result  +4.69 %
+      stated    40 to    50 (mean  40.9):    4 trades, won    3 =  75.0 %, mean result +12.83 %
+    reach card: chance of +30 % before the stop  (80 trades)
+      stated     0 to    20 (mean   6.4):   55 trades, won   33 =  60.0 %, mean result  +2.78 %
+      stated    20 to    30 (mean  25.7):   21 trades, won   12 =  57.1 %, mean result  +6.19 %
+      stated    30 to    40 (mean  31.1):    4 trades, won    3 =  75.0 %, mean result +12.83 %
+    target score 10  (80 trades)
+      stated    20 to    40 (mean  32.1):   10 trades, won    7 =  70.0 %, mean result  +5.12 %
+      stated    40 to    60 (mean  50.9):   16 trades, won   11 =  68.8 %, mean result  +6.57 %
+      stated    60 to    80 (mean  71.3):   35 trades, won   17 =  48.6 %, mean result  +1.40 %
+      stated    80 to   101 (mean  86.0):   19 trades, won   13 =  68.4 %, mean result  +6.78 %
+    target score 20  (80 trades)
+      stated     0 to    20 (mean  14.8):   10 trades, won    7 =  70.0 %, mean result  +5.12 %
+      stated    20 to    40 (mean  29.6):   20 trades, won   13 =  65.0 %, mean result  +6.39 %
+      stated    40 to    60 (mean  49.4):   32 trades, won   16 =  50.0 %, mean result  +1.47 %
+      stated    60 to    80 (mean  69.3):   17 trades, won   12 =  70.6 %, mean result  +6.47 %
+      stated    80 to   101 (mean  82.4):    1 trades, won    0 =   0.0 %, mean result  -1.58 %
+    target score 30  (80 trades)
+      stated     0 to    20 (mean  11.8):   36 trades, won   21 =  58.3 %, mean result  +4.35 %
+      stated    20 to    40 (mean  28.5):   32 trades, won   19 =  59.4 %, mean result  +3.62 %
+      stated    40 to    60 (mean  47.3):   11 trades, won    8 =  72.7 %, mean result  +5.77 %
+      stated    60 to    80 (mean  61.4):    1 trades, won    0 =   0.0 %, mean result  -1.58 %
+    advisors saying no  (79 trades)
+      stated     0 to     1 (mean   0.0):    5 trades, won    4 =  80.0 %, mean result  +9.70 %
+      stated     1 to     2 (mean   1.0):   10 trades, won    4 =  40.0 %, mean result  -0.03 %
+      stated     2 to     3 (mean   2.0):   18 trades, won   11 =  61.1 %, mean result  +5.16 %
+      stated     3 to     4 (mean   3.0):   29 trades, won   19 =  65.5 %, mean result  +3.93 %
+      stated     4 to    20 (mean   4.2):   17 trades, won   10 =  58.8 %, mean result  +5.29 %
+
+REPLAY spot_orb45: 31 trades on 25 days, won 74.2 %, mean +6.74 %; with a score 31, with a reach card 31, with the forecast brain 0
+    conviction score  (31 trades)
+      stated     0 to    40 (mean  38.1):    1 trades, won    1 = 100.0 %, mean result +17.11 %
+      stated    50 to    60 (mean  57.0):    2 trades, won    2 = 100.0 %, mean result +20.99 %
+      stated    60 to    70 (mean  65.1):    2 trades, won    1 =  50.0 %, mean result  -7.85 %
+      stated    70 to    80 (mean  77.8):    6 trades, won    3 =  50.0 %, mean result  -2.32 %
+      stated    80 to   101 (mean  87.9):   20 trades, won   16 =  80.0 %, mean result  +8.97 %
+      tier HIGHER-ODDS       :   25 trades, won  80.0 %, mean  +8.17 %
+      tier LOWER-ODDS        :    6 trades, won  50.0 %, mean  +0.80 %
+    reach card: chance of +10 % before the stop  (31 trades)
+      stated    40 to    50 (mean  45.1):    1 trades, won    0 =   0.0 %, mean result -20.48 %
+      stated    50 to    60 (mean  54.7):    3 trades, won    3 = 100.0 %, mean result +21.93 %
+      stated    60 to    70 (mean  65.7):   27 trades, won   20 =  74.1 %, mean result  +6.06 %
+    reach card: chance of +20 % before the stop  (31 trades)
+      stated     0 to    20 (mean  15.1):    1 trades, won    0 =   0.0 %, mean result -20.48 %
+      stated    20 to    30 (mean  26.2):    3 trades, won    3 = 100.0 %, mean result +21.93 %
+      stated    30 to    40 (mean  36.8):    2 trades, won    0 =   0.0 %, mean result -20.25 %
+      stated    40 to    50 (mean  47.0):   14 trades, won   10 =  71.4 %, mean result  +5.93 %
+      stated    50 to    60 (mean  50.7):   11 trades, won   10 =  90.9 %, mean result +11.01 %
+    reach card: chance of +30 % before the stop  (31 trades)
+      stated     0 to    20 (mean  11.2):    5 trades, won    3 =  60.0 %, mean result  +5.02 %
+      stated    20 to    30 (mean  24.7):    3 trades, won    1 =  33.3 %, mean result -10.54 %
+      stated    30 to    40 (mean  37.3):   14 trades, won   11 =  78.6 %, mean result  +7.81 %
+      stated    40 to    50 (mean  40.8):    9 trades, won    8 =  88.9 %, mean result +11.79 %
+    target score 10  (31 trades)
+      stated    20 to    40 (mean  35.8):    1 trades, won    1 = 100.0 %, mean result +17.11 %
+      stated    40 to    60 (mean  59.6):    1 trades, won    1 = 100.0 %, mean result  +8.10 %
+      stated    60 to    80 (mean  68.4):    3 trades, won    2 =  66.7 %, mean result  +6.07 %
+      stated    80 to   101 (mean  91.8):   26 trades, won   19 =  73.1 %, mean result  +6.37 %
+    target score 20  (31 trades)
+      stated     0 to    20 (mean  16.8):    1 trades, won    1 = 100.0 %, mean result +17.11 %
+      stated    20 to    40 (mean  36.3):    2 trades, won    2 = 100.0 %, mean result +20.99 %
+      stated    40 to    60 (mean  47.4):    2 trades, won    1 =  50.0 %, mean result  -7.85 %
+      stated    60 to    80 (mean  70.6):    9 trades, won    4 =  44.4 %, mean result  -3.26 %
+      stated    80 to   101 (mean  86.3):   17 trades, won   15 =  88.2 %, mean result +11.47 %
+    target score 30  (31 trades)
+      stated     0 to    20 (mean  13.0):    3 trades, won    3 = 100.0 %, mean result +19.70 %
+      stated    20 to    40 (mean  27.5):    3 trades, won    1 =  33.3 %, mean result -11.93 %
+      stated    40 to    60 (mean  47.9):    9 trades, won    5 =  55.6 %, mean result  -0.38 %
+      stated    60 to    80 (mean  69.0):   16 trades, won   14 =  87.5 %, mean result +11.82 %
+    advisors saying no  (30 trades)
+      stated     0 to     1 (mean   0.0):    6 trades, won    3 =  50.0 %, mean result  -5.95 %
+      stated     1 to     2 (mean   1.0):    4 trades, won    3 =  75.0 %, mean result  +8.46 %
+      stated     2 to     3 (mean   2.0):    9 trades, won    8 =  88.9 %, mean result +10.79 %
+      stated     3 to     4 (mean   3.0):    7 trades, won    5 =  71.4 %, mean result  +7.79 %
+      stated     4 to    20 (mean   4.0):    4 trades, won    3 =  75.0 %, mean result +11.52 %
+
+REPLAY conductor: 77 trades on 25 days, won 66.2 %, mean +6.34 %; with a score 77, with a reach card 77, with the forecast brain 0
+    conviction score  (77 trades)
+      stated     0 to    40 (mean  35.2):    5 trades, won    4 =  80.0 %, mean result  +5.73 %
+      stated    40 to    50 (mean  44.0):    5 trades, won    4 =  80.0 %, mean result  +8.52 %
+      stated    50 to    60 (mean  54.9):   11 trades, won    8 =  72.7 %, mean result +11.76 %
+      stated    60 to    70 (mean  65.0):   20 trades, won   10 =  50.0 %, mean result  +1.66 %
+      stated    70 to    80 (mean  75.7):   17 trades, won    9 =  52.9 %, mean result  +3.07 %
+      stated    80 to   101 (mean  86.4):   19 trades, won   16 =  84.2 %, mean result +10.64 %
+      tier HIGHER-ODDS       :   45 trades, won  71.1 %, mean  +8.41 %
+      tier LOWER-ODDS        :   32 trades, won  59.4 %, mean  +3.43 %
+    reach card: chance of +10 % before the stop  (77 trades)
+      stated    30 to    40 (mean  35.8):    5 trades, won    3 =  60.0 %, mean result  -1.10 %
+      stated    40 to    50 (mean  45.4):   16 trades, won   10 =  62.5 %, mean result  +3.64 %
+      stated    50 to    60 (mean  54.2):   34 trades, won   21 =  61.8 %, mean result  +7.40 %
+      stated    60 to    70 (mean  65.6):   22 trades, won   17 =  77.3 %, mean result  +8.36 %
+    reach card: chance of +20 % before the stop  (77 trades)
+      stated     0 to    20 (mean  13.4):   20 trades, won   12 =  60.0 %, mean result  +1.63 %
+      stated    20 to    30 (mean  24.9):   12 trades, won    7 =  58.3 %, mean result  +7.27 %
+      stated    30 to    40 (mean  35.7):   22 trades, won   14 =  63.6 %, mean result  +6.98 %
+      stated    40 to    50 (mean  45.1):   13 trades, won    9 =  69.2 %, mean result  +8.19 %
+      stated    50 to    60 (mean  50.7):   10 trades, won    9 =  90.0 %, mean result +10.81 %
+    reach card: chance of +30 % before the stop  (77 trades)
+      stated     0 to    20 (mean   7.0):   36 trades, won   21 =  58.3 %, mean result  +3.08 %
+      stated    20 to    30 (mean  25.7):   20 trades, won   13 =  65.0 %, mean result  +7.57 %
+      stated    30 to    40 (mean  35.7):   13 trades, won   10 =  76.9 %, mean result +10.22 %
+      stated    40 to    50 (mean  40.8):    8 trades, won    7 =  87.5 %, mean result +11.64 %
+    target score 10  (77 trades)
+      stated    20 to    40 (mean  33.2):    6 trades, won    5 =  83.3 %, mean result  +8.07 %
+      stated    40 to    60 (mean  51.7):   11 trades, won    8 =  72.7 %, mean result  +7.42 %
+      stated    60 to    80 (mean  70.8):   27 trades, won   13 =  48.1 %, mean result  +2.70 %
+      stated    80 to   101 (mean  89.0):   33 trades, won   25 =  75.8 %, mean result  +8.64 %
+    target score 20  (77 trades)
+      stated     0 to    20 (mean  15.4):    6 trades, won    5 =  83.3 %, mean result  +8.07 %
+      stated    20 to    40 (mean  30.2):   14 trades, won   11 =  78.6 %, mean result +11.02 %
+      stated    40 to    60 (mean  48.9):   25 trades, won   11 =  44.0 %, mean result  +0.82 %
+      stated    60 to    80 (mean  69.4):   20 trades, won   13 =  65.0 %, mean result  +4.53 %
+      stated    80 to   101 (mean  86.6):   12 trades, won   11 =  91.7 %, mean result +14.50 %
+    target score 30  (77 trades)
+      stated     0 to    20 (mean  12.8):   26 trades, won   17 =  65.4 %, mean result  +6.94 %
+      stated    20 to    40 (mean  29.3):   26 trades, won   14 =  53.8 %, mean result  +2.67 %
+      stated    40 to    60 (mean  47.5):   13 trades, won    9 =  69.2 %, mean result  +4.94 %
+      stated    60 to    80 (mean  69.0):   12 trades, won   11 =  91.7 %, mean result +14.50 %
+    advisors saying no  (76 trades)
+      stated     0 to     1 (mean   0.0):    8 trades, won    5 =  62.5 %, mean result  +0.86 %
+      stated     1 to     2 (mean   1.0):    8 trades, won    3 =  37.5 %, mean result  -0.36 %
+      stated     2 to     3 (mean   2.0):   21 trades, won   16 =  76.2 %, mean result  +8.37 %
+      stated     3 to     4 (mean   3.0):   24 trades, won   16 =  66.7 %, mean result  +6.42 %
+      stated     4 to    20 (mean   4.3):   15 trades, won   10 =  66.7 %, mean result  +9.41 %
+
+LIVE c20_9y: 91 trades on 16 days, won 42.9 %, mean +3.58 %; with a score 46, with a reach card 44, with the forecast brain 67
+    conviction score  (46 trades)
+      stated     0 to    40 (mean  16.0):    3 trades, won    3 = 100.0 %, mean result  +9.07 %
+      stated    40 to    50 (mean  47.8):    3 trades, won    0 =   0.0 %, mean result -12.32 %
+      stated    50 to    60 (mean  51.7):   15 trades, won    6 =  40.0 %, mean result  +3.19 %
+      stated    60 to    70 (mean  64.0):   11 trades, won    5 =  45.5 %, mean result  +3.48 %
+      stated    70 to    80 (mean  74.4):   11 trades, won    6 =  54.5 %, mean result  +1.97 %
+      stated    80 to   101 (mean  90.7):    3 trades, won    2 =  66.7 %, mean result  -2.23 %
+      tier HIGH-SCORE        :    1 trades, won 100.0 %, mean +11.25 %
+      tier HIGHER-ODDS       :   14 trades, won  50.0 %, mean  +5.05 %
+      tier IMPULSE-SCALP     :    1 trades, won 100.0 %, mean +13.74 %
+      tier STALL-RISK        :    2 trades, won 100.0 %, mean  +6.74 %
+      tier SUPER-RUNNER      :   12 trades, won  50.0 %, mean  -0.58 %
+      tier TREND-EXPANSION   :   16 trades, won  31.2 %, mean  -0.68 %
+    reach card: chance of +10 % before the stop  (44 trades)
+      stated     0 to    20 (mean   0.0):    2 trades, won    2 = 100.0 %, mean result  +6.74 %; reached +10 %:  50.0 % of them (stated   0.0, gap  +50.0)
+      stated    20 to    30 (mean  29.5):    1 trades, won    1 = 100.0 %, mean result +13.74 %; reached +10 %: 100.0 % of them (stated  29.5, gap  +70.5)
+      stated    40 to    50 (mean  49.0):    9 trades, won    5 =  55.6 %, mean result  +7.68 %; reached +10 %:  66.7 % of them (stated  49.0, gap  +17.7)
+      stated    50 to    60 (mean  50.3):    6 trades, won    2 =  33.3 %, mean result  -0.55 %; reached +10 %:  50.0 % of them (stated  50.3, gap   -0.3)
+      stated    60 to    70 (mean  62.8):   12 trades, won    3 =  25.0 %, mean result  -5.88 %; reached +10 %:  50.0 % of them (stated  62.8, gap  -12.8)
+      stated    70 to    80 (mean  76.7):    7 trades, won    3 =  42.9 %, mean result  -0.35 %; reached +10 %:  42.9 % of them (stated  76.7, gap  -33.8)
+      stated    80 to   101 (mean  86.0):    7 trades, won    4 =  57.1 %, mean result  +1.61 %; reached +10 %:  57.1 % of them (stated  86.0, gap  -28.9)
+    reach card: chance of +20 % before the stop  (44 trades)
+      stated     0 to    20 (mean   3.7):    3 trades, won    3 = 100.0 %, mean result  +9.07 %; reached +20 %:  33.3 % of them (stated   3.7, gap  +29.6)
+      stated    20 to    30 (mean  25.2):    2 trades, won    0 =   0.0 %, mean result  -8.46 %; reached +20 %:   0.0 % of them (stated  25.2, gap  -25.2)
+      stated    30 to    40 (mean  32.5):   25 trades, won   10 =  40.0 %, mean result  +0.49 %; reached +20 %:  28.0 % of them (stated  32.5, gap   -4.5)
+      stated    40 to    50 (mean  46.7):    2 trades, won    1 =  50.0 %, mean result  +7.88 %; reached +20 %:  50.0 % of them (stated  46.7, gap   +3.3)
+      stated    50 to    60 (mean  58.7):    1 trades, won    0 =   0.0 %, mean result  -7.15 %; reached +20 %:   0.0 % of them (stated  58.7, gap  -58.7)
+      stated    60 to    70 (mean  67.0):    6 trades, won    3 =  50.0 %, mean result  -0.46 %; reached +20 %:  50.0 % of them (stated  67.0, gap  -17.0)
+      stated    70 to    80 (mean  72.8):    4 trades, won    2 =  50.0 %, mean result  -0.70 %; reached +20 %:  50.0 % of them (stated  72.8, gap  -22.8)
+      stated    80 to   101 (mean 100.0):    1 trades, won    1 = 100.0 %, mean result  +5.76 %; reached +20 %:   0.0 % of them (stated 100.0, gap -100.0)
+    reach card: chance of +30 % before the stop  (44 trades)
+      stated     0 to    20 (mean  10.4):   18 trades, won    7 =  38.9 %, mean result  -2.70 %; reached +30 %:   5.6 % of them (stated  10.4, gap   -4.9)
+      stated    20 to    30 (mean  23.7):   15 trades, won    7 =  46.7 %, mean result  +5.32 %; reached +30 %:  26.7 % of them (stated  23.7, gap   +3.0)
+      stated    30 to    40 (mean  37.6):    6 trades, won    3 =  50.0 %, mean result  -0.46 %; reached +30 %:  16.7 % of them (stated  37.6, gap  -20.9)
+      stated    40 to    50 (mean  41.8):    4 trades, won    2 =  50.0 %, mean result  -0.70 %; reached +30 %:  25.0 % of them (stated  41.8, gap  -16.8)
+      stated    80 to   101 (mean 100.0):    1 trades, won    1 = 100.0 %, mean result  +5.76 %; reached +30 %:   0.0 % of them (stated 100.0, gap -100.0)
+    target score 10  (16 trades)
+      stated    40 to    60 (mean  50.8):    2 trades, won    1 =  50.0 %, mean result  -9.66 %; reached +10 %:  50.0 % of them (stated  50.8, gap   -0.8)
+      stated    60 to    80 (mean  65.9):    6 trades, won    4 =  66.7 %, mean result +25.59 %; reached +10 %:  83.3 % of them (stated  65.9, gap  +17.5)
+      stated    80 to   101 (mean  85.2):    8 trades, won    4 =  50.0 %, mean result  -0.43 %; reached +10 %:  62.5 % of them (stated  85.2, gap  -22.7)
+    target score 20  (16 trades)
+      stated    20 to    40 (mean  33.8):    5 trades, won    3 =  60.0 %, mean result +17.27 %; reached +20 %:  40.0 % of them (stated  33.8, gap   +6.2)
+      stated    40 to    60 (mean  50.5):    5 trades, won    3 =  60.0 %, mean result  +8.08 %; reached +20 %:  60.0 % of them (stated  50.5, gap   +9.5)
+      stated    60 to    80 (mean  64.4):    4 trades, won    2 =  50.0 %, mean result  +4.12 %; reached +20 %:  50.0 % of them (stated  64.4, gap  -14.4)
+      stated    80 to   101 (mean  85.9):    2 trades, won    1 =  50.0 %, mean result  -6.23 %; reached +20 %:  50.0 % of them (stated  85.9, gap  -35.9)
+    target score 30  (16 trades)
+      stated     0 to    20 (mean  15.6):    6 trades, won    3 =  50.0 %, mean result +12.84 %; reached +30 %:  33.3 % of them (stated  15.6, gap  +17.7)
+      stated    20 to    40 (mean  31.5):    7 trades, won    4 =  57.1 %, mean result  +9.17 %; reached +30 %:  42.9 % of them (stated  31.5, gap  +11.3)
+      stated    40 to    60 (mean  51.7):    2 trades, won    2 = 100.0 %, mean result  +3.12 %; reached +30 %:   0.0 % of them (stated  51.7, gap  -51.7)
+      stated    60 to    80 (mean  76.6):    1 trades, won    0 =   0.0 %, mean result -16.68 %; reached +30 %:   0.0 % of them (stated  76.6, gap  -76.6)
+    forecast brain: chance the target comes first (x100)  (67 trades)
+      stated     0 to    40 (mean  28.5):   26 trades, won    8 =  30.8 %, mean result  -1.61 %
+      stated    40 to    45 (mean  43.0):   12 trades, won    3 =  25.0 %, mean result  -4.74 %
+      stated    45 to    50 (mean  47.0):   19 trades, won    9 =  47.4 %, mean result  +6.59 %
+      stated    50 to    55 (mean  51.7):    7 trades, won    4 =  57.1 %, mean result +17.60 %
+      stated    55 to    60 (mean  56.9):    3 trades, won    1 =  33.3 %, mean result  -7.43 %
+    forecast brain: edge (x100)  (67 trades)
+      stated  -100 to    -5 (mean -11.2):   39 trades, won   13 =  33.3 %, mean result  +1.04 %
+      stated    -5 to     0 (mean  -3.4):   15 trades, won    5 =  33.3 %, mean result  -2.49 %
+      stated     0 to     5 (mean   2.4):    7 trades, won    3 =  42.9 %, mean result  +3.58 %
+      stated     5 to    10 (mean   6.1):    3 trades, won    3 = 100.0 %, mean result +40.51 %
+      stated    10 to   100 (mean  14.4):    3 trades, won    1 =  33.3 %, mean result  -7.43 %
+    advisors saying no  (85 trades)
+      stated     0 to     1 (mean   0.0):    2 trades, won    2 = 100.0 %, mean result  +9.30 %
+      stated     1 to     2 (mean   1.0):    9 trades, won    1 =  11.1 %, mean result  -8.50 %
+      stated     2 to     3 (mean   2.0):   24 trades, won   14 =  58.3 %, mean result +11.39 %
+      stated     3 to     4 (mean   3.0):   28 trades, won    9 =  32.1 %, mean result  +2.73 %
+      stated     4 to    20 (mean   4.5):   22 trades, won   12 =  54.5 %, mean result  +3.04 %
+
+LIVE ts_c20_9y: 67 trades on 9 days, won 47.8 %, mean +4.03 %; with a score 48, with a reach card 46, with the forecast brain 60
+    conviction score  (48 trades)
+      stated     0 to    40 (mean  16.0):    3 trades, won    3 = 100.0 %, mean result  +5.29 %
+      stated    40 to    50 (mean  47.8):    3 trades, won    0 =   0.0 %, mean result -12.32 %
+      stated    50 to    60 (mean  51.7):   15 trades, won    6 =  40.0 %, mean result  +3.43 %
+      stated    60 to    70 (mean  63.6):   10 trades, won    5 =  50.0 %, mean result  +4.54 %
+      stated    70 to    80 (mean  74.6):   13 trades, won    8 =  61.5 %, mean result  +3.20 %
+      stated    80 to   101 (mean  88.6):    4 trades, won    3 =  75.0 %, mean result  -0.45 %
+      tier HIGH-SCORE        :    1 trades, won 100.0 %, mean +11.25 %
+      tier HIGHER-ODDS       :   15 trades, won  53.3 %, mean  +4.11 %
+      tier IMPULSE-SCALP     :    1 trades, won 100.0 %, mean  +2.40 %
+      tier STALL-RISK        :    2 trades, won 100.0 %, mean  +6.74 %
+      tier SUPER-RUNNER      :   13 trades, won  61.5 %, mean  +1.48 %
+      tier TREND-EXPANSION   :   16 trades, won  31.2 %, mean  +0.47 %
+    reach card: chance of +10 % before the stop  (46 trades)
+      stated     0 to    20 (mean   0.0):    2 trades, won    2 = 100.0 %, mean result  +6.74 %; reached +10 %:  50.0 % of them (stated   0.0, gap  +50.0)
+      stated    20 to    30 (mean  29.5):    1 trades, won    1 = 100.0 %, mean result  +2.40 %; reached +10 %:   0.0 % of them (stated  29.5, gap  -29.5)
+      stated    40 to    50 (mean  49.0):   10 trades, won    6 =  60.0 %, mean result  +6.01 %; reached +10 %:  70.0 % of them (stated  49.0, gap  +21.0)
+      stated    50 to    60 (mean  50.3):    6 trades, won    2 =  33.3 %, mean result  -0.55 %; reached +10 %:  50.0 % of them (stated  50.3, gap   -0.3)
+      stated    60 to    70 (mean  62.8):   12 trades, won    3 =  25.0 %, mean result  -5.88 %; reached +10 %:  50.0 % of them (stated  62.8, gap  -12.8)
+      stated    70 to    80 (mean  76.7):    7 trades, won    3 =  42.9 %, mean result  -0.35 %; reached +10 %:  42.9 % of them (stated  76.7, gap  -33.8)
+      stated    80 to   101 (mean  88.1):    8 trades, won    6 =  75.0 %, mean result  +4.68 %; reached +10 %:  50.0 % of them (stated  88.1, gap  -38.1)
+    reach card: chance of +20 % before the stop  (46 trades)
+      stated     0 to    20 (mean   3.7):    3 trades, won    3 = 100.0 %, mean result  +5.29 %; reached +20 %:   0.0 % of them (stated   3.7, gap   -3.7)
+      stated    20 to    30 (mean  25.2):    2 trades, won    0 =   0.0 %, mean result  -8.46 %; reached +20 %:   0.0 % of them (stated  25.2, gap  -25.2)
+      stated    30 to    40 (mean  32.5):   26 trades, won   11 =  42.3 %, mean result  +0.12 %; reached +20 %:  30.8 % of them (stated  32.5, gap   -1.8)
+      stated    40 to    50 (mean  46.7):    2 trades, won    1 =  50.0 %, mean result  +7.88 %; reached +20 %:  50.0 % of them (stated  46.7, gap   +3.3)
+      stated    60 to    70 (mean  67.0):    6 trades, won    3 =  50.0 %, mean result  -0.46 %; reached +20 %:  50.0 % of them (stated  67.0, gap  -17.0)
+      stated    70 to    80 (mean  72.5):    5 trades, won    3 =  60.0 %, mean result  +2.27 %; reached +20 %:  40.0 % of them (stated  72.5, gap  -32.5)
+      stated    80 to   101 (mean  94.0):    2 trades, won    2 = 100.0 %, mean result  +5.34 %; reached +20 %:   0.0 % of them (stated  94.0, gap  -94.0)
+    reach card: chance of +30 % before the stop  (46 trades)
+      stated     0 to    20 (mean  10.4):   18 trades, won    7 =  38.9 %, mean result  -3.33 %; reached +30 %:   5.6 % of them (stated  10.4, gap   -4.9)
+      stated    20 to    30 (mean  23.5):   15 trades, won    8 =  53.3 %, mean result  +5.19 %; reached +30 %:  33.3 % of them (stated  23.5, gap   +9.8)
+      stated    30 to    40 (mean  37.6):    7 trades, won    4 =  57.1 %, mean result  +3.25 %; reached +30 %:  28.6 % of them (stated  37.6, gap   -9.0)
+      stated    40 to    50 (mean  41.8):    4 trades, won    2 =  50.0 %, mean result  -3.55 %; reached +30 %:  25.0 % of them (stated  41.8, gap  -16.8)
+      stated    60 to    70 (mean  64.3):    1 trades, won    1 = 100.0 %, mean result  +4.91 %; reached +30 %:   0.0 % of them (stated  64.3, gap  -64.3)
+      stated    80 to   101 (mean 100.0):    1 trades, won    1 = 100.0 %, mean result  +5.76 %; reached +30 %:   0.0 % of them (stated 100.0, gap -100.0)
+    target score 10  (17 trades)
+      stated    40 to    60 (mean  50.8):    2 trades, won    1 =  50.0 %, mean result  -9.66 %; reached +10 %:  50.0 % of them (stated  50.8, gap   -0.8)
+      stated    60 to    80 (mean  65.9):    6 trades, won    4 =  66.7 %, mean result +26.19 %; reached +10 %:  83.3 % of them (stated  65.9, gap  +17.5)
+      stated    80 to   101 (mean  85.4):    9 trades, won    5 =  55.6 %, mean result  +0.26 %; reached +10 %:  66.7 % of them (stated  85.4, gap  -18.7)
+    target score 20  (17 trades)
+      stated    20 to    40 (mean  33.8):    5 trades, won    3 =  60.0 %, mean result +17.98 %; reached +20 %:  40.0 % of them (stated  33.8, gap   +6.2)
+      stated    40 to    60 (mean  50.5):    5 trades, won    3 =  60.0 %, mean result  +8.08 %; reached +20 %:  60.0 % of them (stated  50.5, gap   +9.5)
+      stated    60 to    80 (mean  65.6):    5 trades, won    3 =  60.0 %, mean result  +4.44 %; reached +20 %:  60.0 % of them (stated  65.6, gap   -5.6)
+      stated    80 to   101 (mean  85.9):    2 trades, won    1 =  50.0 %, mean result  -6.23 %; reached +20 %:  50.0 % of them (stated  85.9, gap  -35.9)
+    target score 30  (17 trades)
+      stated     0 to    20 (mean  15.6):    6 trades, won    3 =  50.0 %, mean result +13.43 %; reached +30 %:  33.3 % of them (stated  15.6, gap  +17.7)
+      stated    20 to    40 (mean  31.5):    7 trades, won    4 =  57.1 %, mean result  +9.17 %; reached +30 %:  42.9 % of them (stated  31.5, gap  +11.3)
+      stated    40 to    60 (mean  49.2):    3 trades, won    3 = 100.0 %, mean result  +3.99 %; reached +30 %:  33.3 % of them (stated  49.2, gap  -15.9)
+      stated    60 to    80 (mean  76.6):    1 trades, won    0 =   0.0 %, mean result -16.68 %; reached +30 %:   0.0 % of them (stated  76.6, gap  -76.6)
+    forecast brain: chance the target comes first (x100)  (60 trades)
+      stated     0 to    40 (mean  30.2):   19 trades, won    9 =  47.4 %, mean result  +1.09 %
+      stated    40 to    45 (mean  43.0):   12 trades, won    3 =  25.0 %, mean result  -4.74 %
+      stated    45 to    50 (mean  46.9):   18 trades, won    9 =  50.0 %, mean result  +7.78 %
+      stated    50 to    55 (mean  51.9):    8 trades, won    5 =  62.5 %, mean result +16.56 %
+      stated    55 to    60 (mean  56.9):    3 trades, won    1 =  33.3 %, mean result  -7.43 %
+    forecast brain: edge (x100)  (60 trades)
+      stated  -100 to    -5 (mean -11.8):   34 trades, won   13 =  38.2 %, mean result  +2.33 %
+      stated    -5 to     0 (mean  -3.2):   12 trades, won    5 =  41.7 %, mean result  -1.55 %
+      stated     0 to     5 (mean   2.6):    7 trades, won    4 =  57.1 %, mean result  +6.42 %
+      stated     5 to    10 (mean   6.2):    4 trades, won    4 = 100.0 %, mean result +32.71 %
+      stated    10 to   100 (mean  14.4):    3 trades, won    1 =  33.3 %, mean result  -7.43 %
+    advisors saying no  (63 trades)
+      stated     0 to     1 (mean   0.0):    1 trades, won    1 = 100.0 %, mean result  +4.22 %
+      stated     1 to     2 (mean   1.0):    6 trades, won    0 =   0.0 %, mean result -11.70 %
+      stated     2 to     3 (mean   2.0):   21 trades, won   13 =  61.9 %, mean result +10.94 %
+      stated     3 to     4 (mean   3.0):   21 trades, won    9 =  42.9 %, mean result  +3.19 %
+      stated     4 to    20 (mean   4.3):   14 trades, won    8 =  57.1 %, mean result  +3.38 %
+
+LIVE apex_edge: 56 trades on 21 days, won 62.5 %, mean +4.65 %; with a score 17, with a reach card 17, with the forecast brain 0
+    conviction score  (17 trades)
+      stated     0 to    40 (mean   9.9):    5 trades, won    3 =  60.0 %, mean result  +5.47 %
+      stated    40 to    50 (mean  41.6):    1 trades, won    1 = 100.0 %, mean result +19.91 %
+      stated    50 to    60 (mean  51.5):    2 trades, won    1 =  50.0 %, mean result  +0.57 %
+      stated    60 to    70 (mean  64.9):    3 trades, won    3 = 100.0 %, mean result  +7.31 %
+      stated    70 to    80 (mean  73.3):    3 trades, won    2 =  66.7 %, mean result +10.23 %
+      stated    80 to   101 (mean  82.1):    3 trades, won    1 =  33.3 %, mean result  -0.54 %
+      tier IMPULSE-SCALP     :    2 trades, won 100.0 %, mean +15.80 %
+      tier STALL-RISK        :    4 trades, won  50.0 %, mean  +3.92 %
+      tier SUPER-RUNNER      :    8 trades, won  62.5 %, mean  +6.36 %
+      tier TREND-EXPANSION   :    3 trades, won  66.7 %, mean  +0.42 %
+    reach card: chance of +10 % before the stop  (17 trades)
+      stated     0 to    20 (mean   0.0):    4 trades, won    2 =  50.0 %, mean result  +3.92 %
+      stated    20 to    30 (mean  24.8):    1 trades, won    1 = 100.0 %, mean result +11.68 %
+      stated    30 to    40 (mean  36.0):    1 trades, won    1 = 100.0 %, mean result +19.91 %
+      stated    50 to    60 (mean  51.7):    1 trades, won    1 = 100.0 %, mean result +11.05 %
+      stated    60 to    70 (mean  66.0):    2 trades, won    1 =  50.0 %, mean result  -4.90 %
+      stated    70 to    80 (mean  77.5):    3 trades, won    2 =  66.7 %, mean result  +4.13 %
+      stated    80 to   101 (mean  92.1):    5 trades, won    3 =  60.0 %, mean result  +7.70 %
+    reach card: chance of +20 % before the stop  (17 trades)
+      stated     0 to    20 (mean   4.2):    6 trades, won    4 =  66.7 %, mean result  +7.88 %
+      stated    20 to    30 (mean  28.0):    1 trades, won    1 = 100.0 %, mean result +11.05 %
+      stated    30 to    40 (mean  37.0):    1 trades, won    0 =   0.0 %, mean result  -9.91 %
+      stated    40 to    50 (mean  41.5):    1 trades, won    1 = 100.0 %, mean result  +0.11 %
+      stated    50 to    60 (mean  55.3):    2 trades, won    1 =  50.0 %, mean result  -3.34 %
+      stated    60 to    70 (mean  68.0):    1 trades, won    1 = 100.0 %, mean result +19.08 %
+      stated    70 to    80 (mean  73.3):    2 trades, won    2 = 100.0 %, mean result +20.05 %
+      stated    80 to   101 (mean  87.4):    3 trades, won    1 =  33.3 %, mean result  -0.54 %
+    reach card: chance of +30 % before the stop  (17 trades)
+      stated     0 to    20 (mean   5.9):    9 trades, won    6 =  66.7 %, mean result  +5.39 %
+      stated    20 to    30 (mean  27.7):    1 trades, won    1 = 100.0 %, mean result  +2.73 %
+      stated    30 to    40 (mean  34.8):    2 trades, won    1 =  50.0 %, mean result  +4.83 %
+      stated    40 to    50 (mean  41.8):    2 trades, won    2 = 100.0 %, mean result +20.05 %
+      stated    60 to    70 (mean  63.2):    3 trades, won    1 =  33.3 %, mean result  -0.54 %
+    advisors saying no  (55 trades)
+      stated     0 to     1 (mean   0.0):    2 trades, won    0 =   0.0 %, mean result  -9.89 %
+      stated     1 to     2 (mean   1.0):    5 trades, won    4 =  80.0 %, mean result +10.06 %
+      stated     2 to     3 (mean   2.0):   17 trades, won   10 =  58.8 %, mean result  +4.21 %
+      stated     3 to     4 (mean   3.0):   17 trades, won   12 =  70.6 %, mean result  +4.60 %
+      stated     4 to    20 (mean   4.3):   14 trades, won    9 =  64.3 %, mean result  +6.48 %
+
+LIVE spot_orb45: 30 trades on 24 days, won 73.3 %, mean +3.23 %; with a score 7, with a reach card 7, with the forecast brain 0
+      tier HIGHER-ODDS       :    1 trades, won   0.0 %, mean -20.22 %
+      tier LOWER-ODDS        :    1 trades, won 100.0 %, mean  +7.94 %
+      tier SUPER-RUNNER      :    5 trades, won  80.0 %, mean  +9.29 %
+    advisors saying no  (28 trades)
+      stated     0 to     1 (mean   0.0):    2 trades, won    2 = 100.0 %, mean result  +8.66 %
+      stated     1 to     2 (mean   1.0):    8 trades, won    4 =  50.0 %, mean result -11.71 %
+      stated     2 to     3 (mean   2.0):    6 trades, won    6 = 100.0 %, mean result +14.82 %
+      stated     3 to     4 (mean   3.0):    6 trades, won    4 =  66.7 %, mean result  +2.00 %
+      stated     4 to    20 (mean   4.2):    6 trades, won    4 =  66.7 %, mean result  +8.58 %
+
+LIVE conductor: 98 trades on 15 days, won 38.8 %, mean +1.15 %; with a score 54, with a reach card 54, with the forecast brain 54
+    conviction score  (54 trades)
+      stated     0 to    40 (mean  19.7):    8 trades, won    5 =  62.5 %, mean result +10.54 %
+      stated    40 to    50 (mean  44.0):    1 trades, won    1 = 100.0 %, mean result +21.07 %
+      stated    50 to    60 (mean  51.2):   10 trades, won    3 =  30.0 %, mean result  -6.81 %
+      stated    60 to    70 (mean  64.3):   16 trades, won    7 =  43.8 %, mean result  -3.90 %
+      stated    70 to    80 (mean  75.0):   14 trades, won    5 =  35.7 %, mean result  -0.80 %
+      stated    80 to   101 (mean  91.4):    5 trades, won    1 =  20.0 %, mean result  -3.05 %
+      tier HIGHER-ODDS       :    1 trades, won   0.0 %, mean -20.22 %
+      tier IMPULSE-SCALP     :    5 trades, won  80.0 %, mean +17.95 %
+      tier LOWER-ODDS        :    1 trades, won 100.0 %, mean  +7.94 %
+      tier STALL-RISK        :    4 trades, won  50.0 %, mean  +3.92 %
+      tier SUPER-RUNNER      :   29 trades, won  34.5 %, mean  -2.85 %
+      tier TREND-EXPANSION   :   14 trades, won  35.7 %, mean  -4.43 %
+    reach card: chance of +10 % before the stop  (54 trades)
+      stated     0 to    20 (mean   0.0):    4 trades, won    2 =  50.0 %, mean result  +3.92 %
+      stated    20 to    30 (mean  24.8):    1 trades, won    1 = 100.0 %, mean result +11.68 %
+      stated    40 to    50 (mean  46.8):    3 trades, won    2 =  66.7 %, mean result +19.00 %; reached +10 %:  50.0 % of them (stated  46.8, gap   +3.2)
+      stated    50 to    60 (mean  54.5):    2 trades, won    2 = 100.0 %, mean result +14.50 %; reached +10 %: 100.0 % of them (stated  54.5, gap  +45.5)
+      stated    60 to    70 (mean  63.9):   11 trades, won    3 =  27.3 %, mean result  -8.54 %; reached +10 %:  33.3 % of them (stated  63.9, gap  -30.6)
+      stated    70 to    80 (mean  76.6):   16 trades, won    7 =  43.8 %, mean result  -3.68 %; reached +10 %:  41.7 % of them (stated  76.6, gap  -35.0)
+      stated    80 to   101 (mean  90.6):   17 trades, won    5 =  29.4 %, mean result  -0.71 %; reached +10 %:  33.3 % of them (stated  90.6, gap  -57.3)
+    reach card: chance of +20 % before the stop  (54 trades)
+      stated     0 to    20 (mean   6.5):    9 trades, won    6 =  66.7 %, mean result +11.71 %; reached +20 %:  66.7 % of them (stated   6.5, gap  +60.1)
+      stated    30 to    40 (mean  32.7):   10 trades, won    3 =  30.0 %, mean result  -6.59 %; reached +20 %:   0.0 % of them (stated  32.7, gap  -32.7)
+      stated    40 to    50 (mean  45.8):    5 trades, won    3 =  60.0 %, mean result  +2.36 %; reached +20 %:  33.3 % of them (stated  45.8, gap  -12.4)
+      stated    50 to    60 (mean  54.5):    4 trades, won    1 =  25.0 %, mean result  -8.56 %
+      stated    60 to    70 (mean  67.9):   11 trades, won    5 =  45.5 %, mean result  -4.21 %; reached +20 %:  22.2 % of them (stated  67.9, gap  -45.6)
+      stated    70 to    80 (mean  74.6):    9 trades, won    3 =  33.3 %, mean result  -0.05 %; reached +20 %:  25.0 % of them (stated  74.6, gap  -49.6)
+      stated    80 to   101 (mean  93.7):    6 trades, won    1 =  16.7 %, mean result  -3.66 %; reached +20 %:   0.0 % of them (stated  93.7, gap  -93.7)
+    reach card: chance of +30 % before the stop  (54 trades)
+      stated     0 to    20 (mean   8.6):   22 trades, won   11 =  50.0 %, mean result  +1.86 %; reached +30 %:  20.0 % of them (stated   8.6, gap  +11.4)
+      stated    20 to    30 (mean  23.5):    4 trades, won    2 =  50.0 %, mean result  +1.44 %; reached +30 %:  50.0 % of them (stated  23.5, gap  +26.5)
+      stated    30 to    40 (mean  37.4):   11 trades, won    4 =  36.4 %, mean result  -6.67 %; reached +30 %:   0.0 % of them (stated  37.4, gap  -37.4)
+      stated    40 to    50 (mean  42.8):   11 trades, won    4 =  36.4 %, mean result  -0.27 %; reached +30 %:   0.0 % of them (stated  42.8, gap  -42.8)
+      stated    50 to    60 (mean  53.5):    2 trades, won    0 =   0.0 %, mean result  -6.85 %; reached +30 %:   0.0 % of them (stated  53.5, gap  -53.5)
+      stated    80 to   101 (mean  97.8):    4 trades, won    1 =  25.0 %, mean result  -2.07 %; reached +30 %:   0.0 % of them (stated  97.8, gap  -97.8)
+    forecast brain: chance the target comes first (x100)  (54 trades)
+      stated     0 to    40 (mean  27.5):   22 trades, won    4 =  18.2 %, mean result  -4.48 %
+      stated    40 to    45 (mean  43.3):   11 trades, won    1 =   9.1 %, mean result  -5.38 %
+      stated    45 to    50 (mean  47.1):   19 trades, won    9 =  47.4 %, mean result  +6.37 %
+      stated    50 to    55 (mean  50.8):    2 trades, won    1 =  50.0 %, mean result  +8.78 %
+    forecast brain: edge (x100)  (54 trades)
+      stated  -100 to    -5 (mean -10.5):   35 trades, won    9 =  25.7 %, mean result  +1.23 %
+      stated    -5 to     0 (mean  -3.6):   14 trades, won    4 =  28.6 %, mean result  -6.22 %
+      stated     0 to     5 (mean   2.0):    5 trades, won    2 =  40.0 %, mean result  +4.92 %
+    advisors saying no  (91 trades)
+      stated     0 to     1 (mean   0.0):    2 trades, won    1 =  50.0 %, mean result  +2.21 %
+      stated     1 to     2 (mean   1.0):   12 trades, won    4 =  33.3 %, mean result  -0.80 %
+      stated     2 to     3 (mean   2.0):   22 trades, won    9 =  40.9 %, mean result  +1.40 %
+      stated     3 to     4 (mean   3.0):   26 trades, won    8 =  30.8 %, mean result  +0.90 %
+      stated     4 to    20 (mean   4.4):   29 trades, won   14 =  48.3 %, mean result  +3.06 %

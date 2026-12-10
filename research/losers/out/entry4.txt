@@ -1,0 +1,68 @@
+PART 1  four years, the pattern with the same-side rule: found on 1118 trades (2022-11-30 to 2024-12-31, mean +0.56 %), judged on 1035 trades (2025-01-01 to 2026-10-16, mean +0.02 %)
+  the gap at the open
+    large (over half a usual range)                      found:  202 trades  38 % won  +1.22 | judged:  131 trades  34 % won  -0.07
+    medium                                               found:  547 trades  33 % won  -0.40 | judged:  282 trades  34 % won  +0.45
+    small (under 0.15 of a usual day's range)            found:  369 trades  38 % won  +1.63 | judged:  622 trades  32 % won  -0.15
+  the trade and the gap
+    against the gap                                      found:  397 trades  35 % won  +0.18 | judged:  212 trades  32 % won  -0.58
+    no gap to speak of                                   found:  369 trades  38 % won  +1.63 | judged:  622 trades  32 % won  -0.15
+    with the gap                                         found:  352 trades  34 % won  -0.12 | judged:  201 trades  37 % won  +1.19
+  yesterday's range
+    quiet day                                            found:  195 trades  42 % won  +1.74 | judged:  176 trades  36 % won  +0.30
+    usual day                                            found:  590 trades  35 % won  +0.38 | judged:  537 trades  34 % won  +0.53
+    wide day                                             found:  333 trades  32 % won  +0.20 | judged:  322 trades  30 % won  -0.98
+  the trade and yesterday's direction
+    against yesterday                                    found:  567 trades  36 % won  +1.01 | judged:  529 trades  35 % won  +0.35
+    with yesterday                                       found:  551 trades  35 % won  +0.11 | judged:  506 trades  30 % won  -0.32
+  the first 15 minutes
+    quiet open                                           found:  201 trades  30 % won  -0.96 | judged:  214 trades  36 % won  +0.76
+    usual open                                           found:  533 trades  34 % won  -0.48 | judged:  450 trades  35 % won  +0.47
+    wide open                                            found:  384 trades  41 % won  +2.81 | judged:  371 trades  29 % won  -0.95
+  today's range so far
+    0.4 to 0.8                                           found:  517 trades  35 % won  -0.10 | judged:  420 trades  35 % won  +0.83
+    0.8 to 1.2                                           found:  308 trades  37 % won  +1.50 | judged:  341 trades  30 % won  -0.37
+    over 1.2 of usual                                    found:  204 trades  36 % won  +2.52 | judged:  189 trades  33 % won  -0.70
+    under 0.4 of usual                                   found:   89 trades  30 % won  -3.29 | judged:   85 trades  34 % won  -0.80
+  today so far: trend or chop
+    chop (net move under 10 % of the path)               found:  679 trades  36 % won  +0.53 | judged:  538 trades  32 % won  -0.47
+    in between                                           found:  351 trades  33 % won  +0.00 | judged:  337 trades  36 % won  +1.66
+    trend (over 25 %)                                    found:   88 trades  41 % won  +3.10 | judged:  160 trades  27 % won  -1.76
+  price against yesterday's range
+    above yesterday's high, trade against                found:   94 trades  35 % won  +0.41 | judged:  105 trades  41 % won  +0.89
+    above yesterday's high, trade with                   found:  132 trades  39 % won  +0.78 | judged:  111 trades  33 % won  -0.29
+    below yesterday's low, trade against                 found:  117 trades  42 % won  +3.50 | judged:  139 trades  30 % won  +0.01
+    below yesterday's low, trade with                    found:  171 trades  35 % won  +1.73 | judged:  170 trades  29 % won  -0.71
+    inside yesterday's range                             found:  604 trades  34 % won  -0.36 | judged:  510 trades  33 % won  +0.16
+  today's trades before this one
+    first                                                found:  371 trades  35 % won  -0.29 | judged:  319 trades  34 % won  +0.16
+    fourth or later                                      found:  289 trades  38 % won  +2.97 | judged:  284 trades  32 % won  -0.65
+    second or third                                      found:  458 trades  34 % won  -0.26 | judged:  432 trades  32 % won  +0.37
+  marked buckets: none
+
+PART 2  the signal's strength number v, signed to the trade (same-side rule applied on the year)
+  year, c20_9x normal days: 319 trades on 135 days
+    v 0 to 14                          81 trades  33 % won, mean  -0.40 (halves  +0.90 /  -1.66)
+    v 15 to 29                        120 trades  42 % won, mean  +1.35 (halves  +3.55 /  -0.78)
+    v 30 to 49                         57 trades  35 % won, mean  +1.17 (halves  -1.57 /  +5.86)
+    v 50 or more                       26 trades  35 % won, mean  +1.70 (halves  +0.14 /  +3.82)
+    v against the trade (v under 0)    35 trades  37 % won, mean  +1.96 (halves  +2.69 /  +0.73)
+  year, c20_9y_st15 normal days: 332 trades on 135 days
+    v 0 to 14                          87 trades  36 % won, mean  -0.19 (halves  +0.70 /  -1.19)
+    v 15 to 29                        122 trades  39 % won, mean  +0.63 (halves  +2.23 /  -0.86)
+    v 30 to 49                         61 trades  34 % won, mean  +0.49 (halves  -1.65 /  +4.03)
+    v 50 or more                       26 trades  38 % won, mean  +1.06 (halves  -2.31 /  +5.67)
+    v against the trade (v under 0)    36 trades  42 % won, mean  +1.27 (halves  +1.23 /  +1.35)
+  year, expiry days (model option): 424 trades on 48 days
+    v 15 to 29                        378 trades  33 % won, mean  -0.34 (halves  -1.53 /  +1.64)
+    v 30 to 49                         41 trades  37 % won, mean  +4.38 (halves  +3.25 /  +9.03)
+    v 50 or more                        5 trades  20 % won, mean  -9.36 (halves -12.01 /  +1.23)
+  window replay, ts_c20_9y expiry days: 90 trades on 6 days
+    v 15 to 29                         77 trades  51 % won, mean  +6.39 (halves  +8.88 /  +4.53)
+    v 30 to 49                          9 trades  22 % won, mean  -4.76 (halves  +2.60 /  -5.68)
+    v 50 or more                        4 trades  75 % won, mean +19.44 (halves +39.29 /  -0.40)
+  window replay, ts_c20_9y other days: 73 trades on 21 days
+    v 0 to 14                          14 trades  64 % won, mean +15.87 (halves +26.89 /  +1.18)
+    v 15 to 29                         24 trades  46 % won, mean  +4.67 (halves  +9.37 /  -3.18)
+    v 30 to 49                         18 trades  61 % won, mean  +2.98 (halves  +2.83 /  +3.10)
+    v 50 or more                        7 trades  43 % won, mean  +0.86 (halves  -6.96 /  +6.73)
+    v against the trade (v under 0)    10 trades  50 % won, mean  +9.15 (halves  +4.51 / +13.79)

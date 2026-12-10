@@ -1,22 +1,22 @@
 {
  "book": "c20_9y",
- "n_days": 34,
+ "n_days": 36,
  "from": "2026-10-19",
- "to": "2026-12-08",
- "n_trades": 212,
+ "to": "2026-12-10",
+ "n_trades": 219,
  "all_lost_pct": 52,
  "states": {
   "AGAINST": {
-   "n": 78,
-   "lost": 43,
-   "after": 468.436216684783,
-   "fell": 42
+   "n": 81,
+   "lost": 46,
+   "after": 448.15708104586145,
+   "fell": 45
   },
   "FAVOUR": {
-   "n": 173,
-   "lost": 80,
-   "after": 777.9880232710573,
-   "fell": 91
+   "n": 179,
+   "lost": 82,
+   "after": 769.1740037575562,
+   "fell": 94
   }
  },
  "note": "in-sample; first second a trade showed the state; after = bid change to the trade's own exit, % of entry"

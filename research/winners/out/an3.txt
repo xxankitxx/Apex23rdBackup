@@ -1,0 +1,50 @@
+=== D. ALL ENTRY FACTS TOGETHER, each day predicted from the other days (0.50 = nothing) ===
+
+pullback book, 80 trades: 80 trades on 26 days, 455 facts (price levels left out)
+    logistic (strong shrinkage)  0.387   (shuffled outcomes give 0.475, highest 0.624)
+    random forest                0.279   (shuffled outcomes give 0.479, highest 0.625)
+    boosted trees                0.227   (shuffled outcomes give 0.478, highest 0.598)
+
+both live books, 111 trades: 111 trades on 26 days, 470 facts (price levels left out)
+    logistic (strong shrinkage)  0.530   (shuffled outcomes give 0.492, highest 0.622)
+    random forest                0.363   (shuffled outcomes give 0.453, highest 0.573)
+    boosted trees                0.290   (shuffled outcomes give 0.470, highest 0.665)
+
+every book's distinct pullback entries: 422 trades on 26 days, 471 facts (price levels left out)
+    logistic (strong shrinkage)  0.517   (shuffled outcomes give 0.506, highest 0.544)
+    random forest                0.461   (shuffled outcomes give 0.488, highest 0.545)
+    boosted trees                0.467   (shuffled outcomes give 0.511, highest 0.581)
+
+=== E. WINGS: the option was up +40 % or more within an hour of entry ===
+
+pullback book: 79 trades, 13 with wings, on 10 of 26 days
+    days with wings: 10-21 1/6, 10-23 2/6, 10-27 1/1, 10-29 1/3, 11-06 1/3, 11-11 1/3, 11-17 1/2, 11-20 2/3, 11-23 2/3, 11-25 1/5
+    by hour of entry: 9h 8/33, 10h 1/13, 11h 1/10, 12h 2/8, 13h 0/9, 14h 1/6
+    of the wings, the book itself won 12 and lost 1; stopped first and winged later: 0
+    best single facts (luck alone reaches 0.807 once in 20):
+      w.po_dn15                      0.193  wings' middle      0.994  others'      1.000  
+      w.basket_gap                   0.209  wings' middle     -3.575  others'      0.182  
+      w.po_up5                       0.788  wings' middle      0.006  others'      0.000  
+      w.po_ever                      0.784  wings' middle      0.006  others'      0.000  
+      w.po_up15                      0.784  wings' middle      0.006  others'      0.000  
+      w.gap_pts                      0.223  wings' middle   -130.550  others'      3.200  
+      w.opt_book_imb                 0.764  wings' middle      0.903  others'      0.774  
+      w.fut_lead                     0.762  wings' middle      0.132  others'      0.037  
+      w.bp_sig                       0.757  wings' middle      1.625  others'      1.131  
+      e.imp_f                        0.245  wings' middle      0.481  others'      0.491  
+
+both live books: 110 trades, 18 with wings, on 12 of 26 days
+    days with wings: 10-21 1/7, 10-23 3/7, 10-27 1/3, 10-29 2/4, 10-30 1/6, 11-06 1/4, 11-11 1/4, 11-17 1/3, 11-20 2/4, 11-23 2/4, 11-25 2/7, 11-27 1/6
+    by hour of entry: 9h 8/33, 10h 5/35, 11h 2/11, 12h 2/12, 13h 0/11, 14h 1/8
+    of the wings, the book itself won 17 and lost 1; stopped first and winged later: 0
+    best single facts (luck alone reaches 0.767 once in 20):
+      w.basket_gap                   0.248  wings' middle     -3.525  others'      0.226  
+      w.bp_sig                       0.723  wings' middle      1.419  others'      1.117  
+      w.resp_resid_sd60_pts          0.697  wings' middle      9.876  others'      8.537  
+      sr.room_dn_pct                 0.688  wings' middle      4.490  others'      2.155  
+      w.opt_book_imb                 0.679  wings' middle      0.851  others'      0.766  
+      t.fill_slip                    0.321  wings' middle     -0.675  others'     -0.125  
+      w.own_oi_share                 0.322  wings' middle      0.105  others'      0.177  
+      w.all_last5_same_win           0.675  wings' middle      3.000  others'      1.000  
+      w.bn300                        0.675  wings' middle      0.050  others'     -0.059  
+      w.range_vs_pd                  0.329  wings' middle      0.431  others'      0.674  

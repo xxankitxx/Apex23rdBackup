@@ -1,0 +1,113 @@
+
+YEAR  c20_9x, normal days: 135 days, halves split at 2026-04-29
+  rule                                              trades losing   day sum   vs as-is: 1st half 2nd half  w/o 3 best | vs R1: 1st half 2nd half | worst day
+  the book as it is                                  393   243    +248.7               +0.0     +0.0      +0.0   |        -66.9     -5.7  |   -45.3
+  R1 the live rule (same side after a loss)          319   199    +321.3              +66.9     +5.7     +63.1   |         +0.0     +0.0  |   -43.7  beats as-is
+  R2 only after a loss of 3 % or more                333   208    +329.6              +71.4     +9.5     +71.4   |         +4.5     +3.8  |   -43.7  beats as-is  BEATS R1
+  R2 only after a loss of 5 % or more                341   211    +358.4             +105.7     +4.1    +100.2   |        +38.7     -1.6  |   -43.7  beats as-is
+  R2 only after a loss of 8 % or more                359   221    +381.4              +98.1    +34.6    +123.2   |        +31.2    +28.9  |   -43.7  beats as-is  BEATS R1
+  R3 the refusal lapses after 30 minutes             381   236    +251.4              +17.3    -14.6      +2.6   |        -49.6    -20.3  |   -45.3
+  R3 the refusal lapses after 60 minutes             354   221    +223.0              +12.4    -38.2      -0.5   |        -54.5    -43.8  |   -37.2
+  R3 the refusal lapses after 120 minutes            334   208    +340.9              +44.1    +48.1     +51.3   |        -22.8    +42.4  |   -43.7  beats as-is
+  R4 lifted when the skipped trade won               325   203    +310.5              +58.5     +3.2     +52.3   |         -8.4     -2.5  |   -43.7  beats as-is
+  R5 only after two same-side losers running         385   239    +229.2               +6.1    -25.7      +5.7   |        -60.8    -31.3  |   -45.3
+  R6 only when the loser never showed +5 %           346   217    +241.0               +2.2     -9.9     -17.2   |        -64.8    -15.6  |   -45.3
+  R6 only when the loser never showed +10 %          327   203    +335.6              +84.8     +2.0     +77.4   |        +17.9     -3.6  |   -37.2  beats as-is
+  R7 never the same side twice running               284   177    +396.4             +160.7    -13.1    +171.9   |        +93.8    -18.8  |   -37.2
+  R8 refused only when 30 minutes or more later      332   207    +314.3              +45.1    +20.5     +56.1   |        -21.9    +14.8  |   -43.7  beats as-is
+  R9 live rule + a side that lost twice is closed    311   196    +234.6              -20.6     +6.4     -23.6   |        -87.5     +0.7  |   -43.7
+  R10 refuse a side that is net down today           261   166    +140.9             -105.8     -2.0    -107.8   |       -172.7     -7.7  |   -28.8
+
+YEAR  c20_9y_st15, normal days: 135 days, halves split at 2026-04-29
+  rule                                              trades losing   day sum   vs as-is: 1st half 2nd half  w/o 3 best | vs R1: 1st half 2nd half | worst day
+  the book as it is                                  419   260     +55.3               +0.0     +0.0      +0.0   |        -22.8    -79.3  |   -45.3
+  R1 the live rule (same side after a loss)          332   207    +157.4              +22.8    +79.3    +131.1   |         +0.0     +0.0  |   -43.7  beats as-is
+  R2 only after a loss of 3 % or more                362   225    +180.2              +85.3    +39.6    +115.5   |        +62.5    -39.7  |   -43.7  beats as-is
+  R2 only after a loss of 5 % or more                374   236    +118.6              +40.9    +22.4     +53.8   |        +18.1    -56.9  |   -43.7  beats as-is
+  R2 only after a loss of 8 % or more                387   241    +151.8              +62.1    +34.4     +87.1   |        +39.3    -44.9  |   -43.7  beats as-is
+  R3 the refusal lapses after 30 minutes             404   252     +53.6              -14.5    +12.9      -1.6   |        -37.3    -66.5  |   -45.3
+  R3 the refusal lapses after 60 minutes             375   235     -30.9              -75.9    -10.2      +9.6   |        -98.7    -89.5  |   -37.2
+  R3 the refusal lapses after 120 minutes            351   218    +175.1              +13.8   +106.1    +117.5   |         -9.0    +26.8  |   -43.7  beats as-is
+  R4 lifted when the skipped trade won               343   215    +115.4              -13.8    +73.9    +121.2   |        -36.5     -5.4  |   -43.7
+  R5 only after two same-side losers running         407   253     +62.8               +3.1     +4.5     +32.8   |        -19.7    -74.9  |   -45.3  beats as-is
+  R6 only when the loser never showed +5 %           354   221    +141.1              +17.5    +68.4     +76.4   |         -5.3    -11.0  |   -45.3  beats as-is
+  R6 only when the loser never showed +10 %          338   211    +154.7              +21.6    +77.9    +128.5   |         -1.2     -1.4  |   -37.2  beats as-is
+  R7 never the same side twice running               287   178    +238.6             +127.2    +56.1    +246.1   |       +104.4    -23.2  |   -37.2  beats as-is
+  R8 refused only when 30 minutes or more later      347   215    +171.1              +40.6    +75.2    +144.8   |        +17.8     -4.1  |   -43.7  beats as-is
+  R9 live rule + a side that lost twice is closed    323   203     +89.2              -46.1    +80.1     +63.0   |        -68.9     +0.7  |   -43.7
+  R10 refuse a side that is net down today           277   173     +28.0              -56.8    +29.5     +11.2   |        -79.6    -49.8  |   -28.8
+
+YEAR  expiry days, real option seconds: 48 days, halves split at 2026-05-05
+  rule                                              trades losing   day sum   vs as-is: 1st half 2nd half  w/o 3 best | vs R1: 1st half 2nd half | worst day
+  the book as it is                                  659   443    -741.3               +0.0     +0.0      +0.0   |       -368.4   -342.3  |   -83.1
+  R1 the live rule (same side after a loss)          451   297     -30.6             +368.4   +342.3    +571.0   |         +0.0     +0.0  |   -88.7  beats as-is
+  R2 only after a loss of 3 % or more                481   313    +101.7             +338.2   +504.7    +660.1   |        -30.2   +162.5  |   -88.7  beats as-is
+  R2 only after a loss of 5 % or more                487   318     +48.1             +284.1   +505.3    +630.3   |        -84.3   +163.0  |   -88.7  beats as-is
+  R2 only after a loss of 8 % or more                499   329    -109.2             +192.9   +439.2    +547.5   |       -175.5    +96.9  |   -88.7  beats as-is
+  R3 the refusal lapses after 30 minutes             503   338    -385.6             +260.0    +95.7    +265.6   |       -108.4   -246.6  |   -88.7  beats as-is
+  R3 the refusal lapses after 60 minutes             474   316    -217.4             +311.0   +212.8    +384.2   |        -57.3   -129.5  |   -88.7  beats as-is
+  R3 the refusal lapses after 120 minutes            457   302     -73.3             +352.1   +315.9    +528.3   |        -16.3    -26.4  |   -88.7  beats as-is
+  R4 lifted when the skipped trade won               478   320    -229.2             +267.4   +244.7    +372.4   |       -101.0    -97.6  |   -88.7  beats as-is
+  R5 only after two same-side losers running         609   406    -373.2             +147.2   +220.9    +278.2   |       -221.2   -121.4  |   -79.6  beats as-is
+  R6 only when the loser never showed +5 %           556   369    -444.3             +209.2    +87.7    +192.1   |       -159.2   -254.6  |   -81.7  beats as-is
+  R6 only when the loser never showed +10 %          507   333    -237.9             +257.8   +245.6    +385.0   |       -110.6    -96.7  |   -81.7  beats as-is
+  R7 never the same side twice running               380   250     -36.7             +451.7   +252.9    +797.7   |        +83.3    -89.4  |   -91.2  beats as-is
+  R8 refused only when 30 minutes or more later      620   414    -656.1              +34.1    +51.1     +85.2   |       -334.3   -291.2  |   -83.1  beats as-is
+  R9 live rule + a side that lost twice is closed    248   159    -138.3             +336.1   +266.9    +691.0   |        -32.3    -75.4  |   -43.6  beats as-is
+  R10 refuse a side that is net down today           238   149     -16.7             +291.3   +433.3    +852.5   |        -77.1    +91.0  |   -38.3  beats as-is
+
+WINDOW  the ts-led account, replay: 26 days, halves split at 2026-11-09
+  rule                                              trades losing   day sum   vs as-is: 1st half 2nd half  w/o 3 best | vs R1: 1st half 2nd half | worst day
+  the book as it is                                  192    83   +2076.3               +0.0     +0.0      +0.0   |        +37.7     -0.7  |   -68.5
+  R1 the live rule (same side after a loss)          163    65   +2039.2              -37.7     +0.7     -45.9   |         +0.0     +0.0  |   -22.7
+  R2 only after a loss of 3 % or more                167    68   +2014.7              -47.7    -13.9     -61.6   |        -10.0    -14.5  |   -21.2
+  R2 only after a loss of 5 % or more                169    70   +1996.3              -49.4    -30.5     -79.9   |        -11.8    -31.2  |   -21.2
+  R2 only after a loss of 8 % or more                169    70   +1996.3              -49.4    -30.5     -79.9   |        -11.8    -31.2  |   -21.2
+  R3 the refusal lapses after 30 minutes             171    68   +2121.9               -4.2    +49.8     +36.7   |        +33.5    +49.2  |   -21.2  BEATS R1
+  R3 the refusal lapses after 60 minutes             165    66   +2029.4              -35.1    -11.7     -55.8   |         +2.5    -12.4  |   -22.7
+  R3 the refusal lapses after 120 minutes            164    66   +2020.2              -37.7    -18.4     -65.0   |         +0.0    -19.0  |   -22.7
+  R4 lifted when the skipped trade won               165    65   +2093.4              -45.7    +62.8      +7.9   |         -8.0    +62.2  |   -21.2
+  R5 only after two same-side losers running         181    74   +2098.6               -2.5    +24.9     +13.4   |        +35.1    +24.2  |   -23.3  BEATS R1
+  R6 only when the loser never showed +5 %           192    83   +2076.3               +0.0     +0.0      +0.0   |        +37.7     -0.7  |   -68.5
+  R6 only when the loser never showed +10 %          192    83   +2076.3               +0.0     +0.0      +0.0   |        +37.7     -0.7  |   -68.5
+  R7 never the same side twice running               144    57   +1306.7             -572.3   -197.2     -55.1   |       -534.6   -197.9  |   -23.0
+  R8 refused only when 30 minutes or more later      189    82   +2044.6              -31.6     +0.0     -31.6   |         +6.0     -0.7  |   -68.5
+  R9 live rule + a side that lost twice is closed    150    57   +2035.8              -37.7     -2.8     -49.4   |         +0.0     -3.4  |   -21.2
+  R10 refuse a side that is net down today           146    57   +1827.4              -27.6   -221.3     -47.7   |        +10.1   -221.9  |   -21.2
+
+WINDOW  the ts-led account, live: 10 days, halves split at 2026-11-25
+  rule                                              trades losing   day sum   vs as-is: 1st half 2nd half  w/o 3 best | vs R1: 1st half 2nd half | worst day
+  the book as it is                                   84    36    +713.0               +0.0     +0.0      +0.0   |        -67.6    +62.0  |   -59.3
+  R1 the live rule (same side after a loss)           70    27    +718.5              +67.6    -62.0     +60.9   |         +0.0     +0.0  |    -5.9
+  R2 only after a loss of 3 % or more                 71    28    +711.8              +60.9    -62.0     +60.9   |         -6.7     -0.0  |    -5.9
+  R2 only after a loss of 5 % or more                 72    29    +698.0              +47.0    -62.0     +47.0   |        -20.5     -0.0  |   -12.2
+  R2 only after a loss of 8 % or more                 72    29    +698.0              +47.0    -62.0     +47.0   |        -20.5     -0.0  |   -12.2
+  R3 the refusal lapses after 30 minutes              74    29    +692.1              +58.5    -79.3     +51.8   |         -9.1    -17.3  |    -7.5
+  R3 the refusal lapses after 60 minutes              70    27    +718.5              +67.6    -62.0     +60.9   |         +0.0     +0.0  |    -5.9
+  R3 the refusal lapses after 120 minutes             70    27    +718.5              +67.6    -62.0     +60.9   |         +0.0     +0.0  |    -5.9
+  R4 lifted when the skipped trade won                69    26    +705.6              +78.1    -85.4     +69.2   |        +10.5    -23.4  |    -5.9
+  R5 only after two same-side losers running          78    31    +756.7              +43.8     +0.0     +37.1   |        -23.8    +62.0  |   -22.2  beats as-is
+  R6 only when the loser never showed +5 %            84    36    +713.0               +0.0     +0.0      +0.0   |        -67.6    +62.0  |   -59.3
+  R6 only when the loser never showed +10 %           84    36    +713.0               +0.0     +0.0      +0.0   |        -67.6    +62.0  |   -59.3
+  R7 never the same side twice running                62    26    +377.2             -236.2    -99.6     +10.4   |       -303.7    -37.5  |   -19.5
+  R8 refused only when 30 minutes or more later       84    36    +713.0               +0.0     +0.0      +0.0   |        -67.6    +62.0  |   -59.3
+  R9 live rule + a side that lost twice is closed     65    23    +780.5             +133.9    -66.4    +127.2   |        +66.3     -4.3  |    -5.9
+  R10 refuse a side that is net down today            63    25    +450.5             -188.0    -74.4     +70.2   |       -255.6    -12.4  |    -0.6
+
+across the five tables (3 year, 2 window): how often each rule beats the book as it is / beats R1 in both halves
+  the book as it is                                beats as-is 0/5   beats R1 0/5 (year 0/3)
+  R1 the live rule (same side after a loss)        beats as-is 3/5   beats R1 0/5 (year 0/3)
+  R2 only after a loss of 3 % or more              beats as-is 3/5   beats R1 1/5 (year 1/3)
+  R2 only after a loss of 5 % or more              beats as-is 3/5   beats R1 0/5 (year 0/3)
+  R2 only after a loss of 8 % or more              beats as-is 3/5   beats R1 1/5 (year 1/3)
+  R3 the refusal lapses after 30 minutes           beats as-is 1/5   beats R1 1/5 (year 0/3)
+  R3 the refusal lapses after 60 minutes           beats as-is 1/5   beats R1 0/5 (year 0/3)
+  R3 the refusal lapses after 120 minutes          beats as-is 3/5   beats R1 0/5 (year 0/3)
+  R4 lifted when the skipped trade won             beats as-is 2/5   beats R1 0/5 (year 0/3)
+  R5 only after two same-side losers running       beats as-is 3/5   beats R1 1/5 (year 0/3)
+  R6 only when the loser never showed +5 %         beats as-is 2/5   beats R1 0/5 (year 0/3)
+  R6 only when the loser never showed +10 %        beats as-is 3/5   beats R1 0/5 (year 0/3)
+  R7 never the same side twice running             beats as-is 2/5   beats R1 0/5 (year 0/3)
+  R8 refused only when 30 minutes or more later    beats as-is 3/5   beats R1 0/5 (year 0/3)
+  R9 live rule + a side that lost twice is closed  beats as-is 1/5   beats R1 0/5 (year 0/3)
+  R10 refuse a side that is net down today         beats as-is 1/5   beats R1 0/5 (year 0/3)

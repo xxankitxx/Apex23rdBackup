@@ -1,0 +1,48 @@
+tapes in the driver's list: 27; finished clean: 27; not usable: 0
+quarantined, replayed but never counted: ['2026-10-19']
+code e63b1a0 / 361027ff86ca: 27 tapes (2026-10-19 .. 2026-11-27)
+
+ACCOUNT, all counted days: 26 days, 20 up / 6 down / 0 flat; day % sum +535.7, mean +20.60, median +20.19, best +75.6, worst -19.8; if carried day to day +7314.2 %
+    87 trades, 58 won, 29 lost; mean +6.32 %, median +9.57 %; >=+20: 26, +10..20: 14, 0..10: 18, -8..0: 4, <=-8: 25
+  before 9 Nov (no live account then): 13 days, 10 up / 3 down / 0 flat; day % sum +247.3, mean +19.02, median +17.63, best +70.1, worst -13.6; if carried day to day +656.5 %
+    47 trades, 29 won, 18 lost; mean +5.56 %, median +9.57 %; >=+20: 13, +10..20: 8, 0..10: 8, -8..0: 3, <=-8: 15
+  9 Nov on (live account's period): 13 days, 10 up / 3 down / 0 flat; day % sum +288.4, mean +22.19, median +24.41, best +75.6, worst -19.8; if carried day to day +880.1 %
+    40 trades, 29 won, 11 lost; mean +7.21 %, median +9.08 %; >=+20: 13, +10..20: 6, 0..10: 10, -8..0: 1, <=-8: 10
+  expiry days: 5 days, 5 up / 0 down / 0 flat; day % sum +148.4, mean +29.68, median +26.46, best +58.2, worst +0.9; if carried day to day +234.9 %
+    12 trades, 10 won, 2 lost; mean +11.51 %, median +14.59 %; >=+20: 4, +10..20: 4, 0..10: 2, -8..0: 0, <=-8: 2
+  other days: 21 days, 15 up / 6 down / 0 flat; day % sum +387.3, mean +18.44, median +19.32, best +75.6, worst -19.8; if carried day to day +2113.7 %
+    75 trades, 48 won, 27 lost; mean +5.49 %, median +8.10 %; >=+20: 22, +10..20: 10, 0..10: 16, -8..0: 4, <=-8: 23
+BOOK pullback on its own: 26 days, 19 up / 7 down / 0 flat; day % sum +310.5, mean +11.94, median +8.82, best +68.9, worst -19.6; if carried day to day +1117.7 %
+    80 trades, 48 won, 32 lost; mean +4.18 %, median +2.47 %; >=+20: 21, +10..20: 7, 0..10: 20, -8..0: 5, <=-8: 27
+BOOK ORB on its own: 26 days, 21 up / 4 down / 1 flat; day % sum +187.2, mean +7.20, median +10.54, best +33.4, worst -35.8; if carried day to day +320.0 %
+    31 trades, 23 won, 8 lost; mean +6.74 %, median +10.36 %; >=+20: 8, +10..20: 8, 0..10: 7, -8..0: 0, <=-8: 8
+account's trades from pullback: 57, won 35, lost 22, mean +5.63 %, sum +320.9, worst -11.2, best +22.7, Rs +316,693
+account's trades from ORB: 30, won 23, lost 7, mean +7.63 %, sum +229.0, worst -20.5, best +38.9, Rs +219,004
+entries the account's rule refused: 17
+    2026-10-21 12:33:14 pullback: regime: quant veto (falling knife: domino z -1.65 < -1.50)
+    2026-10-21 13:57:43 pullback: regime: quant veto (falling knife: domino z -2.08 < -1.50)
+    2026-10-22 09:30:08 pullback: regime: quant veto (falling knife: domino z -2.38 < -1.50)
+    2026-10-22 10:49:49 pullback: regime: quant veto (falling knife: domino z -1.88 < -1.50)
+    2026-10-26 10:38:27 pullback: regime: quant veto (falling knife: domino z -2.59 < -1.50)
+    2026-10-26 11:46:03 pullback: regime: quant veto (falling knife: domino z -2.43 < -1.50)
+    2026-10-28 09:45:26 pullback: regime: quant veto (falling knife: domino z -2.34 < -1.50)
+    2026-10-28 13:18:30 pullback: regime: quant veto (falling knife: domino z -1.92 < -1.50)
+    2026-11-05 10:06:48 pullback: regime: quant veto (falling knife: domino z -1.85 < -1.50)
+    2026-11-06 10:36:16 pullback: regime: quant veto (falling knife: domino z -2.60 < -1.50)
+    2026-11-06 11:12:05 pullback: regime: quant veto (falling knife: domino z -3.00 < -1.50)
+    2026-11-09 09:44:43 pullback: regime: quant veto (falling knife: domino z -1.77 < -1.50)
+    2026-11-11 09:58:42 pullback: regime: quant veto (falling knife: domino z -1.95 < -1.50)
+    2026-11-13 09:33:26 pullback: regime: quant veto (falling knife: domino z -1.53 < -1.50)
+    2026-11-23 09:37:03 pullback: regime: quant veto (falling knife: domino z -1.54 < -1.50)
+    2026-11-25 09:46:53 pullback: regime: quant veto (falling knife: domino z -2.81 < -1.50)
+    2026-11-25 14:23:01 pullback: regime: quant veto (falling knife: domino z -1.54 < -1.50)
+
+days the live account also traded: 13; day % sum replay +288.4 against live +228.2; same entries (same book, within 10 seconds) on 0 of 13 days:  (the live pool and rule changed over the period; the replay uses those of 27 Nov throughout)
+written: night_days.md (27 rows), night_trades.md (91 trades), night_report.json
+
+reach card on the replayed trades (26 of 26 counted tapes carry version-3 cards):
+apex_edge: 68 trades with a matched card
+    +20 % target first: card said 22 in 100, happened 19 of 68 trades (28 in 100, luck about +- 5)
+    -10 % stop first: card said 48 in 100, happened 22 of 68 trades (32 in 100, luck about +- 6)
+spot_orb45: 24 trades with a matched card
+    +20 % shown WHILE HELD (the card is for holding to the end, so this reads low): card said 44 in 100, happened 8 of 24 trades (33 in 100, luck about +- 10) — only 24 trades: too few to judge, the gap is mostly luck

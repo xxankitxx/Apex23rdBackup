@@ -1,0 +1,118 @@
+source-book trades: 111 on 26 days; pullback 80, opening-range 31; all distinct entries of every book: 21549
+  PULLBACK: won 48, lost 32; winners' middle +17.1 %, losers' middle -10.0 %; exits: STOP 27, TARGET 24, TIME 29
+  OPENING-RANGE: won 23, lost 8; winners' middle +13.1 %, losers' middle -20.2 %; exits: BOOK at 22500 22500.0 1, BOOK at 22700 22700.0 1, BOOK at 22800 22800.0 1, BOOK at 23100 23100.0 1, BOOK at 24500 24500.0 1, BOOK at 24700 24700.0 1, BOOK at 25200 25200.0 1, BOOK at 25300 25300.0 1, BOOK at 25400 25400.0 1, BOOK at 25900 25900.0 2, BOOK at PDC 22738.5 1, BOOK at PDC 22762.7 1, BOOK at PDH 22794.9 1, BOOK at PDH 25595.2 1, BOOK at PDL 22555.1 1, LOCK 7, STOP 8
+  BOTH: won 71, lost 40; winners' middle +15.0 %, losers' middle -10.1 %; exits: BOOK at 22500 22500.0 1, BOOK at 22700 22700.0 1, BOOK at 22800 22800.0 1, BOOK at 23100 23100.0 1, BOOK at 24500 24500.0 1, BOOK at 24700 24700.0 1, BOOK at 25200 25200.0 1, BOOK at 25300 25300.0 1, BOOK at 25400 25400.0 1, BOOK at 25900 25900.0 2, BOOK at PDC 22738.5 1, BOOK at PDC 22762.7 1, BOOK at PDH 22794.9 1, BOOK at PDH 25595.2 1, BOOK at PDL 22555.1 1, LOCK 7, STOP 35, TARGET 24, TIME 29
+
+=== A. FACTS KNOWN AT ENTRY ===
+
+PULLBACK book: 80 trades, 48 winners, 32 losers; 472 facts tested
+    the best of 472 facts by luck alone separates this well 1 time in 20: 0.743 (or 0.257)
+    fact                              separation   winners' middle   losers' middle   beyond luck?
+    w.depth_age_fut                     0.684             1.000          0.750   no
+    w.resp_beta60                       0.357             1.056          1.514   no
+    w.rr100                             0.360             0.130          0.330   no
+    pb.pbx                              0.630         24709.150      23011.900   no
+    pb.origin                           0.630         24713.825      23021.725   no
+    w.basket_gap                        0.370            -1.153          0.644   no
+    pb.ext_px                           0.628         24702.375      23009.350   no
+    w.pos5                              0.375            -0.031         -0.013   no
+    w.resp_h_ratio                      0.375             1.155          1.292   no
+    w.spread_be_pts                     0.625             0.730          0.660   no
+    s.fut_ltp                           0.624         25238.000      23051.350   no
+    s.fut_mid                           0.624         25241.050      23047.450   no
+    w.fut_imb_q                         0.379            -0.042          0.139   no
+    w.bank_z                            0.390            -1.150         -0.360   no
+
+OPENING-RANGE book: 31 trades, 23 winners, 8 losers; 481 facts tested
+    the best of 481 facts by luck alone separates this well 1 time in 20: 0.913 (or 0.087)
+    fact                              separation   winners' middle   losers' middle   beyond luck?
+    w.hw_vol60                          0.804        507688.000     288196.000   no
+    w.opt_book_imb                      0.788             0.813          0.686   no
+    w.hw_vol_vs_norm                    0.788             1.032          0.617   no
+    w.resp_beta10                       0.217             0.776          1.355   no
+    w.resp_beta60                       0.217             0.980          1.785   no
+    w.wmove30                           0.783             5.370          3.205   no
+    t.spread_pct                        0.228             0.229          0.258   no
+    w.or45_pos                          0.764             1.001         -0.003   no
+    w.adv_book                          0.764             1.000          0.000   no
+    w.agg_with_rs                       0.761       6937088.000    2155524.500   no
+    w.or_pos                            0.758             1.001         -0.003   no
+    w.fut_vol60                         0.755         15795.000      10400.000   no
+    w.rv1                               0.755            10.780          8.920   no
+    w.vomma                             0.247             0.010          0.018   no
+
+BOTH books: 111 trades, 71 winners, 40 losers; 484 facts tested
+    the best of 484 facts by luck alone separates this well 1 time in 20: 0.710 (or 0.290)
+    fact                              separation   winners' middle   losers' middle   beyond luck?
+    w.resp_beta60                       0.326             1.040          1.522   no
+    w.resp_beta10                       0.358             0.821          1.146   no
+    w.wmove30                           0.631            -1.800         -3.710   no
+    w.hw_vol_vs_norm                    0.623             0.823          0.736   no
+    w.pivot_dist                        0.617            88.570        -18.810   no
+    w.all_last5_same_win                0.614             1.000          1.000   no
+    w.held_other                        0.387             1.000          2.000   no
+    w.resp_h_ratio                      0.387             1.149          1.292   no
+    w.ep_max_s                          0.612             0.375          0.337   no
+    w.all_last_same_won                 0.607             0.000          0.000   no
+    w.adv_bars15                        0.393             7.000          8.000   no
+    w.wmove60_energy                    0.606            -0.140         -0.725   no
+    w.mv120                             0.602           -10.950        -15.225   no
+    w.pair_chg1                         0.602            -0.900         -1.700   no
+
+WIDER: every book's distinct 'SPOT-PULLBACK' entries (different exits, so read with care): 422 trades, 232 winners, 190 losers; 488 facts tested
+    the best of 488 facts by luck alone separates this well 1 time in 20: 0.603 (or 0.397)
+    fact                              separation   winners' middle   losers' middle   beyond luck?
+    w.depth_age_fut                     0.609             0.900          0.800   YES
+    w.fires30_other                     0.605            31.000         24.500   YES
+    w.range15                           0.600            47.925         45.400   no
+    w.adv_gex_room                      0.600             1.000          0.000   no
+    w.resp_resid_sd60_pts               0.599             8.696          7.715   no
+    w.lead1_move300                     0.403            -0.124         -0.086   no
+    w.fut_vol300                        0.597         47775.000      40365.000   no
+    w.adv_vetoes                        0.596             4.000          4.000   no
+    w.own_oi_share                      0.405             0.165          0.221   no
+    adv.gex_room                        0.588             0.000          0.000   no
+    w.wmove60_bank                      0.412            -3.240         -2.580   no
+    w.atm_iv_day_pos                    0.587             0.212          0.110   no
+    w.speed15                           0.586             7.097          6.892   no
+    w.breadth60_dir                     0.414             0.143          0.169   no
+
+=== B. THE FIRST SECONDS AND MINUTES ===
+
+PULLBACK: the option's bid after entry, 47 winners and 32 losers (the book's exit ignored)
+    after      winners above entry   losers above entry   winners' middle gain   losers' middle gain
+      30 s         57 % of  47           38 % of  32          +1.4 %              -0.9 %
+      60 s         64 % of  47           33 % of  30          +1.0 %              -1.2 %
+     120 s         81 % of  47           29 % of  28          +3.5 %              -2.5 %
+     180 s         87 % of  45           37 % of  27          +3.2 %              -1.5 %
+     300 s         68 % of  41           52 % of  21          +3.3 %              +0.9 %
+     600 s         78 % of  36           46 % of  13          +5.0 %              -1.7 %
+    winners' worst dip while held: middle -3.8 %; dipped below -3 %: 55 %, below -5 %: 34 %, below -7 %: 17 %
+    losers' best point while held: middle +3.3 %; showed +3 %: 56 %, +5 %: 28 %, +10 %: 19 %
+
+OPENING-RANGE: the option's bid after entry, 23 winners and 8 losers (the book's exit ignored)
+    after      winners above entry   losers above entry   winners' middle gain   losers' middle gain
+      30 s         57 % of  23           38 % of   8          +0.7 %              -0.5 %
+      60 s         43 % of  21           38 % of   8          -0.5 %              -1.8 %
+     120 s         37 % of  19           12 % of   8          -4.0 %              -3.6 %
+     180 s         44 % of  18            0 % of   8          -2.5 %              -5.3 %
+     300 s         38 % of  16           29 % of   7          -2.5 %              -2.9 %
+     600 s         71 % of  14            0 % of   7          +2.6 %              -2.7 %
+    winners' worst dip while held: middle -6.2 %; dipped below -3 %: 65 %, below -5 %: 61 %, below -7 %: 43 %
+    losers' best point while held: middle +4.4 %; showed +3 %: 75 %, +5 %: 50 %, +10 %: 0 %
+
+=== C. AFTER THE BOOK SOLD ===
+
+PULLBACK: what the same option did AFTER the book's exit, to 15:20
+    sold at the +20 % target: 23 trades; at exit +19.9 %; later high (middle) +77.2 %, later low (middle) -10.7 %, at 15:20 (middle) +21.6 %
+        later reached +30 %: 87 %, +40 %: 74 %, +60 %: 57 %, +100 %: 39 %; later fell below entry: 61 %, below -10 %: 52 %; ended the day above the exit: 52 %
+    stopped out: 27 trades; at exit -10.0 %; later high (middle) +12.0 %, later low (middle) -44.6 %, at 15:20 (middle) -30.8 %
+        later reached +30 %: 37 %, +40 %: 19 %, +60 %: 11 %, +100 %: 7 %; later fell below entry: 100 %, below -10 %: 100 %; ended the day above the exit: 33 %
+    sold on the clock: 29 trades; at exit +3.3 %; later high (middle) +16.4 %, later low (middle) -15.9 %, at 15:20 (middle) +0.1 %
+        later reached +30 %: 34 %, +40 %: 28 %, +60 %: 17 %, +100 %: 3 %; later fell below entry: 86 %, below -10 %: 59 %; ended the day above the exit: 45 %
+
+OPENING-RANGE: what the same option did AFTER the book's exit, to 15:20
+    stopped out: 8 trades; at exit -20.2 %; later high (middle) -10.0 %, later low (middle) -49.9 %, at 15:20 (middle) -33.3 %
+        later reached +30 %: 0 %, +40 %: 0 %, +60 %: 0 %, +100 %: 0 %; later fell below entry: 100 %, below -10 %: 100 %; ended the day above the exit: 12 %
+    other exits: 23 trades; at exit +12.6 %; later high (middle) +49.5 %, later low (middle) -25.5 %, at 15:20 (middle) +22.7 %
+        later reached +30 %: 70 %, +40 %: 57 %, +60 %: 48 %, +100 %: 22 %; later fell below entry: 83 %, below -10 %: 74 %; ended the day above the exit: 52 %

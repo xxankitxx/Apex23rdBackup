@@ -1,0 +1,144 @@
+
+===== calls, premium held up: all days =====
+-- order rests up to 5 minutes
+  at the ask      all  289 bought           lost  42.9%  won  43.6%  30-min   -3.7% (-1.07 pts)  | sum over all events   -1081%    -309 pts
+  2 rupees lower  filled  226 of  289 ( 78%) after  0.4 min  lost  43.8%  won  42.9%  30-min   -4.0% (-2.07 pts)  | sum    -911%    -468 pts  | halves won  47% of 100 /  40% of 126
+                  never filled   63: at the ask these lost  11.1%  won  69.8%  30-min   +2.6% (+7.92 pts)
+  3 rupees lower  filled  201 of  289 ( 70%) after  0.8 min  lost  46.8%  won  40.8%  30-min   -3.7% (-2.36 pts)  | sum    -747%    -474 pts  | halves won  47% of 90 /  36% of 111
+                  never filled   88: at the ask these lost  14.8%  won  67.0%  30-min   +1.6% (+6.99 pts)
+  4 rupees lower  filled  182 of  289 ( 63%) after  1.2 min  lost  47.3%  won  41.8%  30-min   -5.6% (-2.86 pts)  | sum   -1011%    -520 pts  | halves won  46% of 80 /  38% of 102
+                  never filled  107: at the ask these lost  15.9%  won  65.4%  30-min   +4.1% (+7.30 pts)
+-- order rests up to 15 minutes
+  at the ask      all  289 bought           lost  42.9%  won  43.6%  30-min   -3.7% (-1.07 pts)  | sum over all events   -1081%    -309 pts
+  2 rupees lower  filled  256 of  289 ( 89%) after  0.5 min  lost  43.4%  won  41.4%  30-min   -3.3% (-1.69 pts)  | sum    -844%    -434 pts  | halves won  45% of 119 /  39% of 137
+                  never filled   33: at the ask these lost   0.0%  won  84.8%  30-min   +8.7% (+17.77 pts)
+  3 rupees lower  filled  238 of  289 ( 82%) after  1.1 min  lost  45.8%  won  40.8%  30-min   -2.7% (-1.62 pts)  | sum    -633%    -387 pts  | halves won  45% of 109 /  37% of 129
+                  never filled   51: at the ask these lost   3.9%  won  78.4%  30-min   +7.7% (+14.03 pts)
+  4 rupees lower  filled  225 of  289 ( 78%) after  1.7 min  lost  45.8%  won  40.9%  30-min   -4.8% (-2.18 pts)  | sum   -1075%    -491 pts  | halves won  44% of 101 /  39% of 124
+                  never filled   64: at the ask these lost   6.2%  won  78.1%  30-min  +12.5% (+14.99 pts)
+
+===== calls, premium held up: non-expiry days =====
+-- order rests up to 5 minutes
+  at the ask      all  221 bought           lost  42.1%  won  40.3%  30-min   +0.9% (+0.59 pts)  | sum over all events    +197%    +131 pts
+  2 rupees lower  filled  174 of  221 ( 79%) after  0.4 min  lost  42.5%  won  40.2%  30-min   +0.2% (-0.91 pts)  | sum     +42%    -158 pts  | halves won  45% of 73 /  37% of 101
+                  never filled   47: at the ask these lost  12.8%  won  61.7%  30-min   +7.4% (+11.88 pts)
+  3 rupees lower  filled  156 of  221 ( 71%) after  0.8 min  lost  43.6%  won  40.4%  30-min   +0.2% (-1.31 pts)  | sum     +37%    -205 pts  | halves won  43% of 65 /  38% of 91
+                  never filled   65: at the ask these lost  12.3%  won  63.1%  30-min   +6.6% (+10.41 pts)
+  4 rupees lower  filled  141 of  221 ( 64%) after  1.2 min  lost  44.7%  won  41.1%  30-min   +0.2% (-1.43 pts)  | sum     +34%    -202 pts  | halves won  46% of 59 /  38% of 82
+                  never filled   80: at the ask these lost  13.8%  won  61.3%  30-min   +6.2% (+9.73 pts)
+-- order rests up to 15 minutes
+  at the ask      all  221 bought           lost  42.1%  won  40.3%  30-min   +0.9% (+0.59 pts)  | sum over all events    +197%    +131 pts
+  2 rupees lower  filled  193 of  221 ( 87%) after  0.5 min  lost  41.5%  won  38.3%  30-min   +0.2% (-0.85 pts)  | sum     +31%    -165 pts  | halves won  42% of 84 /  36% of 109
+                  never filled   28: at the ask these lost   0.0%  won  82.1%  30-min  +13.9% (+22.09 pts)
+  3 rupees lower  filled  178 of  221 ( 81%) after  1.1 min  lost  43.3%  won  38.8%  30-min   +0.4% (-1.00 pts)  | sum     +67%    -179 pts  | halves won  41% of 76 /  37% of 102
+                  never filled   43: at the ask these lost   2.3%  won  76.7%  30-min  +10.8% (+16.89 pts)
+  4 rupees lower  filled  170 of  221 ( 77%) after  1.6 min  lost  43.5%  won  38.8%  30-min   +0.3% (-1.17 pts)  | sum     +56%    -198 pts  | halves won  42% of 72 /  37% of 98
+                  never filled   51: at the ask these lost   2.0%  won  78.4%  30-min  +11.2% (+17.41 pts)
+
+===== calls, no reason, every 10th minute: all days =====
+-- order rests up to 5 minutes
+  at the ask      all 1202 bought           lost  40.8%  won  43.0%  30-min   +0.7% (+1.26 pts)  | sum over all events    +885%   +1516 pts
+  2 rupees lower  filled  936 of 1202 ( 78%) after  0.5 min  lost  44.4%  won  39.5%  30-min   +0.0% (+0.62 pts)  | sum     +25%    +580 pts  | halves won  39% of 449 /  40% of 487
+                  never filled  266: at the ask these lost   7.9%  won  71.1%  30-min  +10.9% (+10.52 pts)
+  3 rupees lower  filled  833 of 1202 ( 69%) after  0.8 min  lost  45.1%  won  40.7%  30-min   -1.0% (+0.28 pts)  | sum    -825%    +230 pts  | halves won  40% of 405 /  41% of 428
+                  never filled  369: at the ask these lost   8.9%  won  68.6%  30-min  +11.3% (+10.24 pts)
+  4 rupees lower  filled  711 of 1202 ( 59%) after  1.1 min  lost  46.0%  won  41.2%  30-min   -1.7% (-0.50 pts)  | sum   -1233%    -355 pts  | halves won  41% of 342 /  42% of 369
+                  never filled  491: at the ask these lost  13.0%  won  64.4%  30-min  +10.2% (+9.56 pts)
+-- order rests up to 15 minutes
+  at the ask      all 1202 bought           lost  40.8%  won  43.0%  30-min   +0.7% (+1.26 pts)  | sum over all events    +885%   +1516 pts
+  2 rupees lower  filled 1036 of 1202 ( 86%) after  0.6 min  lost  44.3%  won  39.0%  30-min   -0.4% (+0.28 pts)  | sum    -366%    +292 pts  | halves won  39% of 498 /  39% of 538
+                  never filled  166: at the ask these lost   1.2%  won  81.3%  30-min  +19.0% (+18.45 pts)
+  3 rupees lower  filled  962 of 1202 ( 80%) after  1.0 min  lost  44.9%  won  40.2%  30-min   -1.1% (+0.03 pts)  | sum   -1103%     +28 pts  | halves won  39% of 464 /  41% of 498
+                  never filled  240: at the ask these lost   0.8%  won  78.8%  30-min  +19.2% (+17.36 pts)
+  4 rupees lower  filled  885 of 1202 ( 74%) after  1.6 min  lost  46.1%  won  40.5%  30-min   -1.0% (-0.07 pts)  | sum    -881%     -61 pts  | halves won  40% of 420 /  41% of 465
+                  never filled  317: at the ask these lost   2.5%  won  75.7%  30-min  +17.1% (+16.13 pts)
+
+===== calls, no reason, every 10th minute: non-expiry days =====
+-- order rests up to 5 minutes
+  at the ask      all  948 bought           lost  39.3%  won  40.2%  30-min   +2.1% (+2.19 pts)  | sum over all events   +1990%   +2081 pts
+  2 rupees lower  filled  740 of  948 ( 78%) after  0.5 min  lost  40.8%  won  38.9%  30-min   +1.8% (+1.56 pts)  | sum   +1357%   +1154 pts  | halves won  38% of 343 /  40% of 397
+                  never filled  208: at the ask these lost   9.6%  won  63.5%  30-min   +8.5% (+11.70 pts)
+  3 rupees lower  filled  659 of  948 ( 70%) after  0.8 min  lost  42.0%  won  40.1%  30-min   +1.8% (+1.47 pts)  | sum   +1197%    +967 pts  | halves won  38% of 310 /  42% of 349
+                  never filled  289: at the ask these lost  10.7%  won  60.6%  30-min   +7.9% (+10.89 pts)
+  4 rupees lower  filled  560 of  948 ( 59%) after  1.0 min  lost  43.4%  won  40.4%  30-min   +1.4% (+0.67 pts)  | sum    +762%    +373 pts  | halves won  39% of 260 /  42% of 300
+                  never filled  388: at the ask these lost  13.9%  won  57.5%  30-min   +7.4% (+10.15 pts)
+-- order rests up to 15 minutes
+  at the ask      all  948 bought           lost  39.3%  won  40.2%  30-min   +2.1% (+2.19 pts)  | sum over all events   +1990%   +2081 pts
+  2 rupees lower  filled  816 of  948 ( 86%) after  0.6 min  lost  40.6%  won  38.2%  30-min   +1.5% (+1.20 pts)  | sum   +1263%    +978 pts  | halves won  38% of 375 /  39% of 441
+                  never filled  132: at the ask these lost   1.5%  won  76.5%  30-min  +14.3% (+19.87 pts)
+  3 rupees lower  filled  759 of  948 ( 80%) after  1.0 min  lost  41.9%  won  39.3%  30-min   +1.6% (+1.12 pts)  | sum   +1177%    +850 pts  | halves won  37% of 350 /  41% of 409
+                  never filled  189: at the ask these lost   1.1%  won  73.0%  30-min  +13.0% (+18.12 pts)
+  4 rupees lower  filled  693 of  948 ( 73%) after  1.5 min  lost  43.3%  won  39.5%  30-min   +1.6% (+0.97 pts)  | sum   +1084%    +674 pts  | halves won  38% of 312 /  41% of 381
+                  never filled  255: at the ask these lost   2.4%  won  70.6%  30-min  +12.1% (+16.70 pts)
+
+===== puts, premium held up: all days =====
+-- order rests up to 5 minutes
+  at the ask      all  231 bought           lost  49.8%  won  38.1%  30-min   -3.4% (-3.96 pts)  | sum over all events    -796%    -914 pts
+  2 rupees lower  filled  186 of  231 ( 81%) after  0.7 min  lost  55.4%  won  37.1%  30-min   -2.8% (-3.35 pts)  | sum    -518%    -622 pts  | halves won  34% of 98 /  41% of 88
+                  never filled   45: at the ask these lost  17.8%  won  51.1%  30-min   +1.5% (+0.75 pts)
+  3 rupees lower  filled  161 of  231 ( 70%) after  1.0 min  lost  53.4%  won  36.0%  30-min   -1.4% (-2.56 pts)  | sum    -226%    -413 pts  | halves won  38% of 86 /  33% of 75
+                  never filled   70: at the ask these lost  20.0%  won  54.3%  30-min   -0.9% (-0.94 pts)
+  4 rupees lower  filled  146 of  231 ( 63%) after  1.5 min  lost  54.1%  won  34.2%  30-min   -0.7% (-2.57 pts)  | sum    -103%    -375 pts  | halves won  34% of 76 /  34% of 70
+                  never filled   85: at the ask these lost  22.4%  won  55.3%  30-min   -0.9% (+0.01 pts)
+-- order rests up to 15 minutes
+  at the ask      all  231 bought           lost  49.8%  won  38.1%  30-min   -3.4% (-3.96 pts)  | sum over all events    -796%    -914 pts
+  2 rupees lower  filled  210 of  231 ( 91%) after  0.9 min  lost  54.8%  won  34.8%  30-min   -2.8% (-3.46 pts)  | sum    -589%    -726 pts  | halves won  33% of 104 /  37% of 106
+                  never filled   21: at the ask these lost   0.0%  won  76.2%  30-min  +11.2% (+7.29 pts)
+  3 rupees lower  filled  192 of  231 ( 83%) after  1.3 min  lost  53.6%  won  34.9%  30-min   -2.7% (-3.40 pts)  | sum    -524%    -653 pts  | halves won  39% of 96 /  31% of 96
+                  never filled   39: at the ask these lost   0.0%  won  76.9%  30-min   +6.9% (+4.82 pts)
+  4 rupees lower  filled  181 of  231 ( 78%) after  2.0 min  lost  53.6%  won  33.7%  30-min   -3.1% (-3.55 pts)  | sum    -557%    -642 pts  | halves won  34% of 92 /  34% of 89
+                  never filled   50: at the ask these lost   6.0%  won  72.0%  30-min   +8.3% (+6.42 pts)
+
+===== puts, premium held up: non-expiry days =====
+-- order rests up to 5 minutes
+  at the ask      all  177 bought           lost  50.3%  won  33.9%  30-min   -4.7% (-5.51 pts)  | sum over all events    -825%    -976 pts
+  2 rupees lower  filled  144 of  177 ( 81%) after  0.6 min  lost  54.9%  won  35.4%  30-min   -3.7% (-4.61 pts)  | sum    -533%    -664 pts  | halves won  33% of 73 /  38% of 71
+                  never filled   33: at the ask these lost  21.2%  won  36.4%  30-min   -2.6% (-1.42 pts)
+  3 rupees lower  filled  125 of  177 ( 71%) after  1.0 min  lost  53.6%  won  32.8%  30-min   -3.7% (-4.40 pts)  | sum    -460%    -549 pts  | halves won  34% of 64 /  31% of 61
+                  never filled   52: at the ask these lost  23.1%  won  42.3%  30-min   -2.0% (-1.71 pts)
+  4 rupees lower  filled  114 of  177 ( 64%) after  1.5 min  lost  53.5%  won  31.6%  30-min   -4.1% (-5.01 pts)  | sum    -468%    -571 pts  | halves won  33% of 57 /  30% of 57
+                  never filled   63: at the ask these lost  25.4%  won  44.4%  30-min   -0.6% (+0.26 pts)
+-- order rests up to 15 minutes
+  at the ask      all  177 bought           lost  50.3%  won  33.9%  30-min   -4.7% (-5.51 pts)  | sum over all events    -825%    -976 pts
+  2 rupees lower  filled  165 of  177 ( 93%) after  0.8 min  lost  53.9%  won  32.7%  30-min   -4.0% (-4.80 pts)  | sum    -652%    -791 pts  | halves won  32% of 77 /  33% of 88
+                  never filled   12: at the ask these lost   0.0%  won  58.3%  30-min   +2.2% (+5.20 pts)
+  3 rupees lower  filled  151 of  177 ( 85%) after  1.3 min  lost  54.3%  won  31.1%  30-min   -4.0% (-4.78 pts)  | sum    -603%    -722 pts  | halves won  34% of 71 /  29% of 80
+                  never filled   26: at the ask these lost   0.0%  won  65.4%  30-min   +3.1% (+4.22 pts)
+  4 rupees lower  filled  142 of  177 ( 80%) after  2.0 min  lost  52.8%  won  31.0%  30-min   -4.2% (-5.15 pts)  | sum    -602%    -732 pts  | halves won  33% of 67 /  29% of 75
+                  never filled   35: at the ask these lost   5.7%  won  62.9%  30-min   +4.7% (+6.50 pts)
+
+===== puts, no reason, every 10th minute: all days =====
+-- order rests up to 5 minutes
+  at the ask      all 1202 bought           lost  49.2%  won  36.5%  30-min   -2.3% (-2.31 pts)  | sum over all events   -2727%   -2776 pts
+  2 rupees lower  filled  951 of 1202 ( 79%) after  0.5 min  lost  51.7%  won  36.3%  30-min   -2.5% (-2.61 pts)  | sum   -2335%   -2480 pts  | halves won  36% of 464 /  36% of 487
+                  never filled  251: at the ask these lost  15.1%  won  64.5%  30-min   +7.4% (+5.37 pts)
+  3 rupees lower  filled  841 of 1202 ( 70%) after  0.9 min  lost  52.0%  won  36.0%  30-min   -2.6% (-3.18 pts)  | sum   -2156%   -2677 pts  | halves won  35% of 407 /  37% of 434
+                  never filled  361: at the ask these lost  18.0%  won  64.0%  30-min   +7.4% (+5.88 pts)
+  4 rupees lower  filled  748 of 1202 ( 62%) after  1.2 min  lost  50.7%  won  38.4%  30-min   -3.6% (-2.85 pts)  | sum   -2710%   -2131 pts  | halves won  37% of 365 /  40% of 383
+                  never filled  454: at the ask these lost  22.2%  won  60.4%  30-min   +6.6% (+4.68 pts)
+-- order rests up to 15 minutes
+  at the ask      all 1202 bought           lost  49.2%  won  36.5%  30-min   -2.3% (-2.31 pts)  | sum over all events   -2727%   -2776 pts
+  2 rupees lower  filled 1067 of 1202 ( 89%) after  0.7 min  lost  51.1%  won  36.6%  30-min   -2.4% (-2.68 pts)  | sum   -2532%   -2859 pts  | halves won  37% of 518 /  36% of 549
+                  never filled  135: at the ask these lost   3.0%  won  76.3%  30-min  +17.4% (+14.24 pts)
+  3 rupees lower  filled 1001 of 1202 ( 83%) after  1.1 min  lost  51.2%  won  37.0%  30-min   -2.6% (-3.24 pts)  | sum   -2648%   -3245 pts  | halves won  36% of 486 /  38% of 515
+                  never filled  201: at the ask these lost   4.5%  won  78.6%  30-min  +17.7% (+14.39 pts)
+  4 rupees lower  filled  937 of 1202 ( 78%) after  1.7 min  lost  50.7%  won  38.1%  30-min   -3.8% (-3.19 pts)  | sum   -3538%   -2987 pts  | halves won  36% of 453 /  40% of 484
+                  never filled  265: at the ask these lost   6.0%  won  76.6%  30-min  +17.6% (+13.10 pts)
+
+===== puts, no reason, every 10th minute: non-expiry days =====
+-- order rests up to 5 minutes
+  at the ask      all  948 bought           lost  47.3%  won  34.6%  30-min   -2.6% (-3.02 pts)  | sum over all events   -2427%   -2860 pts
+  2 rupees lower  filled  750 of  948 ( 79%) after  0.5 min  lost  49.9%  won  34.9%  30-min   -2.9% (-3.50 pts)  | sum   -2207%   -2626 pts  | halves won  35% of 348 /  35% of 402
+                  never filled  198: at the ask these lost  17.7%  won  56.6%  30-min   +3.7% (+5.28 pts)
+  3 rupees lower  filled  668 of  948 ( 70%) after  0.9 min  lost  50.6%  won  34.3%  30-min   -3.2% (-3.98 pts)  | sum   -2146%   -2657 pts  | halves won  34% of 307 /  35% of 361
+                  never filled  280: at the ask these lost  19.6%  won  57.1%  30-min   +3.7% (+5.48 pts)
+  4 rupees lower  filled  595 of  948 ( 63%) after  1.2 min  lost  49.4%  won  36.8%  30-min   -3.0% (-3.67 pts)  | sum   -1768%   -2183 pts  | halves won  36% of 274 /  38% of 321
+                  never filled  353: at the ask these lost  23.5%  won  54.1%  30-min   +2.8% (+4.32 pts)
+-- order rests up to 15 minutes
+  at the ask      all  948 bought           lost  47.3%  won  34.6%  30-min   -2.6% (-3.02 pts)  | sum over all events   -2427%   -2860 pts
+  2 rupees lower  filled  841 of  948 ( 89%) after  0.7 min  lost  49.0%  won  35.4%  30-min   -2.9% (-3.47 pts)  | sum   -2462%   -2922 pts  | halves won  36% of 387 /  35% of 454
+                  never filled  107: at the ask these lost   2.8%  won  71.0%  30-min  +10.3% (+13.81 pts)
+  3 rupees lower  filled  793 of  948 ( 84%) after  1.1 min  lost  49.7%  won  35.4%  30-min   -3.2% (-3.87 pts)  | sum   -2522%   -3068 pts  | halves won  34% of 365 /  36% of 428
+                  never filled  155: at the ask these lost   3.9%  won  74.2%  30-min   +9.9% (+13.64 pts)
+  4 rupees lower  filled  740 of  948 ( 78%) after  1.7 min  lost  49.5%  won  36.4%  30-min   -3.3% (-3.97 pts)  | sum   -2468%   -2940 pts  | halves won  34% of 338 /  38% of 402
+                  never filled  208: at the ask these lost   5.3%  won  72.6%  30-min   +9.2% (+12.57 pts)

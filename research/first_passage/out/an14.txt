@@ -1,0 +1,48 @@
+== constants from the movement of Nifty after the entry (not from hit rates) ==
+  pullback       H1     n  466  speed after / before 0.823   early bounce 0.239 sigma
+  pullback       H2     n  410  speed after / before 0.885   early bounce 0.146 sigma
+  pullback       H1+H2  n  876  speed after / before 0.853   early bounce 0.195 sigma
+  opening-range  H1     n  286  speed after / before 0.901   early bounce -0.046 sigma
+  opening-range  H2     n  310  speed after / before 0.830   early bounce -0.075 sigma
+  opening-range  H1+H2  n  596  speed after / before 0.866   early bounce -0.061 sigma
+  in the card: pullback 0.85 and 0.19, opening-range 0.87 and 0
+
+== pullback book (+20 / -10 / 30 min): predicted -> happened, chances in 100 ==
+  H1: 4 entries carry a guide card (deep strike) and are left out
+  H1 n 462: +20 % 26.1 -> 23.6 (gap 95 % range -6 to +1)   stop 49.9 -> 48.1 (-6 to +3)   clock 24.0 -> 28.4
+     classes: LOW ODDS n 128: +20 % 11 -> 15, mean result +0.95 %, losers 57  MIDDLE ODDS n 91: +20 % 23 -> 13, mean result -0.55 %, losers 62  HIGH ODDS n 243: +20 % 35 -> 32, mean result +1.08 %, losers 60
+     before 10:45 n 219: +20 % 28 -> 24   stop 52 -> 49
+     10:45-12:45  n 139: +20 % 24 -> 22   stop 49 -> 50
+     after 12:45  n 104: +20 % 24 -> 26   stop 48 -> 43
+  H2: 8 entries carry a guide card (deep strike) and are left out
+  H2 n 402: +20 % 22.0 -> 19.4 (gap 95 % range -6 to +1)   stop 45.6 -> 45.5 (-4 to +5)   clock 32.3 -> 35.1
+     classes: LOW ODDS n 168: +20 % 9 -> 12, mean result +1.04 %, losers 49  MIDDLE ODDS n 75: +20 % 22 -> 9, mean result -1.81 %, losers 63  HIGH ODDS n 159: +20 % 36 -> 32, mean result +1.08 %, losers 60
+     before 10:45 n 186: +20 % 25 -> 22   stop 49 -> 48
+     10:45-12:45  n  91: +20 % 18 -> 10   stop 41 -> 53
+     after 12:45  n 125: +20 % 20 -> 23   stop 44 -> 37
+  R: 0 entries carry a guide card (deep strike) and are left out
+  R n 74: +20 % 21.7 -> 25.7 (gap 95 % range -7 to +17)   stop 48.0 -> 37.8 (-21 to +0)   clock 30.3 -> 36.5
+     classes: LOW ODDS n 32: +20 % 11 -> 16, mean result +2.80 %, losers 38  MIDDLE ODDS n 20: +20 % 23 -> 30, mean result +2.31 %, losers 50  HIGH ODDS n 22: +20 % 36 -> 36, mean result +4.04 %, losers 50
+     before 10:45 n  33: +20 % 28 -> 30   stop 54 -> 45
+     10:45-12:45  n  16: +20 % 17 -> 19   stop 44 -> 50
+     after 12:45  n  25: +20 % 16 -> 24   stop 43 -> 20
+  touches +10 % (a +10 % target run) H1 n 490: 50.5 -> 48.8
+  touches +10 % (a +10 % target run) H2 n 424: 47.7 -> 45.8
+  touches +10 % (a +10 % target run) R n 81: 47.9 -> 59.3
+
+== opening-range book: premium SHOWS +X % before the stop, by 15:00 ==
+  H1 ordinary days        n 229 ['guide', 'shown']: +10 % 65.7 -> 62.9  +20 % 47.5 -> 45.9  +30 % 35.8 -> 34.1  (+20 gap -8 to +5)  stop before +20: 45.1 -> 45.4
+       classes: LOW ODDS n 29: 26 -> 17  MIDDLE ODDS n 200: 51 -> 50
+  H1 expiry days (guide)  n  57 ['guide']: +10 % 66.6 -> 63.2  +20 % 49.9 -> 47.4  +30 % 39.9 -> 38.6  (+20 gap -16 to +11)  stop before +20: 49.9 -> 52.6
+  H2 ordinary days        n 246 ['guide', 'shown']: +10 % 64.1 -> 59.8  +20 % 44.2 -> 36.2  +30 % 31.6 -> 27.6  (+20 gap -14 to -2)  stop before +20: 42.2 -> 43.1
+       classes: LOW ODDS n 57: 27 -> 14  MIDDLE ODDS n 189: 50 -> 43
+  H2 expiry days (guide)  n  64 ['guide']: +10 % 67.0 -> 67.2  +20 % 50.4 -> 48.4  +30 % 40.4 -> 32.8  (+20 gap -15 to +10)  stop before +20: 49.6 -> 51.6
+  R ordinary days        n  25 ['shown']: +10 % 63.7 -> 68.0  +20 % 43.8 -> 52.0  +30 % 31.7 -> 44.0  (+20 gap -10 to +26)  stop before +20: 46.0 -> 48.0
+       classes: LOW ODDS n 7: 31 -> 43  MIDDLE ODDS n 18: 49 -> 56
+  R expiry days (guide)  n   7 ['guide']: +10 % 65.8 -> 85.7  +20 % 48.7 -> 71.4  +30 % 38.3 -> 28.6  (+20 gap -6 to +51)  stop before +20: 51.2 -> 28.6
+
+== the REAL trades of both books (to 27 Nov), card as the live engine would have built it ==
+  pullback book, matched (ordinary-day pullbacks) n 45: +20 % 19.3 -> 26.7 (12 trades)   stop 45.7 -> 26.7 (12 trades)   luck about +- 7
+  pullback book, guide (expiry day / deep strike / other) n 11: +20 % 32.6 -> 54.5 (6 trades)   stop 63.2 -> 36.4 (4 trades)   luck about +- 15
+  opening-range book, matched n 21: +20 % shown before the stop if followed to the end 42.9 -> 57.1 (12 trades); shown while the book held it 23.8 (5 trades)
+  opening-range book, guide n 7: +20 % shown before the stop if followed to the end 46.5 -> 57.1 (4 trades); shown while the book held it 28.6 (2 trades)

@@ -1,0 +1,175 @@
+{
+ "day": "2026-12-10",
+ "live_samples": 8082,
+ "with_outcome": 8006,
+ "compared": 7861,
+ "not_on_tape": 145,
+ "fill_same": 6987,
+ "fill_diff": 874,
+ "by_h": {
+  "30": {
+   "same": 6912,
+   "diff": 42,
+   "pairs": {
+    "T->N": 2,
+    "N->T": 2,
+    "N->A": 2,
+    "U->N": 30,
+    "N->U": 6
+   }
+  },
+  "60": {
+   "same": 6874,
+   "diff": 80,
+   "pairs": {
+    "T->N": 6,
+    "A->N": 6,
+    "N->T": 10,
+    "N->A": 7,
+    "U->N": 45,
+    "N->U": 6
+   }
+  },
+  "180": {
+   "same": 6725,
+   "diff": 229,
+   "pairs": {
+    "T->N": 21,
+    "U->T": 35,
+    "A->U": 2,
+    "T->U": 1,
+    "A->N": 17,
+    "N->A": 19,
+    "N->T": 13,
+    "U->N": 92,
+    "U->A": 23,
+    "N->U": 6
+   }
+  },
+  "300": {
+   "same": 6665,
+   "diff": 289,
+   "pairs": {
+    "T->A": 4,
+    "U->T": 52,
+    "A->U": 2,
+    "T->U": 1,
+    "N->A": 18,
+    "N->T": 15,
+    "A->T": 1,
+    "A->N": 9,
+    "T->N": 15,
+    "U->N": 135,
+    "U->A": 37
+   }
+  }
+ },
+ "examples": [
+  {
+   "kind": "first30",
+   "t": 1796874720,
+   "inst": "26000|CE",
+   "live": "T",
+   "offline": "N",
+   "live_t_hit": 8.975374937057495,
+   "off_t_hit": 57.0
+  },
+  {
+   "kind": "first30",
+   "t": 1796874720,
+   "inst": "25950|CE",
+   "live": "T",
+   "offline": "N",
+   "live_t_hit": 11.027909278869629,
+   "off_t_hit": 192.0
+  },
+  {
+   "kind": "first60",
+   "t": 1796874720,
+   "inst": "25950|CE",
+   "live": "T",
+   "offline": "N",
+   "live_t_hit": 11.027909278869629,
+   "off_t_hit": 192.0
+  },
+  {
+   "kind": "first180",
+   "t": 1796874720,
+   "inst": "25950|CE",
+   "live": "T",
+   "offline": "N",
+   "live_t_hit": 11.027909278869629,
+   "off_t_hit": 192.0
+  },
+  {
+   "kind": "first300",
+   "t": 1796874720,
+   "inst": "25950|CE",
+   "live": "T",
+   "offline": "A",
+   "live_t_hit": 11.027909278869629,
+   "off_t_hit": 192.0
+  },
+  {
+   "kind": "fill",
+   "t": 1796874780,
+   "inst": "26050|CE",
+   "live": "L",
+   "offline": "ok"
+  },
+  {
+   "kind": "first30",
+   "t": 1796874945,
+   "inst": "26050|CE",
+   "live": "N",
+   "offline": "T",
+   "live_t_hit": 50.92193555831909,
+   "off_t_hit": 21.0
+  },
+  {
+   "kind": "first30",
+   "t": 1796874945,
+   "inst": "26050|PE",
+   "live": "N",
+   "offline": "A",
+   "live_t_hit": 50.92193555831909,
+   "off_t_hit": 21.0
+  },
+  {
+   "kind": "first60",
+   "t": 1796875170,
+   "inst": "26100|PE",
+   "live": "A",
+   "offline": "N",
+   "live_t_hit": 35.01575040817261,
+   "off_t_hit": 70.0
+  },
+  {
+   "kind": "first30",
+   "t": 1796875185,
+   "inst": "26150|PE",
+   "live": "N",
+   "offline": "A",
+   "live_t_hit": 52.04911279678345,
+   "off_t_hit": 19.0
+  },
+  {
+   "kind": "first60",
+   "t": 1796875485,
+   "inst": "26050|PE",
+   "live": "T",
+   "offline": "N",
+   "live_t_hit": 59.97474527359009,
+   "off_t_hit": 62.0
+  },
+  {
+   "kind": "first60",
+   "t": 1796875590,
+   "inst": "26100|PE",
+   "live": "N",
+   "offline": "T",
+   "live_t_hit": 70.05547451972961,
+   "off_t_hit": 60.0
+  }
+ ]
+}

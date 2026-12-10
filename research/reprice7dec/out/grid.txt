@@ -1,0 +1,80 @@
+31867 scenarios had 30+ cases with 12+ in each half.
+Win above 55 % overall: 463   (shuffled outcomes, mean of 5: 369)
+PASS (above 55 % overall and in both halves): 146   (shuffled outcomes, mean of 5: 104; runs [205, 58, 106, 58, 91])
+
+CE came back (12+ away): scenarios 8681, above 55 % 342, PASS 106; the plain event: n=289 win 43.6% lose 42.9%
+CE sat still (within 12): scenarios 3872, above 55 % 10, PASS 1; the plain event: n=191 win 37.7% lose 45.0%
+CE sat, moved 6-12: scenarios 3374, above 55 % 11, PASS 2; the plain event: n=174 win 38.5% lose 44.8%
+CE very still (within 6): scenarios 92, above 55 % 0, PASS 0; the plain event: n=50 win 40.0% lose 42.0%
+PE came back (12+ away): scenarios 7482, above 55 % 85, PASS 35; the plain event: n=231 win 38.1% lose 49.8%
+PE sat still (within 12): scenarios 4412, above 55 % 4, PASS 0; the plain event: n=208 win 33.7% lose 53.8%
+PE sat, moved 6-12: scenarios 3587, above 55 % 11, PASS 2; the plain event: n=188 win 35.6% lose 55.9%
+PE very still (within 6): scenarios 367, above 55 % 0, PASS 0; the plain event: n=70 win 38.6% lose 37.1%
+
+===== CE came back (12+ away): 106 passes; best 15 by the weaker half =====
+  n= 38 win 68.4% lose 31.6% | halves  71% of 17 /  67% of 21 | +5 first 47.4% | no-reason same context 51.3% of 300 | OI against + option under 60
+  n= 37 win 67.6% lose 32.4% | halves  71% of 17 /  65% of 20 | +5 first 48.6% | no-reason same context 51.3% of 300 | extra 3 %+ + OI against + option under 60
+  n= 31 win 67.7% lose 32.3% | halves  71% of 14 /  65% of 17 | +5 first 45.2% | no-reason same context 63.3% of 109 | OI against + futures premium rising 15 min + option under 60
+  n= 35 win 65.7% lose 34.3% | halves  64% of 14 /  67% of 21 | +5 first 42.9% | no-reason same context 49.9% of 395 | far side of day range + option under 60
+  n= 34 win 64.7% lose 35.3% | halves  64% of 14 /  65% of 20 | +5 first 44.1% | no-reason same context 49.9% of 395 | extra 3 %+ + far side of day range + option under 60
+  n= 33 win 66.7% lose 33.3% | halves  64% of 14 /  68% of 19 | +5 first 45.5% | no-reason same context 52.0% of 369 | index with it last 5 min + far side of day range + option under 60
+  n= 37 win 67.6% lose 29.7% | halves  72% of 18 /  63% of 19 | +5 first 56.8% | no-reason same context 43.0% of 4805 | extra 3 %+ + volatility part 2+ + compared 10-19 min back
+  n= 33 win 66.7% lose 33.3% | halves  71% of 14 /  63% of 19 | +5 first 48.5% | no-reason same context 53.8% of 286 | expiry day + OI against
+  n= 33 win 66.7% lose 33.3% | halves  71% of 14 /  63% of 19 | +5 first 48.5% | no-reason same context 53.8% of 286 | extra 3 %+ + expiry day + OI against
+  n= 33 win 63.6% lose 36.4% | halves  64% of 14 /  63% of 19 | +5 first 48.5% | no-reason same context 51.5% of 365 | expiry day + index against it 15+ in 30 min + option under 60
+  n= 33 win 66.7% lose 33.3% | halves  71% of 14 /  63% of 19 | +5 first 48.5% | no-reason same context 52.6% of 270 | expiry day + OI against + option under 60
+  n= 31 win 64.5% lose 35.5% | halves  67% of 12 /  63% of 19 | +5 first 45.2% | no-reason same context 49.9% of 395 | forward part 1+ + far side of day range + option under 60
+  n= 35 win 62.9% lose 37.1% | halves  62% of 16 /  63% of 19 | +5 first 42.9% | no-reason same context 51.3% of 300 | forward part 1+ + OI against + option under 60
+  n= 30 win 63.3% lose 33.3% | halves  64% of 14 /  62% of 16 | +5 first 36.7% | no-reason same context 48.9% of 268 | put-call ratio other side + index range over 50 in 30 min + option under 60
+  n= 38 win 65.8% lose 34.2% | halves  71% of 17 /  62% of 21 | +5 first 47.4% | no-reason same context 52.9% of 278 | index with it last 5 min + OI against + option under 60
+===== CE sat still (within 12): 1 passes; best 15 by the weaker half =====
+  n= 34 win 58.8% lose 26.5% | halves  56% of 16 /  61% of 18 | +5 first 52.9% | no-reason same context 54.3% of 470 | index its side of the open + option 60-120 + second strike
+===== CE sat, moved 6-12: 2 passes; best 15 by the weaker half =====
+  n= 35 win 60.0% lose 17.1% | halves  67% of 12 /  57% of 23 | +5 first 54.3% | no-reason same context 43.4% of 403 | after 13:30 + index against it 15+ in 30 min + index with it last 5 min
+  n= 34 win 55.9% lose 14.7% | halves  56% of 16 /  56% of 18 | +5 first 50.0% | no-reason same context 45.2% of 1541 | volatility part 0 or less + compared 5-9 min back + after 13:30
+===== PE came back (12+ away): 35 passes; best 15 by the weaker half =====
+  n= 37 win 75.7% lose 24.3% | halves  77% of 22 /  73% of 15 | +5 first 73.0% | no-reason same context 46.1% of 425 | extra 2.5+ pts + option under 60 + nearest strike
+  n= 36 win 66.7% lose 33.3% | halves  67% of 21 /  67% of 15 | +5 first 63.9% | no-reason same context 44.0% of 1016 | extra 2.5+ pts + forward part 1+ + expiry day
+  n= 39 win 66.7% lose 33.3% | halves  65% of 23 /  69% of 16 | +5 first 61.5% | no-reason same context 44.7% of 901 | extra 2.5+ pts + expiry day + option under 60
+  n= 36 win 66.7% lose 30.6% | halves  68% of 22 /  64% of 14 | +5 first 72.2% | no-reason same context 46.1% of 425 | plain rise 3 %+ + option under 60 + nearest strike
+  n= 34 win 64.7% lose 35.3% | halves  65% of 20 /  64% of 14 | +5 first 70.6% | no-reason same context 44.0% of 1016 | extra 2.5+ pts + opposite option cheaper + expiry day
+  n= 41 win 65.9% lose 31.7% | halves  68% of 25 /  62% of 16 | +5 first 68.3% | no-reason same context 46.1% of 425 | forward part 1+ + option under 60 + nearest strike
+  n= 40 win 65.0% lose 35.0% | halves  62% of 24 /  69% of 16 | +5 first 60.0% | no-reason same context 44.0% of 1016 | extra 2.5+ pts + expiry day
+  n= 40 win 65.0% lose 35.0% | halves  62% of 24 /  69% of 16 | +5 first 60.0% | no-reason same context 46.0% of 951 | extra 2.5+ pts + expiry day + index against it last 5 min
+  n= 42 win 61.9% lose 38.1% | halves  62% of 26 /  62% of 16 | +5 first 64.3% | no-reason same context 44.7% of 901 | forward part 1+ + expiry day + option under 60
+  n= 42 win 61.9% lose 35.7% | halves  62% of 26 /  62% of 16 | +5 first 64.3% | no-reason same context 46.1% of 425 | plain rise 2 %+ + option under 60 + nearest strike
+  n= 32 win 62.5% lose 37.5% | halves  63% of 19 /  62% of 13 | +5 first 65.6% | no-reason same context 44.0% of 1016 | extra 5 %+ + forward part 2+ + expiry day
+  n= 34 win 61.8% lose 38.2% | halves  60% of 20 /  64% of 14 | +5 first 58.8% | no-reason same context 43.1% of 506 | opposite option cheaper + expiry day + second strike
+  n= 37 win 59.5% lose 40.5% | halves  59% of 22 /  60% of 15 | +5 first 59.5% | no-reason same context 44.0% of 1016 | extra 5 %+ + forward part 1+ + expiry day
+  n= 43 win 60.5% lose 39.5% | halves  62% of 26 /  59% of 17 | +5 first 65.1% | no-reason same context 44.0% of 1016 | extra 3 %+ + forward part 1+ + expiry day
+  n= 37 win 62.2% lose 37.8% | halves  65% of 20 /  59% of 17 | +5 first 54.1% | no-reason same context 43.9% of 396 | extra 2.5+ pts + futures premium rising 15 min + option under 60
+===== PE sat, moved 6-12: 2 passes; best 15 by the weaker half =====
+  n= 30 win 60.0% lose 36.7% | halves  62% of 16 /  57% of 14 | +5 first 53.3% | no-reason same context 42.4% of 231 | put-call ratio other side + futures premium rising 15 min + option under 60
+  n= 32 win 56.2% lose 34.4% | halves  57% of 14 /  56% of 18 | +5 first 46.9% | no-reason same context 44.9% of 996 | compared 5-9 min back + 10:15-13:30 + index with it 15+ in 30 min
+
+===== how often each condition appears among the passes (of 146) =====
+    63 of  1005 scenarios with it ( 6.3%)  option under 60
+    54 of   766 scenarios with it ( 7.0%)  expiry day
+    24 of  3684 scenarios with it ( 0.7%)  forward part 1+
+    23 of   371 scenarios with it ( 6.2%)  volatility part 2+
+    23 of  2450 scenarios with it ( 0.9%)  extra 3 %+
+    19 of  3670 scenarios with it ( 0.5%)  opposite option cheaper
+    18 of  3061 scenarios with it ( 0.6%)  compared 5-9 min back
+    18 of  3103 scenarios with it ( 0.6%)  extra 2.5+ pts
+    13 of  1074 scenarios with it ( 1.2%)  extra 5 %+
+    13 of  3050 scenarios with it ( 0.4%)  forward part 2+
+    12 of  1377 scenarios with it ( 0.9%)  OI against
+    12 of  1761 scenarios with it ( 0.7%)  far side of day range
+    11 of  3356 scenarios with it ( 0.3%)  plain rise 2 %+
+    10 of  2116 scenarios with it ( 0.5%)  index with it last 5 min
+    10 of  2132 scenarios with it ( 0.5%)  plain rise 3 %+
+     9 of  3796 scenarios with it ( 0.2%)  nearest strike
+     8 of  3461 scenarios with it ( 0.2%)  second strike
+     8 of  2315 scenarios with it ( 0.3%)  index range over 50 in 30 min
+     7 of  1799 scenarios with it ( 0.4%)  index against it 15+ in 30 min
+     7 of  1877 scenarios with it ( 0.4%)  compared 10-19 min back
+     7 of  1936 scenarios with it ( 0.4%)  index wrong side of the open
+     6 of  2112 scenarios with it ( 0.3%)  put-call ratio other side
+     6 of  1670 scenarios with it ( 0.4%)  volatility part 1+
+     6 of  1802 scenarios with it ( 0.3%)  index flat 30 min
+     5 of  1679 scenarios with it ( 0.3%)  after 13:30

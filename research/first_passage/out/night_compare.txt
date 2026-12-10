@@ -1,0 +1,19 @@
+2026-10-19: 149 books with trades compared (every field of ('time_in', 'time_out', 'key', 'entry', 'exit', 'lots', 'pnl_rs', 'reason', 'src')); books that differ: 0 []
+    conductor: old 4 trades, capital 149,526.75; new 4 trades, capital 149,526.75
+    apex_edge: old 3 trades, capital 125,775.75; new 3 trades, capital 125,775.75
+    spot_orb45: old 1 trades, capital 118,661.50; new 1 trades, capital 118,661.50
+2026-10-21: 149 books with trades compared (every field of ('time_in', 'time_out', 'key', 'entry', 'exit', 'lots', 'pnl_rs', 'reason', 'src')); books that differ: 0 []
+    conductor: old 4 trades, capital 87,676.00; new 4 trades, capital 87,676.00
+    apex_edge: old 6 trades, capital 92,560.75; new 6 trades, capital 92,560.75
+    spot_orb45: old 1 trades, capital 109,828.00; new 1 trades, capital 109,828.00
+2026-11-26: 149 books with trades compared (every field of ('time_in', 'time_out', 'key', 'entry', 'exit', 'lots', 'pnl_rs', 'reason', 'src')); books that differ: 0 []
+    conductor: old 5 trades, capital 124,410.75; new 5 trades, capital 124,410.75
+    apex_edge: old 4 trades, capital 113,637.00; new 4 trades, capital 113,637.00
+    spot_orb45: old 1 trades, capital 107,985.25; new 1 trades, capital 107,985.25
+2026-11-27: 149 books with trades compared (every field of ('time_in', 'time_out', 'key', 'entry', 'exit', 'lots', 'pnl_rs', 'reason', 'src')); books that differ: 0 []
+    conductor: old 5 trades, capital 106,685.25; new 5 trades, capital 106,685.25
+    apex_edge: old 5 trades, capital 111,040.25; new 5 trades, capital 111,040.25
+    spot_orb45: old 1 trades, capital 104,602.00; new 1 trades, capital 104,602.00
+
+re-added from night_days.md: 26 counted days, trades 77, won 51, lost 26, refused 28, day % sum +460.1, up 19, down 6
+night_trades.md rows: 81 (includes the quarantined day's trades)

@@ -1,0 +1,39 @@
+pullback book in the replay: 80 trades, day sum +338.8 (the replay's own fills)
+  check: the bid-path bracket gives the replay's result within 2 points on 75 of 77 trades
+  B0     77 trades, mean +3.79 %, winners 58.4 %, >= +30 %:  0, best  +22.4, <= -8 %: 27, day sum  +291.2, worst day  -21.3, vs B0 per day +0.00 (t +0.0), up on 0 days, down on 0; FLAT 1 STOP 27 TARGET 22 TIME 27
+  LAD    71 trades, mean +3.49 %, winners 59.2 %, >= +30 %:  2, best  +84.3, <= -8 %: 25, day sum  +252.4, worst day  -23.4, vs B0 per day -1.49 (t -0.4), up on 3 days, down on 12; FLAT 3 FLOOR 20 STOP 25 TIME 23
+  TR8    77 trades, mean +4.03 %, winners 58.4 %, >= +30 %:  2, best  +91.4, <= -8 %: 27, day sum  +306.6, worst day  -21.3, vs B0 per day +0.59 (t +0.2), up on 5 days, down on 10; FLAT 1 FLOOR 22 STOP 27 TIME 27
+  TR10   77 trades, mean +3.96 %, winners 58.4 %, >= +30 %:  3, best  +87.5, <= -8 %: 27, day sum  +306.5, worst day  -21.3, vs B0 per day +0.59 (t +0.2), up on 4 days, down on 11; FLAT 1 FLOOR 22 STOP 27 TIME 27
+  TR12   76 trades, mean +3.32 %, winners 57.9 %, >= +30 %:  4, best  +83.1, <= -8 %: 27, day sum  +242.1, worst day  -23.3, vs B0 per day -1.89 (t -0.6), up on 4 days, down on 11; FLAT 2 FLOOR 21 STOP 27 TIME 26
+  TR5    77 trades, mean +3.80 %, winners 58.4 %, >= +30 %:  1, best  +46.7, <= -8 %: 27, day sum  +287.9, worst day  -21.3, vs B0 per day -0.12 (t -0.1), up on 6 days, down on 9; FLAT 1 FLOOR 22 STOP 27 TIME 27
+  TR3    77 trades, mean +3.87 %, winners 58.4 %, >= +30 %:  1, best  +31.0, <= -8 %: 27, day sum  +296.7, worst day  -21.3, vs B0 per day +0.21 (t +0.3), up on 6 days, down on 9; FLAT 1 FLOOR 22 STOP 27 TIME 27
+  T30    73 trades, mean +4.21 %, winners 56.2 %, >= +30 %: 11, best  +33.1, <= -8 %: 27, day sum  +317.2, worst day  -28.9, vs B0 per day +1.00 (t +0.5), up on 9 days, down on 6; FLAT 1 STOP 26 TARGET 12 TIME 34
+  TR5C   77 trades, mean +3.80 %, winners 58.4 %, >= +30 %:  1, best  +46.7, <= -8 %: 27, day sum  +287.9, worst day  -21.3, vs B0 per day -0.12 (t -0.1), up on 6 days, down on 9; FLAT 1 FLOOR 22 STOP 27 TIME 27
+  LT10   77 trades, mean +3.52 %, winners 51.9 %, >= +30 %:  0, best  +22.4, <= -8 %: 25, day sum  +274.9, worst day  -28.7, vs B0 per day -0.63 (t -0.8), up on 3 days, down on 4; STOP 34 TARGET 22 TIME 21
+  BE10   79 trades, mean +2.74 %, winners 48.1 %, >= +30 %:  0, best  +21.5, <= -8 %: 22, day sum  +215.1, worst day  -23.0, vs B0 per day -2.92 (t -1.1), up on 4 days, down on 8; FLAT 1 FLOOR 18 STOP 22 TARGET 17 TIME 21
+
+the trades the book sold at +20 %: what a trail from +20 % would have kept
+    day         in        sold +20 % after   TR5 result (held)      TR10 result (held)     high later that day
+    2026-10-22  09:30:09    5.3 min          -9.2 % ( 13.1 min)       -9.2 % ( 13.1 min)      +19.9 %
+    2026-10-22  10:49:49   14.7 min         +26.1 % ( 26.7 min)      +19.1 % ( 30.3 min)      +32.8 %
+    2026-10-23  09:26:00    7.3 min         +16.0 % (  8.1 min)      +14.2 % ( 14.5 min)     +145.6 %
+    2026-10-23  09:43:02    2.8 min         +19.4 % (  7.8 min)      +87.5 % ( 38.9 min)     +136.3 %
+    2026-10-27  09:28:03   15.8 min         +18.7 % ( 16.1 min)      +11.9 % ( 17.6 min)      +51.4 %
+    2026-10-30  09:48:06    3.8 min         +16.1 % (  4.4 min)       +9.8 % (  5.8 min)      +60.3 %
+    2026-11-02  09:25:08   15.9 min         +24.1 % ( 27.2 min)      +18.1 % ( 35.0 min)      +42.4 %
+    2026-11-02  13:20:25   12.4 min         +18.3 % ( 15.6 min)      +21.7 % ( 21.2 min)      +35.7 %
+    2026-11-04  10:50:58    8.2 min         +27.1 % ( 12.2 min)      +20.1 % ( 19.5 min)      +48.5 %
+    2026-11-06  14:08:58   22.0 min         +24.0 % ( 25.8 min)      +18.1 % ( 27.0 min)      +79.2 %
+    2026-11-13  10:19:32   25.9 min         +16.5 % ( 26.4 min)      +11.2 % ( 37.1 min)      +23.6 %
+    2026-11-17  09:42:42    2.6 min         +16.5 % (  3.8 min)      +10.3 % (  4.3 min)     +141.8 %
+    2026-11-18  09:32:05    9.8 min         +20.6 % ( 11.0 min)      +20.2 % ( 20.0 min)      +52.2 %
+    2026-11-19  10:26:49   24.1 min         +23.2 % ( 29.2 min)      +16.0 % ( 31.4 min)     +110.8 %
+    2026-11-20  09:26:17   17.7 min         +16.4 % ( 18.6 min)      +20.1 % ( 21.5 min)     +195.9 %
+    2026-11-20  10:20:53    4.2 min         +14.3 % (  5.8 min)       +9.3 % ( 12.2 min)     +164.3 %
+    2026-11-20  11:05:12   17.9 min         +16.1 % ( 19.5 min)      +10.1 % ( 21.1 min)     +157.5 %
+    2026-11-23  09:27:25    4.8 min         +46.7 % (  8.0 min)      +39.4 % (  8.1 min)     +137.7 %
+    2026-11-23  09:59:41    7.8 min         +22.3 % ( 13.3 min)      +16.1 % ( 14.0 min)     +140.3 %
+    2026-11-25  09:25:58    4.9 min         +16.1 % ( 12.2 min)      +11.4 % ( 12.5 min)      +80.0 %
+    2026-11-25  12:16:15   15.3 min         +23.1 % ( 19.2 min)      +59.0 % ( 68.2 min)      +77.2 %
+    2026-11-26  09:30:32   11.8 min         +17.9 % ( 14.2 min)      +14.1 % ( 18.6 min)      +26.5 %
+    2026-11-26  13:19:13   14.9 min         +13.8 % ( 18.3 min)       +7.9 % ( 25.0 min)      +30.4 %

@@ -1,0 +1,60 @@
+tapes in the driver's list: 27; finished clean: 27; not usable: 0
+quarantined, replayed but never counted: ['2026-10-19']
+code e63b1a0 / f3f19a9f9136: 27 tapes (2026-10-19 .. 2026-11-27)
+
+ACCOUNT, all counted days: 26 days, 19 up / 6 down / 1 flat; day % sum +460.0, mean +17.69, median +19.50, best +75.6, worst -19.8; if carried day to day +4276.9 %
+    77 trades, 51 won, 26 lost; mean +6.34 %, median +9.43 %; >=+20: 24, +10..20: 12, 0..10: 15, -8..0: 3, <=-8: 23
+  before 9 Nov (no live account then): 13 days, 9 up / 4 down / 0 flat; day % sum +192.0, mean +14.77, median +17.63, best +58.2, worst -12.3; if carried day to day +398.3 %
+    40 trades, 24 won, 16 lost; mean +5.36 %, median +9.50 %; >=+20: 12, +10..20: 6, 0..10: 6, -8..0: 2, <=-8: 14
+  9 Nov on (live account's period): 13 days, 10 up / 2 down / 1 flat; day % sum +268.0, mean +20.62, median +24.41, best +75.6, worst -19.8; if carried day to day +778.4 %
+    37 trades, 27 won, 10 lost; mean +7.39 %, median +8.39 %; >=+20: 12, +10..20: 6, 0..10: 9, -8..0: 1, <=-8: 9
+  expiry days: 4 days, 3 up / 1 down / 0 flat; day % sum +132.5, mean +33.12, median +41.94, best +58.2, worst -9.6; if carried day to day +184.6 %
+    10 trades, 8 won, 2 lost; mean +12.02 %, median +18.10 %; >=+20: 4, +10..20: 3, 0..10: 1, -8..0: 0, <=-8: 2
+  other days: 22 days, 16 up / 5 down / 1 flat; day % sum +327.6, mean +14.89, median +18.47, best +75.6, worst -19.8; if carried day to day +1437.9 %
+    67 trades, 43 won, 24 lost; mean +5.49 %, median +7.62 %; >=+20: 20, +10..20: 9, 0..10: 14, -8..0: 3, <=-8: 21
+BOOK pullback on its own: 26 days, 19 up / 7 down / 0 flat; day % sum +310.5, mean +11.94, median +8.82, best +68.9, worst -19.6; if carried day to day +1117.7 %
+    80 trades, 48 won, 32 lost; mean +4.18 %, median +2.47 %; >=+20: 21, +10..20: 7, 0..10: 20, -8..0: 5, <=-8: 27
+BOOK ORB on its own: 26 days, 21 up / 4 down / 1 flat; day % sum +187.2, mean +7.20, median +10.54, best +33.4, worst -35.8; if carried day to day +320.0 %
+    31 trades, 23 won, 8 lost; mean +6.74 %, median +10.36 %; >=+20: 8, +10..20: 8, 0..10: 7, -8..0: 0, <=-8: 8
+account's trades from pullback: 52, won 32, lost 20, mean +5.38 %, sum +279.7, worst -11.2, best +22.7, Rs +258,843
+account's trades from ORB: 25, won 19, lost 6, mean +8.34 %, sum +208.4, worst -20.5, best +38.9, Rs +201,201
+entries the account's rule refused: 28
+    2026-10-21 12:33:14 pullback: regime: quant veto (falling knife: domino z -1.65 < -1.50)
+    2026-10-21 13:03:15 pullback: regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.54 < -2.0 for CE)
+    2026-10-21 13:57:43 pullback: regime: quant veto (falling knife: domino z -2.08 < -1.50)
+    2026-10-22 09:30:08 pullback: regime: quant veto (falling knife: domino z -2.38 < -1.50)
+    2026-10-22 10:49:49 pullback: regime: quant veto (falling knife: domino z -1.88 < -1.50)
+    2026-10-23 10:00:04 ORB: regime: quant veto (ORB blowoff overextension: vwap_z 3.75 > 3.50 for PE)
+    2026-10-23 11:27:56 pullback: regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.43 < -2.0 for CE)
+    2026-10-23 13:29:35 pullback: regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.84 < -2.0 for CE)
+    2026-10-26 10:38:27 pullback: regime: quant veto (falling knife: domino z -2.59 < -1.50)
+    2026-10-26 11:46:03 pullback: regime: quant veto (falling knife: domino z -2.43 < -1.50)
+    2026-10-28 09:45:26 pullback: regime: quant veto (falling knife: domino z -2.34 < -1.50)
+    2026-10-28 13:18:30 pullback: regime: quant veto (falling knife: domino z -1.92 < -1.50)
+    2026-10-28 13:29:59 pullback: regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.12 < -2.0 for PE)
+    2026-11-03 10:00:31 ORB: regime: quant veto (ORB blowoff overextension: vwap_z 3.54 > 3.50 for CE)
+    2026-11-05 10:06:48 pullback: regime: quant veto (falling knife: domino z -1.85 < -1.50)
+    2026-11-06 10:28:48 ORB: regime: quant veto (ORB blowoff overextension: vwap_z 3.83 > 3.50 for CE)
+    2026-11-06 10:36:16 pullback: regime: quant veto (falling knife: domino z -2.60 < -1.50)
+    2026-11-06 11:12:05 pullback: regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.69 < -2.0 for PE)
+    2026-11-09 09:44:43 pullback: regime: quant veto (falling knife: domino z -1.77 < -1.50)
+    2026-11-09 10:40:48 ORB: regime: quant veto (ORB blowoff overextension: vwap_z 3.57 > 3.50 for PE)
+    2026-11-11 09:58:42 pullback: regime: quant veto (falling knife: domino z -1.95 < -1.50)
+    2026-11-12 10:00:01 ORB: regime: quant veto (ORB blowoff overextension: vwap_z 5.49 > 3.50 for CE)
+    2026-11-13 09:33:26 pullback: regime: quant veto (falling knife: domino z -1.53 < -1.50)
+    2026-11-23 09:37:03 pullback: regime: quant veto (falling knife: domino z -1.54 < -1.50)
+    2026-11-25 09:46:53 pullback: regime: quant veto (falling knife: domino z -2.81 < -1.50)
+    2026-11-25 12:16:15 pullback: regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.07 < -2.0 for PE)
+    2026-11-25 14:23:01 pullback: regime: quant veto (falling knife: domino z -1.54 < -1.50)
+    2026-11-27 13:49:47 pullback: regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.23 < -2.0 for CE)
+
+days the live account also traded: 13; day % sum replay +268.0 against live +228.2; same entries (same book, within 10 seconds) on 1 of 13 days: 2026-11-27 (the live pool and rule changed over the period; the replay uses those of 27 Nov throughout)
+    2026-11-27: same entries, replay +6.7 % against live +20.5 % - the gap is fills and exits alone
+written: night_days.md (27 rows), night_trades.md (81 trades), night_report.json
+
+reach card on the replayed trades (26 of 26 counted tapes carry version-3 cards):
+apex_edge: 68 trades with a matched card
+    +20 % target first: card said 22 in 100, happened 19 of 68 trades (28 in 100, luck about +- 5)
+    -10 % stop first: card said 48 in 100, happened 22 of 68 trades (32 in 100, luck about +- 6)
+spot_orb45: 24 trades with a matched card
+    +20 % shown WHILE HELD (the card is for holding to the end, so this reads low): card said 44 in 100, happened 8 of 24 trades (33 in 100, luck about +- 10) — only 24 trades: too few to judge, the gap is mostly luck

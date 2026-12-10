@@ -1,0 +1,16 @@
+
+every pattern trade: 2547 trades on 690 days, 34 % won, mean +0.15 %
+  reading                                        yes: trades  won    mean  |  no: trades  won    mean  | yes minus no, by year
+  the day's move with the trade                    1511   34 %  +0.01  |    1036   34 %  +0.36  | 2022:+4.8 2023:-0.6 2024:+1.3 2025:-2.4 2026:-0.8
+  price on the trade's side of VWAP                1781   34 %  -0.02  |     766   34 %  +0.56  | 2022:+3.5 2023:-1.3 2024:+0.6 2025:-2.4 2026:-0.1
+  price in the trade's end of the day's range       857   32 %  -0.45  |    1690   35 %  +0.46  | 2022:+3.1 2023:-0.2 2024:+0.5 2025:-3.7 2026:-0.9
+  all three with the trade                          821   32 %  -0.35  |    1726   35 %  +0.39  | 2022:+3.1 2023:-0.2 2024:+0.5 2025:-3.8 2026:-0.1
+  against the day's move and against VWAP           617   35 %  +0.94  |    1930   34 %  -0.10  | 2022:-3.9 2023:+1.4 2024:-0.0 2025:+2.3 2026:+1.2
+
+with the same-side rule applied: 2153 trades on 690 days, 34 % won, mean +0.30 %
+  reading                                        yes: trades  won    mean  |  no: trades  won    mean  | yes minus no, by year
+  the day's move with the trade                    1266   34 %  +0.09  |     887   35 %  +0.61  | 2022:+2.6 2023:-1.7 2024:+1.4 2025:-2.2 2026:-0.8
+  price on the trade's side of VWAP                1495   34 %  +0.11  |     658   35 %  +0.74  | 2022:-1.7 2023:-1.5 2024:+0.8 2025:-2.3 2026:-0.0
+  price in the trade's end of the day's range       700   32 %  -0.20  |    1453   35 %  +0.55  | 2022:+1.0 2023:+0.8 2024:+0.3 2025:-3.1 2026:-1.0
+  all three with the trade                          670   33 %  -0.01  |    1483   35 %  +0.44  | 2022:+1.0 2023:+0.8 2024:+0.6 2025:-3.3 2026:-0.0
+  against the day's move and against VWAP           530   36 %  +1.19  |    1623   34 %  +0.02  | 2022:+0.1 2023:+1.9 2024:-0.3 2025:+2.6 2026:+1.1

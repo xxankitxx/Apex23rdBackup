@@ -1,0 +1,188 @@
+31 recorded days with option facts, 2026-10-21 to 2026-12-04; first half = the first 15 days. In-sample throughout.
+
+1A. THE ACCOUNT'S TRADES (222)
+                                         trades losing  lost  a trade       sum  1st half  2nd half  lost 1  lost 2
+itm_vwap   WITH                             145     61   42%   +4.85%    +702.7    +373.4    +329.4     47%     37%
+itm_vwap   neutral                           23     10   43%   +9.33%    +214.6    +116.3     +98.3     33%     50%
+itm_vwap   AGAINST                           54     26   48%   +3.37%    +182.1     +89.2     +92.9     57%     38%
+itm_avwap  WITH                             101     42   42%   +4.74%    +478.6    +290.0    +188.6     43%     40%
+itm_avwap  neutral                          100     45   45%   +5.45%    +544.5    +280.4    +264.2     52%     38%
+itm_avwap  AGAINST                           21     10   48%   +3.64%     +76.3      +8.6     +67.8     55%     40%
+itm_flow   WITH                             111     46   41%   +4.60%    +510.3    +331.8    +178.5     40%     43%
+itm_flow   neutral                           81     34   42%   +5.57%    +451.4    +236.0    +215.3     46%     38%
+itm_flow   AGAINST                           30     17   57%   +4.59%    +137.8     +11.1    +126.7     78%     25%
+itm_oi     WITH                              60     23   38%   +8.88%    +532.7    +266.8    +265.8     43%     34%
+itm_oi     neutral                          124     51   41%   +4.70%    +582.2    +393.4    +188.8     43%     39%
+itm_oi     AGAINST                           38     23   61%   -0.40%     -15.4     -81.3     +65.9     74%     47%
+itm_book   WITH                              71     34   48%   +1.26%     +89.6     +42.2     +47.4     57%     39%
+itm_book   neutral                          127     52   41%   +6.60%    +838.8    +396.1    +442.7     42%     40%
+itm_book   AGAINST                           24     11   46%   +7.13%    +171.1    +140.6     +30.5     53%     29%
+itm_ext    WITH                              82     33   40%   +5.48%    +449.6    +251.5    +198.1     50%     30%
+itm_ext    neutral                           39     16   41%  +10.43%    +406.9    +221.6    +185.3     50%     32%
+itm_ext    AGAINST                          101     48   48%   +2.41%    +242.9    +105.8    +137.1     46%     49%
+fut_vwap   WITH                             158     67   42%   +5.22%    +825.5    +507.9    +317.6     44%     40%
+fut_vwap   neutral                            0
+fut_vwap   AGAINST                           64     30   47%   +4.28%    +274.0     +71.0    +203.0     58%     36%
+av5        WITH                              83     33   40%   +5.36%    +444.9    +173.9    +271.0     46%     32%
+av5        neutral                          115     53   46%   +3.16%    +363.1    +218.6    +144.4     49%     43%
+av5        AGAINST                           24     11   46%  +12.15%    +291.6    +186.4    +105.2     55%     38%
+itm_score -4                                  1      1  100%  -10.21%     -10.2     -10.2      +0.0    100%    nan%
+itm_score -3                                  7      5   71%   -3.54%     -24.8     -21.6      -3.2    100%     50%
+itm_score -2                                 10      7   70%   -2.79%     -27.9     -22.4      -5.5     75%     50%
+itm_score -1                                 26     12   46%   +3.47%     +90.3     +63.8     +26.5     33%     57%
+itm_score +0                                 25     11   44%   +7.51%    +187.8     +45.1    +142.8     55%     36%
+itm_score +1                                 37     11   30%   +9.17%    +339.3    +163.4    +175.9     44%     16%
+itm_score +2                                 43     22   51%   +5.32%    +228.7    +117.9    +110.9     50%     53%
+itm_score +3                                 45     19   42%   +4.41%    +198.4    +190.2      +8.2     40%     44%
+itm_score +4                                 25      8   32%   +3.73%     +93.2     +38.1     +55.2     36%     29%
+itm_score +5                                  3      1   33%   +8.18%     +24.6     +14.7      +9.9     50%      0%
+
+rules (the trades KEPT)
+                                         trades losing  lost  a trade       sum  1st half  2nd half  lost 1  lost 2
+all trades                                  222     97   44%   +4.95%   +1099.5    +578.9    +520.6     48%     39%
+X1 refuse if itm_vwap against               168     71   42%   +5.46%    +917.4    +489.7    +427.6     45%     39%
+X2 refuse if itm_avwap against              201     87   43%   +5.09%   +1023.1    +570.3    +452.8     48%     39%
+X3 refuse if itm_vwap+fut_vwap against      170     71   42%   +5.60%    +952.8    +504.8    +448.1     45%     39%
+X4 only itm_vwap+fut_vwap with              144     60   42%   +4.98%    +717.0    +387.6    +329.4     46%     37%
+X5 only the triple with                      97     39   40%   +5.05%    +489.9    +310.4    +179.5     41%     40%
+X6 refuse if itm_score <= -2                204     84   41%   +5.70%   +1162.4    +633.1    +529.3     44%     38%
+X7 only itm_score >= +2                     116     50   43%   +4.70%    +545.0    +360.8    +184.2     44%     42%
+X8 X4 and not wrong side of 5-day           138     58   42%   +4.48%    +618.5    +328.5    +290.0     47%     37%
+
+1B. EVERY TRADE OF THE FOUR BOOKS, EACH ALONE (355)
+                                         trades losing  lost  a trade       sum  1st half  2nd half  lost 1  lost 2
+itm_vwap   WITH                             243    110   45%   +4.06%    +986.4    +807.1    +179.3     43%     48%
+itm_vwap   neutral                           34     15   44%   +8.64%    +293.8    +174.1    +119.7     41%     47%
+itm_vwap   AGAINST                           78     36   46%   +3.74%    +292.1    +115.5    +176.7     53%     36%
+itm_avwap  WITH                             168     79   47%   +3.77%    +633.3    +610.9     +22.3     40%     53%
+itm_avwap  neutral                          150     64   43%   +5.73%    +859.1    +462.3    +396.8     48%     36%
+itm_avwap  AGAINST                           37     18   49%   +2.16%     +80.0     +23.4     +56.5     52%     43%
+itm_flow   WITH                             188     85   45%   +4.48%    +841.7    +750.0     +91.7     40%     51%
+itm_flow   neutral                          109     47   43%   +4.42%    +482.2    +297.9    +184.3     44%     42%
+itm_flow   AGAINST                           58     29   50%   +4.28%    +248.5     +48.8    +199.7     61%     32%
+itm_oi     WITH                              78     30   38%   +8.45%    +658.8    +278.4    +380.4     43%     35%
+itm_oi     neutral                          209     97   46%   +3.49%    +728.5    +744.5     -16.0     42%     52%
+itm_oi     AGAINST                           68     34   50%   +2.72%    +185.1     +73.8    +111.3     58%     40%
+itm_book   WITH                             116     53   46%   +3.21%    +372.2    +344.9     +27.3     49%     42%
+itm_book   neutral                          203     92   45%   +4.72%    +957.3    +594.1    +363.2     41%     50%
+itm_book   AGAINST                           36     16   44%   +6.75%    +242.9    +157.7     +85.2     52%     22%
+itm_ext    WITH                             141     57   40%   +5.41%    +763.3    +524.8    +238.5     46%     32%
+itm_ext    neutral                           56     23   41%   +8.16%    +457.2    +266.1    +191.1     42%     40%
+itm_ext    AGAINST                          158     81   51%   +2.23%    +351.9    +305.8     +46.1     45%     57%
+fut_vwap   WITH                             267    120   45%   +4.54%   +1212.3   +1019.5    +192.8     42%     48%
+fut_vwap   neutral                            0
+fut_vwap   AGAINST                           88     41   47%   +4.09%    +360.1     +77.2    +282.9     55%     36%
+av5        WITH                             140     62   44%   +4.74%    +663.7    +421.3    +242.4     46%     43%
+av5        neutral                          182     83   46%   +3.51%    +638.4    +495.6    +142.8     44%     48%
+av5        AGAINST                           33     16   48%   +8.19%    +270.3    +179.7     +90.6     50%     47%
+itm_score -4                                  1      1  100%  -10.21%     -10.2     -10.2      +0.0    100%    nan%
+itm_score -3                                 12      7   58%   -0.36%      -4.3      -1.1      -3.2     62%     50%
+itm_score -2                                 22     11   50%   +2.53%     +55.7     -15.5     +71.1     60%     29%
+itm_score -1                                 34     17   50%   +2.65%     +90.1     +63.7     +26.5     45%     57%
+itm_score +0                                 36     16   44%   +5.45%    +196.1     +42.0    +154.1     50%     40%
+itm_score +1                                 54     20   37%   +7.03%    +379.6    +250.3    +129.3     44%     31%
+itm_score +2                                 72     39   54%   +3.74%    +269.6    +221.6     +48.0     45%     66%
+itm_score +3                                 83     36   43%   +4.82%    +400.1    +393.1      +7.0     39%     48%
+itm_score +4                                 35     12   34%   +2.72%     +95.2     +57.2     +38.0     35%     33%
+itm_score +5                                  6      2   33%  +16.77%    +100.6     +95.6      +5.0     33%     33%
+
+rules (the trades KEPT)
+                                         trades losing  lost  a trade       sum  1st half  2nd half  lost 1  lost 2
+all trades                                  355    161   45%   +4.43%   +1572.4   +1096.7    +475.7     45%     46%
+X1 refuse if itm_vwap against               277    125   45%   +4.62%   +1280.2    +981.2    +299.0     43%     48%
+X2 refuse if itm_avwap against              318    143   45%   +4.69%   +1492.4   +1073.3    +419.1     44%     46%
+X3 refuse if itm_vwap+fut_vwap against      281    125   44%   +4.77%   +1340.3   +1017.0    +323.3     42%     47%
+X4 only itm_vwap+fut_vwap with              242    109   45%   +4.13%   +1000.7    +821.3    +179.3     42%     48%
+X5 only the triple with                     161     73   45%   +4.08%    +656.4    +633.6     +22.8     38%     52%
+X6 refuse if itm_score <= -2                320    142   44%   +4.79%   +1531.2   +1123.5    +407.8     43%     46%
+X7 only itm_score >= +2                     196     89   45%   +4.42%    +865.5    +767.5     +97.9     41%     51%
+X8 X4 and not wrong side of 5-day           235    106   45%   +3.88%    +911.9    +762.3    +149.7     43%     48%
+
+   ts_c20_9y alone
+                                         trades losing  lost  a trade       sum  1st half  2nd half  lost 1  lost 2
+all trades                                  175     85   49%   +5.69%    +995.7    +819.8    +176.0     43%     55%
+X1 refuse if itm_vwap against               130     63   48%   +6.08%    +791.0    +726.7     +64.3     37%     60%
+X2 refuse if itm_avwap against              167     80   48%   +5.76%    +962.4    +835.5    +126.9     40%     55%
+X3 refuse if itm_vwap+fut_vwap against      131     63   48%   +6.07%    +794.8    +726.7     +68.1     37%     59%
+X4 only itm_vwap+fut_vwap with              109     53   49%   +5.29%    +576.8    +598.6     -21.8     35%     60%
+X5 only the triple with                      76     40   53%   +4.30%    +326.5    +388.9     -62.4     33%     67%
+X6 refuse if itm_score <= -2                163     78   48%   +5.81%    +947.2    +823.2    +124.0     40%     55%
+X7 only itm_score >= +2                      94     48   51%   +5.91%    +555.2    +608.2     -53.1     34%     66%
+X8 X4 and not wrong side of 5-day           106     52   49%   +4.73%    +501.0    +539.6     -38.5     36%     61%
+
+   spot_orb45 alone
+                                         trades losing  lost  a trade       sum  1st half  2nd half  lost 1  lost 2
+all trades                                   36     10   28%   +5.86%    +211.1    +189.1     +22.0     17%     39%
+X1 refuse if itm_vwap against                36     10   28%   +5.86%    +211.1    +189.1     +22.0     17%     39%
+X2 refuse if itm_avwap against               36     10   28%   +5.86%    +211.1    +189.1     +22.0     17%     39%
+X3 refuse if itm_vwap+fut_vwap against       36     10   28%   +5.86%    +211.1    +189.1     +22.0     17%     39%
+X4 only itm_vwap+fut_vwap with               36     10   28%   +5.86%    +211.1    +189.1     +22.0     17%     39%
+X5 only the triple with                      36     10   28%   +5.86%    +211.1    +189.1     +22.0     17%     39%
+X6 refuse if itm_score <= -2                 36     10   28%   +5.86%    +211.1    +189.1     +22.0     17%     39%
+X7 only itm_score >= +2                      31      9   29%   +4.74%    +146.8    +125.8     +21.0     19%     40%
+X8 X4 and not wrong side of 5-day            35     10   29%   +5.66%    +198.0    +189.1      +8.8     17%     41%
+
+   apex_edge alone
+                                         trades losing  lost  a trade       sum  1st half  2nd half  lost 1  lost 2
+all trades                                   84     34   40%   +4.01%    +337.1    +109.1    +228.0     47%     32%
+X1 refuse if itm_vwap against                52     20   38%   +4.85%    +252.2     +89.2    +163.1     44%     32%
+X2 refuse if itm_avwap against               57     22   39%   +4.85%    +276.4     +72.4    +203.9     47%     30%
+X3 refuse if itm_vwap+fut_vwap against       55     20   36%   +5.61%    +308.4    +125.0    +183.5     41%     31%
+X4 only itm_vwap+fut_vwap with               41     16   39%   +4.19%    +171.9     +57.4    +114.5     43%     35%
+X5 only the triple with                       6      2   33%  +10.94%     +65.6     +22.7     +43.0      0%     40%
+X6 refuse if itm_score <= -2                 62     23   37%   +5.54%    +343.8    +131.7    +212.1     42%     32%
+X7 only itm_score >= +2                      27      7   26%   +7.91%    +213.4     +87.7    +125.8     33%     17%
+X8 X4 and not wrong side of 5-day            38     14   37%   +4.53%    +172.1     +57.4    +114.7     43%     29%
+
+   noise_brk alone
+                                         trades losing  lost  a trade       sum  1st half  2nd half  lost 1  lost 2
+all trades                                   60     32   53%   +0.47%     +28.4     -21.3     +49.7     65%     38%
+X1 refuse if itm_vwap against                59     32   54%   +0.44%     +25.9     -23.8     +49.7     67%     38%
+X2 refuse if itm_avwap against               58     31   53%   +0.73%     +42.5     -23.8     +66.3     67%     36%
+X3 refuse if itm_vwap+fut_vwap against       59     32   54%   +0.44%     +25.9     -23.8     +49.7     67%     38%
+X4 only itm_vwap+fut_vwap with               56     30   54%   +0.73%     +40.9     -23.8     +64.7     67%     35%
+X5 only the triple with                      43     21   49%   +1.24%     +53.2     +32.9     +20.2     60%     33%
+X6 refuse if itm_score <= -2                 59     31   53%   +0.49%     +29.1     -20.6     +49.7     64%     38%
+X7 only itm_score >= +2                      44     25   57%   -1.14%     -50.0     -54.2      +4.2     69%     39%
+X8 X4 and not wrong side of 5-day            56     30   54%   +0.73%     +40.9     -23.8     +64.7     67%     35%
+
+2. MOVES OF 60 POINTS OR MORE (379 legs on 31 days, 33913 points)
+   caught   103 legs     9495 points  median    86 points,   13 min
+   missed   222 legs    19977 points  median    82 points,   12 min
+   wrong     54 legs     4441 points  median    76 points,   13 min
+   all legs: the triple pointed the leg's way at some second in 285 of 379; first after a median 2.4 min, with a median 54 points of the leg still to come (of 85)
+   reading     with at start  against  with 15 pts in  against
+   itm_vwap              31%      56%             44%      44%
+   itm_avwap              4%      45%             18%      15%
+   itm_flow              17%      50%             25%      39%
+   itm_oi                 7%      29%             12%      19%
+   itm_book              20%      27%             21%      27%
+   itm_ext               74%       8%             44%      22%
+   fut_vwap              35%      62%             51%      49%
+   av5                   12%      30%             19%      18%
+   missed legs: the triple pointed the leg's way at some second in 164 of 222; first after a median 2.1 min, with a median 52 points of the leg still to come (of 85)
+   reading     with at start  against  with 15 pts in  against
+   itm_vwap              26%      60%             39%      47%
+   itm_avwap              4%      48%             15%      18%
+   itm_flow              12%      52%             21%      40%
+   itm_oi                 6%      29%             11%      18%
+   itm_book              19%      26%             19%      27%
+   itm_ext               69%       6%             41%      21%
+   fut_vwap              29%      66%             48%      52%
+   av5                    8%      27%             14%      19%
+
+3. THE READINGS AS ENTRIES (sum of day %, each day from fresh capital)
+   book                         trades losing  lost      sum  1st half  2nd half up days  down best day
+   E1 triple                       383    237   62%   +527.4    +306.2    +221.2      16    15   +197.9
+   E1 triple MIRROR                403    285   71%   -710.6    -257.4    -453.2       7    24    +58.1
+   E2 triple + av5                 251    166   66%   +129.5      +1.5    +128.0      14    16   +173.9
+   E2 triple + av5 MIRROR          296    212   72%   -461.9     -68.5    -393.4       6    24   +169.0
+   E3 triple + near 5-day          118     77   65%    +71.2     +11.6     +59.6      11    15   +122.6
+   E3 triple + near 5-day MIRROR    110     73   66%   -119.1     -33.1     -85.9       9    17    +37.3
+   E4 itm_score >= 3               413    256   62%   +437.4    +185.7    +251.7      14    17   +261.7
+   E4 itm_score >= 3 MIRROR        430    296   69%   -393.4     -64.2    -329.2       9    22   +221.9
+   E5 itm_avwap                    392    247   63%   +320.2    +165.3    +154.9      16    15   +126.4
+   E5 itm_avwap MIRROR             407    282   69%   -411.6     -72.0    -339.6       9    22   +174.1
+   E6 itm_vwap + fut_vwap          185    115   62%   +220.8     +75.6    +145.3      14    17   +116.8
+   E6 itm_vwap + fut_vwap MIRROR    163    112   69%   -342.9    -172.4    -170.5       8    23    +45.9
+   leader c20_9y                   179     95   53%  +1414.1   +1226.9    +187.2      19    11   +710.3

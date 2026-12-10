@@ -1,0 +1,30 @@
+
+year, first half: 186 sessions
+  B0     466 trades, mean +0.74 %, winners 40.8 %, >= +20 %:  87, >= +30 %:   0, <= -8 %: 220, day sum  +335.3, worst day  -41.7
+  LIM1   347 trades, mean +0.65 %, winners 42.4 %, >= +20 %:  74, >= +30 %:   0, <= -8 %: 167, day sum  +217.2, worst day  -32.1 | against today's book, per day: -0.63 (t -0.6)
+  LIM2   265 trades, mean +0.55 %, winners 40.4 %, >= +20 %:  62, >= +30 %:   0, <= -8 %: 136, day sum  +115.4, worst day  -31.2 | against today's book, per day: -1.18 (t -0.9)
+  LIM2L  354 trades, mean +0.98 %, winners 42.9 %, >= +20 %:  77, >= +30 %:   0, <= -8 %: 171, day sum  +293.1, worst day  -38.2 | against today's book, per day: -0.23 (t -0.2)
+  LIM3L  313 trades, mean +1.35 %, winners 44.7 %, >= +20 %:  70, >= +30 %:   0, <= -8 %: 150, day sum  +432.3, worst day  -45.4 | against today's book, per day: +0.52 (t +0.4)
+  CF60   262 trades, mean +0.20 %, winners 39.7 %, >= +20 %:  46, >= +30 %:   0, <= -8 %: 129, day sum   +79.8, worst day  -36.7 | against today's book, per day: -1.37 (t -1.0)
+  CF120  273 trades, mean -0.86 %, winners 35.5 %, >= +20 %:  41, >= +30 %:   0, <= -8 %: 147, day sum  -244.3, worst day  -30.0 | against today's book, per day: -3.12 (t -2.2)
+  CF120M  348 trades, mean -0.45 %, winners 37.4 %, >= +20 %:  57, >= +30 %:   0, <= -8 %: 178, day sum  -200.1, worst day  -32.3 | against today's book, per day: -2.88 (t -2.2)
+
+year, second half: 187 sessions
+  B0     415 trades, mean +0.76 %, winners 45.3 %, >= +20 %:  60, >= +30 %:   0, <= -8 %: 177, day sum  +281.0, worst day  -42.7
+  LIM1   308 trades, mean +1.75 %, winners 47.4 %, >= +20 %:  54, >= +30 %:   0, <= -8 %: 132, day sum  +533.5, worst day  -35.6 | against today's book, per day: +1.35 (t +1.4)
+  LIM2   256 trades, mean +1.61 %, winners 44.9 %, >= +20 %:  47, >= +30 %:   0, <= -8 %: 115, day sum  +395.1, worst day  -36.0 | against today's book, per day: +0.61 (t +0.5)
+  LIM2L  328 trades, mean +1.48 %, winners 45.7 %, >= +20 %:  57, >= +30 %:   0, <= -8 %: 141, day sum  +444.7, worst day  -36.0 | against today's book, per day: +0.88 (t +0.9)
+  LIM3L  286 trades, mean +1.28 %, winners 45.8 %, >= +20 %:  50, >= +30 %:   0, <= -8 %: 130, day sum  +308.6, worst day  -37.2 | against today's book, per day: +0.15 (t +0.1)
+  CF60   203 trades, mean +1.15 %, winners 44.8 %, >= +20 %:  37, >= +30 %:   0, <= -8 %:  87, day sum  +227.5, worst day  -36.8 | against today's book, per day: -0.29 (t -0.3)
+  CF120  203 trades, mean +0.90 %, winners 45.8 %, >= +20 %:  31, >= +30 %:   0, <= -8 %:  92, day sum  +202.4, worst day  -40.8 | against today's book, per day: -0.42 (t -0.5)
+  CF120M  289 trades, mean +1.01 %, winners 47.4 %, >= +20 %:  40, >= +30 %:   0, <= -8 %: 121, day sum  +328.7, worst day  -56.6 | against today's book, per day: +0.26 (t +0.3)
+
+recorded sessions: 22 sessions
+  B0      74 trades, mean +3.04 %, winners 55.4 %, >= +20 %:  19, >= +30 %:   0, <= -8 %:  28, day sum  +250.0, worst day  -34.4
+  LIM1    61 trades, mean +1.67 %, winners 50.8 %, >= +20 %:  14, >= +30 %:   0, <= -8 %:  26, day sum   +96.9, worst day  -27.5 | against today's book, per day: -6.96 (t -2.1)
+  LIM2    49 trades, mean +1.52 %, winners 51.0 %, >= +20 %:  10, >= +30 %:   0, <= -8 %:  22, day sum   +57.9, worst day  -18.5 | against today's book, per day: -8.73 (t -1.8)
+  LIM2L   61 trades, mean +2.86 %, winners 54.1 %, >= +20 %:  15, >= +30 %:   0, <= -8 %:  24, day sum  +189.2, worst day  -27.3 | against today's book, per day: -2.76 (t -0.6)
+  LIM3L   51 trades, mean +2.21 %, winners 51.0 %, >= +20 %:  11, >= +30 %:   0, <= -8 %:  20, day sum  +120.6, worst day  -27.7 | against today's book, per day: -5.88 (t -1.1)
+  CF60    39 trades, mean +2.76 %, winners 51.3 %, >= +20 %:   8, >= +30 %:   0, <= -8 %:  15, day sum  +106.4, worst day  -27.5 | against today's book, per day: -6.53 (t -1.5)
+  CF120   41 trades, mean +3.81 %, winners 61.0 %, >= +20 %:   9, >= +30 %:   0, <= -8 %:  14, day sum  +170.4, worst day  -37.8 | against today's book, per day: -3.62 (t -0.8)
+  CF120M   54 trades, mean +3.44 %, winners 59.3 %, >= +20 %:  12, >= +30 %:   0, <= -8 %:  20, day sum  +199.7, worst day  -31.1 | against today's book, per day: -2.29 (t -0.7)

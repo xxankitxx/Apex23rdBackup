@@ -1,0 +1,25 @@
+real India VIX at 09:16 on 987 days (2022-11-15 to 2026-11-13); ratio on 970 days, middle 1.01
+
+FOUR YEARS (found before 2025 | judged after)
+  the leader's pattern, same-side rule: thirds cut at 0.95 and 1.14
+    options cheap  109 days  373 trades  65 % losing, mean -0.11, day sum    -89.1 | judged: 124 days  403 trades  68 % losing, mean -0.62, day sum   -350.6
+    middle         119 days  371 trades  61 % losing, mean +1.51, day sum   +778.1 | judged: 145 days  470 trades  66 % losing, mean +0.47, day sum   +194.7
+    options dear   141 days  370 trades  68 % losing, mean +0.20, day sum    +88.5 | judged:  50 days  162 trades  67 % losing, mean +0.33, day sum     -3.9
+  the noise-area breakout: thirds cut at 0.95 and 1.14
+    options cheap   84 days  206 trades  69 % losing, mean +0.42, day sum   +125.7 | judged: 107 days  260 trades  69 % losing, mean -0.67, day sum   -177.4
+    middle         118 days  300 trades  66 % losing, mean +1.20, day sum   +374.5 | judged: 129 days  305 trades  60 % losing, mean +1.96, day sum   +682.4
+    options dear   121 days  314 trades  66 % losing, mean +0.13, day sum    +41.6 | judged:  48 days  148 trades  62 % losing, mean +1.70, day sum   +241.4
+
+PER-SECOND YEAR, same-side rule, the same cut points (all days of each set)
+  c20_9x, normal days: thirds cut at 0.95 and 1.14
+    options cheap   71 days  171 trades  66 % losing, mean -0.04, day sum    -43.8
+    middle          57 days  128 trades  58 % losing, mean +2.41, day sum   +342.0
+    options dear     7 days   20 trades  60 % losing, mean +0.34, day sum    +23.1
+  c20_9y_st15, normal days: thirds cut at 0.95 and 1.14
+    options cheap   71 days  182 trades  63 % losing, mean -0.13, day sum    -45.9
+    middle          57 days  130 trades  61 % losing, mean +1.58, day sum   +205.4
+    options dear     7 days   20 trades  65 % losing, mean -0.90, day sum     -2.1
+  expiry days, real option seconds: thirds cut at 0.95 and 1.14
+    options cheap   22 days  234 trades  66 % losing, mean +0.45, day sum   +115.4
+    middle          21 days  161 trades  63 % losing, mean +0.24, day sum    +26.3
+    options dear     5 days   56 trades  73 % losing, mean -4.40, day sum   -172.3

@@ -1,0 +1,4529 @@
+{
+ "days": {
+  "2026-10-19": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 107,
+   "books": {
+    "conductor": {
+     "capital": 149526.75,
+     "day_pct": 49.52675,
+     "trades": [
+      {
+       "time_in": "09:27:47",
+       "time_out": "09:28:51",
+       "src": "apex_edge",
+       "strike": 23100.0,
+       "rr": "PE",
+       "expiry": "2026-10-19",
+       "entry": 135.75,
+       "exit": 168.3,
+       "lots": 11,
+       "pnl_rs": 23273.25,
+       "ret_pct": 23.977900552486187,
+       "capital_after": 123273.25,
+       "reason": "TARGET (premium +24.0 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "09:29:30",
+       "time_out": "09:31:15",
+       "src": "apex_edge",
+       "strike": 23050.0,
+       "rr": "PE",
+       "expiry": "2026-10-19",
+       "entry": 124.5,
+       "exit": 107.8,
+       "lots": 15,
+       "pnl_rs": -16282.5,
+       "ret_pct": -13.413654618473903,
+       "capital_after": 106990.75,
+       "reason": "STOP (premium -13.4 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "09:36:30",
+       "time_out": "09:37:40",
+       "src": "apex_edge",
+       "strike": 23000.0,
+       "rr": "CE",
+       "expiry": "2026-10-19",
+       "entry": 154.9,
+       "exit": 183.8,
+       "lots": 10,
+       "pnl_rs": 18785.0,
+       "ret_pct": 18.657198192382186,
+       "capital_after": 125775.75,
+       "reason": "TARGET (premium +22.0 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "12:04:14",
+       "time_out": "12:55:19",
+       "src": "spot_orb45",
+       "strike": 23050.0,
+       "rr": "PE",
+       "expiry": "2026-10-19",
+       "entry": 133.55,
+       "exit": 159.65,
+       "lots": 14,
+       "pnl_rs": 23751.0,
+       "ret_pct": 19.543242231374002,
+       "capital_after": 149526.75,
+       "reason": "BOOK at PDL 22913.8 (locked +18 % at 12:54:25)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 125775.75,
+     "day_pct": 25.77575000000001,
+     "trades": [
+      {
+       "time_in": "09:27:47",
+       "time_out": "09:28:51",
+       "src": null,
+       "strike": 23100.0,
+       "rr": "PE",
+       "expiry": "2026-10-19",
+       "entry": 135.75,
+       "exit": 168.3,
+       "lots": 11,
+       "pnl_rs": 23273.25,
+       "ret_pct": 23.977900552486187,
+       "capital_after": 123273.25,
+       "reason": "TARGET (premium +24.0 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "09:29:30",
+       "time_out": "09:31:15",
+       "src": null,
+       "strike": 23050.0,
+       "rr": "PE",
+       "expiry": "2026-10-19",
+       "entry": 124.5,
+       "exit": 107.8,
+       "lots": 15,
+       "pnl_rs": -16282.5,
+       "ret_pct": -13.413654618473903,
+       "capital_after": 106990.75,
+       "reason": "STOP (premium -13.4 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "09:36:30",
+       "time_out": "09:37:40",
+       "src": null,
+       "strike": 23000.0,
+       "rr": "CE",
+       "expiry": "2026-10-19",
+       "entry": 154.9,
+       "exit": 183.8,
+       "lots": 10,
+       "pnl_rs": 18785.0,
+       "ret_pct": 18.657198192382186,
+       "capital_after": 125775.75,
+       "reason": "TARGET (premium +22.0 %)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 118661.5,
+     "day_pct": 18.661499999999997,
+     "trades": [
+      {
+       "time_in": "12:04:14",
+       "time_out": "12:55:19",
+       "src": null,
+       "strike": 23050.0,
+       "rr": "PE",
+       "expiry": "2026-10-19",
+       "entry": 133.55,
+       "exit": 159.65,
+       "lots": 11,
+       "pnl_rs": 18661.5,
+       "ret_pct": 19.543242231374002,
+       "capital_after": 118661.5,
+       "reason": "BOOK at PDL 22913.8 (locked +18 % at 12:54:25)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    }
+   },
+   "blocks": [],
+   "expiry": true
+  },
+  "2026-10-21": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 108,
+   "books": {
+    "conductor": {
+     "capital": 87676.0,
+     "day_pct": -12.324000000000002,
+     "trades": [
+      {
+       "time_in": "09:49:39",
+       "time_out": "09:57:04",
+       "src": "apex_edge",
+       "strike": 23000.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 203.8,
+       "exit": 183.9,
+       "lots": 7,
+       "pnl_rs": -9054.5,
+       "ret_pct": -9.764474975466142,
+       "capital_after": 90945.5,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:04:59",
+       "time_out": "10:15:07",
+       "src": "spot_orb45",
+       "strike": 23050.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 192.2,
+       "exit": 211.1,
+       "lots": 7,
+       "pnl_rs": 8599.5,
+       "ret_pct": 9.833506763787714,
+       "capital_after": 99545.0,
+       "reason": "LOCK (211.10 fell 10.5 % from best 235.90; armed +18 % at 10:12:39)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "10:35:14",
+       "time_out": "11:05:14",
+       "src": "apex_edge",
+       "strike": 23050.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 190.25,
+       "exit": 183.7,
+       "lots": 8,
+       "pnl_rs": -3406.0,
+       "ret_pct": -3.442838370565049,
+       "capital_after": 96139.0,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "11:07:12",
+       "time_out": "11:19:24",
+       "src": "apex_edge",
+       "strike": 22950.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 185.2,
+       "exit": 166.6,
+       "lots": 7,
+       "pnl_rs": -8463.0,
+       "ret_pct": -10.043196544276455,
+       "capital_after": 87676.0,
+       "reason": "STOP (premium -10.0 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 92560.75,
+     "day_pct": -7.439249999999998,
+     "trades": [
+      {
+       "time_in": "09:49:39",
+       "time_out": "09:57:04",
+       "src": null,
+       "strike": 23000.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 203.8,
+       "exit": 183.9,
+       "lots": 7,
+       "pnl_rs": -9054.5,
+       "ret_pct": -9.764474975466142,
+       "capital_after": 90945.5,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:35:14",
+       "time_out": "11:05:14",
+       "src": null,
+       "strike": 23050.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 190.25,
+       "exit": 183.7,
+       "lots": 7,
+       "pnl_rs": -2980.25,
+       "ret_pct": -3.442838370565049,
+       "capital_after": 87965.25,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "11:07:12",
+       "time_out": "11:19:24",
+       "src": null,
+       "strike": 22950.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 185.2,
+       "exit": 166.6,
+       "lots": 7,
+       "pnl_rs": -8463.0,
+       "ret_pct": -10.043196544276455,
+       "capital_after": 79502.25,
+       "reason": "STOP (premium -10.0 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:33:15",
+       "time_out": "13:03:15",
+       "src": null,
+       "strike": 22850.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 216.5,
+       "exit": 237.3,
+       "lots": 5,
+       "pnl_rs": 6760.0,
+       "ret_pct": 9.607390300230945,
+       "capital_after": 86262.25,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "13:03:15",
+       "time_out": "13:33:15",
+       "src": null,
+       "strike": 22700.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 199.6,
+       "exit": 196.45,
+       "lots": 6,
+       "pnl_rs": -1228.5,
+       "ret_pct": -1.5781563126252562,
+       "capital_after": 85033.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "13:57:44",
+       "time_out": "14:27:44",
+       "src": null,
+       "strike": 22800.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 210.65,
+       "exit": 229.95,
+       "lots": 6,
+       "pnl_rs": 7527.0,
+       "ret_pct": 9.162117256112023,
+       "capital_after": 92560.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 109828.0,
+     "day_pct": 9.827999999999992,
+     "trades": [
+      {
+       "time_in": "10:04:59",
+       "time_out": "10:15:07",
+       "src": null,
+       "strike": 23050.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 192.2,
+       "exit": 211.1,
+       "lots": 8,
+       "pnl_rs": 9828.0,
+       "ret_pct": 9.833506763787714,
+       "capital_after": 109828.0,
+       "reason": "LOCK (211.10 fell 10.5 % from best 235.90; armed +18 % at 10:12:39)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "12:33:14",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -1.65 < -1.50)"
+    },
+    {
+     "time": "13:03:15",
+     "book": "apex_edge",
+     "why": "regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.54 < -2.0 for CE)"
+    },
+    {
+     "time": "13:57:43",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -2.08 < -1.50)"
+    }
+   ],
+   "expiry": false
+  },
+  "2026-10-22": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 397,
+   "books": {
+    "conductor": {
+     "capital": 97946.0,
+     "day_pct": -2.0540000000000003,
+     "trades": [
+      {
+       "time_in": "09:39:44",
+       "time_out": "09:43:15",
+       "src": "apex_edge",
+       "strike": 22700.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 205.6,
+       "exit": 185.15,
+       "lots": 7,
+       "pnl_rs": -9304.75,
+       "ret_pct": -9.946498054474706,
+       "capital_after": 90695.25,
+       "reason": "STOP (premium -10.2 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:17:32",
+       "time_out": "10:23:59",
+       "src": "spot_orb45",
+       "strike": 22650.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 194.1,
+       "exit": 231.35,
+       "lots": 7,
+       "pnl_rs": 16948.75,
+       "ret_pct": 19.191138588356527,
+       "capital_after": 107644.0,
+       "reason": "BOOK at PDC 22738.5 (locked +18 % at 10:23:59)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "11:33:16",
+       "time_out": "11:43:06",
+       "src": "apex_edge",
+       "strike": 22700.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 184.5,
+       "exit": 165.85,
+       "lots": 8,
+       "pnl_rs": -9698.0,
+       "ret_pct": -10.108401084010843,
+       "capital_after": 97946.0,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 116857.75,
+     "day_pct": 16.857750000000003,
+     "trades": [
+      {
+       "time_in": "09:30:09",
+       "time_out": "09:35:24",
+       "src": null,
+       "strike": 22700.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 206.75,
+       "exit": 248.1,
+       "lots": 7,
+       "pnl_rs": 18814.25,
+       "ret_pct": 19.999999999999996,
+       "capital_after": 118814.25,
+       "reason": "TARGET (premium +20.4 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "09:39:44",
+       "time_out": "09:43:15",
+       "src": null,
+       "strike": 22700.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 205.6,
+       "exit": 185.15,
+       "lots": 8,
+       "pnl_rs": -10634.0,
+       "ret_pct": -9.946498054474706,
+       "capital_after": 108180.25,
+       "reason": "STOP (premium -10.2 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:49:49",
+       "time_out": "11:04:30",
+       "src": null,
+       "strike": 22650.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 191.3,
+       "exit": 231.3,
+       "lots": 8,
+       "pnl_rs": 20800.0,
+       "ret_pct": 20.909566126502877,
+       "capital_after": 128980.25,
+       "reason": "TARGET (premium +20.9 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "11:33:16",
+       "time_out": "11:43:06",
+       "src": null,
+       "strike": 22700.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 184.5,
+       "exit": 165.85,
+       "lots": 10,
+       "pnl_rs": -12122.5,
+       "ret_pct": -10.108401084010843,
+       "capital_after": 116857.75,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 116948.75,
+     "day_pct": 16.94875,
+     "trades": [
+      {
+       "time_in": "10:17:32",
+       "time_out": "10:23:59",
+       "src": null,
+       "strike": 22650.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 194.1,
+       "exit": 231.35,
+       "lots": 7,
+       "pnl_rs": 16948.75,
+       "ret_pct": 19.191138588356527,
+       "capital_after": 116948.75,
+       "reason": "BOOK at PDC 22738.5 (locked +18 % at 10:23:59)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "09:30:08",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -2.38 < -1.50)"
+    },
+    {
+     "time": "10:49:49",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -1.88 < -1.50)"
+    }
+   ],
+   "expiry": false
+  },
+  "2026-10-23": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 74,
+   "books": {
+    "conductor": {
+     "capital": 141372.5,
+     "day_pct": 41.37249999999999,
+     "trades": [
+      {
+       "time_in": "09:26:00",
+       "time_out": "09:33:16",
+       "src": "apex_edge",
+       "strike": 22850.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 179.15,
+       "exit": 215.15,
+       "lots": 8,
+       "pnl_rs": 18720.0,
+       "ret_pct": 20.094892548144006,
+       "capital_after": 118720.0,
+       "reason": "TARGET (premium +20.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "09:43:02",
+       "time_out": "09:45:51",
+       "src": "apex_edge",
+       "strike": 22850.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 186.2,
+       "exit": 225.25,
+       "lots": 9,
+       "pnl_rs": 22844.25,
+       "ret_pct": 20.972073039742224,
+       "capital_after": 141564.25,
+       "reason": "TARGET (premium +21.0 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "11:11:26",
+       "time_out": "11:18:12",
+       "src": "apex_edge",
+       "strike": 22550.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 168.0,
+       "exit": 151.0,
+       "lots": 12,
+       "pnl_rs": -13260.0,
+       "ret_pct": -10.119047619047617,
+       "capital_after": 128304.25,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:13:24",
+       "time_out": "12:43:24",
+       "src": "apex_edge",
+       "strike": 22550.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 171.3,
+       "exit": 187.45,
+       "lots": 11,
+       "pnl_rs": 11547.25,
+       "ret_pct": 9.427904261529463,
+       "capital_after": 139851.5,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:58:11",
+       "time_out": "13:28:11",
+       "src": "apex_edge",
+       "strike": 22500.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 156.2,
+       "exit": 158.0,
+       "lots": 13,
+       "pnl_rs": 1521.0,
+       "ret_pct": 1.1523687580025754,
+       "capital_after": 141372.5,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 150358.75,
+     "day_pct": 50.35875000000001,
+     "trades": [
+      {
+       "time_in": "09:26:00",
+       "time_out": "09:33:16",
+       "src": null,
+       "strike": 22850.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 179.15,
+       "exit": 215.15,
+       "lots": 8,
+       "pnl_rs": 18720.0,
+       "ret_pct": 20.094892548144006,
+       "capital_after": 118720.0,
+       "reason": "TARGET (premium +20.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "09:43:02",
+       "time_out": "09:45:51",
+       "src": null,
+       "strike": 22850.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 186.2,
+       "exit": 225.25,
+       "lots": 9,
+       "pnl_rs": 22844.25,
+       "ret_pct": 20.972073039742224,
+       "capital_after": 141564.25,
+       "reason": "TARGET (premium +21.0 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "11:11:26",
+       "time_out": "11:18:12",
+       "src": null,
+       "strike": 22550.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 168.0,
+       "exit": 151.0,
+       "lots": 12,
+       "pnl_rs": -13260.0,
+       "ret_pct": -10.119047619047617,
+       "capital_after": 128304.25,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "11:27:57",
+       "time_out": "11:56:32",
+       "src": null,
+       "strike": 22450.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 189.7,
+       "exit": 168.6,
+       "lots": 10,
+       "pnl_rs": -13715.0,
+       "ret_pct": -11.122825513969426,
+       "capital_after": 114589.25,
+       "reason": "STOP (premium -11.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:13:24",
+       "time_out": "12:43:24",
+       "src": null,
+       "strike": 22550.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 171.3,
+       "exit": 187.45,
+       "lots": 10,
+       "pnl_rs": 10497.5,
+       "ret_pct": 9.427904261529463,
+       "capital_after": 125086.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:58:11",
+       "time_out": "13:28:11",
+       "src": null,
+       "strike": 22500.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 156.2,
+       "exit": 158.0,
+       "lots": 12,
+       "pnl_rs": 1404.0,
+       "ret_pct": 1.1523687580025754,
+       "capital_after": 126490.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "13:29:36",
+       "time_out": "13:38:17",
+       "src": null,
+       "strike": 22450.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 153.5,
+       "exit": 184.1,
+       "lots": 12,
+       "pnl_rs": 23868.0,
+       "ret_pct": 19.93485342019543,
+       "capital_after": 150358.75,
+       "reason": "TARGET (premium +20.1 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 112090.0,
+     "day_pct": 12.09,
+     "trades": [
+      {
+       "time_in": "10:00:05",
+       "time_out": "10:04:14",
+       "src": null,
+       "strike": 22700.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 179.05,
+       "exit": 202.3,
+       "lots": 8,
+       "pnl_rs": 12090.0,
+       "ret_pct": 12.985199664898062,
+       "capital_after": 112090.0,
+       "reason": "BOOK at PDL 22555.1",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "10:00:04",
+     "book": "spot_orb45",
+     "why": "regime: quant veto (ORB blowoff overextension: vwap_z 3.75 > 3.50 for PE)"
+    },
+    {
+     "time": "11:27:56",
+     "book": "apex_edge",
+     "why": "regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.43 < -2.0 for CE)"
+    },
+    {
+     "time": "13:29:35",
+     "book": "apex_edge",
+     "why": "regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.84 < -2.0 for CE)"
+    }
+   ],
+   "expiry": false
+  },
+  "2026-10-26": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 81,
+   "books": {
+    "conductor": {
+     "capital": 121066.5,
+     "day_pct": 21.066500000000012,
+     "trades": [
+      {
+       "time_in": "09:29:22",
+       "time_out": "09:30:24",
+       "src": "apex_edge",
+       "strike": 22600.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 179.4,
+       "exit": 162.45,
+       "lots": 8,
+       "pnl_rs": -8814.0,
+       "ret_pct": -9.448160535117067,
+       "capital_after": 91186.0,
+       "reason": "STOP (premium -10.3 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:06:31",
+       "time_out": "10:08:35",
+       "src": "spot_orb45",
+       "strike": 22650.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 177.65,
+       "exit": 212.75,
+       "lots": 7,
+       "pnl_rs": 15970.5,
+       "ret_pct": 19.75795102730087,
+       "capital_after": 107156.5,
+       "reason": "BOOK at 22700 22700.0 (locked +18 % at 10:08:35)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "14:18:07",
+       "time_out": "14:48:07",
+       "src": "apex_edge",
+       "strike": 22650.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 152.3,
+       "exit": 173.7,
+       "lots": 10,
+       "pnl_rs": 13910.0,
+       "ret_pct": 14.05121470781352,
+       "capital_after": 121066.5,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 85225.5,
+     "day_pct": -14.774500000000002,
+     "trades": [
+      {
+       "time_in": "09:29:22",
+       "time_out": "09:30:24",
+       "src": null,
+       "strike": 22600.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 179.4,
+       "exit": 162.45,
+       "lots": 8,
+       "pnl_rs": -8814.0,
+       "ret_pct": -9.448160535117067,
+       "capital_after": 91186.0,
+       "reason": "STOP (premium -10.3 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:38:27",
+       "time_out": "11:06:52",
+       "src": null,
+       "strike": 22550.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 204.3,
+       "exit": 185.05,
+       "lots": 6,
+       "pnl_rs": -7507.5,
+       "ret_pct": -9.422418012726386,
+       "capital_after": 83678.5,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "11:46:03",
+       "time_out": "11:59:48",
+       "src": null,
+       "strike": 22700.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 158.1,
+       "exit": 142.35,
+       "lots": 8,
+       "pnl_rs": -8190.0,
+       "ret_pct": -9.962049335863377,
+       "capital_after": 75488.5,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "14:18:07",
+       "time_out": "14:48:07",
+       "src": null,
+       "strike": 22650.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 152.3,
+       "exit": 173.7,
+       "lots": 7,
+       "pnl_rs": 9737.0,
+       "ret_pct": 14.05121470781352,
+       "capital_after": 85225.5,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 118252.0,
+     "day_pct": 18.252000000000002,
+     "trades": [
+      {
+       "time_in": "10:06:31",
+       "time_out": "10:08:35",
+       "src": null,
+       "strike": 22650.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 177.65,
+       "exit": 212.75,
+       "lots": 8,
+       "pnl_rs": 18252.0,
+       "ret_pct": 19.75795102730087,
+       "capital_after": 118252.0,
+       "reason": "BOOK at 22700 22700.0 (locked +18 % at 10:08:35)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "10:38:27",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -2.59 < -1.50)"
+    },
+    {
+     "time": "11:46:03",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -2.43 < -1.50)"
+    }
+   ],
+   "expiry": false
+  },
+  "2026-10-27": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 80,
+   "books": {
+    "conductor": {
+     "capital": 158227.0,
+     "day_pct": 58.227000000000004,
+     "trades": [
+      {
+       "time_in": "09:28:03",
+       "time_out": "09:43:50",
+       "src": "apex_edge",
+       "strike": 22600.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 162.0,
+       "exit": 198.75,
+       "lots": 9,
+       "pnl_rs": 21498.75,
+       "ret_pct": 22.685185185185187,
+       "capital_after": 121498.75,
+       "reason": "TARGET (premium +22.7 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "10:00:36",
+       "time_out": "10:01:25",
+       "src": "spot_orb45",
+       "strike": 22700.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 121.3,
+       "exit": 145.0,
+       "lots": 15,
+       "pnl_rs": 23107.5,
+       "ret_pct": 19.538334707337192,
+       "capital_after": 144606.25,
+       "reason": "BOOK at PDH 22794.9 (locked +18 % at 10:01:24)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "14:15:01",
+       "time_out": "14:15:49",
+       "src": "spot_orb45",
+       "strike": 22700.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 66.35,
+       "exit": 72.7,
+       "lots": 33,
+       "pnl_rs": 13620.75,
+       "ret_pct": 9.570459683496612,
+       "capital_after": 158227.0,
+       "reason": "LOCK (72.70 fell 11.1 % from best 81.75; armed +18 % at 14:15:26)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 121498.75,
+     "day_pct": 21.498750000000012,
+     "trades": [
+      {
+       "time_in": "09:28:03",
+       "time_out": "09:43:50",
+       "src": null,
+       "strike": 22600.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 162.0,
+       "exit": 198.75,
+       "lots": 9,
+       "pnl_rs": 21498.75,
+       "ret_pct": 22.685185185185187,
+       "capital_after": 121498.75,
+       "reason": "TARGET (premium +22.7 %)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 129630.25,
+     "day_pct": 29.63024999999999,
+     "trades": [
+      {
+       "time_in": "10:00:36",
+       "time_out": "10:01:25",
+       "src": null,
+       "strike": 22700.0,
+       "rr": "CE",
+       "expiry": "2026-10-27",
+       "entry": 121.3,
+       "exit": 145.0,
+       "lots": 12,
+       "pnl_rs": 18486.0,
+       "ret_pct": 19.538334707337192,
+       "capital_after": 118486.0,
+       "reason": "BOOK at PDH 22794.9 (locked +18 % at 10:01:24)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "14:15:01",
+       "time_out": "14:15:49",
+       "src": null,
+       "strike": 22700.0,
+       "rr": "PE",
+       "expiry": "2026-10-27",
+       "entry": 66.35,
+       "exit": 72.7,
+       "lots": 27,
+       "pnl_rs": 11144.25,
+       "ret_pct": 9.570459683496612,
+       "capital_after": 129630.25,
+       "reason": "LOCK (72.70 fell 11.1 % from best 81.75; armed +18 % at 14:15:26)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    }
+   },
+   "blocks": [],
+   "expiry": true
+  },
+  "2026-10-28": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 84,
+   "books": {
+    "conductor": {
+     "capital": 125629.5,
+     "day_pct": 25.629499999999993,
+     "trades": [
+      {
+       "time_in": "10:06:35",
+       "time_out": "10:21:51",
+       "src": "spot_orb45",
+       "strike": 22600.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 242.2,
+       "exit": 267.3,
+       "lots": 6,
+       "pnl_rs": 9789.0,
+       "ret_pct": 10.36333608587945,
+       "capital_after": 109789.0,
+       "reason": "BOOK at 22500 22500.0",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "10:47:08",
+       "time_out": "10:55:53",
+       "src": "apex_edge",
+       "strike": 22600.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 235.05,
+       "exit": 213.0,
+       "lots": 7,
+       "pnl_rs": -10032.75,
+       "ret_pct": -9.380982769623492,
+       "capital_after": 99756.25,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:43:55",
+       "time_out": "13:00:02",
+       "src": "spot_orb45",
+       "strike": 22650.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 212.55,
+       "exit": 264.4,
+       "lots": 7,
+       "pnl_rs": 23591.75,
+       "ret_pct": 24.394260174076663,
+       "capital_after": 123348.0,
+       "reason": "BOOK at PDC 22762.7 (locked +18 % at 12:59:20)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "14:27:30",
+       "time_out": "14:57:30",
+       "src": "apex_edge",
+       "strike": 22750.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 193.8,
+       "exit": 197.7,
+       "lots": 9,
+       "pnl_rs": 2281.5,
+       "ret_pct": 2.0123839009287714,
+       "capital_after": 125629.5,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 80435.0,
+     "day_pct": -19.564999999999998,
+     "trades": [
+      {
+       "time_in": "09:45:26",
+       "time_out": "09:51:02",
+       "src": null,
+       "strike": 22650.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 219.0,
+       "exit": 198.65,
+       "lots": 7,
+       "pnl_rs": -9259.25,
+       "ret_pct": -9.292237442922369,
+       "capital_after": 90740.75,
+       "reason": "STOP (premium -10.3 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:47:08",
+       "time_out": "10:55:53",
+       "src": null,
+       "strike": 22600.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 235.05,
+       "exit": 213.0,
+       "lots": 5,
+       "pnl_rs": -7166.25,
+       "ret_pct": -9.380982769623492,
+       "capital_after": 83574.5,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "13:18:31",
+       "time_out": "13:25:13",
+       "src": null,
+       "strike": 22700.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 198.55,
+       "exit": 178.6,
+       "lots": 6,
+       "pnl_rs": -7780.5,
+       "ret_pct": -10.047846889952162,
+       "capital_after": 75794.0,
+       "reason": "STOP (premium -10.0 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "13:29:59",
+       "time_out": "13:59:59",
+       "src": null,
+       "strike": 22800.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 209.4,
+       "exit": 219.0,
+       "lots": 5,
+       "pnl_rs": 3120.0,
+       "ret_pct": 4.584527220630363,
+       "capital_after": 78914.0,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "14:27:30",
+       "time_out": "14:57:30",
+       "src": null,
+       "strike": 22750.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 193.8,
+       "exit": 197.7,
+       "lots": 6,
+       "pnl_rs": 1521.0,
+       "ret_pct": 2.0123839009287714,
+       "capital_after": 80435.0,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 133380.75,
+     "day_pct": 33.380750000000006,
+     "trades": [
+      {
+       "time_in": "10:06:35",
+       "time_out": "10:21:51",
+       "src": null,
+       "strike": 22600.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 242.2,
+       "exit": 267.3,
+       "lots": 6,
+       "pnl_rs": 9789.0,
+       "ret_pct": 10.36333608587945,
+       "capital_after": 109789.0,
+       "reason": "BOOK at 22500 22500.0",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "12:43:55",
+       "time_out": "13:00:02",
+       "src": null,
+       "strike": 22650.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 212.55,
+       "exit": 264.4,
+       "lots": 7,
+       "pnl_rs": 23591.75,
+       "ret_pct": 24.394260174076663,
+       "capital_after": 133380.75,
+       "reason": "BOOK at PDC 22762.7 (locked +18 % at 12:59:20)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "09:45:26",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -2.34 < -1.50)"
+    },
+    {
+     "time": "13:18:30",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -1.92 < -1.50)"
+    },
+    {
+     "time": "13:29:59",
+     "book": "apex_edge",
+     "why": "regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.12 < -2.0 for PE)"
+    }
+   ],
+   "expiry": false
+  },
+  "2026-10-29": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 83,
+   "books": {
+    "conductor": {
+     "capital": 123136.75,
+     "day_pct": 23.136749999999996,
+     "trades": [
+      {
+       "time_in": "09:31:13",
+       "time_out": "10:01:13",
+       "src": "apex_edge",
+       "strike": 22650.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 194.8,
+       "exit": 224.1,
+       "lots": 7,
+       "pnl_rs": 13331.5,
+       "ret_pct": 15.041067761806982,
+       "capital_after": 113331.5,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:02:56",
+       "time_out": "10:17:29",
+       "src": "spot_orb45",
+       "strike": 22750.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 169.5,
+       "exit": 195.75,
+       "lots": 10,
+       "pnl_rs": 17062.5,
+       "ret_pct": 15.486725663716804,
+       "capital_after": 130394.0,
+       "reason": "BOOK at 22800 22800.0",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "10:58:29",
+       "time_out": "11:28:29",
+       "src": "apex_edge",
+       "strike": 22800.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 178.75,
+       "exit": 180.0,
+       "lots": 11,
+       "pnl_rs": 893.75,
+       "ret_pct": 0.6993006993007089,
+       "capital_after": 131287.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:59:02",
+       "time_out": "13:29:02",
+       "src": "apex_edge",
+       "strike": 22900.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 173.2,
+       "exit": 161.8,
+       "lots": 11,
+       "pnl_rs": -8151.0,
+       "ret_pct": -6.581986143187057,
+       "capital_after": 123136.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 106652.75,
+     "day_pct": 6.652750000000007,
+     "trades": [
+      {
+       "time_in": "09:31:13",
+       "time_out": "10:01:13",
+       "src": null,
+       "strike": 22650.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 194.8,
+       "exit": 224.1,
+       "lots": 7,
+       "pnl_rs": 13331.5,
+       "ret_pct": 15.041067761806982,
+       "capital_after": 113331.5,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:58:29",
+       "time_out": "11:28:29",
+       "src": null,
+       "strike": 22800.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 178.75,
+       "exit": 180.0,
+       "lots": 9,
+       "pnl_rs": 731.25,
+       "ret_pct": 0.6993006993007089,
+       "capital_after": 114062.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:59:02",
+       "time_out": "13:29:02",
+       "src": null,
+       "strike": 22900.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 173.2,
+       "exit": 161.8,
+       "lots": 10,
+       "pnl_rs": -7410.0,
+       "ret_pct": -6.581986143187057,
+       "capital_after": 106652.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 115356.25,
+     "day_pct": 15.356250000000005,
+     "trades": [
+      {
+       "time_in": "10:02:56",
+       "time_out": "10:17:29",
+       "src": null,
+       "strike": 22750.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 169.5,
+       "exit": 195.75,
+       "lots": 9,
+       "pnl_rs": 15356.25,
+       "ret_pct": 15.486725663716804,
+       "capital_after": 115356.25,
+       "reason": "BOOK at 22800 22800.0",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [],
+   "expiry": false
+  },
+  "2026-10-30": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 80,
+   "books": {
+    "conductor": {
+     "capital": 107972.25,
+     "day_pct": 7.972249999999992,
+     "trades": [
+      {
+       "time_in": "09:48:06",
+       "time_out": "09:51:56",
+       "src": "apex_edge",
+       "strike": 22900.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 167.5,
+       "exit": 202.25,
+       "lots": 9,
+       "pnl_rs": 20328.75,
+       "ret_pct": 20.746268656716428,
+       "capital_after": 120328.75,
+       "reason": "TARGET (premium +20.7 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "09:57:12",
+       "time_out": "10:07:54",
+       "src": "apex_edge",
+       "strike": 22900.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 170.4,
+       "exit": 153.3,
+       "lots": 10,
+       "pnl_rs": -11115.0,
+       "ret_pct": -10.035211267605625,
+       "capital_after": 109213.75,
+       "reason": "STOP (premium -10.0 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:16:34",
+       "time_out": "10:56:29",
+       "src": "spot_orb45",
+       "strike": 22950.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 164.2,
+       "exit": 130.8,
+       "lots": 10,
+       "pnl_rs": -21710.0,
+       "ret_pct": -20.34104750304505,
+       "capital_after": 87503.75,
+       "reason": "STOP (premium -20.3 %, hard stop -20 %)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "11:13:21",
+       "time_out": "11:58:37",
+       "src": "spot_orb45",
+       "strike": 22950.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 160.65,
+       "exit": 223.2,
+       "lots": 8,
+       "pnl_rs": 32526.0,
+       "ret_pct": 38.93557422969187,
+       "capital_after": 120029.75,
+       "reason": "BOOK at 23100 23100.0 (locked +18 % at 11:48:32)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "14:16:13",
+       "time_out": "14:23:42",
+       "src": "apex_edge",
+       "strike": 23050.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 129.75,
+       "exit": 116.5,
+       "lots": 14,
+       "pnl_rs": -12057.5,
+       "ret_pct": -10.211946050096344,
+       "capital_after": 107972.25,
+       "reason": "STOP (premium -10.2 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 88550.25,
+     "day_pct": -11.449750000000003,
+     "trades": [
+      {
+       "time_in": "09:48:06",
+       "time_out": "09:51:56",
+       "src": null,
+       "strike": 22900.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 167.5,
+       "exit": 202.25,
+       "lots": 9,
+       "pnl_rs": 20328.75,
+       "ret_pct": 20.746268656716428,
+       "capital_after": 120328.75,
+       "reason": "TARGET (premium +20.7 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "09:57:12",
+       "time_out": "10:07:54",
+       "src": null,
+       "strike": 22900.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 170.4,
+       "exit": 153.3,
+       "lots": 10,
+       "pnl_rs": -11115.0,
+       "ret_pct": -10.035211267605625,
+       "capital_after": 109213.75,
+       "reason": "STOP (premium -10.0 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:42:56",
+       "time_out": "10:56:45",
+       "src": null,
+       "strike": 22950.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 145.2,
+       "exit": 129.55,
+       "lots": 11,
+       "pnl_rs": -11189.75,
+       "ret_pct": -10.778236914600537,
+       "capital_after": 98024.0,
+       "reason": "STOP (premium -10.8 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "14:16:13",
+       "time_out": "14:23:42",
+       "src": null,
+       "strike": 23050.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 129.75,
+       "exit": 116.5,
+       "lots": 11,
+       "pnl_rs": -9473.75,
+       "ret_pct": -10.211946050096344,
+       "capital_after": 88550.25,
+       "reason": "STOP (premium -10.2 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 108921.25,
+     "day_pct": 8.921249999999992,
+     "trades": [
+      {
+       "time_in": "10:16:34",
+       "time_out": "10:56:29",
+       "src": null,
+       "strike": 22950.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 164.2,
+       "exit": 130.8,
+       "lots": 9,
+       "pnl_rs": -19539.0,
+       "ret_pct": -20.34104750304505,
+       "capital_after": 80461.0,
+       "reason": "STOP (premium -20.3 %, hard stop -20 %)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "11:13:21",
+       "time_out": "11:58:37",
+       "src": null,
+       "strike": 22950.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 160.65,
+       "exit": 223.2,
+       "lots": 7,
+       "pnl_rs": 28460.25,
+       "ret_pct": 38.93557422969187,
+       "capital_after": 108921.25,
+       "reason": "BOOK at 23100 23100.0 (locked +18 % at 11:48:32)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [],
+   "expiry": false
+  },
+  "2026-11-02": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 80,
+   "books": {
+    "conductor": {
+     "capital": 93821.75,
+     "day_pct": -6.178249999999997,
+     "trades": [
+      {
+       "time_in": "09:25:08",
+       "time_out": "09:41:03",
+       "src": "apex_edge",
+       "strike": 23150.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 165.45,
+       "exit": 198.8,
+       "lots": 9,
+       "pnl_rs": 19509.75,
+       "ret_pct": 20.157147174372938,
+       "capital_after": 119509.75,
+       "reason": "TARGET (premium +20.2 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "10:26:46",
+       "time_out": "11:47:20",
+       "src": "spot_orb45",
+       "strike": 23250.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 133.4,
+       "exit": 107.1,
+       "lots": 13,
+       "pnl_rs": -22223.5,
+       "ret_pct": -19.715142428785615,
+       "capital_after": 97286.25,
+       "reason": "STOP (premium -20.1 %, hard stop -20 %)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "13:15:37",
+       "time_out": "13:19:24",
+       "src": "spot_orb45",
+       "strike": 23250.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 130.65,
+       "exit": 104.35,
+       "lots": 11,
+       "pnl_rs": -18804.5,
+       "ret_pct": -20.13011863758133,
+       "capital_after": 78481.75,
+       "reason": "STOP (premium -20.1 %, hard stop -20 %)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "13:20:25",
+       "time_out": "13:32:49",
+       "src": "apex_edge",
+       "strike": 23300.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 120.0,
+       "exit": 143.6,
+       "lots": 10,
+       "pnl_rs": 15340.0,
+       "ret_pct": 19.666666666666654,
+       "capital_after": 93821.75,
+       "reason": "TARGET (premium +20.1 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 142519.75,
+     "day_pct": 42.51974999999999,
+     "trades": [
+      {
+       "time_in": "09:25:08",
+       "time_out": "09:41:03",
+       "src": null,
+       "strike": 23150.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 165.45,
+       "exit": 198.8,
+       "lots": 9,
+       "pnl_rs": 19509.75,
+       "ret_pct": 20.157147174372938,
+       "capital_after": 119509.75,
+       "reason": "TARGET (premium +20.2 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "13:20:25",
+       "time_out": "13:32:49",
+       "src": null,
+       "strike": 23300.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 120.0,
+       "exit": 143.6,
+       "lots": 15,
+       "pnl_rs": 23010.0,
+       "ret_pct": 19.666666666666654,
+       "capital_after": 142519.75,
+       "reason": "TARGET (premium +20.1 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 65810.0,
+     "day_pct": -34.19,
+     "trades": [
+      {
+       "time_in": "10:26:46",
+       "time_out": "11:47:20",
+       "src": null,
+       "strike": 23250.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 133.4,
+       "exit": 107.1,
+       "lots": 11,
+       "pnl_rs": -18804.5,
+       "ret_pct": -19.715142428785615,
+       "capital_after": 81195.5,
+       "reason": "STOP (premium -20.1 %, hard stop -20 %)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "13:15:37",
+       "time_out": "13:19:24",
+       "src": null,
+       "strike": 23250.0,
+       "rr": "PE",
+       "expiry": "2026-11-03",
+       "entry": 130.65,
+       "exit": 104.35,
+       "lots": 9,
+       "pnl_rs": -15385.5,
+       "ret_pct": -20.13011863758133,
+       "capital_after": 65810.0,
+       "reason": "STOP (premium -20.1 %, hard stop -20 %)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [],
+   "expiry": false
+  },
+  "2026-11-03": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 85,
+   "books": {
+    "conductor": {
+     "capital": 90354.0,
+     "day_pct": -9.645999999999999,
+     "trades": [
+      {
+       "time_in": "09:28:07",
+       "time_out": "09:31:18",
+       "src": "apex_edge",
+       "strike": 23550.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 105.0,
+       "exit": 94.4,
+       "lots": 14,
+       "pnl_rs": -9646.0,
+       "ret_pct": -10.095238095238091,
+       "capital_after": 90354.0,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 90354.0,
+     "day_pct": -9.645999999999999,
+     "trades": [
+      {
+       "time_in": "09:28:07",
+       "time_out": "09:31:18",
+       "src": null,
+       "strike": 23550.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 105.0,
+       "exit": 94.4,
+       "lots": 14,
+       "pnl_rs": -9646.0,
+       "ret_pct": -10.095238095238091,
+       "capital_after": 90354.0,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 111407.5,
+     "day_pct": 11.407499999999992,
+     "trades": [
+      {
+       "time_in": "10:00:31",
+       "time_out": "10:36:22",
+       "src": null,
+       "strike": 23550.0,
+       "rr": "CE",
+       "expiry": "2026-11-03",
+       "entry": 111.9,
+       "exit": 125.4,
+       "lots": 13,
+       "pnl_rs": 11407.5,
+       "ret_pct": 12.064343163538883,
+       "capital_after": 111407.5,
+       "reason": "LOCK (125.10 fell 10.0 % from best 139.05; armed +18 % at 10:35:18)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "10:00:31",
+     "book": "spot_orb45",
+     "why": "regime: quant veto (ORB blowoff overextension: vwap_z 3.54 > 3.50 for CE)"
+    }
+   ],
+   "expiry": true
+  },
+  "2026-11-04": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 78,
+   "books": {
+    "conductor": {
+     "capital": 117631.25,
+     "day_pct": 17.63125000000001,
+     "trades": [
+      {
+       "time_in": "10:50:58",
+       "time_out": "10:59:09",
+       "src": "apex_edge",
+       "strike": 23900.0,
+       "rr": "PE",
+       "expiry": "2026-11-09",
+       "entry": 202.05,
+       "exit": 240.8,
+       "lots": 7,
+       "pnl_rs": 17631.25,
+       "ret_pct": 19.178421182875518,
+       "capital_after": 117631.25,
+       "reason": "TARGET (premium +20.0 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 117631.25,
+     "day_pct": 17.63125000000001,
+     "trades": [
+      {
+       "time_in": "10:50:58",
+       "time_out": "10:59:09",
+       "src": null,
+       "strike": 23900.0,
+       "rr": "PE",
+       "expiry": "2026-11-09",
+       "entry": 202.05,
+       "exit": 240.8,
+       "lots": 7,
+       "pnl_rs": 17631.25,
+       "ret_pct": 19.178421182875518,
+       "capital_after": 117631.25,
+       "reason": "TARGET (premium +20.0 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 100000.0,
+     "day_pct": 0.0,
+     "trades": []
+    }
+   },
+   "blocks": [],
+   "expiry": false
+  },
+  "2026-11-05": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 86,
+   "books": {
+    "conductor": {
+     "capital": 107488.0,
+     "day_pct": 7.488000000000006,
+     "trades": [
+      {
+       "time_in": "09:36:46",
+       "time_out": "09:41:21",
+       "src": "apex_edge",
+       "strike": 24400.0,
+       "rr": "PE",
+       "expiry": "2026-11-09",
+       "entry": 183.05,
+       "exit": 163.8,
+       "lots": 8,
+       "pnl_rs": -10010.0,
+       "ret_pct": -10.516252390057357,
+       "capital_after": 89990.0,
+       "reason": "STOP (premium -10.5 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:36:44",
+       "time_out": "13:32:24",
+       "src": "spot_orb45",
+       "strike": 24400.0,
+       "rr": "CE",
+       "expiry": "2026-11-09",
+       "entry": 160.25,
+       "exit": 193.9,
+       "lots": 8,
+       "pnl_rs": 17498.0,
+       "ret_pct": 20.998439937597514,
+       "capital_after": 107488.0,
+       "reason": "BOOK at 24500 24500.0 (locked +18 % at 13:20:21)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 92242.25,
+     "day_pct": -7.757749999999996,
+     "trades": [
+      {
+       "time_in": "09:36:46",
+       "time_out": "09:41:21",
+       "src": null,
+       "strike": 24400.0,
+       "rr": "PE",
+       "expiry": "2026-11-09",
+       "entry": 183.05,
+       "exit": 163.8,
+       "lots": 8,
+       "pnl_rs": -10010.0,
+       "ret_pct": -10.516252390057357,
+       "capital_after": 89990.0,
+       "reason": "STOP (premium -10.5 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:06:48",
+       "time_out": "10:36:48",
+       "src": null,
+       "strike": 24300.0,
+       "rr": "CE",
+       "expiry": "2026-11-09",
+       "entry": 184.3,
+       "exit": 189.25,
+       "lots": 7,
+       "pnl_rs": 2252.25,
+       "ret_pct": 2.6858383071079794,
+       "capital_after": 92242.25,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 119685.25,
+     "day_pct": 19.68525000000001,
+     "trades": [
+      {
+       "time_in": "12:36:44",
+       "time_out": "13:32:24",
+       "src": null,
+       "strike": 24400.0,
+       "rr": "CE",
+       "expiry": "2026-11-09",
+       "entry": 160.25,
+       "exit": 193.9,
+       "lots": 9,
+       "pnl_rs": 19685.25,
+       "ret_pct": 20.998439937597514,
+       "capital_after": 119685.25,
+       "reason": "BOOK at 24500 24500.0 (locked +18 % at 13:20:21)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "10:06:48",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -1.85 < -1.50)"
+    }
+   ],
+   "expiry": false
+  },
+  "2026-11-06": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 92,
+   "books": {
+    "conductor": {
+     "capital": 119682.0,
+     "day_pct": 19.682,
+     "trades": [
+      {
+       "time_in": "14:08:58",
+       "time_out": "14:30:57",
+       "src": "apex_edge",
+       "strike": 24750.0,
+       "rr": "CE",
+       "expiry": "2026-11-09",
+       "entry": 185.45,
+       "exit": 223.3,
+       "lots": 8,
+       "pnl_rs": 19682.0,
+       "ret_pct": 20.40981396602859,
+       "capital_after": 119682.0,
+       "reason": "TARGET (premium +20.4 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 109467.25,
+     "day_pct": 9.467249999999993,
+     "trades": [
+      {
+       "time_in": "10:36:17",
+       "time_out": "10:45:05",
+       "src": null,
+       "strike": 24600.0,
+       "rr": "CE",
+       "expiry": "2026-11-09",
+       "entry": 187.8,
+       "exit": 169.4,
+       "lots": 8,
+       "pnl_rs": -9568.0,
+       "ret_pct": -9.797657082002132,
+       "capital_after": 90432.0,
+       "reason": "STOP (premium -10.4 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "11:12:06",
+       "time_out": "11:42:06",
+       "src": null,
+       "strike": 24700.0,
+       "rr": "PE",
+       "expiry": "2026-11-09",
+       "entry": 206.8,
+       "exit": 211.45,
+       "lots": 6,
+       "pnl_rs": 1813.5,
+       "ret_pct": 2.2485493230173903,
+       "capital_after": 92245.5,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "14:08:58",
+       "time_out": "14:30:57",
+       "src": null,
+       "strike": 24750.0,
+       "rr": "CE",
+       "expiry": "2026-11-09",
+       "entry": 185.45,
+       "exit": 223.3,
+       "lots": 7,
+       "pnl_rs": 17221.75,
+       "ret_pct": 20.40981396602859,
+       "capital_after": 109467.25,
+       "reason": "TARGET (premium +20.4 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 108940.75,
+     "day_pct": 8.940750000000008,
+     "trades": [
+      {
+       "time_in": "10:28:49",
+       "time_out": "10:30:02",
+       "src": null,
+       "strike": 24600.0,
+       "rr": "CE",
+       "expiry": "2026-11-09",
+       "entry": 196.9,
+       "exit": 216.55,
+       "lots": 7,
+       "pnl_rs": 8940.75,
+       "ret_pct": 9.979685119349924,
+       "capital_after": 108940.75,
+       "reason": "BOOK at 24700 24700.0",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "10:28:48",
+     "book": "spot_orb45",
+     "why": "regime: quant veto (ORB blowoff overextension: vwap_z 3.83 > 3.50 for CE)"
+    },
+    {
+     "time": "10:36:16",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -2.60 < -1.50)"
+    },
+    {
+     "time": "11:12:05",
+     "book": "apex_edge",
+     "why": "regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.69 < -2.0 for PE)"
+    }
+   ],
+   "expiry": false
+  },
+  "2026-11-09": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 88,
+   "books": {
+    "conductor": {
+     "capital": 100000.0,
+     "day_pct": 0.0,
+     "trades": []
+    },
+    "apex_edge": {
+     "capital": 89990.0,
+     "day_pct": -10.009999999999996,
+     "trades": [
+      {
+       "time_in": "09:44:43",
+       "time_out": "09:45:16",
+       "src": null,
+       "strike": 25050.0,
+       "rr": "PE",
+       "expiry": "2026-11-09",
+       "entry": 176.6,
+       "exit": 157.35,
+       "lots": 8,
+       "pnl_rs": -10010.0,
+       "ret_pct": -10.900339750849374,
+       "capital_after": 89990.0,
+       "reason": "STOP (premium -10.9 %)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 105398.25,
+     "day_pct": 5.398250000000004,
+     "trades": [
+      {
+       "time_in": "10:40:48",
+       "time_out": "10:45:17",
+       "src": null,
+       "strike": 24950.0,
+       "rr": "PE",
+       "expiry": "2026-11-09",
+       "entry": 129.4,
+       "exit": 136.95,
+       "lots": 11,
+       "pnl_rs": 5398.25,
+       "ret_pct": 5.834621329211731,
+       "capital_after": 105398.25,
+       "reason": "LOCK (136.95 fell 11.7 % from best 155.05; armed +18 % at 10:44:40)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "09:44:43",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -1.77 < -1.50)"
+    },
+    {
+     "time": "10:40:48",
+     "book": "spot_orb45",
+     "why": "regime: quant veto (ORB blowoff overextension: vwap_z 3.57 > 3.50 for PE)"
+    }
+   ],
+   "expiry": false
+  },
+  "2026-11-11": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 96,
+   "books": {
+    "conductor": {
+     "capital": 124891.75,
+     "day_pct": 24.89174999999999,
+     "trades": [
+      {
+       "time_in": "09:25:20",
+       "time_out": "09:55:20",
+       "src": "apex_edge",
+       "strike": 25300.0,
+       "rr": "CE",
+       "expiry": "2026-11-17",
+       "entry": 270.0,
+       "exit": 282.15,
+       "lots": 5,
+       "pnl_rs": 3948.75,
+       "ret_pct": 4.499999999999993,
+       "capital_after": 103948.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:39:29",
+       "time_out": "13:47:35",
+       "src": "spot_orb45",
+       "strike": 25350.0,
+       "rr": "PE",
+       "expiry": "2026-11-17",
+       "entry": 263.3,
+       "exit": 317.0,
+       "lots": 6,
+       "pnl_rs": 20943.0,
+       "ret_pct": 20.39498670717812,
+       "capital_after": 124891.75,
+       "reason": "BOOK at 25200 25200.0 (locked +18 % at 13:40:35)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 116006.25,
+     "day_pct": 16.00625,
+     "trades": [
+      {
+       "time_in": "09:25:20",
+       "time_out": "09:55:20",
+       "src": null,
+       "strike": 25300.0,
+       "rr": "CE",
+       "expiry": "2026-11-17",
+       "entry": 270.0,
+       "exit": 282.15,
+       "lots": 5,
+       "pnl_rs": 3948.75,
+       "ret_pct": 4.499999999999993,
+       "capital_after": 103948.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "09:58:42",
+       "time_out": "10:28:42",
+       "src": null,
+       "strike": 25300.0,
+       "rr": "CE",
+       "expiry": "2026-11-17",
+       "entry": 271.05,
+       "exit": 271.55,
+       "lots": 5,
+       "pnl_rs": 162.5,
+       "ret_pct": 0.18446781036709492,
+       "capital_after": 104111.25,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:56:45",
+       "time_out": "13:26:45",
+       "src": null,
+       "strike": 25400.0,
+       "rr": "PE",
+       "expiry": "2026-11-17",
+       "entry": 263.5,
+       "exit": 294.0,
+       "lots": 6,
+       "pnl_rs": 11895.0,
+       "ret_pct": 11.574952561669827,
+       "capital_after": 116006.25,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 117452.5,
+     "day_pct": 17.452500000000004,
+     "trades": [
+      {
+       "time_in": "12:39:29",
+       "time_out": "13:47:35",
+       "src": null,
+       "strike": 25350.0,
+       "rr": "PE",
+       "expiry": "2026-11-17",
+       "entry": 263.3,
+       "exit": 317.0,
+       "lots": 5,
+       "pnl_rs": 17452.5,
+       "ret_pct": 20.39498670717812,
+       "capital_after": 117452.5,
+       "reason": "BOOK at 25200 25200.0 (locked +18 % at 13:40:35)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "09:58:42",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -1.95 < -1.50)"
+    }
+   ],
+   "expiry": false
+  },
+  "2026-11-12": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 88,
+   "books": {
+    "conductor": {
+     "capital": 101131.0,
+     "day_pct": 1.1309999999999931,
+     "trades": [
+      {
+       "time_in": "10:10:16",
+       "time_out": "10:40:16",
+       "src": "apex_edge",
+       "strike": 25300.0,
+       "rr": "CE",
+       "expiry": "2026-11-17",
+       "entry": 234.5,
+       "exit": 237.4,
+       "lots": 6,
+       "pnl_rs": 1131.0,
+       "ret_pct": 1.236673773987218,
+       "capital_after": 101131.0,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 101131.0,
+     "day_pct": 1.1309999999999931,
+     "trades": [
+      {
+       "time_in": "10:10:16",
+       "time_out": "10:40:16",
+       "src": null,
+       "strike": 25300.0,
+       "rr": "CE",
+       "expiry": "2026-11-17",
+       "entry": 234.5,
+       "exit": 237.4,
+       "lots": 6,
+       "pnl_rs": 1131.0,
+       "ret_pct": 1.236673773987218,
+       "capital_after": 101131.0,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 81982.0,
+     "day_pct": -18.018,
+     "trades": [
+      {
+       "time_in": "10:00:01",
+       "time_out": "11:06:03",
+       "src": null,
+       "strike": 25350.0,
+       "rr": "CE",
+       "expiry": "2026-11-17",
+       "entry": 227.75,
+       "exit": 181.55,
+       "lots": 6,
+       "pnl_rs": -18018.0,
+       "ret_pct": -20.285400658616904,
+       "capital_after": 81982.0,
+       "reason": "STOP (premium -20.3 %, hard stop -20 %)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "10:00:01",
+     "book": "spot_orb45",
+     "why": "regime: quant veto (ORB blowoff overextension: vwap_z 5.49 > 3.50 for CE)"
+    }
+   ],
+   "expiry": false
+  },
+  "2026-11-13": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 85,
+   "books": {
+    "conductor": {
+     "capital": 94904.0,
+     "day_pct": -5.096,
+     "trades": [
+      {
+       "time_in": "10:19:32",
+       "time_out": "10:45:28",
+       "src": "apex_edge",
+       "strike": 25150.0,
+       "rr": "CE",
+       "expiry": "2026-11-17",
+       "entry": 183.25,
+       "exit": 218.7,
+       "lots": 8,
+       "pnl_rs": 18434.0,
+       "ret_pct": 19.34515688949523,
+       "capital_after": 118434.0,
+       "reason": "TARGET (premium +20.2 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "14:03:59",
+       "time_out": "14:55:14",
+       "src": "spot_orb45",
+       "strike": 25150.0,
+       "rr": "PE",
+       "expiry": "2026-11-17",
+       "entry": 176.8,
+       "exit": 140.6,
+       "lots": 10,
+       "pnl_rs": -23530.0,
+       "ret_pct": -20.47511312217195,
+       "capital_after": 94904.0,
+       "reason": "STOP (premium -20.5 %, hard stop -20 %)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 106279.0,
+     "day_pct": 6.27899999999999,
+     "trades": [
+      {
+       "time_in": "09:33:27",
+       "time_out": "09:36:37",
+       "src": null,
+       "strike": 25200.0,
+       "rr": "PE",
+       "expiry": "2026-11-17",
+       "entry": 198.05,
+       "exit": 176.4,
+       "lots": 7,
+       "pnl_rs": -9850.75,
+       "ret_pct": -10.931582933602623,
+       "capital_after": 90149.25,
+       "reason": "STOP (premium -10.9 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:19:32",
+       "time_out": "10:45:28",
+       "src": null,
+       "strike": 25150.0,
+       "rr": "CE",
+       "expiry": "2026-11-17",
+       "entry": 183.25,
+       "exit": 218.7,
+       "lots": 7,
+       "pnl_rs": 16129.75,
+       "ret_pct": 19.34515688949523,
+       "capital_after": 106279.0,
+       "reason": "TARGET (premium +20.2 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 64237.0,
+     "day_pct": -35.763,
+     "trades": [
+      {
+       "time_in": "10:35:01",
+       "time_out": "11:06:50",
+       "src": null,
+       "strike": 25200.0,
+       "rr": "CE",
+       "expiry": "2026-11-17",
+       "entry": 185.8,
+       "exit": 148.7,
+       "lots": 8,
+       "pnl_rs": -19292.0,
+       "ret_pct": -19.967707212055984,
+       "capital_after": 80708.0,
+       "reason": "STOP (premium -20.0 %, hard stop -20 %)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "14:03:59",
+       "time_out": "14:55:14",
+       "src": null,
+       "strike": 25150.0,
+       "rr": "PE",
+       "expiry": "2026-11-17",
+       "entry": 176.8,
+       "exit": 140.6,
+       "lots": 7,
+       "pnl_rs": -16471.0,
+       "ret_pct": -20.47511312217195,
+       "capital_after": 64237.0,
+       "reason": "STOP (premium -20.5 %, hard stop -20 %)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "09:33:26",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -1.53 < -1.50)"
+    }
+   ],
+   "expiry": false
+  },
+  "2026-11-16": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 134,
+   "books": {
+    "conductor": {
+     "capital": 80240.0,
+     "day_pct": -19.759999999999998,
+     "trades": [
+      {
+       "time_in": "10:46:48",
+       "time_out": "11:05:12",
+       "src": "spot_orb45",
+       "strike": 25300.0,
+       "rr": "PE",
+       "expiry": "2026-11-17",
+       "entry": 151.2,
+       "exit": 120.8,
+       "lots": 10,
+       "pnl_rs": -19760.0,
+       "ret_pct": -20.105820105820104,
+       "capital_after": 80240.0,
+       "reason": "STOP (premium -20.1 %, hard stop -20 %)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 101820.0,
+     "day_pct": 1.8199999999999994,
+     "trades": [
+      {
+       "time_in": "11:05:12",
+       "time_out": "11:35:12",
+       "src": null,
+       "strike": 25350.0,
+       "rr": "PE",
+       "expiry": "2026-11-17",
+       "entry": 152.0,
+       "exit": 154.8,
+       "lots": 10,
+       "pnl_rs": 1820.0,
+       "ret_pct": 1.8421052631579116,
+       "capital_after": 101820.0,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 80240.0,
+     "day_pct": -19.759999999999998,
+     "trades": [
+      {
+       "time_in": "10:46:48",
+       "time_out": "11:05:12",
+       "src": null,
+       "strike": 25300.0,
+       "rr": "PE",
+       "expiry": "2026-11-17",
+       "entry": 151.2,
+       "exit": 120.8,
+       "lots": 10,
+       "pnl_rs": -19760.0,
+       "ret_pct": -20.105820105820104,
+       "capital_after": 80240.0,
+       "reason": "STOP (premium -20.1 %, hard stop -20 %)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    }
+   },
+   "blocks": [],
+   "expiry": false
+  },
+  "2026-11-17": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 144,
+   "books": {
+    "conductor": {
+     "capital": 126455.0,
+     "day_pct": 26.455000000000005,
+     "trades": [
+      {
+       "time_in": "09:35:05",
+       "time_out": "09:39:49",
+       "src": "apex_edge",
+       "strike": 25400.0,
+       "rr": "PE",
+       "expiry": "2026-11-17",
+       "entry": 113.25,
+       "exit": 102.2,
+       "lots": 13,
+       "pnl_rs": -9337.25,
+       "ret_pct": -9.757174392935974,
+       "capital_after": 90662.75,
+       "reason": "STOP (premium -10.2 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "09:42:42",
+       "time_out": "09:45:17",
+       "src": "apex_edge",
+       "strike": 25250.0,
+       "rr": "CE",
+       "expiry": "2026-11-17",
+       "entry": 109.4,
+       "exit": 131.85,
+       "lots": 12,
+       "pnl_rs": 17511.0,
+       "ret_pct": 20.52102376599634,
+       "capital_after": 108173.75,
+       "reason": "TARGET (premium +20.5 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "10:08:16",
+       "time_out": "10:18:10",
+       "src": "spot_orb45",
+       "strike": 25300.0,
+       "rr": "CE",
+       "expiry": "2026-11-17",
+       "entry": 109.55,
+       "exit": 128.3,
+       "lots": 15,
+       "pnl_rs": 18281.25,
+       "ret_pct": 17.1154723870379,
+       "capital_after": 126455.0,
+       "reason": "BOOK at 25400 25400.0",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 108173.75,
+     "day_pct": 8.173750000000002,
+     "trades": [
+      {
+       "time_in": "09:35:05",
+       "time_out": "09:39:49",
+       "src": null,
+       "strike": 25400.0,
+       "rr": "PE",
+       "expiry": "2026-11-17",
+       "entry": 113.25,
+       "exit": 102.2,
+       "lots": 13,
+       "pnl_rs": -9337.25,
+       "ret_pct": -9.757174392935974,
+       "capital_after": 90662.75,
+       "reason": "STOP (premium -10.2 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "09:42:42",
+       "time_out": "09:45:17",
+       "src": null,
+       "strike": 25250.0,
+       "rr": "CE",
+       "expiry": "2026-11-17",
+       "entry": 109.4,
+       "exit": 131.85,
+       "lots": 12,
+       "pnl_rs": 17511.0,
+       "ret_pct": 20.52102376599634,
+       "capital_after": 108173.75,
+       "reason": "TARGET (premium +20.5 %)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 117062.5,
+     "day_pct": 17.062500000000004,
+     "trades": [
+      {
+       "time_in": "10:08:16",
+       "time_out": "10:18:10",
+       "src": null,
+       "strike": 25300.0,
+       "rr": "CE",
+       "expiry": "2026-11-17",
+       "entry": 109.55,
+       "exit": 128.3,
+       "lots": 14,
+       "pnl_rs": 17062.5,
+       "ret_pct": 17.1154723870379,
+       "capital_after": 117062.5,
+       "reason": "BOOK at 25400 25400.0",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    }
+   },
+   "blocks": [],
+   "expiry": true
+  },
+  "2026-11-18": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 151,
+   "books": {
+    "conductor": {
+     "capital": 132353.75,
+     "day_pct": 32.353750000000005,
+     "trades": [
+      {
+       "time_in": "09:25:45",
+       "time_out": "09:27:11",
+       "src": "apex_edge",
+       "strike": 25300.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 204.15,
+       "exit": 182.8,
+       "lots": 7,
+       "pnl_rs": -9714.25,
+       "ret_pct": -10.457996571148664,
+       "capital_after": 90285.75,
+       "reason": "STOP (premium -10.5 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "09:32:05",
+       "time_out": "09:41:53",
+       "src": "apex_edge",
+       "strike": 25400.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 220.6,
+       "exit": 266.85,
+       "lots": 6,
+       "pnl_rs": 18037.5,
+       "ret_pct": 20.96554850407979,
+       "capital_after": 108323.25,
+       "reason": "TARGET (premium +21.0 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "09:57:59",
+       "time_out": "10:27:59",
+       "src": "apex_edge",
+       "strike": 25350.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 203.3,
+       "exit": 218.8,
+       "lots": 8,
+       "pnl_rs": 8060.0,
+       "ret_pct": 7.6242006886374725,
+       "capital_after": 116383.25,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:30:11",
+       "time_out": "13:10:45",
+       "src": "spot_orb45",
+       "strike": 25250.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 196.0,
+       "exit": 212.45,
+       "lots": 9,
+       "pnl_rs": 9623.25,
+       "ret_pct": 8.392857142857135,
+       "capital_after": 126006.5,
+       "reason": "LOCK (212.05 fell 10.1 % from best 235.90; armed +18 % at 13:08:22)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "13:16:54",
+       "time_out": "13:46:54",
+       "src": "apex_edge",
+       "strike": 25250.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 203.45,
+       "exit": 218.8,
+       "lots": 9,
+       "pnl_rs": 8979.75,
+       "ret_pct": 7.544851314819367,
+       "capital_after": 134986.25,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "14:37:30",
+       "time_out": "15:00:00",
+       "src": "apex_edge",
+       "strike": 25200.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 191.85,
+       "exit": 187.8,
+       "lots": 10,
+       "pnl_rs": -2632.5,
+       "ret_pct": -2.111024237685688,
+       "capital_after": 132353.75,
+       "reason": "TIME (15:00 book flatten)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 121996.0,
+     "day_pct": 21.995999999999995,
+     "trades": [
+      {
+       "time_in": "09:25:45",
+       "time_out": "09:27:11",
+       "src": null,
+       "strike": 25300.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 204.15,
+       "exit": 182.8,
+       "lots": 7,
+       "pnl_rs": -9714.25,
+       "ret_pct": -10.457996571148664,
+       "capital_after": 90285.75,
+       "reason": "STOP (premium -10.5 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "09:32:05",
+       "time_out": "09:41:53",
+       "src": null,
+       "strike": 25400.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 220.6,
+       "exit": 266.85,
+       "lots": 6,
+       "pnl_rs": 18037.5,
+       "ret_pct": 20.96554850407979,
+       "capital_after": 108323.25,
+       "reason": "TARGET (premium +21.0 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "09:57:59",
+       "time_out": "10:27:59",
+       "src": null,
+       "strike": 25350.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 203.3,
+       "exit": 218.8,
+       "lots": 8,
+       "pnl_rs": 8060.0,
+       "ret_pct": 7.6242006886374725,
+       "capital_after": 116383.25,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "13:16:54",
+       "time_out": "13:46:54",
+       "src": null,
+       "strike": 25250.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 203.45,
+       "exit": 218.8,
+       "lots": 8,
+       "pnl_rs": 7982.0,
+       "ret_pct": 7.544851314819367,
+       "capital_after": 124365.25,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "14:37:30",
+       "time_out": "15:00:00",
+       "src": null,
+       "strike": 25200.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 191.85,
+       "exit": 187.8,
+       "lots": 9,
+       "pnl_rs": -2369.25,
+       "ret_pct": -2.111024237685688,
+       "capital_after": 121996.0,
+       "reason": "TIME (15:00 book flatten)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 107484.75,
+     "day_pct": 7.484749999999996,
+     "trades": [
+      {
+       "time_in": "12:30:11",
+       "time_out": "13:10:45",
+       "src": null,
+       "strike": 25250.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 196.0,
+       "exit": 212.45,
+       "lots": 7,
+       "pnl_rs": 7484.75,
+       "ret_pct": 8.392857142857135,
+       "capital_after": 107484.75,
+       "reason": "LOCK (212.05 fell 10.1 % from best 235.90; armed +18 % at 13:08:22)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [],
+   "expiry": false
+  },
+  "2026-11-19": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 132,
+   "books": {
+    "conductor": {
+     "capital": 119318.0,
+     "day_pct": 19.31799999999999,
+     "trades": [
+      {
+       "time_in": "09:36:38",
+       "time_out": "09:38:39",
+       "src": "apex_edge",
+       "strike": 25200.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 168.2,
+       "exit": 151.8,
+       "lots": 9,
+       "pnl_rs": -9594.0,
+       "ret_pct": -9.750297265160512,
+       "capital_after": 90406.0,
+       "reason": "STOP (premium -10.2 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:00:01",
+       "time_out": "10:01:37",
+       "src": "spot_orb45",
+       "strike": 25250.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 156.65,
+       "exit": 177.2,
+       "lots": 8,
+       "pnl_rs": 10686.0,
+       "ret_pct": 13.118416852856685,
+       "capital_after": 101092.0,
+       "reason": "BOOK at 25300 25300.0",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "10:26:49",
+       "time_out": "10:50:58",
+       "src": "apex_edge",
+       "strike": 25200.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 175.15,
+       "exit": 210.2,
+       "lots": 8,
+       "pnl_rs": 18226.0,
+       "ret_pct": 20.011418783899515,
+       "capital_after": 119318.0,
+       "reason": "TARGET (premium +20.0 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 106353.75,
+     "day_pct": 6.3537500000000025,
+     "trades": [
+      {
+       "time_in": "09:36:38",
+       "time_out": "09:38:39",
+       "src": null,
+       "strike": 25200.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 168.2,
+       "exit": 151.8,
+       "lots": 9,
+       "pnl_rs": -9594.0,
+       "ret_pct": -9.750297265160512,
+       "capital_after": 90406.0,
+       "reason": "STOP (premium -10.2 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:26:49",
+       "time_out": "10:50:58",
+       "src": null,
+       "strike": 25200.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 175.15,
+       "exit": 210.2,
+       "lots": 7,
+       "pnl_rs": 15947.75,
+       "ret_pct": 20.011418783899515,
+       "capital_after": 106353.75,
+       "reason": "TARGET (premium +20.0 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 112021.75,
+     "day_pct": 12.021750000000008,
+     "trades": [
+      {
+       "time_in": "10:00:01",
+       "time_out": "10:01:37",
+       "src": null,
+       "strike": 25250.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 156.65,
+       "exit": 177.2,
+       "lots": 9,
+       "pnl_rs": 12021.75,
+       "ret_pct": 13.118416852856685,
+       "capital_after": 112021.75,
+       "reason": "BOOK at 25300 25300.0",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [],
+   "expiry": false
+  },
+  "2026-11-20": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 393,
+   "books": {
+    "conductor": {
+     "capital": 175565.75,
+     "day_pct": 75.56575000000001,
+     "trades": [
+      {
+       "time_in": "09:26:17",
+       "time_out": "09:43:57",
+       "src": "apex_edge",
+       "strike": 25350.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 158.6,
+       "exit": 191.7,
+       "lots": 9,
+       "pnl_rs": 19363.5,
+       "ret_pct": 20.870113493064313,
+       "capital_after": 119363.5,
+       "reason": "TARGET (premium +20.9 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:20:53",
+       "time_out": "10:25:07",
+       "src": "apex_edge",
+       "strike": 25400.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 159.55,
+       "exit": 191.1,
+       "lots": 11,
+       "pnl_rs": 22558.25,
+       "ret_pct": 19.77436540269506,
+       "capital_after": 141921.75,
+       "reason": "TARGET (premium +20.2 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:37:47",
+       "time_out": "11:55:56",
+       "src": "spot_orb45",
+       "strike": 25500.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 135.25,
+       "exit": 167.6,
+       "lots": 16,
+       "pnl_rs": 33644.0,
+       "ret_pct": 23.918669131238435,
+       "capital_after": 175565.75,
+       "reason": "BOOK at PDH 25595.2 (locked +18 % at 11:54:58)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 168903.25,
+     "day_pct": 68.90325,
+     "trades": [
+      {
+       "time_in": "09:26:17",
+       "time_out": "09:43:57",
+       "src": null,
+       "strike": 25350.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 158.6,
+       "exit": 191.7,
+       "lots": 9,
+       "pnl_rs": 19363.5,
+       "ret_pct": 20.870113493064313,
+       "capital_after": 119363.5,
+       "reason": "TARGET (premium +20.9 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:20:53",
+       "time_out": "10:25:07",
+       "src": null,
+       "strike": 25400.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 159.55,
+       "exit": 191.1,
+       "lots": 11,
+       "pnl_rs": 22558.25,
+       "ret_pct": 19.77436540269506,
+       "capital_after": 141921.75,
+       "reason": "TARGET (premium +20.2 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "11:05:12",
+       "time_out": "11:23:03",
+       "src": null,
+       "strike": 25450.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 146.0,
+       "exit": 175.65,
+       "lots": 14,
+       "pnl_rs": 26981.5,
+       "ret_pct": 20.308219178082187,
+       "capital_after": 168903.25,
+       "reason": "TARGET (premium +20.3 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 123130.25,
+     "day_pct": 23.130249999999997,
+     "trades": [
+      {
+       "time_in": "10:37:47",
+       "time_out": "11:55:56",
+       "src": null,
+       "strike": 25500.0,
+       "rr": "CE",
+       "expiry": "2026-11-23",
+       "entry": 135.25,
+       "exit": 167.6,
+       "lots": 11,
+       "pnl_rs": 23130.25,
+       "ret_pct": 23.918669131238435,
+       "capital_after": 123130.25,
+       "reason": "BOOK at PDH 25595.2 (locked +18 % at 11:54:58)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [],
+   "expiry": false
+  },
+  "2026-11-23": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 411,
+   "books": {
+    "conductor": {
+     "capital": 157424.25,
+     "day_pct": 57.42425,
+     "trades": [
+      {
+       "time_in": "09:27:25",
+       "time_out": "09:32:11",
+       "src": "apex_edge",
+       "strike": 25850.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 206.85,
+       "exit": 247.95,
+       "lots": 7,
+       "pnl_rs": 18700.5,
+       "ret_pct": 19.86947063089195,
+       "capital_after": 118700.5,
+       "reason": "TARGET (premium +20.2 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "09:59:41",
+       "time_out": "10:07:32",
+       "src": "apex_edge",
+       "strike": 25750.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 163.8,
+       "exit": 195.05,
+       "lots": 11,
+       "pnl_rs": 22343.75,
+       "ret_pct": 19.078144078144078,
+       "capital_after": 141044.25,
+       "reason": "TARGET (premium +20.2 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "10:51:49",
+       "time_out": "11:05:39",
+       "src": "spot_orb45",
+       "strike": 25650.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 134.4,
+       "exit": 150.15,
+       "lots": 16,
+       "pnl_rs": 16380.0,
+       "ret_pct": 11.71875,
+       "capital_after": 157424.25,
+       "reason": "LOCK (150.15 fell 10.4 % from best 167.55; armed +18 % at 11:04:27)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 124345.75,
+     "day_pct": 24.34575000000001,
+     "trades": [
+      {
+       "time_in": "09:27:25",
+       "time_out": "09:32:11",
+       "src": null,
+       "strike": 25850.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 206.85,
+       "exit": 247.95,
+       "lots": 7,
+       "pnl_rs": 18700.5,
+       "ret_pct": 19.86947063089195,
+       "capital_after": 118700.5,
+       "reason": "TARGET (premium +20.2 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "09:37:04",
+       "time_out": "09:37:53",
+       "src": null,
+       "strike": 25800.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 201.3,
+       "exit": 179.7,
+       "lots": 9,
+       "pnl_rs": -12636.0,
+       "ret_pct": -10.730253353204189,
+       "capital_after": 106064.5,
+       "reason": "STOP (premium -10.7 %)",
+       "card": "first_passage_v3_guide"
+      },
+      {
+       "time_in": "09:59:41",
+       "time_out": "10:07:32",
+       "src": null,
+       "strike": 25750.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 163.8,
+       "exit": 195.05,
+       "lots": 9,
+       "pnl_rs": 18281.25,
+       "ret_pct": 19.078144078144078,
+       "capital_after": 124345.75,
+       "reason": "TARGET (premium +20.2 %)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 111261.25,
+     "day_pct": 11.26125,
+     "trades": [
+      {
+       "time_in": "10:51:49",
+       "time_out": "11:05:39",
+       "src": null,
+       "strike": 25650.0,
+       "rr": "PE",
+       "expiry": "2026-11-23",
+       "entry": 134.4,
+       "exit": 150.15,
+       "lots": 11,
+       "pnl_rs": 11261.25,
+       "ret_pct": 11.71875,
+       "capital_after": 111261.25,
+       "reason": "LOCK (150.15 fell 10.4 % from best 167.55; armed +18 % at 11:04:27)",
+       "card": "first_passage_v3_guide"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "09:37:03",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -1.54 < -1.50)"
+    }
+   ],
+   "expiry": true
+  },
+  "2026-11-25": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 411,
+   "books": {
+    "conductor": {
+     "capital": 124661.0,
+     "day_pct": 24.661,
+     "trades": [
+      {
+       "time_in": "09:25:58",
+       "time_out": "09:30:54",
+       "src": "apex_edge",
+       "strike": 25700.0,
+       "rr": "CE",
+       "expiry": "2026-12-01",
+       "entry": 239.45,
+       "exit": 286.35,
+       "lots": 6,
+       "pnl_rs": 18291.0,
+       "ret_pct": 19.58655251618293,
+       "capital_after": 118291.0,
+       "reason": "TARGET (premium +20.3 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:18:45",
+       "time_out": "11:02:21",
+       "src": "spot_orb45",
+       "strike": 25750.0,
+       "rr": "CE",
+       "expiry": "2026-12-01",
+       "entry": 265.55,
+       "exit": 355.55,
+       "lots": 6,
+       "pnl_rs": 35100.0,
+       "ret_pct": 33.89192242515533,
+       "capital_after": 153391.0,
+       "reason": "BOOK at 25900 25900.0 (locked +18 % at 10:55:11)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "13:10:51",
+       "time_out": "13:31:02",
+       "src": "spot_orb45",
+       "strike": 25750.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 273.35,
+       "exit": 218.1,
+       "lots": 8,
+       "pnl_rs": -28730.0,
+       "ret_pct": -20.212182184013184,
+       "capital_after": 124661.0,
+       "reason": "STOP (premium -20.2 %, hard stop -20 %)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 146449.0,
+     "day_pct": 46.449000000000005,
+     "trades": [
+      {
+       "time_in": "09:25:58",
+       "time_out": "09:30:54",
+       "src": null,
+       "strike": 25700.0,
+       "rr": "CE",
+       "expiry": "2026-12-01",
+       "entry": 239.45,
+       "exit": 286.35,
+       "lots": 6,
+       "pnl_rs": 18291.0,
+       "ret_pct": 19.58655251618293,
+       "capital_after": 118291.0,
+       "reason": "TARGET (premium +20.3 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "09:46:53",
+       "time_out": "10:16:53",
+       "src": null,
+       "strike": 25700.0,
+       "rr": "CE",
+       "expiry": "2026-12-01",
+       "entry": 263.65,
+       "exit": 281.0,
+       "lots": 6,
+       "pnl_rs": 6766.5,
+       "ret_pct": 6.5806941020292165,
+       "capital_after": 125057.5,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:16:15",
+       "time_out": "12:31:30",
+       "src": null,
+       "strike": 26000.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 256.35,
+       "exit": 309.7,
+       "lots": 7,
+       "pnl_rs": 24274.25,
+       "ret_pct": 20.81139067680904,
+       "capital_after": 149331.75,
+       "reason": "TARGET (premium +20.8 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "13:30:02",
+       "time_out": "14:00:02",
+       "src": null,
+       "strike": 25800.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 253.65,
+       "exit": 236.5,
+       "lots": 9,
+       "pnl_rs": -10032.75,
+       "ret_pct": -6.76128523556081,
+       "capital_after": 139299.0,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "14:23:02",
+       "time_out": "14:53:02",
+       "src": null,
+       "strike": 25750.0,
+       "rr": "CE",
+       "expiry": "2026-12-01",
+       "entry": 241.3,
+       "exit": 255.05,
+       "lots": 8,
+       "pnl_rs": 7150.0,
+       "ret_pct": 5.698300870285955,
+       "capital_after": 146449.0,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 104111.25,
+     "day_pct": 4.111250000000011,
+     "trades": [
+      {
+       "time_in": "10:18:45",
+       "time_out": "11:02:21",
+       "src": null,
+       "strike": 25750.0,
+       "rr": "CE",
+       "expiry": "2026-12-01",
+       "entry": 265.55,
+       "exit": 355.55,
+       "lots": 5,
+       "pnl_rs": 29250.0,
+       "ret_pct": 33.89192242515533,
+       "capital_after": 129250.0,
+       "reason": "BOOK at 25900 25900.0 (locked +18 % at 10:55:11)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "13:10:51",
+       "time_out": "13:31:02",
+       "src": null,
+       "strike": 25750.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 273.35,
+       "exit": 218.1,
+       "lots": 7,
+       "pnl_rs": -25138.75,
+       "ret_pct": -20.212182184013184,
+       "capital_after": 104111.25,
+       "reason": "STOP (premium -20.2 %, hard stop -20 %)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "09:46:53",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -2.81 < -1.50)"
+    },
+    {
+     "time": "12:16:15",
+     "book": "apex_edge",
+     "why": "regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.07 < -2.0 for PE)"
+    },
+    {
+     "time": "14:23:01",
+     "book": "apex_edge",
+     "why": "regime: quant veto (falling knife: domino z -1.54 < -1.50)"
+    }
+   ],
+   "expiry": false
+  },
+  "2026-11-26": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 106,
+   "books": {
+    "conductor": {
+     "capital": 124410.75,
+     "day_pct": 24.410749999999993,
+     "trades": [
+      {
+       "time_in": "09:30:32",
+       "time_out": "09:42:19",
+       "src": "apex_edge",
+       "strike": 25850.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 226.3,
+       "exit": 272.5,
+       "lots": 6,
+       "pnl_rs": 18018.0,
+       "ret_pct": 20.415377817057,
+       "capital_after": 118018.0,
+       "reason": "TARGET (premium +20.4 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "09:51:12",
+       "time_out": "09:54:56",
+       "src": "apex_edge",
+       "strike": 25850.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 235.75,
+       "exit": 211.95,
+       "lots": 7,
+       "pnl_rs": -10829.0,
+       "ret_pct": -10.095440084835639,
+       "capital_after": 107189.0,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:18:19",
+       "time_out": "10:29:20",
+       "src": "spot_orb45",
+       "strike": 25850.0,
+       "rr": "CE",
+       "expiry": "2026-12-01",
+       "entry": 216.8,
+       "exit": 234.35,
+       "lots": 7,
+       "pnl_rs": 7985.25,
+       "ret_pct": 8.095018450184499,
+       "capital_after": 115174.25,
+       "reason": "BOOK at 25900 25900.0",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "11:54:12",
+       "time_out": "12:14:55",
+       "src": "apex_edge",
+       "strike": 26000.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 232.45,
+       "exit": 209.85,
+       "lots": 7,
+       "pnl_rs": -10283.0,
+       "ret_pct": -9.722520972252092,
+       "capital_after": 104891.25,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "13:19:13",
+       "time_out": "13:34:06",
+       "src": "apex_edge",
+       "strike": 25950.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 215.15,
+       "exit": 258.05,
+       "lots": 7,
+       "pnl_rs": 19519.5,
+       "ret_pct": 19.939577039274937,
+       "capital_after": 124410.75,
+       "reason": "TARGET (premium +20.3 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 113637.0,
+     "day_pct": 13.637000000000011,
+     "trades": [
+      {
+       "time_in": "09:30:32",
+       "time_out": "09:42:19",
+       "src": null,
+       "strike": 25850.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 226.3,
+       "exit": 272.5,
+       "lots": 6,
+       "pnl_rs": 18018.0,
+       "ret_pct": 20.415377817057,
+       "capital_after": 118018.0,
+       "reason": "TARGET (premium +20.4 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "09:51:12",
+       "time_out": "09:54:56",
+       "src": null,
+       "strike": 25850.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 235.75,
+       "exit": 211.95,
+       "lots": 7,
+       "pnl_rs": -10829.0,
+       "ret_pct": -10.095440084835639,
+       "capital_after": 107189.0,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "11:54:12",
+       "time_out": "12:14:55",
+       "src": null,
+       "strike": 26000.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 232.45,
+       "exit": 209.85,
+       "lots": 7,
+       "pnl_rs": -10283.0,
+       "ret_pct": -9.722520972252092,
+       "capital_after": 96906.0,
+       "reason": "STOP (premium -10.1 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "13:19:13",
+       "time_out": "13:34:06",
+       "src": null,
+       "strike": 25950.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 215.15,
+       "exit": 258.05,
+       "lots": 6,
+       "pnl_rs": 16731.0,
+       "ret_pct": 19.939577039274937,
+       "capital_after": 113637.0,
+       "reason": "TARGET (premium +20.3 %)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 107985.25,
+     "day_pct": 7.98525000000001,
+     "trades": [
+      {
+       "time_in": "10:18:19",
+       "time_out": "10:29:20",
+       "src": null,
+       "strike": 25850.0,
+       "rr": "CE",
+       "expiry": "2026-12-01",
+       "entry": 216.8,
+       "exit": 234.35,
+       "lots": 7,
+       "pnl_rs": 7985.25,
+       "ret_pct": 8.095018450184499,
+       "capital_after": 107985.25,
+       "reason": "BOOK at 25900 25900.0",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [],
+   "expiry": false
+  },
+  "2026-11-27": {
+   "code": "f3f19a9f9136",
+   "commit": "e63b1a0",
+   "wall_min": 106,
+   "books": {
+    "conductor": {
+     "capital": 106685.25,
+     "day_pct": 6.685249999999998,
+     "trades": [
+      {
+       "time_in": "09:33:50",
+       "time_out": "10:03:50",
+       "src": "apex_edge",
+       "strike": 25900.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 193.0,
+       "exit": 199.85,
+       "lots": 7,
+       "pnl_rs": 3116.75,
+       "ret_pct": 3.549222797927465,
+       "capital_after": 103116.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "10:25:19",
+       "time_out": "10:40:18",
+       "src": "spot_orb45",
+       "strike": 25850.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 190.4,
+       "exit": 199.25,
+       "lots": 8,
+       "pnl_rs": 4602.0,
+       "ret_pct": 4.648109243697474,
+       "capital_after": 107718.75,
+       "reason": "LOCK (199.25 fell 11.4 % from best 224.90; armed +18 % at 10:35:36)",
+       "card": "first_passage_v3_shown"
+      },
+      {
+       "time_in": "11:38:54",
+       "time_out": "12:01:57",
+       "src": "apex_edge",
+       "strike": 25750.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 185.3,
+       "exit": 164.6,
+       "lots": 8,
+       "pnl_rs": -10764.0,
+       "ret_pct": -11.171073934160825,
+       "capital_after": 96954.75,
+       "reason": "STOP (premium -11.2 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:05:52",
+       "time_out": "12:35:52",
+       "src": "apex_edge",
+       "strike": 25650.0,
+       "rr": "CE",
+       "expiry": "2026-12-01",
+       "entry": 178.65,
+       "exit": 179.25,
+       "lots": 8,
+       "pnl_rs": 312.0,
+       "ret_pct": 0.3358522250209939,
+       "capital_after": 97266.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:41:57",
+       "time_out": "13:11:57",
+       "src": "apex_edge",
+       "strike": 25750.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 188.2,
+       "exit": 208.9,
+       "lots": 7,
+       "pnl_rs": 9418.5,
+       "ret_pct": 10.998937300743904,
+       "capital_after": 106685.25,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "apex_edge": {
+     "capital": 111040.25,
+     "day_pct": 11.040249999999997,
+     "trades": [
+      {
+       "time_in": "09:33:50",
+       "time_out": "10:03:50",
+       "src": null,
+       "strike": 25900.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 193.0,
+       "exit": 199.85,
+       "lots": 7,
+       "pnl_rs": 3116.75,
+       "ret_pct": 3.549222797927465,
+       "capital_after": 103116.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "11:38:54",
+       "time_out": "12:01:57",
+       "src": null,
+       "strike": 25750.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 185.3,
+       "exit": 164.6,
+       "lots": 8,
+       "pnl_rs": -10764.0,
+       "ret_pct": -11.171073934160825,
+       "capital_after": 92352.75,
+       "reason": "STOP (premium -11.2 %)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:05:52",
+       "time_out": "12:35:52",
+       "src": null,
+       "strike": 25650.0,
+       "rr": "CE",
+       "expiry": "2026-12-01",
+       "entry": 178.65,
+       "exit": 179.25,
+       "lots": 7,
+       "pnl_rs": 273.0,
+       "ret_pct": 0.3358522250209939,
+       "capital_after": 92625.75,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "12:41:57",
+       "time_out": "13:11:57",
+       "src": null,
+       "strike": 25750.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 188.2,
+       "exit": 208.9,
+       "lots": 7,
+       "pnl_rs": 9418.5,
+       "ret_pct": 10.998937300743904,
+       "capital_after": 102044.25,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      },
+      {
+       "time_in": "13:49:47",
+       "time_out": "14:19:47",
+       "src": null,
+       "strike": 25600.0,
+       "rr": "CE",
+       "expiry": "2026-12-01",
+       "entry": 176.95,
+       "exit": 194.25,
+       "lots": 8,
+       "pnl_rs": 8996.0,
+       "ret_pct": 9.776773099745695,
+       "capital_after": 111040.25,
+       "reason": "TIME (max hold 30 min)",
+       "card": "first_passage_v3"
+      }
+     ]
+    },
+    "spot_orb45": {
+     "capital": 104602.0,
+     "day_pct": 4.601999999999995,
+     "trades": [
+      {
+       "time_in": "10:25:19",
+       "time_out": "10:40:18",
+       "src": null,
+       "strike": 25850.0,
+       "rr": "PE",
+       "expiry": "2026-12-01",
+       "entry": 190.4,
+       "exit": 199.25,
+       "lots": 8,
+       "pnl_rs": 4602.0,
+       "ret_pct": 4.648109243697474,
+       "capital_after": 104602.0,
+       "reason": "LOCK (199.25 fell 11.4 % from best 224.90; armed +18 % at 10:35:36)",
+       "card": "first_passage_v3_shown"
+      }
+     ]
+    }
+   },
+   "blocks": [
+    {
+     "time": "13:49:47",
+     "book": "apex_edge",
+     "why": "regime: quant veto (extreme adverse vwap dispersion: vwap_z -2.23 < -2.0 for CE)"
+    }
+   ],
+   "expiry": false
+  }
+ },
+ "problems": {},
+ "quarantined": [
+  "2026-10-19"
+ ],
+ "live": {
+  "2026-10-21": null,
+  "2026-10-22": null,
+  "2026-10-23": null,
+  "2026-10-26": null,
+  "2026-10-27": null,
+  "2026-10-28": null,
+  "2026-10-29": null,
+  "2026-10-30": null,
+  "2026-11-02": null,
+  "2026-11-03": null,
+  "2026-11-04": null,
+  "2026-11-05": null,
+  "2026-11-06": null,
+  "2026-11-09": {
+   "capital": 159663.5,
+   "start": 100000.0,
+   "day_pct": 59.6635,
+   "n": 12,
+   "entries": [
+    [
+     "09:26:56",
+     "c20_9y"
+    ],
+    [
+     "09:35:29",
+     "c20_9y"
+    ],
+    [
+     "09:45:30",
+     "c20_9y"
+    ],
+    [
+     "09:55:09",
+     "c20_9y"
+    ],
+    [
+     "10:20:18",
+     "c20_9y"
+    ],
+    [
+     "10:26:14",
+     "c20_9t"
+    ],
+    [
+     "10:38:12",
+     "c20_9y"
+    ],
+    [
+     "10:56:23",
+     "c20_9y"
+    ],
+    [
+     "11:13:21",
+     "c20_9y"
+    ],
+    [
+     "11:33:18",
+     "c20_9y"
+    ],
+    [
+     "11:51:28",
+     "c20_9y"
+    ],
+    [
+     "11:57:17",
+     "c20_9y"
+    ]
+   ]
+  },
+  "2026-11-11": {
+   "capital": 107439.25,
+   "start": 100000.0,
+   "day_pct": 7.439250000000008,
+   "n": 4,
+   "entries": [
+    [
+     "12:18:45",
+     "c20_9y"
+    ],
+    [
+     "13:20:12",
+     "c20_9s"
+    ],
+    [
+     "14:00:36",
+     "c20_9y"
+    ],
+    [
+     "14:15:16",
+     "c20_9s"
+    ]
+   ]
+  },
+  "2026-11-12": {
+   "capital": 103675.75,
+   "start": 100000.0,
+   "day_pct": 3.67575,
+   "n": 3,
+   "entries": [
+    [
+     "11:12:40",
+     "c20_9v"
+    ],
+    [
+     "12:53:26",
+     "c20_9y"
+    ],
+    [
+     "13:45:24",
+     "c20_9y"
+    ]
+   ]
+  },
+  "2026-11-13": {
+   "capital": 72898.25,
+   "start": 100000.0,
+   "day_pct": -27.101750000000003,
+   "n": 3,
+   "entries": [
+    [
+     "10:53:36",
+     "c20_9y"
+    ],
+    [
+     "12:36:27",
+     "c20_9y"
+    ],
+    [
+     "14:29:47",
+     "c20_9y"
+    ]
+   ]
+  },
+  "2026-11-16": {
+   "capital": 85930.75,
+   "start": 100000.0,
+   "day_pct": -14.06925,
+   "n": 1,
+   "entries": [
+    [
+     "10:03:41",
+     "c20_9y"
+    ]
+   ]
+  },
+  "2026-11-17": {
+   "capital": 381297.25,
+   "start": 100000.0,
+   "day_pct": 281.29724999999996,
+   "n": 10,
+   "entries": [
+    [
+     "09:25:50",
+     "c20_9y"
+    ],
+    [
+     "09:40:06",
+     "c20_9y"
+    ],
+    [
+     "10:17:29",
+     "c20_9y"
+    ],
+    [
+     "10:33:12",
+     "c20_9t"
+    ],
+    [
+     "11:16:46",
+     "c20_9y"
+    ],
+    [
+     "11:56:06",
+     "c20_9y"
+    ],
+    [
+     "12:34:13",
+     "c20_9y"
+    ],
+    [
+     "13:04:22",
+     "c20_9y"
+    ],
+    [
+     "13:29:43",
+     "c20_9y"
+    ],
+    [
+     "13:51:19",
+     "c20_9y"
+    ]
+   ]
+  },
+  "2026-11-18": {
+   "capital": 77757.0,
+   "start": 100000.0,
+   "day_pct": -22.243000000000002,
+   "n": 6,
+   "entries": [
+    [
+     "10:07:06",
+     "c20_9y"
+    ],
+    [
+     "10:28:42",
+     "c20_9y"
+    ],
+    [
+     "11:33:22",
+     "c20_9y"
+    ],
+    [
+     "12:11:42",
+     "c20_9y"
+    ],
+    [
+     "12:59:12",
+     "c20_9y"
+    ],
+    [
+     "13:45:19",
+     "c20_9y"
+    ]
+   ]
+  },
+  "2026-11-19": {
+   "capital": 115236.0,
+   "start": 100000.0,
+   "day_pct": 15.236000000000004,
+   "n": 1,
+   "entries": [
+    [
+     "10:59:58",
+     "c20_9y"
+    ]
+   ]
+  },
+  "2026-11-20": {
+   "capital": 68452.25,
+   "start": 100000.0,
+   "day_pct": -31.547749999999997,
+   "n": 4,
+   "entries": [
+    [
+     "10:47:22",
+     "c20_9y"
+    ],
+    [
+     "11:16:26",
+     "c20_9s"
+    ],
+    [
+     "13:59:40",
+     "c20_9y"
+    ],
+    [
+     "14:42:40",
+     "c20_9y"
+    ]
+   ]
+  },
+  "2026-11-23": {
+   "capital": 37931.5,
+   "start": 100000.0,
+   "day_pct": -62.06849999999999,
+   "n": 30,
+   "entries": [
+    [
+     "10:07:30",
+     "c20_9y"
+    ],
+    [
+     "10:16:25",
+     "adv_expand"
+    ],
+    [
+     "10:53:25",
+     "t28_fwd"
+    ],
+    [
+     "11:03:06",
+     "adv_expand"
+    ],
+    [
+     "11:08:16",
+     "c20_9y"
+    ],
+    [
+     "11:14:27",
+     "c20_9y"
+    ],
+    [
+     "11:18:41",
+     "t28_fwd"
+    ],
+    [
+     "11:20:56",
+     "adv_expand"
+    ],
+    [
+     "11:24:54",
+     "adv_expand"
+    ],
+    [
+     "11:33:04",
+     "adv_expand"
+    ],
+    [
+     "11:58:47",
+     "t28_fill"
+    ],
+    [
+     "12:05:57",
+     "t28_fwd"
+    ],
+    [
+     "12:08:19",
+     "c20_9t"
+    ],
+    [
+     "12:12:24",
+     "c20_9t"
+    ],
+    [
+     "12:33:46",
+     "adv_expand"
+    ],
+    [
+     "12:37:55",
+     "c20_9y"
+    ],
+    [
+     "12:41:34",
+     "adv_expand"
+    ],
+    [
+     "12:46:23",
+     "adv_expand"
+    ],
+    [
+     "12:52:31",
+     "adv_expand"
+    ],
+    [
+     "13:08:55",
+     "adv_expand"
+    ],
+    [
+     "13:29:13",
+     "c20_9y"
+    ],
+    [
+     "13:40:08",
+     "t28_fwd"
+    ],
+    [
+     "13:51:53",
+     "t28_fwd"
+    ],
+    [
+     "13:55:20",
+     "t28_fill"
+    ],
+    [
+     "14:02:27",
+     "adv_expand"
+    ],
+    [
+     "14:18:08",
+     "c20_9y"
+    ],
+    [
+     "14:21:55",
+     "c20_9s"
+    ],
+    [
+     "14:33:08",
+     "t28_fwd"
+    ],
+    [
+     "14:34:36",
+     "c20_9y"
+    ],
+    [
+     "14:39:23",
+     "c20_9s"
+    ]
+   ]
+  },
+  "2026-11-25": {
+   "capital": 102860.0,
+   "start": 100000.0,
+   "day_pct": 2.859999999999996,
+   "n": 10,
+   "entries": [
+    [
+     "09:25:43",
+     "t28_fill"
+    ],
+    [
+     "10:05:01",
+     "adv_expand"
+    ],
+    [
+     "10:21:29",
+     "t28_fill"
+    ],
+    [
+     "11:32:50",
+     "t28_fwd"
+    ],
+    [
+     "12:12:28",
+     "t28_fill"
+    ],
+    [
+     "12:42:51",
+     "adv_expand"
+    ],
+    [
+     "13:35:44",
+     "adv_expand"
+    ],
+    [
+     "14:06:30",
+     "adv_expand"
+    ],
+    [
+     "14:13:27",
+     "adv_expand"
+    ],
+    [
+     "14:37:01",
+     "t28_fill"
+    ]
+   ]
+  },
+  "2026-11-26": {
+   "capital": 94530.25,
+   "start": 100000.0,
+   "day_pct": -5.469749999999996,
+   "n": 7,
+   "entries": [
+    [
+     "09:30:32",
+     "apex_edge"
+    ],
+    [
+     "09:51:13",
+     "apex_edge"
+    ],
+    [
+     "11:13:46",
+     "t28_dur20"
+    ],
+    [
+     "11:34:05",
+     "t28_fill"
+    ],
+    [
+     "11:54:14",
+     "apex_edge"
+    ],
+    [
+     "12:53:13",
+     "t28_fill"
+    ],
+    [
+     "13:19:19",
+     "apex_edge"
+    ]
+   ]
+  },
+  "2026-11-27": {
+   "capital": 120494.5,
+   "start": 100000.0,
+   "day_pct": 20.494499999999995,
+   "n": 5,
+   "entries": [
+    [
+     "09:33:51",
+     "apex_edge"
+    ],
+    [
+     "10:25:17",
+     "spot_orb45"
+    ],
+    [
+     "11:38:55",
+     "apex_edge"
+    ],
+    [
+     "12:05:55",
+     "apex_edge"
+    ],
+    [
+     "12:42:00",
+     "apex_edge"
+    ]
+   ]
+  }
+ }
+}

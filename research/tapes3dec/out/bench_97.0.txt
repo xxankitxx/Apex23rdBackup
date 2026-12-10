@@ -1,0 +1,14 @@
+31 recorded sessions 2026-10-19 to 2026-12-03; first half 2026-10-19..2026-11-11 (16), second half 2026-11-12..2026-12-03 (15); expiry days 7
+levels (97.0th percentile, first half only): bank_x300 61.5, bn60 24.4, fin60 28.3, hw_gap300 25.2, hw_gap60 13.2, imb60 0.588, oi15 0.189, sis_gap60 14.5
+
+book             trades losing   won per trade  ALL days  1st half  2nd half  up down worst day  best day   mirror
+book_imb            227    145   36%    +0.13%     +96.9     -10.9    +107.8  11   20     -69.4    +173.3    -28.0   mirror halves -73.2 / +45.2
+bank_lead           211    145   31%    -0.66%    -271.8    -238.6     -33.2   5   13     -65.9     +42.4     +9.7   mirror halves +56.5 / -46.9
+hw_lead             378    270   29%    -1.24%    -502.5    -214.8    -287.7   9   22     -68.8     +83.0   +497.6   mirror halves +623.7 / -126.1
+hw_lead5            101     60   41%    +3.36%    +484.3    +208.6    +275.7  15   15     -44.9    +186.0    +23.8   mirror halves +46.3 / -22.5
+banks_ahead         114     76   33%    -0.69%    -109.6    -256.9    +147.3   8   22     -34.2     +80.2    -11.3   mirror halves +7.2 / -18.5
+oi_shift             36     26   28%    -4.20%    -146.2     -85.1     -61.0   5   12     -39.3     +44.3   +132.4   mirror halves +12.0 / +120.4
+book_imb_px         112     74   34%    -0.03%     +92.2     +74.4     +17.8   9   19     -67.7    +187.8   +464.1   mirror halves -8.6 / +472.7
+bank_thrust         128     93   27%    -0.36%      +2.3     +63.3     -61.0   6   12     -62.9    +225.9    -38.0   mirror halves -43.9 / +6.0
+breadth             447    305   32%    +0.60%     -93.6     -99.9      +6.3  14   17     -73.9    +103.6   -345.2   mirror halves -22.8 / -322.4
+leader c20_9y       188     99   47%    +5.18%   +1550.1   +1333.1    +217.0  20   10     -67.4    +710.3        -

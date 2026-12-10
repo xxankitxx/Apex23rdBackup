@@ -1,0 +1,66 @@
+
+REPLAY: 35018 trades of 121 books on 27 days
+  all books pooled: puts dearer 20656 trades, 47 % won, mean +1.25 % | calls dearer 14362 trades, 46 % won, mean +0.46 %
+  1 book by book (books with 8+ trades of each kind): puts-dearer trades average more in 62 books, less in 47; win more often in 59, less often in 50
+  2 the day or the moment: 27 days; on 11 days nearly every trade had puts dearer (mean of the days' means +1.02 %), on 5 days nearly every trade had calls dearer (-0.03 %), 11 days had both kinds
+    inside those 11 days: puts-dearer trades did better on 4, worse on 7; middle difference -0.11 points
+    day by day (share of trades with puts dearer, all books' mean result):
+      2026-10-19  puts dearer on  45 % of  1457 trades   mean  +3.80 %
+      2026-10-21  puts dearer on  94 % of  1221 trades   mean  +2.12 %
+      2026-10-22  puts dearer on  99 % of  1273 trades   mean  +0.44 %
+      2026-10-23  puts dearer on  99 % of  1133 trades   mean  +3.52 %
+      2026-10-26  puts dearer on 100 % of  1305 trades   mean  +2.44 %
+      2026-10-27  puts dearer on  69 % of  1831 trades   mean  +3.19 %
+      2026-10-28  puts dearer on  99 % of  1009 trades   mean  +0.24 %
+      2026-10-29  puts dearer on 100 % of   940 trades   mean  +0.96 %
+      2026-10-30  puts dearer on 100 % of  1103 trades   mean  -0.84 %
+      2026-11-02  puts dearer on  98 % of   996 trades   mean  +1.07 %
+      2026-11-03  puts dearer on  98 % of  1421 trades   mean  -1.31 %
+      2026-11-04  puts dearer on  27 % of  1007 trades   mean  +0.14 %
+      2026-11-05  puts dearer on  79 % of   883 trades   mean  -0.37 %
+      2026-11-06  puts dearer on  97 % of  1376 trades   mean  +1.95 %
+      2026-11-09  puts dearer on   4 % of  2502 trades   mean  +1.58 %
+      2026-11-11  puts dearer on   3 % of  1120 trades   mean  +0.39 %
+      2026-11-12  puts dearer on   4 % of   968 trades   mean  -0.70 %
+      2026-11-13  puts dearer on   3 % of   820 trades   mean  -0.93 %
+      2026-11-16  puts dearer on  82 % of   975 trades   mean  -0.30 %
+      2026-11-17  puts dearer on  87 % of  1517 trades   mean  +3.29 %
+      2026-11-18  puts dearer on  17 % of  1157 trades   mean  -0.06 %
+      2026-11-19  puts dearer on  91 % of   984 trades   mean  +0.57 %
+      2026-11-20  puts dearer on  54 % of  1331 trades   mean  +0.00 %
+      2026-11-23  puts dearer on   0 % of  2477 trades   mean  -0.50 %
+      2026-11-25  puts dearer on  50 % of  1576 trades   mean  +1.88 %
+      2026-11-26  puts dearer on  80 % of  1395 trades   mean  -0.47 %
+      2026-11-27  puts dearer on  12 % of  1241 trades   mean  -0.42 %
+  3 pooled slices (trades, days, % won, mean):
+    expiry days, call trades   puts dearer:  2482 on  5 days  53 %  +1.57 | calls dearer:  2910 on  6 days  51 %  +2.06
+    expiry days, put trades    puts dearer:  2257 on  6 days  48 %  +2.86 | calls dearer:  3556 on  6 days  44 %  +0.24
+    other days, call trades    puts dearer:  8345 on 21 days  49 %  +1.33 | calls dearer:  3808 on 18 days  46 %  +0.23
+    other days, put trades     puts dearer:  7572 on 21 days  44 %  +0.57 | calls dearer:  4088 on 18 days  44 %  -0.29
+
+LIVE: 18240 trades of 121 books on 15 days
+  all books pooled: puts dearer 6428 trades, 47 % won, mean +0.88 % | calls dearer 11812 trades, 44 % won, mean +0.05 %
+  1 book by book (books with 8+ trades of each kind): puts-dearer trades average more in 75 books, less in 13; win more often in 71, less often in 17
+  2 the day or the moment: 15 days; on 1 days nearly every trade had puts dearer (mean of the days' means +0.45 %), on 6 days nearly every trade had calls dearer (+0.02 %), 8 days had both kinds
+    inside those 8 days: puts-dearer trades did better on 3, worse on 5; middle difference -0.40 points
+    day by day (share of trades with puts dearer, all books' mean result):
+      2026-11-09  puts dearer on   3 % of   584 trades   mean  +0.57 %
+      2026-11-11  puts dearer on   2 % of  1090 trades   mean  +0.38 %
+      2026-11-12  puts dearer on   4 % of   930 trades   mean  -0.43 %
+      2026-11-13  puts dearer on   2 % of   741 trades   mean  -0.54 %
+      2026-11-16  puts dearer on  82 % of   970 trades   mean  -0.21 %
+      2026-11-17  puts dearer on  86 % of  1352 trades   mean  +3.77 %
+      2026-11-18  puts dearer on  24 % of  1105 trades   mean  -0.62 %
+      2026-11-19  puts dearer on  92 % of   977 trades   mean  +0.45 %
+      2026-11-20  puts dearer on  56 % of  1305 trades   mean  -0.06 %
+      2026-11-23  puts dearer on   0 % of  2173 trades   mean  -0.30 %
+      2026-11-25  puts dearer on  55 % of  1572 trades   mean  +1.64 %
+      2026-11-26  puts dearer on  74 % of  1389 trades   mean  -0.28 %
+      2026-11-27  puts dearer on  13 % of  1230 trades   mean  -0.42 %
+      2026-11-30  puts dearer on  49 % of   852 trades   mean  -0.21 %
+      2026-12-01  puts dearer on   1 % of  1970 trades   mean  +0.43 %
+  3 pooled slices (trades, days, % won, mean):
+    expiry days, call trades   puts dearer:   706 on  4 days  48 %  +1.76 | calls dearer:  2239 on  4 days  41 %  +0.17
+    expiry days, put trades    puts dearer:   497 on  4 days  53 %  +4.89 | calls dearer:  2637 on  4 days  47 %  +0.60
+    other days, call trades    puts dearer:  2936 on 11 days  51 %  +0.87 | calls dearer:  3421 on 11 days  46 %  +0.10
+    other days, put trades     puts dearer:  2289 on 11 days  40 %  -0.24 | calls dearer:  3515 on 11 days  42 %  -0.50

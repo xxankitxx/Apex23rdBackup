@@ -1,0 +1,21 @@
+cache rebuilt: (372286, 4794922)
+372 non-expiry sessions with real option bars, 2024-11-18 to 2026-10-16 (halves split at 2025-11-03)
+  the leader's pattern, REAL option bars                          1312 trades   923 losing  30 % won, mean -0.59 %, day sum  -1005.9 (  -466.7 /   -539.2), worst day  -62.5, days up 129 down 214
+  the leader's pattern, REAL option bars, same-side rule          1100 trades   778 losing  29 % won, mean -0.50 %, day sum   -712.6 (  -316.0 /   -396.6), worst day  -62.5, days up 119 down 224
+  the leader's pattern, model option                              1351 trades   913 losing  32 % won, mean -0.21 %, day sum   -542.4 (  -218.8 /   -323.6), worst day  -58.9, days up 136 down 207
+  the leader's pattern, model option, same-side rule              1136 trades   770 losing  32 % won, mean -0.10 %, day sum   -299.6 (  -169.4 /   -130.2), worst day  -56.7, days up 128 down 215
+  noise-area breakout, REAL option bars                            771 trades   519 losing  33 % won, mean +0.76 %, day sum   +585.1 (  +213.0 /   +372.1), worst day  -58.3, days up 129 down 176
+  noise-area breakout, REAL option bars, same-side rule            416 trades   270 losing  35 % won, mean +1.56 %, day sum   +621.2 (  +270.7 /   +350.5), worst day  -38.8, days up 92 down 213
+  noise-area breakout, model option                                773 trades   497 losing  36 % won, mean +0.86 %, day sum   +730.6 (  +436.2 /   +294.4), worst day  -56.9, days up 133 down 172
+  noise-area breakout, model option, same-side rule                423 trades   260 losing  39 % won, mean +1.76 %, day sum   +753.9 (  +417.7 /   +336.2), worst day  -38.8, days up 102 down 203
+  ONE ACCOUNT on real bars: pattern first, breakout fills (both same-side)  1397 trades   980 losing  30 % won, mean -0.31 %, day sum   -537.6 (   -49.7 /   -487.9), worst day  -77.1, days up 127 down 237
+  by quarter, real option bars, same-side rule (pattern | breakout): day sums
+    2024Q4   24 days     -332.7 |    -87.5
+    2025Q1   48 days     -266.8 |    +33.8
+    2025Q2   48 days     +126.3 |   +117.3
+    2025Q3   50 days      +65.9 |   +130.1
+    2025Q4   48 days      +27.8 |     +6.9
+    2026Q1   46 days      +24.6 |   +222.8
+    2026Q2   47 days     -224.3 |   +114.6
+    2026Q3   52 days     -275.9 |    -13.2
+    2026Q4    9 days     +142.6 |    +96.4

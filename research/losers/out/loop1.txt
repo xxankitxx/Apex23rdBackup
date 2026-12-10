@@ -1,0 +1,42 @@
+c20_9y's recorded entries on 27 days (2026-10-21 to 2026-12-01); halves split at 2026-11-09; three best days: 2026-10-26 2026-10-27 2026-11-17
+  rule                                                             trades  won  lost  losers' sum   mean     day sum   change  1st half  2nd half  w/o 3 best  worst day
+  the book as it is                                                  157   70    87     -746.1   +5.71 %   +1439.1     +0.0     +0.0      +0.0       +0.0     -70.1
+  premium stop 6 % (is 15 %)                                         157   42   115     -683.6   +3.01 %    +435.6  -1003.6   -694.8    -308.7     -141.9     -44.7
+  premium stop 8 % (is 15 %)                                         157   47   110     -772.5   +2.73 %    +397.6  -1041.5   -688.1    -353.4     -194.7     -56.0
+  premium stop 10 % (is 15 %)                                        157   59    98     -771.5   +4.84 %   +1196.3   -242.8     -1.5    -241.3      -89.6     -62.6
+  premium stop 12 % (is 15 %)                                        157   64    93     -784.2   +4.97 %   +1192.4   -246.7     +0.7    -247.4      -54.7     -68.8
+  premium stop 20 % (is 15 %)                                        156   72    84     -739.6   +6.07 %   +1465.5    +26.3    -44.0     +70.4      +69.6     -69.7
+  out at 30 s if the option is under +0 %                            157   36   121     -460.4   +4.32 %    +867.8   -571.4   -457.0    -114.3      +16.5     -56.8
+  out at 30 s if the option is under -3 %                            157   57   100     -650.0   +4.90 %   +1285.2   -153.9    -85.4     -68.6      -45.1     -55.0
+  out at 60 s if the option is under +0 %                            157   42   115     -543.8   +3.38 %    +649.2   -789.9   -643.9    -146.0     -149.3     -65.6
+  out at 60 s if the option is under -3 %                            157   52   105     -698.0   +3.88 %    +838.0   -601.1   -418.1    -183.0     -149.3     -45.4
+  out at 120 s if the option is under +0 %                           157   46   111     -648.8   +3.79 %    +814.6   -624.5   -386.4    -238.2     -148.1     -58.8
+  out at 120 s if the option is under -3 %                           157   53   104     -754.3   +4.17 %   +1065.3   -373.8   -305.0     -68.8     -148.9     -63.4
+  out at 300 s if the option is under +0 %                           157   56   101     -699.5   +4.95 %   +1250.1   -189.0    +15.5    -204.5      -76.4     -71.7
+  out at 300 s if the option is under -3 %                           157   64    93     -749.4   +5.32 %   +1252.2   -186.9    -12.8    -174.1      -15.1     -71.7
+  out at 120 s if it was never 2 % up                                157   57   100     -687.7   +4.22 %    +993.4   -445.7   -355.8     -89.9     -144.2     -64.5
+  out at 300 s if it was never 3 % up                                157   62    95     -718.9   +5.41 %   +1353.7    -85.4     -6.9     -78.6      -42.8     -70.2
+  out at 600 s if it was never 3 % up                                157   66    91     -740.9   +5.50 %   +1408.5    -30.6     -5.5     -25.1      -30.6     -70.1
+  out at 900 s if it was never 5 % up                                157   70    87     -724.2   +5.69 %   +1440.7     +1.6     -6.0      +7.6       +1.6     -70.1
+  out when Nifty is 8 points against the trade                       157   47   110     -650.5   +3.97 %   +1008.9   -430.2   -176.1    -254.1     -132.2     -62.0
+  out when Nifty is 12 points against the trade                      157   51   106     -761.4   +3.84 %    +959.5   -479.6   -212.4    -267.2     -171.2     -65.2
+  out when Nifty is 16 points against the trade                      157   60    97     -750.7   +4.70 %   +1185.0   -254.1   -160.9     -93.2     -122.6     -67.4
+  out when Nifty is 20 points against the trade                      157   64    93     -752.9   +4.94 %   +1316.2   -122.9   -111.6     -11.4     -122.9     -69.2
+  out when Nifty is 25 points against the trade                      157   67    90     -749.5   +5.61 %   +1407.9    -31.2    -23.9      -7.3      -31.2     -70.1
+  strike with delta 0.60 (deeper in the money)                       157   67    90     -828.1   +4.98 %   +1391.0    -48.1    +88.1    -136.2     -121.8     -76.7
+  strike with delta 0.70 (deeper in the money)                       155   75    80     -654.1   +5.11 %   +1222.4   -216.7   -236.1     +19.4      -28.9     -60.1
+  strike with delta 0.80 (deeper in the money)                       155   76    79     -598.0   +4.19 %    +842.3   -596.8   -521.3     -75.5      -12.3     -57.4
+  strike with delta 0.90 (deeper in the money)                       155   76    79     -540.1   +2.99 %    +543.5   -895.6   -670.7    -224.9      -81.3     -53.9
+  after 1 loser(s) in a row, the next entry must be the other side   112   51    61     -491.7   +7.28 %   +1346.0    -93.1    -89.6      -3.4      -55.6     -43.3
+  after 2 loser(s) in a row, the next entry must be the other side   127   57    70     -558.4   +6.44 %   +1374.0    -65.1    -31.2     -33.9      -66.9     -41.2
+  after 3 loser(s) in a row, the next entry must be the other side   136   61    75     -602.4   +5.96 %   +1369.0    -70.1     +0.0     -70.1      -70.1     -41.2
+
+  the book as it is: the trade that follows k losers in a row on that day
+    after 0 loser(s), other side / first  :  54 trades, won  29, mean +8.72 %, sum  +470.9
+    after 0 loser(s), same side           :  29 trades, won  13, mean +6.97 %, sum  +202.1
+    after 1 loser(s), other side / first  :  20 trades, won  10, mean +15.22 %, sum  +304.4
+    after 1 loser(s), same side           :  16 trades, won   5, mean -2.35 %, sum   -37.6
+    after 2 loser(s), other side / first  :   5 trades, won   1, mean -4.63 %, sum   -23.1
+    after 2 loser(s), same side           :  10 trades, won   5, mean +2.82 %, sum   +28.2
+    after 3+ loser(s), other side / first  :  12 trades, won   2, mean -7.94 %, sum   -95.3
+    after 3+ loser(s), same side           :  11 trades, won   5, mean +4.21 %, sum   +46.3

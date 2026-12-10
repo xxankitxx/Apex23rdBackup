@@ -1,0 +1,19 @@
+PULLBACK: winners 47, losers 32
+  winners held 30.0 min (middle); losers held 8.1 min
+  losers that are full stops: 27 of 32; middle time to the stop 6.8 min; stopped inside 5 min: 11, inside 10 min: 19
+  the stops' best point before the stop: never above +1 %: 6, +1 to +5 %: 15, +5 to +10 %: 2, +10 % or more: 4
+  days with only winners: 7, only losers: 2, both: 17
+  calls: 23 won of 35; puts: 24 won of 44
+  the trade after a winner won 16 of 27; after a loser won 16 of 26
+OPENING-RANGE: winners 23, losers 8
+  winners held 13.8 min (middle); losers held 35.9 min
+  losers that are full stops: 8 of 8; middle time to the stop 35.9 min; stopped inside 5 min: 1, inside 10 min: 1
+  the stops' best point before the stop: never above +1 %: 1, +1 to +5 %: 3, +5 to +10 %: 4, +10 % or more: 0
+  days with only winners: 19, only losers: 4, both: 2
+  calls: 14 won of 17; puts: 9 won of 14
+  the trade after a winner won 2 of 3; after a loser won 1 of 3
+PULLBACK trades sold at +20 %: 23. After the sale the option reached +30 % BEFORE falling back to +10 %: 11; fell to +10 % first: 12; neither: 0
+  the day's later high came 135 min after the sale (middle); within 30 min: 6, more than 2 hours later: 13
+  reached +40 % before falling to +0 %: 14; the fall came first: 9
+  reached +60 % before falling to +0 %: 10; the fall came first: 12
+  reached +40 % before falling to +10 %: 6; the fall came first: 17

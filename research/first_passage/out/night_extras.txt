@@ -1,0 +1,45 @@
+1. Entries the account's rule refused, and what the book's own trade then did
+    2026-10-21 12:33:14 pullback falling knife                        book's trade   +9.6 %  TIME
+    2026-10-21 13:03:15 pullback extreme adverse vwap dispersion      book's trade   -1.6 %  TIME
+    2026-10-21 13:57:43 pullback falling knife                        book's trade   +9.2 %  TIME
+    2026-10-22 09:30:08 pullback falling knife                        book's trade  +20.0 %  TARGET
+    2026-10-22 10:49:49 pullback falling knife                        book's trade  +20.9 %  TARGET
+    2026-10-23 10:00:04 ORB      ORB blowoff overextension            book's trade  +13.0 %  BOOK at PDL 22555.1
+    2026-10-23 11:27:56 pullback extreme adverse vwap dispersion      book's trade  -11.1 %  STOP
+    2026-10-23 13:29:35 pullback extreme adverse vwap dispersion      book's trade  +19.9 %  TARGET
+    2026-10-26 10:38:27 pullback falling knife                        book's trade   -9.4 %  STOP
+    2026-10-26 11:46:03 pullback falling knife                        book's trade  -10.0 %  STOP
+    2026-10-28 09:45:26 pullback falling knife                        book's trade   -9.3 %  STOP
+    2026-10-28 13:18:30 pullback falling knife                        book's trade  -10.0 %  STOP
+    2026-10-28 13:29:59 pullback extreme adverse vwap dispersion      book's trade   +4.6 %  TIME
+    2026-11-03 10:00:31 ORB      ORB blowoff overextension            book's trade  +12.1 %  LOCK
+    2026-11-05 10:06:48 pullback falling knife                        book's trade   +2.7 %  TIME
+    2026-11-06 10:28:48 ORB      ORB blowoff overextension            book's trade  +10.0 %  BOOK at 24700 24700.0
+    2026-11-06 10:36:16 pullback falling knife                        book's trade   -9.8 %  STOP
+    2026-11-06 11:12:05 pullback extreme adverse vwap dispersion      book's trade   +2.2 %  TIME
+    2026-11-09 09:44:43 pullback falling knife                        book's trade  -10.9 %  STOP
+    2026-11-09 10:40:48 ORB      ORB blowoff overextension            book's trade   +5.8 %  LOCK
+    2026-11-11 09:58:42 pullback falling knife                        book's trade   +0.2 %  TIME
+    2026-11-12 10:00:01 ORB      ORB blowoff overextension            book's trade  -20.3 %  STOP
+    2026-11-13 09:33:26 pullback falling knife                        book's trade  -10.9 %  STOP
+    2026-11-23 09:37:03 pullback falling knife                        book's trade  -10.7 %  STOP
+    2026-11-25 09:46:53 pullback falling knife                        book's trade   +6.6 %  TIME
+    2026-11-25 12:16:15 pullback extreme adverse vwap dispersion      book's trade  +20.8 %  TARGET
+    2026-11-25 14:23:01 pullback falling knife                        book's trade   +5.7 %  TIME
+    2026-11-27 13:49:47 pullback extreme adverse vwap dispersion      book's trade   +9.8 %  TIME
+  ORB blowoff overextension: 5 refused; 4 would have won, 1 would have lost; sum +20.6 %, mean +4.12 %; of them >= +19.5 %: 0, <= -8 %: 1
+  extreme adverse vwap dispersion: 7 refused; 5 would have won, 2 would have lost; sum +44.7 %, mean +6.38 %; of them >= +19.5 %: 2, <= -8 %: 1
+  falling knife: 16 refused; 8 would have won, 8 would have lost; sum -6.3 %, mean -0.39 %; of them >= +19.5 %: 2, <= -8 %: 8
+  ALL: 28 refused; 17 would have won, 11 would have lost; sum +59.0 %, mean +2.11 %; of them >= +19.5 %: 4, <= -8 %: 10
+  refusals with no matching book trade: 0
+  (Each refused trade is judged alone. Refusing it also left the account free for a later entry, which this does not value.)
+
+2. Replay (27 Nov pool and rule on every day) against what the live account did
+  all days both exist: 13 days; replay sum +268.0, median +24.4, up 10, down 2; live sum +228.2, median +2.9, up 7, down 6; replay ahead on 8 days
+  without 17 Nov (live +281 %): 12 days; replay sum +241.6, median +21.9, up 9, down 2; live sum -53.1, median -1.3, up 6, down 6; replay ahead on 8 days
+  live trades on those days: 96; replay trades: 37
+
+3. Replay against doc 117 version A (recorded book trades through the same rule)
+  24 common days: replay sum +474.4, doc 117 sum +311.7; replay trades 70, doc 117 trades 67; same sign on 22 days; within 5 points on 12 days
+  largest gaps (replay minus doc 117): 2026-11-05 -15.1, 2026-11-27 -13.8, 2026-11-03 -9.5, 2026-10-27 +31.9, 2026-11-02 +37.0, 2026-10-30 +39.5
+  days in the replay that doc 117 did not have: ['2026-10-21', '2026-10-22']

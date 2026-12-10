@@ -1,43 +1,108 @@
 {
- "day": "2026-11-27",
- "started": "2026-11-27 16:30:01",
+ "day": "2026-12-10",
+ "started": "2026-12-10 16:30:00",
  "steps": {
-  "2026-11-27 lab": {
+  "2026-12-10 lab": {
    "status": "ok",
-   "secs": 98.7,
+   "secs": 91.2,
    "why": null
   },
-  "2026-11-27 hazard": {
+  "2026-12-10 hazard": {
    "status": "ok",
-   "secs": 133.8,
+   "secs": 158.2,
    "why": null
   },
-  "2026-11-27 label_parity": {
+  "2026-12-10 label_parity": {
    "status": "ok",
-   "secs": 3.9,
+   "secs": 2.9,
    "why": null
   },
-  "2026-11-27 lab_parity": {
+  "2026-12-10 lab_parity": {
    "status": "skip",
    "secs": 0,
    "why": "research/forecast_lab/decision_card.py not present"
   },
-  "2026-11-27 standard": {
+  "2026-12-10 standard": {
    "status": "ok",
-   "secs": 16.9,
+   "secs": 22.3,
    "why": null
   },
-  "2026-11-27 reprice": {
+  "2026-12-10 reprice": {
    "status": "ok",
-   "secs": 8.0,
+   "secs": 5.7,
    "why": null
   },
-  "2026-11-27 straddle_clock": {
+  "2026-12-10 straddle_clock": {
    "status": "ok",
-   "secs": 1.6,
+   "secs": 0.9,
    "why": null
   },
-  "2026-11-27 replay_parity": {
+  "2026-12-10 prob_record": {
+   "status": "ok",
+   "secs": 10.9,
+   "why": null
+  },
+  "2026-12-10 noise_band": {
+   "status": "ok",
+   "secs": 9.8,
+   "why": null
+  },
+  "2026-12-10 side_now": {
+   "status": "ok",
+   "secs": 23.8,
+   "why": null
+  },
+  "2026-12-10 conditions": {
+   "status": "ok",
+   "secs": 136.0,
+   "why": null
+  },
+  "2026-12-10 avwap": {
+   "status": "ok",
+   "secs": 142.5,
+   "why": null
+  },
+  "2026-12-10 opt_extract": {
+   "status": "ok",
+   "secs": 31.9,
+   "why": null
+  },
+  "2026-12-10 indicators": {
+   "status": "ok",
+   "secs": 405.7,
+   "why": null
+  },
+  "2026-12-10 spot_extract": {
+   "status": "ok",
+   "secs": 12.1,
+   "why": null
+  },
+  "2026-12-10 premium_hold": {
+   "status": "ok",
+   "secs": 32.2,
+   "why": null
+  },
+  "2026-12-10 premium_pcr": {
+   "status": "ok",
+   "secs": 9.0,
+   "why": null
+  },
+  "2026-12-10 premium_sat": {
+   "status": "ok",
+   "secs": 14.0,
+   "why": null
+  },
+  "2026-12-10 premium_grid": {
+   "status": "ok",
+   "secs": 36.8,
+   "why": null
+  },
+  "2026-12-10 premium_prob": {
+   "status": "ok",
+   "secs": 78.0,
+   "why": null
+  },
+  "2026-12-10 replay_parity": {
    "status": "skip",
    "secs": 0,
    "why": "research/conductor/parity.py not present"
@@ -45,19 +110,32 @@
  },
  "missed_days": [],
  "processed_days": [
-  "2026-11-27"
+  "2026-12-10"
  ],
  "outcome": "ok",
- "end_t": "2026-11-27 16:34:26",
+ "end_t": "2026-12-10 16:50:25",
  "notes": [],
  "history": {
-  "lab": 98.7,
-  "label_parity": 3.9,
-  "reprice": 8.0,
-  "straddle_clock": 1.6,
-  "hazard": 133.8,
-  "standard": 16.9
+  "lab": 91.2,
+  "label_parity": 2.9,
+  "reprice": 5.7,
+  "straddle_clock": 0.9,
+  "hazard": 158.2,
+  "standard": 22.3,
+  "prob_record": 10.9,
+  "noise_band": 9.8,
+  "side_now": 23.8,
+  "conditions": 136.0,
+  "avwap": 142.5,
+  "opt_extract": 31.9,
+  "indicators": 405.7,
+  "spot_extract": 12.1,
+  "premium_hold": 32.2,
+  "premium_pcr": 9.0,
+  "premium_sat": 14.0,
+  "premium_grid": 36.8,
+  "premium_prob": 78.0
  },
  "pending_steps": {},
- "planned_end": "2026-11-27 16:42:08"
+ "planned_end": "2026-12-10 16:56:15"
 }

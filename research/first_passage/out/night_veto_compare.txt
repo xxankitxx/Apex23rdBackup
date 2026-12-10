@@ -1,0 +1,47 @@
+counted days: 26; control days (neither refusal fired in the baseline): 17; days where one fired: 9
+CONTROL: account trades identical on 17 of 17 control days
+refusals of the two kinds still logged in the variant (must be 0): 0 []
+
+ALL COUNTED DAYS: 26 days
+    as it is          day % sum  +460.0, middle  +19.5, up 19, down 6, worst -19.8; trades 77, won 51, lost 26, <= -8 %: 23, >= +19.5 %: 24
+    two refusals off  day % sum  +535.7, middle  +20.2, up 20, down 6, worst -19.8; trades 87, won 58, lost 29, <= -8 %: 25, >= +19.5 %: 26
+    difference (off minus as it is): +75.7 points; better on 7 days, worse on 2, same on 17
+DAYS WHERE A REFUSAL FIRED: 9 days
+    as it is          day % sum   +97.2, middle   +6.7, up 6, down 2, worst -12.3; trades 24, won 16, lost 8, <= -8 %: 7, >= +19.5 %: 6
+    two refusals off  day % sum  +172.8, middle  +16.8, up 7, down 2, worst -18.0; trades 34, won 23, lost 11, <= -8 %: 9, >= +19.5 %: 8
+    difference (off minus as it is): +75.7 points; better on 7 days, worse on 2, same on 0
+
+day by day, where a refusal fired:
+  2026-10-21: as it is  -12.3 % in 4 trades; off  -13.6 % in 5 trades; difference -1.2
+      refused in the baseline: 13:03:15 pullback - extreme adverse vwap dispersion: vwap_z -2.5
+      only with refusals off: 13:03:15 -> 13:33:15 pullback -1.6 %  TIME
+  2026-10-23: as it is  +41.4 % in 5 trades; off  +70.1 % in 8 trades; difference +28.7
+      refused in the baseline: 10:00:04 ORB - ORB blowoff overextension: vwap_z 3.75 > 3.5
+      refused in the baseline: 11:27:56 pullback - extreme adverse vwap dispersion: vwap_z -2.4
+      refused in the baseline: 13:29:35 pullback - extreme adverse vwap dispersion: vwap_z -2.8
+      only with refusals off: 10:00:05 -> 10:04:14 ORB +13.0 %  BOOK at PDL 22555.1
+      only with refusals off: 11:27:57 -> 11:56:32 pullback -11.1 %  STOP
+      only with refusals off: 13:29:36 -> 13:38:17 pullback +19.9 %  TARGET
+  2026-10-28: as it is  +25.6 % in 4 trades; off  +31.5 % in 5 trades; difference +5.9
+      refused in the baseline: 13:29:59 pullback - extreme adverse vwap dispersion: vwap_z -2.1
+      only with refusals off: 13:29:59 -> 13:59:59 pullback +4.6 %  TIME
+  2026-11-03: as it is   -9.6 % in 1 trades; off   +0.9 % in 2 trades; difference +10.5
+      refused in the baseline: 10:00:31 ORB - ORB blowoff overextension: vwap_z 3.54 > 3.5
+      only with refusals off: 10:00:31 -> 10:36:22 ORB +12.1 %  LOCK
+  2026-11-06: as it is  +19.7 % in 1 trades; off  +31.1 % in 2 trades; difference +11.4
+      refused in the baseline: 10:28:48 ORB - ORB blowoff overextension: vwap_z 3.83 > 3.5
+      refused in the baseline: 11:12:05 pullback - extreme adverse vwap dispersion: vwap_z -2.6
+      only with refusals off: 10:28:49 -> 10:30:02 ORB +10.0 %  BOOK at 24700 24700.0
+  2026-11-09: as it is   +0.0 % in 0 trades; off   +5.4 % in 1 trades; difference +5.4
+      refused in the baseline: 10:40:48 ORB - ORB blowoff overextension: vwap_z 3.57 > 3.5
+      only with refusals off: 10:40:48 -> 10:45:17 ORB +5.8 %  LOCK
+  2026-11-12: as it is   +1.1 % in 1 trades; off  -18.0 % in 1 trades; difference -19.1
+      refused in the baseline: 10:00:01 ORB - ORB blowoff overextension: vwap_z 5.49 > 3.5
+      only with refusals off: 10:00:01 -> 11:06:03 ORB -20.3 %  STOP
+      only as it is:          10:10:16 -> 10:40:16 pullback +1.2 %  TIME
+  2026-11-25: as it is  +24.7 % in 3 trades; off  +48.7 % in 4 trades; difference +24.0
+      refused in the baseline: 12:16:15 pullback - extreme adverse vwap dispersion: vwap_z -2.0
+      only with refusals off: 12:16:15 -> 12:31:30 pullback +20.8 %  TARGET
+  2026-11-27: as it is   +6.7 % in 5 trades; off  +16.8 % in 6 trades; difference +10.1
+      refused in the baseline: 13:49:47 pullback - extreme adverse vwap dispersion: vwap_z -2.2
+      only with refusals off: 13:49:47 -> 14:19:47 pullback +9.8 %  TIME

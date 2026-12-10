@@ -1,0 +1,20 @@
+THE LEADER'S PATTERN, REAL option bars: 343 normal sessions 2024-11-18 to 2026-10-16 (halves split at 2025-10-30)
+entry against the 5-day AVWAP      trades losing  lost per trade   day sum  1st half  2nd half lost 1st lost 2nd
+all trades                           1312    923   70%    -0.59%   -1005.9    -429.0    -576.9      70%      71%
+within 10 points beside it             58     35   60%    +5.23%    +296.2    +248.9     +47.3      59%      62%
+within 20 points                      129     74   57%    +3.82%    +470.7    +333.1    +137.6      56%      58%
+within 40 points                      283    177   63%    +2.37%    +632.1    +437.8    +194.4      62%      63%
+more than 40 points beyond it         803    593   74%    -1.89%   -1555.7    -887.1    -668.7      74%      74%
+on the wrong side of it               225    152   68%    +0.29%     +82.1     +66.5     +15.6      68%      67%
+day anchors: within 20 points         386    274   71%    -1.01%    -401.2    +164.0    -565.2      68%      74%
+
+THE LEADER'S PATTERN, model option, same sessions: 343 normal sessions 2024-11-18 to 2026-10-16 (halves split at 2025-10-30)
+entry against the 5-day AVWAP      trades losing  lost per trade   day sum  1st half  2nd half lost 1st lost 2nd
+all trades                           1351    913   68%    -0.21%    -542.4    -182.9    -359.5      68%      67%
+within 10 points beside it             61     31   51%    +4.79%    +286.6    +267.9     +18.7      48%      53%
+within 20 points                      133     76   57%    +3.26%    +418.2    +323.6     +94.6      55%      59%
+within 40 points                      293    183   62%    +1.93%    +554.6    +448.0    +106.5      62%      63%
+more than 40 points beyond it         827    582   70%    -1.22%   -1137.4    -794.9    -342.6      72%      69%
+on the wrong side of it               230    148   64%    +0.60%    +141.6    +211.7     -70.1      63%      66%
+day anchors: within 20 points         396    271   68%    -0.84%    -367.9    +130.6    -498.5      64%      73%
+

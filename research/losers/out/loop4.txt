@@ -1,0 +1,75 @@
+
+WINDOW  who the rule covers, the ts-led account, replay: 26 days, halves split at 2026-11-09
+  rule                                                 trades losing   day sum   change  1st half 2nd half  w/o 3 best  worst day
+  no rule                                                192    83   +2076.3     +0.0     +0.0     +0.0      +0.0     -68.5
+  S1 leader only (live from 2 Dec)                       163    65   +2039.2    -37.0    -37.7     +0.7     -45.9     -22.7
+  S2 leader + opening-range, each on its own             163    65   +2039.2    -37.0    -37.7     +0.7     -45.9     -22.7
+  S3 leader + pullback, each on its own                  159    63   +2032.9    -43.4    -40.7     -2.6     -52.3     -22.7
+  S4 all three, each on its own                          159    63   +2032.9    -43.4    -40.7     -2.6     -52.3     -22.7
+  S5 across books: any account loss closes the side      152    63   +1957.3   -119.0    -57.8    -61.2    -127.9     -28.9
+  S6 across books, but the leader only on its own        156    65   +1972.4   -103.8    -68.5    -35.3    -112.7     -28.9
+  S7 the leader's lost side is closed to all three       157    65   +2023.5    -52.8    -17.5    -35.3     -61.7     -28.9
+
+WINDOW  who the rule covers, the ts-led account, live: 10 days, halves split at 2026-11-25
+  rule                                                 trades losing   day sum   change  1st half 2nd half  w/o 3 best  worst day
+  no rule                                                 84    36    +713.0     +0.0     +0.0     +0.0      +0.0     -59.3
+  S1 leader only (live from 2 Dec)                        70    27    +718.5     +5.5    +67.6    -62.0     +60.9      -5.9
+  S2 leader + opening-range, each on its own              70    27    +718.5     +5.5    +67.6    -62.0     +60.9      -5.9
+  S3 leader + pullback, each on its own                   69    26    +717.8     +4.8    +67.6    -62.7     +60.2      -5.9
+  S4 all three, each on its own                           69    26    +717.8     +4.8    +67.6    -62.7     +60.2      -5.9
+  S5 across books: any account loss closes the side       64    27    +671.7    -41.2    +46.7    -87.9     +21.9     -16.9
+  S6 across books, but the leader only on its own         67    27    +697.6    -15.4    +46.7    -62.0     +40.0     -16.9
+  S7 the leader's lost side is closed to all three        67    27    +697.6    -15.4    +46.7    -62.0     +40.0     -16.9
+
+YEAR  another kind of entry: fade20: 60 days, halves split at 2026-06-05
+  rule                                                 trades losing   day sum   change  1st half 2nd half  w/o 3 best  worst day
+  no rule                                                110    74     -57.3     +0.0     +0.0     +0.0      +0.0     -49.5
+  same side after a loss                                  89    57     +19.1    +76.4    +35.2    +41.2     +76.4     -24.9   <== up in both halves and without the best days
+
+YEAR  another kind of entry: fade60: 86 days, halves split at 2026-06-03
+  rule                                                 trades losing   day sum   change  1st half 2nd half  w/o 3 best  worst day
+  no rule                                                144    91    +335.4     +0.0     +0.0     +0.0      +0.0     -34.2
+  same side after a loss                                 125    80    +285.9    -49.5    -34.2    -15.3     -55.0     -30.6
+
+YEAR  another kind of entry: orbfade: 193 days, halves split at 2026-05-18
+  rule                                                 trades losing   day sum   change  1st half 2nd half  w/o 3 best  worst day
+  no rule                                                207   123    +222.0     +0.0     +0.0     +0.0      +0.0     -29.0
+  same side after a loss                                 196   112    +302.7    +80.7     +0.0    +80.7     +80.7     -18.0
+
+YEAR  another kind of entry: expiry fade fade 10m 0.3: 32 days, halves split at 2026-03-30
+  rule                                                 trades losing   day sum   change  1st half 2nd half  w/o 3 best  worst day
+  no rule                                                129    91    -124.8     +0.0     +0.0     +0.0      +0.0     -45.1
+  same side after a loss                                  82    54      -6.8   +117.9    -16.8   +134.7    +250.8     -34.4
+
+YEAR  another kind of entry: expiry fade fade 20m 0.4: 28 days, halves split at 2026-03-30
+  rule                                                 trades losing   day sum   change  1st half 2nd half  w/o 3 best  worst day
+  no rule                                                 86    57     -14.4     +0.0     +0.0     +0.0      +0.0     -55.0
+  same side after a loss                                  61    36    +202.6   +216.9   +117.4    +99.5    +183.3     -39.5   <== up in both halves and without the best days
+
+YEAR  another kind of entry: expiry fade fade 20m 0.6: 15 days, halves split at 2026-03-30
+  rule                                                 trades losing   day sum   change  1st half 2nd half  w/o 3 best  worst day
+  no rule                                                 26    19     +76.3     +0.0     +0.0     +0.0      +0.0     -32.8
+  same side after a loss                                  22    16     +30.3    -46.1    -65.6    +19.5     +19.5     -30.1
+
+YEAR  another kind of entry: expiry fade fade 60m 0.7: 18 days, halves split at 2026-06-02
+  rule                                                 trades losing   day sum   change  1st half 2nd half  w/o 3 best  worst day
+  no rule                                                 28    12    +211.7     +0.0     +0.0     +0.0      +0.0     -26.7
+  same side after a loss                                  26    12    +194.5    -17.2     +0.0    -17.2     -17.2     -31.5
+
+YEAR  another kind of entry: expiry fade orb fade 15m: 48 days, halves split at 2026-05-05
+  rule                                                 trades losing   day sum   change  1st half 2nd half  w/o 3 best  worst day
+  no rule                                                 48    34     -32.7     +0.0     +0.0     +0.0      +0.0     -17.0
+  same side after a loss                                  48    34     -32.7     +0.0     +0.0     +0.0      +0.0     -17.0
+
+YEAR  another kind of entry: expiry fade orb fade 60m: 43 days, halves split at 2026-05-05
+  rule                                                 trades losing   day sum   change  1st half 2nd half  w/o 3 best  worst day
+  no rule                                                 43    26     +37.6     +0.0     +0.0     +0.0      +0.0     -19.1
+  same side after a loss                                  43    26     +37.6     +0.0     +0.0     +0.0      +0.0     -19.1
+
+WINDOW  the leader's recorded entries walked by fastlab: 27 days, halves split at 2026-11-09
+  rule                                                 trades losing   day sum   change  1st half 2nd half  w/o 3 best  worst day
+  no rule                                                157    87   +1439.1     +0.0     +0.0     +0.0      +0.0     -70.1
+  same side after a loss: skip                           112    61   +1346.0    -93.1    -89.6     -3.4     -55.6     -43.3
+  same side after a loss: buy the other side             154    87   +1348.1    -91.0   -371.4   +280.5    +297.6     -79.4
+  after any loss: buy the other side of the next signal   150    91    +516.9   -922.2   -526.1   -396.1     +40.6     -68.0
+  the other-side trades themselves: 34, won 11, mean +0.54 %, sum +18.2

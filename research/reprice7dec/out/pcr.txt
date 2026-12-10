@@ -1,0 +1,169 @@
+36 days 2026-10-19 to 2026-12-10; second half from 2026-11-16. 'supports' / 'against' are mirrored for puts.
+
+================ calls ================
+
+--- no reason, every 10th minute:  all  n=1239  +10% first 41.2%  -10% first 40.8%  30-min  -0.3%
+  R1 pcr rising 15 min                 supports n= 610  +10% first 41.6%  -10% first 39.5%  30-min  +1.8% | against n= 629  +10% first 40.7%  -10% first 42.0%  30-min  -2.4%
+                                         halves  n= 322  +10% first 39.8%  -10% fi / n= 288  +10% first 43.8%  -10% fi | n= 291  +10% first 37.8%  -10% fi / n= 338  +10% first 43.2%  -10% fi
+  R2 pcr rising 30 min                 supports n= 629  +10% first 39.9%  -10% first 41.8%  30-min  -0.3% | against n= 610  +10% first 42.5%  -10% first 39.7%  30-min  -0.4%
+                                         halves  n= 320  +10% first 37.8%  -10% fi / n= 309  +10% first 42.1%  -10% fi | n= 293  +10% first 39.9%  -10% fi / n= 317  +10% first 44.8%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n= 561  +10% first 40.8%  -10% first 40.3%  30-min  +1.3% | against n= 568  +10% first 41.5%  -10% first 41.5%  30-min  -1.7%
+                                         halves  n= 294  +10% first 39.5%  -10% fi / n= 267  +10% first 42.3%  -10% fi | n= 261  +10% first 39.1%  -10% fi / n= 307  +10% first 43.6%  -10% fi
+  R4 writers switch sides 15 min       supports n= 347  +10% first 43.5%  -10% first 42.1%  30-min  +1.1% | against n= 365  +10% first 43.3%  -10% first 42.2%  30-min  +0.3%
+                                         halves  n= 188  +10% first 43.1%  -10% fi / n= 159  +10% first 44.0%  -10% fi | n= 172  +10% first 44.2%  -10% fi / n= 193  +10% first 42.5%  -10% fi
+  R4b writers switch sides 30 min      supports n= 357  +10% first 41.7%  -10% first 42.0%  30-min  -0.8% | against n= 352  +10% first 46.3%  -10% first 38.1%  30-min  +2.0%
+                                         halves  n= 185  +10% first 41.6%  -10% fi / n= 172  +10% first 41.9%  -10% fi | n= 170  +10% first 44.1%  -10% fi / n= 182  +10% first 48.4%  -10% fi
+  R5 pcr level above 1                 supports n= 551  +10% first 41.0%  -10% first 43.9%  30-min  -1.0% | against n= 688  +10% first 41.3%  -10% first 38.2%  30-min  +0.2%
+                                         halves  n= 266  +10% first 39.5%  -10% fi / n= 285  +10% first 42.5%  -10% fi | n= 347  +10% first 38.3%  -10% fi / n= 341  +10% first 44.3%  -10% fi
+  R6 own option's OI falling (1 %)     supports n= 270  +10% first 34.4%  -10% first 34.1%  30-min  -1.1% | against n= 850  +10% first 43.3%  -10% first 43.1%  30-min  +0.2%
+                                         halves  n= 132  +10% first 36.4%  -10% fi / n= 138  +10% first 32.6%  -10% fi | n= 410  +10% first 39.5%  -10% fi / n= 440  +10% first 46.8%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n= 604  +10% first 41.2%  -10% first 42.2%  30-min  -0.2% | against n= 635  +10% first 41.1%  -10% first 39.4%  30-min  -0.5%
+                                         halves  n= 305  +10% first 38.7%  -10% fi / n= 299  +10% first 43.8%  -10% fi | n= 308  +10% first 39.0%  -10% fi / n= 327  +10% first 43.1%  -10% fi
+
+--- premium held up (plain):  all  n= 290  +10% first 40.0%  -10% first 43.8%  30-min  -4.0%
+  R1 pcr rising 15 min                 supports n= 139  +10% first 39.6%  -10% first 43.2%  30-min  -3.3% | against n= 151  +10% first 40.4%  -10% first 44.4%  30-min  -4.6%
+                                         halves  n=  71  +10% first 38.0%  -10% fi / n=  68  +10% first 41.2%  -10% fi | n=  63  +10% first 47.6%  -10% fi / n=  88  +10% first 35.2%  -10% fi
+  R2 pcr rising 30 min                 supports n= 140  +10% first 38.6%  -10% first 44.3%  30-min  -3.4% | against n= 150  +10% first 41.3%  -10% first 43.3%  30-min  -4.5%
+                                         halves  n=  70  +10% first 38.6%  -10% fi / n=  70  +10% first 38.6%  -10% fi | n=  64  +10% first 46.9%  -10% fi / n=  86  +10% first 37.2%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n= 129  +10% first 39.5%  -10% first 43.4%  30-min  -3.7% | against n= 136  +10% first 40.4%  -10% first 43.4%  30-min  -4.5%
+                                         halves  n=  64  +10% first 37.5%  -10% fi / n=  65  +10% first 41.5%  -10% fi | n=  57  +10% first 45.6%  -10% fi / n=  79  +10% first 36.7%  -10% fi
+  R4 writers switch sides 15 min       supports n=  93  +10% first 39.8%  -10% first 43.0%  30-min  -5.7% | against n=  90  +10% first 43.3%  -10% first 42.2%  30-min  -0.8%
+                                         halves  n=  50  +10% first 34.0%  -10% fi / n=  43  +10% first 46.5%  -10% fi | n=  36  +10% first 52.8%  -10% fi / n=  54  +10% first 37.0%  -10% fi
+  R4b writers switch sides 30 min      supports n=  93  +10% first 38.7%  -10% first 45.2%  30-min  -6.8% | against n=  97  +10% first 39.2%  -10% first 43.3%  30-min  -3.4%
+                                         halves  n=  48  +10% first 35.4%  -10% fi / n=  45  +10% first 42.2%  -10% fi | n=  38  +10% first 47.4%  -10% fi / n=  59  +10% first 33.9%  -10% fi
+  R5 pcr level above 1                 supports n= 135  +10% first 43.7%  -10% first 41.5%  30-min  -3.1% | against n= 155  +10% first 36.8%  -10% first 45.8%  30-min  -4.7%
+                                         halves  n=  62  +10% first 45.2%  -10% fi / n=  73  +10% first 42.5%  -10% fi | n=  72  +10% first 40.3%  -10% fi / n=  83  +10% first 33.7%  -10% fi
+  R6 own option's OI falling (1 %)     supports n=  72  +10% first 30.6%  -10% first 41.7%  30-min  -8.6% | against n= 197  +10% first 44.2%  -10% first 44.7%  30-min  -2.0%
+                                         halves  n=  35  +10% first 31.4%  -10% fi / n=  37  +10% first 29.7%  -10% fi | n=  86  +10% first 46.5%  -10% fi / n= 111  +10% first 42.3%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n= 141  +10% first 44.0%  -10% first 41.8%  30-min  -1.4% | against n= 149  +10% first 36.2%  -10% first 45.6%  30-min  -6.4%
+                                         halves  n=  68  +10% first 42.6%  -10% fi / n=  73  +10% first 45.2%  -10% fi | n=  66  +10% first 42.4%  -10% fi / n=  83  +10% first 31.3%  -10% fi
+
+--- narrower form (forward and volatility both up 2+):  all  n=  51  +10% first 49.0%  -10% first 31.4%  30-min -10.5%
+  R1 pcr rising 15 min                 supports n=  24  +10% first 58.3%  -10% first 20.8%  30-min  -9.1% | against n=  27  +10% first 40.7%  -10% first 40.7%  30-min -11.7%
+                                         halves  n=  10  +10% first 60.0%  -10% fi / n=  14  +10% first 57.1%  -10% fi | n=  10  +10% first 40.0%  -10% fi / n=  17  +10% first 41.2%  -10% fi
+  R2 pcr rising 30 min                 supports n=  26  +10% first 57.7%  -10% first 23.1%  30-min  -5.2% | against n=  25  +10% first 40.0%  -10% first 40.0%  30-min -16.0%
+                                         halves  n=  12  +10% first 50.0%  -10% fi / n=  14  +10% first 64.3%  -10% fi | n=   8  +10% first 50.0%  -10% fi / n=  17  +10% first 35.3%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n=  22  +10% first 63.6%  -10% first 18.2%  30-min  -9.8% | against n=  24  +10% first 37.5%  -10% first 41.7%  30-min -12.2%
+                                         halves  n=   8  +10% first 75.0%  -10% fi / n=  14  +10% first 57.1%  -10% fi | n=   8  +10% first 37.5%  -10% fi / n=  16  +10% first 37.5%  -10% fi
+  R4 writers switch sides 15 min       supports n=  14  +10% first 64.3%  -10% first 21.4%  30-min  +4.8% | against n=  17  +10% first 47.1%  -10% first 41.2%  30-min  +0.1%
+                                         halves  n=   6  +10% first 66.7%  -10% fi / n=   8  +10% first 62.5%  -10% fi | n=   4  +10% first 50.0%  -10% fi / n=  13  +10% first 46.2%  -10% fi
+  R4b writers switch sides 30 min      supports n=  16  +10% first 62.5%  -10% first 18.8%  30-min  -1.0% | against n=  19  +10% first 31.6%  -10% first 42.1%  30-min -15.6%
+                                         halves  n=   9  +10% first 55.6%  -10% fi / n=   7  +10% first 71.4%  -10% fi | n=   6  +10% first 33.3%  -10% fi / n=  13  +10% first 30.8%  -10% fi
+  R5 pcr level above 1                 supports n=  23  +10% first 39.1%  -10% first 34.8%  30-min -15.9% | against n=  28  +10% first 57.1%  -10% first 28.6%  30-min  -6.1%
+                                         halves  n=   7  +10% first 28.6%  -10% fi / n=  16  +10% first 43.8%  -10% fi | n=  13  +10% first 61.5%  -10% fi / n=  15  +10% first 53.3%  -10% fi
+  R6 own option's OI falling (1 %)     supports n=  18  +10% first 66.7%  -10% first 11.1%  30-min -26.9% | against n=  32  +10% first 40.6%  -10% first 40.6%  30-min  -1.4%
+                                         halves  n=   8  +10% first 75.0%  -10% fi / n=  10  +10% first 60.0%  -10% fi | n=  11  +10% first 36.4%  -10% fi / n=  21  +10% first 42.9%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n=  23  +10% first 65.2%  -10% first 17.4%  30-min -13.4% | against n=  28  +10% first 35.7%  -10% first 42.9%  30-min  -8.1%
+                                         halves  n=   7  +10% first 71.4%  -10% fi / n=  16  +10% first 62.5%  -10% fi | n=  13  +10% first 38.5%  -10% fi / n=  15  +10% first 33.3%  -10% fi
+
+================ puts ================
+
+--- no reason, every 10th minute:  all  n=1238  +10% first 37.4%  -10% first 47.1%  30-min  -1.3%
+  R1 pcr rising 15 min                 supports n= 625  +10% first 39.0%  -10% first 48.5%  30-min  -2.4% | against n= 613  +10% first 35.7%  -10% first 45.7%  30-min  -0.2%
+                                         halves  n= 291  +10% first 39.9%  -10% fi / n= 334  +10% first 38.3%  -10% fi | n= 325  +10% first 37.5%  -10% fi / n= 288  +10% first 33.7%  -10% fi
+  R2 pcr rising 30 min                 supports n= 607  +10% first 37.2%  -10% first 49.8%  30-min  -4.0% | against n= 631  +10% first 37.6%  -10% first 44.5%  30-min  +1.3%
+                                         halves  n= 293  +10% first 37.9%  -10% fi / n= 314  +10% first 36.6%  -10% fi | n= 323  +10% first 39.3%  -10% fi / n= 308  +10% first 35.7%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n= 564  +10% first 38.3%  -10% first 49.8%  30-min  -2.7% | against n= 564  +10% first 36.3%  -10% first 44.5%  30-min  +0.2%
+                                         halves  n= 261  +10% first 39.5%  -10% fi / n= 303  +10% first 37.3%  -10% fi | n= 297  +10% first 38.4%  -10% fi / n= 267  +10% first 34.1%  -10% fi
+  R4 writers switch sides 15 min       supports n= 365  +10% first 35.6%  -10% first 54.0%  30-min  -3.3% | against n= 348  +10% first 36.2%  -10% first 47.7%  30-min  -0.3%
+                                         halves  n= 172  +10% first 35.5%  -10% fi / n= 193  +10% first 35.8%  -10% fi | n= 189  +10% first 38.1%  -10% fi / n= 159  +10% first 34.0%  -10% fi
+  R4b writers switch sides 30 min      supports n= 350  +10% first 36.6%  -10% first 52.3%  30-min  -4.2% | against n= 358  +10% first 37.4%  -10% first 44.7%  30-min  +0.6%
+                                         halves  n= 170  +10% first 35.9%  -10% fi / n= 180  +10% first 37.2%  -10% fi | n= 186  +10% first 40.3%  -10% fi / n= 172  +10% first 34.3%  -10% fi
+  R5 pcr level above 1                 supports n= 689  +10% first 34.7%  -10% first 46.4%  30-min  -0.6% | against n= 549  +10% first 40.8%  -10% first 47.9%  30-min  -2.2%
+                                         halves  n= 349  +10% first 35.0%  -10% fi / n= 340  +10% first 34.4%  -10% fi | n= 267  +10% first 43.4%  -10% fi / n= 282  +10% first 38.3%  -10% fi
+  R6 own option's OI falling (1 %)     supports n= 253  +10% first 29.2%  -10% first 44.3%  30-min  -3.9% | against n= 868  +10% first 39.4%  -10% first 48.7%  30-min  -0.2%
+                                         halves  n= 109  +10% first 26.6%  -10% fi / n= 144  +10% first 31.2%  -10% fi | n= 442  +10% first 41.0%  -10% fi / n= 426  +10% first 37.8%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n= 635  +10% first 37.0%  -10% first 48.3%  30-min  -3.5% | against n= 603  +10% first 37.8%  -10% first 45.8%  30-min  +1.0%
+                                         halves  n= 309  +10% first 36.9%  -10% fi / n= 326  +10% first 37.1%  -10% fi | n= 307  +10% first 40.4%  -10% fi / n= 296  +10% first 35.1%  -10% fi
+
+--- premium held up (plain):  all  n= 244  +10% first 39.8%  -10% first 47.5%  30-min  -2.8%
+  R1 pcr rising 15 min                 supports n= 121  +10% first 43.0%  -10% first 47.1%  30-min  -1.2% | against n= 123  +10% first 36.6%  -10% first 48.0%  30-min  -4.3%
+                                         halves  n=  52  +10% first 40.4%  -10% fi / n=  69  +10% first 44.9%  -10% fi | n=  70  +10% first 37.1%  -10% fi / n=  53  +10% first 35.8%  -10% fi
+  R2 pcr rising 30 min                 supports n= 110  +10% first 42.7%  -10% first 47.3%  30-min  -5.2% | against n= 134  +10% first 37.3%  -10% first 47.8%  30-min  -0.8%
+                                         halves  n=  52  +10% first 40.4%  -10% fi / n=  58  +10% first 44.8%  -10% fi | n=  70  +10% first 37.1%  -10% fi / n=  64  +10% first 37.5%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n= 108  +10% first 42.6%  -10% first 49.1%  30-min  -1.8% | against n= 119  +10% first 37.0%  -10% first 45.4%  30-min  -3.2%
+                                         halves  n=  46  +10% first 39.1%  -10% fi / n=  62  +10% first 45.2%  -10% fi | n=  67  +10% first 37.3%  -10% fi / n=  52  +10% first 36.5%  -10% fi
+  R4 writers switch sides 15 min       supports n=  75  +10% first 42.7%  -10% first 52.0%  30-min  -3.2% | against n=  80  +10% first 40.0%  -10% first 47.5%  30-min  -1.7%
+                                         halves  n=  32  +10% first 40.6%  -10% fi / n=  43  +10% first 44.2%  -10% fi | n=  41  +10% first 39.0%  -10% fi / n=  39  +10% first 41.0%  -10% fi
+  R4b writers switch sides 30 min      supports n=  71  +10% first 46.5%  -10% first 46.5%  30-min  -6.7% | against n=  74  +10% first 33.8%  -10% first 48.6%  30-min  -4.2%
+                                         halves  n=  37  +10% first 40.5%  -10% fi / n=  34  +10% first 52.9%  -10% fi | n=  37  +10% first 40.5%  -10% fi / n=  37  +10% first 27.0%  -10% fi
+  R5 pcr level above 1                 supports n= 131  +10% first 39.7%  -10% first 47.3%  30-min  -2.4% | against n= 113  +10% first 39.8%  -10% first 47.8%  30-min  -3.2%
+                                         halves  n=  68  +10% first 38.2%  -10% fi / n=  63  +10% first 41.3%  -10% fi | n=  54  +10% first 38.9%  -10% fi / n=  59  +10% first 40.7%  -10% fi
+  R6 own option's OI falling (1 %)     supports n=  63  +10% first 34.9%  -10% first 42.9%  30-min  -0.9% | against n= 154  +10% first 42.9%  -10% first 49.4%  30-min  -3.0%
+                                         halves  n=  29  +10% first 31.0%  -10% fi / n=  34  +10% first 38.2%  -10% fi | n=  78  +10% first 44.9%  -10% fi / n=  76  +10% first 40.8%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n= 123  +10% first 41.5%  -10% first 45.5%  30-min  -2.3% | against n= 121  +10% first 38.0%  -10% first 49.6%  30-min  -3.2%
+                                         halves  n=  57  +10% first 38.6%  -10% fi / n=  66  +10% first 43.9%  -10% fi | n=  65  +10% first 38.5%  -10% fi / n=  56  +10% first 37.5%  -10% fi
+
+--- narrower form (forward and volatility both up 2+):  all  n=  31  +10% first 38.7%  -10% first 45.2%  30-min -10.2%
+  R1 pcr rising 15 min                 supports n=  19  +10% first 36.8%  -10% first 52.6%  30-min  -6.5% | against n=  12  +10% first 41.7%  -10% first 33.3%  30-min -16.2%
+                                         halves  n=   7  +10% first 57.1%  -10% fi / n=  12  +10% first 25.0%  -10% fi | n=   8  +10% first 62.5%  -10% fi / n=   4  +10% first  0.0%  -10% fi
+  R2 pcr rising 30 min                 supports n=  13  +10% first 46.2%  -10% first 46.2%  30-min -12.2% | against n=  18  +10% first 33.3%  -10% first 44.4%  30-min  -8.8%
+                                         halves  n=   6  +10% first 83.3%  -10% fi / n=   7  +10% first 14.3%  -10% fi | n=   9  +10% first 44.4%  -10% fi / n=   9  +10% first 22.2%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n=  18  +10% first 38.9%  -10% first 50.0%  30-min  -6.5% | against n=  12  +10% first 41.7%  -10% first 33.3%  30-min -16.2%
+                                         halves  n=   7  +10% first 57.1%  -10% fi / n=  11  +10% first 27.3%  -10% fi | n=   8  +10% first 62.5%  -10% fi / n=   4  +10% first  0.0%  -10% fi
+  R4 writers switch sides 15 min       supports n=  14  +10% first 35.7%  -10% first 64.3%  30-min  -9.9% | against n=   7  +10% first 28.6%  -10% first 42.9%  30-min -14.4%
+                                         halves  n=   6  +10% first 50.0%  -10% fi / n=   8  +10% first 25.0%  -10% fi | n=   4  +10% first 50.0%  -10% fi / n=   3  +10% first  0.0%  -10% fi
+  R4b writers switch sides 30 min      supports n=   8  +10% first 50.0%  -10% first 50.0%  30-min -16.8% | against n=   7  +10% first 28.6%  -10% first 57.1%  30-min -14.5%
+                                         halves  n=   4  +10% first 75.0%  -10% fi / n=   4  +10% first 25.0%  -10% fi | n=   4  +10% first 50.0%  -10% fi / n=   3  +10% first  0.0%  -10% fi
+  R5 pcr level above 1                 supports n=  15  +10% first 40.0%  -10% first 53.3%  30-min  -4.9% | against n=  16  +10% first 37.5%  -10% first 37.5%  30-min -15.3%
+                                         halves  n=   7  +10% first 57.1%  -10% fi / n=   8  +10% first 25.0%  -10% fi | n=   8  +10% first 62.5%  -10% fi / n=   8  +10% first 12.5%  -10% fi
+  R6 own option's OI falling (1 %)     supports n=  12  +10% first 25.0%  -10% first 50.0%  30-min  -8.0% | against n=  14  +10% first 50.0%  -10% first 50.0%  30-min -11.7%
+                                         halves  n=   2  +10% first 50.0%  -10% fi / n=  10  +10% first 20.0%  -10% fi | n=  10  +10% first 60.0%  -10% fi / n=   4  +10% first 25.0%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n=  18  +10% first 44.4%  -10% first 50.0%  30-min  -9.6% | against n=  13  +10% first 30.8%  -10% first 38.5%  30-min -11.2%
+                                         halves  n=   7  +10% first 71.4%  -10% fi / n=  11  +10% first 27.3%  -10% fi | n=   8  +10% first 50.0%  -10% fi / n=   5  +10% first  0.0%  -10% fi
+
+================ calls and puts ================
+
+--- no reason, every 10th minute:  all  n=2477  +10% first 39.3%  -10% first 43.9%  30-min  -0.8%
+  R1 pcr rising 15 min                 supports n=1235  +10% first 40.3%  -10% first 44.0%  30-min  -0.3% | against n=1242  +10% first 38.2%  -10% first 43.8%  30-min  -1.3%
+                                         halves  n= 613  +10% first 39.8%  -10% fi / n= 622  +10% first 40.8%  -10% fi | n= 616  +10% first 37.7%  -10% fi / n= 626  +10% first 38.8%  -10% fi
+  R2 pcr rising 30 min                 supports n=1236  +10% first 38.6%  -10% first 45.7%  30-min  -2.1% | against n=1241  +10% first 40.0%  -10% first 42.1%  30-min  +0.5%
+                                         halves  n= 613  +10% first 37.8%  -10% fi / n= 623  +10% first 39.3%  -10% fi | n= 616  +10% first 39.6%  -10% fi / n= 625  +10% first 40.3%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n=1125  +10% first 39.6%  -10% first 45.1%  30-min  -0.7% | against n=1132  +10% first 39.0%  -10% first 43.0%  30-min  -0.8%
+                                         halves  n= 555  +10% first 39.5%  -10% fi / n= 570  +10% first 39.6%  -10% fi | n= 558  +10% first 38.7%  -10% fi / n= 574  +10% first 39.2%  -10% fi
+  R4 writers switch sides 15 min       supports n= 712  +10% first 39.5%  -10% first 48.2%  30-min  -1.2% | against n= 713  +10% first 39.8%  -10% first 44.9%  30-min  +0.0%
+                                         halves  n= 360  +10% first 39.4%  -10% fi / n= 352  +10% first 39.5%  -10% fi | n= 361  +10% first 41.0%  -10% fi / n= 352  +10% first 38.6%  -10% fi
+  R4b writers switch sides 30 min      supports n= 707  +10% first 39.2%  -10% first 47.1%  30-min  -2.5% | against n= 710  +10% first 41.8%  -10% first 41.4%  30-min  +1.3%
+                                         halves  n= 355  +10% first 38.9%  -10% fi / n= 352  +10% first 39.5%  -10% fi | n= 356  +10% first 42.1%  -10% fi / n= 354  +10% first 41.5%  -10% fi
+  R5 pcr level above 1                 supports n=1240  +10% first 37.5%  -10% first 45.3%  30-min  -0.8% | against n=1237  +10% first 41.1%  -10% first 42.5%  30-min  -0.9%
+                                         halves  n= 615  +10% first 36.9%  -10% fi / n= 625  +10% first 38.1%  -10% fi | n= 614  +10% first 40.6%  -10% fi / n= 623  +10% first 41.6%  -10% fi
+  R6 own option's OI falling (1 %)     supports n= 523  +10% first 31.9%  -10% first 39.0%  30-min  -2.4% | against n=1718  +10% first 41.3%  -10% first 45.9%  30-min  -0.0%
+                                         halves  n= 241  +10% first 32.0%  -10% fi / n= 282  +10% first 31.9%  -10% fi | n= 852  +10% first 40.3%  -10% fi / n= 866  +10% first 42.4%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n=1239  +10% first 39.1%  -10% first 45.4%  30-min  -1.9% | against n=1238  +10% first 39.5%  -10% first 42.5%  30-min  +0.2%
+                                         halves  n= 614  +10% first 37.8%  -10% fi / n= 625  +10% first 40.3%  -10% fi | n= 615  +10% first 39.7%  -10% fi / n= 623  +10% first 39.3%  -10% fi
+
+--- premium held up (plain):  all  n= 534  +10% first 39.9%  -10% first 45.5%  30-min  -3.4%
+  R1 pcr rising 15 min                 supports n= 260  +10% first 41.2%  -10% first 45.0%  30-min  -2.3% | against n= 274  +10% first 38.7%  -10% first 46.0%  30-min  -4.4%
+                                         halves  n= 123  +10% first 39.0%  -10% fi / n= 137  +10% first 43.1%  -10% fi | n= 133  +10% first 42.1%  -10% fi / n= 141  +10% first 35.5%  -10% fi
+  R2 pcr rising 30 min                 supports n= 250  +10% first 40.4%  -10% first 45.6%  30-min  -4.2% | against n= 284  +10% first 39.4%  -10% first 45.4%  30-min  -2.8%
+                                         halves  n= 122  +10% first 39.3%  -10% fi / n= 128  +10% first 41.4%  -10% fi | n= 134  +10% first 41.8%  -10% fi / n= 150  +10% first 37.3%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n= 237  +10% first 40.9%  -10% first 46.0%  30-min  -2.8% | against n= 255  +10% first 38.8%  -10% first 44.3%  30-min  -3.9%
+                                         halves  n= 110  +10% first 38.2%  -10% fi / n= 127  +10% first 43.3%  -10% fi | n= 124  +10% first 41.1%  -10% fi / n= 131  +10% first 36.6%  -10% fi
+  R4 writers switch sides 15 min       supports n= 168  +10% first 41.1%  -10% first 47.0%  30-min  -4.6% | against n= 170  +10% first 41.8%  -10% first 44.7%  30-min  -1.2%
+                                         halves  n=  82  +10% first 36.6%  -10% fi / n=  86  +10% first 45.3%  -10% fi | n=  77  +10% first 45.5%  -10% fi / n=  93  +10% first 38.7%  -10% fi
+  R4b writers switch sides 30 min      supports n= 164  +10% first 42.1%  -10% first 45.7%  30-min  -6.8% | against n= 171  +10% first 36.8%  -10% first 45.6%  30-min  -3.8%
+                                         halves  n=  85  +10% first 37.6%  -10% fi / n=  79  +10% first 46.8%  -10% fi | n=  75  +10% first 44.0%  -10% fi / n=  96  +10% first 31.2%  -10% fi
+  R5 pcr level above 1                 supports n= 266  +10% first 41.7%  -10% first 44.4%  30-min  -2.7% | against n= 268  +10% first 38.1%  -10% first 46.6%  30-min  -4.1%
+                                         halves  n= 130  +10% first 41.5%  -10% fi / n= 136  +10% first 41.9%  -10% fi | n= 126  +10% first 39.7%  -10% fi / n= 142  +10% first 36.6%  -10% fi
+  R6 own option's OI falling (1 %)     supports n= 135  +10% first 32.6%  -10% first 42.2%  30-min  -5.0% | against n= 351  +10% first 43.6%  -10% first 46.7%  30-min  -2.4%
+                                         halves  n=  64  +10% first 31.2%  -10% fi / n=  71  +10% first 33.8%  -10% fi | n= 164  +10% first 45.7%  -10% fi / n= 187  +10% first 41.7%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n= 264  +10% first 42.8%  -10% first 43.6%  30-min  -1.8% | against n= 270  +10% first 37.0%  -10% first 47.4%  30-min  -5.0%
+                                         halves  n= 125  +10% first 40.8%  -10% fi / n= 139  +10% first 44.6%  -10% fi | n= 131  +10% first 40.5%  -10% fi / n= 139  +10% first 33.8%  -10% fi
+
+--- narrower form (forward and volatility both up 2+):  all  n=  82  +10% first 45.1%  -10% first 36.6%  30-min -10.4%
+  R1 pcr rising 15 min                 supports n=  43  +10% first 48.8%  -10% first 34.9%  30-min  -8.0% | against n=  39  +10% first 41.0%  -10% first 38.5%  30-min -13.1%
+                                         halves  n=  17  +10% first 58.8%  -10% fi / n=  26  +10% first 42.3%  -10% fi | n=  18  +10% first 50.0%  -10% fi / n=  21  +10% first 33.3%  -10% fi
+  R2 pcr rising 30 min                 supports n=  39  +10% first 53.8%  -10% first 30.8%  30-min  -7.5% | against n=  43  +10% first 37.2%  -10% first 41.9%  30-min -13.0%
+                                         halves  n=  18  +10% first 61.1%  -10% fi / n=  21  +10% first 47.6%  -10% fi | n=  17  +10% first 47.1%  -10% fi / n=  26  +10% first 30.8%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n=  40  +10% first 52.5%  -10% first 32.5%  30-min  -8.3% | against n=  36  +10% first 38.9%  -10% first 38.9%  30-min -13.5%
+                                         halves  n=  15  +10% first 66.7%  -10% fi / n=  25  +10% first 44.0%  -10% fi | n=  16  +10% first 50.0%  -10% fi / n=  20  +10% first 30.0%  -10% fi
+  R4 writers switch sides 15 min       supports n=  28  +10% first 50.0%  -10% first 42.9%  30-min  -2.6% | against n=  24  +10% first 41.7%  -10% first 41.7%  30-min  -4.2%
+                                         halves  n=  12  +10% first 58.3%  -10% fi / n=  16  +10% first 43.8%  -10% fi | n=   8  +10% first 50.0%  -10% fi / n=  16  +10% first 37.5%  -10% fi
+  R4b writers switch sides 30 min      supports n=  24  +10% first 58.3%  -10% first 29.2%  30-min  -6.3% | against n=  26  +10% first 30.8%  -10% first 46.2%  30-min -15.3%
+                                         halves  n=  13  +10% first 61.5%  -10% fi / n=  11  +10% first 54.5%  -10% fi | n=  10  +10% first 40.0%  -10% fi / n=  16  +10% first 25.0%  -10% fi
+  R5 pcr level above 1                 supports n=  38  +10% first 39.5%  -10% first 42.1%  30-min -11.5% | against n=  44  +10% first 50.0%  -10% first 31.8%  30-min  -9.4%
+                                         halves  n=  14  +10% first 42.9%  -10% fi / n=  24  +10% first 37.5%  -10% fi | n=  21  +10% first 61.9%  -10% fi / n=  23  +10% first 39.1%  -10% fi
+  R6 own option's OI falling (1 %)     supports n=  30  +10% first 50.0%  -10% first 26.7%  30-min -19.3% | against n=  46  +10% first 43.5%  -10% first 43.5%  30-min  -4.5%
+                                         halves  n=  10  +10% first 70.0%  -10% fi / n=  20  +10% first 40.0%  -10% fi | n=  21  +10% first 47.6%  -10% fi / n=  25  +10% first 40.0%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n=  41  +10% first 56.1%  -10% first 31.7%  30-min -11.7% | against n=  41  +10% first 34.1%  -10% first 41.5%  30-min  -9.1%
+                                         halves  n=  14  +10% first 71.4%  -10% fi / n=  27  +10% first 48.1%  -10% fi | n=  21  +10% first 42.9%  -10% fi / n=  20  +10% first 25.0%  -10% fi

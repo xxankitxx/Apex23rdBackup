@@ -1,0 +1,63 @@
+33 days 2026-10-19 to 2026-12-07; skipped []; second half starts 2026-11-12
+
+===== CE =====
+no reason, every 10th minute        n=1202  +10% first 43.0%  -10% first 40.8%  neither 16.1%  mean 30-min +0.74%  median best +10.9%
+   first half                       n= 580  +10% first 42.4%  -10% first 42.1%  neither 15.5%  mean 30-min +2.14%  median best +12.1%
+   second half                      n= 622  +10% first 43.6%  -10% first 39.7%  neither 16.7%  mean 30-min -0.57%  median best +10.2%
+a revisit, not held (nearest strike) n=7019  +10% first 41.7%  -10% first 44.1%  neither 14.2%  mean 30-min +1.15%  median best +10.8%
+a revisit, cheaper than fair by the bar n=2386  +10% first 43.0%  -10% first 43.0%  neither 14.0%  mean 30-min +1.69%  median best +11.1%
+HELD, episode start                              n= 289  +10% first 43.6%  -10% first 42.9%  neither 13.5%  mean 30-min -3.74%  median best +10.7%
+      halves: n= 133  +10% first 46.6%  -10% fir | n= 156  +10% first 41.0%  -10% fir | normal days n= 221  +10% first 40.3%  -10% fir | expiry n=  68  +10% first 54.4%  -10% fir
+HELD + dearer than every earlier visit (>=3)     n= 160  +10% first 46.2%  -10% first 41.2%  neither 12.5%  mean 30-min -4.82%  median best +11.9%
+      halves: n=  69  +10% first 53.6%  -10% fir | n=  91  +10% first 40.7%  -10% fir | normal days n= 111  +10% first 42.3%  -10% fir | expiry n=  49  +10% first 55.1%  -10% fir
+HELD + extra >= 3                                n= 230  +10% first 40.4%  -10% first 46.1%  neither 13.5%  mean 30-min -4.55%  median best +10.4%
+      halves: n=  98  +10% first 41.8%  -10% fir | n= 132  +10% first 39.4%  -10% fir | normal days n= 179  +10% first 40.2%  -10% fir | expiry n=  51  +10% first 41.2%  -10% fir
+HELD + extra >= 5                                n= 131  +10% first 38.9%  -10% first 45.0%  neither 16.0%  mean 30-min -4.62%  median best  +9.6%
+      halves: n=  52  +10% first 40.4%  -10% fir | n=  79  +10% first 38.0%  -10% fir | normal days n= 105  +10% first 35.2%  -10% fir | expiry n=  26  +10% first 53.8%  -10% fir
+HELD + extra >= 5 + every visit (>=3)            n=  73  +10% first 37.0%  -10% first 52.1%  neither 11.0%  mean 30-min -6.59%  median best  +7.3%
+      halves: n=  29  +10% first 44.8%  -10% fir | n=  44  +10% first 31.8%  -10% fir | normal days n=  55  +10% first 29.1%  -10% fir | expiry n=  18  +10% first 61.1%  -10% fir
+HELD kind lean                                   n= 266  +10% first 42.9%  -10% first 42.5%  neither 14.7%  mean 30-min -2.87%  median best +10.5%
+      halves: n= 119  +10% first 42.9%  -10% fir | n= 147  +10% first 42.9%  -10% fir | normal days n= 213  +10% first 39.4%  -10% fir | expiry n=  53  +10% first 56.6%  -10% fir
+HELD kind both                                   n=  52  +10% first 50.0%  -10% first 40.4%  neither  9.6%  mean 30-min -7.70%  median best +18.2%
+      halves: n=  28  +10% first 42.9%  -10% fir | n=  24  +10% first 58.3%  -10% fir | normal days n=  24  +10% first 54.2%  -10% fir | expiry n=  28  +10% first 46.4%  -10% fir
+HELD kind alone                                  n=  78  +10% first 41.0%  -10% first 46.2%  neither 12.8%  mean 30-min -2.24%  median best +13.0%
+      halves: n=  33  +10% first 36.4%  -10% fir | n=  45  +10% first 44.4%  -10% fir | normal days n=  50  +10% first 44.0%  -10% fir | expiry n=  28  +10% first 35.7%  -10% fir
+HELD + vol part >= 2                             n=  77  +10% first 49.4%  -10% first 37.7%  neither 13.0%  mean 30-min -10.97%  median best +18.8%
+      halves: n=  39  +10% first 48.7%  -10% fir | n=  38  +10% first 50.0%  -10% fir | normal days n=  43  +10% first 51.2%  -10% fir | expiry n=  34  +10% first 47.1%  -10% fir
+HELD + basis part >= 2 + vol part >= 2           n=  56  +10% first 55.4%  -10% first 30.4%  neither 14.3%  mean 30-min -9.13%  median best +18.2%
+      halves: n=  22  +10% first 54.5%  -10% fir | n=  34  +10% first 55.9%  -10% fir | normal days n=  35  +10% first 60.0%  -10% fir | expiry n=  21  +10% first 47.6%  -10% fir
+HELD after a dip (index came back from below)    n= 223  +10% first 47.1%  -10% first 39.9%  neither 13.0%  mean 30-min -1.23%  median best +11.3%
+      halves: n= 100  +10% first 47.0%  -10% fir | n= 123  +10% first 47.2%  -10% fir | normal days n= 175  +10% first 44.0%  -10% fir | expiry n=  48  +10% first 58.3%  -10% fir
+HELD after a rise (index came back from above)   n= 196  +10% first 36.7%  -10% first 49.5%  neither 13.8%  mean 30-min -2.69%  median best  +9.2%
+      halves: n=  83  +10% first 36.1%  -10% fir | n= 113  +10% first 37.2%  -10% fir | normal days n= 152  +10% first 34.9%  -10% fir | expiry n=  44  +10% first 43.2%  -10% fir
+
+===== PE =====
+no reason, every 10th minute        n=1202  +10% first 36.5%  -10% first 49.2%  neither 14.3%  mean 30-min -2.27%  median best  +9.2%
+   first half                       n= 583  +10% first 38.9%  -10% first 47.5%  neither 13.6%  mean 30-min -4.46%  median best  +9.9%
+   second half                      n= 619  +10% first 34.2%  -10% first 50.7%  neither 15.0%  mean 30-min -0.20%  median best  +8.8%
+a revisit, not held (nearest strike) n=7302  +10% first 41.2%  -10% first 47.8%  neither 11.0%  mean 30-min -2.31%  median best +10.4%
+a revisit, cheaper than fair by the bar n=3028  +10% first 40.8%  -10% first 47.4%  neither 11.8%  mean 30-min -2.08%  median best  +9.9%
+HELD, episode start                              n= 231  +10% first 38.1%  -10% first 49.8%  neither 12.1%  mean 30-min -3.45%  median best  +9.3%
+      halves: n= 115  +10% first 38.3%  -10% fir | n= 116  +10% first 37.9%  -10% fir | normal days n= 177  +10% first 33.9%  -10% fir | expiry n=  54  +10% first 51.9%  -10% fir
+HELD + dearer than every earlier visit (>=3)     n= 133  +10% first 41.4%  -10% first 47.4%  neither 11.3%  mean 30-min -4.07%  median best +10.0%
+      halves: n=  66  +10% first 39.4%  -10% fir | n=  67  +10% first 43.3%  -10% fir | normal days n= 101  +10% first 37.6%  -10% fir | expiry n=  32  +10% first 53.1%  -10% fir
+HELD + extra >= 3                                n= 171  +10% first 39.8%  -10% first 46.2%  neither 14.0%  mean 30-min -1.56%  median best  +8.3%
+      halves: n=  86  +10% first 34.9%  -10% fir | n=  85  +10% first 44.7%  -10% fir | normal days n= 136  +10% first 33.8%  -10% fir | expiry n=  35  +10% first 62.9%  -10% fir
+HELD + extra >= 5                                n=  73  +10% first 31.5%  -10% first 47.9%  neither 20.5%  mean 30-min -5.45%  median best  +6.7%
+      halves: n=  35  +10% first 25.7%  -10% fir | n=  38  +10% first 36.8%  -10% fir | normal days n=  60  +10% first 28.3%  -10% fir | expiry n=  13  +10% first 46.2%  -10% fir
+HELD + extra >= 5 + every visit (>=3)            n=  40  +10% first 32.5%  -10% first 55.0%  neither 12.5%  mean 30-min -2.50%  median best  +8.1%
+      halves: n=  20  +10% first 20.0%  -10% fir | n=  20  +10% first 45.0%  -10% fir | normal days n=  31  +10% first 29.0%  -10% fir | expiry n=   9  +10% first 44.4%  -10% fir
+HELD kind lean                                   n= 210  +10% first 36.7%  -10% first 50.0%  neither 13.3%  mean 30-min -2.50%  median best  +8.1%
+      halves: n= 104  +10% first 35.6%  -10% fir | n= 106  +10% first 37.7%  -10% fir | normal days n= 166  +10% first 31.9%  -10% fir | expiry n=  44  +10% first 54.5%  -10% fir
+HELD kind both                                   n=  48  +10% first 41.7%  -10% first 58.3%  neither  0.0%  mean 30-min -9.87%  median best +13.4%
+      halves: n=  25  +10% first 40.0%  -10% fir | n=  23  +10% first 43.5%  -10% fir | normal days n=  26  +10% first 38.5%  -10% fir | expiry n=  22  +10% first 45.5%  -10% fir
+HELD kind alone                                  n=  79  +10% first 32.9%  -10% first 57.0%  neither 10.1%  mean 30-min -11.00%  median best  +9.5%
+      halves: n=  44  +10% first 38.6%  -10% fir | n=  35  +10% first 25.7%  -10% fir | normal days n=  54  +10% first 31.5%  -10% fir | expiry n=  25  +10% first 36.0%  -10% fir
+HELD + vol part >= 2                             n=  58  +10% first 39.7%  -10% first 55.2%  neither  5.2%  mean 30-min -8.80%  median best +10.7%
+      halves: n=  32  +10% first 40.6%  -10% fir | n=  26  +10% first 38.5%  -10% fir | normal days n=  37  +10% first 32.4%  -10% fir | expiry n=  21  +10% first 52.4%  -10% fir
+HELD + basis part >= 2 + vol part >= 2           n=  30  +10% first 43.3%  -10% first 46.7%  neither 10.0%  mean 30-min -11.05%  median best  +9.5%
+      halves: n=  16  +10% first 56.2%  -10% fir | n=  14  +10% first 28.6%  -10% fir | normal days n=  22  +10% first 31.8%  -10% fir | expiry n=   8  +10% first 75.0%  -10% fir
+HELD after a dip (index came back from below)    n= 158  +10% first 38.0%  -10% first 50.0%  neither 12.0%  mean 30-min -3.90%  median best  +9.3%
+      halves: n=  72  +10% first 38.9%  -10% fir | n=  86  +10% first 37.2%  -10% fir | normal days n= 123  +10% first 34.1%  -10% fir | expiry n=  35  +10% first 51.4%  -10% fir
+HELD after a rise (index came back from above)   n= 176  +10% first 38.1%  -10% first 52.3%  neither  9.7%  mean 30-min -4.38%  median best  +9.9%
+      halves: n=  85  +10% first 40.0%  -10% fir | n=  91  +10% first 36.3%  -10% fir | normal days n= 131  +10% first 37.4%  -10% fir | expiry n=  45  +10% first 40.0%  -10% fir

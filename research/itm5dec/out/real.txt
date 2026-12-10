@@ -1,0 +1,19 @@
+
+NORMAL SESSIONS: 372 sessions with real option bars, 2024-11-18 to 2026-10-16 (halves split at 2025-11-03)
+book                           trades losing  lost  a trade   day sum  1st half  2nd half up days  down
+E1 triple                        2941   2041   69%   -0.35%   -1320.3    -579.0    -741.3     145   227
+E1 triple MIRROR                 2910   1992   68%   -0.63%   -1745.6    -456.3   -1289.3     124   248
+E5 itm_avwap                     2969   2069   70%   -0.37%   -1217.7    -545.1    -672.6     144   228
+E5 itm_avwap MIRROR              2902   1965   68%   -0.39%   -1031.0    +142.4   -1173.3     137   235
+E6 itm_vwap + fut_vwap           1824   1245   68%   -0.32%    -465.8    +158.8    -624.6     144   226
+E6 itm_vwap + fut_vwap MIRROR    1590   1106   70%   -0.39%    -621.6    -213.6    -407.9     129   241
+leader's pattern                 1312    923   70%   -0.59%   -1005.9    -466.7    -539.2     129   214
+
+EXPIRY DAYS: 101 sessions with real option bars, 2024-11-14 to 2026-10-13 (halves split at 2025-10-28)
+book                           trades losing  lost  a trade   day sum  1st half  2nd half up days  down
+E1 triple                        1659   1199   72%   +0.04%    +211.0    +328.1    -117.1      38    63
+E1 triple MIRROR                 1582   1126   71%   -0.59%   -1096.1    -426.8    -669.3      30    71
+E5 itm_avwap                     1684   1227   73%   -0.24%    -695.7    -322.3    -373.4      37    64
+E5 itm_avwap MIRROR              1590   1121   71%   -0.37%   -1135.4    -722.0    -413.5      36    65
+E6 itm_vwap + fut_vwap            862    608   71%   +1.05%   +1154.9    +660.9    +494.0      47    54
+E6 itm_vwap + fut_vwap MIRROR     731    538   74%   -0.44%     +87.9    +957.8    -869.9      33    68

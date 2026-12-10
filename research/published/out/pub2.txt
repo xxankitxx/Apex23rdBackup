@@ -1,0 +1,62 @@
+A  FOUR YEARS, non-expiry days (found before 2025 / judged after)
+  breakout, every minute                                          1533 trades  1004 losing  35 % won, mean +0.76 %, day sum  +1288.2 (  +541.8 /   +746.4), worst day  -57.5, days up 252 down 355
+  breakout, every minute, same-side rule                           860 trades   553 losing  36 % won, mean +1.04 %, day sum   +964.4 (  +204.5 /   +759.9), worst day  -39.7, days up 191 down 416
+  breakout, half hours                                             689 trades   430 losing  38 % won, mean +0.99 %, day sum   +641.1 (   +80.9 /   +560.2), worst day  -38.8, days up 215 down 292
+  breakout, half hours, same-side rule                             567 trades   354 losing  38 % won, mean +0.86 %, day sum   +475.1 (   -43.2 /   +518.3), worst day  -27.9, days up 188 down 319
+  the leader's pattern alone (same days)                          2520 trades  1669 losing  34 % won, mean +0.08 %, day sum    +23.1 (  +447.1 /   -424.0), worst day  -58.9, days up 272 down 407
+  the leader's pattern alone, same-side rule                      2129 trades  1407 losing  34 % won, mean +0.21 %, day sum   +436.2 (  +596.0 /   -159.8), worst day  -57.1, days up 254 down 425
+  ONE ACCOUNT: pattern first, breakout fills (both same-side)     2654 trades  1769 losing  33 % won, mean +0.04 %, day sum   +388.0 (  +274.5 /   +113.5), worst day  -73.5, days up 247 down 432
+  ONE ACCOUNT: breakout first, pattern fills (both same-side)     2646 trades  1781 losing  33 % won, mean -0.27 %, day sum   -258.5 (  +324.2 /   -582.7), worst day  -73.5, days up 240 down 439
+  the 114 sessions with REAL option bars (2024-11-18 to 2025-06-18; halves of those days):
+    breakout, every minute, real option bars                       278 trades   190 losing  32 % won, mean -0.67 %, day sum   -135.0 (  -208.0 /    +72.9), worst day  -58.3, days up 34 down 60
+    the same sessions, model option                                281 trades   182 losing  35 % won, mean -0.32 %, day sum    +91.2 (   +76.0 /    +15.2), worst day  -56.9, days up 39 down 55
+
+B  THE RECORDED DAYS PER SECOND: 29 days (2026-10-19 to 2026-12-01), 7 expiry; halves of the days
+  all days (29)
+    breakout alone                                                  81 trades    52 losing  36 % won, mean -0.46 %, day sum    -23.7 (   +17.2 /    -40.9), worst day  -58.5, days up 12 down 14
+    breakout, same-side rule                                        39 trades    23 losing  41 % won, mean +0.24 %, day sum     +8.0 (   +98.0 /    -90.1), worst day  -17.8, days up 9 down 17
+    the leader's recorded entries (fastlab walk)                   157 trades    87 losing  45 % won, mean +5.71 %, day sum  +1439.1 ( +1098.1 /   +341.0), worst day  -70.1, days up 16 down 11
+    the leader, same-side rule                                     112 trades    61 losing  46 % won, mean +7.28 %, day sum  +1346.0 ( +1008.5 /   +337.5), worst day  -43.3, days up 12 down 15
+    ONE ACCOUNT: leader first, breakout fills (both same-side)     137 trades    76 losing  45 % won, mean +5.79 %, day sum  +1299.5 ( +1017.6 /   +281.9), worst day  -51.7, days up 15 down 14
+  expiry days (7)
+    breakout alone                                                  25 trades    17 losing  32 % won, mean -1.48 %, day sum    -26.3 (   +39.4 /    -65.7), worst day  -58.5, days up 3 down 3
+    breakout, same-side rule                                         7 trades     5 losing  29 % won, mean -3.24 %, day sum    -24.2 (   +35.8 /    -60.0), worst day  -16.0, days up 2 down 4
+    the leader's recorded entries (fastlab walk)                    91 trades    51 losing  44 % won, mean +5.12 %, day sum   +940.1 (  +568.9 /   +371.1), worst day  -70.1, days up 4 down 2
+    the leader, same-side rule                                      59 trades    33 losing  44 % won, mean +6.84 %, day sum   +858.7 (  +519.7 /   +339.0), worst day  -43.3, days up 2 down 4
+    ONE ACCOUNT: leader first, breakout fills (both same-side)      64 trades    37 losing  42 % won, mean +5.72 %, day sum   +827.7 (  +525.2 /   +302.5), worst day  -51.7, days up 3 down 4
+  other days (22)
+    breakout alone                                                  56 trades    35 losing  38 % won, mean -0.01 %, day sum     +2.6 (   -22.1 /    +24.7), worst day  -47.6, days up 9 down 11
+    breakout, same-side rule                                        32 trades    18 losing  44 % won, mean +1.00 %, day sum    +32.1 (   +62.2 /    -30.1), worst day  -17.8, days up 7 down 13
+    the leader's recorded entries (fastlab walk)                    66 trades    36 losing  45 % won, mean +6.52 %, day sum   +499.0 (  +529.2 /    -30.2), worst day  -28.1, days up 12 down 9
+    the leader, same-side rule                                      53 trades    28 losing  47 % won, mean +7.78 %, day sum   +487.3 (  +488.8 /     -1.5), worst day  -28.1, days up 10 down 11
+    ONE ACCOUNT: leader first, breakout fills (both same-side)      73 trades    39 losing  47 % won, mean +5.85 %, day sum   +471.8 (  +492.4 /    -20.6), worst day  -28.7, days up 12 down 10
+  day by day (breakout with the same-side rule | leader with the same-side rule | one account):
+    2026-10-19 EXPIRY     +5.5 ( 2 trades, 1 losing) |    +0.0 ( 0, 0) |    +5.5 ( 2, 1)
+    2026-10-21            -6.5 ( 2 trades, 2 losing) |   +55.1 ( 3, 2) |   +55.1 ( 3, 2)
+    2026-10-22            -6.0 ( 1 trades, 1 losing) |    -0.2 ( 1, 1) |    -6.2 ( 2, 2)
+    2026-10-23           +25.9 ( 1 trades, 0 losing) |   +58.5 ( 3, 2) |   +58.5 ( 3, 2)
+    2026-10-26           -17.8 ( 3 trades, 2 losing) |  +228.4 ( 4, 0) |  +194.6 ( 6, 1)
+    2026-10-27 EXPIRY     +0.0 ( 0 trades, 0 losing) |  +531.9 (12, 3) |  +531.9 (12, 3)
+    2026-10-28            -4.1 ( 3 trades, 1 losing) |   +54.2 ( 3, 0) |   +61.9 ( 5, 0)
+    2026-10-29           +23.7 ( 3 trades, 0 losing) |   +43.7 ( 3, 1) |   +43.7 ( 3, 1)
+    2026-10-30            +0.0 ( 0 trades, 0 losing) |    -2.1 ( 1, 1) |    -2.1 ( 1, 1)
+    2026-11-02           +14.2 ( 2 trades, 1 losing) |   -13.4 ( 2, 1) |    -1.1 ( 4, 2)
+    2026-11-03 EXPIRY    +30.3 ( 1 trades, 0 losing) |   -12.3 ( 5, 3) |   -12.3 ( 5, 3)
+    2026-11-04            -0.9 ( 1 trades, 1 losing) |   -28.1 ( 5, 4) |   -28.7 ( 6, 5)
+    2026-11-05           +41.5 ( 2 trades, 0 losing) |    -5.3 ( 1, 1) |   +33.9 ( 3, 1)
+    2026-11-06            -7.6 ( 1 trades, 1 losing) |   +97.9 ( 3, 0) |   +82.8 ( 4, 1)
+    2026-11-09 EXPIRY    -14.7 ( 1 trades, 1 losing) |   -43.3 (13, 10) |   -51.7 (14, 11)
+    2026-11-11            -7.2 ( 1 trades, 1 losing) |    -4.8 ( 3, 2) |   -11.6 ( 4, 3)
+    2026-11-12            +2.0 ( 2 trades, 1 losing) |    -2.7 ( 3, 2) |   -11.6 ( 4, 3)
+    2026-11-13            -9.0 ( 1 trades, 1 losing) |   -16.8 ( 3, 2) |   -24.2 ( 4, 3)
+    2026-11-16            -9.9 ( 1 trades, 1 losing) |   -15.3 ( 1, 1) |   -15.3 ( 1, 1)
+    2026-11-17 EXPIRY    -15.5 ( 1 trades, 1 losing) |  +392.3 ( 7, 2) |  +392.3 ( 7, 2)
+    2026-11-18            -2.1 ( 1 trades, 1 losing) |   -21.8 ( 4, 4) |   -23.5 ( 5, 5)
+    2026-11-19            -3.8 ( 1 trades, 1 losing) |   +16.7 ( 1, 0) |   +16.7 ( 1, 0)
+    2026-11-20           +17.5 ( 1 trades, 0 losing) |    -7.7 ( 1, 1) |    +8.5 ( 2, 1)
+    2026-11-23 EXPIRY    -13.7 ( 1 trades, 1 losing) |    -1.9 (10, 6) |   -15.3 (11, 7)
+    2026-11-25            +4.0 ( 2 trades, 1 losing) |   +13.5 ( 4, 2) |   +18.1 ( 6, 3)
+    2026-11-26            +0.0 ( 0 trades, 0 losing) |   +24.2 ( 3, 1) |   +24.2 ( 3, 1)
+    2026-11-27            -6.6 ( 1 trades, 1 losing) |   +13.3 ( 1, 0) |   +13.3 ( 1, 0)
+    2026-11-30           -15.1 ( 2 trades, 1 losing) |    +0.0 ( 0, 0) |   -15.1 ( 2, 1)
+    2026-12-01 EXPIRY    -16.0 ( 1 trades, 1 losing) |    -8.0 (12, 9) |   -22.7 (13, 10)
