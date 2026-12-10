@@ -1,0 +1,182 @@
+{"t": "08:52:47", "k": "SYSTEM", "x": "day 2026-12-02 \u00b7 champion conductor \u00b7 gates none \u00b7 capital \u20b9100,000", "mkt_t": 1796181767.266406}
+{"t": "08:53:07", "k": "GAP", "x": "data back after 20 s (feed not live); entries resume", "mkt_t": 1796181787.6928189}
+{"t": "09:15:00", "k": "DATA", "x": "NIFTY index not trusted: spot 25800.7 is +86 pts off its usual spread to the future", "mkt_t": 1796183100.020486}
+{"t": "09:15:00", "k": "GAP", "x": "data gap: feed stale: futures quote 347 s old \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796183100.020486}
+{"t": "09:15:01", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183101.4262617}
+{"t": "09:15:02", "k": "DATA", "x": "NIFTY index not trusted: spot 25794.3 is +81 pts off its usual spread to the future", "mkt_t": 1796183102.8308175}
+{"t": "09:15:20", "k": "GAP", "x": "data back after 20 s (feed stale: futures quote 347 s old); entries resume", "mkt_t": 1796183120.3057463}
+{"t": "09:15:23", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183123.2198386}
+{"t": "09:15:23", "k": "DATA", "x": "NIFTY index not trusted: spot 25757.3 is +83 pts off its usual spread to the future", "mkt_t": 1796183123.3204947}
+{"t": "09:15:29", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183129.748095}
+{"t": "09:15:30", "k": "DATA", "x": "NIFTY index not trusted: spot 25732.9 is +80 pts off its usual spread to the future", "mkt_t": 1796183130.1494532}
+{"t": "09:15:30", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183130.6517642}
+{"t": "09:15:32", "k": "DATA", "x": "NIFTY index not trusted: spot 25727.5 is +82 pts off its usual spread to the future", "mkt_t": 1796183132.2592506}
+{"t": "09:15:38", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183138.990429}
+{"t": "09:15:39", "k": "DATA", "x": "NIFTY index not trusted: spot 25711.3 is +82 pts off its usual spread to the future", "mkt_t": 1796183139.0908246}
+{"t": "09:15:39", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183139.3923638}
+{"t": "09:15:40", "k": "DATA", "x": "NIFTY index not trusted: spot 25712.8 is +80 pts off its usual spread to the future", "mkt_t": 1796183140.3968356}
+{"t": "09:15:41", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183141.2003987}
+{"t": "09:15:41", "k": "DATA", "x": "NIFTY index not trusted: spot 25711.0 is +82 pts off its usual spread to the future", "mkt_t": 1796183141.3005493}
+{"t": "09:15:41", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183141.6020749}
+{"t": "09:15:41", "k": "DATA", "x": "NIFTY index not trusted: spot 25711.8 is +81 pts off its usual spread to the future", "mkt_t": 1796183141.7025769}
+{"t": "09:15:42", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183142.807203}
+{"t": "09:15:43", "k": "DATA", "x": "NIFTY index not trusted: spot 25711.8 is +81 pts off its usual spread to the future", "mkt_t": 1796183143.309695}
+{"t": "09:15:43", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183143.4102278}
+{"t": "09:15:43", "k": "DATA", "x": "NIFTY index not trusted: spot 25712.7 is +88 pts off its usual spread to the future", "mkt_t": 1796183143.5107803}
+{"t": "09:15:49", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183149.6401062}
+{"t": "09:15:49", "k": "DATA", "x": "NIFTY index not trusted: spot 25717.7 is +82 pts off its usual spread to the future", "mkt_t": 1796183149.8408813}
+{"t": "09:16:04", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183164.7121189}
+{"t": "09:16:05", "k": "DATA", "x": "NIFTY index not trusted: spot 25695.5 is +80 pts off its usual spread to the future", "mkt_t": 1796183165.8167796}
+{"t": "09:16:05", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183165.9169688}
+{"t": "09:16:06", "k": "DATA", "x": "NIFTY index not trusted: spot 25693.0 is +83 pts off its usual spread to the future", "mkt_t": 1796183166.11808}
+{"t": "09:16:06", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183166.922911}
+{"t": "09:16:07", "k": "DATA", "x": "NIFTY index not trusted: spot 25695.2 is +80 pts off its usual spread to the future", "mkt_t": 1796183167.0235226}
+{"t": "09:16:07", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183167.2241719}
+{"t": "09:16:07", "k": "DATA", "x": "NIFTY index not trusted: spot 25694.8 is +81 pts off its usual spread to the future", "mkt_t": 1796183167.5250194}
+{"t": "09:16:07", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183167.7260091}
+{"t": "09:16:08", "k": "DATA", "x": "NIFTY index not trusted: spot 25702.0 is +84 pts off its usual spread to the future", "mkt_t": 1796183168.1285205}
+{"t": "09:16:09", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183169.635342}
+{"t": "09:16:09", "k": "DATA", "x": "NIFTY index not trusted: spot 25706.5 is +85 pts off its usual spread to the future", "mkt_t": 1796183169.735876}
+{"t": "09:16:14", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183174.5585837}
+{"t": "09:16:14", "k": "DATA", "x": "NIFTY index not trusted: spot 25716.4 is +81 pts off its usual spread to the future", "mkt_t": 1796183174.7596345}
+{"t": "09:16:23", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183183.2998004}
+{"t": "09:16:24", "k": "DATA", "x": "NIFTY index not trusted: spot 25720.5 is +82 pts off its usual spread to the future", "mkt_t": 1796183184.9090176}
+{"t": "09:16:25", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183185.6126292}
+{"t": "09:16:25", "k": "DATA", "x": "NIFTY index not trusted: spot 25721.0 is +81 pts off its usual spread to the future", "mkt_t": 1796183185.913905}
+{"t": "09:16:30", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183190.8361354}
+{"t": "09:16:30", "k": "DATA", "x": "NIFTY index not trusted: spot 25727.5 is +80 pts off its usual spread to the future", "mkt_t": 1796183190.9365404}
+{"t": "09:16:34", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183194.855231}
+{"t": "09:16:35", "k": "DATA", "x": "NIFTY index not trusted: spot 25721.2 is +80 pts off its usual spread to the future", "mkt_t": 1796183195.4586637}
+{"t": "09:16:36", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183196.8652217}
+{"t": "09:16:37", "k": "DATA", "x": "NIFTY index not trusted: spot 25716.1 is +81 pts off its usual spread to the future", "mkt_t": 1796183197.3667607}
+{"t": "09:16:37", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183197.7686853}
+{"t": "09:16:37", "k": "DATA", "x": "NIFTY index not trusted: spot 25717.5 is +80 pts off its usual spread to the future", "mkt_t": 1796183197.8695114}
+{"t": "09:16:38", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183198.7740746}
+{"t": "09:16:38", "k": "DATA", "x": "NIFTY index not trusted: spot 25717.2 is +80 pts off its usual spread to the future", "mkt_t": 1796183198.8748171}
+{"t": "09:16:40", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183200.1805382}
+{"t": "09:16:40", "k": "DATA", "x": "NIFTY index not trusted: spot 25716.3 is +81 pts off its usual spread to the future", "mkt_t": 1796183200.2809489}
+{"t": "09:16:41", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183201.1848433}
+{"t": "09:16:41", "k": "DATA", "x": "NIFTY index not trusted: spot 25718.8 is +82 pts off its usual spread to the future", "mkt_t": 1796183201.3860881}
+{"t": "09:16:47", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183207.0138557}
+{"t": "09:16:47", "k": "DATA", "x": "NIFTY index not trusted: spot 25720.7 is +80 pts off its usual spread to the future", "mkt_t": 1796183207.31481}
+{"t": "09:16:47", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183207.6163962}
+{"t": "09:16:47", "k": "DATA", "x": "NIFTY index not trusted: spot 25720.0 is +81 pts off its usual spread to the future", "mkt_t": 1796183207.8173563}
+{"t": "09:16:49", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183209.2252927}
+{"t": "09:16:49", "k": "DATA", "x": "NIFTY index not trusted: spot 25719.5 is +82 pts off its usual spread to the future", "mkt_t": 1796183209.3255515}
+{"t": "09:16:58", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183218.5757356}
+{"t": "09:16:58", "k": "DATA", "x": "NIFTY index not trusted: spot 25717.2 is +80 pts off its usual spread to the future", "mkt_t": 1796183218.776497}
+{"t": "09:16:58", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183218.8771243}
+{"t": "09:16:59", "k": "DATA", "x": "NIFTY index not trusted: spot 25717.0 is +80 pts off its usual spread to the future", "mkt_t": 1796183219.9829576}
+{"t": "09:17:00", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183220.0833054}
+{"t": "09:17:00", "k": "DATA", "x": "NIFTY index not trusted: spot 25716.5 is +81 pts off its usual spread to the future", "mkt_t": 1796183220.2838075}
+{"t": "09:17:00", "k": "SHIFT", "x": "ATM rolled 25900 \u2192 25750: straddle 442.6 \u2192 417.1 (spot settled at the new strike)", "mkt_t": 1796183220.5850646}
+{"t": "09:17:00", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183220.7864783}
+{"t": "09:17:00", "k": "DATA", "x": "NIFTY index not trusted: spot 25717.0 is +80 pts off its usual spread to the future", "mkt_t": 1796183220.8867602}
+{"t": "09:17:01", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183221.0879266}
+{"t": "09:17:01", "k": "DATA", "x": "NIFTY index not trusted: spot 25715.8 is +81 pts off its usual spread to the future", "mkt_t": 1796183221.289112}
+{"t": "09:17:01", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183221.3892708}
+{"t": "09:17:01", "k": "DATA", "x": "NIFTY index not trusted: spot 25711.7 is +81 pts off its usual spread to the future", "mkt_t": 1796183221.6914632}
+{"t": "09:17:01", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183221.9026904}
+{"t": "09:17:02", "k": "DATA", "x": "NIFTY index not trusted: spot 25712.3 is +81 pts off its usual spread to the future", "mkt_t": 1796183222.0179098}
+{"t": "09:17:02", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183222.2191868}
+{"t": "09:17:02", "k": "DATA", "x": "NIFTY index not trusted: spot 25711.5 is +82 pts off its usual spread to the future", "mkt_t": 1796183222.4203742}
+{"t": "09:17:03", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183223.2248213}
+{"t": "09:17:03", "k": "DATA", "x": "NIFTY index not trusted: spot 25704.6 is +81 pts off its usual spread to the future", "mkt_t": 1796183223.828531}
+{"t": "09:17:03", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183223.9291859}
+{"t": "09:17:05", "k": "DATA", "x": "NIFTY index not trusted: spot 25701.5 is +81 pts off its usual spread to the future", "mkt_t": 1796183225.234958}
+{"t": "09:17:05", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183225.837711}
+{"t": "09:17:06", "k": "DATA", "x": "NIFTY index not trusted: spot 25700.8 is +81 pts off its usual spread to the future", "mkt_t": 1796183226.239397}
+{"t": "09:17:07", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183227.7476468}
+{"t": "09:17:07", "k": "DATA", "x": "NIFTY index not trusted: spot 25700.2 is +82 pts off its usual spread to the future", "mkt_t": 1796183227.8481667}
+{"t": "09:17:08", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183228.6524677}
+{"t": "09:17:08", "k": "DATA", "x": "NIFTY index not trusted: spot 25702.0 is +81 pts off its usual spread to the future", "mkt_t": 1796183228.8535078}
+{"t": "09:17:08", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183228.954359}
+{"t": "09:17:09", "k": "DATA", "x": "NIFTY index not trusted: spot 25701.9 is +81 pts off its usual spread to the future", "mkt_t": 1796183229.2555642}
+{"t": "09:17:10", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183230.259714}
+{"t": "09:17:10", "k": "DATA", "x": "NIFTY index not trusted: spot 25701.9 is +81 pts off its usual spread to the future", "mkt_t": 1796183230.5615754}
+{"t": "09:17:10", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183230.8628037}
+{"t": "09:17:10", "k": "DATA", "x": "NIFTY index not trusted: spot 25702.2 is +80 pts off its usual spread to the future", "mkt_t": 1796183230.9633062}
+{"t": "09:17:13", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183233.2947092}
+{"t": "09:17:24", "k": "DATA", "x": "NIFTY index not trusted: spot 25698.0 is +81 pts off its usual spread to the future", "mkt_t": 1796183244.8558261}
+{"t": "09:17:25", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183245.1571472}
+{"t": "09:17:25", "k": "DATA", "x": "NIFTY index not trusted: spot 25699.0 is +80 pts off its usual spread to the future", "mkt_t": 1796183245.7598317}
+{"t": "09:17:25", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183245.860701}
+{"t": "09:17:25", "k": "DATA", "x": "NIFTY index not trusted: spot 25698.4 is +81 pts off its usual spread to the future", "mkt_t": 1796183245.961912}
+{"t": "09:17:26", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796183246.0623882}
+{"t": "09:27:02", "k": "SHIFT", "x": "ATM rolled 25750 \u2192 25700: straddle 432.9 \u2192 428.6 (spot settled at the new strike)", "mkt_t": 1796183822.1531053}
+{"t": "09:45:05", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796184905.0485213}
+{"t": "09:45:25", "k": "GAP", "x": "data back after 20 s (feed silent: no quote on any instrument for 3 s); entries resume", "mkt_t": 1796184925.213428}
+{"t": "10:00:17", "k": "ENTRY", "x": "BUY 6 lots NIFTY 25700 PE (2026-12-08) @ 240.30 \u00b7 spot 25628.8 broke the opening range low 25628.8 \u00b7 via spot_orb45", "mkt_t": 1796185817.748862}
+{"t": "10:03:35", "k": "SHIFT", "x": "ATM rolled 25700 \u2192 25650: straddle 423.2 \u2192 421.1 (spot settled at the new strike)", "mkt_t": 1796186015.0727673}
+{"t": "10:12:20", "k": "EXIT", "x": "PE 25700 6 lots \u00b7 240.30 \u2192 252.10 = +11.80 pts / \u20b9+4,602 \u00b7 BOOK at 25600 25600.0 \u00b7 via spot_orb45 \u00b7 capital \u20b9104,602", "mkt_t": 1796186540.8801093}
+{"t": "10:19:03", "k": "RAW-ENTRY", "x": "BUY 6 lots NIFTY 25700 PE (2026-12-08) @ 238.75 \u00b7 COUNCIL NORM pb v=+0", "mkt_t": 1796186943.337808}
+{"t": "10:19:03", "k": "ENTRY", "x": "BUY 6 lots NIFTY 25700 PE (2026-12-08) @ 238.75 \u00b7 COUNCIL NORM pb v=+0 \u00b7 via ts_c20_9y", "mkt_t": 1796186943.337808}
+{"t": "10:35:07", "k": "EXIT", "x": "PE 25700 6 lots \u00b7 238.75 \u2192 245.35 = +6.60 pts / \u20b9+2,574 \u00b7 COUNCIL STALL \u00b7 via ts_c20_9y \u00b7 capital \u20b9107,176", "mkt_t": 1796187907.0552714}
+{"t": "10:46:51", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796188611.12525}
+{"t": "10:47:18", "k": "GAP", "x": "data back after 28 s (feed stale: futures quote 11 s old); entries resume", "mkt_t": 1796188638.9397216}
+{"t": "10:50:06", "k": "SHIFT", "x": "ATM rolled 25650 \u2192 25550: straddle 441.4 \u2192 436.2 (spot settled at the new strike)", "mkt_t": 1796188806.221592}
+{"t": "10:54:31", "k": "RAW-EXIT", "x": "PE 25700 6 lots \u00b7 238.75 \u2192 268.65 = +29.90 pts / \u20b9+11,661 \u00b7 COUNCIL STALL_LOCK \u00b7 capital \u20b9111,661", "mkt_t": 1796189071.072681}
+{"t": "10:55:33", "k": "ENTRY", "x": "BUY 6 lots NIFTY 25650 PE (2026-12-08) @ 244.70 \u00b7 COUNCIL NORM pb v=-41 \u00b7 via ts_c20_9y", "mkt_t": 1796189133.0932152}
+{"t": "11:01:39", "k": "SHIFT", "x": "ATM rolled 25550 \u2192 25600: straddle 429.6 \u2192 426.4 (spot settled at the new strike)", "mkt_t": 1796189499.34241}
+{"t": "11:19:53", "k": "EXIT", "x": "PE 25650 6 lots \u00b7 244.70 \u2192 219.10 = -25.60 pts / \u20b9-9,984 \u00b7 COUNCIL FWD_TRAIL \u00b7 via ts_c20_9y \u00b7 capital \u20b997,192", "mkt_t": 1796190593.019756}
+{"t": "11:34:07", "k": "SHIFT", "x": "ATM rolled 25600 \u2192 25650: straddle 426.4 \u2192 424.7 (spot settled at the new strike)", "mkt_t": 1796191447.7103488}
+{"t": "11:40:30", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796191830.1188636}
+{"t": "11:40:58", "k": "GAP", "x": "data back after 28 s (feed stale: futures quote 11 s old); entries resume", "mkt_t": 1796191858.0128334}
+{"t": "11:45:06", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796192106.4322634}
+{"t": "11:45:27", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 3 s); entries resume", "mkt_t": 1796192127.0279856}
+{"t": "12:01:52", "k": "SHIFT", "x": "ATM rolled 25650 \u2192 25600: straddle 428.6 \u2192 425.6 (spot settled at the new strike)", "mkt_t": 1796193112.218009}
+{"t": "12:13:22", "k": "RAW-ENTRY", "x": "BUY 7 lots NIFTY 25650 PE (2026-12-08) @ 228.30 \u00b7 COUNCIL NORM pb v=-1", "mkt_t": 1796193802.0988183}
+{"t": "12:19:05", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796194145.5353308}
+{"t": "12:19:33", "k": "GAP", "x": "data back after 28 s (feed silent: no quote on any instrument for 11 s); entries resume", "mkt_t": 1796194173.9648108}
+{"t": "12:34:55", "k": "RAW-EXIT", "x": "PE 25650 7 lots \u00b7 228.30 \u2192 218.25 = -10.05 pts / \u20b9-4,573 \u00b7 COUNCIL FWD_TRAIL \u00b7 capital \u20b9107,088", "mkt_t": 1796195095.086186}
+{"t": "12:46:16", "k": "SHIFT", "x": "ATM rolled 25600 \u2192 25700: straddle 414.0 \u2192 410.2 (spot settled at the new strike)", "mkt_t": 1796195776.9833894}
+{"t": "13:03:02", "k": "SHIFT", "x": "ATM rolled 25700 \u2192 25650: straddle 410.6 \u2192 409.6 (spot settled at the new strike)", "mkt_t": 1796196782.7131367}
+{"t": "13:45:06", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796199306.1915865}
+{"t": "13:45:26", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 3 s); entries resume", "mkt_t": 1796199326.691916}
+{"t": "13:52:33", "k": "RAW-ENTRY", "x": "BUY 7 lots NIFTY 25700 PE (2026-12-08) @ 220.75 \u00b7 COUNCIL NORM pb v=-35", "mkt_t": 1796199753.396243}
+{"t": "14:09:23", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796200763.0823464}
+{"t": "14:09:43", "k": "GAP", "x": "data back after 20 s (feed silent: no quote on any instrument for 3 s); entries resume", "mkt_t": 1796200783.437016}
+{"t": "14:11:15", "k": "RAW-EXIT", "x": "PE 25700 7 lots \u00b7 220.75 \u2192 229.20 = +8.45 pts / \u20b9+3,845 \u00b7 COUNCIL STALL_LOCK \u00b7 capital \u20b9110,933", "mkt_t": 1796200875.096424}
+{"t": "14:41:52", "k": "SHIFT", "x": "ATM rolled 25650 \u2192 25700: straddle 394.4 \u2192 393.1 (spot settled at the new strike)", "mkt_t": 1796202712.8178432}
+{"t": "14:45:06", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796202906.3559735}
+{"t": "14:45:27", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 4 s); entries resume", "mkt_t": 1796202927.3409956}
+{"t": "15:03:52", "k": "SHIFT", "x": "ATM rolled 25700 \u2192 25650: straddle 396.9 \u2192 395.9 (spot settled at the new strike)", "mkt_t": 1796204032.0993729}
+{"t": "15:15:43", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 44 s while the future moved +7", "mkt_t": 1796204743.7469466}
+{"t": "15:16:56", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796204816.0065038}
+{"t": "15:17:05", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 126 s while the future moved +8", "mkt_t": 1796204825.8310282}
+{"t": "15:17:14", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796204834.019616}
+{"t": "15:18:06", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 186 s while the future moved +6", "mkt_t": 1796204886.6009212}
+{"t": "15:18:11", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796204891.575533}
+{"t": "15:18:13", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 193 s while the future moved +10", "mkt_t": 1796204893.190168}
+{"t": "15:18:14", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796204894.7019844}
+{"t": "15:18:19", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 200 s while the future moved +8", "mkt_t": 1796204899.7052233}
+{"t": "15:18:26", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796204906.3630538}
+{"t": "15:18:31", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 211 s while the future moved +6", "mkt_t": 1796204911.3530817}
+{"t": "15:18:37", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796204917.9898272}
+{"t": "15:18:41", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 221 s while the future moved +6", "mkt_t": 1796204921.161368}
+{"t": "15:18:44", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796204924.4223814}
+{"t": "15:18:47", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 228 s while the future moved +7", "mkt_t": 1796204927.8587043}
+{"t": "15:18:54", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796204934.1520092}
+{"t": "15:18:55", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 236 s while the future moved +7", "mkt_t": 1796204935.758528}
+{"t": "15:19:15", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796204955.3834407}
+{"t": "15:19:26", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 267 s while the future moved +7", "mkt_t": 1796204966.8391454}
+{"t": "15:19:30", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796204970.243358}
+{"t": "15:20:01", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 301 s while the future moved +6", "mkt_t": 1796205001.2691338}
+{"t": "15:20:01", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796205001.6710231}
+{"t": "15:20:02", "k": "DATA", "x": "NIFTY index not trusted: spot 25714.2 is -121 pts off its usual spread to the future", "mkt_t": 1796205002.2734458}
+{"t": "15:23:33", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796205213.2019393}
+{"t": "15:24:03", "k": "DATA", "x": "NIFTY index not trusted: spot 25670.5 is -81 pts off its usual spread to the future", "mkt_t": 1796205243.7158604}
+{"t": "15:27:14", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796205434.2617164}
+{"t": "15:27:17", "k": "DATA", "x": "NIFTY index not trusted: spot 25675.9 is -81 pts off its usual spread to the future", "mkt_t": 1796205437.850541}
+{"t": "15:27:24", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796205444.6049109}
+{"t": "15:27:25", "k": "DATA", "x": "NIFTY index not trusted: spot 25675.8 is -80 pts off its usual spread to the future", "mkt_t": 1796205445.9274714}
+{"t": "15:27:27", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796205447.8259115}
+{"t": "15:28:26", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 21 s while the future moved +7", "mkt_t": 1796205506.1115346}
+{"t": "15:28:29", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796205509.5668275}
+{"t": "15:28:34", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 29 s while the future moved +7", "mkt_t": 1796205514.2799895}
+{"t": "15:28:35", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796205515.2113914}
+{"t": "15:30:40", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 126 s while the future moved +6", "mkt_t": 1796205640.7334204}
+{"t": "15:36:02", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796205962.6515753}
+{"t": "15:41:00", "k": "LEARN", "x": "2026-12-02: champion next session conductor, gates none, status COLLECTING", "mkt_t": 1796206260.035833}
+{"t": "15:42:27", "k": "GAP", "x": "data gap: engine paused 88 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796206347.8114204}
+{"t": "15:42:47", "k": "GAP", "x": "data back after 20 s (engine paused 88 s); entries resume", "mkt_t": 1796206367.9676669}

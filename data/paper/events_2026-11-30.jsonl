@@ -1,0 +1,38 @@
+{"t": "08:38:26", "k": "SYSTEM", "x": "day 2026-11-30 \u00b7 champion conductor \u00b7 gates none \u00b7 capital \u20b9100,000", "mkt_t": 1796008106.6554875}
+{"t": "08:38:47", "k": "GAP", "x": "data back after 20 s (feed not live); entries resume", "mkt_t": 1796008127.1325893}
+{"t": "09:16:54", "k": "SHIFT", "x": "ATM rolled 25650 \u2192 25800: straddle 285.6 \u2192 255.4 (spot settled at the new strike)", "mkt_t": 1796010414.9870539}
+{"t": "09:35:25", "k": "SHIFT", "x": "ATM rolled 25800 \u2192 25900: straddle 252.3 \u2192 245.5 (spot settled at the new strike)", "mkt_t": 1796011525.6190546}
+{"t": "09:44:59", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796012099.7036984}
+{"t": "09:45:22", "k": "GAP", "x": "data back after 23 s (feed silent: no quote on any instrument for 6 s); entries resume", "mkt_t": 1796012122.7730887}
+{"t": "09:52:34", "k": "SHIFT", "x": "ATM rolled 25900 \u2192 25800: straddle 240.6 \u2192 231.2 (spot settled at the new strike)", "mkt_t": 1796012554.7838142}
+{"t": "10:06:22", "k": "SPIKE", "x": "straddle 25800 +14.8 over theta in 5 min \u2014 PE leg carries it (148.6, delta -0.473\u2192-0.564, gamma 0.00129)", "mkt_t": 1796013382.9022334}
+{"t": "10:33:40", "k": "SHIFT", "x": "ATM rolled 25800 \u2192 25850: straddle 231.6 \u2192 227.6 (spot settled at the new strike)", "mkt_t": 1796015020.7396336}
+{"t": "10:45:00", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796015700.3734448}
+{"t": "10:45:21", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 4 s); entries resume", "mkt_t": 1796015721.751564}
+{"t": "11:20:16", "k": "ENTRY", "x": "BUY 10 lots NIFTY 25800 CE (2026-12-01) @ 146.80 \u00b7 spot 25863.8 broke the opening range high 25863.8 \u00b7 via spot_orb45", "mkt_t": 1796017816.5186772}
+{"t": "12:12:02", "k": "SHIFT", "x": "ATM rolled 25850 \u2192 25900: straddle 217.7 \u2192 213.9 (spot settled at the new strike)", "mkt_t": 1796020922.714991}
+{"t": "12:14:33", "k": "EXIT", "x": "CE 25800 10 lots \u00b7 146.80 \u2192 158.45 = +11.65 pts / \u20b9+7,572 \u00b7 LOCK (157.50 fell 10.5 % from best 175.90; armed +18 % at 12:10:56) \u00b7 via spot_orb45 \u00b7 capital \u20b9107,572", "mkt_t": 1796021073.3866873}
+{"t": "12:58:31", "k": "SHIFT", "x": "ATM rolled 25900 \u2192 25950: straddle 206.7 \u2192 206.4 (spot settled at the new strike)", "mkt_t": 1796023711.415223}
+{"t": "13:21:25", "k": "SPIKE", "x": "straddle 25950 +12.6 over theta in 5 min \u2014 CE leg carries it (130.8, delta 0.539\u21920.572, gamma 0.00148)", "mkt_t": 1796025085.4076605}
+{"t": "13:26:28", "k": "SHIFT", "x": "ATM rolled 25950 \u2192 26000: straddle 212.1 \u2192 210.0 (spot settled at the new strike)", "mkt_t": 1796025388.059673}
+{"t": "13:45:00", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796026500.51572}
+{"t": "13:45:21", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 4 s); entries resume", "mkt_t": 1796026521.0533202}
+{"t": "14:12:48", "k": "SHIFT", "x": "ATM rolled 26000 \u2192 25950: straddle 206.3 \u2192 205.3 (spot settled at the new strike)", "mkt_t": 1796028168.3782327}
+{"t": "14:37:22", "k": "SYSTEM", "x": "engine slow: median step 158 ms in the last minute (277 steps); most time in books 21 %, pre-books 14 %", "mkt_t": 1796029642.9104216}
+{"t": "14:44:59", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796030099.4464567}
+{"t": "14:45:21", "k": "GAP", "x": "data back after 22 s (feed silent: no quote on any instrument for 5 s); entries resume", "mkt_t": 1796030121.3562117}
+{"t": "15:14:23", "k": "SHIFT", "x": "ATM rolled 25950 \u2192 26000: straddle 201.2 \u2192 198.4 (spot settled at the new strike)", "mkt_t": 1796031863.77008}
+{"t": "15:16:40", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 106 s while the future moved +9", "mkt_t": 1796032000.2690332}
+{"t": "15:24:30", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796032470.9409082}
+{"t": "15:24:31", "k": "DATA", "x": "NIFTY index not trusted: spot 26138.6 is -136 pts off its usual spread to the future", "mkt_t": 1796032471.4635592}
+{"t": "15:25:02", "k": "SPIKE", "x": "straddle 26000 +11.8 over theta in 5 min \u2014 CE leg carries it (118.3, delta 0.524\u21920.551, gamma 0.00155)", "mkt_t": 1796032502.0493689}
+{"t": "15:27:23", "k": "SPIKE", "x": "straddle 26000 +12.3 over theta in 5 min \u2014 CE leg carries it (123.1, delta 0.524\u21920.563, gamma 0.00154)", "mkt_t": 1796032643.1362257}
+{"t": "15:29:08", "k": "SPIKE", "x": "straddle 26000 +12.0 over theta in 5 min \u2014 CE leg carries it (125.5, delta 0.543\u21920.566, gamma 0.00152)", "mkt_t": 1796032748.666425}
+{"t": "15:29:25", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796032765.0996597}
+{"t": "15:29:54", "k": "DATA", "x": "NIFTY index not trusted: spot 26150.5 is -137 pts off its usual spread to the future", "mkt_t": 1796032794.9389951}
+{"t": "15:31:47", "k": "SPIKE", "x": "straddle 26000 +13.0 over theta in 5 min \u2014 CE leg carries it (144.7, delta 0.561\u21920.61, gamma 0.00146)", "mkt_t": 1796032907.1118767}
+{"t": "15:33:21", "k": "SPIKE", "x": "straddle 26000 +12.7 over theta in 5 min \u2014 CE leg carries it (141.0, delta 0.568\u21920.601, gamma 0.00147)", "mkt_t": 1796033001.8818028}
+{"t": "15:33:40", "k": "SHIFT", "x": "ATM rolled 26000 \u2192 26050: straddle 215.4 \u2192 208.8 (spot settled at the new strike)", "mkt_t": 1796033020.7634876}
+{"t": "15:40:00", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1796033400.0258904}
+{"t": "15:41:00", "k": "LEARN", "x": "2026-11-30: champion next session conductor, gates none, status COLLECTING", "mkt_t": 1796033460.0721347}
+{"t": "15:42:03", "k": "GAP", "x": "data gap: engine paused 63 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1796033523.193886}
