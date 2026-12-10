@@ -113,6 +113,30 @@ def _make_samples():
         _SAMPLES["shadow_books.json"] = v
     except Exception as e:
         _SAMPLES["shadow_books.json"] = {"ok": False, "err": repr(e)}
+    try:                                                 # 10 Dec: the agreement panel, a few minutes into a saved account trade
+        from apex.engine import agree as AG
+        ct = next(t for t in (raw.get("conductor") or {}).get("trades") or [] if t.get("t_out") and t["t_out"] - t["t_in"] > 400)
+        lv = AG.Live(os.path.basename(fs[-1])[:10], (AG.load(os.path.join(config.LEARN_DIR, "agree.json")) or {}).get("table"),
+                     ("ts_c20_9y", "spot_orb45", "apex_edge", "noise_brk"))
+        run = []                                         # the trade replayed: 10 s of it for every 2 s on the page, on a loop
+        for dt in range(3, int(min(ct["t_out"] - ct["t_in"], 900)), 10):
+            clock = time.strftime("%H:%M:%S", time.gmtime(ct["t_in"] + dt + (19800 if ct["t_in"] > 86400 else 0)))
+            now = ct["t_in"] + dt
+            bk = {}
+            for k, x in raw.items():
+                if not isinstance(x, dict):
+                    continue
+                tr = [t for t in x.get("trades") or [] if t.get("t_in") is not None and t["t_in"] <= now]
+                op = [t for t in tr if t.get("t_out") is None or t["t_out"] > now]
+                b = _B({"trades": [t for t in tr if t not in op]})
+                b.pos = op[0] if op else None
+                bk[k] = b
+            va = lv.step(bk, "conductor", now, clock) or va
+            run.append(IP._clean(va))
+        _SAMPLES["agree.json"] = run[-1]
+        _SAMPLES["agree_run"] = run
+    except Exception as e:
+        _SAMPLES["agree.json"] = {"ok": False, "err": repr(e)}
 
 
 @app.get("/static/live/{name}")
@@ -120,10 +144,13 @@ def live_sample(name: str):
     from fastapi.responses import JSONResponse
     import re as _re
     name = _re.sub(r"_\d+\.json$", ".json", name)        # the page asks for <stem>_<port>.json off the live port
-    if name in ("indicators.json", "shadow_books.json", "premium_hold.json"):
+    if name in ("indicators.json", "shadow_books.json", "premium_hold.json", "agree.json"):
         with _SAMPLES_LOCK:                              # one build, however many panels ask at once
             if not _SAMPLES:
                 _make_samples()
+        run = _SAMPLES.get("agree_run")
+        if name == "agree.json" and run:
+            return JSONResponse(run[int((time.time() - _AGREE_T0[0]) / 2) % len(run)], headers={"Cache-Control": "no-store"})
         return JSONResponse(_SAMPLES.get(name) or {"ok": False}, headers={"Cache-Control": "no-store"})
     p = os.path.join(STATIC_DIR, "live", name)
     if not os.path.exists(p):
@@ -135,8 +162,12 @@ def live_sample(name: str):
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
+_AGREE_T0 = [0.0]
+
+
 @app.get("/")
 def get_index():
+    _AGREE_T0[0] = time.time()                           # each page load starts the replayed trade at its entry
     with open(os.path.join(STATIC_DIR, "index.html"), "r", encoding="utf-8") as f:
         content = f.read()
     return Response(content, media_type="text/html")

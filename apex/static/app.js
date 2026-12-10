@@ -274,6 +274,10 @@ function hdrNum(id, v, d = 2) {
 const delta = (v, ref, d = 2, pct = false) => nil(v) || nil(ref) || !ref ? "" :
   `<b class="${tone(v - ref)}">${sgn(v - ref, d)}${pct ? ` (${sgn((v - ref) / ref * 100, 2)}%)` : ""}</b>`;
 const setHTML = (el, h) => { if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; } };
+// 10 Dec: el.hh = html writes the DOM only when the text differs from the last write (the state arrives twice a second
+// and most panels' text is unchanged; rebuilding ~150 table rows each time was the page's main cost). Use it only on
+// elements written nowhere else.
+Object.defineProperty(Element.prototype, "hh", { set(h) { if (this._hh !== h) { this.innerHTML = h; this._hh = h; } }, configurable: true });
 
 function renderHeader(s, now) {
   // ── Spot: gold numeral; sub-line = change vs previous close (green/red) ─────────────────
@@ -519,11 +523,11 @@ function renderVerdict(s) {
     v.className = "verdict" + (c.closed ? " fire" : c.ep && Math.min(c.push, c.crowd, c.fresh) >= 0.8 ? " near" : "");
   }
   const ep = s.episode;
-  $("episode").innerHTML = ep
+  $("episode").hh = ep
     ? `Move <b class="${ep.dir > 0 ? "up" : "down"}">${ep.dir > 0 ? "up" : "down"}</b>, ${fmt(ep.age, 0)} s old. ${{ "BASKET-LED": "Heavyweights moved first", "FUTURES-LED": "Futures moved first", "SINGLE-NAME": "One stock is doing it alone", "CO-FIRST": "Heavyweights and futures moved together", "FORMING": "Still forming" }[ep.type] || ep.type}${ep.first ? `, first was <b>${ep.first}</b>` : ""}; ${ep.n_cross} ${ep.n_cross === 1 ? "name" : "names"} joined. IV ${s.iv_rise === null ? "—" : sgn(s.iv_rise)} since it began.`
     : "No move under way.";
   const a = s.advisors || {}, gates = s.gates || [];
-  $("advisors").innerHTML = Object.keys(ADV).map(k => {
+  $("advisors").hh = Object.keys(ADV).map(k => {
     const x = a[k];
     const cls = !x ? "idle" : x.veto ? "veto" : "";
     return `<li class="${cls}${gates.includes(k) ? " gate" : ""}" title="${x ? x.why.replace(/"/g, "'") : "waits for a move"}">${ADV[k]}${gates.includes(k) ? " (rule)" : ""}${x && x.veto ? ": no" : ""}</li>`;
@@ -574,15 +578,15 @@ function renderLadder(s) {
     const L = legs[h.id]; if (!L) continue;
     const b = h.sb || 0, a = h.ss || 0;
     L.tug.style.width = (b + a > 0 ? b / (b + a) * 100 : 50) + "%";
-    L.meta.innerHTML = `<span>Δ <b>${fmt(h.delta, 2)}</b> IV <b>${fmt(h.iv, 1)}</b></span><span>${nil(h.vol_s) ? "—" : fmt(h.vol_s / 1000, 1) + "k/s"}</span><span>OI <b class="${tone(h.oi_chg)}">${nil(h.oi_chg) ? "—" : sgn(h.oi_chg / 1000, 0) + "k"}</b></span><span class="c-${h.cls_s}" title="sellers: ${h.cls_s}">${SH[h.cls_s] || "—"}</span>`;
+    L.meta.hh = `<span>Δ <b>${fmt(h.delta, 2)}</b> IV <b>${fmt(h.iv, 1)}</b></span><span>${nil(h.vol_s) ? "—" : fmt(h.vol_s / 1000, 1) + "k/s"}</span><span>OI <b class="${tone(h.oi_chg)}">${nil(h.oi_chg) ? "—" : sgn(h.oi_chg / 1000, 0) + "k"}</b></span><span class="c-${h.cls_s}" title="sellers: ${h.cls_s}">${SH[h.cls_s] || "—"}</span>`;
     const oppO = h.rr === "CE" ? h.cls_so : h.cls_bo, oppOrd = h.rr === "CE" ? h.sso : h.sbo, forOrd = h.rr === "CE" ? h.sbo : h.sso;
     const leadCls = h.lead >= 0.3 ? "up" : h.lead <= -0.3 ? "down" : "mist";
-    L.ord.innerHTML = `<span title="resting orders: buyers vs sellers">orders <b>${fmt(forOrd, 0)}</b> v <b>${fmt(oppOrd, 0)}</b></span><span class="c-${oppO}" title="opposing side's order count">${h.rr === "CE" ? "seller" : "buyer"} orders ${SH[oppO] || "—"}</span><span class="${leadCls}" title="does this contract's book lead its price? (−1 to +1)">book→px ${sgn(h.lead, 2)}</span>`;
+    L.ord.hh = `<span title="resting orders: buyers vs sellers">orders <b>${fmt(forOrd, 0)}</b> v <b>${fmt(oppOrd, 0)}</b></span><span class="c-${oppO}" title="opposing side's order count">${h.rr === "CE" ? "seller" : "buyer"} orders ${SH[oppO] || "—"}</span><span class="${leadCls}" title="does this contract's book lead its price? (−1 to +1)">book→px ${sgn(h.lead, 2)}</span>`;
     L.el.classList.toggle("hot", (h.run_up || 0) >= 0.3);
     L.el.classList.toggle("held", !!(s.pos && s.pos.id === h.id));
   }
   const st = s.straddle || {};
-  $("expiry").innerHTML = `expiry ${s.w0 || "—"}, ATM ${s.atm ?? "—"} · straddle <b>${fmt(st.px, 1)}</b>${st.vwap ? ` vs VWAP ${fmt(st.vwap, 1)} <b class="${/EXPAND|ABOVE/.test(st.state) ? "up" : "down"}">${(st.state || "").toLowerCase()}</b>` : ""} · together up ${pct(s.K_up)} down ${pct(s.K_dn)}`;
+  $("expiry").hh = `expiry ${s.w0 || "—"}, ATM ${s.atm ?? "—"} · straddle <b>${fmt(st.px, 1)}</b>${st.vwap ? ` vs VWAP ${fmt(st.vwap, 1)} <b class="${/EXPAND|ABOVE/.test(st.state) ? "up" : "down"}">${(st.state || "").toLowerCase()}</b>` : ""} · together up ${pct(s.K_up)} down ${pct(s.K_dn)}`;
 }
 const SH = { "REFILLING": "refill", "HOLDING": "hold", "DRAIN-SLOW": "drain", "DRAIN-FAST": "drain fast", "PULLED": "pulled" };
 const pct = (x) => nil(x) ? "—" : Math.round(x * 100) + "%";
@@ -1230,9 +1234,9 @@ function drawTrace(s) {
   const rg = s.regime || {}, ld = s.ledger || {};
   const RW = { DIRECTIONAL: "a clean move the basket confirms", BREAKOUT: "escaping the recent range", EXHAUSTION: "stretched from VWAP and stalling — don't chase",
                RANGE: "back-and-forth, no progress", COMPRESSION: "quiet and contracting", UNCERTAIN: "progress without breadth, or mixed", WARMING: "learning today's scale" };
-  $("regime").innerHTML = rg.state ? `Market: <b class="rg-${rg.state}">${rg.text}</b> — ${RW[rg.state] || ""}.${ld.today ? ` Candidates today ${ld.today} (${ld.followed} being followed).` : ""}` : "";
+  $("regime").hh = rg.state ? `Market: <b class="rg-${rg.state}">${rg.text}</b> — ${RW[rg.state] || ""}.${ld.today ? ` Candidates today ${ld.today} (${ld.followed} being followed).` : ""}` : "";
   $("tracehint").textContent = `15-s move ${sgn(d.r15, 1)} pts, normal ${fmt(d.sigma15, 1)} · Bank Nifty z ${sgn(bk.z, 1)} · lag today ${lg.median === null || lg.median === undefined ? "—" : fmt(lg.median, 1) + " s (" + lg.n + ")"}`;
-  $("futbook").innerHTML = `Futures book: <b>${fmt(fb.sbo, 0)}</b> buy orders v <b>${fmt(fb.sso, 0)}</b> sell, order imbalance <b class="${tone(fb.imb_o)}">${sgn(fb.imb_o, 2)}</b>, whole book <b class="${tone(fb.imb_t)}">${sgn(fb.imb_t, 2)}</b> (${sgn(fb.imb_t_chg, 2)} in 30 s). Bid orders <span class="c-${fb.bid_ord_cls}">${SH[fb.bid_ord_cls] || "—"}</span>, ask orders <span class="c-${fb.ask_ord_cls}">${SH[fb.ask_ord_cls] || "—"}</span>. Book→price <b>${sgn(fb.lead, 2)}</b>.`;
+  $("futbook").hh = `Futures book: <b>${fmt(fb.sbo, 0)}</b> buy orders v <b>${fmt(fb.sso, 0)}</b> sell, order imbalance <b class="${tone(fb.imb_o)}">${sgn(fb.imb_o, 2)}</b>, whole book <b class="${tone(fb.imb_t)}">${sgn(fb.imb_t, 2)}</b> (${sgn(fb.imb_t_chg, 2)} in 30 s). Bid orders <span class="c-${fb.bid_ord_cls}">${SH[fb.bid_ord_cls] || "—"}</span>, ask orders <span class="c-${fb.ask_ord_cls}">${SH[fb.ask_ord_cls] || "—"}</span>. Book→price <b>${sgn(fb.lead, 2)}</b>.`;
 }
 
 // 5 Nov: the reviews' quant evidence (apex/engine/quantview.py). Display only; nothing here feeds a decision.
@@ -1315,14 +1319,14 @@ function drawOI(s) {
   g.textAlign = "right"; g.fillStyle = C.up; rrect(g, w - 12, h - 10, 8, 8, 2); g.fill(); g.fillStyle = C.mist; g.fillText("call OI: resistance", w - 17, h - 2);
   g.textAlign = "left";
   const gw = { DAMPEN: "dealer hedging leans against moves, so spikes tend to fade", AMPLIFY: "dealer hedging leans with moves, so spikes can run", MIXED: "dealer hedging is balanced" };
-  $("gex").innerHTML = gx.ok
+  $("gex").hh = gx.ok
     ? `Dealer gamma: <b class="${gx.regime === "AMPLIFY" ? "up" : gx.regime === "DAMPEN" ? "down" : ""}">${gx.regime.toLowerCase()}</b> (balance ${sgn(gx.balance, 2)}), ${gw[gx.regime]}. Flip ${nil(gx.flip) ? "none within 3%" : fmt(gx.flip, 0)}, call gamma wall ${nil(gx.call_wall) ? "—" : fmt(gx.call_wall, 0)}, put gamma wall ${nil(gx.put_wall) ? "—" : fmt(gx.put_wall, 0)}, max pain ${fmt(gx.max_pain, 0)}. <span class="c-0">Assumes dealers are long calls and short puts; shown as evidence only.</span>`
     : `Dealer gamma: ${gx.why || "warming"}.`;
   const f = s.force || {}, words = { "VACUUM": "sellers vanished, it should run", "BREAK-IMMINENT": "about to break", "WEAKENING": "weakening", "HOLD-STRONG": "holding firm", "TESTING": "being tested", "IDLE": "no level within 5 points", "BROKE": "broke", "REJECTED": "rejected the attack", "LEFT": "price left the level" };
   // colour = which way price should go: the attack wins (dir) or the level holds (−dir); dir +1 = resistance above
   const fwin = ["VACUUM", "BREAK-IMMINENT", "BROKE"].includes(f.verdict) ? 1 : ["HOLD-STRONG", "REJECTED"].includes(f.verdict) ? -1 : 0;
   const fcls = nil(f.dir) ? "" : tone(f.dir * fwin);
-  $("force").innerHTML = f.name ? `Futures at <b>${f.name}</b> (${fmt(f.level, 0)}): <b class="${fcls}">${words[f.verdict] || f.verdict}</b>. Refill ${fmt(f.rho, 2)}, pulled ${fmt(f.pi, 2)}.`
+  $("force").hh = f.name ? `Futures at <b>${f.name}</b> (${fmt(f.level, 0)}): <b class="${fcls}">${words[f.verdict] || f.verdict}</b>. Refill ${fmt(f.rho, 2)}, pulled ${fmt(f.pi, 2)}.`
     : `Level check: ${words[f.verdict] || f.verdict || "—"}.${f.last ? ` Last: ${f.last.name} ${words[f.last.outcome] || f.last.outcome} after ${fmt(f.last.dur, 0)} s.` : ""} Room up ${pr.dest_up ? fmt(pr.dest_up.room, 0) + " pts" : "open"}, down ${pr.dest_dn ? fmt(pr.dest_dn.room, 0) + " pts" : "open"}.`;
 }
 
@@ -1330,9 +1334,10 @@ function drawOI(s) {
 const anim = { push: 0, crowd: 0, fresh: .35, rot: 0, glow: 0, t: performance.now(), beads: {} };
 
 function frame(tms) {
+  requestAnimationFrame(frame);
+  if (tms - anim.t < 30) return;                     // 10 Dec: 30 frames a second, not 60 (half the canvas work)
   const dt = Math.min(.1, (tms - anim.t) / 1000); anim.t = tms;
   if (S) drawTriangle(dt, tms);
-  requestAnimationFrame(frame);
 }
 
 function drawTriangle(dt, tms) {
@@ -1547,7 +1552,7 @@ function renderHeavy(s) {
   const tiles = (s.tiles || []).slice().sort((a, b) => b.w - a.w);
   const fo = {}; for (const e of s.eq || []) fo[e.sym] = nil(e.fut_oi_chg) ? "—" : sgn(e.fut_oi_chg, 0);
   const mx = Math.max(3, ...tiles.map(t => Math.abs(t.m || 0)));
-  $("hw").innerHTML = tiles.map(t => {
+  $("hw").hh = tiles.map(t => {
     const m = t.m || 0, wd = Math.abs(m) / mx * 50, join = (t.z || 0) * d >= 1;
     return `<div class="hrow"><span class="s ${t.sym === first ? "first" : ""}" title="z ${fmt(t.z, 1)}, volume ${fmt(t.act, 1)}× its normal, futures OI ${fo[t.sym] ?? "—"} in ~5 min">${t.sym}</span><span class="w">${fmt(t.w, 1)}%</span>
       <span class="track"><i class="${join ? "join" : ""}" style="left:${m >= 0 ? 50 : 50 - wd}%;width:${wd}%;background:${m >= 0 ? C.up : C.down};color:${m >= 0 ? C.up : C.down}"></i></span>
@@ -1555,7 +1560,7 @@ function renderHeavy(s) {
   }).join("");
   const dm = s.domino || {};
   $("hwhint").textContent = nil(dm.Mb) ? "in Nifty points" : `basket implies ${sgn(dm.Mb, 1)} pts, futures moved ${sgn(dm.Mf, 1)}, lag ${sgn(dm.gap, 1)}`;
-  $("hw2").innerHTML = (s.eq || []).filter(e => !e.wn).map(e => `<span>${e.sym} <b class="${tone(e.chg)}">${sgn(e.chg)}%</b></span>`).join("") || "";
+  $("hw2").hh = (s.eq || []).filter(e => !e.wn).map(e => `<span>${e.sym} <b class="${tone(e.chg)}">${sgn(e.chg)}%</b></span>`).join("") || "";
 }
 
 // closed trades (T04): Held / Qty / Deployed / Return columns, rupees at 20 px, rows coloured by exit reason
@@ -1585,7 +1590,7 @@ function renderBooks(s) {
   const CTRL = { futures_only: "control: futures only", random_entry: "control: random entry", premium_momentum: "control: premium momentum" };
   const name = (n) => CTRL[n] ? CTRL[n] : n.startsWith("gate:") ? `champion + gate ${ADV[n.slice(5)] || n.slice(5)}` : n === "RAW" ? "No rules (RAW)" : n === "conductor" ? "Conductor (pool account)" : n === "straddle_spike" ? "straddle spike leg" : n === "spot_dual_lvl" ? "dual + range mode + level booking" : n === "spot_dual_rg" ? "dual + range mode" : n === "spot_orb45" ? "opening-range breakout, level booking" : n === "spot_ft_prem10" ? "first touch, ±10 % premium" : n === "spot_dual" ? "dual: retest on expiry day, pullback otherwise" : n === "spot_pb45" ? "pullback of a 45-min impulse" : n === "spot_dc12_t12" ? "spot breakout, retest entry" : n === "spot_dc12_t12_first" ? "spot breakout, first touch (old entry)" : n === "spot_dc12_t12_1130" ? "spot breakout, expiry entries to 11:30" : n === "fade_switch" ? "follow / fade switch" : n.startsWith("gap") ? n.replace(/^gap([\d.]+)_s([\d.]+)$/, (_, g, x) => `basket gap ${g}, ${Math.round(x * 100)}%`)
     : n.endsWith("_bookexit") ? "push 2.0, 50% + book exit" : n.replace(/^m([\d.]+)_s([\d.]+)$/, (_, m, x) => `push ${m}, ${Math.round(x * 100)}%`);
-  $("books").innerHTML = vs.map(v => {
+  $("books").hh = vs.map(v => {
     const wd = Math.abs(v.pnl_pts) / mx * 50;
     return `<div class="book ${v.name === s.champion ? "champ" : ""} ${CTRL[v.name] || v.name.startsWith("gate:") ? "ctl" : ""}"><span class="n">${name(v.name)}${v.open ? " ●" : ""}</span>
       <span class="track"><i style="left:${v.pnl_pts >= 0 ? 50 : 50 - wd}%;width:${wd}%;background:${v.pnl_pts >= 0 ? C.up : C.down}"></i></span>
@@ -1600,7 +1605,7 @@ function renderTape(s) {
   const ev = s.events || [];
   const names = { ENTRY: "Bought", EXIT: "Sold", "RAW-ENTRY": "RAW bought", "RAW-EXIT": "RAW sold", SYSTEM: "System", LEARN: "Learned", ARMED: "Armed",
                   SPIKE: "Straddle spike", SHIFT: "ATM rolled", GAP: "Data gap", PREMIUM: "Premium growing" };
-  $("ev").innerHTML = ev.map(e => `<li class="${e.k}"><span class="t">${e.t}</span><span class="k">${names[e.k] || e.k}</span><span>${e.x}</span></li>`).join("");
+  $("ev").hh = ev.map(e => `<li class="${e.k}"><span class="t">${e.t}</span><span class="k">${names[e.k] || e.k}</span><span>${e.x}</span></li>`).join("");
 }
 
 // Sound and the on-screen flash for a trade of the account (ENTRY, EXIT) and the day's learning: never for ARMED,
@@ -1692,7 +1697,7 @@ const SFX = {
 // 7 Dec (owner: "very loud" entry sound, and a different very loud one for a growth event): two recorded alarms
 // (apex/static/sounds, see apex/audio.py). They are already at full scale, so they go straight to the speaker at gain 1:
 // through the master chain the limiter would only squash them. Until a file has loaded the synth cue plays instead.
-const ALARM = { entry: "/static/sounds/entry_alarm.mp3", premium: "/static/sounds/premium_alarm.mp3" };
+const ALARM = { entry: "/static/sounds/trade_bell_voice.mp3", premium: "/static/sounds/premium_chime.mp3" };   // 10 Dec: new files (apex/audio.py)
 const alarmBuf = {};
 function loadAlarms() {
   for (const [k, url] of Object.entries(ALARM)) {

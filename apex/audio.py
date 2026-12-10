@@ -18,6 +18,18 @@ to full scale with ffmpeg, and kept in apex/static/sounds as .wav (engine) and .
   entry   — entry_alarm:   "Vintage warning alarm" (mixkit 990), first 3.0 s: a fast high beeping at 1.3 kHz
   premium — premium_alarm: "Emergency alert alarm" (mixkit 1007), 4.2 s: a continuous two-tone alert
             (an option near the money is growing while the index is at the same level, apex/engine/revisit.py)
+10 Dec 2026 (owner: "a new sound which is loud for a trade taken ... heard from very far" and "a better and a
+different sound for a new entry in [the premium panel] ... not too long"): both files replaced, again from mixkit.co
+(Mixkit Sound Effects Free License), mono, limited hard to full scale with ffmpeg:
+  entry   — trade_alarm:   "Morning clock alarm" (mixkit 1003), 4.0 s: a ringing alarm bell, strongest near 1.1 kHz,
+            about 2 dB louder on average than the 7 Dec file (it is at the limit of the file format)
+  premium — premium_chime: "Digital clock digital alarm buzzer" (mixkit 992), first 1.5 s: two half-second buzzes
+            near 3.9 kHz, nothing like the bell
+10 Dec 2026, evening (owner: "I don't like the sound for Trade taken. It should have been something meaningful but
+still ... heard from far"): entry is now trade_bell_voice, 4.1 s: a fast ringing bell (mixkit 586 "Attention bell
+ding", cut and repeated nine times) and then a voice saying "Trade taken" twice (Windows' own speech voice, made on
+this PC). Mean level -9.2 dB: the bell part is as loud as before, the voice part is quieter than a pure alarm.
+The earlier files (entry_alarm, premium_alarm, trade_alarm) stay in the folder, unused.
 Most of their energy sits between 1 and 5 kHz, where small speakers and the ear are strongest. If a file is missing
 the synthesised cue plays instead.
 
@@ -149,7 +161,7 @@ def cue_premium():
 
 
 CUES = {"entry": cue_entry, "win": cue_win, "loss": cue_loss, "learn": cue_learn, "premium": cue_premium}
-FILES = {"entry": "entry_alarm.wav", "premium": "premium_alarm.wav"}        # recorded alarms, louder than any synth cue
+FILES = {"entry": "trade_bell_voice.wav", "premium": "premium_chime.wav"}        # recorded alarms, louder than any synth cue
 
 
 def recorded(kind):

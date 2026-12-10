@@ -33,6 +33,9 @@ GAP_MIN, GAP_MAX = 5, 60        # minutes between the two visits
 TOL = 5.0                       # index points: "the same level"
 AWAY = 12.0                     # it must have been at least this far from the level in between
 MIN_EXTRA, PCT_EXTRA = 1.5, 0.015
+MIN_DEARER = 4.0                # 10 Dec (owner: "only when the premiums are dearer by at least 4 points ... right now it looks like
+                                # noise"): the panel and its sound take a finding only when the option costs this many points
+                                # more than at the earlier visit, like for like (raw). scan() and the nightly record are unchanged.
 N_STRIKES = 2                   # strikes watched on each side of the index (nearest first)
 SAMPLE_S = 10                   # seconds averaged at the end of each minute
 PCR_FLAT = 0.005                # a 30-minute change smaller than this is shown as flat (no lean)
@@ -342,7 +345,7 @@ class Live:
                 e["peak"] = max(e["peak"], px)
                 e["low"] = min(e["low"], px)
         for side, mode in (("CE", "away"), ("PE", "away"), ("CE", "sat"), ("PE", "sat")):     # the two kinds are separate events
-            h = [f for f in fs if f["held"] and f["side"] == side and f.get("mode", "away") == mode]
+            h = [f for f in fs if f["held"] and f["raw"] >= MIN_DEARER and f["side"] == side and f.get("mode", "away") == mode]
             if not h:
                 continue
             f = max(h, key=lambda x: x["extra"])
@@ -421,7 +424,7 @@ class Live:
         return {"ok": True, "day": self.day, "expiry": self.expiry, "t": hhmm(m) if m >= 0 else None, "events": rows,
                 "n_active": sum(r["active"] for r in rows), "err": self.err, "record": self.record,
                 "prob_model": ({"days": self.prob.d.get("days"), "from": self.prob.d.get("from"), "to": self.prob.d.get("to")} if self.prob else None),
-                "rule": {"gap_min": GAP_MIN, "gap_max": GAP_MAX, "tol": TOL, "away": AWAY, "min_extra": MIN_EXTRA,
+                "rule": {"gap_min": GAP_MIN, "gap_max": GAP_MAX, "tol": TOL, "away": AWAY, "min_extra": MIN_EXTRA, "min_dearer": MIN_DEARER,
                          "pct_extra": PCT_EXTRA, "strikes": N_STRIKES, "tight": TIGHT}}
 
 

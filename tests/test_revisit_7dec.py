@@ -123,7 +123,8 @@ def test_panel_is_wired_at_the_top():
     for block in re.findall(r"grid-template-areas:\s*((?:\"[^\"]*\"\s*)+)", css):
         if '"pos' in block:
             rows = re.findall(r'"([^"]*)"', block)
-            assert rows[0].split()[0] == "phold" and rows[1].split()[0] == "pos", rows[:2]
+            # 10 Dec (owner): "the premium dear panel should go below WHO AGREES WITH THE TRADE": third row now
+            assert [r.split()[0] for r in rows[:3]] == ["pos", "agree", "phold"], rows[:3]
     js = open(os.path.join(ROOT, "apex", "static", "panels.js"), encoding="utf-8").read()
     assert 'get("premium_hold"' in js and "renderHold" in js
     eng = open(os.path.join(ROOT, "apex", "engine_main.py"), encoding="utf-8").read()

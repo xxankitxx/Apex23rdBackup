@@ -296,11 +296,62 @@
           `<td class="${e.since_pct > 0 ? "up" : e.since_pct < 0 ? "dn" : ""}">${f1(e.now_px)} (${sgn(e.since_pct)} %)</td><td class="up">${sgn(e.best_pct)} %</td><td class="dn">${sgn(e.worst_pct)} %</td></tr>`).join("") + `</tbody></table>`;
     }
     const r = v.rule || {};
-    h += `<p class="ph-foot">How it is found: once a minute, the ${r.strikes} strikes nearest the index on each side. The index must be within ${r.tol} points of where it stood ${r.gap_min} to ${r.gap_max} minutes ago, having been at least ${r.away} points away in between. A second kind, "sat still", is the same test when the index never went ${r.away} points away in that time (marked very still inside ${r.tight} points). The option must cost more than then, and at least ${r.min_extra} points more than decay allows. "From the forward" means the futures stand higher over the same index (calls dearer, puts cheaper); "from volatility" means both sides are dearer.${v.err ? " Reading error: " + esc(v.err) : ""}</p>`;
+    h += `<p class="ph-foot">How it is found: once a minute, the ${r.strikes} strikes nearest the index on each side. The index must be within ${r.tol} points of where it stood ${r.gap_min} to ${r.gap_max} minutes ago, having been at least ${r.away} points away in between. A second kind, "sat still", is the same test when the index never went ${r.away} points away in that time (marked very still inside ${r.tight} points). The option must cost at least ${r.min_dearer || 4} points more than then, like for like, and at least ${r.min_extra} points more than decay allows. "From the forward" means the futures stand higher over the same index (calls dearer, puts cheaper); "from volatility" means both sides are dearer.${v.err ? " Reading error: " + esc(v.err) : ""}</p>`;
+    box.innerHTML = h;
+  }
+
+  // 10 Dec (owner): the account's trade against every other book, and the counted win chance as that moves.
+  function agList(rows) {
+    return rows.map((x) => `<li class="${x.acct ? "acct" : ""}${x.held ? " held" : ""}"><b>${esc(x.book)}</b>${x.acct ? ` <span class="ag-tag">account book</span>` : ""} <span>${esc(x.how)}</span></li>`).join("");
+  }
+  function agPath(path) {
+    const pts = (path || []).filter((x) => x.p != null);
+    if (pts.length < 2) return "";
+    const W = 360, H = 46, lo = Math.min(...pts.map((x) => x.p)) - 2, hi = Math.max(...pts.map((x) => x.p)) + 2;
+    const xy = pts.map((x, i) => `${(4 + (W - 8) * i / (pts.length - 1)).toFixed(1)},${(H - 4 - (H - 8) * (x.p - lo) / (hi - lo)).toFixed(1)}`).join(" ");
+    return `<svg class="ag-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${xy}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+  }
+  function agSteps(path) {
+    const p = (path || []).slice(-8).reverse();
+    if (!p.length) return "";
+    return `<table class="ph-tbl ag-steps"><thead><tr><th>Time</th><th>Agree</th><th>Disagree</th><th>Silent</th><th>Win chance</th></tr></thead><tbody>` +
+      p.map((x) => `<tr><td>${esc(x.t)}</td><td class="up">${x.a}</td><td class="dn">${x.d}</td><td>${x.s == null ? "–" : x.s}</td><td><b>${x.p == null ? "–" : f1(x.p) + " %"}</b></td></tr>`).join("") + `</tbody></table>`;
+  }
+  function renderAgree(v) {
+    const box = $("agreebody"), hint = $("agreehint"), sec = $("agree");
+    if (!box || !v || !v.ok) return;
+    const sig = JSON.stringify([v.t, v.trade && v.trade.time_in, v.trade && v.trade.open]);
+    if (sig === P.agreeSig) return; P.agreeSig = sig;
+    const tb = v.table, t = v.trade;
+    if (hint) hint.textContent = `${v.t ? "at " + v.t : ""}${tb ? ` · counted on ${tb.n} past trades (${tb.n - tb.won} lost, ${tb.won} won), ${tb.days} days` : " · no counted record yet"}`;
+    sec.classList.toggle("on", !!(t && t.open));
+    if (!t) { box.innerHTML = `<p class="ph-none">No trade yet today. When the account buys, this panel names the book that gave the trade and lists every other book as agreeing, disagreeing or silent.</p>`; return; }
+    const side = t.rr === "CE" ? "call" : "put";
+    let h = `<p class="ag-head"><b>${esc(t.book)}</b> gave this trade${t.acct_book ? "" : " (not one of the account's own books)"}: <b>${t.strike} ${esc(t.rr)}</b> bought at ${f1(t.entry)} at ${esc(t.time_in)}. <span class="ag-why">${esc(t.why || "")}</span></p>`;
+    if (!t.open) {
+      const l = v.last, f = v.first;
+      h += `<p class="ph-line">Sold at ${esc(t.time_out)}: <b class="${t.ret_pct > 0 ? "up" : "dn"}">${sgn(t.ret_pct)} %</b>. ${esc(t.reason || "")}</p>`;
+      if (f) h += `<p class="ph-line">At the start <b>${f.a}</b> books agreed and <b>${f.d}</b> disagreed (win chance ${f.p == null ? "–" : f1(f.p) + " %"}). At the end <b>${l ? l.a : "–"}</b> agreed and <b>${l ? l.d : "–"}</b> disagreed (${l && l.p != null ? f1(l.p) + " %" : "–"}).</p>`;
+      h += agSteps(v.path);
+      box.innerHTML = h; return;
+    }
+    const c = v.chance, f = v.first, ag = v.agree || [], dis = v.disagree || [], sil = v.silent || [];
+    const mv = c && f && f.p != null ? c.p - f.p : null;
+    h += `<div class="ag-top"><div class="ag-num"><span>Win chance by agreement</span><b>${c ? f1(c.p) + " %" : "–"}</b>` +
+      `<i class="${mv > 0 ? "up" : mv < 0 ? "dn" : ""}">${mv == null ? "" : mv === 0 ? "unchanged since entry" : sgn(mv) + " points since entry (" + f1(f.p) + " %)"}</i></div>` +
+      `<div class="ag-cnt"><span class="up"><b>${ag.length}</b> agree</span><span class="dn"><b>${dis.length}</b> disagree</span><span><b>${sil.length}</b> silent</span></div>${agPath(v.path)}</div>`;
+    if (c) h += `<p class="ph-line">How it is counted: ${esc(c.group)}, ${c.after_s ? Math.round(c.after_s / 60) + (c.after_s < 90 ? " minute" : " minutes") + " into the trade" : "at entry"}. Of <b>${c.n}</b> past trades like that, <b>${c.lost}</b> lost and <b>${c.won}</b> won. All ${c.base_n} past trades together won ${f1(c.base)} %. This is a count of book agreement only; it is not the book's own record or the reach card.</p>`;
+    else h += `<p class="ph-line">No counted record yet, so no chance is shown. The lists below are live.</p>`;
+    h += `<div class="ag-cols"><div><h4 class="up">Agree: ${side} (${ag.length})</h4><ul>${agList(ag) || "<li>none</li>"}</ul></div>` +
+      `<div><h4 class="dn">Disagree: ${side === "call" ? "put" : "call"} (${dis.length})</h4><ul>${agList(dis) || "<li>none</li>"}</ul></div>` +
+      `<div><h4>Silent (${sil.length})</h4><p class="ag-sil">${sil.map(esc).join(", ") || "none"}</p></div></div>`;
+    h += agSteps(v.path);
+    h += `<p class="ph-foot">A book agrees when it holds the same side now, or bought that side in the last ${Math.round((v.recent_s || 600) / 60)} minutes. It disagrees when that is the other side. Otherwise it is silent. Accounts that only copy books and the control books are left out. Many shadow books are close copies of one another, so 30 books agreeing is not 30 separate opinions.</p>`;
     box.innerHTML = h;
   }
 
   function start() {
+    if ($("agree")) get("agree", 1000, renderAgree);            // 10 Dec: about 4 KB, rewritten only when it changes
     if ($("phold")) get("premium_hold", 2000, renderHold);      // 7 Dec, owner: "faster" (was 10 s; the file is about 5 KB)
     if (!$("indc") || !$("shadow")) return;
     get("indicators", 10000, renderInd);

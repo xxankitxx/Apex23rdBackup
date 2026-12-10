@@ -47,7 +47,8 @@ def test_recorded_alarms_for_entry_and_growth_event():
         b = audio.recorded(kind)
         assert b is not None and audio.sound_bytes(kind) == b                  # the engine plays the recording, not the synth
         a = np.frombuffer(b, "<i2").astype(float) / 32767.0
-        assert 2.5 <= len(a) / audio.SR <= 5.0, kind
+        lo, hi = (2.5, 5.0) if kind == "entry" else (0.8, 2.0)                 # 10 Dec, owner: the premium sound "not too long"
+        assert lo <= len(a) / audio.SR <= hi, kind
         assert abs(a).max() >= 0.9, kind
         loud = a[np.abs(a) > 0.02]                                             # the sounding part (the entry alarm beeps)
         assert 20 * np.log10(np.sqrt((loud ** 2).mean())) >= -8.0, kind        # at least as dense as the old synth cues

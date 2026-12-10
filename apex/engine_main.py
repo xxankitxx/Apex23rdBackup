@@ -59,8 +59,8 @@ from .engine.market import Market
 from .feed_core import Registry
 from .table import StateBlob, Table, clean, FEED_STATES
 
-EXIT_SAVE_MIN_S = 10.0     # 13 Nov: least time between two exit-state saves (trail / best moved, no trade)
-SHADOW_SAVE_MIN_S = 5.0    # coalesce research shadow book trade saves while keeping priority books immediate (0s)
+EXIT_SAVE_MIN_S = 20.0     # 10 Dec: was 10 (each save rewrites the 18-50 MB books file, about 100 ms of the step). 13 Nov: least time between two exit-state saves (trail / best moved, no trade)
+SHADOW_SAVE_MIN_S = 20.0   # 10 Dec: was 5, same reason; a trade of the account or a priority book still saves at once. coalesce research shadow book trade saves while keeping priority books immediate (0s)
 PUBLISH_EVERY_S = 0.5      # 13 Nov: the dashboard's state, twice a second (was 4 times; display only, ~650 s CPU a day)
 START_RETRY_S = 30.0       # 15 Nov: a day that failed to start is retried this often; the engine does not trade meanwhile
 END_DAY_TRIES, END_DAY_RETRY_S = 5, 30.0   # 15 Nov: the close (save, record) is retried when a part of it fails
@@ -550,6 +550,10 @@ class Engine:
                 self.ev("SYSTEM", f"day {self.day} could not be closed and recorded after {n} attempts: see the engine log")
             return
         self._learned = self.day                     # the record is on disk: never repeated
+        self._safe("agree count", lambda: threading.Thread(                  # 10 Dec: today's trades into the agreement count
+            target=lambda d=self.day: __import__("apex.engine.agree", fromlist=["update"]).update(
+                os.path.join(config.DATA_DIR, "paper"), os.path.join(config.LEARN_DIR, "agree.json"), upto=d),
+            name="agree-count", daemon=True).start())
         if learning.already_learned(self.day):
             log(f"day {self.day} was already learned — recorded, decisions not repeated")
             return
@@ -1128,6 +1132,9 @@ class Engine:
             if ip.live and now_s - getattr(self, "_shadow_t", 0.0) >= self.SHADOW_EVERY_S:
                 self._shadow_t = now_s
                 self._shadow_write()
+            if ip.live and now_s - getattr(self, "_agree_t", 0.0) >= self.AGREE_EVERY_S:
+                self._agree_t = now_s
+                self._safe("agree view", lambda: self._agree_write(now_s))
 
     def _revisit_feed(self, now_s, L, write):
         """7 Dec (owner: the 25750 CE that cost more on the index's return to 25741 and then ran): once a minute, every
@@ -1182,6 +1189,22 @@ class Engine:
             work()                                            # a replay stays in step with its own clock
 
     SHADOW_EVERY_S = 5.0
+    AGREE_EVERY_S = 2.0
+
+    def _agree_write(self, now_s):
+        """10 Dec (owner: which books agree with the account's trade, which disagree, which are silent, and how the
+        counted win chance moves with them): apex/engine/agree.py reads the books (under a millisecond) and the view is
+        written by a thread to apex/static/live/agree.json only when it has changed. Display only."""
+        from .engine import agree as agm, indpanel as ipm
+        lv = getattr(self, "_agree", None)
+        if lv is None or lv.day != self.day:
+            tbl = (agm.load(os.path.join(config.LEARN_DIR, "agree.json")) or {}).get("table")
+            lv = self._agree = agm.Live(self.day, tbl, conductor_mod.v4_books(self.day))
+        v = lv.step(self.books, self.champion, now_s, self.now_dt.strftime("%H:%M:%S"))
+        if v is None:
+            return
+        path = os.path.join(ipm.LIVE_DIR, ipm.live_name("agree"))
+        threading.Thread(target=lambda: ipm.write_json(path, ipm._clean(v)), name="agree", daemon=True).start()
 
     def _shadow_write(self):
         """6 Dec (owner: "show me all kinds of trades taken by other shadow books separately along with their
@@ -2426,6 +2449,8 @@ class Engine:
                        peak_pts=peak_pts, best_prem=best_prem,
                        g=self.greek.get(p["id"], {}))
             pos.pop("advisors", None)
+            for _k in ("weather_trig", "edge_trig", "weather_hold"):   # 10 Dec: entry photographs, ~15 KB a publish, read by
+                pos.pop(_k, None)                                      # nothing on the page (they stay on the saved trade)
             # display-only extras for the dashboard (nothing below feeds a decision)
             fut_now, stop = ctx.get("fut"), p.get("stop_fut")
             zero_dte = p.get("expiry") == self.now_dt.date().isoformat()

@@ -83,6 +83,12 @@
 
 <main>
   <div class="tradeflash" id="tradeflash" role="alert" aria-live="assertive" hidden></div>
+  <!-- 10 Dec: the account's trade against every other book: which agree, which disagree, which are silent, and the
+       counted win chance as that moves (apex/engine/agree.py, panels.js). Display only. /static/live/agree.json -->
+  <section class="agree" id="agree" aria-label="Who agrees with the trade">
+    <div class="sec-head"><h2>Who agrees with the trade <small>every other book, shadow books included · a counted win chance that moves with them · display only</small></h2><span id="agreehint"></span></div>
+    <div id="agreebody"><p class="ph-none">No trade yet today.</p></div>
+  </section>
   <!-- 7 Dec: an option that costs MORE on the index's return to a level than it did there before (the opposite of
        decay). apex/engine/revisit.py, panels.js. Display only: nothing here trades. /static/live/premium_hold.json -->
   <section class="phold" id="phold" aria-label="Premium held up">

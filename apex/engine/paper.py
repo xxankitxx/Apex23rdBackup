@@ -1877,7 +1877,7 @@ _TRADE_JSON = {"day": None, "m": {}}     # id(closed trade) -> (the trade, its f
 _BOOK_TRADES_CACHE = {"day": None, "m": {}}  # id(book) -> (key, joined_trades_json)
 _BOOK_HEAD_CACHE = {"day": None, "m": {}}    # id(book) -> (book, head_key, prefix_json)
 _CACHE_AUDIT = {"ptr": 0, "checked": 0, "stale": 0, "last": ""}
-AUDIT_PER_SAVE = 8                       # cached trades re-serialised and compared on every save (rolling over the file)
+AUDIT_PER_SAVE = 2                       # cached trades re-serialised and compared on every save (rolling over the file)
 
 
 def _trade_text(t, check=False):
