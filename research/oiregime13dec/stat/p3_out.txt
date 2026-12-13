@@ -1,0 +1,42 @@
+
+=== discovery days after warm-up: 94 trades on 14 days, 45 lost, 49 in profit, sum ret_pct 329.6
+  Brier: FLAT 0.2534   BOOK 0.2561   BOOK+OI 0.2601   (always saying 0.5 = 0.2500)
+    BOOK minus FLAT: +0.0028 (95 % over days -0.0085 to +0.0133; negative = better); smallest improvement detectable with 80 % power: 0.0158
+    BOOK+OI minus BOOK: +0.0039 (95 % over days -0.0100 to +0.0200; negative = better); smallest improvement detectable with 80 % power: 0.0215
+    BOOK+OI minus FLAT: +0.0067 (95 % over days +0.0007 to +0.0158; negative = better); smallest improvement detectable with 80 % power: 0.0113
+  ret_pct mean squared error: FLAT 299.1   BOOK 346.8   BOOK+OI 339.7
+    BOOK+OI minus BOOK: -7.1 (-41.4 to +34.3); as a share of the variance of ret_pct: -0.025, detectable 0.194
+  thirds by BOOK, P(profit)     : TOP 31 trades, 17 lost, sum -25.1 | BOTTOM 31 trades, 15 lost, sum +100.6 | top minus bottom -125.7 (95 % over days -284 to +28)
+  thirds by BOOK+OI, P(profit)  : TOP 31 trades, 19 lost, sum -8.8 | BOTTOM 31 trades, 11 lost, sum +279.5 | top minus bottom -288.3 (95 % over days -707 to +53)
+  thirds by BOOK, ret           : TOP 31 trades, 18 lost, sum -61.5 | BOTTOM 31 trades, 15 lost, sum +138.9 | top minus bottom -200.4 (95 % over days -350 to -46)
+  thirds by BOOK+OI, ret        : TOP 31 trades, 17 lost, sum -4.9 | BOTTOM 31 trades, 13 lost, sum +317.1 | top minus bottom -322.0 (95 % over days -728 to -10)
+  power, thirds of 31: a gap in the share ending in profit smaller than 0.36 or in mean ret_pct smaller than 12.0 points a trade (sum gap 371) could not be told from chance
+  correlation of the BOOK+OI probability with ret_pct -0.087; of BOOK -0.117; penalties chosen C median 0.001, alpha median 300.0
+
+=== HELD-BACK: 101 trades on 14 days, 44 lost, 57 in profit, sum ret_pct 320.2
+  Brier: FLAT 0.2467   BOOK 0.2534   BOOK+OI 0.2479   (always saying 0.5 = 0.2500)
+    BOOK minus FLAT: +0.0067 (95 % over days -0.0068 to +0.0236; negative = better); smallest improvement detectable with 80 % power: 0.0218
+    BOOK+OI minus BOOK: -0.0056 (95 % over days -0.0229 to +0.0090; negative = better); smallest improvement detectable with 80 % power: 0.0233
+    BOOK+OI minus FLAT: +0.0011 (95 % over days -0.0030 to +0.0065; negative = better); smallest improvement detectable with 80 % power: 0.0066
+  ret_pct mean squared error: FLAT 337.2   BOOK 345.3   BOOK+OI 335.7
+    BOOK+OI minus BOOK: -9.6 (-18.7 to -2.0); as a share of the variance of ret_pct: -0.029, detectable 0.035
+  thirds by BOOK, P(profit)     : TOP 33 trades, 14 lost, sum +136.1 | BOTTOM 33 trades, 12 lost, sum +53.2 | top minus bottom +82.9 (95 % over days -225 to +434)
+  thirds by BOOK+OI, P(profit)  : TOP 33 trades, 15 lost, sum +132.7 | BOTTOM 33 trades, 15 lost, sum +30.6 | top minus bottom +102.1 (95 % over days -97 to +325)
+  thirds by BOOK, ret           : TOP 33 trades, 15 lost, sum +128.3 | BOTTOM 33 trades, 10 lost, sum +207.2 | top minus bottom -78.9 (95 % over days -414 to +245)
+  thirds by BOOK+OI, ret        : TOP 33 trades, 13 lost, sum +99.2 | BOTTOM 33 trades, 18 lost, sum +17.4 | top minus bottom +81.9 (95 % over days -96 to +254)
+  power, thirds of 33: a gap in the share ending in profit smaller than 0.34 or in mean ret_pct smaller than 12.6 points a trade (sum gap 417) could not be told from chance
+  correlation of the BOOK+OI probability with ret_pct +0.019; of BOOK +0.058; penalties chosen C median 0.001, alpha median 1000.0
+
+=== all scored: 195 trades on 28 days, 89 lost, 106 in profit, sum ret_pct 649.8
+  Brier: FLAT 0.2499   BOOK 0.2547   BOOK+OI 0.2538   (always saying 0.5 = 0.2500)
+    BOOK minus FLAT: +0.0048 (95 % over days -0.0044 to +0.0145; negative = better); smallest improvement detectable with 80 % power: 0.0136
+    BOOK+OI minus BOOK: -0.0010 (95 % over days -0.0117 to +0.0100; negative = better); smallest improvement detectable with 80 % power: 0.0155
+    BOOK+OI minus FLAT: +0.0038 (95 % over days -0.0002 to +0.0092; negative = better); smallest improvement detectable with 80 % power: 0.0067
+  ret_pct mean squared error: FLAT 318.8   BOOK 346.0   BOOK+OI 337.6
+    BOOK+OI minus BOOK: -8.4 (-26.9 to +11.7); as a share of the variance of ret_pct: -0.027, detectable 0.088
+  thirds by BOOK, P(profit)     : TOP 65 trades, 29 lost, sum +181.1 | BOTTOM 65 trades, 28 lost, sum +218.7 | top minus bottom -37.6 (95 % over days -353 to +320)
+  thirds by BOOK+OI, P(profit)  : TOP 65 trades, 33 lost, sum +163.8 | BOTTOM 65 trades, 28 lost, sum +335.3 | top minus bottom -171.6 (95 % over days -739 to +311)
+  thirds by BOOK, ret           : TOP 65 trades, 35 lost, sum -101.2 | BOTTOM 65 trades, 24 lost, sum +412.3 | top minus bottom -513.5 (95 % over days -855 to -238)
+  thirds by BOOK+OI, ret        : TOP 65 trades, 30 lost, sum +110.5 | BOTTOM 65 trades, 30 lost, sum +295.2 | top minus bottom -184.7 (95 % over days -739 to +257)
+  power, thirds of 65: a gap in the share ending in profit smaller than 0.24 or in mean ret_pct smaller than 8.6 points a trade (sum gap 561) could not be told from chance
+  correlation of the BOOK+OI probability with ret_pct -0.044; of BOOK -0.034; penalties chosen C median 0.001, alpha median 1000.0

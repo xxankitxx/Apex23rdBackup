@@ -124,7 +124,8 @@ def test_panel_is_wired_at_the_top():
         if '"pos' in block:
             rows = re.findall(r'"([^"]*)"', block)
             # 10 Dec (owner): "the premium dear panel should go below WHO AGREES WITH THE TRADE": third row now
-            assert [r.split()[0] for r in rows[:3]] == ["pos", "agree", "phold"], rows[:3]
+            # 13 Dec (owner: "Yes, move it up"): the trade card sits directly under the band, the rest keep their order
+            assert [r.split()[0] for r in rows[:4]] == ["pos", "tcard", "agree", "phold"], rows[:4]
     js = open(os.path.join(ROOT, "apex", "static", "panels.js"), encoding="utf-8").read()
     assert 'get("premium_hold"' in js and "renderHold" in js
     eng = open(os.path.join(ROOT, "apex", "engine_main.py"), encoding="utf-8").read()

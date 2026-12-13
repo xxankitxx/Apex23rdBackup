@@ -1,0 +1,187 @@
+D:\ApexOptions\research\oiregime13dec\stat\s2_oistate.py:133: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  print("rows", len(s), " share of minutes with every variable present:", s[VARS].notna().all(1).mean().round(3))
+rows 13912  share of minutes with every variable present: 0.844
+
+UNITS
+  mp_gap: (F - maxpain) / rem; remaining expected moves, + = index above the least-payout level
+  pain_tilt: pain_slope / (oi_call + oi_put); net share of all OI already in the money, calls minus puts (-1..1)
+  wpnl_imb: (wpnl_call - wpnl_put) / (worth_call + worth_put); writers' mark-to-market gain, calls minus puts, per rupee of standing premium (MODELLED cost book)
+  cwall_d: cwall_dist / rem; distance up to the largest call OI, remaining expected moves
+  pwall_d: pwall_dist / rem; distance down to the largest put OI, remaining expected moves
+  gam: (gamma_call + gamma_put) x rem / (oi_call + oi_put); delta that changes hands per remaining expected move, per unit of OI (Black-76, modelled)
+  pcr_oi: ln(oi_put / oi_call)
+  pcr_worth: ln(worth_put / worth_call)
+  basis_dev: basis - median of the day's basis so far; index points
+  fwd_dev: fwd_minus_spot - median of the day's so far; index points
+  d_worth_c: ln worth_call[m] - ln worth_call[m-w]
+  d_worth_p: ln worth_put[m] - ln worth_put[m-w]
+  d_oi_c: ln oi_call[m] - ln oi_call[m-w]
+  d_oi_p: ln oi_put[m] - ln oi_put[m-w]
+  d_cc: (c_centroid[m] - c_centroid[m-w]) / rem
+  d_pc: (p_centroid[m] - p_centroid[m-w]) / rem
+  d_mi: ((money_in_call - money_in_put)[m] - same[m-w]) / (worth_call + worth_put)[m]; net premium attached to new OI, calls minus puts
+  d_mp: (maxpain[m] - maxpain[m-w]) / rem
+  foi: ln fut_oi[m] - ln fut_oi[m-w]
+  foi_signed: foi x sign(fut[m] - fut[m-w]); + = OI built with the move or shed against it
+
+Distributions (raw units), discovery days, normal and expiry days apart: 5 %, 25 %, median, 75 %, 95 %, share missing
+normal (18 days)
+                  0.05    0.25     0.5     0.75     0.95  missing  between_day_share
+mp_gap         -0.3667 -0.0341  0.1059   0.2451   0.4904   0.0359             0.7873
+pain_tilt      -0.0912 -0.0108  0.0333   0.0847   0.1454   0.0359             0.7761
+wpnl_imb       -0.7468 -0.4683 -0.1842   0.1103   0.5466   0.0359             0.9262
+cwall_d         0.1628  0.6426  1.0731   1.5795   2.1799   0.0359             0.3477
+pwall_d         0.0949  0.3775  0.6458   1.3378   3.3528   0.0359             0.3773
+gam             0.1724  0.1871  0.2000   0.2156   0.2428   0.0359             0.9086
+pcr_oi         -0.3419 -0.2581 -0.1387   0.1165   0.2985   0.0359             0.8370
+pcr_worth      -1.4266 -0.8688 -0.5188   0.0827   0.8997   0.0359             0.9812
+basis_dev     -12.4400 -2.1500  3.7500  10.8750  23.2000   0.0359             0.0707
+fwd_dev       -12.3725 -2.5562  3.3562  10.8063  23.6550   0.0359             0.0769
+d_worth_c_15   -0.1265 -0.0458 -0.0038   0.0395   0.1239   0.1108             0.0090
+d_worth_p_15   -0.1682 -0.0649 -0.0049   0.0508   0.1465   0.1108             0.0256
+d_oi_c_15      -0.0503 -0.0131  0.0035   0.0170   0.0521   0.1108             0.0436
+d_oi_p_15      -0.0482 -0.0111  0.0043   0.0183   0.0756   0.1108             0.0217
+d_cc_15        -0.0593 -0.0112  0.0056   0.0279   0.0913   0.1108             0.1092
+d_pc_15        -0.0647 -0.0153  0.0034   0.0262   0.0944   0.1108             0.0990
+d_mi_15        -0.0792 -0.0224 -0.0051   0.0105   0.0446   0.1108             0.1558
+d_mp_15        -0.1140  0.0000  0.0000   0.0000   0.1492   0.1108             0.0659
+foi_15         -0.0075 -0.0014  0.0001   0.0016   0.0052   0.0926             0.0909
+foi_signed_15  -0.0065 -0.0015 -0.0000   0.0015   0.0060   0.0926             0.0394
+d_worth_c_30   -0.1665 -0.0643 -0.0077   0.0437   0.1490   0.1690             0.0273
+d_worth_p_30   -0.2199 -0.0865 -0.0131   0.0644   0.1897   0.1690             0.0601
+d_oi_c_30      -0.0813 -0.0211  0.0072   0.0264   0.0821   0.1690             0.0764
+d_oi_p_30      -0.0754 -0.0160  0.0083   0.0292   0.1165   0.1690             0.0458
+d_cc_30        -0.0832 -0.0164  0.0128   0.0502   0.1368   0.1690             0.2326
+d_pc_30        -0.0902 -0.0265  0.0054   0.0462   0.1563   0.1690             0.1938
+d_mi_30        -0.1371 -0.0469 -0.0108   0.0197   0.0739   0.1690             0.2344
+d_mp_30        -0.1348  0.0000  0.0000   0.0000   0.1885   0.1690             0.1428
+foi_30         -0.0104 -0.0028 -0.0001   0.0025   0.0095   0.1512             0.1872
+foi_signed_30  -0.0099 -0.0029 -0.0001   0.0024   0.0098   0.1512             0.0772
+expiry (5 days)
+                  0.05    0.25     0.5    0.75     0.95  missing  between_day_share
+mp_gap         -0.4091 -0.0636  0.1246  0.3016   0.5892   0.0266             0.3580
+pain_tilt      -0.0587 -0.0176  0.0232  0.0628   0.0971   0.0266             0.4548
+wpnl_imb       -0.9542 -0.7781 -0.4480 -0.0166   0.9190   0.0266             1.0970
+cwall_d         0.1204  0.3829  0.6348  1.0246   1.7729   0.0266             0.1890
+pwall_d         0.0938  0.3625  0.6168  0.9088   1.5136   0.0266             0.0242
+gam             0.1148  0.1274  0.1400  0.1502   0.1593   0.0266             0.1569
+pcr_oi         -0.2965 -0.1554  0.0147  0.3325   0.5180   0.0266             1.0015
+pcr_worth      -1.7059 -1.1188 -0.7578  0.1170   0.7369   0.0266             0.9155
+basis_dev     -15.8137 -2.7250  1.4000  7.3000  18.5050   0.0266             0.0393
+fwd_dev       -10.0319 -2.9500  0.5688  5.6609  19.5672   0.0266             0.0496
+d_worth_c_15   -0.2651 -0.1060 -0.0168  0.0586   0.1825   0.0936             0.0045
+d_worth_p_15   -0.4257 -0.1618 -0.0370  0.0964   0.2893   0.0936             0.0092
+d_oi_c_15      -0.1058 -0.0217  0.0049  0.0315   0.0730   0.0936             0.0050
+d_oi_p_15      -0.1052 -0.0251  0.0029  0.0248   0.0767   0.0936             0.0008
+d_cc_15        -0.1790 -0.0637 -0.0041  0.0714   0.2949   0.0936             0.0443
+d_pc_15        -0.2398 -0.0368  0.0448  0.1053   0.2632   0.0936             0.0194
+d_mi_15        -0.1864 -0.0535 -0.0120  0.0317   0.1121   0.0936             0.0734
+d_mp_15        -0.3782  0.0000  0.0000  0.0000   0.4252   0.0936             0.0378
+foi_15         -0.0115 -0.0018 -0.0001  0.0013   0.0046   0.0649             0.1944
+foi_signed_15  -0.0071 -0.0014  0.0002  0.0017   0.0052   0.0649             0.0284
+d_worth_c_30   -0.3311 -0.1555 -0.0444  0.0561   0.2215   0.1511             0.0291
+d_worth_p_30   -0.5806 -0.2264 -0.0315  0.1135   0.2939   0.1511             0.0314
+d_oi_c_30      -0.1416 -0.0412  0.0066  0.0510   0.1211   0.1511             0.0247
+d_oi_p_30      -0.1673 -0.0377  0.0006  0.0352   0.1315   0.1511             0.0005
+d_cc_30        -0.2852 -0.1001  0.0059  0.1318   0.4508   0.1511             0.0859
+d_pc_30        -0.3226 -0.0574  0.0758  0.1880   0.4141   0.1511             0.0345
+d_mi_30        -0.2741 -0.1089 -0.0275  0.0595   0.2043   0.1511             0.1333
+d_mp_30        -0.4541  0.0000  0.0000  0.2531   0.5581   0.1511             0.0865
+foi_30         -0.0208 -0.0039 -0.0008  0.0019   0.0082   0.1207             0.3982
+foi_signed_30  -0.0190 -0.0029  0.0001  0.0031   0.0096   0.1207             0.0914
+
+Persistence within the day (discovery days): autocorrelation at 5/15/30/60 minutes; minutes until it falls below 0.5 and below 1/e
+                ac15          ac30          ac60        below_half        below_1e       
+days          expiry normal expiry normal expiry normal     expiry normal   expiry normal
+var                                                                                      
+mp_gap          0.32   0.63   0.10   0.39   0.01   0.17        8.0   23.0     14.0   32.0
+pain_tilt       0.34   0.53   0.17   0.33   0.02   0.16        7.0   17.0     13.0   26.0
+wpnl_imb        0.72   0.77   0.49   0.57   0.22   0.30       30.0   38.0     43.0   52.0
+cwall_d         0.15   0.54   0.11   0.38   0.02   0.18        4.0   18.0      6.0   31.0
+pwall_d         0.40   0.53   0.08   0.34   0.05   0.13       11.0   17.0     16.0   26.0
+gam             0.65   0.81   0.57   0.68   0.40   0.47       41.0   56.0     69.0   75.0
+pcr_oi          0.86   0.86   0.68   0.69   0.34   0.37       45.0   48.0     58.0   61.0
+pcr_worth       0.60   0.63   0.41   0.42   0.25   0.19       21.0   24.0     36.0   35.0
+basis_dev       0.13   0.04   0.08   0.04   0.00  -0.01        4.0    4.0      6.0    5.0
+fwd_dev         0.07   0.04   0.07   0.03   0.00  -0.00        3.0    4.0      4.0    5.0
+d_worth_c_15   -0.22  -0.17  -0.16  -0.07   0.02  -0.07        5.0    6.0      7.0    8.0
+d_worth_p_15   -0.08  -0.14  -0.04  -0.04  -0.08  -0.02        6.0    6.0      8.0    8.0
+d_oi_c_15       0.23   0.27   0.12   0.20   0.10   0.03        9.0   10.0     12.0   13.0
+d_oi_p_15       0.33   0.33   0.22   0.17   0.07   0.02       11.0   12.0     15.0   15.0
+d_cc_15         0.09   0.07  -0.08   0.01   0.02  -0.04        8.0    8.0     10.0   11.0
+d_pc_15         0.09   0.12   0.04  -0.04  -0.11  -0.06        6.0    9.0      9.0   11.0
+d_mi_15         0.15   0.32  -0.05   0.07  -0.13  -0.10        9.0   12.0     11.0   14.0
+d_mp_15        -0.19  -0.00  -0.04  -0.08  -0.11   0.02        6.0    8.0      8.0   10.0
+foi_15         -0.19  -0.13  -0.14   0.06  -0.09   0.03        6.0    6.0      8.0    8.0
+foi_signed_15   0.00  -0.02  -0.02  -0.02  -0.01  -0.05        2.0    3.0      2.0    4.0
+d_worth_c_30    0.20   0.31  -0.40  -0.24   0.05  -0.11        8.0   10.0     11.0   14.0
+d_worth_p_30    0.28   0.33  -0.13  -0.17  -0.05   0.00        9.0   11.0     13.0   14.0
+d_oi_c_30       0.47   0.57   0.13   0.24   0.05   0.01       14.0   18.0     20.0   24.0
+d_oi_p_30       0.55   0.55   0.25   0.22   0.09   0.06       18.0   18.0     24.0   23.0
+d_cc_30         0.36   0.42  -0.12   0.02  -0.06  -0.10       10.0   13.0     15.0   17.0
+d_pc_30         0.43   0.43  -0.05  -0.02  -0.23  -0.10       13.0   13.0     18.0   17.0
+d_mi_30         0.53   0.61  -0.04   0.15  -0.24  -0.13       16.0   19.0     19.0   23.0
+d_mp_30         0.30   0.39  -0.20  -0.11  -0.18  -0.06        9.0   12.0     13.0   16.0
+foi_30          0.23   0.41  -0.18  -0.07  -0.01  -0.01       10.0   12.0     13.0   17.0
+foi_signed_30   0.13   0.14  -0.11  -0.02  -0.01  -0.07        5.0    5.0      8.0    8.0
+
+PCA all variables, pooled: 7194 minutes, 30 variables. variance shares [0.259, 0.116, 0.085, 0.081, 0.066, 0.061, 0.053, 0.039]; cumulative [0.259, 0.375, 0.46, 0.541, 0.607, 0.668, 0.721, 0.759]
+  components for 80 % / 90 %: 10 / 14; participation ratio (effective dimensions) 9.0
+  PC1: d_mi_15 +0.31, d_mi_30 +0.30, d_cc_30 -0.29, d_cc_15 -0.28, d_pc_30 -0.26, mp_gap -0.26
+  PC2: d_oi_p_30 -0.47, d_oi_p_15 -0.45, d_worth_p_15 -0.32, d_worth_p_30 -0.31, d_oi_c_30 -0.25, d_oi_c_15 -0.25
+  PC3: pcr_worth +0.41, wpnl_imb +0.40, pain_tilt -0.37, mp_gap -0.32, pcr_oi -0.22, foi_30 -0.21
+  PC4: d_worth_c_15 +0.53, d_worth_c_30 +0.40, d_worth_p_15 -0.37, d_oi_c_30 +0.29, d_worth_p_30 -0.23, d_oi_c_15 +0.22
+
+PCA all variables, WITHIN day (day means removed): 7194 minutes, 30 variables. variance shares [0.262, 0.133, 0.089, 0.071, 0.062, 0.06, 0.04, 0.034]; cumulative [0.262, 0.395, 0.484, 0.555, 0.617, 0.677, 0.718, 0.752]
+  components for 80 % / 90 %: 10 / 14; participation ratio (effective dimensions) 8.7
+  PC1: d_mi_15 -0.31, d_mi_30 -0.29, d_cc_30 +0.28, d_cc_15 +0.28, mp_gap +0.26, pcr_worth -0.26
+  PC2: d_oi_p_30 +0.43, d_oi_p_15 +0.41, gam +0.31, d_worth_p_15 +0.30, d_worth_p_30 +0.29, d_pc_30 +0.24
+  PC3: d_worth_c_15 +0.48, d_worth_c_30 +0.35, d_oi_c_30 +0.34, d_worth_p_15 -0.34, d_oi_c_15 +0.27, d_mi_30 +0.22
+  PC4: pcr_oi -0.43, wpnl_imb +0.40, fwd_dev -0.36, basis_dev -0.35, pcr_worth +0.26, pain_tilt -0.26
+
+PCA levels only, within day: 8355 minutes, 10 variables. variance shares [0.363, 0.2, 0.132, 0.103, 0.079, 0.069, 0.031, 0.017]; cumulative [0.363, 0.563, 0.694, 0.797, 0.877, 0.946, 0.977, 0.993]
+  components for 80 % / 90 %: 5 / 6; participation ratio (effective dimensions) 4.7
+  PC1: wpnl_imb +0.50, pcr_worth +0.48, mp_gap -0.46, pain_tilt -0.45, pcr_oi -0.29, gam +0.12
+  PC2: basis_dev +0.69, fwd_dev +0.68, gam +0.14, pwall_d -0.13, cwall_d -0.11, pcr_worth +0.08
+  PC3: pwall_d +0.66, gam -0.61, pcr_oi -0.34, fwd_dev +0.16, basis_dev +0.14, wpnl_imb +0.14
+  PC4: cwall_d -0.89, pcr_oi -0.33, mp_gap +0.17, pcr_worth -0.16, pwall_d -0.12, gam +0.07
+
+PCA 30-minute changes only, within day: 7220 minutes, 10 variables. variance shares [0.369, 0.185, 0.133, 0.11, 0.084, 0.046, 0.036, 0.02]; cumulative [0.369, 0.553, 0.687, 0.796, 0.88, 0.926, 0.962, 0.982]
+  components for 80 % / 90 %: 5 / 6; participation ratio (effective dimensions) 4.7
+  PC1: d_mi_30 +0.48, d_cc_30 -0.45, d_pc_30 -0.44, d_mp_30 -0.41, d_worth_c_30 -0.28, d_oi_c_30 +0.23
+  PC2: d_oi_p_30 -0.61, d_worth_p_30 -0.55, d_oi_c_30 -0.45, d_pc_30 -0.23, d_cc_30 +0.17, foi_30 -0.11
+  PC3: d_worth_c_30 -0.65, d_oi_c_30 -0.45, foi_signed_30 +0.35, d_worth_p_30 +0.34, foi_30 +0.21, d_mi_30 -0.20
+  PC4: foi_30 +0.70, foi_signed_30 +0.57, d_worth_p_30 -0.28, d_worth_c_30 +0.25, d_oi_c_30 +0.16, d_mp_30 -0.08
+
+Share of each variable's WITHIN-day variance explained by the index's own path (ret15, ret30, move from open, clock; all / rem), discovery days; corr with ret30
+          var  r2_price  corr_ret30  corr_from_open
+       mp_gap     0.599       0.613           0.573
+    pain_tilt     0.371       0.488           0.425
+     wpnl_imb     0.574      -0.431          -0.696
+      cwall_d     0.015      -0.043           0.079
+      pwall_d     0.067       0.094           0.087
+          gam     0.562      -0.139          -0.177
+       pcr_oi     0.239       0.025           0.445
+    pcr_worth     0.712      -0.543          -0.730
+    basis_dev     0.005      -0.015          -0.025
+      fwd_dev     0.007       0.059           0.053
+ d_worth_c_15     0.713       0.385           0.061
+ d_worth_p_15     0.655      -0.353          -0.152
+    d_oi_c_15     0.335      -0.425          -0.149
+    d_oi_p_15     0.373       0.219          -0.083
+      d_cc_15     0.555       0.698           0.182
+      d_pc_15     0.390       0.525           0.071
+      d_mi_15     0.562      -0.732          -0.195
+      d_mp_15     0.253       0.489           0.166
+       foi_15     0.002      -0.039          -0.017
+foi_signed_15     0.010      -0.074          -0.011
+ d_worth_c_30     0.649       0.772           0.121
+ d_worth_p_30     0.576      -0.681          -0.230
+    d_oi_c_30     0.372      -0.358          -0.162
+    d_oi_p_30     0.458       0.170          -0.103
+      d_cc_30     0.640       0.776           0.227
+      d_pc_30     0.502       0.678           0.120
+      d_mi_30     0.547      -0.699          -0.208
+      d_mp_30     0.365       0.544           0.195
+       foi_30     0.003      -0.052          -0.034
+foi_signed_30     0.023      -0.145          -0.024

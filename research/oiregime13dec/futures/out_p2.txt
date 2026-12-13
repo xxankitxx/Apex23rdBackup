@@ -1,0 +1,192 @@
+all: 257 trades, 115 lost, sum +1218.4, mean +4.74 | discovery 156 trades,  71 lost, sum  +898.2, mean +5.76 | held-back 101 trades,  44 lost, sum  +320.2, mean +3.17
+                  n  lost    ret
+disc  bk                        
+False Breakout   18     5   39.7
+      Leader     55    29  100.4
+      OpenRange  12     5   84.0
+      Pullback   16     5   96.1
+True  Breakout   33    20   -1.8
+      Leader     74    34  588.9
+      OpenRange  17     4  140.6
+      Pullback   32    13  170.5
+
+== A. every state, with / against / neutral: discovery | held-back ==
+ st_regime
+   against                          D:   4 trades,   2 lost, sum   +32.0, mean +8.00 | H:   5 trades,   4 lost, sum   +12.0, mean +2.40
+   neutral                          D: 110 trades,  57 lost, sum  +436.4, mean +3.97 | H:  68 trades,  24 lost, sum  +230.8, mean +3.39
+   two-way                          D:  30 trades,  10 lost, sum  +279.8, mean +9.33 | H:  17 trades,  10 lost, sum    -5.2, mean -0.30
+   with                             D:  12 trades,   2 lost, sum  +150.0, mean +12.50 | H:  11 trades,   6 lost, sum   +82.5, mean +7.50
+ st_mature
+   against                          D:   3 trades,   2 lost, sum   +18.7, mean +6.22 | H:   3 trades,   2 lost, sum   +26.8, mean +8.93
+   neutral                          D: 150 trades,  68 lost, sum  +868.5, mean +5.79 | H:  96 trades,  40 lost, sum  +328.2, mean +3.42
+   with                             D:   3 trades,   1 lost, sum   +11.0, mean +3.68 | H:   2 trades,   2 lost, sum   -34.8, mean -17.38
+ st_px
+   against                          D:  11 trades,   7 lost, sum   +12.7, mean +1.16 | H:   9 trades,   5 lost, sum   +73.7, mean +8.19
+   neutral                          D: 106 trades,  50 lost, sum  +635.4, mean +5.99 | H:  56 trades,  21 lost, sum  +252.5, mean +4.51
+   with                             D:  39 trades,  14 lost, sum  +250.1, mean +6.41 | H:  36 trades,  18 lost, sum    -6.0, mean -0.17
+ st_oi
+   OI building                      D:   7 trades,   2 lost, sum   +67.1, mean +9.58 | H:   6 trades,   3 lost, sum   +13.1, mean +2.18
+   OI shedding                      D:   9 trades,   2 lost, sum  +114.9, mean +12.77 | H:  10 trades,   7 lost, sum   +81.5, mean +8.15
+   neutral                          D: 140 trades,  67 lost, sum  +716.2, mean +5.12 | H:  85 trades,  34 lost, sum  +225.6, mean +2.65
+ st_cdev
+   against                          D:  13 trades,  10 lost, sum   -25.3, mean -1.94 | H:  12 trades,   7 lost, sum   -15.9, mean -1.33
+   neutral                          D: 129 trades,  55 lost, sum  +865.2, mean +6.71 | H:  70 trades,  31 lost, sum  +304.2, mean +4.35
+   with                             D:  14 trades,   6 lost, sum   +58.3, mean +4.17 | H:  19 trades,   6 lost, sum   +31.9, mean +1.68
+ st_cdev_exp
+   against                          D:   5 trades,   3 lost, sum    -9.4, mean -1.89 | H:   4 trades,   1 lost, sum   +90.8, mean +22.69
+   neutral                          D: 140 trades,  64 lost, sum  +766.0, mean +5.47 | H:  84 trades,  37 lost, sum  +200.9, mean +2.39
+   with                             D:  11 trades,   4 lost, sum  +141.6, mean +12.88 | H:  13 trades,   6 lost, sum   +28.5, mean +2.19
+ st_bdev
+   against                          D:  15 trades,   6 lost, sum  +147.9, mean +9.86 | H:   8 trades,   3 lost, sum    +9.3, mean +1.16
+   neutral                          D: 121 trades,  54 lost, sum  +646.6, mean +5.34 | H:  77 trades,  33 lost, sum  +267.7, mean +3.48
+   with                             D:  20 trades,  11 lost, sum  +103.7, mean +5.19 | H:  16 trades,   8 lost, sum   +43.2, mean +2.70
+ st_lean
+   against                          D:  62 trades,  28 lost, sum  +470.3, mean +7.59 | H:  49 trades,  22 lost, sum  +116.3, mean +2.37
+   with                             D:  94 trades,  43 lost, sum  +427.9, mean +4.55 | H:  52 trades,  22 lost, sum  +203.9, mean +3.92
+ st_roll
+   other                            D: 101 trades,  55 lost, sum  +178.9, mean +1.77 | H:  89 trades,  38 lost, sum  +281.5, mean +3.16
+   roll week                        D:  55 trades,  16 lost, sum  +719.3, mean +13.08 | H:  12 trades,   6 lost, sum   +38.7, mean +3.23
+ st_hurt
+   against                          D:   8 trades,   5 lost, sum   +10.9, mean +1.36 | H:   2 trades,   1 lost, sum    +1.5, mean +0.76
+   neutral                          D: 110 trades,  52 lost, sum  +597.2, mean +5.43 | H:  73 trades,  31 lost, sum  +272.7, mean +3.74
+   with                             D:  38 trades,  14 lost, sum  +290.2, mean +7.64 | H:  26 trades,  12 lost, sum   +45.9, mean +1.77
+ st_dp5
+   against                          D:  45 trades,  22 lost, sum  +173.5, mean +3.86 | H:  33 trades,  15 lost, sum   +54.8, mean +1.66
+   neutral                          D:  60 trades,  24 lost, sum  +501.1, mean +8.35 | H:  29 trades,  13 lost, sum  +162.5, mean +5.60
+   with                             D:  51 trades,  25 lost, sum  +223.6, mean +4.38 | H:  39 trades,  16 lost, sum  +102.8, mean +2.64
+ st_nf30
+   against                          D:  48 trades,  25 lost, sum  +315.4, mean +6.57 | H:  28 trades,  16 lost, sum   +37.4, mean +1.34
+   neutral                          D:  30 trades,  14 lost, sum  +152.4, mean +5.08 | H:  15 trades,   1 lost, sum  +230.4, mean +15.36
+   with                             D:  78 trades,  32 lost, sum  +430.4, mean +5.52 | H:  58 trades,  27 lost, sum   +52.4, mean +0.90
+ st_pos
+   against                          D:  55 trades,  24 lost, sum  +463.2, mean +8.42 | H:  32 trades,  18 lost, sum   +95.7, mean +2.99
+   neutral                          D:   2 trades,   1 lost, sum    +7.4, mean +3.70 | H:   1 trades,   0 lost, sum    +3.3, mean +3.29
+   with                             D:  99 trades,  46 lost, sum  +427.6, mean +4.32 | H:  68 trades,  26 lost, sum  +221.2, mean +3.25
+ st_flowD
+   against                          D:  88 trades,  39 lost, sum  +414.0, mean +4.70 | H:  59 trades,  29 lost, sum    +1.9, mean +0.03
+   neutral                          D:  31 trades,  15 lost, sum  +152.1, mean +4.91 | H:  16 trades,   2 lost, sum  +226.9, mean +14.18
+   with                             D:  37 trades,  17 lost, sum  +332.1, mean +8.98 | H:  26 trades,  13 lost, sum   +91.4, mean +3.52
+ st_mis
+   against                          D:  78 trades,  33 lost, sum  +515.7, mean +6.61 | H:  55 trades,  23 lost, sum  +133.9, mean +2.43
+   with                             D:  78 trades,  38 lost, sum  +382.6, mean +4.91 | H:  46 trades,  21 lost, sum  +186.3, mean +4.05
+ st_early
+   before 09:45 (no 30-min state)   D:  29 trades,  13 lost, sum  +162.7, mean +5.61 | H:  15 trades,   1 lost, sum  +230.4, mean +15.36
+   later                            D: 127 trades,  58 lost, sum  +735.6, mean +5.79 | H:  86 trades,  43 lost, sum   +89.7, mean +1.04
+
+== A. by book, the states with a direction (lost/trades, sum ret_pct; discovery | held-back) ==
+ st_regime
+   Leader    | against: 1/3 +46 ; 4/5 +12 | neutral: 24/46 +274 ; 15/35 +97 | two-way: 7/18 +183 ; 8/11 -17 | with: 2/7 +86 ; 2/4 +8
+   Pullback  | against: 0/0 +0 ; 0/0 +0 | neutral: 11/24 +128 ; 3/12 +88 | two-way: 2/7 +35 ; 1/2 -1 | with: 0/1 +8 ; 1/2 +10
+   OpenRange | against: 0/0 +0 ; 0/0 +0 | neutral: 4/12 +65 ; 3/7 +4 | two-way: 0/1 +19 ; 0/1 +12 | with: 0/4 +56 ; 2/4 +68
+   Breakout  | against: 1/1 -14 ; 0/0 +0 | neutral: 18/28 -31 ; 3/14 +42 | two-way: 1/4 +43 ; 1/3 +2 | with: 0/0 +0 ; 1/1 -4
+ st_mature
+   Leader    | against: 1/2 +32 ; 2/3 +27 | neutral: 32/71 +573 ; 26/51 +88 | with: 1/1 -16 ; 1/1 -15
+   Pullback  | against: 0/0 +0 ; 0/0 +0 | neutral: 13/31 +163 ; 5/16 +96 | with: 0/1 +8 ; 0/0 +0
+   OpenRange | against: 0/0 +0 ; 0/0 +0 | neutral: 4/16 +121 ; 4/11 +104 | with: 0/1 +20 ; 1/1 -20
+   Breakout  | against: 1/1 -14 ; 0/0 +0 | neutral: 19/32 +12 ; 5/18 +40 | with: 0/0 +0 ; 0/0 +0
+ st_px
+   Leader    | against: 5/9 +35 ; 5/7 +42 | neutral: 22/47 +426 ; 16/30 +86 | with: 7/18 +128 ; 8/18 -27
+   Pullback  | against: 0/0 +0 ; 0/1 +21 | neutral: 13/29 +123 ; 3/11 +77 | with: 0/3 +48 ; 2/4 -2
+   OpenRange | against: 0/0 +0 ; 0/0 +0 | neutral: 1/6 +72 ; 0/3 +38 | with: 3/11 +69 ; 5/9 +46
+   Breakout  | against: 2/2 -23 ; 0/1 +11 | neutral: 14/24 +16 ; 2/12 +51 | with: 4/7 +5 ; 3/5 -22
+ st_cdev
+   Leader    | against: 3/5 -10 ; 3/4 -19 | neutral: 29/64 +598 ; 24/42 +74 | with: 2/5 +1 ; 2/9 +44
+   Pullback  | against: 4/4 -29 ; 1/1 -10 | neutral: 9/27 +180 ; 3/12 +106 | with: 0/1 +19 ; 1/3 +0
+   OpenRange | against: 0/0 +0 ; 1/2 +11 | neutral: 3/12 +80 ; 3/7 +69 | with: 1/5 +61 ; 1/3 +4
+   Breakout  | against: 3/4 +13 ; 2/5 +1 | neutral: 14/26 +7 ; 1/9 +55 | with: 3/3 -22 ; 2/4 -16
+ st_bdev
+   Leader    | against: 3/7 +85 ; 1/2 -10 | neutral: 26/58 +443 ; 22/43 +80 | with: 5/9 +60 ; 6/10 +30
+   Pullback  | against: 0/1 +19 ; 1/4 +27 | neutral: 11/27 +128 ; 4/11 +66 | with: 2/4 +24 ; 0/1 +4
+   OpenRange | against: 0/4 +67 ; 1/1 -12 | neutral: 3/10 +68 ; 3/10 +107 | with: 1/3 +5 ; 1/1 -11
+   Breakout  | against: 3/3 -23 ; 0/1 +4 | neutral: 14/26 +7 ; 4/13 +14 | with: 3/4 +14 ; 1/4 +21
+ st_lean
+   Leader    | against: 18/36 +315 ; 15/28 +63 | with: 16/38 +273 ; 14/27 +38
+   Pullback  | against: 6/14 +91 ; 3/10 +50 | with: 7/18 +80 ; 2/6 +46
+   OpenRange | against: 2/8 +71 ; 3/5 -26 | with: 2/9 +70 ; 2/7 +110
+   Breakout  | against: 2/4 -7 ; 1/6 +30 | with: 18/29 +5 ; 4/12 +10
+ st_roll
+   Leader    | other: 28/51 +129 ; 23/45 +93 | roll week: 6/23 +460 ; 6/10 +7
+   Pullback  | other: 6/14 +58 ; 5/15 +76 | roll week: 7/18 +113 ; 0/1 +20
+   OpenRange | other: 4/10 +27 ; 5/11 +72 | roll week: 0/7 +113 ; 0/1 +12
+   Breakout  | other: 17/26 -35 ; 5/18 +40 | roll week: 3/7 +33 ; 0/0 +0
+ st_nf30
+   Leader    | against: 17/31 +236 ; 13/19 +17 | neutral: 3/8 +109 ; 0/4 +112 | with: 14/35 +244 ; 16/32 -29
+   Pullback  | against: 1/3 +11 ; 1/2 +8 | neutral: 5/11 +54 ; 1/6 +75 | with: 7/18 +106 ; 3/8 +13
+   OpenRange | against: 0/3 +43 ; 1/1 -12 | neutral: 0/0 +0 ; 0/0 +0 | with: 4/14 +98 ; 4/11 +96
+   Breakout  | against: 7/11 +26 ; 1/6 +24 | neutral: 6/11 -10 ; 0/5 +44 | with: 7/11 -17 ; 4/7 -28
+ st_dp5
+   Leader    | against: 12/25 +122 ; 8/16 -3 | neutral: 10/25 +281 ; 12/20 +50 | with: 12/24 +186 ; 9/19 +53
+   Pullback  | against: 6/15 +68 ; 4/10 +36 | neutral: 5/14 +104 ; 0/2 +10 | with: 2/3 -1 ; 1/4 +50
+   OpenRange | against: 0/1 +20 ; 0/1 +22 | neutral: 3/11 +91 ; 1/4 +87 | with: 1/5 +30 ; 4/7 -25
+   Breakout  | against: 4/4 -36 ; 3/6 -0 | neutral: 6/10 +26 ; 0/3 +15 | with: 10/19 +8 ; 2/9 +25
+
+== B, C, D. rules: refused trades, LOSERS refused, winners refused, sum of the refused; account after; chance ==
+ B1_cdev
+   discovery refused  13: losers  10, winners   3, sum   -25.3 [day-bootstrap -92,+56] | account after: 143 trades,  61 lost, sum  +923.5 (was +898.2) | random refusals as good or better: 6.8 %
+   held-back refused  12: losers   7, winners   5, sum   -15.9 [day-bootstrap -69,+42] | account after:  89 trades,  37 lost, sum  +336.1 (was +320.2) | random refusals as good or better: 17.1 %
+ B2_mature_against
+   discovery refused   3: losers   2, winners   1, sum   +18.7 [day-bootstrap -29,+85] | account after: 153 trades,  69 lost, sum  +879.6 (was +898.2) | random refusals as good or better: 62.2 %
+   held-back refused   3: losers   2, winners   1, sum   +26.8 [day-bootstrap -2,+82] | account after:  98 trades,  42 lost, sum  +293.4 (was +320.2) | random refusals as good or better: 77.4 %
+ B3_bdev_stretched
+   discovery refused  20: losers  11, winners   9, sum  +103.7 [day-bootstrap -33,+254] | account after: 136 trades,  60 lost, sum  +794.5 (was +898.2) | random refusals as good or better: 45.0 %
+   held-back refused  16: losers   8, winners   8, sum   +43.2 [day-bootstrap -43,+155] | account after:  85 trades,  36 lost, sum  +277.0 (was +320.2) | random refusals as good or better: 54.4 %
+ B4_roll_week
+   discovery refused  55: losers  16, winners  39, sum  +719.3 [day-bootstrap +237,+1313] | account after: 101 trades,  55 lost, sum  +178.9 (was +898.2) | random refusals as good or better: 99.9 %
+   held-back refused  12: losers   6, winners   6, sum   +38.7 [day-bootstrap +0,+116] | account after:  89 trades,  38 lost, sum  +281.5 (was +320.2) | random refusals as good or better: 57.9 %
+ B5_lean_against
+   discovery refused  62: losers  28, winners  34, sum  +470.3 [day-bootstrap +126,+851] | account after:  94 trades,  43 lost, sum  +427.9 (was +898.2) | random refusals as good or better: 64.7 %
+   held-back refused  49: losers  22, winners  27, sum  +116.3 [day-bootstrap +2,+222] | account after:  52 trades,  22 lost, sum  +203.9 (was +320.2) | random refusals as good or better: 33.1 %
+ C1_regime_against
+   discovery refused   4: losers   2, winners   2, sum   +32.0 [day-bootstrap -29,+125] | account after: 152 trades,  69 lost, sum  +866.3 (was +898.2) | random refusals as good or better: 63.2 %
+   held-back refused   5: losers   4, winners   1, sum   +12.0 [day-bootstrap -6,+42] | account after:  96 trades,  40 lost, sum  +308.2 (was +320.2) | random refusals as good or better: 58.9 %
+ C2_px_against
+   discovery refused  11: losers   7, winners   4, sum   +12.7 [day-bootstrap -112,+138] | account after: 145 trades,  64 lost, sum  +885.5 (was +898.2) | random refusals as good or better: 21.1 %
+   held-back refused   9: losers   5, winners   4, sum   +73.7 [day-bootstrap +11,+157] | account after:  92 trades,  39 lost, sum  +246.5 (was +320.2) | random refusals as good or better: 85.0 %
+ C3_chasing_shed
+   discovery refused   6: losers   1, winners   5, sum   +82.1 [day-bootstrap +17,+160] | account after: 150 trades,  70 lost, sum  +816.2 (was +898.2) | random refusals as good or better: 77.5 %
+   held-back refused   7: losers   5, winners   2, sum   +66.2 [day-bootstrap -46,+253] | account after:  94 trades,  39 lost, sum  +253.9 (was +320.2) | random refusals as good or better: 77.3 %
+ C4_two_way
+   discovery refused  30: losers  10, winners  20, sum  +279.8 [day-bootstrap +75,+510] | account after: 126 trades,  61 lost, sum  +618.4 (was +898.2) | random refusals as good or better: 82.7 %
+   held-back refused  17: losers  10, winners   7, sum    -5.2 [day-bootstrap -118,+134] | account after:  84 trades,  34 lost, sum  +325.3 (was +320.2) | random refusals as good or better: 23.4 %
+ C5_against_hurt
+   discovery refused   8: losers   5, winners   3, sum   +10.9 [day-bootstrap -54,+86] | account after: 148 trades,  66 lost, sum  +887.3 (was +898.2) | random refusals as good or better: 21.4 %
+   held-back refused   2: losers   1, winners   1, sum    +1.5 [day-bootstrap -19,+24] | account after:  99 trades,  43 lost, sum  +318.7 (was +320.2) | random refusals as good or better: 39.5 %
+ C6_dp5_against
+   discovery refused  45: losers  22, winners  23, sum  +173.5 [day-bootstrap -5,+379] | account after: 111 trades,  49 lost, sum  +724.7 (was +898.2) | random refusals as good or better: 15.1 %
+   held-back refused  33: losers  15, winners  18, sum   +54.8 [day-bootstrap -20,+124] | account after:  68 trades,  29 lost, sum  +265.4 (was +320.2) | random refusals as good or better: 24.7 %
+ C7_flow_against
+   discovery refused  48: losers  25, winners  23, sum  +315.4 [day-bootstrap +39,+636] | account after: 108 trades,  46 lost, sum  +582.8 (was +898.2) | random refusals as good or better: 59.7 %
+   held-back refused  28: losers  16, winners  12, sum   +37.4 [day-bootstrap -66,+157] | account after:  73 trades,  28 lost, sum  +282.8 (was +320.2) | random refusals as good or better: 36.5 %
+ C8_daybook_against
+   discovery refused  55: losers  24, winners  31, sum  +463.2 [day-bootstrap +31,+950] | account after: 101 trades,  47 lost, sum  +435.0 (was +898.2) | random refusals as good or better: 71.2 %
+   held-back refused  32: losers  18, winners  14, sum   +95.7 [day-bootstrap -15,+209] | account after:  69 trades,  26 lost, sum  +224.5 (was +320.2) | random refusals as good or better: 47.4 %
+ C9_basis_lagging
+   discovery refused  15: losers   6, winners   9, sum  +147.9 [day-bootstrap +32,+279] | account after: 141 trades,  65 lost, sum  +750.3 (was +898.2) | random refusals as good or better: 77.6 %
+   held-back refused   8: losers   3, winners   5, sum    +9.3 [day-bootstrap -25,+45] | account after:  93 trades,  41 lost, sum  +310.9 (was +320.2) | random refusals as good or better: 28.9 %
+ C10_optflow_against
+   discovery refused  88: losers  39, winners  49, sum  +414.0 [day-bootstrap +73,+782] | account after:  68 trades,  32 lost, sum  +484.3 (was +898.2) | random refusals as good or better: 17.3 %
+   held-back refused  59: losers  29, winners  30, sum    +1.9 [day-bootstrap -105,+110] | account after:  42 trades,  15 lost, sum  +318.3 (was +320.2) | random refusals as good or better: 1.0 %
+
+== F. anatomy: the 10 biggest losers and winners of the held-back period ==
+ losers
+   2026-12-01 10:01 OpenRange PE  -20.2 | future 30m  +101 with-trade, 5m   -5 | OI 30m  +138k | flow 30m  +154k with | regime FS age 2 (30m: TW11 FL4 FS2) | bdev  +1.1 cdev  -7.2 lean -0.15 (signed to the trade) | rules hit: B5,C10
+   2026-11-25 13:10 OpenRange PE  -20.2 | future 30m  +115 with-trade, 5m  +50 | OI 30m   -99k | flow 30m  +129k with | regime LL age 41 (30m: LL31) | bdev  -2.2 cdev  -7.8 lean -0.07 (signed to the trade) | rules hit: B5,C3,C8,C10
+   2026-12-01 14:21 Leader    PE  -20.0 | future 30m    -2 with-trade, 5m  +33 | OI 30m   +58k | flow 30m   -31k with | regime TW age 5 (30m: TW24 FL1) | bdev  -3.1 cdev  -3.2 lean -0.09 (signed to the trade) | rules hit: B5,C4,C7,C10
+   2026-12-01 11:00 Leader    PE  -16.7 | future 30m   +20 with-trade, 5m  +13 | OI 30m   -11k | flow 30m   +32k with | regime -- age 0 (30m: none) | bdev  -2.5 cdev  -2.7 lean -0.08 (signed to the trade) | rules hit: B5,C10
+   2026-11-30 09:56 Breakout  CE  -16.6 | future 30m    +4 with-trade, 5m  -29 | OI 30m   -44k | flow 30m   +57k with | regime TW age 3 (30m: TW3 FL2) | bdev  -5.7 cdev  +4.6 lean -0.00 (signed to the trade) | rules hit: B1,B5,C4,C6,C10
+   2026-11-23 12:29 Leader    PE  -16.2 | future 30m    +6 with-trade, 5m   +1 | OI 30m   -50k | flow 30m   -41k with | regime TW age 18 (30m: TW17 LL10) | bdev  -0.9 cdev  -1.1 lean +0.17 (signed to the trade) | rules hit: B4,C4,C7,C10
+   2026-12-08 13:28 Leader    CE  -15.9 | future 30m   -20 with-trade, 5m  +17 | OI 30m    +2k | flow 30m   +19k with | regime -- age 0 (30m: none) | bdev  +2.0 cdev  -9.7 lean +0.24 (signed to the trade) | rules hit: -
+   2026-12-08 12:04 Leader    PE  -15.8 | future 30m  +102 with-trade, 5m  +41 | OI 30m   -14k | flow 30m   +30k with | regime -- age 0 (30m: TW17 FL3) | bdev  +2.6 cdev  -3.1 lean -0.31 (signed to the trade) | rules hit: B5,C8,C10
+   2026-12-08 09:54 Leader    PE  -15.6 | future 30m   -39 with-trade, 5m   -4 | OI 30m   -30k | flow 30m   -61k with | regime -- age 0 (30m: FL1 SC1) | bdev  -2.4 cdev  -6.6 lean -0.19 (signed to the trade) | rules hit: B5,C2,C7,C8
+   2026-12-08 11:28 Leader    CE  -15.5 | future 30m   +36 with-trade, 5m   +2 | OI 30m    +7k | flow 30m   +23k with | regime -- age 0 (30m: TW3 FL3) | bdev  +4.0 cdev  +2.7 lean +0.31 (signed to the trade) | rules hit: C10
+ winners
+   2026-12-08 10:09 OpenRange CE  +92.6 | future 30m   +41 with-trade, 5m  +11 | OI 30m   -47k | flow 30m   +22k with | regime SC age 1 (30m: SC9 TW5 FL1) | bdev  +2.3 cdev  +2.9 lean +0.22 (signed to the trade) | rules hit: C3,C10
+   2026-12-01 09:26 Leader    CE  +67.1 | future 30m   -16 with-trade, 5m   -1 | OI 30m    +0k | flow 30m    +0k with | regime -- age 0 (30m: none) | bdev  +nan cdev  +nan lean +0.25 (signed to the trade) | rules hit: C8
+   2026-12-08 11:52 Leader    PE  +63.4 | future 30m   +14 with-trade, 5m  +18 | OI 30m   +88k | flow 30m   -88k with | regime TW age 16 (30m: TW16 FL8) | bdev  -1.6 cdev  -5.7 lean -0.33 (signed to the trade) | rules hit: B5,C4,C7,C8
+   2026-12-01 12:32 Leader    PE  +45.9 | future 30m   -82 with-trade, 5m  +43 | OI 30m   +28k | flow 30m   -92k with | regime -- age 0 (30m: TW8 SC4) | bdev  +8.5 cdev  +7.8 lean -0.12 (signed to the trade) | rules hit: B3,B5,C2,C7
+   2026-11-23 11:36 Leader    PE  +42.1 | future 30m   -67 with-trade, 5m  +12 | OI 30m  -133k | flow 30m   -40k with | regime SC age 10 (30m: SC10 TW9 LL3) | bdev  +5.6 cdev  +6.0 lean +0.04 (signed to the trade) | rules hit: B2,B4,C1,C2,C7
+   2026-12-01 13:37 Leader    PE  +30.1 | future 30m   -20 with-trade, 5m   -7 | OI 30m   +14k | flow 30m    +1k with | regime -- age 0 (30m: TW11 FS2) | bdev  -4.2 cdev  -9.1 lean -0.07 (signed to the trade) | rules hit: B5,C10
+   2026-11-25 12:36 Leader    PE  +25.5 | future 30m   +67 with-trade, 5m   +6 | OI 30m   -80k | flow 30m   +75k with | regime LL age 7 (30m: LL7) | bdev  +1.1 cdev  -6.2 lean -0.21 (signed to the trade) | rules hit: B5,C3,C8,C10
+   2026-12-04 10:03 OpenRange PE  +21.8 | future 30m   -21 with-trade, 5m  -27 | OI 30m    +5k | flow 30m    +4k with | regime -- age 0 (30m: TW6 FS1 LL1) | bdev  +3.2 cdev  +9.4 lean -0.17 (signed to the trade) | rules hit: B1,B5,C6,C8,C10
+   2026-12-08 09:32 Pullback  CE  +21.3 | future 30m   +41 with-trade, 5m  +16 | OI 30m    +0k | flow 30m    +0k with | regime -- age 0 (30m: none) | bdev  -0.0 cdev  -1.8 lean +0.11 (signed to the trade) | rules hit: -
+   2026-12-08 10:39 Pullback  PE  +20.6 | future 30m  -104 with-trade, 5m  +22 | OI 30m    +6k | flow 30m  -154k with | regime -- age 0 (30m: SC8) | bdev  -7.9 cdev  -9.2 lean -0.29 (signed to the trade) | rules hit: B5,C2,C7,C8,C9

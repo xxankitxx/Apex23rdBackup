@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade card: second design (mock)</title>
+<style>
+/* the dashboard's own variables and panel chrome, copied from apex/static/style.css */
+:root{--abyss:#040c13;--deep:#0a1721;--shelf:#12283a;--line:#1c3547;--ink:#e2edf3;--mist:#82a0b0;--up:#3ddc97;--down:#ff6b5e;
+--beacon:#ffc24b;--refill:#6cb8ff;--num:"Chakra Petch","Segoe UI",system-ui,sans-serif;--txt:"Barlow","Segoe UI",system-ui,sans-serif;
+--s1:#0a1721;--s2:#0f2130;--s3:#15304a;
+--panel-bg:linear-gradient(180deg,rgba(120,180,220,.045) 0%,rgba(120,180,220,0) 38%),rgba(10,23,33,.86);
+--card-bg:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 60%),var(--s2);
+--ink-2:#b9cdd8;--ink-dim:#5d7888;--hair:rgba(140,190,220,.09);--hair-2:rgba(140,190,220,.16);--line-strong:#2a4a60;--hi:rgba(255,255,255,.055);
+--up-tint:rgba(61,220,151,.10);--up-line:rgba(61,220,151,.38);--down-tint:rgba(255,107,94,.10);--down-line:rgba(255,107,94,.38);
+--glow-up:0 0 18px rgba(61,220,151,.35);--glow-down:0 0 18px rgba(255,107,94,.35);--focus:#7cc4ff;
+--shadow-1:inset 0 1px 0 var(--hi),0 1px 0 rgba(0,0,0,.35),0 10px 28px -14px rgba(0,0,0,.7);--shadow-in:inset 0 1px 2px rgba(0,0,0,.45);
+--fs-sm:13px;--track-label:.12em;--ease:cubic-bezier(.2,.7,.2,1);--dur-fast:140ms;--dur:220ms;--dur-slow:420ms;color-scheme:dark}
+*{box-sizing:border-box}html{background:var(--abyss)}
+body{margin:0;color:var(--ink);font:15px/1.45 var(--txt);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+background:radial-gradient(1100px 620px at 18% -6%,rgba(36,104,150,.22) 0%,transparent 62%),radial-gradient(900px 560px at 96% 4%,rgba(56,70,160,.12) 0%,transparent 60%),var(--abyss)}
+b,.num{font-family:var(--num);font-variant-numeric:tabular-nums lining-nums}
+h2{font:600 12.5px/1.25 var(--num);margin:0;letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-2)}h2 small{text-transform:none;font-size:var(--fs-sm)}
+main{padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:1900px;margin:0 auto}
+section{position:relative;background:var(--panel-bg);border:1px solid var(--hair-2);border-radius:14px;padding:16px 18px;min-width:0;box-shadow:var(--shadow-1)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--hair)}
+.sec-head h2{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.sec-head h2::before{content:"";flex:none;width:6px;height:6px;border-radius:1px;align-self:center;background:var(--line-strong)}
+.sec-head>span{color:var(--mist);font:500 var(--fs-sm)/1.3 var(--txt);font-variant-numeric:tabular-nums;text-align:right;min-width:0}
+main>.tcard{grid-area:auto}
+@media(max-width:900px){main{padding:8px}section{padding:14px 12px}.sec-head>span{text-align:left}}
+.mock-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 12.5px/1.3 var(--txt);color:var(--mist)}
+.mock-bar button{font:500 12.5px/1.3 var(--txt);color:var(--ink-2);background:var(--s2);border:1px solid var(--hair-2);border-radius:999px;padding:5px 12px;cursor:pointer}
+.mock-bar button.on{background:var(--s3);color:var(--ink);border-color:var(--refill)}
+
+/* ── card.css ── */
+/* ── 13 Dec: the trade card, second design (owner: "so aesthetically beautiful that it becomes very easy to judge").
+   Replaces the whole .tcard / .tc-* block in apex/static/style.css. Numbers and shapes first, sentences in the fold.
+   Colour carries meaning only: red / amber / green on the dial is the counted chance; a desk light is lit only when the
+   counted record differs from the usual one on both sets of days. Everything else stays grey. ── */
+.tcard { grid-area: tcard; min-width: 0;
+  --tc-red: var(--down); --tc-amber: #f0c36a; --tc-green: var(--up); --tc-grey: #5d7888; --tc-soft: #8fd9b9; }
+.tcard[hidden] { display: none; }
+.tcard .sec-head h2 small { font-weight: 400; opacity: .7; margin-left: 8px; }
+#tcardbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+#tcardbody b { font-weight: 600; }
+.tc-box { border: 1px solid var(--hair-2); border-radius: 12px; background: var(--card-bg); padding: 16px; min-width: 0;
+  box-shadow: inset 0 1px 0 var(--hi); }
+.tc-cap { font: 600 11px/1.3 var(--num); letter-spacing: .12em; text-transform: uppercase; color: var(--mist); }
+.tc-row { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; margin: 0 0 12px; }
+.tc-row > span:last-child { font: 500 13px/1.3 var(--txt); color: var(--mist); font-variant-numeric: tabular-nums; }
+.tc-row > span:last-child b { font-family: var(--num); color: var(--ink); font-size: 15px; }
+
+/* ── row 1: the dial and the three-part bar ── */
+.tc-top { display: grid; grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.tc-dial { --tone: var(--tc-grey); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tc-dial.t-lo { --tone: var(--tc-red); } .tc-dial.t-mid { --tone: var(--tc-amber); } .tc-dial.t-hi { --tone: var(--tc-green); }
+.tc-dial::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .12;
+  background: radial-gradient(58% 62% at 50% 58%, var(--tone), transparent 72%); transition: opacity var(--dur-slow) var(--ease); }
+.tc-dial > * { position: relative; }
+.tc-gauge { display: block; width: 100%; max-width: 340px; height: auto; margin: 8px 0 0; overflow: visible; }
+.tc-seg { fill: none; stroke: rgba(140, 190, 220, .13); stroke-width: 16; transition: stroke var(--dur-slow) var(--ease); }
+.tc-seg.on { stroke: var(--tone); }
+.tc-pin { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; transform-origin: 126px 126px; transition: transform var(--dur-slow) var(--ease); }
+.tc-end { fill: var(--mist); font: 500 10px var(--num); }
+.tc-k { fill: var(--tone); font: 700 78px var(--num); font-variant-numeric: tabular-nums lining-nums; transition: fill var(--dur-slow) var(--ease); }
+.tc-u { fill: var(--ink-2); font: 600 22px var(--num); }
+.tc-book { margin: 8px 0 0; font: 600 20px/1.2 var(--num); color: var(--ink); letter-spacing: .02em; }
+.tc-line { margin: 4px 0 0; font: 500 14px/1.35 var(--txt); color: var(--ink-2); }
+.tc-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 0; }
+.tc-chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--hair-2);
+  font: 500 12.5px/1.4 var(--txt); color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tc-chip b { font-family: var(--num); color: var(--ink); font-size: 14px; }
+
+.tc-out { display: flex; flex-direction: column; justify-content: center; }
+.tc-bar, .tc-cnt { display: grid; column-gap: 4px; transition: grid-template-columns var(--dur-slow) var(--ease); }
+.tc-bar { height: 52px; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-in); }
+.tc-bar i { display: block; min-width: 0; }
+.tc-bar .l { background: var(--tc-red); } .tc-bar .s { background: rgba(61, 220, 151, .45); } .tc-bar .r { background: var(--tc-green); }
+.tc-cnt { margin-top: 16px; }
+.tc-cnt > div { min-width: 0; padding-left: 2px; }
+.tc-cnt b { display: block; font: 700 60px/1 var(--num); font-variant-numeric: tabular-nums lining-nums; }
+.tc-cnt .l b { color: var(--tc-red); } .tc-cnt .s b { color: var(--tc-soft); } .tc-cnt .r b { color: var(--tc-green); }
+.tc-cnt span { display: block; margin-top: 6px; font: 600 13px/1.25 var(--num); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.tc-cnt em { display: block; margin-top: 2px; font: 400 12.5px/1.3 var(--txt); font-style: normal; color: var(--mist); font-variant-numeric: tabular-nums; }
+.tc-none { font: 500 15px/1.4 var(--txt); color: var(--mist); }
+
+/* ── row 2: today's top three books ── */
+.tc-lead { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tc-bk { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "rk nm pl" "st st st"; gap: 12px 12px; align-items: center;
+  border: 1px solid var(--hair-2); border-radius: 12px; background: var(--card-bg); padding: 12px 14px; min-width: 0; box-shadow: inset 0 1px 0 var(--hi); }
+.tc-rk { grid-area: rk; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--s3);
+  font: 700 16px/1 var(--num); color: var(--ink); }
+.tc-nm { grid-area: nm; min-width: 0; }
+.tc-nm b { display: block; font: 600 17px/1.2 var(--num); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tc-nm span { display: block; margin-top: 2px; font: 400 12.5px/1.3 var(--txt); color: var(--mist); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tc-pl { grid-area: pl; text-align: right; font: 700 24px/1 var(--num); font-variant-numeric: tabular-nums lining-nums; color: var(--ink-2); white-space: nowrap; }
+.tc-pl.up { color: var(--tc-green); } .tc-pl.down { color: var(--tc-red); }
+.tc-pl small { display: block; margin-top: 4px; font: 400 11px/1 var(--txt); letter-spacing: .08em; text-transform: uppercase; color: var(--mist); }
+.tc-st { grid-area: st; display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-width: 0; padding: 8px 12px; border-radius: 8px;
+  border: 1px solid var(--hair-2); background: rgba(140, 190, 220, .05); transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.tc-st b { font: 700 17px/1.2 var(--num); letter-spacing: .1em; color: var(--ink-2); white-space: nowrap; }
+.tc-st span { font: 400 12.5px/1.3 var(--txt); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tc-st.with { background: var(--up-tint); border-color: var(--up-line); } .tc-st.with b { color: var(--tc-green); }
+.tc-st.against { background: var(--down-tint); border-color: var(--down-line); } .tc-st.against b { color: var(--tc-red); }
+.tc-src { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line-strong);
+  font: 500 10px/1.6 var(--num); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); vertical-align: 2px; }
+
+/* ── row 3: five desk lights ── */
+.tc-desks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.tc-dk { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-content: start; border: 1px solid var(--hair-2); border-radius: 12px;
+  background: var(--card-bg); padding: 12px 14px; min-width: 0; box-shadow: inset 0 1px 0 var(--hi); }
+.tc-lt { width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; border: 2px solid var(--tc-grey); background: transparent;
+  transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.tc-dk.fewer .tc-lt { background: var(--tc-green); border-color: var(--tc-green); box-shadow: var(--glow-up); }
+.tc-dk.more .tc-lt { background: var(--tc-red); border-color: var(--tc-red); box-shadow: var(--glow-down); }
+.tc-dk.fewer { border-color: var(--up-line); } .tc-dk.more { border-color: var(--down-line); }
+.tc-dk h3 { margin: 0; font: 600 15px/1.25 var(--num); letter-spacing: .03em; color: var(--ink); }
+.tc-dk .c { grid-column: 2; font: 500 12.5px/1.3 var(--txt); color: var(--mist); font-variant-numeric: tabular-nums; }
+.tc-dk.fewer .c { color: var(--tc-green); } .tc-dk.more .c { color: var(--tc-red); }
+.tc-dk .v { grid-column: 1 / -1; margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--hair); min-width: 0; }
+.tc-dk .v i { display: block; font: 400 11px/1.3 var(--txt); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--mist); }
+.tc-dk .v b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin-top: 2px;
+  font: 500 14px/1.35 var(--txt); color: var(--ink); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.tc-wait { padding: 12px 16px; border: 1px dashed var(--line-strong); border-radius: 12px; font: 500 14px/1.4 var(--txt); color: var(--mist); }
+
+/* ── row 4: the level ruler ── */
+.tc-ruler { padding-bottom: 12px; }
+.tc-rl { position: relative; margin: 0; }
+.tc-track { position: absolute; left: 0; right: 0; top: 38px; height: 2px; border-radius: 1px; background: var(--line-strong); }
+.tc-zone { position: absolute; top: 30px; height: 18px; border-radius: 4px; background: rgba(108, 184, 255, .08); }
+.tc-tick { position: absolute; top: 31px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--mist); }
+.tc-lab { position: absolute; z-index: 1; padding: 1px 0; text-align: center; white-space: nowrap; background: var(--s2); border-radius: 4px;
+  font: 400 12px/1.35 var(--txt); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tc-lab b { font-family: var(--num); font-weight: 600; color: var(--ink); }
+.tc-tick.w { background: var(--refill); } .tc-lab.w b { color: var(--refill); }
+.tc-tick.sb { background: var(--tc-amber); } .tc-lab.sb b { color: var(--tc-amber); }
+.tc-ix { position: absolute; top: 0; padding: 2px 0; text-align: center; white-space: nowrap; border-radius: 6px; background: var(--ink); color: var(--abyss);
+  font: 600 11px/1.5 var(--num); letter-spacing: .08em; text-transform: uppercase; }
+.tc-ix b { font-size: 14px; letter-spacing: 0; font-weight: 700; }
+.tc-stem { position: absolute; top: 22px; width: 2px; height: 26px; margin-left: -1px; background: var(--ink); }
+.tc-dot { position: absolute; top: 32px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--s2); }
+.tc-arw { position: absolute; top: 31px; width: 40px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.tc-moves { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tc-mv { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--hair-2);
+  font: 400 12.5px/1.4 var(--txt); color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tc-mv b { font-family: var(--num); font-size: 14px; color: var(--ink); }
+.tc-mv.way { border-color: var(--up-line); } .tc-mv.way b { color: var(--tc-green); }
+.tc-mv.agn { border-color: var(--down-line); } .tc-mv.agn b { color: var(--tc-red); }
+
+/* ── the fold: every reading, and the small print ── */
+.tc-fold { border-top: 1px solid var(--hair); padding-top: 12px; }
+.tc-fold > summary { cursor: pointer; font: 600 11px/1.3 var(--num); letter-spacing: .12em; text-transform: uppercase; color: var(--mist); padding: 4px 2px; }
+.tc-fold > summary:hover { color: var(--ink-2); }
+.tc-fold > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.tc-tbl { margin-top: 12px; border: 1px solid var(--hair-2); border-radius: 12px; overflow: hidden; background: var(--card-bg); }
+.tc-tr { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.7fr) minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, .8fr) minmax(0, .8fr);
+  gap: 4px 16px; padding: 8px 14px; border-top: 1px solid var(--hair); align-items: start; min-width: 0; }
+.tc-tr > div { min-width: 0; font: 400 13px/1.4 var(--txt); color: var(--ink-2); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.tc-tr b { font-family: var(--num); color: var(--ink); }
+.tc-tr.h { border-top: 0; background: var(--s2); } .tc-tr.h > div { font: 600 11px/1.3 var(--num); letter-spacing: .1em; text-transform: uppercase; color: var(--mist); }
+.tc-tr.g { background: rgba(140, 190, 220, .05); grid-template-columns: minmax(0, 1fr); }
+.tc-tr.g > div { font: 600 12px/1.3 var(--num); letter-spacing: .1em; text-transform: uppercase; color: var(--refill); }
+.tc-tr .t { color: var(--ink); font-weight: 500; }
+.tc-tr small { display: block; font-size: 12px; color: var(--mist); }
+.tc-steps { display: flex; gap: 3px; margin: 5px 0 0; max-width: 160px; }
+.tc-steps i { flex: 1 1 0; height: 5px; border-radius: 3px; background: rgba(140, 190, 220, .14); }
+.tc-steps i.in { background: var(--ink-2); } .tc-steps i.now { box-shadow: 0 0 0 1.5px var(--ink); }
+.tc-v { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--hair-2); font: 500 12px/1.5 var(--txt); color: var(--mist); white-space: nowrap; }
+.tc-v.fewer { border-color: var(--up-line); color: var(--tc-green); } .tc-v.more { border-color: var(--down-line); color: var(--tc-red); }
+.tc-fine { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.tc-fine li { font: 400 12.5px/1.5 var(--txt); color: var(--mist); }
+
+@media (max-width: 1180px) {
+  .tc-desks { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .tc-dk { grid-template-columns: auto minmax(0, 200px) minmax(0, 1fr); align-items: start; }
+  .tc-dk .c { grid-column: 2; } .tc-dk .v { grid-column: 3; grid-row: 1 / span 2; margin: 0; padding: 0 0 0 14px; border-top: 0; border-left: 1px solid var(--hair); }
+  .tc-pl { font-size: 21px; }
+}
+@media (max-width: 900px) {
+  .tc-top { grid-template-columns: minmax(0, 1fr); }
+  .tc-cnt b { font-size: 46px; } .tc-bar { height: 40px; }
+  .tc-lead { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .tc-tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tc-tr.h { display: none; }
+  .tc-tr > div[data-l]::before { content: attr(data-l); display: block; font: 600 10px/1.4 var(--num); letter-spacing: .1em; text-transform: uppercase; color: var(--mist); }
+  .tc-tr > .t { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .tc-box { padding: 14px 12px; }
+  .tc-dk { grid-template-columns: auto minmax(0, 1fr); }
+  .tc-dk .v { grid-column: 1 / -1; grid-row: auto; margin-top: 6px; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--hair); }
+  .tc-cnt b { font-size: 38px; } .tc-cnt span { font-size: 12px; letter-spacing: .05em; }
+  .tc-bar { height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-seg, .tc-pin, .tc-k, .tc-bar, .tc-cnt, .tc-st, .tc-lt, .tc-dial::before { transition: none; }
+}
+
+</style></head><body>
+<main>
+  <div class="mock-bar" id="mockbar"><span>Mock only. Pick a state:</span></div>
+  <section class="tcard" id="tcard" aria-label="Trade card" hidden>
+    <div class="sec-head"><h2>Trade card <small id="tcardsub"></small></h2><span id="tcardhint"></span></div>
+    <div id="tcardbody"></div>
+  </section>
+  <div class="mock-bar"><span id="mocknote"></span></div>
+</main>
+<script>
+(function () {
+  "use strict";
+  // what panels.js already has
+  const $ = (id) => document.getElementById(id);
+  const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const P = {};
+// ── card.js ──
+  // 13 Dec, second design (owner: "so aesthetically beautiful that it becomes very easy to judge"). The trade card.
+  // Drop-in for panels.js: replaces tcRec, tcRuler and renderCard. Uses the file's own $, esc and P; needs nothing else.
+  // apex/engine/tradecard writes the data every 5 s while a trade is held. A record, not an instruction: every count is
+  // of past trades, losers first. Colour is used only where the counted record supports it.
+  const tcN = (x, d) => (x == null || !isFinite(x) ? "–" : Number(x).toLocaleString("en-IN", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }));
+  const tcS = (x, d) => (x == null || !isFinite(x) ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d == null ? 1 : d));
+  const tcCalm = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const tcIn10 = (a, n) => (n ? Math.min(10, Math.max(0, Math.round(10 * a / n))) : null);
+  const TC_DESK = { stat: "Base record", futures: "Move before entry", writer: "Option sellers", dealer: "Settle level", flow: "New money" };
+  const TC_LEAD = { stat: "week", futures: "move30", writer: "breakeven", dealer: "settle_level", flow: "in_money" };   // the one value a grey desk shows
+  const TC_VERDICT = { more: "more losers", fewer: "fewer losers", split: "days disagree", thin: "too few trades", same: "no edge" };
+
+  // what the dial shows: the in-trade count once there is one, the book's own record before that
+  function tcChance(hl) {
+    const ch = hl.chance, run = hl.run && hl.run.n ? hl.run : null, live = !!(ch && ch.k10 != null);
+    const won = run ? run.small + run.ran : 0;
+    return { live, run,
+      k: live ? Math.min(10, Math.max(0, Math.round(ch.k10))) : run ? tcIn10(won, run.n) : null,
+      p: live && ch.p != null && isFinite(ch.p) ? Math.min(100, Math.max(0, ch.p)) : run ? 100 * won / run.n : null };
+  }
+
+  function tcDial(hl, c) {
+    const pt = (deg) => { const a = Math.PI * (1 - deg / 180); return `${(126 + 100 * Math.cos(a)).toFixed(1)} ${(126 - 100 * Math.sin(a)).toFixed(1)}`; };
+    let segs = "";
+    for (let i = 0; i < 10; i++) segs += `<path class="tc-seg${c.k != null && i < c.k ? " on" : ""}" style="transition-delay:${i * 30}ms" d="M${pt(i * 18 + 1.3)} A100 100 0 0 1 ${pt(i * 18 + 16.7)}"/>`;
+    const tone = c.k == null ? "" : c.k <= 3 ? " t-lo" : c.k <= 6 ? " t-mid" : " t-hi";
+    const words = c.live ? (hl.chance.words && hl.chance.words.split(/\s+/).length <= 6 ? hl.chance.words : "ended in profit from here")
+      : c.run ? (c.run.counted ? "the book's own counted record" : "all four books' counted record") : "no counted record yet";
+    let chips = "";
+    if (c.live && hl.gain_pct != null) chips += `<span class="tc-chip">now <b>${tcS(hl.gain_pct, 1)} %</b></span>`;
+    if (c.live && hl.held_min != null) chips += `<span class="tc-chip">held <b>${tcN(hl.held_min)} min</b></span>`;
+    if (c.live && hl.band) chips += `<span class="tc-chip" title="On days the table had not seen: when it said ${esc(hl.band.lo)} to ${esc(hl.band.hi)} in 100, ${tcN(hl.band.happened)} in 100 ended in profit (${tcN(hl.band.n)} readings).">checked on unseen days <b>${tcN(hl.band.happened)} in 100</b></span>`;
+    if (!c.live && c.run) chips += `<span class="tc-chip">in-trade count starts at <b>1 min</b></span>`;
+    return `<div class="tc-box tc-dial${tone}" title="${esc(hl.big || "")}">` +
+      `<span class="tc-cap">Chance of ending in profit · ${c.live ? "now" : "at entry"}</span>` +
+      `<svg class="tc-gauge" viewBox="0 0 252 142" role="img" aria-label="${c.k == null ? "No counted record" : "About " + c.k + " in 10 ended in profit"}">${segs}` +
+      (c.p == null ? "" : `<line class="tc-pin" x1="4" y1="126" x2="13" y2="126" style="transform:rotate(${(c.p * 1.8).toFixed(1)}deg)"/>`) +
+      `<text class="tc-end" x="26" y="140" text-anchor="middle">0</text><text class="tc-end" x="226" y="140" text-anchor="middle">10</text>` +
+      `<text x="126" y="120" text-anchor="middle"><tspan class="tc-k">${c.k == null ? "–" : c.k}</tspan><tspan class="tc-u" dx="8">in 10</tspan></text></svg>` +
+      `<div class="tc-book">${esc(hl.book || "This book")}</div><div class="tc-line">${esc(words)}</div>` +
+      (chips ? `<div class="tc-chips">${chips}</div>` : "") + `</div>`;
+  }
+
+  const tcCols = (run) => [run.lost, run.small, run.ran].map((n) => `minmax(84px, ${Math.max(n, 0.001)}fr)`).join(" ");
+  function tcOutcome(hl, c) {
+    const run = c.run;
+    if (!run) return `<div class="tc-box tc-out"><span class="tc-cap">How its trades ended</span><p class="tc-none">No counted record for this book yet.</p></div>`;
+    const cols = tcCols(run), who = run.counted ? esc(hl.book) + "'s" : "the account's";
+    const one = (cls, n, lab, sub) => `<div class="${cls}"><b>${n}</b><span>${lab}</span><em>${sub}</em><em>${tcIn10(n, run.n)} in 10</em></div>`;
+    return `<div class="tc-box tc-out" title="Closed trades on the recorded days (replay to 27 Nov, live after). Ran means the trade closed at +10 % or more on the price paid.">` +
+      `<div class="tc-row"><span class="tc-cap">How ${who} past trades ended</span><span><b>${run.n}</b> closed trades</span></div>` +
+      `<div class="tc-bar" style="grid-template-columns:${cols}"><i class="l"></i><i class="s"></i><i class="r"></i></div>` +
+      `<div class="tc-cnt" style="grid-template-columns:${cols}">` + one("l", run.lost, "lost", "ended down") +
+      one("s", run.small, "small win", "under +10 %") + one("r", run.ran, "ran", "+10 % or more") + `</div></div>`;
+  }
+
+  // today's top three books and where each stands against this trade. Takes v.leaders as a list, or as leaders.py gives it ({books, note}).
+  function tcLeaders(v) {
+    const raw = v.leaders, L = Array.isArray(raw) ? raw : raw && Array.isArray(raw.books) ? raw.books : null;
+    if (!L) return "";
+    const note = v.leaders_note || (raw && raw.note) || "";
+    const n = { with: 0, against: 0, flat: 0 };
+    let h = "";
+    L.slice(0, 3).forEach((b, i) => {
+      const st = b.stance === "with" || b.stance === "against" ? b.stance : "flat"; n[st]++;
+      const side = b.side === "CE" ? "call" : b.side === "PE" ? "put" : "";
+      const lost = b.lost != null ? b.lost : (b.trades || 0) - (b.won || 0);
+      const d = b.day_pnl_pct, held = st !== "flat" || !!side;
+      const det = held ? `${side}${b.since ? " since " + esc(String(b.since).slice(0, 5)) : ""}${b.open_pnl_pct != null ? " · open " + tcS(b.open_pnl_pct, 1) + " %" : ""}`
+        : !b.trades ? "not traded today" : b.since ? "out since " + esc(String(b.since).slice(0, 5)) : "no trade open";
+      h += `<div class="tc-bk"><span class="tc-rk">${b.rank || i + 1}</span>` +
+        `<div class="tc-nm"><b title="${esc(b.name || "")}">${esc(b.label || b.name || "")}${b.is_source ? '<i class="tc-src">this trade</i>' : ""}</b>` +
+        `<span>${b.trades ? `${b.trades} trade${b.trades === 1 ? "" : "s"} · ${lost} lost, ${b.won || 0} won` : "no closed trade yet"}</span></div>` +
+        `<div class="tc-pl ${d > 0 ? "up" : d < 0 ? "down" : ""}">${tcS(d, 1)} %<small>today</small></div>` +
+        `<div class="tc-st ${st}"><b>${st === "with" ? "WITH YOU" : st === "against" ? "AGAINST" : "FLAT"}</b><span>${det}</span></div></div>`;
+    });
+    return `<div title="${esc(note)}"><div class="tc-row"><span class="tc-cap">Today's top three books</span>` +
+      `<span><b>${n.with}</b> with you · <b>${n.against}</b> against · <b>${n.flat}</b> flat</span></div>` +
+      (h ? `<div class="tc-lead">${h}</div>` : `<div class="tc-wait">${esc(note || "No book has traded today yet.")}</div>`) + `</div>`;
+  }
+
+  // one light per desk. Lit only when a reading's counted record differs from the usual one on both sets of days.
+  function tcDesks(v) {
+    let all = 0, differ = 0, h = "";
+    for (const d of v.desks || []) {
+      const rs = d.readings || [], more = rs.filter((r) => r.verdict === "more"), fewer = rs.filter((r) => r.verdict === "fewer");
+      all += rs.length; differ += more.length + fewer.length;
+      const cls = fewer.length && !more.length ? "fewer" : more.length && !fewer.length ? "more" : "";
+      const count = !rs.length ? "no reading yet"
+        : cls ? `${(fewer.length || more.length)} of ${rs.length} · ${cls} losers`
+        : more.length ? `${more.length} more, ${fewer.length} fewer · mixed`
+        : `${rs.length} reading${rs.length === 1 ? "" : "s"} · ${rs.every((r) => r.verdict === "thin") ? "too few trades" : "no edge"}`;
+      const lead = d.lead || fewer[0] || more[0] || rs.find((r) => r.id === TC_LEAD[d.desk] && r.value) || rs.find((r) => r.value);
+      h += `<div class="tc-dk ${cls}" title="${esc(d.title || "")}"><i class="tc-lt"></i><h3>${esc(TC_DESK[d.desk] || d.title || d.desk)}</h3><span class="c">${count}</span>` +
+        (lead ? `<div class="v" title="${esc(lead.says || "")}"><i>${esc(lead.title || "")}</i><b>${esc(lead.value || "–")}</b></div>` : "") + `</div>`;
+    }
+    return `<div title="${esc(v.summary || "")}"><div class="tc-row"><span class="tc-cap">Five desks · a light is on only when the record differs</span>` +
+      `<span><b>${differ}</b> of ${all} readings differ from the usual record</span></div><div class="tc-desks">${h}</div></div>`;
+  }
+
+  // the level ruler: drawn after the card is in the page, to the width it really has
+  function tcRulerBox(r) {
+    if (!r || r.F == null || !isFinite(r.F)) return "";
+    const up = r.side === "CE";
+    let mv = "";
+    for (const [n, d] of [["30 min", r.f30], ["15 min", r.f15], ["5 min", r.f5]]) {
+      if (d == null || !isFinite(d)) continue;
+      const flat = Math.abs(d) < 5, way = (d > 0) === up;
+      mv += `<span class="tc-mv ${flat ? "" : way ? "way" : "agn"}">${n} <b>${tcS(d, 0)}</b> ${flat ? "flat" : way ? "your way" : "against you"}</span>`;
+    }
+    if (r.own_be != null && isFinite(r.own_be)) mv += `<span class="tc-mv" title="The index level at which this option, kept to expiry, gives back the price paid.">break-even at expiry <b>${tcN(r.own_be)}</b></span>`;
+    return `<div class="tc-box tc-ruler"><div class="tc-row"><span class="tc-cap">Levels</span><span>your ${up ? "call gains as the index rises" : "put gains as the index falls"}</span></div>` +
+      `<div class="tc-rl"></div>` + (mv ? `<div class="tc-moves">${mv}</div>` : "") + `</div>`;
+  }
+  function tcRulerDraw(el, r) {
+    const W = Math.max(240, el.clientWidth || 0), up = r.side === "CE";
+    const marks = [["w", "most puts", r.pwall], ["", "settle level", r.maxpain], ["w", "most calls", r.cwall], ["sb", "sellers lose past", r.sell_be]]
+      .filter((m) => m[2] != null && isFinite(m[2]));
+    let lo = Math.min(r.F - 120, ...marks.map((m) => m[2])), hi = Math.max(r.F + 120, ...marks.map((m) => m[2]));
+    const pad = (hi - lo) * 0.05; lo -= pad; hi += pad;
+    const X = (x) => Math.round(W * (x - lo) / (hi - lo)), fit = (x, w) => Math.round(Math.min(Math.max(x - w / 2, 0), W - w));
+    const items = marks.map(([cls, lab, val]) => { const num = tcN(val), w = Math.round(lab.length * 6.4 + num.length * 8 + 16), x = X(val); return { cls, lab, num, w, x, l: fit(x, w) }; })
+      .sort((a, b) => a.x - b.x);
+    const ends = [];
+    for (const it of items) { let k = 0; while (ends[k] != null && ends[k] + 8 > it.l) k++; ends[k] = it.l + it.w; it.lane = k; }
+    const xf = X(r.F), iw = 138;
+    let h = (r.pwall != null && r.cwall != null && r.cwall > r.pwall ? `<i class="tc-zone" style="left:${X(r.pwall)}px;width:${X(r.cwall) - X(r.pwall)}px"></i>` : "") + `<i class="tc-track"></i>`;
+    for (const it of items) h += `<i class="tc-tick ${it.cls}" style="left:${it.x}px;height:${22 + it.lane * 22}px"></i>` +
+      `<span class="tc-lab ${it.cls}" style="left:${it.l}px;width:${it.w}px;top:${52 + it.lane * 22}px">${it.lab} <b>${it.num}</b></span>`;
+    h += `<i class="tc-stem" style="left:${xf}px"></i><span class="tc-ix" style="left:${fit(xf, iw)}px;width:${iw}px">Index <b>${tcN(r.F, 1)}</b></span><i class="tc-dot" style="left:${xf}px"></i>` +
+      `<svg class="tc-arw" viewBox="0 0 40 16" style="left:${up ? xf + 11 : xf - 51}px" aria-hidden="true"><path d="${up ? "M2 8H37M30 2l8 6-8 6" : "M38 8H3M10 2L2 8l8 6"}"/></svg>`;
+    el.style.height = (52 + ends.length * 22 + 2) + "px";
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", `Index ${tcN(r.F, 1)}. ` + items.map((it) => `${it.lab} ${it.num}`).join(", "));
+    el.innerHTML = h;
+  }
+
+  // the fold: every reading with its counted record, and the small print
+  function tcFold(v) {
+    const rec = (x) => (!x || !x[0] ? "none" : `<b>${x[1]}</b> lost · ${x[0] - x[1]} won<small>${tcS(x[2], 1)} % in all</small>`);
+    let n = 0, rows = "";
+    for (const d of v.desks || []) {
+      rows += `<div class="tc-tr g"><div title="${esc(d.title || "")}">${esc(TC_DESK[d.desk] || d.title || d.desk)}</div></div>`;
+      for (const r of d.readings || []) {
+        n++;
+        const none = r.bin_in === "none";
+        rows += `<div class="tc-tr"><div class="t" title="${esc(r.how || "")}">${esc(r.title)}</div>` +
+          `<div data-l="Now" title="${esc(r.says || "")}">${esc(r.value || "no reading yet")}</div>` +
+          `<div data-l="State at entry">${none ? "no reading at entry" : esc(r.label_in)}${r.moved && r.bin !== "none" ? `<small>now: ${esc(r.label_now)}</small>` : ""}` +
+          ((r.steps || []).length ? `<div class="tc-steps">${r.steps.map((s) => `<i class="${s.in ? "in" : ""}${s.now ? " now" : ""}" title="${esc(s.label)}"></i>`).join("")}</div>` : "") + `</div>` +
+          `<div data-l="To 20 Nov">${none ? "–" : rec(r.disc)}</div><div data-l="After 20 Nov">${none ? "–" : rec(r.held)}</div>` +
+          `<div data-l="Against usual"><span class="tc-v ${esc(r.verdict)}" title="${esc((r.verdict_words || "") + ". " + (r.note || ""))}">${TC_VERDICT[r.verdict] || esc(r.verdict_words || "")}</span></div></div>`;
+      }
+    }
+    const b = v.base, hl = v.headline || {};
+    const fine = [hl.big].concat(hl.lines || [], [v.summary, v.leaders_note || (v.leaders && v.leaders.note),
+      b ? `The account's usual record, for comparison: to 20 Nov ${b.disc[1]} lost of ${b.disc[0]}; after, ${b.held[1]} lost of ${b.held[0]}.` : "",
+      v.foot, `In each strip the filled step is the state at entry${v.entry && v.entry.late ? " (taken at " + v.entry.t + ", after the entry, because the engine started mid-trade)" : ""}; the outlined step is the state now.`,
+      v.fresh]).filter(Boolean);
+    return `<details class="tc-fold"${P.tcOpen ? " open" : ""}><summary>${n ? `Details: all ${n} readings and the small print` : "Details: the small print"}</summary>` +
+      (n ? `<div class="tc-tbl"><div class="tc-tr h"><div>Reading</div><div>Now</div><div>State at entry</div><div>To 20 Nov</div><div>After 20 Nov</div><div>Against usual</div></div>${rows}</div>` : "") +
+      `<ul class="tc-fine">${fine.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`;
+  }
+
+  function renderCard(v) {
+    const sec = $("tcard"), box = $("tcardbody"), hint = $("tcardhint"), sub = $("tcardsub");
+    if (!sec || !box) return;
+    if (!v || !v.ok || !v.held) { if (v && v.ok && !sec.hidden) { sec.hidden = true; P.tcSig = ""; P.tcWas = null; P.tcLast = null; } return; }
+    sec.hidden = false; P.tcLast = v;
+    if (!P.tcRz) {                                        // the ruler is drawn to the width it has: draw again when that changes
+      P.tcRz = true;
+      window.addEventListener("resize", () => { clearTimeout(P.tcRzT); P.tcRzT = setTimeout(() => { if (P.tcLast) renderCard(P.tcLast); }, 150); });
+    }
+    const sig = box.clientWidth + JSON.stringify(v);   // drawn again only when the data or the width changed if (sig === P.tcSig) return; P.tcSig = sig;
+    const t = v.trade || {}, hl = v.headline || {}, c = tcChance(hl);
+    if (sub) sub.textContent = "counted records of past trades · not advice";
+    if (hint) hint.textContent = `${hl.book || ""} · ${t.strike || ""} ${t.side === "CE" ? "call" : t.side === "PE" ? "put" : ""} · paid ₹${tcN(t.entry, 2)} at ${t.time_in || "–"}` + (v.t ? ` · desks as of ${v.t}` : "");
+    let h = `<div class="tc-top">${tcDial(hl, c)}${tcOutcome(hl, c)}</div>` + tcLeaders(v);
+    h += v.ready ? tcDesks(v) + tcRulerBox(v.ruler) : `<div class="tc-wait">${esc(v.why || "The desks are waiting for their first reading.")}</div>`;
+    box.innerHTML = h + tcFold(v);
+    const rl = box.querySelector(".tc-rl"); if (rl && v.ruler) tcRulerDraw(rl, v.ruler);
+    const fold = box.querySelector(".tc-fold"); if (fold) fold.addEventListener("toggle", () => { P.tcOpen = fold.open; });
+    // a changed value moves from where it stood: the dial's steps, its pin and the bar's three parts
+    const now = { k: c.k, p: c.p, cols: c.run ? tcCols(c.run) : "" }, was = P.tcWas; P.tcWas = now;
+    if (was && !tcCalm() && (was.k !== now.k || was.p !== now.p || was.cols !== now.cols)) {
+      const segs = box.querySelectorAll(".tc-seg"), pin = box.querySelector(".tc-pin"), grids = box.querySelectorAll(".tc-bar, .tc-cnt");
+      segs.forEach((s, i) => s.classList.toggle("on", was.k != null && i < was.k));
+      if (pin && was.p != null) pin.style.transform = `rotate(${(was.p * 1.8).toFixed(1)}deg)`;
+      if (was.cols) grids.forEach((g) => { g.style.gridTemplateColumns = was.cols; });
+      void box.offsetWidth;                               // the old state is laid out once, then the new one eases in
+      segs.forEach((s, i) => s.classList.toggle("on", now.k != null && i < now.k));
+      if (pin && now.p != null) pin.style.transform = `rotate(${(now.p * 1.8).toFixed(1)}deg)`;
+      if (now.cols) grids.forEach((g) => { g.style.gridTemplateColumns = now.cols; });
+    }
+  }
+
+// ── the mock: the preview server's real sample, plus the new fields with sample values ──
+  const REAL = {"ok":true,"held":true,"ready":true,"t":"13:30","m":254,"trade":{"side":"CE","strike":25950,"entry":129.57,"book":"ts_c20_9y","key":"sample","time_in":"13:30:08","name":"sample"},"headline":{"book":"Leader","big":"Now +4.2 % after 7 min. Of past Leader trades standing at about this gain after about this long, about 7 in 10 ended in profit: more of them won than lost.","lines":["Checked on days the table had not seen: when it said 60 to 70 in 100, 72 in 100 ended in profit (1326 readings).","Leader trade: of its 129 counted trades, 63 lost and 66 ended in profit (about 5 in 10 lost).","Of the 66 that ended in profit, 29 closed at +10 % or more (a trade that ran) and 37 were small wins. So about 2 in 10 of all its trades ran.","This is a count, not an instruction. Selling because the number was low lost money when it was tested (report 130): about 1 trade in 4 that fell to 25 in 100 or lower still ended in profit."],"chance":{"p":66.2,"k10":7,"words":"more of them won than lost"},"run":{"n":129,"lost":63,"small":37,"ran":29,"counted":true}},"summary":"Of the 19 desk records that could be read for this trade: 0 had more losers than the account's usual record on both sets of days, 0 had fewer on both, and 19 were no different, disagreed between the two sets, or were too thin to say. Across all 62 states the desks count, 1 passes the 'more losers' bar and none the 'fewer' bar; shuffling winners and losers at random passes 1.5 on average, so even that one is not evidence. No desk's record picked winners at entry (report 131).","tally":{"more":0,"fewer":0,"rest":19,"read":19},"entry":{"t":"13:30","late":false},"ruler":{"F":25930.52500152588,"maxpain":25850.0,"cwall":26000,"pwall":25700,"own_be":26079.57,"sell_be":26019.65522447302,"strike":25950,"side":"CE","f5":13.450000762939453,"f15":12.737499237060547,"f30":21.387496948242188},"base":{"disc":[156,71,898.2],"held":[101,44,320.2]},"fresh":"The broker's open-interest reading is 8 seconds old, which is normal. The record of what writers were paid started today, so every 'writers' gain or loss' figure covers today only.","desks":[{"desk":"stat","title":"The base record","readings":[{"id":"book","title":"Which book gave it","value":"Leader","says":"This trade comes from the Leader book. Its own count of losers and winners is the yardstick for every other line on this panel.","bin":"ts_c20_9y","bin_in":"ts_c20_9y","moved":false,"label_in":"Leader","label_now":"Leader","steps":[{"label":"Leader","in":true,"now":true},{"label":"Pullback","in":false,"now":false},{"label":"Opening range","in":false,"now":false},{"label":"Breakout","in":false,"now":false}],"disc":[74,34,588.9],"held":[55,29,100.4],"verdict":"same","verdict_words":"no different from the account's usual record","note":"This is the base, and no book stands apart from the account's ordinary record on both sets of days. The Leader loses about half its trades on both (34 of 74 | 29 of 55) and earns through the size of its winners. The Breakout lost 20 of 33 on the discovery days and 5 of 18 on the held-back days: even a book's own record moves this much between two stretches of days.","how":"The name of the book that gave the trade; nothing is measured."},{"id":"week","title":"Where in the expiry week","value":"first day, 4 days to expiry","says":"This is the first day of this option's week (4 days to expiry). The option is at its dearest, and the record of what writers were paid covers today only.","bin":"first_day","bin_in":"first_day","moved":false,"label_in":"first day of the option's week","label_now":"first day of the option's week","steps":[{"label":"first day of the option's week","in":true,"now":true},{"label":"a middle day of the week","in":false,"now":false},{"label":"expiry day","in":false,"now":false}],"disc":[38,23,-6.3],"held":[22,9,28.2],"verdict":"same","verdict_words":"no different from the account's usual record","note":"The first day of the option's week had more losers on the discovery days (23 of 38) but not on the held-back days (9 of 22), so it is not a warning. Expiry day gave large sums on both sets with an ordinary share of losers, and nearly all of those trades are the Leader's.","how":"From the calendar: expiry day if the option expires today, first day if the record of what writers were paid started today, otherwise a middle day."},{"id":"clock","title":"Time of day","value":"13:30, after 11:15","says":"Entered after 11:15, in the middle or late part of the session.","bin":"after_1115","bin_in":"after_1115","moved":false,"label_in":"after 11:15","label_now":"after 11:15","steps":[{"label":"first half hour (to 09:45)","in":false,"now":false},{"label":"09:45 to 11:15","in":false,"now":false},{"label":"after 11:15","in":true,"now":true}],"disc":[74,33,509.2],"held":[50,24,92.4],"verdict":"same","verdict_words":"no different from the account's usual record","note":"Only the first half hour looks different, and only on the held-back days (15 trades, 1 lost, +230; on the discovery days 15 of 31 lost). That is where the other desks' pictures are still blind. The rest of the day matches the base on both sets.","how":"The clock time of the last closed minute before the entry."},{"id":"price","title":"Price paid","value":"₹129.6 an option","says":"A middle-priced option (₹120 to ₹180).","bin":"middle","bin_in":"middle","moved":false,"label_in":"₹120 to ₹180","label_now":"₹120 to ₹180","steps":[{"label":"cheap, up to ₹120","in":false,"now":false},{"label":"₹120 to ₹180","in":true,"now":true},{"label":"dear, above ₹180","in":false,"now":false}],"disc":[58,23,478.6],"held":[31,10,77.5],"verdict":"same","verdict_words":"no different from the account's usual record","note":"Price paid is mostly the expiry week again: cheap options are expiry-day trades, dear ones come early in the week. Dear options made the least per trade on both sets (61 trades +29 | 44 trades +60) with a share of losers close to the base, so it reads as smaller winners, not more losers. Not checked against chance.","how":"The rupees paid for one option at entry."}]},{"desk":"futures","title":"The move before the buy","readings":[{"id":"move30","title":"Forward, last 30 minutes","value":"21 pts your way","says":"Over the last 30 minutes the forward rose 21 points, which is with this call: part of the move is already behind it.","bin":"with","bin_in":"with","moved":false,"label_in":"went with the trade (15 to 45 points)","label_now":"went with the trade (15 to 45 points)","steps":[{"label":"went against the trade (5 points or more)","in":false,"now":false},{"label":"moved little (between 5 against and 15 with)","in":false,"now":false},{"label":"went with the trade (15 to 45 points)","in":true,"now":true},{"label":"already ran far with the trade (more than 45 points)","in":false,"now":false}],"disc":[32,16,141.3],"held":[31,14,150.8],"verdict":"same","verdict_words":"no different from the account's usual record","note":"No steady difference. A buy after a long run lost 13 of 32 and made +163.0 on the discovery days, and lost 11 of 25 and gave back 46.5 on the held-back days: the usual share of losers both times, and the money disagrees (the held-back loss is the Opening range book, 8 trades, 5 lost). Buys against the last half hour lost 11 of 18 on the held-back days, all 11 in the Leader, against 15 of 30 before. The one large gap is in trades too early to have a reading: 1 lost of 15 (+230.4) on the held-back days, 15 lost of 31 before, so that is not steady either.","how":"The change of the forward (the index level the options are priced off) over the 30 minutes before the buy, counted as plus when it went the way the option needs (up for a call, down for a put)."},{"id":"move5","title":"Forward, last 5 minutes","value":"13 pts your way","says":"In the last 5 minutes the forward rose 13 points with this call: it is bought into a push that is under way.","bin":"with","bin_in":"with","moved":false,"label_in":"pushing with the trade (10 points or more)","label_now":"pushing with the trade (10 points or more)","steps":[{"label":"pulling back against the trade (10 points or more)","in":false,"now":false},{"label":"flat (inside 10 points either way)","in":false,"now":false},{"label":"pushing with the trade (10 points or more)","in":true,"now":true}],"disc":[64,29,344.1],"held":[50,18,364.9],"verdict":"same","verdict_words":"no different from the account's usual record","note":"A buy into a push already under way has the best total in both sets (29 lost of 64, +344.1 | 18 lost of 50, +364.9), but on the discovery days its share of losers (45 %) is the account's own (46 %), so it is not shown as better. A buy in a pause disagrees between the sets: 17 lost of 39 (+264.7), then 12 lost of 20 (-98.5), of which 8 of 9 are the Leader. Breakout and Opening range trades are in the push row by their nature; Pullback trades are in the pullback row by theirs.","how":"The same count over the 5 minutes before the buy: plus when the forward went the way the option needs."},{"id":"oi15","title":"Open contracts, last 15 minutes","value":"calls +2.2 %, puts +3.3 %","says":"In the last 15 minutes while the forward rose 13 points, open call contracts near the money grew 2.2 % and open put contracts grew 3.3 %: new positions are going on on both sides.","bin":"both_up","bin_in":"both_up","moved":false,"label_in":"both sides grew","label_now":"both sides grew","steps":[{"label":"other side grew, the side bought shrank","in":false,"now":false},{"label":"both sides grew","in":true,"now":true},{"label":"the side bought grew, other side shrank","in":false,"now":false},{"label":"both sides shrank","in":false,"now":false}],"disc":[41,20,335.3],"held":[25,15,62.2],"verdict":"same","verdict_words":"no different from the account's usual record","note":"No difference that holds. The row with the smallest share of losers on the discovery days (other side grew: 22 lost of 53) has nearly the largest on the held-back days (15 lost of 28), and every row made money in both sets except a flat -0.5. It is here as a picture of where new positions are going on, which report 131 found follows the index and does not lead it. No single book drives it.","how":"Open option contracts within 400 points of the forward, now against 15 minutes ago, for the side bought (calls for a call, puts for a put) and for the other side: did each grow or shrink."}]},{"desk":"writer","title":"The sellers of your option","readings":[{"id":"strike_sellers","title":"Sellers of your option","value":"paid ₹69.7, now ₹129.6 (86 % dearer)","says":"The people who sold the 25,950 call were paid ₹69.7 on average and it now costs ₹129.6, so they are deep under water, losing ₹35 cr on this strike; that mostly records the move the index has already made (this week's count started today, so the average is today's only).","bin":"deep","bin_in":"deep","moved":false,"label_in":"sellers are losing heavily (it costs over 25 % more than they were paid)","label_now":"sellers are losing heavily (it costs over 25 % more than they were paid)","steps":[{"label":"sellers of your option are in profit (it costs no more than they were paid)","in":false,"now":false},{"label":"sellers are losing a little (it costs up to 25 % more than they were paid)","in":false,"now":false},{"label":"sellers are losing heavily (it costs over 25 % more than they were paid)","in":true,"now":true}],"disc":[42,23,-3.1],"held":[16,9,44.9],"verdict":"same","verdict_words":"no different from the account's usual record","note":"The two sets disagree. On discovery days trades bought while the sellers were in profit did best (20 of 46 lost, +537) and trades bought with the sellers deep under water did worst (23 of 42 lost, -3); on held-back days the in-profit group lost more often than the account as a whole (18 of 35 against 44 of 101) and the deep group, only 16 trades, still made +45. The in-profit group is mostly the Leader (33 of 46, then 25 of 35), so it is largely the Leader's own record.","how":"The price of your exact option now, against the average price its open positions were sold at since this expiry week began on our feed."},{"id":"side_sellers","title":"Both sides' sellers now","value":"call sellers losing ₹612 cr (94 % of the ₹649 cr they were paid) · put sellers in profit by ₹867 cr (50 % of the ₹1,734 cr they were paid)","says":"The call sellers, the side you are buying from, are the ones under water (₹612 cr), which usually means the index has already moved your way before this entry.","bin":"yours","bin_in":"yours","moved":false,"label_in":"the sellers on your side are the ones losing (or losing more)","label_now":"the sellers on your side are the ones losing (or losing more)","steps":[{"label":"neither side's sellers are losing","in":false,"now":false},{"label":"the sellers on your side are the ones losing (or losing more)","in":true,"now":true},{"label":"the sellers on the other side are the ones losing (or losing more)","in":false,"now":false}],"disc":[80,39,256.7],"held":[35,13,93.0],"verdict":"same","verdict_words":"no different from the account's usual record","note":"No difference that held. 'Neither side losing' looked best on discovery days (15 of 44 lost, +559) and was the worst for losers on held-back days (25 of 47 lost, +95), again mostly the Leader; buying from the side already under water lost about as often as the account as a whole in both sets. Show it as the picture of which way the index has already gone, nothing more.","how":"The running gain or loss of all call sellers and of all put sellers within 400 points of the index, each against what they were paid; the side losing more is named."},{"id":"breakeven","title":"Where your sellers start losing","value":"26,020 · 89 points above the index","says":"The sellers of your strike lose at settlement only if the index ends above 26,020, a rise of 89 points from here; held to expiry, your own break-even would be 26,080.","bin":"mid","bin_in":"mid","moved":false,"label_in":"sellers' break-even is 50 to 100 points away","label_now":"sellers' break-even is 50 to 100 points away","steps":[{"label":"sellers' break-even is within 50 points of the index, or already passed","in":false,"now":false},{"label":"sellers' break-even is 50 to 100 points away","in":true,"now":true},{"label":"sellers' break-even is more than 100 points away","in":false,"now":false}],"disc":[46,19,285.5],"held":[22,11,55.3],"verdict":"same","verdict_words":"no different from the account's usual record","note":"No difference in how often trades lost: 19 of 40, 19 of 46, 33 of 70 on discovery days and 13 of 29, 11 of 22, 20 of 50 on held-back days. A close break-even mostly means little time is left to expiry (Leader trades, 25 of 40 and 23 of 29), not that the sellers are in trouble. Worth showing only because it puts the sellers' level and the owner's own break-even side by side.","how":"Your strike plus (call) or minus (put) the average price its sellers were paid, measured in points from where the index's forward level is now."},{"id":"adding_closing","title":"Sellers adding or closing","value":"call positions near the index +2.2 % in 15 min · open interest at your strike +5.0 lakh today","says":"Open call positions within 400 points of the index rose 2.2 % in the last 15 minutes: fresh selling is still coming in on the side you are buying.","bin":"adding","bin_in":"adding","moved":false,"label_in":"positions on your side are being added (up 1 % or more in 15 minutes)","label_now":"positions on your side are being added (up 1 % or more in 15 minutes)","steps":[{"label":"positions on your side are being closed (down 1 % or more in 15 minutes)","in":false,"now":false},{"label":"positions on your side are steady (within 1 % in 15 minutes)","in":false,"now":false},{"label":"positions on your side are being added (up 1 % or more in 15 minutes)","in":true,"now":true}],"disc":[70,35,441.0],"held":[53,25,130.3],"verdict":"same","verdict_words":"no different from the account's usual record","note":"No difference between sellers adding and positions closing in either set (closing 23 of 51 lost then 11 of 27; adding 35 of 70 then 25 of 53). 'Steady' is thin and flipped (5 of 17 lost, then 8 of 12). The trades entered before 15 minutes of data exist have no reading and were the account's best on held-back days (0 of 9 lost, +175.5): this block is blind exactly there.","how":"The change over the last 15 minutes in open positions on your side (calls if you bought a call) within 400 points of the index; open interest counts buyer and seller together, so the feed cannot say which of them acted."}]},{"desk":"dealer","title":"Where option money settles","readings":[{"id":"settle_level","title":"Index against the settle level","value":"settle level 25,850, index 81 points above","says":"The index is already far (81 points) above the level where option holders would be paid least (25,850); this trade needs it to stretch further up.","bin":"far_past","bin_in":"far_past","moved":false,"label_in":"index more than 75 points past it, trade goes further","label_now":"index more than 75 points past it, trade goes further","steps":[{"label":"trade heads back toward the settle level (index 25+ points short of it)","in":false,"now":false},{"label":"index within 25 points of the settle level","in":false,"now":false},{"label":"index already 25 to 75 points past it, trade goes further","in":false,"now":false},{"label":"index more than 75 points past it, trade goes further","in":true,"now":true}],"disc":[34,15,111.7],"held":[11,5,-12.7],"verdict":"same","verdict_words":"no different from the account's usual record","note":"No steady difference. Share of losers by bin was 56 %, 43 %, 44 %, 44 % on the discovery days and 37 %, 60 %, 31 %, 45 % on the held-back days: the order changes. Trades entered with the index sitting on the settle level did best on discovery and had the most losers on held-back (21 of 35, the Leader 17 of 24); 'far past' is mostly the Breakout book (22 of 34, then 8 of 11), which buys a stretched index by design.","how":"The settle level (max pain) is the index level at which all open options together would be paid the least at expiry; we measure how many points the index is short of it or past it in the direction of the trade."},{"id":"cost_100","title":"What 100 points costs writers","value":"₹245 cr more paid by the writers per 100 points up","says":"If the index settled 100 points further up, option writers as a body would pay out about ₹245 cr more, a middling bill by the measure of past trades; in the past they did not stop such moves.","bin":"costs_mid","bin_in":"costs_mid","moved":false,"label_in":"costs the writers 150 to 300 crore","label_now":"costs the writers 150 to 300 crore","steps":[{"label":"100 points the trade's way saves the writers money","in":false,"now":false},{"label":"costs the writers up to 150 crore","in":false,"now":false},{"label":"costs the writers 150 to 300 crore","in":true,"now":true},{"label":"costs the writers more than 300 crore","in":false,"now":false}],"disc":[36,14,267.0],"held":[29,13,108.2],"verdict":"same","verdict_words":"no different from the account's usual record","note":"Trades whose direction saves the writers money made the most per trade in both sets (+7.9 % and +8.2 %), but with more losers than winners on discovery (26 of 49), and the Leader drives it; trades with the largest bill made the least in both (+1.6 % and +1.2 %), on only 8 held-back trades and with the Breakout book behind the discovery losers (11 of 16). This is the same picture as the reading above seen in rupees (the bill is nil at the settle level), it was not tested against chance, and it is not a reason to take or skip a trade.","how":"The extra crore of rupees the option writers as a body would have to pay out if the index settled 100 points further in the trade's direction (minus means they would pay out less)."},{"id":"wall_ahead","title":"Big strike in the way","value":"biggest call strike 26,000, 69 points above; biggest put strike 25,700, 231 below","says":"The strike with the most open call contracts, 26,000, is 69 points above: the trade has some room before it meets it. Behind the trade, the biggest put strike is 25,700, 231 points below.","bin":"mid","bin_in":"mid","moved":false,"label_in":"big strike ahead 50 to 200 points away","label_now":"big strike ahead 50 to 200 points away","steps":[{"label":"big strike ahead within 50 points","in":false,"now":false},{"label":"big strike ahead 50 to 200 points away","in":true,"now":true},{"label":"big strike ahead more than 200 points away","in":false,"now":false}],"disc":[37,19,167.9],"held":[35,16,69.2],"verdict":"same","verdict_words":"no different from the account's usual record","note":"A big strike close ahead was not a reason to stay out: those trades made money in both sets (13 of 25 lost, +168.6 %; then 5 of 15 lost, +178.8 %). Share of losers does not line up with distance (52 %, 51 %, 41 % on discovery; 33 %, 46 %, 45 % on held-back), so the record is no better than the books' own; the Leader holds most of the near and middle bins.","how":"Points from the index to the strike with the most open contracts in the trade's path: the biggest call strike above for a call, the biggest put strike below for a put."},{"id":"levels_30m","title":"Levels moved, last 30 minutes","value":"settle level unchanged at 25,850; big strike ahead unchanged at 26,000","says":"The settle level and the big strike ahead are where they were 30 minutes ago: the option money has not shifted its ground.","bin":"steady","bin_in":"steady","moved":false,"label_in":"settle level and the big strike ahead both unchanged in 30 minutes","label_now":"settle level and the big strike ahead both unchanged in 30 minutes","steps":[{"label":"settle level and the big strike ahead both unchanged in 30 minutes","in":true,"now":true},{"label":"one or both moved the trade's way, none against","in":false,"now":false},{"label":"one or both moved against the trade","in":false,"now":false}],"disc":[65,28,391.3],"held":[36,14,29.2],"verdict":"same","verdict_words":"no different from the account's usual record","note":"Trades entered after the levels had already moved their way made the least per trade in both sets (+2.7 % and +0.2 %) and had the most losers on held-back (20 of 33, the Leader 13 of 18); that fits the study's finding that losers were mostly bought after the move, and it is a fact about price, not about the money. Trades entered against the shift did no worse (nearly all the Leader, which buys pullbacks). 'No reading yet' is the first half hour, where the held-back days made most of their profit (15 trades, 1 lost, +230.4 %): this reading is blind there.","how":"Whether the settle level and the big strike ahead are the same as 30 minutes ago, or have shifted the trade's way or against it; needs 30 minutes of session."}]},{"desk":"flow","title":"Where new money went","readings":[{"id":"new_at_strike","title":"New contracts at your strikes","value":"calls +19.7 lakh, puts +59.9 lakh today at 25900-26000 (₹+29 cr against ₹+84 cr of premium)","says":"At your strike and the one each side of it, far more new put contracts than call contracts have been opened today: the new money here is on the other side from your call.","bin":"other_side","bin_in":"other_side","moved":false,"label_in":"far more new contracts on the other side","label_now":"far more new contracts on the other side","steps":[{"label":"far more new contracts on the other side","in":true,"now":true},{"label":"somewhat more on the other side (the ordinary picture)","in":false,"now":false},{"label":"as many or more on your own side","in":false,"now":false}],"disc":[49,22,233.8],"held":[34,13,210.6],"verdict":"same","verdict_words":"no different from the account's usual record","note":"The two sets of days do not agree: on discovery days trades with new contracts on their own side did best (16 of 46 lost, +470), on held-back days the best group was the opposite one (13 of 34 lost, +211) and the own-side group made little (15 of 34 lost, +63). The middle group lost most in both sets, which has no sensible reason behind it, and the Leader book drives every row; this is a picture of where today's positions sit, with no lean to take from the count.","how":"Open contracts added today at the trade's own strike and the strike each side of it, on the trade's side against the other side, read once 15 minutes of the session have passed."},{"id":"half_hour","title":"Last half hour, both sides","value":"open calls +1.2 %, open puts +8.8 % in 30 min, within 400 points of the index","says":"In the last half hour open call and put contracts near the index changed by about the same amount: the money has not leaned either way. Over this half hour the index moved +21 points.","bin":"level","bin_in":"level","moved":false,"label_in":"both sides about level","label_now":"both sides about level","steps":[{"label":"the other side grew faster (usual after the index went your way)","in":false,"now":false},{"label":"both sides about level","in":true,"now":true},{"label":"your side grew faster (usual after the index went against you)","in":false,"now":false}],"disc":[46,24,272.0],"held":[26,11,68.7],"verdict":"same","verdict_words":"no different from the account's usual record","note":"The record reversed: trades taken while their own side was growing faster were the best group on discovery days (14 of 37 lost, +338) and the worst on held-back days (20 of 39 lost, -69), and the Leader book alone makes both figures. Worth showing because it tells at a glance whether the money has already been rebuilt behind the index's last move; the trades with no reading yet (first half hour) lost 1 of 15 on held-back days and made +230, so the block is blank exactly where the account earned most.","how":"The 30-minute percentage change in open contracts within 400 points of the index on the trade's side, minus the same on the other side, read once the session is 30 minutes old."},{"id":"crowd","title":"Is your option crowded","value":"5.9 % of all open calls within 400 points of the index (58.3 lakh)","says":"Your call is a thinly held strike: it carries a small part of the open call contracts near the index, so few people's money is sitting in it.","bin":"thin","bin_in":"thin","moved":false,"label_in":"thinly held (6 % or less)","label_now":"thinly held (6 % or less)","steps":[{"label":"thinly held (6 % or less)","in":true,"now":true},{"label":"ordinary (6 to 9.5 %)","in":false,"now":false},{"label":"crowded (more than 9.5 %)","in":false,"now":false}],"disc":[53,26,260.9],"held":[34,14,234.9],"verdict":"same","verdict_words":"no different from the account's usual record","note":"No difference: about half the trades lost in every group on discovery days and about four in ten on held-back days, whether the option was thinly held or crowded. Thinly held options made the most on held-back days (+235 against +23 for crowded) but not on discovery days, and the Breakout book supplies most of the crowded held-back trades (14 of 40).","how":"Open contracts in the trade's own option as a percentage of all open contracts on its side within 400 points of the index."},{"id":"in_money","title":"Rupees already in the money","value":"calls ₹640 cr, puts ₹225 cr in the money (74 % on your side)","says":"The rupees already in the money are shared between calls and puts: the index is sitting in the middle of the open positions, not far out on either side.","bin":"shared","bin_in":"shared","moved":false,"label_in":"shared (45 to 80 % yours)","label_now":"shared (45 to 80 % yours)","steps":[{"label":"mostly on the other side (45 % or less yours)","in":false,"now":false},{"label":"shared (45 to 80 % yours)","in":true,"now":true},{"label":"nearly all on your side (more than 80 %)","in":false,"now":false}],"disc":[38,12,415.0],"held":[55,26,-1.8],"verdict":"same","verdict_words":"no different from the account's usual record","note":"On discovery days trades taken with nearly all the in-the-money rupees already on their own side were the poorest group (33 of 61 lost, +74), mostly the Breakout book (27 trades, 18 lost); on held-back days that state came up only 8 times (2 lost, +118), too few to count and pointing the other way. The discovery days were one long rise, which put most call purchases in that state, so the two sets are not alike and the record is no better than the books' own.","how":"Rupees of open contracts already in the money on the trade's side as a share of the in-the-money rupees of calls and puts together."}]}],"foot":"A record, not an instruction. Every count is of the account's 257 past trades entered in the same state (losers first): the first set is the days to 20 Nov, the second the days after, which the cut points never saw. Open-interest money follows the index; it did not lead it on 37 recorded days."};
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  const LEADERS = [   // INVENTED sample values: the engine does not send this yet
+    { rank: 1, name: "c20_9t", label: "Leader, tight trail", day_pnl_pct: 18.4, trades: 3, lost: 1, won: 2, stance: "with", side: "CE", since: "13:12", open_pnl_pct: 6.1 },
+    { rank: 2, name: "spot_orb45", label: "Opening range", day_pnl_pct: 11.2, trades: 2, lost: 0, won: 2, stance: "flat", side: null, since: "11:48", open_pnl_pct: null },
+    { rank: 3, name: "noise_brk", label: "Breakout", day_pnl_pct: 7.9, trades: 4, lost: 2, won: 2, stance: "against", side: "PE", since: "13:26", open_pnl_pct: -1.8 }];
+  const NOTE = "The 3 best of 120 books by profit so far today (open trades counted at the last price): 1 with the account's trade, 1 against, 1 flat.";
+  const base = () => { const v = clone(REAL); v.leaders = clone(LEADERS); v.leaders_note = NOTE;
+    v.headline.gain_pct = 4.2; v.headline.held_min = 7; v.headline.band = { lo: 60, hi: 70, happened: 72, n: 1326 }; return v; };
+  const STATES = [
+    ["In the trade (the real sample)", base, "The card as the sample server sends it. The three books are invented sample values."],
+    ["First second of a trade", () => { const v = base(); v.headline.chance = null; v.headline.big = v.headline.lines[1]; v.headline.gain_pct = 0; v.headline.held_min = 0; return v; },
+      "Before the trade is a minute old the dial shows the book's own record."],
+    ["A low count", () => { const v = base(); v.headline.chance = { p: 31, k10: 3, words: "more of them lost than won" }; v.headline.gain_pct = -6.4; v.headline.held_min = 12;
+      v.headline.band = { lo: 30, hi: 40, happened: 33, n: 842 }; v.leaders[0].stance = "against"; v.leaders[0].side = "PE"; return v; }, "Made-up numbers, to show the red end of the dial."],
+    ["Desks not ready", () => { const v = base(); v.ready = false; v.why = "The desks' pictures need the first open-interest reading of the session."; v.desks = []; v.ruler = null; return v; },
+      "Early in the session: the dial, the bar and the books show; the desks wait."],
+    ["A lit light (made up)", () => { const v = base(); const r = v.desks[2].readings[0]; r.verdict = "more"; r.verdict_words = "more losers than usual on both sets of days";
+      const q = v.desks[4].readings[3]; q.verdict = "fewer"; q.verdict_words = "fewer losers than usual on both sets of days"; return v; },
+      "MADE UP, only to show what a lit light looks like. On the real record all five lights are grey."]];
+  const bar = $("mockbar");
+  STATES.forEach(([name, make, note], i) => {
+    const b = document.createElement("button"); b.textContent = name;
+    b.onclick = () => { [...bar.querySelectorAll("button")].forEach((x) => x.classList.toggle("on", x === b)); $("mocknote").textContent = note; renderCard(make()); };
+    bar.appendChild(b); if (!i) b.click();
+  });
+})();
+</script></body></html>

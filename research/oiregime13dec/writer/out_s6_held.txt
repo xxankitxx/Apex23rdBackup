@@ -1,0 +1,143 @@
+#### held: 14 days, 118 confirmed onsets
+
+== A. census ==
+           minutes  days  share%  episodes  med_dur  mean_dur
+regime                                                       
+CALL_CTRL     1439    14   30.59     29.00    49.00     49.62
+QUIET         1089    14   23.15     25.00    38.00     43.56
+PUT_CTRL       904    12   19.22     19.00    44.00     47.58
+BOXED          482    12   10.25     15.00    33.00     33.33
+SLIDE          236     6    5.02     10.00    21.00     23.60
+SQUEEZE        234     6    4.97      7.00    30.00     33.43
+ABANDONED      129     8    2.74      8.00    12.50     16.12
+FIGHT_C        102     2    2.17      3.00    32.00     34.67
+FIGHT_P         75     1    1.59      2.00    38.50     38.50
+NONE            14     3    0.30       NaN      NaN       NaN
+  share of minutes, normal days: CALL_CTRL 28%, QUIET 25%, PUT_CTRL 21%, BOXED 8%, SQUEEZE 5%, SLIDE 5%, ABANDONED 3%, FIGHT_P 2%, FIGHT_C 1%, NONE 0%
+  share of minutes, expiry days: CALL_CTRL 38%, BOXED 18%, QUIET 15%, PUT_CTRL 12%, FIGHT_C 6%, SLIDE 3%, SQUEEZE 3%, ABANDONED 3%, NONE 1%
+
+== B. persistence: P(same regime 45 minutes later | regime now) against the regime's base rate (sampled every 15 minutes) ==
+  BOXED      rows   32 days 12  P(same at +45)  12.5%   base rate   3.0%
+  CALL_CTRL  rows   97 days 14  P(same at +45)  37.1%   base rate  33.8%
+  FIGHT_C    rows    7 days  2  P(same at +45)  14.3%   base rate   1.9%
+  FIGHT_P    rows    5 days  1  P(same at +45)   0.0%   base rate   1.1%
+  PUT_CTRL   rows   60 days 12  P(same at +45)  30.0%   base rate  22.2%
+  QUIET      rows   38 days 12  P(same at +45)  34.2%   base rate  25.6%
+  SLIDE      rows   13 days  6  P(same at +45)   7.7%   base rate   6.0%
+  SQUEEZE    rows   13 days  5  P(same at +45)   7.7%   base rate   4.9%
+
+== C. DURING: what the index did inside each episode (onset to end), points; signed by the expected direction where there is one ==
+  ABANDONED  ep   8  raw    n= 8 days  mean   -25.76 pts  90% [ -50.23,   -3.89]  days>0 3/8  sign p=0.73   |during| median  14.8
+  BOXED      ep  15  raw    n=12 days  mean   -11.85 pts  90% [ -35.10,  +12.30]  days>0 4/12  sign p=0.39   |during| median  30.7
+  CALL_CTRL  ep  29  signed n=14 days  mean    -9.27 pts  90% [ -28.04,   +7.71]  days>0 5/14  sign p=0.42   |during| median  21.4
+  FIGHT_C    ep   3  signed n= 2 days  mean   +25.85 pts  90% [ -59.82, +111.52]  days>0 1/2  sign p=1.00   |during| median 103.8
+  FIGHT_P    ep   2  signed n= 1 days  mean   -45.10 pts  90% [ -45.10,  -45.10]  days>0 0/1  sign p=1.00   |during| median  45.1
+  PUT_CTRL   ep  19  signed n=12 days  mean    -0.15 pts  90% [ -28.40,  +25.70]  days>0 6/12  sign p=1.00   |during| median  50.4
+  QUIET      ep  25  raw    n=14 days  mean    -0.04 pts  90% [ -21.34,  +23.65]  days>0 7/14  sign p=1.00   |during| median  40.2
+  SLIDE      ep  10  signed n= 6 days  mean   -26.86 pts  90% [ -39.72,  -14.63]  days>0 0/6  sign p=0.03   |during| median  18.6
+  SQUEEZE    ep   7  signed n= 6 days  mean    +2.39 pts  90% [ -28.58,  +35.13]  days>0 3/6  sign p=1.00   |during| median  30.2
+
+== D. AFTER ONSET: move_h signed by the expected direction; and the price-only placebo (sign of the past 30-minute move) at the same minutes ==
+  ABANDONED  h=30         momentumn= 1 days  mean   -40.91 pts  90% [ -40.91,  -40.91]  days>0 0/1  sign p=1.00
+  ABANDONED  h=30         raw moven= 1 days  mean   -40.91 pts  90% [ -40.91,  -40.91]  days>0 0/1  sign p=1.00
+  ABANDONED  h=60         momentumn= 0 days  mean     +nan pts  90% [   +nan,    +nan]  days>0 0/0  sign p=nan
+  ABANDONED  h=60         raw moven= 0 days  mean     +nan pts  90% [   +nan,    +nan]  days>0 0/0  sign p=nan
+  BOXED      h=30         momentumn=12 days  mean    -2.23 pts  90% [ -21.99,  +18.06]  days>0 6/12  sign p=1.00
+  BOXED      h=30         raw moven=12 days  mean    -6.49 pts  90% [ -25.45,  +14.60]  days>0 4/12  sign p=0.39
+  BOXED      h=60         momentumn=12 days  mean   +10.62 pts  90% [ -31.26,  +52.48]  days>0 6/12  sign p=1.00
+  BOXED      h=60         raw moven=12 days  mean    -7.77 pts  90% [ -48.92,  +35.34]  days>0 6/12  sign p=1.00
+  CALL_CTRL  h=30 ep  29  regime  n=14 days  mean    +3.36 pts  90% [  -9.90,  +15.58]  days>0 9/14  sign p=0.42
+  CALL_CTRL  h=30         momentumn=14 days  mean    -0.76 pts  90% [ -12.97,  +10.15]  days>0 9/14  sign p=0.42
+  CALL_CTRL  h=30         raw moven=14 days  mean    -3.36 pts  90% [ -15.58,   +9.90]  days>0 5/14  sign p=0.42
+  CALL_CTRL  h=60 ep  29  regime  n=14 days  mean   -11.66 pts  90% [ -34.25,   +9.62]  days>0 6/14  sign p=0.79
+  CALL_CTRL  h=60         momentumn=14 days  mean   -17.54 pts  90% [ -38.88,   +2.22]  days>0 6/14  sign p=0.79
+  CALL_CTRL  h=60         raw moven=14 days  mean   +11.66 pts  90% [  -9.62,  +34.25]  days>0 8/14  sign p=0.79
+  FIGHT_C    h=30 ep   3  regime  n= 2 days  mean   -12.08 pts  90% [ -55.03,  +30.88]  days>0 1/2  sign p=1.00
+  FIGHT_C    h=30         momentumn= 2 days  mean   +42.95 pts  90% [ +30.88,  +55.03]  days>0 2/2  sign p=0.50
+  FIGHT_C    h=30         raw moven= 2 days  mean   +12.08 pts  90% [ -30.88,  +55.03]  days>0 1/2  sign p=1.00
+  FIGHT_C    h=60 ep   3  regime  n= 2 days  mean   +79.27 pts  90% [ -54.09, +212.62]  days>0 1/2  sign p=1.00
+  FIGHT_C    h=60         momentumn= 2 days  mean  +133.36 pts  90% [ +54.09, +212.62]  days>0 2/2  sign p=0.50
+  FIGHT_C    h=60         raw moven= 2 days  mean   -79.27 pts  90% [-212.62,  +54.09]  days>0 1/2  sign p=1.00
+  FIGHT_P    h=30 ep   2  regime  n= 1 days  mean   -43.61 pts  90% [ -43.61,  -43.61]  days>0 0/1  sign p=1.00
+  FIGHT_P    h=30         momentumn= 1 days  mean    -5.14 pts  90% [  -5.14,   -5.14]  days>0 0/1  sign p=1.00
+  FIGHT_P    h=30         raw moven= 1 days  mean   -43.61 pts  90% [ -43.61,  -43.61]  days>0 0/1  sign p=1.00
+  FIGHT_P    h=60 ep   2  regime  n= 1 days  mean   -61.51 pts  90% [ -61.51,  -61.51]  days>0 0/1  sign p=1.00
+  FIGHT_P    h=60         momentumn= 1 days  mean   +25.49 pts  90% [ +25.49,  +25.49]  days>0 1/1  sign p=1.00
+  FIGHT_P    h=60         raw moven= 1 days  mean   -61.51 pts  90% [ -61.51,  -61.51]  days>0 0/1  sign p=1.00
+  PUT_CTRL   h=30 ep  19  regime  n=12 days  mean   +12.93 pts  90% [ -11.34,  +37.39]  days>0 8/12  sign p=0.39
+  PUT_CTRL   h=30         momentumn=12 days  mean   +15.81 pts  90% [  -9.83,  +40.92]  days>0 7/12  sign p=0.77
+  PUT_CTRL   h=30         raw moven=12 days  mean   +12.93 pts  90% [ -11.34,  +37.39]  days>0 8/12  sign p=0.39
+  PUT_CTRL   h=60 ep  18  regime  n=12 days  mean   +17.01 pts  90% [ -14.61,  +50.11]  days>0 6/12  sign p=1.00
+  PUT_CTRL   h=60         momentumn=12 days  mean   +22.50 pts  90% [  -9.78,  +56.02]  days>0 6/12  sign p=1.00
+  PUT_CTRL   h=60         raw moven=12 days  mean   +17.01 pts  90% [ -14.61,  +50.11]  days>0 6/12  sign p=1.00
+  QUIET      h=30         momentumn=14 days  mean   +11.79 pts  90% [  -1.57,  +26.89]  days>0 8/14  sign p=0.79
+  QUIET      h=30         raw moven=14 days  mean    -4.26 pts  90% [ -22.35,  +13.48]  days>0 7/14  sign p=1.00
+  QUIET      h=60         momentumn=12 days  mean    +3.76 pts  90% [ -11.03,  +19.03]  days>0 7/12  sign p=0.77
+  QUIET      h=60         raw moven=12 days  mean   -15.02 pts  90% [ -35.45,   +4.26]  days>0 4/12  sign p=0.39
+  SLIDE      h=30 ep   8  regime  n= 6 days  mean   -24.65 pts  90% [ -36.06,  -13.23]  days>0 0/6  sign p=0.03
+  SLIDE      h=30         momentumn= 6 days  mean   -24.65 pts  90% [ -36.06,  -13.23]  days>0 0/6  sign p=0.03
+  SLIDE      h=30         raw moven= 6 days  mean   +24.65 pts  90% [ +13.23,  +36.06]  days>0 6/6  sign p=0.03
+  SLIDE      h=60 ep   8  regime  n= 6 days  mean   -34.79 pts  90% [ -62.14,   -6.92]  days>0 2/6  sign p=0.69
+  SLIDE      h=60         momentumn= 6 days  mean   -34.79 pts  90% [ -62.14,   -6.92]  days>0 2/6  sign p=0.69
+  SLIDE      h=60         raw moven= 6 days  mean   +34.79 pts  90% [  +6.92,  +62.14]  days>0 4/6  sign p=0.69
+  SQUEEZE    h=30 ep   5  regime  n= 5 days  mean    +6.69 pts  90% [ -35.48,  +55.47]  days>0 2/5  sign p=1.00
+  SQUEEZE    h=30         momentumn= 5 days  mean    +6.69 pts  90% [ -35.48,  +55.47]  days>0 2/5  sign p=1.00
+  SQUEEZE    h=30         raw moven= 5 days  mean    +6.69 pts  90% [ -35.48,  +55.47]  days>0 2/5  sign p=1.00
+  SQUEEZE    h=60 ep   5  regime  n= 5 days  mean    +4.83 pts  90% [ -38.87,  +49.59]  days>0 2/5  sign p=1.00
+  SQUEEZE    h=60         momentumn= 5 days  mean    +4.83 pts  90% [ -38.87,  +49.59]  days>0 2/5  sign p=1.00
+  SQUEEZE    h=60         raw moven= 5 days  mean    +4.83 pts  90% [ -38.87,  +49.59]  days>0 2/5  sign p=1.00
+  all directional regimes                h=30 ep  70 regime   n=14 days  mean    +6.97 pts  90% [  -3.23,  +17.65]  days>0 9/14  sign p=0.42
+                                         h=30        momentum n=14 days  mean    +8.87 pts  90% [  +0.39,  +17.89]  days>0 8/14  sign p=0.79
+  all directional regimes                h=60 ep  70 regime   n=14 days  mean    +5.05 pts  90% [ -12.20,  +22.81]  days>0 7/14  sign p=1.00
+                                         h=60        momentum n=14 days  mean    +4.60 pts  90% [ -12.71,  +22.57]  days>0 6/14  sign p=0.79
+    normal days                          h=30 ep  53 regime   n=11 days  mean   +13.36 pts  90% [  +2.53,  +24.51]  days>0 9/11  sign p=0.07
+                                         h=30        momentum n=11 days  mean   +11.57 pts  90% [  +1.59,  +22.30]  days>0 6/11  sign p=1.00
+    normal days                          h=60 ep  53 regime   n=11 days  mean    +8.75 pts  90% [ -12.54,  +30.39]  days>0 6/11  sign p=1.00
+                                         h=60        momentum n=11 days  mean    +5.63 pts  90% [ -15.91,  +27.48]  days>0 4/11  sign p=0.55
+    expiry days                          h=30 ep  17 regime   n= 3 days  mean   -16.46 pts  90% [ -23.17,   -9.75]  days>0 0/3  sign p=0.25
+                                         h=30        momentum n= 3 days  mean    -1.02 pts  90% [  -7.73,   +5.68]  days>0 2/3  sign p=1.00
+    expiry days                          h=60 ep  17 regime   n= 3 days  mean    -8.53 pts  90% [ -25.31,   +8.25]  days>0 1/3  sign p=1.00
+                                         h=60        momentum n= 3 days  mean    +0.80 pts  90% [ -16.40,  +18.00]  days>0 2/3  sign p=1.00
+    control only (PUT_CTRL, CALL_CTRL)   h=30 ep  48 regime   n=14 days  mean   +11.60 pts  90% [  +1.67,  +21.56]  days>0 9/14  sign p=0.42
+                                         h=30        momentum n=14 days  mean   +11.31 pts  90% [  +1.34,  +21.17]  days>0 9/14  sign p=0.42
+    control only (PUT_CTRL, CALL_CTRL)   h=60 ep  48 regime   n=14 days  mean    +9.23 pts  90% [  -5.91,  +24.85]  days>0 7/14  sign p=1.00
+                                         h=60        momentum n=14 days  mean    +4.19 pts  90% [ -12.04,  +21.55]  days>0 7/14  sign p=1.00
+    trapped only (SQUEEZE, SLIDE)        h=30 ep  17 regime   n=10 days  mean    -7.91 pts  90% [ -30.16,  +18.44]  days>0 2/10  sign p=0.11
+                                         h=30        momentum n=10 days  mean    -7.91 pts  90% [ -30.16,  +18.44]  days>0 2/10  sign p=0.11
+    trapped only (SQUEEZE, SLIDE)        h=60 ep  17 regime   n=10 days  mean   -12.13 pts  90% [ -39.16,  +17.40]  days>0 4/10  sign p=0.75
+                                         h=60        momentum n=10 days  mean   -12.13 pts  90% [ -39.16,  +17.40]  days>0 4/10  sign p=0.75
+    fight only (FIGHT_C, FIGHT_P)        h=30 ep   5 regime   n= 3 days  mean   -22.59 pts  90% [ -51.22,   +6.05]  days>0 1/3  sign p=1.00
+                                         h=30        momentum n= 3 days  mean   +26.92 pts  90% [  +6.87,  +46.98]  days>0 2/3  sign p=1.00
+    fight only (FIGHT_C, FIGHT_P)        h=60 ep   5 regime   n= 3 days  mean   +32.34 pts  90% [ -59.04, +123.72]  days>0 1/3  sign p=1.00
+                                         h=60        momentum n= 3 days  mean   +97.40 pts  90% [ +35.02, +159.78]  days>0 3/3  sign p=0.25
+
+== E. EVERY sampled minute in a regime (15-minute grid): signed move, and range_30 / eff_30 against the same day's other minutes ==
+  SQUEEZE    rows   13 signed move_30: n= 5 days  mean   -14.89 pts  90% [ -37.04,   +1.46]  days>0 2/5  sign p=1.00  || other-day label: +15.5
+  SQUEEZE    rows   13 signed move_60: n= 5 days  mean    -9.77 pts  90% [ -32.40,  +12.40]  days>0 1/5  sign p=0.38  || other-day label: +4.6
+  SQUEEZE    rows   13 range_30 - day avg: n= 5 days  mean   -13.85 pts  90% [ -19.00,   -8.95]  days>0 0/5  sign p=0.06  || other-day label: -9.0
+  SQUEEZE    rows   13 eff_30 - day avg  : n= 5 days  mean    -0.03  90% [  -0.06,   +0.00]  days>0 1/5  sign p=0.38  || other-day label: -0.07
+  SLIDE      rows   13 signed move_30: n= 6 days  mean   -15.97 pts  90% [ -26.86,   -7.20]  days>0 0/6  sign p=0.03  || other-day label: -14.3
+  SLIDE      rows   13 signed move_60: n= 6 days  mean   -10.15 pts  90% [ -29.83,   +8.23]  days>0 3/6  sign p=1.00  || other-day label: -13.2
+  SLIDE      rows   13 range_30 - day avg: n= 6 days  mean    -5.83 pts  90% [  -9.21,   -2.50]  days>0 1/6  sign p=0.22  || other-day label: +7.6
+  SLIDE      rows   13 eff_30 - day avg  : n= 6 days  mean    -0.03  90% [  -0.09,   +0.03]  days>0 2/6  sign p=0.69  || other-day label: +0.09
+  FIGHT_C    rows    7 signed move_30: n= 2 days  mean   +31.45 pts  90% [ -64.82, +127.73]  days>0 1/2  sign p=1.00  || other-day label: +14.1
+  FIGHT_C    rows    7 signed move_60: n= 2 days  mean  +100.54 pts  90% [ -30.46, +231.55]  days>0 1/2  sign p=1.00  || other-day label: +42.3
+  FIGHT_C    rows    7 range_30 - day avg: n= 2 days  mean   +35.20 pts  90% [ +25.28,  +45.11]  days>0 2/2  sign p=0.50  || other-day label: -3.3
+  FIGHT_C    rows    7 eff_30 - day avg  : n= 2 days  mean    +0.13  90% [  +0.12,   +0.13]  days>0 2/2  sign p=0.50  || other-day label: -0.02
+  FIGHT_P    rows    5 signed move_30: n= 1 days  mean   -26.36 pts  90% [ -26.36,  -26.36]  days>0 0/1  sign p=1.00  || other-day label: -8.5
+  FIGHT_P    rows    5 signed move_60: n= 1 days  mean    -4.44 pts  90% [  -4.44,   -4.44]  days>0 0/1  sign p=1.00  || other-day label: -46.8
+  FIGHT_P    rows    5 range_30 - day avg: n= 1 days  mean    -3.86 pts  90% [  -3.86,   -3.86]  days>0 0/1  sign p=1.00  || other-day label: +12.9
+  FIGHT_P    rows    5 eff_30 - day avg  : n= 1 days  mean    +0.00  90% [  +0.00,   +0.00]  days>0 1/1  sign p=1.00  || other-day label: -0.01
+  BOXED      rows   32 range_30 - day avg: n=12 days  mean   +21.51 pts  90% [  +9.44,  +36.61]  days>0 9/12  sign p=0.15  || other-day label: +22.9
+  BOXED      rows   32 eff_30 - day avg  : n=12 days  mean    +0.01  90% [  -0.02,   +0.04]  days>0 8/12  sign p=0.39  || other-day label: +0.02
+  PUT_CTRL   rows   60 signed move_30: n=12 days  mean    +1.84 pts  90% [ -14.51,  +20.19]  days>0 6/12  sign p=1.00  || other-day label: -12.6
+  PUT_CTRL   rows   60 signed move_60: n=12 days  mean    -5.79 pts  90% [ -31.67,  +22.94]  days>0 3/12  sign p=0.15  || other-day label: -13.1
+  PUT_CTRL   rows   60 range_30 - day avg: n=12 days  mean    -5.08 pts  90% [ -10.38,   +0.59]  days>0 4/12  sign p=0.39  || other-day label: -6.7
+  PUT_CTRL   rows   60 eff_30 - day avg  : n=12 days  mean    +0.01  90% [  -0.03,   +0.07]  days>0 6/12  sign p=1.00  || other-day label: -0.01
+  CALL_CTRL  rows   97 signed move_30: n=14 days  mean    -8.32 pts  90% [ -17.83,   +1.29]  days>0 4/14  sign p=0.18  || other-day label: -4.9
+  CALL_CTRL  rows   97 signed move_60: n=14 days  mean   -16.48 pts  90% [ -35.30,   +1.40]  days>0 4/14  sign p=0.18  || other-day label: -5.1
+  CALL_CTRL  rows   97 range_30 - day avg: n=14 days  mean    -3.24 pts  90% [  -5.80,   -0.43]  days>0 5/14  sign p=0.42  || other-day label: +1.0
+  CALL_CTRL  rows   97 eff_30 - day avg  : n=14 days  mean    -0.02  90% [  -0.04,   +0.00]  days>0 4/14  sign p=0.18  || other-day label: +0.04
+  ABANDONED  none
+  QUIET      rows   38 range_30 - day avg: n=12 days  mean    -0.49 pts  90% [  -7.14,   +5.73]  days>0 8/12  sign p=0.39  || other-day label: +0.8
+  QUIET      rows   38 eff_30 - day avg  : n=12 days  mean    +0.02  90% [  -0.00,   +0.05]  days>0 6/12  sign p=1.00  || other-day label: -0.02

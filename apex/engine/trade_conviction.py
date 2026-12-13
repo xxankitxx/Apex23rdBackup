@@ -271,7 +271,7 @@ def compute_trade_conviction(
     if fill_stop:
         stop_pct = float(fill_stop)
         stop_desc = f"Filler bracket stop at -{stop_pct:.1f}% (₹{px * (1.0 - stop_pct/100.0):.2f})"
-    elif prem_hard_stop:
+    elif prem_hard_stop and not is_council:      # 13 Dec: council books inherit the number but never run it
         stop_pct = float(prem_hard_stop)
         stop_desc = f"Premium hard stop at -{stop_pct:.1f}% (₹{px * (1.0 - stop_pct/100.0):.2f})"
     elif prem_stop:
@@ -386,6 +386,7 @@ def compute_trade_conviction(
         "probability_status": prob_status,
         "reach": rc,
         "chips": chips,
+        "chips_checked": _checked(rc),
         "heuristic_target_scores": {"10": round(p_10 * 100, 1), "20": round(p_20 * 100, 1), "30": round(p_30 * 100, 1)},
         "premium_plan": plan,
         "execution_policy": {"source": book_name, "premium_stop_pct": prem_stop,
@@ -402,6 +403,15 @@ def compute_trade_conviction(
             "holding_plan": holding_plan,
         },
     }
+
+
+def _checked(rc):
+    """12 Dec (docs/130): the reach card's chips with the correction counted on every taped trade; None without one"""
+    try:
+        from . import winchance
+        return winchance.checked_chips(winchance.load(), rc)
+    except Exception:
+        return None
 
 
 def get_live_holding_status(pos: Dict[str, Any], ltp: float) -> Dict[str, Any]:

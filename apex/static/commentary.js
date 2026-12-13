@@ -126,8 +126,8 @@ function renderTimeline(s, p, now, list) {
   $("cmtfill").style.width = "100%";
   $("cmtmkbest").style.left = X(bestT); $("cmtmkbest").style.display = best > 0.5 ? "" : "none";
   $("cmtmknow").style.left = "100%";
-  const dots = (list || []).filter(x => x.tone !== "information" && !nil(x.t)).slice(0, 24)
-    .map(x => `<i class="tone-${x.tone}" style="left:${X(x.t)};--tone:var(--t-${TONES.has(x.tone) ? x.tone : "information"})" title="${esc(x.time)} ${esc(x.text)}"></i>`).join("");
+  const dots = (list || []).filter(x => x.tone !== "information" && x.time).slice(0, 24)
+    .map(x => `<i class="tone-${x.tone}" style="left:${X(hms(x.time))};--tone:var(--t-${TONES.has(x.tone) ? x.tone : "information"})" title="${esc(x.time)} ${esc(x.text)}"></i>`).join("");
   setH($("cmtdots"), dots);
   setH($("cmtlinel"), `entry <b>${esc(p.time_in)}</b> · ${fmt(p.entry)}`);
   setH($("cmtliner"), `best <b class="${best > 0.5 ? "up" : ""}">${sgn(Math.max(best, p.peak_pts || 0), 2)}</b> · now <b>${dur(nil(p.hold_s) ? now - t0 : p.hold_s)}</b>`);
@@ -188,7 +188,7 @@ function renderCommentary(s, now) {
   // flat: a review card for 60 s after the exit, then the panel folds away
   if (cmt.posKey) { cmt.posKey = ""; cmt.closedAt = now; }
   const rc = c && c.review_card;
-  const since = rc && !nil(rc.t) ? now - rc.t : cmt.closedAt ? now - cmt.closedAt : Infinity;
+  const since = rc && rc.time ? now - hms(rc.time) : cmt.closedAt ? now - cmt.closedAt : Infinity;
   if (rc && since >= 0 && since < CMT.REVIEW_S) {
     const t = (s.trades || [])[0] || {};
     cmtShow(true);

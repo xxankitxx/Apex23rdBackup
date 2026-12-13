@@ -1,0 +1,9418 @@
+{
+ "note": "1,00,000 start, whole lots, all-in, carried day to day (common.walk). Day leader = highest return when every book starts that day from 1,00,000. Ties share the lead count.",
+ "days": [
+  "2026-10-21",
+  "2026-10-22",
+  "2026-10-23",
+  "2026-10-26",
+  "2026-10-27",
+  "2026-10-28",
+  "2026-10-29",
+  "2026-10-30",
+  "2026-11-02",
+  "2026-11-03",
+  "2026-11-04",
+  "2026-11-05",
+  "2026-11-06",
+  "2026-11-09",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-23",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11"
+ ],
+ "live_days": [
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11"
+ ],
+ "first18": [
+  "2026-10-21",
+  "2026-10-22",
+  "2026-10-23",
+  "2026-10-26",
+  "2026-10-27",
+  "2026-10-28",
+  "2026-10-29",
+  "2026-10-30",
+  "2026-11-02",
+  "2026-11-03",
+  "2026-11-04",
+  "2026-11-05",
+  "2026-11-06",
+  "2026-11-09",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-16"
+ ],
+ "last18": [
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-23",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11"
+ ],
+ "per_book": {
+  "pgb_c20_9y": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 62491017.0,
+    "mult": 653.09,
+    "trades": 192,
+    "lost": 97,
+    "won": 95,
+    "unaffordable": 0,
+    "up_days": 21,
+    "down_days": 14,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -84.14
+   },
+   "replay26": {
+    "end_rs": 23906952.0,
+    "mult": 249.81,
+    "trades": 142,
+    "lost": 72,
+    "won": 70,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 10,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -84.14
+   },
+   "live10": {
+    "end_rs": 261996.25,
+    "mult": 2.61,
+    "trades": 50,
+    "lost": 25,
+    "won": 25,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -26.53,
+    "max_drawdown_pct": -60.57
+   },
+   "first18": {
+    "end_rs": 21132982.75,
+    "mult": 220.8,
+    "trades": 90,
+    "lost": 39,
+    "won": 51,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -28.51,
+    "max_drawdown_pct": -49.43
+   },
+   "last18": {
+    "end_rs": 279377.25,
+    "mult": 2.96,
+    "trades": 102,
+    "lost": 58,
+    "won": 44,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 7,
+    "worst_day_pct": -75.09,
+    "max_drawdown_pct": -83.51
+   }
+  },
+  "rx_c20_9y": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 57452460.75,
+    "mult": 603.72,
+    "trades": 193,
+    "lost": 98,
+    "won": 95,
+    "unaffordable": 0,
+    "up_days": 20,
+    "down_days": 15,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -84.82
+   },
+   "replay26": {
+    "end_rs": 21978918.75,
+    "mult": 230.93,
+    "trades": 143,
+    "lost": 73,
+    "won": 70,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -84.82
+   },
+   "live10": {
+    "end_rs": 261996.25,
+    "mult": 2.61,
+    "trades": 50,
+    "lost": 25,
+    "won": 25,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -26.53,
+    "max_drawdown_pct": -60.57
+   },
+   "first18": {
+    "end_rs": 20305770.0,
+    "mult": 213.32,
+    "trades": 91,
+    "lost": 40,
+    "won": 51,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -28.51,
+    "max_drawdown_pct": -51.7
+   },
+   "last18": {
+    "end_rs": 278672.0,
+    "mult": 2.83,
+    "trades": 102,
+    "lost": 58,
+    "won": 44,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 7,
+    "worst_day_pct": -75.18,
+    "max_drawdown_pct": -84.26
+   }
+  },
+  "st15_c20_9y": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 52646373.75,
+    "mult": 560.97,
+    "trades": 203,
+    "lost": 100,
+    "won": 103,
+    "unaffordable": 0,
+    "up_days": 18,
+    "down_days": 17,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -83.93
+   },
+   "replay26": {
+    "end_rs": 30590954.0,
+    "mult": 325.96,
+    "trades": 149,
+    "lost": 73,
+    "won": 76,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -83.93
+   },
+   "live10": {
+    "end_rs": 175572.25,
+    "mult": 1.72,
+    "trades": 54,
+    "lost": 27,
+    "won": 27,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 6,
+    "worst_day_pct": -14.97,
+    "max_drawdown_pct": -57.69
+   },
+   "first18": {
+    "end_rs": 23250955.75,
+    "mult": 247.7,
+    "trades": 96,
+    "lost": 42,
+    "won": 54,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -28.51,
+    "max_drawdown_pct": -37.68
+   },
+   "last18": {
+    "end_rs": 220493.75,
+    "mult": 2.26,
+    "trades": 107,
+    "lost": 58,
+    "won": 49,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 9,
+    "worst_day_pct": -75.27,
+    "max_drawdown_pct": -83.33
+   }
+  },
+  "ts_c20_9y": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 51404626.75,
+    "mult": 548.38,
+    "trades": 205,
+    "lost": 101,
+    "won": 104,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 18,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -83.93
+   },
+   "replay26": {
+    "end_rs": 38067510.75,
+    "mult": 406.09,
+    "trades": 149,
+    "lost": 73,
+    "won": 76,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -83.93
+   },
+   "live10": {
+    "end_rs": 135405.5,
+    "mult": 1.35,
+    "trades": 56,
+    "lost": 28,
+    "won": 28,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 7,
+    "worst_day_pct": -15.57,
+    "max_drawdown_pct": -64.26
+   },
+   "first18": {
+    "end_rs": 30062835.5,
+    "mult": 320.67,
+    "trades": 96,
+    "lost": 42,
+    "won": 54,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -28.5,
+    "max_drawdown_pct": -37.68
+   },
+   "last18": {
+    "end_rs": 166361.75,
+    "mult": 1.71,
+    "trades": 109,
+    "lost": 59,
+    "won": 50,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 10,
+    "worst_day_pct": -75.58,
+    "max_drawdown_pct": -83.56
+   }
+  },
+  "c20_9y": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 49614929.75,
+    "mult": 518.19,
+    "trades": 192,
+    "lost": 98,
+    "won": 94,
+    "unaffordable": 0,
+    "up_days": 20,
+    "down_days": 15,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -84.82
+   },
+   "replay26": {
+    "end_rs": 18979503.5,
+    "mult": 198.21,
+    "trades": 142,
+    "lost": 73,
+    "won": 69,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -84.82
+   },
+   "live10": {
+    "end_rs": 261996.25,
+    "mult": 2.61,
+    "trades": 50,
+    "lost": 25,
+    "won": 25,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -26.53,
+    "max_drawdown_pct": -60.57
+   },
+   "first18": {
+    "end_rs": 17530842.0,
+    "mult": 183.1,
+    "trades": 90,
+    "lost": 40,
+    "won": 50,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -28.5,
+    "max_drawdown_pct": -51.7
+   },
+   "last18": {
+    "end_rs": 278672.0,
+    "mult": 2.83,
+    "trades": 102,
+    "lost": 58,
+    "won": 44,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 7,
+    "worst_day_pct": -75.18,
+    "max_drawdown_pct": -84.26
+   }
+  },
+  "lw_c20_9y": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 49614929.75,
+    "mult": 518.19,
+    "trades": 192,
+    "lost": 98,
+    "won": 94,
+    "unaffordable": 0,
+    "up_days": 20,
+    "down_days": 15,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -84.82
+   },
+   "replay26": {
+    "end_rs": 18979503.5,
+    "mult": 198.21,
+    "trades": 142,
+    "lost": 73,
+    "won": 69,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -84.82
+   },
+   "live10": {
+    "end_rs": 261996.25,
+    "mult": 2.61,
+    "trades": 50,
+    "lost": 25,
+    "won": 25,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -26.53,
+    "max_drawdown_pct": -60.57
+   },
+   "first18": {
+    "end_rs": 17530842.0,
+    "mult": 183.1,
+    "trades": 90,
+    "lost": 40,
+    "won": 50,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -28.5,
+    "max_drawdown_pct": -51.7
+   },
+   "last18": {
+    "end_rs": 278672.0,
+    "mult": 2.83,
+    "trades": 102,
+    "lost": 58,
+    "won": 44,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 7,
+    "worst_day_pct": -75.18,
+    "max_drawdown_pct": -84.26
+   }
+  },
+  "fr_c20_9y": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 48826587.0,
+    "mult": 510.39,
+    "trades": 192,
+    "lost": 100,
+    "won": 92,
+    "unaffordable": 0,
+    "up_days": 21,
+    "down_days": 14,
+    "worst_day_pct": -74.45,
+    "max_drawdown_pct": -84.61
+   },
+   "replay26": {
+    "end_rs": 20388323.25,
+    "mult": 213.1,
+    "trades": 142,
+    "lost": 73,
+    "won": 69,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 10,
+    "worst_day_pct": -74.45,
+    "max_drawdown_pct": -84.61
+   },
+   "live10": {
+    "end_rs": 241128.0,
+    "mult": 2.4,
+    "trades": 50,
+    "lost": 27,
+    "won": 23,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -26.64,
+    "max_drawdown_pct": -63.08
+   },
+   "first18": {
+    "end_rs": 17704626.0,
+    "mult": 185.05,
+    "trades": 90,
+    "lost": 40,
+    "won": 50,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -28.5,
+    "max_drawdown_pct": -53.11
+   },
+   "last18": {
+    "end_rs": 262194.5,
+    "mult": 2.76,
+    "trades": 102,
+    "lost": 60,
+    "won": 42,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 7,
+    "worst_day_pct": -73.74,
+    "max_drawdown_pct": -83.96
+   }
+  },
+  "tp_c20_9y": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 48504135.0,
+    "mult": 506.55,
+    "trades": 194,
+    "lost": 99,
+    "won": 95,
+    "unaffordable": 0,
+    "up_days": 19,
+    "down_days": 16,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -84.82
+   },
+   "replay26": {
+    "end_rs": 23650120.75,
+    "mult": 246.94,
+    "trades": 142,
+    "lost": 73,
+    "won": 69,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -75.99,
+    "max_drawdown_pct": -84.82
+   },
+   "live10": {
+    "end_rs": 204724.75,
+    "mult": 2.05,
+    "trades": 52,
+    "lost": 26,
+    "won": 26,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 5,
+    "worst_day_pct": -26.35,
+    "max_drawdown_pct": -66.61
+   },
+   "first18": {
+    "end_rs": 22702333.0,
+    "mult": 237.03,
+    "trades": 90,
+    "lost": 40,
+    "won": 50,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -28.5,
+    "max_drawdown_pct": -51.7
+   },
+   "last18": {
+    "end_rs": 202141.0,
+    "mult": 2.14,
+    "trades": 104,
+    "lost": 59,
+    "won": 45,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 8,
+    "worst_day_pct": -75.48,
+    "max_drawdown_pct": -84.43
+   }
+  },
+  "c20_9s": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 39977565.0,
+    "mult": 412.49,
+    "trades": 194,
+    "lost": 99,
+    "won": 95,
+    "unaffordable": 0,
+    "up_days": 21,
+    "down_days": 14,
+    "worst_day_pct": -73.03,
+    "max_drawdown_pct": -86.69
+   },
+   "replay26": {
+    "end_rs": 13146094.75,
+    "mult": 135.63,
+    "trades": 147,
+    "lost": 76,
+    "won": 71,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 10,
+    "worst_day_pct": -73.03,
+    "max_drawdown_pct": -86.69
+   },
+   "live10": {
+    "end_rs": 301740.5,
+    "mult": 3.04,
+    "trades": 47,
+    "lost": 23,
+    "won": 24,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -24.87,
+    "max_drawdown_pct": -57.07
+   },
+   "first18": {
+    "end_rs": 15952817.5,
+    "mult": 164.59,
+    "trades": 91,
+    "lost": 41,
+    "won": 50,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -43.21,
+    "max_drawdown_pct": -62.15
+   },
+   "last18": {
+    "end_rs": 242343.5,
+    "mult": 2.51,
+    "trades": 103,
+    "lost": 58,
+    "won": 45,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 7,
+    "worst_day_pct": -71.66,
+    "max_drawdown_pct": -85.79
+   }
+  },
+  "pm_c20_9y": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 39074497.25,
+    "mult": 408.98,
+    "trades": 173,
+    "lost": 88,
+    "won": 85,
+    "unaffordable": 0,
+    "up_days": 20,
+    "down_days": 15,
+    "worst_day_pct": -72.8,
+    "max_drawdown_pct": -80.01
+   },
+   "replay26": {
+    "end_rs": 11767977.75,
+    "mult": 123.14,
+    "trades": 131,
+    "lost": 67,
+    "won": 64,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -72.8,
+    "max_drawdown_pct": -80.01
+   },
+   "live10": {
+    "end_rs": 330958.0,
+    "mult": 3.32,
+    "trades": 42,
+    "lost": 21,
+    "won": 21,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -26.09,
+    "max_drawdown_pct": -46.69
+   },
+   "first18": {
+    "end_rs": 10326134.75,
+    "mult": 108.06,
+    "trades": 84,
+    "lost": 37,
+    "won": 47,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -28.5,
+    "max_drawdown_pct": -47.98
+   },
+   "last18": {
+    "end_rs": 367731.75,
+    "mult": 3.78,
+    "trades": 89,
+    "lost": 51,
+    "won": 38,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 7,
+    "worst_day_pct": -71.52,
+    "max_drawdown_pct": -78.94
+   }
+  },
+  "c20_9v": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 25819755.75,
+    "mult": 277.99,
+    "trades": 214,
+    "lost": 105,
+    "won": 109,
+    "unaffordable": 0,
+    "up_days": 23,
+    "down_days": 12,
+    "worst_day_pct": -73.03,
+    "max_drawdown_pct": -85.63
+   },
+   "replay26": {
+    "end_rs": 13471452.25,
+    "mult": 145.02,
+    "trades": 158,
+    "lost": 76,
+    "won": 82,
+    "unaffordable": 0,
+    "up_days": 18,
+    "down_days": 8,
+    "worst_day_pct": -73.03,
+    "max_drawdown_pct": -85.63
+   },
+   "live10": {
+    "end_rs": 201146.5,
+    "mult": 1.92,
+    "trades": 56,
+    "lost": 29,
+    "won": 27,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -37.46,
+    "max_drawdown_pct": -67.65
+   },
+   "first18": {
+    "end_rs": 13276341.75,
+    "mult": 142.89,
+    "trades": 99,
+    "lost": 41,
+    "won": 58,
+    "unaffordable": 0,
+    "up_days": 13,
+    "down_days": 5,
+    "worst_day_pct": -43.2,
+    "max_drawdown_pct": -61.21
+   },
+   "last18": {
+    "end_rs": 191932.75,
+    "mult": 1.95,
+    "trades": 115,
+    "lost": 64,
+    "won": 51,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 7,
+    "worst_day_pct": -72.14,
+    "max_drawdown_pct": -85.09
+   }
+  },
+  "c20_9x": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 15702583.75,
+    "mult": 163.22,
+    "trades": 211,
+    "lost": 111,
+    "won": 100,
+    "unaffordable": 0,
+    "up_days": 21,
+    "down_days": 14,
+    "worst_day_pct": -73.02,
+    "max_drawdown_pct": -85.8
+   },
+   "replay26": {
+    "end_rs": 8131897.25,
+    "mult": 84.52,
+    "trades": 156,
+    "lost": 83,
+    "won": 73,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 10,
+    "worst_day_pct": -73.02,
+    "max_drawdown_pct": -85.8
+   },
+   "live10": {
+    "end_rs": 191178.75,
+    "mult": 1.93,
+    "trades": 55,
+    "lost": 28,
+    "won": 27,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -37.76,
+    "max_drawdown_pct": -66.72
+   },
+   "first18": {
+    "end_rs": 8329412.75,
+    "mult": 86.59,
+    "trades": 98,
+    "lost": 48,
+    "won": 50,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -43.2,
+    "max_drawdown_pct": -63.18
+   },
+   "last18": {
+    "end_rs": 182959.5,
+    "mult": 1.88,
+    "trades": 113,
+    "lost": 63,
+    "won": 50,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 7,
+    "worst_day_pct": -72.48,
+    "max_drawdown_pct": -85.37
+   }
+  },
+  "c20_9x_r004": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 6300512.5,
+    "mult": 65.29,
+    "trades": 162,
+    "lost": 85,
+    "won": 77,
+    "unaffordable": 0,
+    "up_days": 19,
+    "down_days": 12,
+    "worst_day_pct": -73.01,
+    "max_drawdown_pct": -82.6
+   },
+   "replay26": {
+    "end_rs": 2274968.25,
+    "mult": 23.53,
+    "trades": 119,
+    "lost": 64,
+    "won": 55,
+    "unaffordable": 0,
+    "up_days": 14,
+    "down_days": 9,
+    "worst_day_pct": -73.01,
+    "max_drawdown_pct": -82.6
+   },
+   "live10": {
+    "end_rs": 277095.75,
+    "mult": 2.77,
+    "trades": 43,
+    "lost": 21,
+    "won": 22,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 3,
+    "worst_day_pct": -28.39,
+    "max_drawdown_pct": -58.23
+   },
+   "first18": {
+    "end_rs": 2476452.0,
+    "mult": 25.62,
+    "trades": 73,
+    "lost": 35,
+    "won": 38,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 6,
+    "worst_day_pct": -43.18,
+    "max_drawdown_pct": -76.31
+   },
+   "last18": {
+    "end_rs": 257898.0,
+    "mult": 2.55,
+    "trades": 89,
+    "lost": 50,
+    "won": 39,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 6,
+    "worst_day_pct": -71.97,
+    "max_drawdown_pct": -81.8
+   }
+  },
+  "fx_c20_9y": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 2869906.75,
+    "mult": 30.09,
+    "trades": 330,
+    "lost": 106,
+    "won": 224,
+    "unaffordable": 0,
+    "up_days": 19,
+    "down_days": 16,
+    "worst_day_pct": -50.33,
+    "max_drawdown_pct": -77.44
+   },
+   "replay26": {
+    "end_rs": 4326781.0,
+    "mult": 45.33,
+    "trades": 248,
+    "lost": 76,
+    "won": 172,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -50.33,
+    "max_drawdown_pct": -72.91
+   },
+   "live10": {
+    "end_rs": 68192.25,
+    "mult": 0.66,
+    "trades": 82,
+    "lost": 30,
+    "won": 52,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 5,
+    "worst_day_pct": -34.84,
+    "max_drawdown_pct": -76.41
+   },
+   "first18": {
+    "end_rs": 1560559.75,
+    "mult": 16.33,
+    "trades": 146,
+    "lost": 49,
+    "won": 97,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -27.05,
+    "max_drawdown_pct": -57.9
+   },
+   "last18": {
+    "end_rs": 179852.5,
+    "mult": 1.84,
+    "trades": 184,
+    "lost": 57,
+    "won": 127,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 7,
+    "worst_day_pct": -50.1,
+    "max_drawdown_pct": -76.97
+   }
+  },
+  "t28_ts": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 1837654.75,
+    "mult": 19.14,
+    "trades": 241,
+    "lost": 136,
+    "won": 105,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 18,
+    "worst_day_pct": -24.01,
+    "max_drawdown_pct": -78.42
+   },
+   "replay26": {
+    "end_rs": 5136047.25,
+    "mult": 53.56,
+    "trades": 180,
+    "lost": 91,
+    "won": 89,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 9,
+    "worst_day_pct": -24.01,
+    "max_drawdown_pct": -46.94
+   },
+   "live10": {
+    "end_rs": 37561.0,
+    "mult": 0.36,
+    "trades": 61,
+    "lost": 45,
+    "won": 16,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -18.7,
+    "max_drawdown_pct": -71.96
+   },
+   "first18": {
+    "end_rs": 1312633.5,
+    "mult": 13.65,
+    "trades": 114,
+    "lost": 57,
+    "won": 57,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -21.08,
+    "max_drawdown_pct": -37.84
+   },
+   "last18": {
+    "end_rs": 137969.75,
+    "mult": 1.4,
+    "trades": 127,
+    "lost": 79,
+    "won": 48,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -23.56,
+    "max_drawdown_pct": -77.55
+   }
+  },
+  "t28_tt8": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 1795612.75,
+    "mult": 19.38,
+    "trades": 242,
+    "lost": 114,
+    "won": 128,
+    "unaffordable": 0,
+    "up_days": 21,
+    "down_days": 14,
+    "worst_day_pct": -26.62,
+    "max_drawdown_pct": -63.06
+   },
+   "replay26": {
+    "end_rs": 2753157.0,
+    "mult": 29.77,
+    "trades": 181,
+    "lost": 76,
+    "won": 105,
+    "unaffordable": 0,
+    "up_days": 18,
+    "down_days": 8,
+    "worst_day_pct": -26.62,
+    "max_drawdown_pct": -34.31
+   },
+   "live10": {
+    "end_rs": 67402.5,
+    "mult": 0.65,
+    "trades": 61,
+    "lost": 38,
+    "won": 23,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 7,
+    "worst_day_pct": -16.11,
+    "max_drawdown_pct": -61.54
+   },
+   "first18": {
+    "end_rs": 461367.5,
+    "mult": 4.96,
+    "trades": 115,
+    "lost": 48,
+    "won": 67,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -22.23,
+    "max_drawdown_pct": -29.63
+   },
+   "last18": {
+    "end_rs": 379743.75,
+    "mult": 3.91,
+    "trades": 127,
+    "lost": 66,
+    "won": 61,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 7,
+    "worst_day_pct": -26.34,
+    "max_drawdown_pct": -62.85
+   }
+  },
+  "apex_edge": {
+   "family": "Pullback family",
+   "all36": {
+    "end_rs": 1784767.5,
+    "mult": 18.79,
+    "trades": 93,
+    "lost": 38,
+    "won": 55,
+    "unaffordable": 0,
+    "up_days": 22,
+    "down_days": 9,
+    "worst_day_pct": -19.96,
+    "max_drawdown_pct": -29.03
+   },
+   "replay26": {
+    "end_rs": 1402011.75,
+    "mult": 14.76,
+    "trades": 80,
+    "lost": 32,
+    "won": 48,
+    "unaffordable": 0,
+    "up_days": 19,
+    "down_days": 7,
+    "worst_day_pct": -19.96,
+    "max_drawdown_pct": -26.71
+   },
+   "live10": {
+    "end_rs": 126061.75,
+    "mult": 1.27,
+    "trades": 13,
+    "lost": 6,
+    "won": 7,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 1,
+    "worst_day_pct": -9.57,
+    "max_drawdown_pct": -28.55
+   },
+   "first18": {
+    "end_rs": 222486.0,
+    "mult": 2.3,
+    "trades": 51,
+    "lost": 23,
+    "won": 28,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -19.96,
+    "max_drawdown_pct": -26.71
+   },
+   "last18": {
+    "end_rs": 770452.25,
+    "mult": 8.17,
+    "trades": 42,
+    "lost": 15,
+    "won": 27,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 2,
+    "worst_day_pct": -10.07,
+    "max_drawdown_pct": -29.0
+   }
+  },
+  "t28_gap_ts": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 1681658.0,
+    "mult": 17.38,
+    "trades": 238,
+    "lost": 134,
+    "won": 104,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 18,
+    "worst_day_pct": -24.01,
+    "max_drawdown_pct": -78.41
+   },
+   "replay26": {
+    "end_rs": 4693397.25,
+    "mult": 48.64,
+    "trades": 177,
+    "lost": 89,
+    "won": 88,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 9,
+    "worst_day_pct": -24.01,
+    "max_drawdown_pct": -46.92
+   },
+   "live10": {
+    "end_rs": 37561.0,
+    "mult": 0.36,
+    "trades": 61,
+    "lost": 45,
+    "won": 16,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -18.7,
+    "max_drawdown_pct": -71.96
+   },
+   "first18": {
+    "end_rs": 1199852.0,
+    "mult": 12.4,
+    "trades": 111,
+    "lost": 55,
+    "won": 56,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -20.56,
+    "max_drawdown_pct": -36.51
+   },
+   "last18": {
+    "end_rs": 137969.75,
+    "mult": 1.4,
+    "trades": 127,
+    "lost": 79,
+    "won": 48,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -23.56,
+    "max_drawdown_pct": -77.55
+   }
+  },
+  "lvl_trail_rx_be": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 1493606.5,
+    "mult": 15.23,
+    "trades": 235,
+    "lost": 125,
+    "won": 110,
+    "unaffordable": 0,
+    "up_days": 18,
+    "down_days": 17,
+    "worst_day_pct": -28.87,
+    "max_drawdown_pct": -69.07
+   },
+   "replay26": {
+    "end_rs": 3062430.25,
+    "mult": 31.31,
+    "trades": 176,
+    "lost": 84,
+    "won": 92,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 9,
+    "worst_day_pct": -28.87,
+    "max_drawdown_pct": -40.36
+   },
+   "live10": {
+    "end_rs": 49391.0,
+    "mult": 0.49,
+    "trades": 59,
+    "lost": 41,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 8,
+    "worst_day_pct": -16.38,
+    "max_drawdown_pct": -67.38
+   },
+   "first18": {
+    "end_rs": 716957.25,
+    "mult": 7.31,
+    "trades": 115,
+    "lost": 55,
+    "won": 60,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -28.87,
+    "max_drawdown_pct": -37.7
+   },
+   "last18": {
+    "end_rs": 207110.25,
+    "mult": 2.08,
+    "trades": 120,
+    "lost": 70,
+    "won": 50,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 9,
+    "worst_day_pct": -26.61,
+    "max_drawdown_pct": -68.45
+   }
+  },
+  "c20_9x_r002": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 1393867.25,
+    "mult": 14.15,
+    "trades": 116,
+    "lost": 58,
+    "won": 58,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 2,
+    "worst_day_pct": -72.96,
+    "max_drawdown_pct": -80.9
+   },
+   "replay26": {
+    "end_rs": 507907.5,
+    "mult": 5.15,
+    "trades": 83,
+    "lost": 43,
+    "won": 40,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 2,
+    "worst_day_pct": -72.96,
+    "max_drawdown_pct": -80.9
+   },
+   "live10": {
+    "end_rs": 273702.75,
+    "mult": 2.75,
+    "trades": 33,
+    "lost": 15,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 0,
+    "worst_day_pct": 0.0,
+    "max_drawdown_pct": -50.7
+   },
+   "first18": {
+    "end_rs": 489522.25,
+    "mult": 4.96,
+    "trades": 46,
+    "lost": 20,
+    "won": 26,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 1,
+    "worst_day_pct": -43.05,
+    "max_drawdown_pct": -65.5
+   },
+   "last18": {
+    "end_rs": 274840.25,
+    "mult": 2.86,
+    "trades": 70,
+    "lost": 38,
+    "won": 32,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 1,
+    "worst_day_pct": -72.73,
+    "max_drawdown_pct": -80.62
+   }
+  },
+  "c20_9h": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 1301174.0,
+    "mult": 13.58,
+    "trades": 224,
+    "lost": 112,
+    "won": 112,
+    "unaffordable": 0,
+    "up_days": 20,
+    "down_days": 15,
+    "worst_day_pct": -68.28,
+    "max_drawdown_pct": -86.78
+   },
+   "replay26": {
+    "end_rs": 901368.75,
+    "mult": 9.37,
+    "trades": 166,
+    "lost": 85,
+    "won": 81,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -68.28,
+    "max_drawdown_pct": -85.62
+   },
+   "live10": {
+    "end_rs": 148399.0,
+    "mult": 1.45,
+    "trades": 58,
+    "lost": 27,
+    "won": 31,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -36.6,
+    "max_drawdown_pct": -65.98
+   },
+   "first18": {
+    "end_rs": 1468269.5,
+    "mult": 15.24,
+    "trades": 106,
+    "lost": 52,
+    "won": 54,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -40.78,
+    "max_drawdown_pct": -62.7
+   },
+   "last18": {
+    "end_rs": 93769.75,
+    "mult": 0.89,
+    "trades": 118,
+    "lost": 60,
+    "won": 58,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 7,
+    "worst_day_pct": -66.38,
+    "max_drawdown_pct": -85.73
+   }
+  },
+  "c20_9e": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 1264998.25,
+    "mult": 13.09,
+    "trades": 254,
+    "lost": 112,
+    "won": 142,
+    "unaffordable": 0,
+    "up_days": 20,
+    "down_days": 15,
+    "worst_day_pct": -53.73,
+    "max_drawdown_pct": -92.51
+   },
+   "replay26": {
+    "end_rs": 2009319.75,
+    "mult": 20.77,
+    "trades": 187,
+    "lost": 79,
+    "won": 108,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 10,
+    "worst_day_pct": -53.73,
+    "max_drawdown_pct": -88.11
+   },
+   "live10": {
+    "end_rs": 61474.5,
+    "mult": 0.63,
+    "trades": 67,
+    "lost": 33,
+    "won": 34,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 5,
+    "worst_day_pct": -41.63,
+    "max_drawdown_pct": -81.93
+   },
+   "first18": {
+    "end_rs": 3579281.0,
+    "mult": 37.08,
+    "trades": 116,
+    "lost": 48,
+    "won": 68,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -28.42,
+    "max_drawdown_pct": -58.91
+   },
+   "last18": {
+    "end_rs": 28594.25,
+    "mult": 0.35,
+    "trades": 138,
+    "lost": 64,
+    "won": 74,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 8,
+    "worst_day_pct": -52.59,
+    "max_drawdown_pct": -84.86
+   }
+  },
+  "t28_st20": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 1166555.75,
+    "mult": 11.91,
+    "trades": 228,
+    "lost": 117,
+    "won": 111,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 18,
+    "worst_day_pct": -39.43,
+    "max_drawdown_pct": -89.08
+   },
+   "replay26": {
+    "end_rs": 5690594.75,
+    "mult": 58.37,
+    "trades": 173,
+    "lost": 79,
+    "won": 94,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 9,
+    "worst_day_pct": -28.9,
+    "max_drawdown_pct": -53.11
+   },
+   "live10": {
+    "end_rs": 21840.75,
+    "mult": 0.2,
+    "trades": 55,
+    "lost": 38,
+    "won": 17,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -37.55,
+    "max_drawdown_pct": -82.96
+   },
+   "first18": {
+    "end_rs": 925139.25,
+    "mult": 9.46,
+    "trades": 111,
+    "lost": 52,
+    "won": 59,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -28.9,
+    "max_drawdown_pct": -53.11
+   },
+   "last18": {
+    "end_rs": 126422.5,
+    "mult": 1.26,
+    "trades": 117,
+    "lost": 65,
+    "won": 52,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -39.33,
+    "max_drawdown_pct": -88.74
+   }
+  },
+  "t28_mh15": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 1068028.75,
+    "mult": 11.43,
+    "trades": 245,
+    "lost": 133,
+    "won": 112,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 19,
+    "worst_day_pct": -21.78,
+    "max_drawdown_pct": -65.98
+   },
+   "replay26": {
+    "end_rs": 2112747.75,
+    "mult": 22.63,
+    "trades": 184,
+    "lost": 90,
+    "won": 94,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -21.78,
+    "max_drawdown_pct": -49.1
+   },
+   "live10": {
+    "end_rs": 49979.25,
+    "mult": 0.51,
+    "trades": 61,
+    "lost": 43,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 8,
+    "worst_day_pct": -16.76,
+    "max_drawdown_pct": -64.72
+   },
+   "first18": {
+    "end_rs": 751326.0,
+    "mult": 8.03,
+    "trades": 116,
+    "lost": 54,
+    "won": 62,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -21.78,
+    "max_drawdown_pct": -40.11
+   },
+   "last18": {
+    "end_rs": 139851.5,
+    "mult": 1.42,
+    "trades": 129,
+    "lost": 79,
+    "won": 50,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 12,
+    "worst_day_pct": -16.33,
+    "max_drawdown_pct": -65.5
+   }
+  },
+  "t28_gap": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 878001.25,
+    "mult": 9.11,
+    "trades": 237,
+    "lost": 132,
+    "won": 105,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 18,
+    "worst_day_pct": -26.66,
+    "max_drawdown_pct": -83.45
+   },
+   "replay26": {
+    "end_rs": 2826340.5,
+    "mult": 29.45,
+    "trades": 176,
+    "lost": 88,
+    "won": 88,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 9,
+    "worst_day_pct": -26.66,
+    "max_drawdown_pct": -48.99
+   },
+   "live10": {
+    "end_rs": 33082.5,
+    "mult": 0.31,
+    "trades": 61,
+    "lost": 44,
+    "won": 17,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -24.45,
+    "max_drawdown_pct": -75.5
+   },
+   "first18": {
+    "end_rs": 792487.25,
+    "mult": 8.23,
+    "trades": 110,
+    "lost": 54,
+    "won": 56,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -22.35,
+    "max_drawdown_pct": -45.62
+   },
+   "last18": {
+    "end_rs": 109636.25,
+    "mult": 1.11,
+    "trades": 127,
+    "lost": 78,
+    "won": 49,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -26.63,
+    "max_drawdown_pct": -82.94
+   }
+  },
+  "t28_cheapK": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 864803.0,
+    "mult": 8.92,
+    "trades": 227,
+    "lost": 121,
+    "won": 106,
+    "unaffordable": 0,
+    "up_days": 18,
+    "down_days": 17,
+    "worst_day_pct": -26.65,
+    "max_drawdown_pct": -83.06
+   },
+   "replay26": {
+    "end_rs": 2722756.5,
+    "mult": 28.15,
+    "trades": 168,
+    "lost": 80,
+    "won": 88,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 9,
+    "worst_day_pct": -26.65,
+    "max_drawdown_pct": -48.99
+   },
+   "live10": {
+    "end_rs": 34132.25,
+    "mult": 0.32,
+    "trades": 59,
+    "lost": 41,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 8,
+    "worst_day_pct": -22.94,
+    "max_drawdown_pct": -75.87
+   },
+   "first18": {
+    "end_rs": 811915.75,
+    "mult": 8.37,
+    "trades": 108,
+    "lost": 52,
+    "won": 56,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -22.14,
+    "max_drawdown_pct": -40.54
+   },
+   "last18": {
+    "end_rs": 108349.25,
+    "mult": 1.07,
+    "trades": 119,
+    "lost": 69,
+    "won": 50,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 10,
+    "worst_day_pct": -26.25,
+    "max_drawdown_pct": -82.34
+   }
+  },
+  "lvl_trail_re": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 820622.5,
+    "mult": 8.42,
+    "trades": 240,
+    "lost": 134,
+    "won": 106,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 18,
+    "worst_day_pct": -29.44,
+    "max_drawdown_pct": -83.44
+   },
+   "replay26": {
+    "end_rs": 2642650.5,
+    "mult": 27.23,
+    "trades": 179,
+    "lost": 90,
+    "won": 89,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 9,
+    "worst_day_pct": -29.44,
+    "max_drawdown_pct": -50.31
+   },
+   "live10": {
+    "end_rs": 33082.5,
+    "mult": 0.31,
+    "trades": 61,
+    "lost": 44,
+    "won": 17,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -24.45,
+    "max_drawdown_pct": -75.5
+   },
+   "first18": {
+    "end_rs": 739603.25,
+    "mult": 7.61,
+    "trades": 113,
+    "lost": 56,
+    "won": 57,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -29.44,
+    "max_drawdown_pct": -50.31
+   },
+   "last18": {
+    "end_rs": 109636.25,
+    "mult": 1.11,
+    "trades": 127,
+    "lost": 78,
+    "won": 49,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -26.63,
+    "max_drawdown_pct": -82.94
+   }
+  },
+  "spot_orb45": {
+   "family": "Opening-range family",
+   "all36": {
+    "end_rs": 794889.0,
+    "mult": 8.58,
+    "trades": 41,
+    "lost": 12,
+    "won": 29,
+    "unaffordable": 0,
+    "up_days": 27,
+    "down_days": 7,
+    "worst_day_pct": -36.17,
+    "max_drawdown_pct": -58.95
+   },
+   "replay26": {
+    "end_rs": 452163.5,
+    "mult": 4.83,
+    "trades": 31,
+    "lost": 8,
+    "won": 23,
+    "unaffordable": 0,
+    "up_days": 21,
+    "down_days": 4,
+    "worst_day_pct": -36.17,
+    "max_drawdown_pct": -58.95
+   },
+   "live10": {
+    "end_rs": 176995.75,
+    "mult": 1.78,
+    "trades": 10,
+    "lost": 4,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 3,
+    "worst_day_pct": -19.6,
+    "max_drawdown_pct": -20.76
+   },
+   "first18": {
+    "end_rs": 192475.5,
+    "mult": 2.01,
+    "trades": 22,
+    "lost": 7,
+    "won": 15,
+    "unaffordable": 0,
+    "up_days": 13,
+    "down_days": 4,
+    "worst_day_pct": -36.17,
+    "max_drawdown_pct": -58.95
+   },
+   "last18": {
+    "end_rs": 416147.0,
+    "mult": 4.27,
+    "trades": 19,
+    "lost": 5,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 14,
+    "down_days": 3,
+    "worst_day_pct": -19.68,
+    "max_drawdown_pct": -21.51
+   }
+  },
+  "spot_orb45_r005": {
+   "family": "Opening-range family",
+   "all36": {
+    "end_rs": 794889.0,
+    "mult": 8.58,
+    "trades": 41,
+    "lost": 12,
+    "won": 29,
+    "unaffordable": 0,
+    "up_days": 27,
+    "down_days": 7,
+    "worst_day_pct": -36.17,
+    "max_drawdown_pct": -58.95
+   },
+   "replay26": {
+    "end_rs": 452163.5,
+    "mult": 4.83,
+    "trades": 31,
+    "lost": 8,
+    "won": 23,
+    "unaffordable": 0,
+    "up_days": 21,
+    "down_days": 4,
+    "worst_day_pct": -36.17,
+    "max_drawdown_pct": -58.95
+   },
+   "live10": {
+    "end_rs": 176995.75,
+    "mult": 1.78,
+    "trades": 10,
+    "lost": 4,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 3,
+    "worst_day_pct": -19.6,
+    "max_drawdown_pct": -20.76
+   },
+   "first18": {
+    "end_rs": 192475.5,
+    "mult": 2.01,
+    "trades": 22,
+    "lost": 7,
+    "won": 15,
+    "unaffordable": 0,
+    "up_days": 13,
+    "down_days": 4,
+    "worst_day_pct": -36.17,
+    "max_drawdown_pct": -58.95
+   },
+   "last18": {
+    "end_rs": 416147.0,
+    "mult": 4.27,
+    "trades": 19,
+    "lost": 5,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 14,
+    "down_days": 3,
+    "worst_day_pct": -19.68,
+    "max_drawdown_pct": -21.51
+   }
+  },
+  "spot_orb45_r003": {
+   "family": "Opening-range family",
+   "all36": {
+    "end_rs": 764894.75,
+    "mult": 8.02,
+    "trades": 38,
+    "lost": 11,
+    "won": 27,
+    "unaffordable": 0,
+    "up_days": 25,
+    "down_days": 6,
+    "worst_day_pct": -35.78,
+    "max_drawdown_pct": -48.38
+   },
+   "replay26": {
+    "end_rs": 435016.5,
+    "mult": 4.52,
+    "trades": 28,
+    "lost": 7,
+    "won": 21,
+    "unaffordable": 0,
+    "up_days": 19,
+    "down_days": 3,
+    "worst_day_pct": -35.78,
+    "max_drawdown_pct": -48.38
+   },
+   "live10": {
+    "end_rs": 176995.75,
+    "mult": 1.78,
+    "trades": 10,
+    "lost": 4,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 3,
+    "worst_day_pct": -19.6,
+    "max_drawdown_pct": -20.76
+   },
+   "first18": {
+    "end_rs": 205449.5,
+    "mult": 2.1,
+    "trades": 20,
+    "lost": 6,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 3,
+    "worst_day_pct": -35.78,
+    "max_drawdown_pct": -48.38
+   },
+   "last18": {
+    "end_rs": 370156.25,
+    "mult": 3.82,
+    "trades": 18,
+    "lost": 5,
+    "won": 13,
+    "unaffordable": 0,
+    "up_days": 13,
+    "down_days": 3,
+    "worst_day_pct": -19.84,
+    "max_drawdown_pct": -22.13
+   }
+  },
+  "t28_dur20": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 729768.75,
+    "mult": 7.6,
+    "trades": 206,
+    "lost": 117,
+    "won": 89,
+    "unaffordable": 0,
+    "up_days": 19,
+    "down_days": 16,
+    "worst_day_pct": -27.41,
+    "max_drawdown_pct": -80.75
+   },
+   "replay26": {
+    "end_rs": 2193302.25,
+    "mult": 22.96,
+    "trades": 148,
+    "lost": 75,
+    "won": 73,
+    "unaffordable": 0,
+    "up_days": 18,
+    "down_days": 8,
+    "worst_day_pct": -20.86,
+    "max_drawdown_pct": -52.8
+   },
+   "live10": {
+    "end_rs": 36248.0,
+    "mult": 0.33,
+    "trades": 58,
+    "lost": 42,
+    "won": 16,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 8,
+    "worst_day_pct": -24.75,
+    "max_drawdown_pct": -73.0
+   },
+   "first18": {
+    "end_rs": 842729.0,
+    "mult": 8.78,
+    "trades": 93,
+    "lost": 45,
+    "won": 48,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 6,
+    "worst_day_pct": -18.89,
+    "max_drawdown_pct": -52.8
+   },
+   "last18": {
+    "end_rs": 87926.25,
+    "mult": 0.87,
+    "trades": 113,
+    "lost": 72,
+    "won": 41,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 10,
+    "worst_day_pct": -26.31,
+    "max_drawdown_pct": -79.79
+   }
+  },
+  "lvl_trail_rx": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 729570.5,
+    "mult": 7.75,
+    "trades": 231,
+    "lost": 127,
+    "won": 104,
+    "unaffordable": 0,
+    "up_days": 18,
+    "down_days": 17,
+    "worst_day_pct": -29.36,
+    "max_drawdown_pct": -81.66
+   },
+   "replay26": {
+    "end_rs": 2119800.25,
+    "mult": 22.62,
+    "trades": 172,
+    "lost": 85,
+    "won": 87,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 9,
+    "worst_day_pct": -29.36,
+    "max_drawdown_pct": -50.42
+   },
+   "live10": {
+    "end_rs": 36023.75,
+    "mult": 0.34,
+    "trades": 59,
+    "lost": 42,
+    "won": 17,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -23.85,
+    "max_drawdown_pct": -73.73
+   },
+   "first18": {
+    "end_rs": 692868.25,
+    "mult": 7.35,
+    "trades": 112,
+    "lost": 55,
+    "won": 57,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -29.36,
+    "max_drawdown_pct": -50.42
+   },
+   "last18": {
+    "end_rs": 106311.5,
+    "mult": 1.05,
+    "trades": 119,
+    "lost": 72,
+    "won": 47,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 10,
+    "worst_day_pct": -26.53,
+    "max_drawdown_pct": -81.04
+   }
+  },
+  "c20_9t": {
+   "family": "Leader family",
+   "all36": {
+    "end_rs": 676761.25,
+    "mult": 7.13,
+    "trades": 230,
+    "lost": 92,
+    "won": 138,
+    "unaffordable": 0,
+    "up_days": 20,
+    "down_days": 15,
+    "worst_day_pct": -53.76,
+    "max_drawdown_pct": -88.64
+   },
+   "replay26": {
+    "end_rs": 964880.25,
+    "mult": 10.16,
+    "trades": 169,
+    "lost": 63,
+    "won": 106,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 10,
+    "worst_day_pct": -53.76,
+    "max_drawdown_pct": -73.2
+   },
+   "live10": {
+    "end_rs": 65199.0,
+    "mult": 0.7,
+    "trades": 61,
+    "lost": 29,
+    "won": 32,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 5,
+    "worst_day_pct": -41.2,
+    "max_drawdown_pct": -78.06
+   },
+   "first18": {
+    "end_rs": 756607.25,
+    "mult": 7.96,
+    "trades": 108,
+    "lost": 36,
+    "won": 72,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -24.97,
+    "max_drawdown_pct": -64.5
+   },
+   "last18": {
+    "end_rs": 94250.75,
+    "mult": 0.9,
+    "trades": 122,
+    "lost": 56,
+    "won": 66,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 8,
+    "worst_day_pct": -53.5,
+    "max_drawdown_pct": -87.72
+   }
+  },
+  "edge_bracket_only": {
+   "family": "Pullback family",
+   "all36": {
+    "end_rs": 664284.5,
+    "mult": 6.91,
+    "trades": 245,
+    "lost": 136,
+    "won": 109,
+    "unaffordable": 0,
+    "up_days": 20,
+    "down_days": 15,
+    "worst_day_pct": -67.51,
+    "max_drawdown_pct": -81.16
+   },
+   "replay26": {
+    "end_rs": 1389694.25,
+    "mult": 14.5,
+    "trades": 188,
+    "lost": 100,
+    "won": 88,
+    "unaffordable": 0,
+    "up_days": 18,
+    "down_days": 8,
+    "worst_day_pct": -67.51,
+    "max_drawdown_pct": -81.16
+   },
+   "live10": {
+    "end_rs": 48663.0,
+    "mult": 0.48,
+    "trades": 57,
+    "lost": 36,
+    "won": 21,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 7,
+    "worst_day_pct": -21.81,
+    "max_drawdown_pct": -77.5
+   },
+   "first18": {
+    "end_rs": 178234.0,
+    "mult": 1.82,
+    "trades": 126,
+    "lost": 71,
+    "won": 55,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -67.51,
+    "max_drawdown_pct": -81.16
+   },
+   "last18": {
+    "end_rs": 366662.5,
+    "mult": 3.81,
+    "trades": 119,
+    "lost": 65,
+    "won": 54,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 8,
+    "worst_day_pct": -20.33,
+    "max_drawdown_pct": -78.56
+   }
+  },
+  "edge_gate_trail": {
+   "family": "Pullback family",
+   "all36": {
+    "end_rs": 626431.75,
+    "mult": 6.73,
+    "trades": 97,
+    "lost": 46,
+    "won": 51,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 15,
+    "worst_day_pct": -22.44,
+    "max_drawdown_pct": -51.46
+   },
+   "replay26": {
+    "end_rs": 940479.25,
+    "mult": 10.11,
+    "trades": 82,
+    "lost": 35,
+    "won": 47,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -22.44,
+    "max_drawdown_pct": -44.66
+   },
+   "live10": {
+    "end_rs": 68059.0,
+    "mult": 0.67,
+    "trades": 15,
+    "lost": 11,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 4,
+    "worst_day_pct": -15.55,
+    "max_drawdown_pct": -36.15
+   },
+   "first18": {
+    "end_rs": 299641.0,
+    "mult": 3.14,
+    "trades": 51,
+    "lost": 23,
+    "won": 28,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -22.44,
+    "max_drawdown_pct": -44.66
+   },
+   "last18": {
+    "end_rs": 205062.75,
+    "mult": 2.14,
+    "trades": 46,
+    "lost": 23,
+    "won": 23,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 7,
+    "worst_day_pct": -16.52,
+    "max_drawdown_pct": -50.41
+   }
+  },
+  "c20_8x": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 580671.75,
+    "mult": 6.03,
+    "trades": 227,
+    "lost": 118,
+    "won": 109,
+    "unaffordable": 0,
+    "up_days": 19,
+    "down_days": 16,
+    "worst_day_pct": -65.61,
+    "max_drawdown_pct": -89.61
+   },
+   "replay26": {
+    "end_rs": 577925.5,
+    "mult": 5.99,
+    "trades": 170,
+    "lost": 86,
+    "won": 84,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -65.61,
+    "max_drawdown_pct": -82.21
+   },
+   "live10": {
+    "end_rs": 103159.0,
+    "mult": 1.01,
+    "trades": 57,
+    "lost": 32,
+    "won": 25,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 6,
+    "worst_day_pct": -39.63,
+    "max_drawdown_pct": -80.54
+   },
+   "first18": {
+    "end_rs": 514521.25,
+    "mult": 5.33,
+    "trades": 111,
+    "lost": 54,
+    "won": 57,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -60.55,
+    "max_drawdown_pct": -74.0
+   },
+   "last18": {
+    "end_rs": 116630.25,
+    "mult": 1.13,
+    "trades": 116,
+    "lost": 64,
+    "won": 52,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 8,
+    "worst_day_pct": -64.88,
+    "max_drawdown_pct": -88.74
+   }
+  },
+  "t28_d46": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 556101.75,
+    "mult": 5.8,
+    "trades": 244,
+    "lost": 139,
+    "won": 105,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 19,
+    "worst_day_pct": -34.8,
+    "max_drawdown_pct": -87.98
+   },
+   "replay26": {
+    "end_rs": 2265523.75,
+    "mult": 23.74,
+    "trades": 183,
+    "lost": 94,
+    "won": 89,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 10,
+    "worst_day_pct": -32.65,
+    "max_drawdown_pct": -63.68
+   },
+   "live10": {
+    "end_rs": 26390.75,
+    "mult": 0.24,
+    "trades": 61,
+    "lost": 45,
+    "won": 16,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -33.04,
+    "max_drawdown_pct": -80.28
+   },
+   "first18": {
+    "end_rs": 512363.25,
+    "mult": 5.35,
+    "trades": 116,
+    "lost": 60,
+    "won": 56,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -31.35,
+    "max_drawdown_pct": -63.68
+   },
+   "last18": {
+    "end_rs": 107676.5,
+    "mult": 1.08,
+    "trades": 128,
+    "lost": 79,
+    "won": 49,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -34.47,
+    "max_drawdown_pct": -87.59
+   }
+  },
+  "t28_ivfall": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 537089.25,
+    "mult": 5.57,
+    "trades": 182,
+    "lost": 97,
+    "won": 85,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 17,
+    "worst_day_pct": -25.23,
+    "max_drawdown_pct": -70.25
+   },
+   "replay26": {
+    "end_rs": 1057095.75,
+    "mult": 11.01,
+    "trades": 135,
+    "lost": 65,
+    "won": 70,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 10,
+    "worst_day_pct": -24.77,
+    "max_drawdown_pct": -47.64
+   },
+   "live10": {
+    "end_rs": 53073.25,
+    "mult": 0.51,
+    "trades": 47,
+    "lost": 32,
+    "won": 15,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 7,
+    "worst_day_pct": -23.41,
+    "max_drawdown_pct": -65.97
+   },
+   "first18": {
+    "end_rs": 631206.0,
+    "mult": 6.55,
+    "trades": 83,
+    "lost": 37,
+    "won": 46,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -19.26,
+    "max_drawdown_pct": -38.71
+   },
+   "last18": {
+    "end_rs": 84383.75,
+    "mult": 0.85,
+    "trades": 99,
+    "lost": 60,
+    "won": 39,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 9,
+    "worst_day_pct": -24.34,
+    "max_drawdown_pct": -68.46
+   }
+  },
+  "t28_fill": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 524905.0,
+    "mult": 5.33,
+    "trades": 539,
+    "lost": 304,
+    "won": 235,
+    "unaffordable": 0,
+    "up_days": 18,
+    "down_days": 17,
+    "worst_day_pct": -53.1,
+    "max_drawdown_pct": -92.75
+   },
+   "replay26": {
+    "end_rs": 2421166.25,
+    "mult": 24.89,
+    "trades": 406,
+    "lost": 215,
+    "won": 191,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 9,
+    "worst_day_pct": -53.1,
+    "max_drawdown_pct": -63.12
+   },
+   "live10": {
+    "end_rs": 26816.5,
+    "mult": 0.21,
+    "trades": 133,
+    "lost": 89,
+    "won": 44,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 8,
+    "worst_day_pct": -42.14,
+    "max_drawdown_pct": -81.44
+   },
+   "first18": {
+    "end_rs": 741966.0,
+    "mult": 7.61,
+    "trades": 254,
+    "lost": 132,
+    "won": 122,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -28.45,
+    "max_drawdown_pct": -60.27
+   },
+   "last18": {
+    "end_rs": 70464.0,
+    "mult": 0.7,
+    "trades": 285,
+    "lost": 172,
+    "won": 113,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 10,
+    "worst_day_pct": -52.82,
+    "max_drawdown_pct": -92.3
+   }
+  },
+  "t28_core": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 515827.75,
+    "mult": 5.41,
+    "trades": 205,
+    "lost": 118,
+    "won": 87,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 20,
+    "worst_day_pct": -27.96,
+    "max_drawdown_pct": -82.45
+   },
+   "replay26": {
+    "end_rs": 1543120.25,
+    "mult": 16.24,
+    "trades": 147,
+    "lost": 76,
+    "won": 71,
+    "unaffordable": 0,
+    "up_days": 14,
+    "down_days": 12,
+    "worst_day_pct": -27.58,
+    "max_drawdown_pct": -56.56
+   },
+   "live10": {
+    "end_rs": 36433.25,
+    "mult": 0.33,
+    "trades": 58,
+    "lost": 42,
+    "won": 16,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 8,
+    "worst_day_pct": -25.77,
+    "max_drawdown_pct": -73.5
+   },
+   "first18": {
+    "end_rs": 589918.0,
+    "mult": 6.18,
+    "trades": 92,
+    "lost": 46,
+    "won": 46,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 10,
+    "worst_day_pct": -18.89,
+    "max_drawdown_pct": -56.56
+   },
+   "last18": {
+    "end_rs": 88530.75,
+    "mult": 0.88,
+    "trades": 113,
+    "lost": 72,
+    "won": 41,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 9,
+    "worst_day_pct": -27.54,
+    "max_drawdown_pct": -81.63
+   }
+  },
+  "t28_nohigh": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 507764.5,
+    "mult": 5.22,
+    "trades": 220,
+    "lost": 123,
+    "won": 97,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 18,
+    "worst_day_pct": -26.63,
+    "max_drawdown_pct": -84.68
+   },
+   "replay26": {
+    "end_rs": 1768189.25,
+    "mult": 18.33,
+    "trades": 164,
+    "lost": 83,
+    "won": 81,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 10,
+    "worst_day_pct": -26.63,
+    "max_drawdown_pct": -48.97
+   },
+   "live10": {
+    "end_rs": 33534.25,
+    "mult": 0.28,
+    "trades": 56,
+    "lost": 40,
+    "won": 16,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 8,
+    "worst_day_pct": -25.06,
+    "max_drawdown_pct": -76.79
+   },
+   "first18": {
+    "end_rs": 510354.75,
+    "mult": 5.25,
+    "trades": 105,
+    "lost": 54,
+    "won": 51,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -21.61,
+    "max_drawdown_pct": -44.9
+   },
+   "last18": {
+    "end_rs": 98680.5,
+    "mult": 0.99,
+    "trades": 115,
+    "lost": 69,
+    "won": 46,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -26.13,
+    "max_drawdown_pct": -84.05
+   }
+  },
+  "t28_bidpile": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 499906.0,
+    "mult": 5.16,
+    "trades": 229,
+    "lost": 129,
+    "won": 100,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 20,
+    "worst_day_pct": -35.77,
+    "max_drawdown_pct": -88.29
+   },
+   "replay26": {
+    "end_rs": 2278341.75,
+    "mult": 23.69,
+    "trades": 172,
+    "lost": 87,
+    "won": 85,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -26.65,
+    "max_drawdown_pct": -49.0
+   },
+   "live10": {
+    "end_rs": 24369.25,
+    "mult": 0.22,
+    "trades": 57,
+    "lost": 42,
+    "won": 15,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -35.74,
+    "max_drawdown_pct": -77.03
+   },
+   "first18": {
+    "end_rs": 726440.75,
+    "mult": 7.52,
+    "trades": 106,
+    "lost": 52,
+    "won": 54,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -22.63,
+    "max_drawdown_pct": -45.2
+   },
+   "last18": {
+    "end_rs": 70282.0,
+    "mult": 0.69,
+    "trades": 123,
+    "lost": 77,
+    "won": 46,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 12,
+    "worst_day_pct": -35.48,
+    "max_drawdown_pct": -87.5
+   }
+  },
+  "t28_req": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 480409.25,
+    "mult": 5.02,
+    "trades": 215,
+    "lost": 119,
+    "won": 96,
+    "unaffordable": 0,
+    "up_days": 14,
+    "down_days": 19,
+    "worst_day_pct": -35.81,
+    "max_drawdown_pct": -80.55
+   },
+   "replay26": {
+    "end_rs": 1533100.5,
+    "mult": 16.09,
+    "trades": 158,
+    "lost": 77,
+    "won": 81,
+    "unaffordable": 0,
+    "up_days": 14,
+    "down_days": 11,
+    "worst_day_pct": -29.94,
+    "max_drawdown_pct": -62.24
+   },
+   "live10": {
+    "end_rs": 33271.0,
+    "mult": 0.31,
+    "trades": 57,
+    "lost": 42,
+    "won": 15,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 8,
+    "worst_day_pct": -34.3,
+    "max_drawdown_pct": -75.35
+   },
+   "first18": {
+    "end_rs": 764329.25,
+    "mult": 7.95,
+    "trades": 100,
+    "lost": 48,
+    "won": 52,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 8,
+    "worst_day_pct": -20.29,
+    "max_drawdown_pct": -42.06
+   },
+   "last18": {
+    "end_rs": 62430.0,
+    "mult": 0.63,
+    "trades": 115,
+    "lost": 71,
+    "won": 44,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 11,
+    "worst_day_pct": -34.73,
+    "max_drawdown_pct": -79.4
+   }
+  },
+  "lvl_trail_rx_c10": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 455147.0,
+    "mult": 4.84,
+    "trades": 231,
+    "lost": 127,
+    "won": 104,
+    "unaffordable": 0,
+    "up_days": 18,
+    "down_days": 17,
+    "worst_day_pct": -29.36,
+    "max_drawdown_pct": -83.18
+   },
+   "replay26": {
+    "end_rs": 1444079.75,
+    "mult": 15.45,
+    "trades": 172,
+    "lost": 85,
+    "won": 87,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 9,
+    "worst_day_pct": -29.36,
+    "max_drawdown_pct": -50.42
+   },
+   "live10": {
+    "end_rs": 33160.5,
+    "mult": 0.31,
+    "trades": 59,
+    "lost": 42,
+    "won": 17,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -23.97,
+    "max_drawdown_pct": -75.95
+   },
+   "first18": {
+    "end_rs": 710876.5,
+    "mult": 7.57,
+    "trades": 113,
+    "lost": 55,
+    "won": 58,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -29.36,
+    "max_drawdown_pct": -50.42
+   },
+   "last18": {
+    "end_rs": 66268.25,
+    "mult": 0.64,
+    "trades": 118,
+    "lost": 72,
+    "won": 46,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 10,
+    "worst_day_pct": -25.69,
+    "max_drawdown_pct": -81.83
+   }
+  },
+  "p02_top1": {
+   "family": "Forecast family",
+   "all36": {
+    "end_rs": 431600.75,
+    "mult": 4.44,
+    "trades": 490,
+    "lost": 241,
+    "won": 249,
+    "unaffordable": 0,
+    "up_days": 13,
+    "down_days": 15,
+    "worst_day_pct": -24.11,
+    "max_drawdown_pct": -53.22
+   },
+   "replay26": {
+    "end_rs": 227058.75,
+    "mult": 2.32,
+    "trades": 218,
+    "lost": 100,
+    "won": 118,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 10,
+    "worst_day_pct": -24.11,
+    "max_drawdown_pct": -49.67
+   },
+   "live10": {
+    "end_rs": 190658.75,
+    "mult": 1.91,
+    "trades": 272,
+    "lost": 141,
+    "won": 131,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 5,
+    "worst_day_pct": -12.57,
+    "max_drawdown_pct": -42.25
+   },
+   "first18": {
+    "end_rs": 222648.5,
+    "mult": 2.28,
+    "trades": 132,
+    "lost": 58,
+    "won": 74,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 4,
+    "worst_day_pct": -24.11,
+    "max_drawdown_pct": -49.67
+   },
+   "last18": {
+    "end_rs": 197886.75,
+    "mult": 1.95,
+    "trades": 358,
+    "lost": 183,
+    "won": 175,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -12.22,
+    "max_drawdown_pct": -51.71
+   }
+  },
+  "t28_core_fill": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 347744.25,
+    "mult": 3.6,
+    "trades": 523,
+    "lost": 302,
+    "won": 221,
+    "unaffordable": 0,
+    "up_days": 18,
+    "down_days": 17,
+    "worst_day_pct": -57.09,
+    "max_drawdown_pct": -89.66
+   },
+   "replay26": {
+    "end_rs": 1237496.75,
+    "mult": 12.81,
+    "trades": 388,
+    "lost": 214,
+    "won": 174,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 10,
+    "worst_day_pct": -57.09,
+    "max_drawdown_pct": -88.93
+   },
+   "live10": {
+    "end_rs": 30329.75,
+    "mult": 0.28,
+    "trades": 135,
+    "lost": 88,
+    "won": 47,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 7,
+    "worst_day_pct": -43.43,
+    "max_drawdown_pct": -82.42
+   },
+   "first18": {
+    "end_rs": 515792.0,
+    "mult": 5.32,
+    "trades": 248,
+    "lost": 136,
+    "won": 112,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -43.02,
+    "max_drawdown_pct": -88.93
+   },
+   "last18": {
+    "end_rs": 70477.0,
+    "mult": 0.68,
+    "trades": 275,
+    "lost": 166,
+    "won": 109,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 8,
+    "worst_day_pct": -56.6,
+    "max_drawdown_pct": -88.91
+   }
+  },
+  "t28_cheap": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 331884.25,
+    "mult": 3.42,
+    "trades": 199,
+    "lost": 111,
+    "won": 88,
+    "unaffordable": 0,
+    "up_days": 13,
+    "down_days": 20,
+    "worst_day_pct": -35.7,
+    "max_drawdown_pct": -81.96
+   },
+   "replay26": {
+    "end_rs": 1141868.75,
+    "mult": 11.89,
+    "trades": 147,
+    "lost": 73,
+    "won": 74,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 13,
+    "worst_day_pct": -20.47,
+    "max_drawdown_pct": -44.53
+   },
+   "live10": {
+    "end_rs": 32630.75,
+    "mult": 0.29,
+    "trades": 52,
+    "lost": 38,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 7,
+    "worst_day_pct": -33.6,
+    "max_drawdown_pct": -77.46
+   },
+   "first18": {
+    "end_rs": 532139.5,
+    "mult": 5.49,
+    "trades": 95,
+    "lost": 48,
+    "won": 47,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 9,
+    "worst_day_pct": -20.47,
+    "max_drawdown_pct": -34.07
+   },
+   "last18": {
+    "end_rs": 62391.0,
+    "mult": 0.62,
+    "trades": 104,
+    "lost": 63,
+    "won": 41,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 11,
+    "worst_day_pct": -34.45,
+    "max_drawdown_pct": -80.42
+   }
+  },
+  "t28_d46_fill": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 313746.0,
+    "mult": 3.27,
+    "trades": 537,
+    "lost": 308,
+    "won": 229,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 18,
+    "worst_day_pct": -50.21,
+    "max_drawdown_pct": -93.77
+   },
+   "replay26": {
+    "end_rs": 1422633.0,
+    "mult": 14.87,
+    "trades": 402,
+    "lost": 219,
+    "won": 183,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -50.21,
+    "max_drawdown_pct": -87.26
+   },
+   "live10": {
+    "end_rs": 25565.25,
+    "mult": 0.22,
+    "trades": 135,
+    "lost": 89,
+    "won": 46,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 7,
+    "worst_day_pct": -48.3,
+    "max_drawdown_pct": -84.44
+   },
+   "first18": {
+    "end_rs": 622899.0,
+    "mult": 6.5,
+    "trades": 257,
+    "lost": 139,
+    "won": 118,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -39.15,
+    "max_drawdown_pct": -87.26
+   },
+   "last18": {
+    "end_rs": 52878.25,
+    "mult": 0.5,
+    "trades": 280,
+    "lost": 169,
+    "won": 111,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 10,
+    "worst_day_pct": -49.68,
+    "max_drawdown_pct": -93.14
+   }
+  },
+  "s01_ctl_cash": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 309628.25,
+    "mult": 3.17,
+    "trades": 337,
+    "lost": 146,
+    "won": 191,
+    "unaffordable": 0,
+    "up_days": 21,
+    "down_days": 14,
+    "worst_day_pct": -14.86,
+    "max_drawdown_pct": -55.42
+   },
+   "replay26": {
+    "end_rs": 324487.25,
+    "mult": 3.33,
+    "trades": 256,
+    "lost": 110,
+    "won": 146,
+    "unaffordable": 0,
+    "up_days": 17,
+    "down_days": 9,
+    "worst_day_pct": -12.28,
+    "max_drawdown_pct": -38.86
+   },
+   "live10": {
+    "end_rs": 95918.0,
+    "mult": 0.95,
+    "trades": 81,
+    "lost": 36,
+    "won": 45,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 5,
+    "worst_day_pct": -14.51,
+    "max_drawdown_pct": -54.2
+   },
+   "first18": {
+    "end_rs": 177064.0,
+    "mult": 1.79,
+    "trades": 155,
+    "lost": 68,
+    "won": 87,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -12.28,
+    "max_drawdown_pct": -38.86
+   },
+   "last18": {
+    "end_rs": 171353.75,
+    "mult": 1.78,
+    "trades": 182,
+    "lost": 78,
+    "won": 104,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 6,
+    "worst_day_pct": -15.42,
+    "max_drawdown_pct": -55.14
+   }
+  },
+  "t28_all": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 248902.0,
+    "mult": 2.57,
+    "trades": 544,
+    "lost": 327,
+    "won": 217,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 19,
+    "worst_day_pct": -50.23,
+    "max_drawdown_pct": -94.43
+   },
+   "replay26": {
+    "end_rs": 1394208.5,
+    "mult": 14.6,
+    "trades": 405,
+    "lost": 230,
+    "won": 175,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -50.23,
+    "max_drawdown_pct": -81.44
+   },
+   "live10": {
+    "end_rs": 20576.5,
+    "mult": 0.18,
+    "trades": 139,
+    "lost": 97,
+    "won": 42,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 8,
+    "worst_day_pct": -29.92,
+    "max_drawdown_pct": -83.35
+   },
+   "first18": {
+    "end_rs": 748865.75,
+    "mult": 7.85,
+    "trades": 253,
+    "lost": 141,
+    "won": 112,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -38.14,
+    "max_drawdown_pct": -81.44
+   },
+   "last18": {
+    "end_rs": 35321.75,
+    "mult": 0.33,
+    "trades": 291,
+    "lost": 186,
+    "won": 105,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 9,
+    "worst_day_pct": -49.7,
+    "max_drawdown_pct": -93.74
+   }
+  },
+  "lvl_trail_be": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 221764.5,
+    "mult": 2.42,
+    "trades": 262,
+    "lost": 149,
+    "won": 113,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 20,
+    "worst_day_pct": -35.57,
+    "max_drawdown_pct": -82.64
+   },
+   "replay26": {
+    "end_rs": 872775.25,
+    "mult": 9.67,
+    "trades": 200,
+    "lost": 104,
+    "won": 96,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -35.57,
+    "max_drawdown_pct": -55.91
+   },
+   "live10": {
+    "end_rs": 26787.25,
+    "mult": 0.25,
+    "trades": 62,
+    "lost": 45,
+    "won": 17,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -32.99,
+    "max_drawdown_pct": -74.65
+   },
+   "first18": {
+    "end_rs": 339547.75,
+    "mult": 3.66,
+    "trades": 130,
+    "lost": 67,
+    "won": 63,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -35.57,
+    "max_drawdown_pct": -55.91
+   },
+   "last18": {
+    "end_rs": 69446.75,
+    "mult": 0.66,
+    "trades": 132,
+    "lost": 82,
+    "won": 50,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -32.39,
+    "max_drawdown_pct": -81.6
+   }
+  },
+  "thr_sis": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 211052.5,
+    "mult": 2.2,
+    "trades": 97,
+    "lost": 51,
+    "won": 46,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 3,
+    "worst_day_pct": -59.39,
+    "max_drawdown_pct": -88.74
+   },
+   "replay26": {
+    "end_rs": 273933.5,
+    "mult": 2.86,
+    "trades": 69,
+    "lost": 39,
+    "won": 30,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 2,
+    "worst_day_pct": -59.39,
+    "max_drawdown_pct": -78.85
+   },
+   "live10": {
+    "end_rs": 80545.5,
+    "mult": 0.77,
+    "trades": 28,
+    "lost": 12,
+    "won": 16,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 1,
+    "worst_day_pct": -23.11,
+    "max_drawdown_pct": -60.88
+   },
+   "first18": {
+    "end_rs": 477390.0,
+    "mult": 5.03,
+    "trades": 53,
+    "lost": 28,
+    "won": 25,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 1,
+    "worst_day_pct": -59.39,
+    "max_drawdown_pct": -59.39
+   },
+   "last18": {
+    "end_rs": 48000.0,
+    "mult": 0.44,
+    "trades": 44,
+    "lost": 23,
+    "won": 21,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 2,
+    "worst_day_pct": -42.18,
+    "max_drawdown_pct": -70.89
+   }
+  },
+  "edge_gate_only": {
+   "family": "Pullback family",
+   "all36": {
+    "end_rs": 207601.0,
+    "mult": 2.08,
+    "trades": 89,
+    "lost": 40,
+    "won": 49,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 15,
+    "worst_day_pct": -43.5,
+    "max_drawdown_pct": -69.89
+   },
+   "replay26": {
+    "end_rs": 645281.75,
+    "mult": 6.6,
+    "trades": 74,
+    "lost": 29,
+    "won": 45,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -35.38,
+    "max_drawdown_pct": -62.71
+   },
+   "live10": {
+    "end_rs": 34272.0,
+    "mult": 0.32,
+    "trades": 15,
+    "lost": 11,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 4,
+    "worst_day_pct": -41.57,
+    "max_drawdown_pct": -67.83
+   },
+   "first18": {
+    "end_rs": 166033.5,
+    "mult": 1.68,
+    "trades": 46,
+    "lost": 19,
+    "won": 27,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -35.38,
+    "max_drawdown_pct": -62.71
+   },
+   "last18": {
+    "end_rs": 126061.75,
+    "mult": 1.23,
+    "trades": 43,
+    "lost": 21,
+    "won": 22,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 7,
+    "worst_day_pct": -42.97,
+    "max_drawdown_pct": -69.04
+   }
+  },
+  "spot_orb45_r002": {
+   "family": "Opening-range family",
+   "all36": {
+    "end_rs": 197136.0,
+    "mult": 1.99,
+    "trades": 10,
+    "lost": 3,
+    "won": 7,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 3,
+    "worst_day_pct": -19.8,
+    "max_drawdown_pct": -34.23
+   },
+   "replay26": {
+    "end_rs": 131021.25,
+    "mult": 1.3,
+    "trades": 8,
+    "lost": 2,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 2,
+    "worst_day_pct": -19.78,
+    "max_drawdown_pct": -19.78
+   },
+   "live10": {
+    "end_rs": 151356.5,
+    "mult": 1.54,
+    "trades": 2,
+    "lost": 1,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 1,
+    "worst_day_pct": -19.46,
+    "max_drawdown_pct": -19.46
+   },
+   "first18": {
+    "end_rs": 122652.5,
+    "mult": 1.24,
+    "trades": 5,
+    "lost": 1,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 1,
+    "worst_day_pct": -19.78,
+    "max_drawdown_pct": -19.78
+   },
+   "last18": {
+    "end_rs": 162049.0,
+    "mult": 1.6,
+    "trades": 5,
+    "lost": 2,
+    "won": 3,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 2,
+    "worst_day_pct": -20.03,
+    "max_drawdown_pct": -35.45
+   }
+  },
+  "fade3x": {
+   "family": "Fade family",
+   "all36": {
+    "end_rs": 185107.75,
+    "mult": 1.89,
+    "trades": 12,
+    "lost": 6,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 3,
+    "worst_day_pct": -16.3,
+    "max_drawdown_pct": -29.44
+   },
+   "replay26": {
+    "end_rs": 149621.0,
+    "mult": 1.51,
+    "trades": 9,
+    "lost": 5,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 3,
+    "worst_day_pct": -16.3,
+    "max_drawdown_pct": -29.44
+   },
+   "live10": {
+    "end_rs": 124849.5,
+    "mult": 1.25,
+    "trades": 3,
+    "lost": 1,
+    "won": 2,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 0,
+    "worst_day_pct": 0.0,
+    "max_drawdown_pct": -13.54
+   },
+   "first18": {
+    "end_rs": 151853.75,
+    "mult": 1.53,
+    "trades": 5,
+    "lost": 2,
+    "won": 3,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 2,
+    "worst_day_pct": -11.08,
+    "max_drawdown_pct": -15.22
+   },
+   "last18": {
+    "end_rs": 124557.0,
+    "mult": 1.23,
+    "trades": 7,
+    "lost": 4,
+    "won": 3,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 1,
+    "worst_day_pct": -16.24,
+    "max_drawdown_pct": -28.94
+   }
+  },
+  "m1.5_s0.6": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 180567.5,
+    "mult": 1.87,
+    "trades": 33,
+    "lost": 17,
+    "won": 16,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 13,
+    "worst_day_pct": -16.79,
+    "max_drawdown_pct": -40.53
+   },
+   "replay26": {
+    "end_rs": 132795.75,
+    "mult": 1.36,
+    "trades": 25,
+    "lost": 13,
+    "won": 12,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 10,
+    "worst_day_pct": -11.84,
+    "max_drawdown_pct": -23.58
+   },
+   "live10": {
+    "end_rs": 137287.25,
+    "mult": 1.38,
+    "trades": 8,
+    "lost": 4,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 3,
+    "worst_day_pct": -16.72,
+    "max_drawdown_pct": -21.94
+   },
+   "first18": {
+    "end_rs": 160963.5,
+    "mult": 1.67,
+    "trades": 19,
+    "lost": 8,
+    "won": 11,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 7,
+    "worst_day_pct": -11.84,
+    "max_drawdown_pct": -16.44
+   },
+   "last18": {
+    "end_rs": 111053.25,
+    "mult": 1.12,
+    "trades": 14,
+    "lost": 9,
+    "won": 5,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 6,
+    "worst_day_pct": -16.17,
+    "max_drawdown_pct": -34.88
+   }
+  },
+  "m2.0_s0.6": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 180567.5,
+    "mult": 1.87,
+    "trades": 33,
+    "lost": 17,
+    "won": 16,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 13,
+    "worst_day_pct": -16.79,
+    "max_drawdown_pct": -40.53
+   },
+   "replay26": {
+    "end_rs": 132795.75,
+    "mult": 1.36,
+    "trades": 25,
+    "lost": 13,
+    "won": 12,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 10,
+    "worst_day_pct": -11.84,
+    "max_drawdown_pct": -23.58
+   },
+   "live10": {
+    "end_rs": 137287.25,
+    "mult": 1.38,
+    "trades": 8,
+    "lost": 4,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 3,
+    "worst_day_pct": -16.72,
+    "max_drawdown_pct": -21.94
+   },
+   "first18": {
+    "end_rs": 160963.5,
+    "mult": 1.67,
+    "trades": 19,
+    "lost": 8,
+    "won": 11,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 7,
+    "worst_day_pct": -11.84,
+    "max_drawdown_pct": -16.44
+   },
+   "last18": {
+    "end_rs": 111053.25,
+    "mult": 1.12,
+    "trades": 14,
+    "lost": 9,
+    "won": 5,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 6,
+    "worst_day_pct": -16.17,
+    "max_drawdown_pct": -34.88
+   }
+  },
+  "m2.5_s0.6": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 180567.5,
+    "mult": 1.87,
+    "trades": 33,
+    "lost": 17,
+    "won": 16,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 13,
+    "worst_day_pct": -16.79,
+    "max_drawdown_pct": -40.53
+   },
+   "replay26": {
+    "end_rs": 132795.75,
+    "mult": 1.36,
+    "trades": 25,
+    "lost": 13,
+    "won": 12,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 10,
+    "worst_day_pct": -11.84,
+    "max_drawdown_pct": -23.58
+   },
+   "live10": {
+    "end_rs": 137287.25,
+    "mult": 1.38,
+    "trades": 8,
+    "lost": 4,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 3,
+    "worst_day_pct": -16.72,
+    "max_drawdown_pct": -21.94
+   },
+   "first18": {
+    "end_rs": 160963.5,
+    "mult": 1.67,
+    "trades": 19,
+    "lost": 8,
+    "won": 11,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 7,
+    "worst_day_pct": -11.84,
+    "max_drawdown_pct": -16.44
+   },
+   "last18": {
+    "end_rs": 111053.25,
+    "mult": 1.12,
+    "trades": 14,
+    "lost": 9,
+    "won": 5,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 6,
+    "worst_day_pct": -16.17,
+    "max_drawdown_pct": -34.88
+   }
+  },
+  "p05_adaptive": {
+   "family": "Forecast family",
+   "all36": {
+    "end_rs": 175897.25,
+    "mult": 1.73,
+    "trades": 1350,
+    "lost": 659,
+    "won": 691,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 16,
+    "worst_day_pct": -24.12,
+    "max_drawdown_pct": -77.61
+   },
+   "replay26": {
+    "end_rs": 57542.0,
+    "mult": 0.55,
+    "trades": 747,
+    "lost": 376,
+    "won": 371,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 13,
+    "worst_day_pct": -21.78,
+    "max_drawdown_pct": -77.61
+   },
+   "live10": {
+    "end_rs": 306986.0,
+    "mult": 3.15,
+    "trades": 603,
+    "lost": 283,
+    "won": 320,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 3,
+    "worst_day_pct": -24.32,
+    "max_drawdown_pct": -44.6
+   },
+   "first18": {
+    "end_rs": 84829.0,
+    "mult": 0.85,
+    "trades": 387,
+    "lost": 192,
+    "won": 195,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 8,
+    "worst_day_pct": -21.78,
+    "max_drawdown_pct": -62.86
+   },
+   "last18": {
+    "end_rs": 183300.75,
+    "mult": 2.05,
+    "trades": 963,
+    "lost": 467,
+    "won": 496,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -24.37,
+    "max_drawdown_pct": -63.26
+   }
+  },
+  "m2.0_s0.5_trend": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 174204.0,
+    "mult": 1.79,
+    "trades": 32,
+    "lost": 16,
+    "won": 16,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 12,
+    "worst_day_pct": -16.61,
+    "max_drawdown_pct": -44.97
+   },
+   "replay26": {
+    "end_rs": 114108.25,
+    "mult": 1.14,
+    "trades": 25,
+    "lost": 13,
+    "won": 12,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 9,
+    "worst_day_pct": -11.15,
+    "max_drawdown_pct": -30.21
+   },
+   "live10": {
+    "end_rs": 152260.0,
+    "mult": 1.57,
+    "trades": 7,
+    "lost": 3,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 3,
+    "worst_day_pct": -16.72,
+    "max_drawdown_pct": -21.08
+   },
+   "first18": {
+    "end_rs": 145893.25,
+    "mult": 1.49,
+    "trades": 19,
+    "lost": 8,
+    "won": 11,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 5,
+    "worst_day_pct": -11.15,
+    "max_drawdown_pct": -11.15
+   },
+   "last18": {
+    "end_rs": 120536.75,
+    "mult": 1.21,
+    "trades": 13,
+    "lost": 8,
+    "won": 5,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -15.61,
+    "max_drawdown_pct": -37.24
+   }
+  },
+  "p02_ctl_mom": {
+   "family": "Forecast family",
+   "all36": {
+    "end_rs": 159192.25,
+    "mult": 1.54,
+    "trades": 972,
+    "lost": 491,
+    "won": 481,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 16,
+    "worst_day_pct": -48.51,
+    "max_drawdown_pct": -86.09
+   },
+   "replay26": {
+    "end_rs": 61032.5,
+    "mult": 0.53,
+    "trades": 727,
+    "lost": 374,
+    "won": 353,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 13,
+    "worst_day_pct": -48.51,
+    "max_drawdown_pct": -86.09
+   },
+   "live10": {
+    "end_rs": 269711.75,
+    "mult": 2.89,
+    "trades": 245,
+    "lost": 117,
+    "won": 128,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 3,
+    "worst_day_pct": -16.65,
+    "max_drawdown_pct": -40.79
+   },
+   "first18": {
+    "end_rs": 73967.5,
+    "mult": 0.7,
+    "trades": 429,
+    "lost": 222,
+    "won": 207,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 7,
+    "worst_day_pct": -48.51,
+    "max_drawdown_pct": -80.63
+   },
+   "last18": {
+    "end_rs": 216970.75,
+    "mult": 2.19,
+    "trades": 543,
+    "lost": 269,
+    "won": 274,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 10,
+    "worst_day_pct": -31.88,
+    "max_drawdown_pct": -63.9
+   }
+  },
+  "fade60x": {
+   "family": "Fade family",
+   "all36": {
+    "end_rs": 158058.0,
+    "mult": 1.59,
+    "trades": 3,
+    "lost": 1,
+    "won": 2,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 1,
+    "worst_day_pct": -5.81,
+    "max_drawdown_pct": -5.81
+   },
+   "replay26": {
+    "end_rs": 105434.0,
+    "mult": 1.05,
+    "trades": 2,
+    "lost": 1,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 1,
+    "worst_day_pct": -5.81,
+    "max_drawdown_pct": -5.81
+   },
+   "live10": {
+    "end_rs": 149335.0,
+    "mult": 1.51,
+    "trades": 1,
+    "lost": 0,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 0,
+    "worst_day_pct": 0.0,
+    "max_drawdown_pct": 0.0
+   },
+   "first18": {
+    "end_rs": 111940.5,
+    "mult": 1.12,
+    "trades": 1,
+    "lost": 0,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 0,
+    "worst_day_pct": 0.0,
+    "max_drawdown_pct": 0.0
+   },
+   "last18": {
+    "end_rs": 140040.0,
+    "mult": 1.42,
+    "trades": 2,
+    "lost": 1,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 1,
+    "worst_day_pct": -6.01,
+    "max_drawdown_pct": -6.01
+   }
+  },
+  "gap3_s0.4_r002": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 146335.25,
+    "mult": 1.49,
+    "trades": 8,
+    "lost": 3,
+    "won": 5,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 0,
+    "worst_day_pct": 0.0,
+    "max_drawdown_pct": -7.76
+   },
+   "replay26": {
+    "end_rs": 126793.0,
+    "mult": 1.29,
+    "trades": 6,
+    "lost": 2,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 0,
+    "worst_day_pct": 0.0,
+    "max_drawdown_pct": -7.76
+   },
+   "live10": {
+    "end_rs": 115229.5,
+    "mult": 1.15,
+    "trades": 2,
+    "lost": 1,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 0,
+    "worst_day_pct": 0.0,
+    "max_drawdown_pct": -7.1
+   },
+   "first18": {
+    "end_rs": 126793.0,
+    "mult": 1.29,
+    "trades": 6,
+    "lost": 2,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 0,
+    "worst_day_pct": 0.0,
+    "max_drawdown_pct": -7.76
+   },
+   "last18": {
+    "end_rs": 115229.5,
+    "mult": 1.15,
+    "trades": 2,
+    "lost": 1,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 0,
+    "worst_day_pct": 0.0,
+    "max_drawdown_pct": -7.1
+   }
+  },
+  "sq_expand": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 144398.25,
+    "mult": 1.42,
+    "trades": 82,
+    "lost": 51,
+    "won": 31,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 19,
+    "worst_day_pct": -43.54,
+    "max_drawdown_pct": -54.61
+   },
+   "replay26": {
+    "end_rs": 70360.0,
+    "mult": 0.67,
+    "trades": 62,
+    "lost": 40,
+    "won": 22,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 15,
+    "worst_day_pct": -43.54,
+    "max_drawdown_pct": -51.05
+   },
+   "live10": {
+    "end_rs": 201026.25,
+    "mult": 2.11,
+    "trades": 20,
+    "lost": 11,
+    "won": 9,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -38.66,
+    "max_drawdown_pct": -55.4
+   },
+   "first18": {
+    "end_rs": 57639.5,
+    "mult": 0.55,
+    "trades": 38,
+    "lost": 28,
+    "won": 10,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 11,
+    "worst_day_pct": -24.3,
+    "max_drawdown_pct": -48.0
+   },
+   "last18": {
+    "end_rs": 253660.0,
+    "mult": 2.6,
+    "trades": 44,
+    "lost": 23,
+    "won": 21,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 8,
+    "worst_day_pct": -43.47,
+    "max_drawdown_pct": -55.21
+   }
+  },
+  "gap5_s0.4": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 142916.25,
+    "mult": 1.42,
+    "trades": 14,
+    "lost": 9,
+    "won": 5,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 7,
+    "worst_day_pct": -5.9,
+    "max_drawdown_pct": -10.17
+   },
+   "replay26": {
+    "end_rs": 135493.25,
+    "mult": 1.36,
+    "trades": 9,
+    "lost": 5,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 4,
+    "worst_day_pct": -5.9,
+    "max_drawdown_pct": -5.9
+   },
+   "live10": {
+    "end_rs": 105612.75,
+    "mult": 1.05,
+    "trades": 5,
+    "lost": 4,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 3,
+    "worst_day_pct": -4.5,
+    "max_drawdown_pct": -8.5
+   },
+   "first18": {
+    "end_rs": 138418.25,
+    "mult": 1.39,
+    "trades": 8,
+    "lost": 4,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 3,
+    "worst_day_pct": -5.9,
+    "max_drawdown_pct": -5.9
+   },
+   "last18": {
+    "end_rs": 102154.75,
+    "mult": 1.02,
+    "trades": 6,
+    "lost": 5,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 4,
+    "worst_day_pct": -4.61,
+    "max_drawdown_pct": -9.28
+   }
+  },
+  "m2.0_s0.5_ivinterp": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 137862.5,
+    "mult": 1.37,
+    "trades": 41,
+    "lost": 22,
+    "won": 19,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 14,
+    "worst_day_pct": -16.13,
+    "max_drawdown_pct": -43.76
+   },
+   "replay26": {
+    "end_rs": 124436.75,
+    "mult": 1.25,
+    "trades": 32,
+    "lost": 17,
+    "won": 15,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -11.15,
+    "max_drawdown_pct": -29.39
+   },
+   "live10": {
+    "end_rs": 107751.25,
+    "mult": 1.1,
+    "trades": 9,
+    "lost": 5,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 3,
+    "worst_day_pct": -16.72,
+    "max_drawdown_pct": -29.14
+   },
+   "first18": {
+    "end_rs": 157411.25,
+    "mult": 1.6,
+    "trades": 24,
+    "lost": 11,
+    "won": 13,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 7,
+    "worst_day_pct": -11.15,
+    "max_drawdown_pct": -14.67
+   },
+   "last18": {
+    "end_rs": 84877.75,
+    "mult": 0.86,
+    "trades": 17,
+    "lost": 11,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -16.75,
+    "max_drawdown_pct": -37.04
+   }
+  },
+  "ch_break": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 132155.5,
+    "mult": 1.22,
+    "trades": 138,
+    "lost": 82,
+    "won": 56,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 13,
+    "worst_day_pct": -46.37,
+    "max_drawdown_pct": -90.45
+   },
+   "replay26": {
+    "end_rs": 165607.75,
+    "mult": 1.64,
+    "trades": 107,
+    "lost": 67,
+    "won": 40,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 10,
+    "worst_day_pct": -38.31,
+    "max_drawdown_pct": -80.69
+   },
+   "live10": {
+    "end_rs": 72622.0,
+    "mult": 0.75,
+    "trades": 31,
+    "lost": 15,
+    "won": 16,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 3,
+    "worst_day_pct": -46.0,
+    "max_drawdown_pct": -59.09
+   },
+   "first18": {
+    "end_rs": 749213.5,
+    "mult": 7.66,
+    "trades": 64,
+    "lost": 38,
+    "won": 26,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 5,
+    "worst_day_pct": -22.45,
+    "max_drawdown_pct": -45.32
+   },
+   "last18": {
+    "end_rs": 25653.0,
+    "mult": 0.16,
+    "trades": 74,
+    "lost": 44,
+    "won": 30,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 8,
+    "worst_day_pct": -35.44,
+    "max_drawdown_pct": -84.35
+   }
+  },
+  "m2.0_s0.5_tvfast": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 126679.25,
+    "mult": 1.24,
+    "trades": 42,
+    "lost": 28,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 16,
+    "worst_day_pct": -8.75,
+    "max_drawdown_pct": -31.51
+   },
+   "replay26": {
+    "end_rs": 97630.75,
+    "mult": 0.96,
+    "trades": 33,
+    "lost": 23,
+    "won": 10,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 13,
+    "worst_day_pct": -8.75,
+    "max_drawdown_pct": -24.28
+   },
+   "live10": {
+    "end_rs": 128583.75,
+    "mult": 1.29,
+    "trades": 9,
+    "lost": 5,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 3,
+    "worst_day_pct": -6.97,
+    "max_drawdown_pct": -22.18
+   },
+   "first18": {
+    "end_rs": 121856.25,
+    "mult": 1.22,
+    "trades": 25,
+    "lost": 16,
+    "won": 9,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 8,
+    "worst_day_pct": -8.75,
+    "max_drawdown_pct": -16.87
+   },
+   "last18": {
+    "end_rs": 102557.75,
+    "mult": 1.02,
+    "trades": 17,
+    "lost": 12,
+    "won": 5,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 8,
+    "worst_day_pct": -8.49,
+    "max_drawdown_pct": -28.27
+   }
+  },
+  "n01_release": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 126045.5,
+    "mult": 1.28,
+    "trades": 28,
+    "lost": 16,
+    "won": 12,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 9,
+    "worst_day_pct": -5.76,
+    "max_drawdown_pct": -8.45
+   },
+   "replay26": {
+    "end_rs": 105677.75,
+    "mult": 1.06,
+    "trades": 18,
+    "lost": 11,
+    "won": 7,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 6,
+    "worst_day_pct": -5.76,
+    "max_drawdown_pct": -8.45
+   },
+   "live10": {
+    "end_rs": 118697.25,
+    "mult": 1.2,
+    "trades": 10,
+    "lost": 5,
+    "won": 5,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 3,
+    "worst_day_pct": -3.48,
+    "max_drawdown_pct": -4.37
+   },
+   "first18": {
+    "end_rs": 106025.5,
+    "mult": 1.06,
+    "trades": 13,
+    "lost": 8,
+    "won": 5,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 4,
+    "worst_day_pct": -5.76,
+    "max_drawdown_pct": -7.17
+   },
+   "last18": {
+    "end_rs": 118395.0,
+    "mult": 1.2,
+    "trades": 15,
+    "lost": 8,
+    "won": 7,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 5,
+    "worst_day_pct": -4.65,
+    "max_drawdown_pct": -4.65
+   }
+  },
+  "m1.5_s0.5": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 122090.25,
+    "mult": 1.24,
+    "trades": 40,
+    "lost": 22,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 14,
+    "worst_day_pct": -16.85,
+    "max_drawdown_pct": -44.48
+   },
+   "replay26": {
+    "end_rs": 112441.0,
+    "mult": 1.12,
+    "trades": 31,
+    "lost": 17,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -11.15,
+    "max_drawdown_pct": -29.3
+   },
+   "live10": {
+    "end_rs": 107751.25,
+    "mult": 1.1,
+    "trades": 9,
+    "lost": 5,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 3,
+    "worst_day_pct": -16.72,
+    "max_drawdown_pct": -29.14
+   },
+   "first18": {
+    "end_rs": 142191.5,
+    "mult": 1.44,
+    "trades": 23,
+    "lost": 11,
+    "won": 12,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 7,
+    "worst_day_pct": -11.15,
+    "max_drawdown_pct": -14.67
+   },
+   "last18": {
+    "end_rs": 84877.75,
+    "mult": 0.86,
+    "trades": 17,
+    "lost": 11,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -16.75,
+    "max_drawdown_pct": -37.04
+   }
+  },
+  "m2.0_s0.5": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 122090.25,
+    "mult": 1.24,
+    "trades": 40,
+    "lost": 22,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 14,
+    "worst_day_pct": -16.85,
+    "max_drawdown_pct": -44.48
+   },
+   "replay26": {
+    "end_rs": 112441.0,
+    "mult": 1.12,
+    "trades": 31,
+    "lost": 17,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -11.15,
+    "max_drawdown_pct": -29.3
+   },
+   "live10": {
+    "end_rs": 107751.25,
+    "mult": 1.1,
+    "trades": 9,
+    "lost": 5,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 3,
+    "worst_day_pct": -16.72,
+    "max_drawdown_pct": -29.14
+   },
+   "first18": {
+    "end_rs": 142191.5,
+    "mult": 1.44,
+    "trades": 23,
+    "lost": 11,
+    "won": 12,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 7,
+    "worst_day_pct": -11.15,
+    "max_drawdown_pct": -14.67
+   },
+   "last18": {
+    "end_rs": 84877.75,
+    "mult": 0.86,
+    "trades": 17,
+    "lost": 11,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -16.75,
+    "max_drawdown_pct": -37.04
+   }
+  },
+  "m2.5_s0.5": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 122090.25,
+    "mult": 1.24,
+    "trades": 40,
+    "lost": 22,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 14,
+    "worst_day_pct": -16.85,
+    "max_drawdown_pct": -44.48
+   },
+   "replay26": {
+    "end_rs": 112441.0,
+    "mult": 1.12,
+    "trades": 31,
+    "lost": 17,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -11.15,
+    "max_drawdown_pct": -29.3
+   },
+   "live10": {
+    "end_rs": 107751.25,
+    "mult": 1.1,
+    "trades": 9,
+    "lost": 5,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 3,
+    "worst_day_pct": -16.72,
+    "max_drawdown_pct": -29.14
+   },
+   "first18": {
+    "end_rs": 142191.5,
+    "mult": 1.44,
+    "trades": 23,
+    "lost": 11,
+    "won": 12,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 7,
+    "worst_day_pct": -11.15,
+    "max_drawdown_pct": -14.67
+   },
+   "last18": {
+    "end_rs": 84877.75,
+    "mult": 0.86,
+    "trades": 17,
+    "lost": 11,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -16.75,
+    "max_drawdown_pct": -37.04
+   }
+  },
+  "m1.5_s0.4_r002": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 121801.0,
+    "mult": 1.23,
+    "trades": 20,
+    "lost": 10,
+    "won": 10,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 5,
+    "worst_day_pct": -17.82,
+    "max_drawdown_pct": -32.57
+   },
+   "replay26": {
+    "end_rs": 119938.75,
+    "mult": 1.2,
+    "trades": 14,
+    "lost": 6,
+    "won": 8,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 3,
+    "worst_day_pct": -17.82,
+    "max_drawdown_pct": -24.28
+   },
+   "live10": {
+    "end_rs": 100347.75,
+    "mult": 1.02,
+    "trades": 6,
+    "lost": 4,
+    "won": 2,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 2,
+    "worst_day_pct": -16.72,
+    "max_drawdown_pct": -30.73
+   },
+   "first18": {
+    "end_rs": 136465.0,
+    "mult": 1.37,
+    "trades": 9,
+    "lost": 4,
+    "won": 5,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 2,
+    "worst_day_pct": -11.03,
+    "max_drawdown_pct": -11.03
+   },
+   "last18": {
+    "end_rs": 89385.5,
+    "mult": 0.9,
+    "trades": 11,
+    "lost": 6,
+    "won": 5,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 3,
+    "worst_day_pct": -17.63,
+    "max_drawdown_pct": -30.24
+   }
+  },
+  "m2.0_s0.5_bookexit": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 121339.5,
+    "mult": 1.2,
+    "trades": 41,
+    "lost": 23,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 13,
+    "worst_day_pct": -9.19,
+    "max_drawdown_pct": -20.28
+   },
+   "replay26": {
+    "end_rs": 103974.75,
+    "mult": 1.03,
+    "trades": 32,
+    "lost": 20,
+    "won": 12,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -7.3,
+    "max_drawdown_pct": -19.91
+   },
+   "live10": {
+    "end_rs": 115330.25,
+    "mult": 1.17,
+    "trades": 9,
+    "lost": 3,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 2,
+    "worst_day_pct": -9.56,
+    "max_drawdown_pct": -9.56
+   },
+   "first18": {
+    "end_rs": 117085.25,
+    "mult": 1.17,
+    "trades": 24,
+    "lost": 13,
+    "won": 11,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 6,
+    "worst_day_pct": -7.3,
+    "max_drawdown_pct": -19.91
+   },
+   "last18": {
+    "end_rs": 103708.25,
+    "mult": 1.03,
+    "trades": 17,
+    "lost": 10,
+    "won": 7,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -9.3,
+    "max_drawdown_pct": -19.19
+   }
+  },
+  "n06_lead": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 118869.5,
+    "mult": 1.18,
+    "trades": 106,
+    "lost": 62,
+    "won": 44,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 16,
+    "worst_day_pct": -15.26,
+    "max_drawdown_pct": -23.02
+   },
+   "replay26": {
+    "end_rs": 126646.75,
+    "mult": 1.26,
+    "trades": 88,
+    "lost": 52,
+    "won": 36,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 12,
+    "worst_day_pct": -9.96,
+    "max_drawdown_pct": -23.02
+   },
+   "live10": {
+    "end_rs": 92684.25,
+    "mult": 0.94,
+    "trades": 18,
+    "lost": 10,
+    "won": 8,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 4,
+    "worst_day_pct": -15.58,
+    "max_drawdown_pct": -21.02
+   },
+   "first18": {
+    "end_rs": 110387.0,
+    "mult": 1.1,
+    "trades": 47,
+    "lost": 29,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 9,
+    "worst_day_pct": -7.74,
+    "max_drawdown_pct": -23.02
+   },
+   "last18": {
+    "end_rs": 104741.75,
+    "mult": 1.08,
+    "trades": 59,
+    "lost": 33,
+    "won": 26,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 7,
+    "worst_day_pct": -15.53,
+    "max_drawdown_pct": -21.29
+   }
+  },
+  "s01_transmit": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 118690.75,
+    "mult": 1.2,
+    "trades": 489,
+    "lost": 254,
+    "won": 235,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 20,
+    "worst_day_pct": -14.84,
+    "max_drawdown_pct": -47.07
+   },
+   "replay26": {
+    "end_rs": 149247.25,
+    "mult": 1.53,
+    "trades": 363,
+    "lost": 182,
+    "won": 181,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 14,
+    "worst_day_pct": -14.84,
+    "max_drawdown_pct": -47.07
+   },
+   "live10": {
+    "end_rs": 80604.0,
+    "mult": 0.78,
+    "trades": 126,
+    "lost": 72,
+    "won": 54,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -13.4,
+    "max_drawdown_pct": -24.99
+   },
+   "first18": {
+    "end_rs": 69479.25,
+    "mult": 0.69,
+    "trades": 200,
+    "lost": 106,
+    "won": 94,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 11,
+    "worst_day_pct": -14.84,
+    "max_drawdown_pct": -47.07
+   },
+   "last18": {
+    "end_rs": 169966.0,
+    "mult": 1.74,
+    "trades": 289,
+    "lost": 148,
+    "won": 141,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -13.6,
+    "max_drawdown_pct": -30.28
+   }
+  },
+  "thr_hw": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 117403.75,
+    "mult": 1.1,
+    "trades": 97,
+    "lost": 51,
+    "won": 46,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 3,
+    "worst_day_pct": -70.62,
+    "max_drawdown_pct": -70.62
+   },
+   "replay26": {
+    "end_rs": 139981.5,
+    "mult": 1.29,
+    "trades": 68,
+    "lost": 40,
+    "won": 28,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 2,
+    "worst_day_pct": -70.62,
+    "max_drawdown_pct": -70.62
+   },
+   "live10": {
+    "end_rs": 83694.75,
+    "mult": 0.85,
+    "trades": 29,
+    "lost": 11,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 1,
+    "worst_day_pct": -43.02,
+    "max_drawdown_pct": -51.27
+   },
+   "first18": {
+    "end_rs": 187701.25,
+    "mult": 1.75,
+    "trades": 53,
+    "lost": 30,
+    "won": 23,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 1,
+    "worst_day_pct": -70.62,
+    "max_drawdown_pct": -70.62
+   },
+   "last18": {
+    "end_rs": 63661.75,
+    "mult": 0.63,
+    "trades": 44,
+    "lost": 21,
+    "won": 23,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 2,
+    "worst_day_pct": -43.62,
+    "max_drawdown_pct": -57.23
+   }
+  },
+  "gap3_s0.4": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 116646.5,
+    "mult": 1.18,
+    "trades": 18,
+    "lost": 11,
+    "won": 7,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 8,
+    "worst_day_pct": -7.8,
+    "max_drawdown_pct": -24.63
+   },
+   "replay26": {
+    "end_rs": 111872.25,
+    "mult": 1.12,
+    "trades": 13,
+    "lost": 7,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 5,
+    "worst_day_pct": -7.8,
+    "max_drawdown_pct": -19.55
+   },
+   "live10": {
+    "end_rs": 105365.75,
+    "mult": 1.05,
+    "trades": 5,
+    "lost": 4,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 3,
+    "worst_day_pct": -4.58,
+    "max_drawdown_pct": -9.44
+   },
+   "first18": {
+    "end_rs": 118372.25,
+    "mult": 1.19,
+    "trades": 11,
+    "lost": 5,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 3,
+    "worst_day_pct": -7.8,
+    "max_drawdown_pct": -14.88
+   },
+   "last18": {
+    "end_rs": 98982.75,
+    "mult": 0.99,
+    "trades": 7,
+    "lost": 6,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 5,
+    "worst_day_pct": -4.83,
+    "max_drawdown_pct": -11.28
+   }
+  },
+  "gap3_s0.4_r003": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 116646.5,
+    "mult": 1.18,
+    "trades": 18,
+    "lost": 11,
+    "won": 7,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 8,
+    "worst_day_pct": -7.8,
+    "max_drawdown_pct": -24.63
+   },
+   "replay26": {
+    "end_rs": 111872.25,
+    "mult": 1.12,
+    "trades": 13,
+    "lost": 7,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 5,
+    "worst_day_pct": -7.8,
+    "max_drawdown_pct": -19.55
+   },
+   "live10": {
+    "end_rs": 105365.75,
+    "mult": 1.05,
+    "trades": 5,
+    "lost": 4,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 3,
+    "worst_day_pct": -4.58,
+    "max_drawdown_pct": -9.44
+   },
+   "first18": {
+    "end_rs": 118372.25,
+    "mult": 1.19,
+    "trades": 11,
+    "lost": 5,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 3,
+    "worst_day_pct": -7.8,
+    "max_drawdown_pct": -14.88
+   },
+   "last18": {
+    "end_rs": 98982.75,
+    "mult": 0.99,
+    "trades": 7,
+    "lost": 6,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 5,
+    "worst_day_pct": -4.83,
+    "max_drawdown_pct": -11.28
+   }
+  },
+  "lvl_trail": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 108433.75,
+    "mult": 1.12,
+    "trades": 258,
+    "lost": 151,
+    "won": 107,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 20,
+    "worst_day_pct": -35.49,
+    "max_drawdown_pct": -90.19
+   },
+   "replay26": {
+    "end_rs": 593964.25,
+    "mult": 6.35,
+    "trades": 196,
+    "lost": 105,
+    "won": 91,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -35.49,
+    "max_drawdown_pct": -69.71
+   },
+   "live10": {
+    "end_rs": 21905.75,
+    "mult": 0.18,
+    "trades": 62,
+    "lost": 46,
+    "won": 16,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -35.22,
+    "max_drawdown_pct": -79.5
+   },
+   "first18": {
+    "end_rs": 318881.0,
+    "mult": 3.35,
+    "trades": 127,
+    "lost": 67,
+    "won": 60,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -35.49,
+    "max_drawdown_pct": -69.71
+   },
+   "last18": {
+    "end_rs": 36800.5,
+    "mult": 0.33,
+    "trades": 131,
+    "lost": 84,
+    "won": 47,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 12,
+    "worst_day_pct": -34.16,
+    "max_drawdown_pct": -89.06
+   }
+  },
+  "m2.5_s0.4": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 94501.0,
+    "mult": 0.93,
+    "trades": 52,
+    "lost": 30,
+    "won": 22,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 16,
+    "worst_day_pct": -17.61,
+    "max_drawdown_pct": -57.5
+   },
+   "replay26": {
+    "end_rs": 87250.25,
+    "mult": 0.86,
+    "trades": 42,
+    "lost": 24,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 12,
+    "worst_day_pct": -17.61,
+    "max_drawdown_pct": -46.55
+   },
+   "live10": {
+    "end_rs": 106054.75,
+    "mult": 1.08,
+    "trades": 10,
+    "lost": 6,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 4,
+    "worst_day_pct": -16.72,
+    "max_drawdown_pct": -29.14
+   },
+   "first18": {
+    "end_rs": 138077.0,
+    "mult": 1.4,
+    "trades": 27,
+    "lost": 13,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 6,
+    "worst_day_pct": -11.39,
+    "max_drawdown_pct": -20.12
+   },
+   "last18": {
+    "end_rs": 66684.25,
+    "mult": 0.67,
+    "trades": 25,
+    "lost": 17,
+    "won": 8,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 10,
+    "worst_day_pct": -17.63,
+    "max_drawdown_pct": -52.36
+   }
+  },
+  "noise_brk": {
+   "family": "Breakout book",
+   "all36": {
+    "end_rs": 92642.03,
+    "mult": 0.83,
+    "trades": 66,
+    "lost": 34,
+    "won": 32,
+    "unaffordable": 0,
+    "up_days": 13,
+    "down_days": 11,
+    "worst_day_pct": -38.65,
+    "max_drawdown_pct": -58.89
+   },
+   "replay26": {
+    "end_rs": 65628.03,
+    "mult": 0.58,
+    "trades": 52,
+    "lost": 31,
+    "won": 21,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 11,
+    "worst_day_pct": -38.65,
+    "max_drawdown_pct": -58.89
+   },
+   "live10": {
+    "end_rs": 143888.0,
+    "mult": 1.44,
+    "trades": 14,
+    "lost": 3,
+    "won": 11,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 0,
+    "worst_day_pct": 0.0,
+    "max_drawdown_pct": -21.78
+   },
+   "first18": {
+    "end_rs": 51714.78,
+    "mult": 0.47,
+    "trades": 38,
+    "lost": 25,
+    "won": 13,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 9,
+    "worst_day_pct": -38.65,
+    "max_drawdown_pct": -55.96
+   },
+   "last18": {
+    "end_rs": 169176.26,
+    "mult": 1.76,
+    "trades": 28,
+    "lost": 9,
+    "won": 19,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 2,
+    "worst_day_pct": -20.24,
+    "max_drawdown_pct": -23.24
+   }
+  },
+  "m1.5_s0.4": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 91862.0,
+    "mult": 0.9,
+    "trades": 53,
+    "lost": 31,
+    "won": 22,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 17,
+    "worst_day_pct": -17.61,
+    "max_drawdown_pct": -57.5
+   },
+   "replay26": {
+    "end_rs": 87250.25,
+    "mult": 0.86,
+    "trades": 42,
+    "lost": 24,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 12,
+    "worst_day_pct": -17.61,
+    "max_drawdown_pct": -46.55
+   },
+   "live10": {
+    "end_rs": 103038.75,
+    "mult": 1.05,
+    "trades": 11,
+    "lost": 7,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 5,
+    "worst_day_pct": -16.72,
+    "max_drawdown_pct": -29.14
+   },
+   "first18": {
+    "end_rs": 138077.0,
+    "mult": 1.4,
+    "trades": 27,
+    "lost": 13,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 6,
+    "worst_day_pct": -11.39,
+    "max_drawdown_pct": -20.12
+   },
+   "last18": {
+    "end_rs": 64987.75,
+    "mult": 0.65,
+    "trades": 26,
+    "lost": 18,
+    "won": 8,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 11,
+    "worst_day_pct": -17.63,
+    "max_drawdown_pct": -52.36
+   }
+  },
+  "m1.5_s0.4_r003": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 91862.0,
+    "mult": 0.9,
+    "trades": 53,
+    "lost": 31,
+    "won": 22,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 17,
+    "worst_day_pct": -17.61,
+    "max_drawdown_pct": -57.5
+   },
+   "replay26": {
+    "end_rs": 87250.25,
+    "mult": 0.86,
+    "trades": 42,
+    "lost": 24,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 12,
+    "worst_day_pct": -17.61,
+    "max_drawdown_pct": -46.55
+   },
+   "live10": {
+    "end_rs": 103038.75,
+    "mult": 1.05,
+    "trades": 11,
+    "lost": 7,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 5,
+    "worst_day_pct": -16.72,
+    "max_drawdown_pct": -29.14
+   },
+   "first18": {
+    "end_rs": 138077.0,
+    "mult": 1.4,
+    "trades": 27,
+    "lost": 13,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 6,
+    "worst_day_pct": -11.39,
+    "max_drawdown_pct": -20.12
+   },
+   "last18": {
+    "end_rs": 64987.75,
+    "mult": 0.65,
+    "trades": 26,
+    "lost": 18,
+    "won": 8,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 11,
+    "worst_day_pct": -17.63,
+    "max_drawdown_pct": -52.36
+   }
+  },
+  "m2.0_s0.4": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 91862.0,
+    "mult": 0.9,
+    "trades": 53,
+    "lost": 31,
+    "won": 22,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 17,
+    "worst_day_pct": -17.61,
+    "max_drawdown_pct": -57.5
+   },
+   "replay26": {
+    "end_rs": 87250.25,
+    "mult": 0.86,
+    "trades": 42,
+    "lost": 24,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 12,
+    "worst_day_pct": -17.61,
+    "max_drawdown_pct": -46.55
+   },
+   "live10": {
+    "end_rs": 103038.75,
+    "mult": 1.05,
+    "trades": 11,
+    "lost": 7,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 5,
+    "worst_day_pct": -16.72,
+    "max_drawdown_pct": -29.14
+   },
+   "first18": {
+    "end_rs": 138077.0,
+    "mult": 1.4,
+    "trades": 27,
+    "lost": 13,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 6,
+    "worst_day_pct": -11.39,
+    "max_drawdown_pct": -20.12
+   },
+   "last18": {
+    "end_rs": 64987.75,
+    "mult": 0.65,
+    "trades": 26,
+    "lost": 18,
+    "won": 8,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 11,
+    "worst_day_pct": -17.63,
+    "max_drawdown_pct": -52.36
+   }
+  },
+  "p02_clock": {
+   "family": "Forecast family",
+   "all36": {
+    "end_rs": 87185.25,
+    "mult": 0.87,
+    "trades": 1236,
+    "lost": 613,
+    "won": 623,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 16,
+    "worst_day_pct": -47.75,
+    "max_drawdown_pct": -73.84
+   },
+   "replay26": {
+    "end_rs": 58731.5,
+    "mult": 0.56,
+    "trades": 785,
+    "lost": 381,
+    "won": 404,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 11,
+    "worst_day_pct": -47.75,
+    "max_drawdown_pct": -73.84
+   },
+   "live10": {
+    "end_rs": 152767.0,
+    "mult": 1.56,
+    "trades": 451,
+    "lost": 232,
+    "won": 219,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -22.59,
+    "max_drawdown_pct": -65.61
+   },
+   "first18": {
+    "end_rs": 47525.5,
+    "mult": 0.44,
+    "trades": 437,
+    "lost": 218,
+    "won": 219,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 7,
+    "worst_day_pct": -47.75,
+    "max_drawdown_pct": -66.94
+   },
+   "last18": {
+    "end_rs": 183528.25,
+    "mult": 1.99,
+    "trades": 799,
+    "lost": 395,
+    "won": 404,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -22.25,
+    "max_drawdown_pct": -65.75
+   }
+  },
+  "spot_ft_prem10": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 82840.0,
+    "mult": 0.83,
+    "trades": 1089,
+    "lost": 530,
+    "won": 559,
+    "unaffordable": 0,
+    "up_days": 18,
+    "down_days": 17,
+    "worst_day_pct": -73.83,
+    "max_drawdown_pct": -99.19
+   },
+   "replay26": {
+    "end_rs": 311035.5,
+    "mult": 3.16,
+    "trades": 828,
+    "lost": 395,
+    "won": 433,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -73.83,
+    "max_drawdown_pct": -95.83
+   },
+   "live10": {
+    "end_rs": 31821.5,
+    "mult": 0.26,
+    "trades": 261,
+    "lost": 135,
+    "won": 126,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 6,
+    "worst_day_pct": -69.3,
+    "max_drawdown_pct": -88.28
+   },
+   "first18": {
+    "end_rs": 1772459.75,
+    "mult": 18.34,
+    "trades": 552,
+    "lost": 252,
+    "won": 300,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 6,
+    "worst_day_pct": -46.68,
+    "max_drawdown_pct": -70.78
+   },
+   "last18": {
+    "end_rs": 9305.5,
+    "mult": 0.04,
+    "trades": 497,
+    "lost": 258,
+    "won": 239,
+    "unaffordable": 40,
+    "up_days": 5,
+    "down_days": 12,
+    "worst_day_pct": -70.21,
+    "max_drawdown_pct": -97.7
+   }
+  },
+  "orbfade": {
+   "family": "Fade family",
+   "all36": {
+    "end_rs": 71952.5,
+    "mult": 0.7,
+    "trades": 29,
+    "lost": 19,
+    "won": 10,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 19,
+    "worst_day_pct": -14.5,
+    "max_drawdown_pct": -46.05
+   },
+   "replay26": {
+    "end_rs": 77477.5,
+    "mult": 0.75,
+    "trades": 21,
+    "lost": 14,
+    "won": 7,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 14,
+    "worst_day_pct": -14.5,
+    "max_drawdown_pct": -46.05
+   },
+   "live10": {
+    "end_rs": 95459.75,
+    "mult": 0.94,
+    "trades": 8,
+    "lost": 5,
+    "won": 3,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 5,
+    "worst_day_pct": -9.48,
+    "max_drawdown_pct": -24.06
+   },
+   "first18": {
+    "end_rs": 77679.0,
+    "mult": 0.74,
+    "trades": 15,
+    "lost": 11,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 11,
+    "worst_day_pct": -14.5,
+    "max_drawdown_pct": -46.05
+   },
+   "last18": {
+    "end_rs": 95394.75,
+    "mult": 0.94,
+    "trades": 14,
+    "lost": 8,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 8,
+    "worst_day_pct": -9.49,
+    "max_drawdown_pct": -24.07
+   }
+  },
+  "spot_dc12_t12_r002": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 71900.5,
+    "mult": 0.77,
+    "trades": 170,
+    "lost": 106,
+    "won": 64,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 7,
+    "worst_day_pct": -36.65,
+    "max_drawdown_pct": -78.96
+   },
+   "replay26": {
+    "end_rs": 129084.25,
+    "mult": 1.34,
+    "trades": 121,
+    "lost": 72,
+    "won": 49,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 5,
+    "worst_day_pct": -36.38,
+    "max_drawdown_pct": -61.58
+   },
+   "live10": {
+    "end_rs": 58448.75,
+    "mult": 0.58,
+    "trades": 49,
+    "lost": 34,
+    "won": 15,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 2,
+    "worst_day_pct": -34.11,
+    "max_drawdown_pct": -57.19
+   },
+   "first18": {
+    "end_rs": 115203.5,
+    "mult": 1.18,
+    "trades": 72,
+    "lost": 42,
+    "won": 30,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -36.38,
+    "max_drawdown_pct": -53.61
+   },
+   "last18": {
+    "end_rs": 66365.75,
+    "mult": 0.66,
+    "trades": 98,
+    "lost": 64,
+    "won": 34,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 3,
+    "worst_day_pct": -35.02,
+    "max_drawdown_pct": -77.66
+   }
+  },
+  "itm_vw": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 69791.25,
+    "mult": 0.69,
+    "trades": 8,
+    "lost": 4,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 1,
+    "worst_day_pct": -30.21,
+    "max_drawdown_pct": -32.35
+   },
+   "replay26": {
+    "end_rs": 100000.0,
+    "mult": 1.0,
+    "trades": 0,
+    "lost": 0,
+    "won": 0,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 0,
+    "worst_day_pct": 0.0,
+    "max_drawdown_pct": 0.0
+   },
+   "live10": {
+    "end_rs": 69791.25,
+    "mult": 0.69,
+    "trades": 8,
+    "lost": 4,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 1,
+    "worst_day_pct": -30.21,
+    "max_drawdown_pct": -32.35
+   },
+   "first18": {
+    "end_rs": 100000.0,
+    "mult": 1.0,
+    "trades": 0,
+    "lost": 0,
+    "won": 0,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 0,
+    "worst_day_pct": 0.0,
+    "max_drawdown_pct": 0.0
+   },
+   "last18": {
+    "end_rs": 69791.25,
+    "mult": 0.69,
+    "trades": 8,
+    "lost": 4,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 1,
+    "worst_day_pct": -30.21,
+    "max_drawdown_pct": -32.35
+   }
+  },
+  "m2.0_s0.5_novol": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 69131.5,
+    "mult": 0.69,
+    "trades": 87,
+    "lost": 53,
+    "won": 34,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 18,
+    "worst_day_pct": -29.45,
+    "max_drawdown_pct": -68.02
+   },
+   "replay26": {
+    "end_rs": 72986.0,
+    "mult": 0.7,
+    "trades": 71,
+    "lost": 43,
+    "won": 28,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 14,
+    "worst_day_pct": -13.96,
+    "max_drawdown_pct": -52.56
+   },
+   "live10": {
+    "end_rs": 98030.5,
+    "mult": 0.98,
+    "trades": 16,
+    "lost": 10,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 4,
+    "worst_day_pct": -29.45,
+    "max_drawdown_pct": -32.5
+   },
+   "first18": {
+    "end_rs": 118148.0,
+    "mult": 1.18,
+    "trades": 44,
+    "lost": 24,
+    "won": 20,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 8,
+    "worst_day_pct": -13.96,
+    "max_drawdown_pct": -33.73
+   },
+   "last18": {
+    "end_rs": 59846.25,
+    "mult": 0.58,
+    "trades": 43,
+    "lost": 29,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 10,
+    "worst_day_pct": -29.36,
+    "max_drawdown_pct": -61.75
+   }
+  },
+  "m2.0_s0.5_d20": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 68348.25,
+    "mult": 0.69,
+    "trades": 37,
+    "lost": 19,
+    "won": 18,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 13,
+    "worst_day_pct": -37.46,
+    "max_drawdown_pct": -63.94
+   },
+   "replay26": {
+    "end_rs": 133865.0,
+    "mult": 1.36,
+    "trades": 29,
+    "lost": 14,
+    "won": 15,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 9,
+    "worst_day_pct": -15.69,
+    "max_drawdown_pct": -25.23
+   },
+   "live10": {
+    "end_rs": 49865.5,
+    "mult": 0.51,
+    "trades": 8,
+    "lost": 5,
+    "won": 3,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 4,
+    "worst_day_pct": -39.17,
+    "max_drawdown_pct": -64.6
+   },
+   "first18": {
+    "end_rs": 158753.5,
+    "mult": 1.64,
+    "trades": 22,
+    "lost": 10,
+    "won": 12,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 6,
+    "worst_day_pct": -15.69,
+    "max_drawdown_pct": -25.23
+   },
+   "last18": {
+    "end_rs": 44213.75,
+    "mult": 0.42,
+    "trades": 15,
+    "lost": 9,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -37.83,
+    "max_drawdown_pct": -63.09
+   }
+  },
+  "rev_fbreak": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 61120.25,
+    "mult": 0.58,
+    "trades": 29,
+    "lost": 18,
+    "won": 11,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 13,
+    "worst_day_pct": -22.87,
+    "max_drawdown_pct": -60.92
+   },
+   "replay26": {
+    "end_rs": 40869.5,
+    "mult": 0.36,
+    "trades": 23,
+    "lost": 16,
+    "won": 7,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 11,
+    "worst_day_pct": -22.87,
+    "max_drawdown_pct": -60.92
+   },
+   "live10": {
+    "end_rs": 158864.0,
+    "mult": 1.61,
+    "trades": 6,
+    "lost": 2,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 2,
+    "worst_day_pct": -12.76,
+    "max_drawdown_pct": -12.76
+   },
+   "first18": {
+    "end_rs": 86506.0,
+    "mult": 0.87,
+    "trades": 14,
+    "lost": 8,
+    "won": 6,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -12.92,
+    "max_drawdown_pct": -28.45
+   },
+   "last18": {
+    "end_rs": 72800.75,
+    "mult": 0.67,
+    "trades": 15,
+    "lost": 10,
+    "won": 5,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 7,
+    "worst_day_pct": -23.11,
+    "max_drawdown_pct": -53.46
+   }
+  },
+  "fade20": {
+   "family": "Fade family",
+   "all36": {
+    "end_rs": 57012.25,
+    "mult": 0.53,
+    "trades": 14,
+    "lost": 10,
+    "won": 4,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 6,
+    "worst_day_pct": -21.11,
+    "max_drawdown_pct": -44.84
+   },
+   "replay26": {
+    "end_rs": 56362.25,
+    "mult": 0.52,
+    "trades": 13,
+    "lost": 10,
+    "won": 3,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 6,
+    "worst_day_pct": -21.11,
+    "max_drawdown_pct": -44.84
+   },
+   "live10": {
+    "end_rs": 101137.5,
+    "mult": 1.01,
+    "trades": 1,
+    "lost": 0,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 0,
+    "worst_day_pct": 0.0,
+    "max_drawdown_pct": 0.0
+   },
+   "first18": {
+    "end_rs": 66684.25,
+    "mult": 0.64,
+    "trades": 11,
+    "lost": 8,
+    "won": 3,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 4,
+    "worst_day_pct": -21.11,
+    "max_drawdown_pct": -34.74
+   },
+   "last18": {
+    "end_rs": 84101.0,
+    "mult": 0.83,
+    "trades": 3,
+    "lost": 2,
+    "won": 1,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 2,
+    "worst_day_pct": -9.74,
+    "max_drawdown_pct": -16.87
+   }
+  },
+  "n02_relax": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 48243.75,
+    "mult": 0.43,
+    "trades": 585,
+    "lost": 261,
+    "won": 324,
+    "unaffordable": 0,
+    "up_days": 20,
+    "down_days": 16,
+    "worst_day_pct": -34.99,
+    "max_drawdown_pct": -75.68
+   },
+   "replay26": {
+    "end_rs": 90409.25,
+    "mult": 0.87,
+    "trades": 437,
+    "lost": 186,
+    "won": 251,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 11,
+    "worst_day_pct": -22.69,
+    "max_drawdown_pct": -67.65
+   },
+   "live10": {
+    "end_rs": 52530.5,
+    "mult": 0.5,
+    "trades": 148,
+    "lost": 75,
+    "won": 73,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -35.83,
+    "max_drawdown_pct": -63.16
+   },
+   "first18": {
+    "end_rs": 76343.25,
+    "mult": 0.73,
+    "trades": 308,
+    "lost": 133,
+    "won": 175,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -22.69,
+    "max_drawdown_pct": -67.65
+   },
+   "last18": {
+    "end_rs": 60717.25,
+    "mult": 0.59,
+    "trades": 277,
+    "lost": 128,
+    "won": 149,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -35.25,
+    "max_drawdown_pct": -64.67
+   }
+  },
+  "n01_absorb": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 47714.0,
+    "mult": 0.48,
+    "trades": 62,
+    "lost": 40,
+    "won": 22,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 20,
+    "worst_day_pct": -20.63,
+    "max_drawdown_pct": -60.11
+   },
+   "replay26": {
+    "end_rs": 60766.0,
+    "mult": 0.62,
+    "trades": 52,
+    "lost": 33,
+    "won": 19,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 16,
+    "worst_day_pct": -20.63,
+    "max_drawdown_pct": -48.21
+   },
+   "live10": {
+    "end_rs": 77757.0,
+    "mult": 0.77,
+    "trades": 10,
+    "lost": 7,
+    "won": 3,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 4,
+    "worst_day_pct": -16.63,
+    "max_drawdown_pct": -23.61
+   },
+   "first18": {
+    "end_rs": 81052.5,
+    "mult": 0.82,
+    "trades": 34,
+    "lost": 22,
+    "won": 12,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 10,
+    "worst_day_pct": -20.63,
+    "max_drawdown_pct": -41.03
+   },
+   "last18": {
+    "end_rs": 60850.5,
+    "mult": 0.58,
+    "trades": 28,
+    "lost": 18,
+    "won": 10,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 9,
+    "worst_day_pct": -16.47,
+    "max_drawdown_pct": -40.29
+   }
+  },
+  "s01_ctl_sfut": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 37070.25,
+    "mult": 0.38,
+    "trades": 370,
+    "lost": 178,
+    "won": 192,
+    "unaffordable": 0,
+    "up_days": 20,
+    "down_days": 16,
+    "worst_day_pct": -42.64,
+    "max_drawdown_pct": -81.93
+   },
+   "replay26": {
+    "end_rs": 25981.25,
+    "mult": 0.23,
+    "trades": 286,
+    "lost": 144,
+    "won": 142,
+    "unaffordable": 0,
+    "up_days": 14,
+    "down_days": 12,
+    "worst_day_pct": -42.64,
+    "max_drawdown_pct": -81.93
+   },
+   "live10": {
+    "end_rs": 157752.5,
+    "mult": 1.6,
+    "trades": 84,
+    "lost": 34,
+    "won": 50,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -5.44,
+    "max_drawdown_pct": -35.08
+   },
+   "first18": {
+    "end_rs": 21590.5,
+    "mult": 0.18,
+    "trades": 180,
+    "lost": 100,
+    "won": 80,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 10,
+    "worst_day_pct": -42.64,
+    "max_drawdown_pct": -81.33
+   },
+   "last18": {
+    "end_rs": 200922.25,
+    "mult": 2.1,
+    "trades": 190,
+    "lost": 78,
+    "won": 112,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 6,
+    "worst_day_pct": -29.44,
+    "max_drawdown_pct": -37.73
+   }
+  },
+  "spot_dual_rg": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 36907.75,
+    "mult": 0.34,
+    "trades": 235,
+    "lost": 135,
+    "won": 100,
+    "unaffordable": 0,
+    "up_days": 14,
+    "down_days": 21,
+    "worst_day_pct": -47.26,
+    "max_drawdown_pct": -93.1
+   },
+   "replay26": {
+    "end_rs": 456417.75,
+    "mult": 4.94,
+    "trades": 172,
+    "lost": 90,
+    "won": 82,
+    "unaffordable": 0,
+    "up_days": 13,
+    "down_days": 13,
+    "worst_day_pct": -47.26,
+    "max_drawdown_pct": -80.53
+   },
+   "live10": {
+    "end_rs": 10833.0,
+    "mult": 0.08,
+    "trades": 61,
+    "lost": 44,
+    "won": 17,
+    "unaffordable": 2,
+    "up_days": 1,
+    "down_days": 8,
+    "worst_day_pct": -41.71,
+    "max_drawdown_pct": -90.76
+   },
+   "first18": {
+    "end_rs": 127101.75,
+    "mult": 1.32,
+    "trades": 109,
+    "lost": 57,
+    "won": 52,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 10,
+    "worst_day_pct": -47.26,
+    "max_drawdown_pct": -80.53
+   },
+   "last18": {
+    "end_rs": 26819.75,
+    "mult": 0.26,
+    "trades": 126,
+    "lost": 78,
+    "won": 48,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -47.14,
+    "max_drawdown_pct": -93.23
+   }
+  },
+  "n02_ctl_mr": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 34408.5,
+    "mult": 0.24,
+    "trades": 2569,
+    "lost": 1333,
+    "won": 1236,
+    "unaffordable": 0,
+    "up_days": 16,
+    "down_days": 20,
+    "worst_day_pct": -57.34,
+    "max_drawdown_pct": -89.67
+   },
+   "replay26": {
+    "end_rs": 32104.25,
+    "mult": 0.25,
+    "trades": 1986,
+    "lost": 1032,
+    "won": 954,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 15,
+    "worst_day_pct": -57.34,
+    "max_drawdown_pct": -87.22
+   },
+   "live10": {
+    "end_rs": 93935.5,
+    "mult": 0.96,
+    "trades": 583,
+    "lost": 301,
+    "won": 282,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -34.75,
+    "max_drawdown_pct": -68.7
+   },
+   "first18": {
+    "end_rs": 144255.25,
+    "mult": 1.3,
+    "trades": 1334,
+    "lost": 671,
+    "won": 663,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -57.34,
+    "max_drawdown_pct": -86.74
+   },
+   "last18": {
+    "end_rs": 27843.5,
+    "mult": 0.18,
+    "trades": 1235,
+    "lost": 662,
+    "won": 573,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -43.4,
+    "max_drawdown_pct": -83.95
+   }
+  },
+  "fade60": {
+   "family": "Fade family",
+   "all36": {
+    "end_rs": 31818.25,
+    "mult": 0.27,
+    "trades": 21,
+    "lost": 18,
+    "won": 3,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 13,
+    "worst_day_pct": -14.79,
+    "max_drawdown_pct": -69.66
+   },
+   "replay26": {
+    "end_rs": 36342.25,
+    "mult": 0.33,
+    "trades": 19,
+    "lost": 16,
+    "won": 3,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 11,
+    "worst_day_pct": -14.79,
+    "max_drawdown_pct": -65.35
+   },
+   "live10": {
+    "end_rs": 83246.25,
+    "mult": 0.82,
+    "trades": 2,
+    "lost": 2,
+    "won": 0,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 2,
+    "worst_day_pct": -9.4,
+    "max_drawdown_pct": -16.75
+   },
+   "first18": {
+    "end_rs": 54470.75,
+    "mult": 0.52,
+    "trades": 14,
+    "lost": 11,
+    "won": 3,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 7,
+    "worst_day_pct": -14.79,
+    "max_drawdown_pct": -48.06
+   },
+   "last18": {
+    "end_rs": 53882.5,
+    "mult": 0.52,
+    "trades": 7,
+    "lost": 7,
+    "won": 0,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 6,
+    "worst_day_pct": -13.05,
+    "max_drawdown_pct": -46.12
+   }
+  },
+  "spot_dual_lvl": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 29517.25,
+    "mult": 0.28,
+    "trades": 242,
+    "lost": 137,
+    "won": 105,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 20,
+    "worst_day_pct": -46.13,
+    "max_drawdown_pct": -92.67
+   },
+   "replay26": {
+    "end_rs": 271418.0,
+    "mult": 3.01,
+    "trades": 179,
+    "lost": 93,
+    "won": 86,
+    "unaffordable": 0,
+    "up_days": 14,
+    "down_days": 12,
+    "worst_day_pct": -36.16,
+    "max_drawdown_pct": -85.37
+   },
+   "live10": {
+    "end_rs": 14638.75,
+    "mult": 0.09,
+    "trades": 63,
+    "lost": 44,
+    "won": 19,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 8,
+    "worst_day_pct": -44.81,
+    "max_drawdown_pct": -87.62
+   },
+   "first18": {
+    "end_rs": 114043.25,
+    "mult": 1.23,
+    "trades": 115,
+    "lost": 59,
+    "won": 56,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -36.16,
+    "max_drawdown_pct": -85.37
+   },
+   "last18": {
+    "end_rs": 27157.75,
+    "mult": 0.23,
+    "trades": 127,
+    "lost": 78,
+    "won": 49,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -44.47,
+    "max_drawdown_pct": -90.64
+   }
+  },
+  "t28_fwd": {
+   "family": "t28 family",
+   "all36": {
+    "end_rs": 27866.25,
+    "mult": 0.22,
+    "trades": 279,
+    "lost": 157,
+    "won": 122,
+    "unaffordable": 0,
+    "up_days": 14,
+    "down_days": 21,
+    "worst_day_pct": -38.14,
+    "max_drawdown_pct": -83.8
+   },
+   "replay26": {
+    "end_rs": 143797.0,
+    "mult": 1.44,
+    "trades": 207,
+    "lost": 110,
+    "won": 97,
+    "unaffordable": 0,
+    "up_days": 13,
+    "down_days": 13,
+    "worst_day_pct": -23.77,
+    "max_drawdown_pct": -57.95
+   },
+   "live10": {
+    "end_rs": 19075.0,
+    "mult": 0.16,
+    "trades": 72,
+    "lost": 47,
+    "won": 25,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 8,
+    "worst_day_pct": -36.87,
+    "max_drawdown_pct": -81.46
+   },
+   "first18": {
+    "end_rs": 101729.0,
+    "mult": 1.02,
+    "trades": 135,
+    "lost": 71,
+    "won": 64,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -23.77,
+    "max_drawdown_pct": -57.95
+   },
+   "last18": {
+    "end_rs": 27801.25,
+    "mult": 0.22,
+    "trades": 144,
+    "lost": 86,
+    "won": 58,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 12,
+    "worst_day_pct": -37.95,
+    "max_drawdown_pct": -83.36
+   }
+  },
+  "spot_dual": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 25939.0,
+    "mult": 0.21,
+    "trades": 247,
+    "lost": 143,
+    "won": 104,
+    "unaffordable": 0,
+    "up_days": 14,
+    "down_days": 21,
+    "worst_day_pct": -55.78,
+    "max_drawdown_pct": -92.71
+   },
+   "replay26": {
+    "end_rs": 303989.5,
+    "mult": 3.11,
+    "trades": 184,
+    "lost": 98,
+    "won": 86,
+    "unaffordable": 0,
+    "up_days": 13,
+    "down_days": 13,
+    "worst_day_pct": -55.78,
+    "max_drawdown_pct": -72.34
+   },
+   "live10": {
+    "end_rs": 10833.0,
+    "mult": 0.08,
+    "trades": 61,
+    "lost": 44,
+    "won": 17,
+    "unaffordable": 2,
+    "up_days": 1,
+    "down_days": 8,
+    "worst_day_pct": -41.71,
+    "max_drawdown_pct": -90.76
+   },
+   "first18": {
+    "end_rs": 108242.0,
+    "mult": 1.07,
+    "trades": 117,
+    "lost": 62,
+    "won": 55,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -55.78,
+    "max_drawdown_pct": -72.34
+   },
+   "last18": {
+    "end_rs": 22695.5,
+    "mult": 0.2,
+    "trades": 130,
+    "lost": 81,
+    "won": 49,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 12,
+    "worst_day_pct": -45.53,
+    "max_drawdown_pct": -92.85
+   }
+  },
+  "s03_recruit": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 17186.75,
+    "mult": 0.1,
+    "trades": 3356,
+    "lost": 1979,
+    "won": 1377,
+    "unaffordable": 0,
+    "up_days": 15,
+    "down_days": 21,
+    "worst_day_pct": -35.86,
+    "max_drawdown_pct": -96.06
+   },
+   "replay26": {
+    "end_rs": 42871.5,
+    "mult": 0.39,
+    "trades": 2375,
+    "lost": 1373,
+    "won": 1002,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 14,
+    "worst_day_pct": -35.86,
+    "max_drawdown_pct": -84.34
+   },
+   "live10": {
+    "end_rs": 32110.75,
+    "mult": 0.26,
+    "trades": 981,
+    "lost": 606,
+    "won": 375,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -28.11,
+    "max_drawdown_pct": -83.7
+   },
+   "first18": {
+    "end_rs": 206388.75,
+    "mult": 2.13,
+    "trades": 1617,
+    "lost": 915,
+    "won": 702,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -16.12,
+    "max_drawdown_pct": -51.92
+   },
+   "last18": {
+    "end_rs": 15103.5,
+    "mult": 0.07,
+    "trades": 1592,
+    "lost": 973,
+    "won": 619,
+    "unaffordable": 147,
+    "up_days": 5,
+    "down_days": 13,
+    "worst_day_pct": -31.88,
+    "max_drawdown_pct": -92.39
+   }
+  },
+  "straddle_spike": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 16296.25,
+    "mult": 0.13,
+    "trades": 105,
+    "lost": 64,
+    "won": 41,
+    "unaffordable": 1,
+    "up_days": 6,
+    "down_days": 12,
+    "worst_day_pct": -54.54,
+    "max_drawdown_pct": -92.85
+   },
+   "replay26": {
+    "end_rs": 22344.5,
+    "mult": 0.19,
+    "trades": 75,
+    "lost": 48,
+    "won": 27,
+    "unaffordable": 0,
+    "up_days": 4,
+    "down_days": 10,
+    "worst_day_pct": -54.54,
+    "max_drawdown_pct": -89.06
+   },
+   "live10": {
+    "end_rs": 70028.5,
+    "mult": 0.69,
+    "trades": 31,
+    "lost": 17,
+    "won": 14,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 3,
+    "worst_day_pct": -36.5,
+    "max_drawdown_pct": -61.04
+   },
+   "first18": {
+    "end_rs": 17082.75,
+    "mult": 0.14,
+    "trades": 55,
+    "lost": 38,
+    "won": 17,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -54.54,
+    "max_drawdown_pct": -89.0
+   },
+   "last18": {
+    "end_rs": 88368.25,
+    "mult": 0.9,
+    "trades": 51,
+    "lost": 27,
+    "won": 24,
+    "unaffordable": 0,
+    "up_days": 3,
+    "down_days": 6,
+    "worst_day_pct": -36.88,
+    "max_drawdown_pct": -71.95
+   }
+  },
+  "edge_breakout": {
+   "family": "Pullback family",
+   "all36": {
+    "end_rs": 14814.25,
+    "mult": 0.09,
+    "trades": 176,
+    "lost": 108,
+    "won": 68,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 22,
+    "worst_day_pct": -25.35,
+    "max_drawdown_pct": -88.8
+   },
+   "replay26": {
+    "end_rs": 21099.75,
+    "mult": 0.19,
+    "trades": 146,
+    "lost": 89,
+    "won": 57,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 17,
+    "worst_day_pct": -25.35,
+    "max_drawdown_pct": -83.66
+   },
+   "live10": {
+    "end_rs": 52270.5,
+    "mult": 0.49,
+    "trades": 30,
+    "lost": 19,
+    "won": 11,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 6,
+    "worst_day_pct": -24.39,
+    "max_drawdown_pct": -48.47
+   },
+   "first18": {
+    "end_rs": 23751.75,
+    "mult": 0.19,
+    "trades": 94,
+    "lost": 60,
+    "won": 34,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 13,
+    "worst_day_pct": -25.35,
+    "max_drawdown_pct": -81.74
+   },
+   "last18": {
+    "end_rs": 52637.75,
+    "mult": 0.49,
+    "trades": 82,
+    "lost": 48,
+    "won": 34,
+    "unaffordable": 0,
+    "up_days": 7,
+    "down_days": 9,
+    "worst_day_pct": -27.03,
+    "max_drawdown_pct": -73.44
+   }
+  },
+  "spot_dc12_t12_nolock": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 12838.25,
+    "mult": 0.09,
+    "trades": 763,
+    "lost": 513,
+    "won": 250,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 23,
+    "worst_day_pct": -48.71,
+    "max_drawdown_pct": -96.97
+   },
+   "replay26": {
+    "end_rs": 81514.0,
+    "mult": 0.78,
+    "trades": 589,
+    "lost": 385,
+    "won": 204,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 14,
+    "worst_day_pct": -35.95,
+    "max_drawdown_pct": -79.51
+   },
+   "live10": {
+    "end_rs": 16939.75,
+    "mult": 0.12,
+    "trades": 174,
+    "lost": 128,
+    "won": 46,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -47.05,
+    "max_drawdown_pct": -87.02
+   },
+   "first18": {
+    "end_rs": 176589.5,
+    "mult": 1.74,
+    "trades": 382,
+    "lost": 251,
+    "won": 131,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -35.95,
+    "max_drawdown_pct": -74.84
+   },
+   "last18": {
+    "end_rs": 11557.75,
+    "mult": 0.09,
+    "trades": 342,
+    "lost": 234,
+    "won": 108,
+    "unaffordable": 39,
+    "up_days": 4,
+    "down_days": 12,
+    "worst_day_pct": -46.07,
+    "max_drawdown_pct": -95.22
+   }
+  },
+  "spot_dc12_t12_1130": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 12705.0,
+    "mult": 0.1,
+    "trades": 675,
+    "lost": 455,
+    "won": 220,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 24,
+    "worst_day_pct": -33.41,
+    "max_drawdown_pct": -93.76
+   },
+   "replay26": {
+    "end_rs": 54496.75,
+    "mult": 0.51,
+    "trades": 526,
+    "lost": 346,
+    "won": 180,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 15,
+    "worst_day_pct": -30.38,
+    "max_drawdown_pct": -71.67
+   },
+   "live10": {
+    "end_rs": 23511.25,
+    "mult": 0.2,
+    "trades": 149,
+    "lost": 109,
+    "won": 40,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -34.46,
+    "max_drawdown_pct": -82.6
+   },
+   "first18": {
+    "end_rs": 116090.75,
+    "mult": 1.21,
+    "trades": 343,
+    "lost": 229,
+    "won": 114,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 10,
+    "worst_day_pct": -25.37,
+    "max_drawdown_pct": -56.06
+   },
+   "last18": {
+    "end_rs": 11486.25,
+    "mult": 0.09,
+    "trades": 321,
+    "lost": 220,
+    "won": 101,
+    "unaffordable": 11,
+    "up_days": 3,
+    "down_days": 14,
+    "worst_day_pct": -31.8,
+    "max_drawdown_pct": -91.46
+   }
+  },
+  "spot_dc12_t12": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 12510.0,
+    "mult": 0.09,
+    "trades": 764,
+    "lost": 511,
+    "won": 253,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 23,
+    "worst_day_pct": -35.34,
+    "max_drawdown_pct": -95.87
+   },
+   "replay26": {
+    "end_rs": 65462.25,
+    "mult": 0.61,
+    "trades": 589,
+    "lost": 385,
+    "won": 204,
+    "unaffordable": 0,
+    "up_days": 12,
+    "down_days": 14,
+    "worst_day_pct": -35.34,
+    "max_drawdown_pct": -77.05
+   },
+   "live10": {
+    "end_rs": 19101.0,
+    "mult": 0.15,
+    "trades": 175,
+    "lost": 126,
+    "won": 49,
+    "unaffordable": 0,
+    "up_days": 0,
+    "down_days": 9,
+    "worst_day_pct": -36.66,
+    "max_drawdown_pct": -85.23
+   },
+   "first18": {
+    "end_rs": 125145.25,
+    "mult": 1.29,
+    "trades": 382,
+    "lost": 251,
+    "won": 131,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -35.34,
+    "max_drawdown_pct": -72.19
+   },
+   "last18": {
+    "end_rs": 11639.0,
+    "mult": 0.1,
+    "trades": 352,
+    "lost": 238,
+    "won": 114,
+    "unaffordable": 30,
+    "up_days": 4,
+    "down_days": 13,
+    "worst_day_pct": -34.01,
+    "max_drawdown_pct": -95.18
+   }
+  },
+  "fade_switch": {
+   "family": "Fade family",
+   "all36": {
+    "end_rs": 9568.75,
+    "mult": 0.04,
+    "trades": 810,
+    "lost": 408,
+    "won": 402,
+    "unaffordable": 981,
+    "up_days": 8,
+    "down_days": 10,
+    "worst_day_pct": -89.48,
+    "max_drawdown_pct": -98.9
+   },
+   "replay26": {
+    "end_rs": 5990.5,
+    "mult": 0.02,
+    "trades": 791,
+    "lost": 400,
+    "won": 391,
+    "unaffordable": 626,
+    "up_days": 7,
+    "down_days": 9,
+    "worst_day_pct": -89.48,
+    "max_drawdown_pct": -98.78
+   },
+   "live10": {
+    "end_rs": 289111.0,
+    "mult": 2.76,
+    "trades": 374,
+    "lost": 180,
+    "won": 194,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -21.03,
+    "max_drawdown_pct": -43.06
+   },
+   "first18": {
+    "end_rs": 6348.0,
+    "mult": 0.03,
+    "trades": 768,
+    "lost": 389,
+    "won": 379,
+    "unaffordable": 196,
+    "up_days": 6,
+    "down_days": 8,
+    "worst_day_pct": -89.48,
+    "max_drawdown_pct": -98.75
+   },
+   "last18": {
+    "end_rs": 223581.25,
+    "mult": 2.15,
+    "trades": 827,
+    "lost": 404,
+    "won": 423,
+    "unaffordable": 0,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -46.46,
+    "max_drawdown_pct": -70.26
+   }
+  },
+  "n01_ctl_flow": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 7797.5,
+    "mult": 0.05,
+    "trades": 488,
+    "lost": 275,
+    "won": 213,
+    "unaffordable": 165,
+    "up_days": 9,
+    "down_days": 20,
+    "worst_day_pct": -44.01,
+    "max_drawdown_pct": -95.34
+   },
+   "replay26": {
+    "end_rs": 10326.0,
+    "mult": 0.07,
+    "trades": 433,
+    "lost": 251,
+    "won": 182,
+    "unaffordable": 49,
+    "up_days": 7,
+    "down_days": 18,
+    "worst_day_pct": -44.01,
+    "max_drawdown_pct": -93.42
+   },
+   "live10": {
+    "end_rs": 89843.75,
+    "mult": 0.9,
+    "trades": 171,
+    "lost": 80,
+    "won": 91,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -24.8,
+    "max_drawdown_pct": -59.88
+   },
+   "first18": {
+    "end_rs": 11804.75,
+    "mult": 0.08,
+    "trades": 318,
+    "lost": 187,
+    "won": 131,
+    "unaffordable": 3,
+    "up_days": 5,
+    "down_days": 13,
+    "worst_day_pct": -44.01,
+    "max_drawdown_pct": -92.42
+   },
+   "last18": {
+    "end_rs": 78553.25,
+    "mult": 0.8,
+    "trades": 332,
+    "lost": 167,
+    "won": 165,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -25.83,
+    "max_drawdown_pct": -75.36
+   }
+  },
+  "spot_dc12_t12_first": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 6435.75,
+    "mult": 0.06,
+    "trades": 1305,
+    "lost": 830,
+    "won": 475,
+    "unaffordable": 205,
+    "up_days": 9,
+    "down_days": 23,
+    "worst_day_pct": -54.34,
+    "max_drawdown_pct": -96.31
+   },
+   "replay26": {
+    "end_rs": 33755.25,
+    "mult": 0.36,
+    "trades": 1142,
+    "lost": 718,
+    "won": 424,
+    "unaffordable": 0,
+    "up_days": 9,
+    "down_days": 17,
+    "worst_day_pct": -54.34,
+    "max_drawdown_pct": -88.32
+   },
+   "live10": {
+    "end_rs": 13985.5,
+    "mult": 0.1,
+    "trades": 281,
+    "lost": 187,
+    "won": 94,
+    "unaffordable": 87,
+    "up_days": 2,
+    "down_days": 6,
+    "worst_day_pct": -32.16,
+    "max_drawdown_pct": -91.77
+   },
+   "first18": {
+    "end_rs": 29322.25,
+    "mult": 0.31,
+    "trades": 774,
+    "lost": 490,
+    "won": 284,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 12,
+    "worst_day_pct": -54.34,
+    "max_drawdown_pct": -88.32
+   },
+   "last18": {
+    "end_rs": 13920.5,
+    "mult": 0.1,
+    "trades": 663,
+    "lost": 425,
+    "won": 238,
+    "unaffordable": 73,
+    "up_days": 4,
+    "down_days": 13,
+    "worst_day_pct": -34.63,
+    "max_drawdown_pct": -96.27
+   }
+  },
+  "spot_dc12_t12_first_r003": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 5649.25,
+    "mult": 0.03,
+    "trades": 1250,
+    "lost": 797,
+    "won": 453,
+    "unaffordable": 203,
+    "up_days": 11,
+    "down_days": 21,
+    "worst_day_pct": -46.02,
+    "max_drawdown_pct": -96.44
+   },
+   "replay26": {
+    "end_rs": 30544.25,
+    "mult": 0.21,
+    "trades": 1100,
+    "lost": 698,
+    "won": 402,
+    "unaffordable": 0,
+    "up_days": 11,
+    "down_days": 15,
+    "worst_day_pct": -46.02,
+    "max_drawdown_pct": -86.56
+   },
+   "live10": {
+    "end_rs": 14112.25,
+    "mult": 0.1,
+    "trades": 262,
+    "lost": 173,
+    "won": 89,
+    "unaffordable": 91,
+    "up_days": 2,
+    "down_days": 6,
+    "worst_day_pct": -38.14,
+    "max_drawdown_pct": -91.93
+   },
+   "first18": {
+    "end_rs": 24678.0,
+    "mult": 0.21,
+    "trades": 744,
+    "lost": 476,
+    "won": 268,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 10,
+    "worst_day_pct": -46.02,
+    "max_drawdown_pct": -86.56
+   },
+   "last18": {
+    "end_rs": 13927.0,
+    "mult": 0.1,
+    "trades": 611,
+    "lost": 392,
+    "won": 219,
+    "unaffordable": 98,
+    "up_days": 4,
+    "down_days": 12,
+    "worst_day_pct": -40.46,
+    "max_drawdown_pct": -96.27
+   }
+  },
+  "spot_pb45": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 4453.25,
+    "mult": 0.03,
+    "trades": 30,
+    "lost": 16,
+    "won": 14,
+    "unaffordable": 96,
+    "up_days": 4,
+    "down_days": 5,
+    "worst_day_pct": -89.74,
+    "max_drawdown_pct": -97.69
+   },
+   "replay26": {
+    "end_rs": 3816.25,
+    "mult": 0.02,
+    "trades": 29,
+    "lost": 16,
+    "won": 13,
+    "unaffordable": 71,
+    "up_days": 3,
+    "down_days": 5,
+    "worst_day_pct": -89.74,
+    "max_drawdown_pct": -97.69
+   },
+   "live10": {
+    "end_rs": 16263.75,
+    "mult": 0.1,
+    "trades": 26,
+    "lost": 15,
+    "won": 11,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 7,
+    "worst_day_pct": -43.5,
+    "max_drawdown_pct": -87.99
+   },
+   "first18": {
+    "end_rs": 3816.25,
+    "mult": 0.02,
+    "trades": 29,
+    "lost": 16,
+    "won": 13,
+    "unaffordable": 38,
+    "up_days": 3,
+    "down_days": 5,
+    "worst_day_pct": -89.74,
+    "max_drawdown_pct": -97.69
+   },
+   "last18": {
+    "end_rs": 18129.25,
+    "mult": 0.14,
+    "trades": 59,
+    "lost": 27,
+    "won": 32,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 11,
+    "worst_day_pct": -55.52,
+    "max_drawdown_pct": -90.18
+   }
+  },
+  "fade_switch_r002": {
+   "family": "Fade family",
+   "all36": {
+    "end_rs": 4365.5,
+    "mult": 0.02,
+    "trades": 528,
+    "lost": 278,
+    "won": 250,
+    "unaffordable": 666,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -88.98,
+    "max_drawdown_pct": -98.37
+   },
+   "replay26": {
+    "end_rs": 4684.0,
+    "mult": 0.02,
+    "trades": 523,
+    "lost": 275,
+    "won": 248,
+    "unaffordable": 399,
+    "up_days": 10,
+    "down_days": 6,
+    "worst_day_pct": -88.98,
+    "max_drawdown_pct": -97.99
+   },
+   "live10": {
+    "end_rs": 389211.0,
+    "mult": 4.12,
+    "trades": 272,
+    "lost": 129,
+    "won": 143,
+    "unaffordable": 0,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -21.21,
+    "max_drawdown_pct": -40.71
+   },
+   "first18": {
+    "end_rs": 6556.0,
+    "mult": 0.03,
+    "trades": 488,
+    "lost": 258,
+    "won": 230,
+    "unaffordable": 133,
+    "up_days": 9,
+    "down_days": 5,
+    "worst_day_pct": -88.98,
+    "max_drawdown_pct": -97.49
+   },
+   "last18": {
+    "end_rs": 611884.75,
+    "mult": 6.79,
+    "trades": 573,
+    "lost": 271,
+    "won": 302,
+    "unaffordable": 0,
+    "up_days": 8,
+    "down_days": 10,
+    "worst_day_pct": -43.05,
+    "max_drawdown_pct": -68.53
+   }
+  },
+  "n01_ctl_price": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 3982.0,
+    "mult": 0.01,
+    "trades": 678,
+    "lost": 379,
+    "won": 299,
+    "unaffordable": 1645,
+    "up_days": 3,
+    "down_days": 11,
+    "worst_day_pct": -55.45,
+    "max_drawdown_pct": -96.9
+   },
+   "replay26": {
+    "end_rs": 3900.75,
+    "mult": 0.02,
+    "trades": 667,
+    "lost": 374,
+    "won": 293,
+    "unaffordable": 1120,
+    "up_days": 2,
+    "down_days": 10,
+    "worst_day_pct": -55.45,
+    "max_drawdown_pct": -96.79
+   },
+   "live10": {
+    "end_rs": 11762.5,
+    "mult": 0.06,
+    "trades": 391,
+    "lost": 218,
+    "won": 173,
+    "unaffordable": 145,
+    "up_days": 2,
+    "down_days": 7,
+    "worst_day_pct": -65.7,
+    "max_drawdown_pct": -90.85
+   },
+   "first18": {
+    "end_rs": 5922.25,
+    "mult": 0.03,
+    "trades": 660,
+    "lost": 368,
+    "won": 292,
+    "unaffordable": 534,
+    "up_days": 2,
+    "down_days": 9,
+    "worst_day_pct": -55.45,
+    "max_drawdown_pct": -95.41
+   },
+   "last18": {
+    "end_rs": 3065.5,
+    "mult": 0.01,
+    "trades": 543,
+    "lost": 303,
+    "won": 240,
+    "unaffordable": 586,
+    "up_days": 1,
+    "down_days": 10,
+    "worst_day_pct": -63.78,
+    "max_drawdown_pct": -97.86
+   }
+  },
+  "n01_ctl_price_ind": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 3855.25,
+    "mult": 0.01,
+    "trades": 675,
+    "lost": 377,
+    "won": 298,
+    "unaffordable": 1652,
+    "up_days": 2,
+    "down_days": 12,
+    "worst_day_pct": -55.12,
+    "max_drawdown_pct": -97.0
+   },
+   "replay26": {
+    "end_rs": 3774.0,
+    "mult": 0.02,
+    "trades": 664,
+    "lost": 372,
+    "won": 292,
+    "unaffordable": 1125,
+    "up_days": 1,
+    "down_days": 11,
+    "worst_day_pct": -55.12,
+    "max_drawdown_pct": -96.9
+   },
+   "live10": {
+    "end_rs": 12308.5,
+    "mult": 0.07,
+    "trades": 399,
+    "lost": 221,
+    "won": 178,
+    "unaffordable": 139,
+    "up_days": 2,
+    "down_days": 7,
+    "worst_day_pct": -65.7,
+    "max_drawdown_pct": -90.63
+   },
+   "first18": {
+    "end_rs": 6019.75,
+    "mult": 0.03,
+    "trades": 660,
+    "lost": 368,
+    "won": 292,
+    "unaffordable": 536,
+    "up_days": 1,
+    "down_days": 10,
+    "worst_day_pct": -55.12,
+    "max_drawdown_pct": -95.33
+   },
+   "last18": {
+    "end_rs": 3065.5,
+    "mult": 0.01,
+    "trades": 543,
+    "lost": 303,
+    "won": 240,
+    "unaffordable": 588,
+    "up_days": 1,
+    "down_days": 10,
+    "worst_day_pct": -63.78,
+    "max_drawdown_pct": -97.86
+   }
+  },
+  "spot_pb45_r002": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 3631.0,
+    "mult": 0.02,
+    "trades": 11,
+    "lost": 6,
+    "won": 5,
+    "unaffordable": 15,
+    "up_days": 1,
+    "down_days": 3,
+    "worst_day_pct": -90.28,
+    "max_drawdown_pct": -96.37
+   },
+   "replay26": {
+    "end_rs": 3631.0,
+    "mult": 0.02,
+    "trades": 11,
+    "lost": 6,
+    "won": 5,
+    "unaffordable": 7,
+    "up_days": 1,
+    "down_days": 3,
+    "worst_day_pct": -90.28,
+    "max_drawdown_pct": -96.37
+   },
+   "live10": {
+    "end_rs": 67971.25,
+    "mult": 0.66,
+    "trades": 8,
+    "lost": 3,
+    "won": 5,
+    "unaffordable": 0,
+    "up_days": 1,
+    "down_days": 1,
+    "worst_day_pct": -37.79,
+    "max_drawdown_pct": -58.47
+   },
+   "first18": {
+    "end_rs": 6110.75,
+    "mult": 0.05,
+    "trades": 10,
+    "lost": 5,
+    "won": 5,
+    "unaffordable": 1,
+    "up_days": 1,
+    "down_days": 2,
+    "worst_day_pct": -90.28,
+    "max_drawdown_pct": -93.89
+   },
+   "last18": {
+    "end_rs": 36670.5,
+    "mult": 0.35,
+    "trades": 15,
+    "lost": 5,
+    "won": 10,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 2,
+    "worst_day_pct": -55.52,
+    "max_drawdown_pct": -77.3
+   }
+  },
+  "n06_ctl_breadth": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 2649.5,
+    "mult": 0.01,
+    "trades": 1036,
+    "lost": 517,
+    "won": 519,
+    "unaffordable": 1627,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -86.34,
+    "max_drawdown_pct": -97.35
+   },
+   "replay26": {
+    "end_rs": 7625.25,
+    "mult": 0.05,
+    "trades": 811,
+    "lost": 411,
+    "won": 400,
+    "unaffordable": 1172,
+    "up_days": 6,
+    "down_days": 8,
+    "worst_day_pct": -58.22,
+    "max_drawdown_pct": -96.14
+   },
+   "live10": {
+    "end_rs": 20550.5,
+    "mult": 0.15,
+    "trades": 680,
+    "lost": 339,
+    "won": 341,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -93.9,
+    "max_drawdown_pct": -97.39
+   },
+   "first18": {
+    "end_rs": 4875.75,
+    "mult": 0.03,
+    "trades": 780,
+    "lost": 399,
+    "won": 381,
+    "unaffordable": 564,
+    "up_days": 4,
+    "down_days": 8,
+    "worst_day_pct": -58.22,
+    "max_drawdown_pct": -95.12
+   },
+   "last18": {
+    "end_rs": 9692.25,
+    "mult": 0.05,
+    "trades": 1127,
+    "lost": 569,
+    "won": 558,
+    "unaffordable": 192,
+    "up_days": 6,
+    "down_days": 10,
+    "worst_day_pct": -91.21,
+    "max_drawdown_pct": -95.0
+   }
+  },
+  "adv_expand": {
+   "family": "other shadow book",
+   "all36": {
+    "end_rs": 2360.25,
+    "mult": 0.01,
+    "trades": 348,
+    "lost": 190,
+    "won": 158,
+    "unaffordable": 173,
+    "up_days": 8,
+    "down_days": 17,
+    "worst_day_pct": -64.05,
+    "max_drawdown_pct": -98.81
+   },
+   "replay26": {
+    "end_rs": 9591.5,
+    "mult": 0.08,
+    "trades": 305,
+    "lost": 166,
+    "won": 139,
+    "unaffordable": 81,
+    "up_days": 8,
+    "down_days": 14,
+    "worst_day_pct": -64.05,
+    "max_drawdown_pct": -95.16
+   },
+   "live10": {
+    "end_rs": 29306.0,
+    "mult": 0.23,
+    "trades": 135,
+    "lost": 77,
+    "won": 58,
+    "unaffordable": 0,
+    "up_days": 2,
+    "down_days": 8,
+    "worst_day_pct": -45.07,
+    "max_drawdown_pct": -86.68
+   },
+   "first18": {
+    "end_rs": 12978.0,
+    "mult": 0.13,
+    "trades": 224,
+    "lost": 120,
+    "won": 104,
+    "unaffordable": 36,
+    "up_days": 6,
+    "down_days": 10,
+    "worst_day_pct": -64.05,
+    "max_drawdown_pct": -94.43
+   },
+   "last18": {
+    "end_rs": 15786.0,
+    "mult": 0.14,
+    "trades": 261,
+    "lost": 147,
+    "won": 114,
+    "unaffordable": 0,
+    "up_days": 5,
+    "down_days": 13,
+    "worst_day_pct": -61.71,
+    "max_drawdown_pct": -97.68
+   }
+  }
+ },
+ "overall_order": [
+  "pgb_c20_9y",
+  "rx_c20_9y",
+  "st15_c20_9y",
+  "ts_c20_9y",
+  "c20_9y",
+  "lw_c20_9y",
+  "fr_c20_9y",
+  "tp_c20_9y",
+  "c20_9s",
+  "pm_c20_9y",
+  "c20_9v",
+  "c20_9x",
+  "c20_9x_r004",
+  "fx_c20_9y",
+  "t28_ts",
+  "t28_tt8",
+  "apex_edge",
+  "t28_gap_ts",
+  "lvl_trail_rx_be",
+  "c20_9x_r002",
+  "c20_9h",
+  "c20_9e",
+  "t28_st20",
+  "t28_mh15",
+  "t28_gap",
+  "t28_cheapK",
+  "lvl_trail_re",
+  "spot_orb45",
+  "spot_orb45_r005",
+  "spot_orb45_r003",
+  "t28_dur20",
+  "lvl_trail_rx",
+  "c20_9t",
+  "edge_bracket_only",
+  "edge_gate_trail",
+  "c20_8x",
+  "t28_d46",
+  "t28_ivfall",
+  "t28_fill",
+  "t28_core",
+  "t28_nohigh",
+  "t28_bidpile",
+  "t28_req",
+  "lvl_trail_rx_c10",
+  "p02_top1",
+  "t28_core_fill",
+  "t28_cheap",
+  "t28_d46_fill",
+  "s01_ctl_cash",
+  "t28_all",
+  "lvl_trail_be",
+  "thr_sis",
+  "edge_gate_only",
+  "spot_orb45_r002",
+  "fade3x",
+  "m1.5_s0.6",
+  "m2.0_s0.6",
+  "m2.5_s0.6",
+  "p05_adaptive",
+  "m2.0_s0.5_trend",
+  "p02_ctl_mom",
+  "fade60x",
+  "gap3_s0.4_r002",
+  "sq_expand",
+  "gap5_s0.4",
+  "m2.0_s0.5_ivinterp",
+  "ch_break",
+  "m2.0_s0.5_tvfast",
+  "n01_release",
+  "m1.5_s0.5",
+  "m2.0_s0.5",
+  "m2.5_s0.5",
+  "m1.5_s0.4_r002",
+  "m2.0_s0.5_bookexit",
+  "n06_lead",
+  "s01_transmit",
+  "thr_hw",
+  "gap3_s0.4",
+  "gap3_s0.4_r003",
+  "lvl_trail",
+  "m2.5_s0.4",
+  "noise_brk",
+  "m1.5_s0.4",
+  "m1.5_s0.4_r003",
+  "m2.0_s0.4",
+  "p02_clock",
+  "spot_ft_prem10",
+  "orbfade",
+  "spot_dc12_t12_r002",
+  "itm_vw",
+  "m2.0_s0.5_novol",
+  "m2.0_s0.5_d20",
+  "rev_fbreak",
+  "fade20",
+  "n02_relax",
+  "n01_absorb",
+  "s01_ctl_sfut",
+  "spot_dual_rg",
+  "n02_ctl_mr",
+  "fade60",
+  "spot_dual_lvl",
+  "t28_fwd",
+  "spot_dual",
+  "s03_recruit",
+  "straddle_spike",
+  "edge_breakout",
+  "spot_dc12_t12_nolock",
+  "spot_dc12_t12_1130",
+  "spot_dc12_t12",
+  "fade_switch",
+  "n01_ctl_flow",
+  "spot_dc12_t12_first",
+  "spot_dc12_t12_first_r003",
+  "spot_pb45",
+  "fade_switch_r002",
+  "n01_ctl_price",
+  "n01_ctl_price_ind",
+  "spot_pb45_r002",
+  "n06_ctl_breadth",
+  "adv_expand"
+ ],
+ "per_day": [
+  {
+   "day": "2026-10-21",
+   "src": "replay",
+   "leader": "t28_all",
+   "leader_ret_pct": 215.55,
+   "leader_tied_with": [
+    "t28_core_fill"
+   ],
+   "second": "t28_core_fill",
+   "second_ret_pct": 215.55,
+   "third": "t28_d46_fill",
+   "third_ret_pct": 195.31,
+   "books_up": 65,
+   "books_down": 40,
+   "books_flat_or_no_trade": 15,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 8,
+     "ret_pct": 56.47,
+     "trades": 5
+    },
+    "apex_edge": {
+     "rank": 98,
+     "ret_pct": -7.44,
+     "trades": 6
+    },
+    "spot_orb45": {
+     "rank": 54,
+     "ret_pct": 9.83,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 119,
+     "ret_pct": -27.27,
+     "trades": 6
+    }
+   }
+  },
+  {
+   "day": "2026-10-22",
+   "src": "replay",
+   "leader": "ch_break",
+   "leader_ret_pct": 42.11,
+   "leader_tied_with": [],
+   "second": "spot_ft_prem10",
+   "second_ret_pct": 37.09,
+   "third": "fade_switch",
+   "third_ret_pct": 32.93,
+   "books_up": 77,
+   "books_down": 27,
+   "books_flat_or_no_trade": 16,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 100,
+     "ret_pct": -3.83,
+     "trades": 4
+    },
+    "apex_edge": {
+     "rank": 12,
+     "ret_pct": 16.86,
+     "trades": 4
+    },
+    "spot_orb45": {
+     "rank": 9,
+     "ret_pct": 16.95,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 106,
+     "ret_pct": -5.62,
+     "trades": 1
+    }
+   }
+  },
+  {
+   "day": "2026-10-23",
+   "src": "replay",
+   "leader": "edge_gate_only",
+   "leader_ret_pct": 152.11,
+   "leader_tied_with": [
+    "spot_dual_lvl"
+   ],
+   "second": "spot_dual_lvl",
+   "second_ret_pct": 152.11,
+   "third": "t28_bidpile",
+   "third_ret_pct": 141.59,
+   "books_up": 79,
+   "books_down": 25,
+   "books_flat_or_no_trade": 16,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 27,
+     "ret_pct": 59.94,
+     "trades": 4
+    },
+    "apex_edge": {
+     "rank": 40,
+     "ret_pct": 50.36,
+     "trades": 7
+    },
+    "spot_orb45": {
+     "rank": 63,
+     "ret_pct": 12.09,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 57,
+     "ret_pct": 22.8,
+     "trades": 1
+    }
+   }
+  },
+  {
+   "day": "2026-10-26",
+   "src": "replay",
+   "leader": "thr_sis",
+   "leader_ret_pct": 285.2,
+   "leader_tied_with": [],
+   "second": "c20_9e",
+   "second_ret_pct": 217.16,
+   "third": "c20_9h",
+   "third_ret_pct": 217.16,
+   "books_up": 70,
+   "books_down": 32,
+   "books_flat_or_no_trade": 18,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 2,
+     "ret_pct": 217.16,
+     "trades": 4
+    },
+    "apex_edge": {
+     "rank": 103,
+     "ret_pct": -14.77,
+     "trades": 4
+    },
+    "spot_orb45": {
+     "rank": 33,
+     "ret_pct": 18.25,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 116,
+     "ret_pct": -39.57,
+     "trades": 5
+    }
+   }
+  },
+  {
+   "day": "2026-10-27",
+   "src": "replay",
+   "leader": "tp_c20_9y",
+   "leader_ret_pct": 603.31,
+   "leader_tied_with": [
+    "ts_c20_9y"
+   ],
+   "second": "ts_c20_9y",
+   "second_ret_pct": 603.31,
+   "third": "c20_9s",
+   "third_ret_pct": 532.04,
+   "books_up": 94,
+   "books_down": 16,
+   "books_flat_or_no_trade": 10,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 1,
+     "ret_pct": 603.31,
+     "trades": 13
+    },
+    "apex_edge": {
+     "rank": 73,
+     "ret_pct": 21.5,
+     "trades": 1
+    },
+    "spot_orb45": {
+     "rank": 62,
+     "ret_pct": 29.63,
+     "trades": 2
+    },
+    "noise_brk": {
+     "rank": 95,
+     "ret_pct": 0.0,
+     "trades": 0
+    }
+   }
+  },
+  {
+   "day": "2026-10-28",
+   "src": "replay",
+   "leader": "c20_9v",
+   "leader_ret_pct": 80.57,
+   "leader_tied_with": [],
+   "second": "pgb_c20_9y",
+   "second_ret_pct": 59.98,
+   "third": "c20_9e",
+   "third_ret_pct": 53.86,
+   "books_up": 37,
+   "books_down": 50,
+   "books_flat_or_no_trade": 33,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 15,
+     "ret_pct": 34.84,
+     "trades": 5
+    },
+    "apex_edge": {
+     "rank": 96,
+     "ret_pct": -19.57,
+     "trades": 5
+    },
+    "spot_orb45": {
+     "rank": 17,
+     "ret_pct": 33.38,
+     "trades": 2
+    },
+    "noise_brk": {
+     "rank": 79,
+     "ret_pct": -3.63,
+     "trades": 3
+    }
+   }
+  },
+  {
+   "day": "2026-10-29",
+   "src": "replay",
+   "leader": "c20_9s",
+   "leader_ret_pct": 59.94,
+   "leader_tied_with": [],
+   "second": "st15_c20_9y",
+   "second_ret_pct": 48.47,
+   "third": "ts_c20_9y",
+   "third_ret_pct": 48.47,
+   "books_up": 77,
+   "books_down": 27,
+   "books_flat_or_no_trade": 16,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 2,
+     "ret_pct": 48.47,
+     "trades": 4
+    },
+    "apex_edge": {
+     "rank": 45,
+     "ret_pct": 6.65,
+     "trades": 3
+    },
+    "spot_orb45": {
+     "rank": 24,
+     "ret_pct": 15.36,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 23,
+     "ret_pct": 19.86,
+     "trades": 3
+    }
+   }
+  },
+  {
+   "day": "2026-10-30",
+   "src": "replay",
+   "leader": "t28_fwd",
+   "leader_ret_pct": 40.05,
+   "leader_tied_with": [],
+   "second": "fade_switch_r002",
+   "second_ret_pct": 28.44,
+   "third": "adv_expand",
+   "third_ret_pct": 25.6,
+   "books_up": 23,
+   "books_down": 70,
+   "books_flat_or_no_trade": 27,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 56,
+     "ret_pct": -2.2,
+     "trades": 2
+    },
+    "apex_edge": {
+     "rank": 84,
+     "ret_pct": -11.45,
+     "trades": 4
+    },
+    "spot_orb45": {
+     "rank": 15,
+     "ret_pct": 8.92,
+     "trades": 2
+    },
+    "noise_brk": {
+     "rank": 24,
+     "ret_pct": 0.0,
+     "trades": 0
+    }
+   }
+  },
+  {
+   "day": "2026-11-02",
+   "src": "replay",
+   "leader": "thr_sis",
+   "leader_ret_pct": 94.25,
+   "leader_tied_with": [],
+   "second": "c20_9s",
+   "second_ret_pct": 64.35,
+   "third": "thr_hw",
+   "third_ret_pct": 58.28,
+   "books_up": 56,
+   "books_down": 51,
+   "books_flat_or_no_trade": 13,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 5,
+     "ret_pct": 41.58,
+     "trades": 4
+    },
+    "apex_edge": {
+     "rank": 4,
+     "ret_pct": 42.52,
+     "trades": 2
+    },
+    "spot_orb45": {
+     "rank": 116,
+     "ret_pct": -34.19,
+     "trades": 2
+    },
+    "noise_brk": {
+     "rank": 107,
+     "ret_pct": -16.02,
+     "trades": 4
+    }
+   }
+  },
+  {
+   "day": "2026-11-03",
+   "src": "replay",
+   "leader": "p02_clock",
+   "leader_ret_pct": 145.84,
+   "leader_tied_with": [],
+   "second": "spot_pb45",
+   "second_ret_pct": 32.93,
+   "third": "spot_pb45_r002",
+   "third_ret_pct": 32.93,
+   "books_up": 15,
+   "books_down": 89,
+   "books_flat_or_no_trade": 16,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 34,
+     "ret_pct": -2.36,
+     "trades": 9
+    },
+    "apex_edge": {
+     "rank": 53,
+     "ret_pct": -9.65,
+     "trades": 1
+    },
+    "spot_orb45": {
+     "rank": 6,
+     "ret_pct": 11.41,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 16,
+     "ret_pct": 0.0,
+     "trades": 0
+    }
+   }
+  },
+  {
+   "day": "2026-11-04",
+   "src": "replay",
+   "leader": "spot_dual",
+   "leader_ret_pct": 46.92,
+   "leader_tied_with": [
+    "spot_pb45"
+   ],
+   "second": "spot_pb45",
+   "second_ret_pct": 46.92,
+   "third": "t28_core",
+   "third_ret_pct": 28.31,
+   "books_up": 45,
+   "books_down": 53,
+   "books_flat_or_no_trade": 22,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 107,
+     "ret_pct": -26.68,
+     "trades": 5
+    },
+    "apex_edge": {
+     "rank": 33,
+     "ret_pct": 17.63,
+     "trades": 1
+    },
+    "spot_orb45": {
+     "rank": 46,
+     "ret_pct": 0.0,
+     "trades": 0
+    },
+    "noise_brk": {
+     "rank": 91,
+     "ret_pct": -13.32,
+     "trades": 3
+    }
+   }
+  },
+  {
+   "day": "2026-11-05",
+   "src": "replay",
+   "leader": "sq_expand",
+   "leader_ret_pct": 43.42,
+   "leader_tied_with": [],
+   "second": "noise_brk",
+   "second_ret_pct": 38.19,
+   "third": "t28_fill",
+   "third_ret_pct": 36.86,
+   "books_up": 25,
+   "books_down": 63,
+   "books_flat_or_no_trade": 32,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 67,
+     "ret_pct": -5.46,
+     "trades": 2
+    },
+    "apex_edge": {
+     "rank": 85,
+     "ret_pct": -7.76,
+     "trades": 2
+    },
+    "spot_orb45": {
+     "rank": 8,
+     "ret_pct": 19.69,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 2,
+     "ret_pct": 38.19,
+     "trades": 2
+    }
+   }
+  },
+  {
+   "day": "2026-11-06",
+   "src": "replay",
+   "leader": "thr_hw",
+   "leader_ret_pct": 283.09,
+   "leader_tied_with": [],
+   "second": "adv_expand",
+   "second_ret_pct": 109.24,
+   "third": "c20_9v",
+   "third_ret_pct": 95.4,
+   "books_up": 72,
+   "books_down": 21,
+   "books_flat_or_no_trade": 27,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 6,
+     "ret_pct": 94.24,
+     "trades": 3
+    },
+    "apex_edge": {
+     "rank": 61,
+     "ret_pct": 9.47,
+     "trades": 3
+    },
+    "spot_orb45": {
+     "rank": 63,
+     "ret_pct": 8.94,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 60,
+     "ret_pct": 9.91,
+     "trades": 4
+    }
+   }
+  },
+  {
+   "day": "2026-11-09",
+   "src": "replay",
+   "leader": "spot_ft_prem10",
+   "leader_ret_pct": 193.04,
+   "leader_tied_with": [],
+   "second": "t28_st20",
+   "second_ret_pct": 166.96,
+   "third": "t28_tt8",
+   "third_ret_pct": 116.82,
+   "books_up": 83,
+   "books_down": 27,
+   "books_flat_or_no_trade": 10,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 22,
+     "ret_pct": 84.43,
+     "trades": 20
+    },
+    "apex_edge": {
+     "rank": 100,
+     "ret_pct": -10.01,
+     "trades": 1
+    },
+    "spot_orb45": {
+     "rank": 79,
+     "ret_pct": 5.4,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 84,
+     "ret_pct": 0.0,
+     "trades": 0
+    }
+   }
+  },
+  {
+   "day": "2026-11-11",
+   "src": "replay",
+   "leader": "edge_bracket_only",
+   "leader_ret_pct": 35.55,
+   "leader_tied_with": [],
+   "second": "spot_dual",
+   "second_ret_pct": 34.84,
+   "third": "spot_dual_rg",
+   "third_ret_pct": 34.84,
+   "books_up": 51,
+   "books_down": 50,
+   "books_flat_or_no_trade": 19,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 76,
+     "ret_pct": -0.59,
+     "trades": 3
+    },
+    "apex_edge": {
+     "rank": 24,
+     "ret_pct": 16.01,
+     "trades": 3
+    },
+    "spot_orb45": {
+     "rank": 19,
+     "ret_pct": 17.45,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 104,
+     "ret_pct": -7.21,
+     "trades": 2
+    }
+   }
+  },
+  {
+   "day": "2026-11-12",
+   "src": "replay",
+   "leader": "n01_ctl_price",
+   "leader_ret_pct": 19.92,
+   "leader_tied_with": [
+    "n01_ctl_price_ind"
+   ],
+   "second": "n01_ctl_price_ind",
+   "second_ret_pct": 19.92,
+   "third": "n02_ctl_mr",
+   "third_ret_pct": 18.21,
+   "books_up": 15,
+   "books_down": 68,
+   "books_flat_or_no_trade": 37,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 75,
+     "ret_pct": -4.73,
+     "trades": 4
+    },
+    "apex_edge": {
+     "rank": 10,
+     "ret_pct": 1.13,
+     "trades": 1
+    },
+    "spot_orb45": {
+     "rank": 109,
+     "ret_pct": -18.02,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 7,
+     "ret_pct": 2.05,
+     "trades": 2
+    }
+   }
+  },
+  {
+   "day": "2026-11-13",
+   "src": "replay",
+   "leader": "n01_ctl_price",
+   "leader_ret_pct": 42.1,
+   "leader_tied_with": [
+    "n01_ctl_price_ind"
+   ],
+   "second": "n01_ctl_price_ind",
+   "second_ret_pct": 42.1,
+   "third": "spot_ft_prem10",
+   "third_ret_pct": 40.45,
+   "books_up": 20,
+   "books_down": 66,
+   "books_flat_or_no_trade": 34,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 92,
+     "ret_pct": -15.59,
+     "trades": 4
+    },
+    "apex_edge": {
+     "rank": 11,
+     "ret_pct": 6.28,
+     "trades": 2
+    },
+    "spot_orb45": {
+     "rank": 116,
+     "ret_pct": -35.76,
+     "trades": 2
+    },
+    "noise_brk": {
+     "rank": 72,
+     "ret_pct": -7.55,
+     "trades": 1
+    }
+   }
+  },
+  {
+   "day": "2026-11-16",
+   "src": "replay",
+   "leader": "n02_ctl_mr",
+   "leader_ret_pct": 113.69,
+   "leader_tied_with": [],
+   "second": "t28_fill",
+   "second_ret_pct": 74.44,
+   "third": "spot_ft_prem10",
+   "third_ret_pct": 45.32,
+   "books_up": 26,
+   "books_down": 79,
+   "books_flat_or_no_trade": 15,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 49,
+     "ret_pct": -3.42,
+     "trades": 1
+    },
+    "apex_edge": {
+     "rank": 23,
+     "ret_pct": 1.82,
+     "trades": 1
+    },
+    "spot_orb45": {
+     "rank": 114,
+     "ret_pct": -19.76,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 111,
+     "ret_pct": -15.21,
+     "trades": 1
+    }
+   }
+  },
+  {
+   "day": "2026-11-17",
+   "src": "replay",
+   "leader": "c20_8x",
+   "leader_ret_pct": 296.18,
+   "leader_tied_with": [],
+   "second": "c20_9s",
+   "second_ret_pct": 280.39,
+   "third": "c20_9v",
+   "third_ret_pct": 280.39,
+   "books_up": 74,
+   "books_down": 31,
+   "books_flat_or_no_trade": 15,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 13,
+     "ret_pct": 266.97,
+     "trades": 10
+    },
+    "apex_edge": {
+     "rank": 68,
+     "ret_pct": 8.17,
+     "trades": 2
+    },
+    "spot_orb45": {
+     "rank": 52,
+     "ret_pct": 17.06,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 75,
+     "ret_pct": 0.0,
+     "trades": 0
+    }
+   }
+  },
+  {
+   "day": "2026-11-18",
+   "src": "replay",
+   "leader": "s03_recruit",
+   "leader_ret_pct": 57.57,
+   "leader_tied_with": [],
+   "second": "t28_all",
+   "second_ret_pct": 50.05,
+   "third": "t28_core_fill",
+   "third_ret_pct": 50.05,
+   "books_up": 50,
+   "books_down": 51,
+   "books_flat_or_no_trade": 19,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 97,
+     "ret_pct": -19.44,
+     "trades": 6
+    },
+    "apex_edge": {
+     "rank": 6,
+     "ret_pct": 22.0,
+     "trades": 5
+    },
+    "spot_orb45": {
+     "rank": 39,
+     "ret_pct": 7.48,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 99,
+     "ret_pct": -20.24,
+     "trades": 2
+    }
+   }
+  },
+  {
+   "day": "2026-11-19",
+   "src": "replay",
+   "leader": "t28_fill",
+   "leader_ret_pct": 42.88,
+   "leader_tied_with": [],
+   "second": "adv_expand",
+   "second_ret_pct": 39.13,
+   "third": "noise_brk",
+   "third_ret_pct": 38.71,
+   "books_up": 62,
+   "books_down": 31,
+   "books_flat_or_no_trade": 27,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 15,
+     "ret_pct": 15.24,
+     "trades": 1
+    },
+    "apex_edge": {
+     "rank": 39,
+     "ret_pct": 6.35,
+     "trades": 2
+    },
+    "spot_orb45": {
+     "rank": 33,
+     "ret_pct": 12.02,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 3,
+     "ret_pct": 38.71,
+     "trades": 3
+    }
+   }
+  },
+  {
+   "day": "2026-11-20",
+   "src": "replay",
+   "leader": "apex_edge",
+   "leader_ret_pct": 68.9,
+   "leader_tied_with": [
+    "edge_bracket_only"
+   ],
+   "second": "edge_bracket_only",
+   "second_ret_pct": 68.9,
+   "third": "t28_d46_fill",
+   "third_ret_pct": 58.43,
+   "books_up": 42,
+   "books_down": 50,
+   "books_flat_or_no_trade": 28,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 85,
+     "ret_pct": -13.28,
+     "trades": 2
+    },
+    "apex_edge": {
+     "rank": 1,
+     "ret_pct": 68.9,
+     "trades": 3
+    },
+    "spot_orb45": {
+     "rank": 27,
+     "ret_pct": 23.13,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 33,
+     "ret_pct": 16.98,
+     "trades": 1
+    }
+   }
+  },
+  {
+   "day": "2026-11-23",
+   "src": "replay",
+   "leader": "p02_ctl_mom",
+   "leader_ret_pct": 132.67,
+   "leader_tied_with": [],
+   "second": "p02_clock",
+   "second_ret_pct": 88.95,
+   "third": "s01_transmit",
+   "third_ret_pct": 82.43,
+   "books_up": 55,
+   "books_down": 51,
+   "books_flat_or_no_trade": 14,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 114,
+     "ret_pct": -74.04,
+     "trades": 24
+    },
+    "apex_edge": {
+     "rank": 9,
+     "ret_pct": 24.35,
+     "trades": 3
+    },
+    "spot_orb45": {
+     "rank": 31,
+     "ret_pct": 11.26,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 56,
+     "ret_pct": 0.0,
+     "trades": 0
+    }
+   }
+  },
+  {
+   "day": "2026-11-25",
+   "src": "replay",
+   "leader": "t28_d46",
+   "leader_ret_pct": 169.94,
+   "leader_tied_with": [],
+   "second": "lvl_trail_be",
+   "second_ret_pct": 135.79,
+   "third": "edge_gate_trail",
+   "third_ret_pct": 122.7,
+   "books_up": 70,
+   "books_down": 37,
+   "books_flat_or_no_trade": 13,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 35,
+     "ret_pct": 24.42,
+     "trades": 6
+    },
+    "apex_edge": {
+     "rank": 32,
+     "ret_pct": 46.45,
+     "trades": 5
+    },
+    "spot_orb45": {
+     "rank": 66,
+     "ret_pct": 4.11,
+     "trades": 2
+    },
+    "noise_brk": {
+     "rank": 47,
+     "ret_pct": 10.63,
+     "trades": 3
+    }
+   }
+  },
+  {
+   "day": "2026-11-26",
+   "src": "replay",
+   "leader": "fx_c20_9y",
+   "leader_ret_pct": 32.63,
+   "leader_tied_with": [],
+   "second": "adv_expand",
+   "second_ret_pct": 26.78,
+   "third": "c20_9t",
+   "third_ret_pct": 25.02,
+   "books_up": 30,
+   "books_down": 65,
+   "books_flat_or_no_trade": 25,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 4,
+     "ret_pct": 19.3,
+     "trades": 3
+    },
+    "apex_edge": {
+     "rank": 20,
+     "ret_pct": 13.64,
+     "trades": 4
+    },
+    "spot_orb45": {
+     "rank": 25,
+     "ret_pct": 7.99,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 31,
+     "ret_pct": 0.0,
+     "trades": 0
+    }
+   }
+  },
+  {
+   "day": "2026-11-27",
+   "src": "replay",
+   "leader": "fade_switch_r002",
+   "leader_ret_pct": 112.93,
+   "leader_tied_with": [],
+   "second": "fade_switch",
+   "second_ret_pct": 67.1,
+   "third": "spot_dual",
+   "third_ret_pct": 35.12,
+   "books_up": 40,
+   "books_down": 60,
+   "books_flat_or_no_trade": 20,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 11,
+     "ret_pct": 13.15,
+     "trades": 1
+    },
+    "apex_edge": {
+     "rank": 21,
+     "ret_pct": 11.04,
+     "trades": 5
+    },
+    "spot_orb45": {
+     "rank": 29,
+     "ret_pct": 4.6,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 89,
+     "ret_pct": -15.56,
+     "trades": 5
+    }
+   }
+  },
+  {
+   "day": "2026-11-30",
+   "src": "live",
+   "leader": "sq_expand",
+   "leader_ret_pct": 62.22,
+   "leader_tied_with": [],
+   "second": "thr_hw",
+   "second_ret_pct": 46.89,
+   "third": "p05_adaptive",
+   "third_ret_pct": 44.82,
+   "books_up": 23,
+   "books_down": 42,
+   "books_flat_or_no_trade": 55,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 24,
+     "ret_pct": 0.0,
+     "trades": 0
+    },
+    "apex_edge": {
+     "rank": 24,
+     "ret_pct": 0.0,
+     "trades": 0
+    },
+    "spot_orb45": {
+     "rank": 14,
+     "ret_pct": 7.57,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 7,
+     "ret_pct": 11.98,
+     "trades": 5
+    }
+   }
+  },
+  {
+   "day": "2026-12-01",
+   "src": "live",
+   "leader": "tp_c20_9y",
+   "leader_ret_pct": 149.34,
+   "leader_tied_with": [
+    "ts_c20_9y"
+   ],
+   "second": "ts_c20_9y",
+   "second_ret_pct": 149.34,
+   "third": "fr_c20_9y",
+   "third_ret_pct": 134.74,
+   "books_up": 38,
+   "books_down": 63,
+   "books_flat_or_no_trade": 19,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 1,
+     "ret_pct": 149.34,
+     "trades": 17
+    },
+    "apex_edge": {
+     "rank": 39,
+     "ret_pct": 0.0,
+     "trades": 0
+    },
+    "spot_orb45": {
+     "rank": 95,
+     "ret_pct": -19.46,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 39,
+     "ret_pct": 0.0,
+     "trades": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-02",
+   "src": "live",
+   "leader": "noise_brk",
+   "leader_ret_pct": 21.39,
+   "leader_tied_with": [],
+   "second": "t28_core_fill",
+   "second_ret_pct": 18.12,
+   "third": "t28_d46_fill",
+   "third_ret_pct": 18.12,
+   "books_up": 32,
+   "books_down": 68,
+   "books_flat_or_no_trade": 20,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 75,
+     "ret_pct": -4.11,
+     "trades": 3
+    },
+    "apex_edge": {
+     "rank": 33,
+     "ret_pct": 0.0,
+     "trades": 0
+    },
+    "spot_orb45": {
+     "rank": 22,
+     "ret_pct": 4.6,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 1,
+     "ret_pct": 21.39,
+     "trades": 2
+    }
+   }
+  },
+  {
+   "day": "2026-12-03",
+   "src": "live",
+   "leader": "n06_ctl_breadth",
+   "leader_ret_pct": 39.75,
+   "leader_tied_with": [],
+   "second": "rev_fbreak",
+   "second_ret_pct": 18.7,
+   "third": "p02_ctl_mom",
+   "third_ret_pct": 14.77,
+   "books_up": 9,
+   "books_down": 30,
+   "books_flat_or_no_trade": 81,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 114,
+     "ret_pct": -15.06,
+     "trades": 2
+    },
+    "apex_edge": {
+     "rank": 10,
+     "ret_pct": 0.0,
+     "trades": 0
+    },
+    "spot_orb45": {
+     "rank": 10,
+     "ret_pct": 0.0,
+     "trades": 0
+    },
+    "noise_brk": {
+     "rank": 10,
+     "ret_pct": 0.0,
+     "trades": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-04",
+   "src": "live",
+   "leader": "fade_switch_r002",
+   "leader_ret_pct": 85.91,
+   "leader_tied_with": [],
+   "second": "n06_ctl_breadth",
+   "second_ret_pct": 79.05,
+   "third": "p05_adaptive",
+   "third_ret_pct": 36.16,
+   "books_up": 16,
+   "books_down": 92,
+   "books_flat_or_no_trade": 12,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 53,
+     "ret_pct": -9.44,
+     "trades": 4
+    },
+    "apex_edge": {
+     "rank": 16,
+     "ret_pct": 0.18,
+     "trades": 4
+    },
+    "spot_orb45": {
+     "rank": 8,
+     "ret_pct": 7.44,
+     "trades": 2
+    },
+    "noise_brk": {
+     "rank": 13,
+     "ret_pct": 2.52,
+     "trades": 1
+    }
+   }
+  },
+  {
+   "day": "2026-12-07",
+   "src": "live",
+   "leader": "p02_ctl_mom",
+   "leader_ret_pct": 50.37,
+   "leader_tied_with": [],
+   "second": "n06_ctl_breadth",
+   "second_ret_pct": 35.88,
+   "third": "fx_c20_9y",
+   "third_ret_pct": 24.76,
+   "books_up": 18,
+   "books_down": 72,
+   "books_flat_or_no_trade": 30,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 57,
+     "ret_pct": -3.16,
+     "trades": 2
+    },
+    "apex_edge": {
+     "rank": 6,
+     "ret_pct": 18.69,
+     "trades": 1
+    },
+    "spot_orb45": {
+     "rank": 66,
+     "ret_pct": -10.03,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 19,
+     "ret_pct": 0.0,
+     "trades": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-08",
+   "src": "live",
+   "leader": "fade_switch",
+   "leader_ret_pct": 99.67,
+   "leader_tied_with": [
+    "fade_switch_r002"
+   ],
+   "second": "fade_switch_r002",
+   "second_ret_pct": 99.67,
+   "third": "p02_top1",
+   "third_ret_pct": 95.74,
+   "books_up": 58,
+   "books_down": 54,
+   "books_flat_or_no_trade": 8,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 92,
+     "ret_pct": -15.33,
+     "trades": 18
+    },
+    "apex_edge": {
+     "rank": 51,
+     "ret_pct": 15.15,
+     "trades": 4
+    },
+    "spot_orb45": {
+     "rank": 4,
+     "ret_pct": 92.06,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 59,
+     "ret_pct": 0.0,
+     "trades": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-09",
+   "src": "live",
+   "leader": "rev_fbreak",
+   "leader_ret_pct": 19.09,
+   "leader_tied_with": [],
+   "second": "ch_break",
+   "second_ret_pct": 15.61,
+   "third": "t28_core_fill",
+   "third_ret_pct": 13.28,
+   "books_up": 33,
+   "books_down": 64,
+   "books_flat_or_no_trade": 23,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 94,
+     "ret_pct": -12.69,
+     "trades": 5
+    },
+    "apex_edge": {
+     "rank": 34,
+     "ret_pct": 0.0,
+     "trades": 0
+    },
+    "spot_orb45": {
+     "rank": 23,
+     "ret_pct": 2.82,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 27,
+     "ret_pct": 2.15,
+     "trades": 3
+    }
+   }
+  },
+  {
+   "day": "2026-12-10",
+   "src": "live",
+   "leader": "c20_8x",
+   "leader_ret_pct": 46.41,
+   "leader_tied_with": [],
+   "second": "c20_9v",
+   "second_ret_pct": 35.34,
+   "third": "c20_9e",
+   "third_ret_pct": 31.45,
+   "books_up": 32,
+   "books_down": 61,
+   "books_flat_or_no_trade": 27,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 12,
+     "ret_pct": 17.89,
+     "trades": 2
+    },
+    "apex_edge": {
+     "rank": 86,
+     "ret_pct": -9.19,
+     "trades": 1
+    },
+    "spot_orb45": {
+     "rank": 90,
+     "ret_pct": -9.44,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 33,
+     "ret_pct": 0.0,
+     "trades": 0
+    }
+   }
+  },
+  {
+   "day": "2026-12-11",
+   "src": "live",
+   "leader": "c20_9s",
+   "leader_ret_pct": 58.94,
+   "leader_tied_with": [
+    "c20_9x_r004"
+   ],
+   "second": "c20_9x_r004",
+   "second_ret_pct": 58.94,
+   "third": "sq_expand",
+   "third_ret_pct": 57.74,
+   "books_up": 40,
+   "books_down": 53,
+   "books_flat_or_no_trade": 27,
+   "account_books": {
+    "ts_c20_9y": {
+     "rank": 101,
+     "ret_pct": -12.64,
+     "trades": 3
+    },
+    "apex_edge": {
+     "rank": 34,
+     "ret_pct": 3.31,
+     "trades": 3
+    },
+    "spot_orb45": {
+     "rank": 27,
+     "ret_pct": 15.33,
+     "trades": 1
+    },
+    "noise_brk": {
+     "rank": 37,
+     "ret_pct": 1.92,
+     "trades": 3
+    }
+   }
+  }
+ ],
+ "lead_count": {
+  "fade_switch_r002": 2.5,
+  "c20_8x": 2.0,
+  "p02_ctl_mom": 2.0,
+  "sq_expand": 2.0,
+  "thr_sis": 2.0,
+  "c20_9s": 1.5,
+  "edge_bracket_only": 1.5,
+  "c20_9v": 1.0,
+  "ch_break": 1.0,
+  "fx_c20_9y": 1.0,
+  "n01_ctl_price": 1.0,
+  "n01_ctl_price_ind": 1.0,
+  "n02_ctl_mr": 1.0,
+  "n06_ctl_breadth": 1.0,
+  "noise_brk": 1.0,
+  "p02_clock": 1.0,
+  "rev_fbreak": 1.0,
+  "s03_recruit": 1.0,
+  "spot_ft_prem10": 1.0,
+  "t28_d46": 1.0,
+  "t28_fill": 1.0,
+  "t28_fwd": 1.0,
+  "thr_hw": 1.0,
+  "tp_c20_9y": 1.0,
+  "ts_c20_9y": 1.0,
+  "apex_edge": 0.5,
+  "c20_9x_r004": 0.5,
+  "edge_gate_only": 0.5,
+  "fade_switch": 0.5,
+  "spot_dual": 0.5,
+  "spot_dual_lvl": 0.5,
+  "spot_pb45": 0.5,
+  "t28_all": 0.5,
+  "t28_core_fill": 0.5
+ },
+ "top3_count": {
+  "c20_9s": 7,
+  "c20_9v": 6,
+  "c20_9x": 5,
+  "pgb_c20_9y": 5,
+  "adv_expand": 4,
+  "c20_9y": 4,
+  "fade_switch_r002": 4,
+  "fr_c20_9y": 4,
+  "lw_c20_9y": 4,
+  "rx_c20_9y": 4,
+  "spot_ft_prem10": 4,
+  "spot_pb45": 4,
+  "st15_c20_9y": 4,
+  "t28_core_fill": 4,
+  "t28_d46_fill": 4,
+  "tp_c20_9y": 4,
+  "ts_c20_9y": 4,
+  "c20_9e": 3,
+  "c20_9h": 3,
+  "c20_9x_r004": 3,
+  "fade_switch": 3,
+  "fx_c20_9y": 3,
+  "n06_ctl_breadth": 3,
+  "noise_brk": 3,
+  "p02_ctl_mom": 3,
+  "spot_dual": 3,
+  "sq_expand": 3,
+  "t28_fill": 3,
+  "thr_hw": 3,
+  "c20_8x": 2,
+  "c20_9x_r002": 2,
+  "ch_break": 2,
+  "edge_bracket_only": 2,
+  "n01_ctl_price": 2,
+  "n01_ctl_price_ind": 2,
+  "n02_ctl_mr": 2,
+  "p02_clock": 2,
+  "p05_adaptive": 2,
+  "pm_c20_9y": 2,
+  "rev_fbreak": 2,
+  "spot_dual_rg": 2,
+  "t28_all": 2,
+  "t28_bidpile": 2,
+  "t28_d46": 2,
+  "t28_st20": 2,
+  "thr_sis": 2,
+  "apex_edge": 1,
+  "c20_9t": 1,
+  "edge_gate_only": 1,
+  "edge_gate_trail": 1,
+  "lvl_trail": 1,
+  "lvl_trail_be": 1,
+  "lvl_trail_re": 1,
+  "p02_top1": 1,
+  "s01_transmit": 1,
+  "s03_recruit": 1,
+  "spot_dual_lvl": 1,
+  "spot_pb45_r002": 1,
+  "t28_cheapK": 1,
+  "t28_core": 1,
+  "t28_fwd": 1,
+  "t28_gap": 1,
+  "t28_gap_ts": 1,
+  "t28_ivfall": 1,
+  "t28_nohigh": 1,
+  "t28_ts": 1,
+  "t28_tt8": 1
+ },
+ "leader_family_count": {
+  "t28 family": 4,
+  "other shadow book": 16,
+  "Pullback family/other shadow book": 1,
+  "Leader family": 6,
+  "Forecast family": 3,
+  "Pullback family": 2,
+  "Fade family": 3,
+  "Breakout book": 1
+ },
+ "books_per_family": {
+  "other shadow book": 61,
+  "Pullback family": 5,
+  "Leader family": 18,
+  "Fade family": 7,
+  "Breakout book": 1,
+  "Forecast family": 4,
+  "Opening-range family": 4,
+  "t28 family": 20
+ },
+ "leaders_first18": {
+  "thr_sis": 2,
+  "n01_ctl_price": 2,
+  "t28_all": 1,
+  "ch_break": 1,
+  "edge_gate_only": 1,
+  "tp_c20_9y": 1,
+  "c20_9v": 1,
+  "c20_9s": 1,
+  "t28_fwd": 1,
+  "p02_clock": 1,
+  "spot_dual": 1,
+  "sq_expand": 1,
+  "thr_hw": 1,
+  "spot_ft_prem10": 1,
+  "edge_bracket_only": 1,
+  "n02_ctl_mr": 1
+ },
+ "leaders_last18": {
+  "c20_8x": 2,
+  "p02_ctl_mom": 2,
+  "fade_switch_r002": 2,
+  "s03_recruit": 1,
+  "t28_fill": 1,
+  "apex_edge": 1,
+  "t28_d46": 1,
+  "fx_c20_9y": 1,
+  "sq_expand": 1,
+  "tp_c20_9y": 1,
+  "noise_brk": 1,
+  "n06_ctl_breadth": 1,
+  "fade_switch": 1,
+  "rev_fbreak": 1,
+  "c20_9s": 1
+ },
+ "leaders_replay": {
+  "thr_sis": 2,
+  "n01_ctl_price": 2,
+  "t28_all": 1,
+  "ch_break": 1,
+  "edge_gate_only": 1,
+  "tp_c20_9y": 1,
+  "c20_9v": 1,
+  "c20_9s": 1,
+  "t28_fwd": 1,
+  "p02_clock": 1,
+  "spot_dual": 1,
+  "sq_expand": 1,
+  "thr_hw": 1,
+  "spot_ft_prem10": 1,
+  "edge_bracket_only": 1,
+  "n02_ctl_mr": 1,
+  "c20_8x": 1,
+  "s03_recruit": 1,
+  "t28_fill": 1,
+  "apex_edge": 1,
+  "p02_ctl_mom": 1,
+  "t28_d46": 1,
+  "fx_c20_9y": 1,
+  "fade_switch_r002": 1
+ },
+ "leaders_live": {
+  "sq_expand": 1,
+  "tp_c20_9y": 1,
+  "noise_brk": 1,
+  "n06_ctl_breadth": 1,
+  "fade_switch_r002": 1,
+  "p02_ctl_mom": 1,
+  "fade_switch": 1,
+  "rev_fbreak": 1,
+  "c20_8x": 1,
+  "c20_9s": 1
+ },
+ "rank_correlation": {
+  "first18_vs_last18": {
+   "rho": 0.349,
+   "p": 9.5e-05
+  },
+  "replay26_vs_live10": {
+   "rho": 0.07,
+   "p": 0.45
+  }
+ },
+ "overlap": {
+  "top20_first18_also_top20_last18": 9,
+  "top20_replay_also_top20_live": 10,
+  "top10_first18": [
+   "ts_c20_9y",
+   "st15_c20_9y",
+   "tp_c20_9y",
+   "pgb_c20_9y",
+   "rx_c20_9y",
+   "fr_c20_9y",
+   "c20_9y",
+   "lw_c20_9y",
+   "c20_9s",
+   "c20_9v"
+  ],
+  "top10_last18": [
+   "apex_edge",
+   "fade_switch_r002",
+   "spot_orb45",
+   "spot_orb45_r005",
+   "t28_tt8",
+   "spot_orb45_r003",
+   "pm_c20_9y",
+   "edge_bracket_only",
+   "pgb_c20_9y",
+   "c20_9y"
+  ],
+  "top10_replay26": [
+   "ts_c20_9y",
+   "st15_c20_9y",
+   "pgb_c20_9y",
+   "tp_c20_9y",
+   "rx_c20_9y",
+   "fr_c20_9y",
+   "c20_9y",
+   "lw_c20_9y",
+   "c20_9v",
+   "c20_9s"
+  ],
+  "top10_live10": [
+   "fade_switch_r002",
+   "pm_c20_9y",
+   "p05_adaptive",
+   "c20_9s",
+   "fade_switch",
+   "c20_9x_r004",
+   "c20_9x_r002",
+   "p02_ctl_mom",
+   "c20_9y",
+   "lw_c20_9y"
+  ]
+ },
+ "exit_twin_check_top15": {
+  "pgb_c20_9y": {
+   "trades_keys": 192,
+   "share_same_entry_as_c20_9y": 1.0
+  },
+  "rx_c20_9y": {
+   "trades_keys": 193,
+   "share_same_entry_as_c20_9y": 0.995
+  },
+  "st15_c20_9y": {
+   "trades_keys": 203,
+   "share_same_entry_as_c20_9y": 0.941
+  },
+  "ts_c20_9y": {
+   "trades_keys": 205,
+   "share_same_entry_as_c20_9y": 0.932
+  },
+  "c20_9y": {
+   "trades_keys": 192,
+   "share_same_entry_as_c20_9y": 1.0
+  },
+  "lw_c20_9y": {
+   "trades_keys": 192,
+   "share_same_entry_as_c20_9y": 1.0
+  },
+  "fr_c20_9y": {
+   "trades_keys": 192,
+   "share_same_entry_as_c20_9y": 1.0
+  },
+  "tp_c20_9y": {
+   "trades_keys": 194,
+   "share_same_entry_as_c20_9y": 0.99
+  },
+  "c20_9s": {
+   "trades_keys": 194,
+   "share_same_entry_as_c20_9y": 0.861
+  },
+  "pm_c20_9y": {
+   "trades_keys": 173,
+   "share_same_entry_as_c20_9y": 1.0
+  },
+  "c20_9v": {
+   "trades_keys": 214,
+   "share_same_entry_as_c20_9y": 0.874
+  },
+  "c20_9x": {
+   "trades_keys": 211,
+   "share_same_entry_as_c20_9y": 0.882
+  },
+  "c20_9x_r004": {
+   "trades_keys": 162,
+   "share_same_entry_as_c20_9y": 0.895
+  },
+  "fx_c20_9y": {
+   "trades_keys": 297,
+   "share_same_entry_as_c20_9y": 0.613
+  },
+  "t28_ts": {
+   "trades_keys": 241,
+   "share_same_entry_as_c20_9y": 0.033
+  }
+ },
+ "runtime_s": 4.2
+}

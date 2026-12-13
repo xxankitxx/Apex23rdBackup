@@ -1,0 +1,54 @@
+approach minutes: 4466 (near <= 25 points, moved >= 5 toward the level in 10 minutes)
+== futures book and flow at the approach: real wall against placebo levels. Differences are day-bootstrap 90 % intervals ==
+
+   -- discovery normal days --
+   both sides: half50 1075 minutes on 18 days (median OI at the level 5.0 M = 42 % of the wall); real 197 minutes on 8 days (median OI at the level 19.0 M = 100 % of the wall); round100 866 minutes on 17 days (median OI at the level 8.6 M = 68 % of the wall)
+      A_book   real     -0.039 (days + 0/8 p=0.01) | - round100 -0.012 [-0.039,+0.010] same-day 3/7 p=1.00 | - half50 -0.008 [-0.032,+0.012] same-day 4/8 p=1.00
+      A_units  real    -21,649 (days + 0/8 p=0.01) | - round100 -8,641 [-20,325,+1,814] same-day 3/7 p=1.00 | - half50 -5,612 [-15,858,+3,045] same-day 3/8 p=0.73
+      A_top    real     +0.080 (days + 6/8 p=0.29) | - round100 +0.038 [-0.022,+0.109] same-day 4/7 p=1.00 | - half50 +0.036 [-0.025,+0.103] same-day 6/8 p=0.29
+      A_flow   real    -15,241 (days + 0/8 p=0.01) | - round100 -118 [-6,384,+5,508] same-day 4/7 p=1.00 | - half50 -3,137 [-8,708,+1,671] same-day 4/8 p=1.00
+      rev_15   real    -16.462 (days + 2/8 p=0.29) | - round100 -18.298 [-35.580,-2.401] same-day 1/7 p=0.12 | - half50 -12.839 [-32.194,+5.258] same-day 4/8 p=1.00
+      rev_30   real    -10.835 (days + 3/8 p=0.73) | - round100 -12.866 [-42.089,+15.594] same-day 2/7 p=0.45 | - half50 -3.974 [-37.945,+28.628] same-day 4/8 p=1.00
+      broke_15 real     +0.678 (days + 7/7 p=0.02) | - round100 +0.103 [-0.126,+0.315] same-day 5/7 p=0.45 | - half50 +0.071 [-0.139,+0.262] same-day 6/8 p=0.29
+   call wall (from below): half50 554 minutes on 18 days (median OI at the level 5.8 M = 44 % of the wall); real 63 minutes on 4 days (median OI at the level 21.0 M = 100 % of the wall); round100 484 minutes on 16 days (median OI at the level 9.0 M = 64 % of the wall)
+      A_book   real     -0.013 (days + 1/4 p=0.62) | - round100 +0.005 [-0.011,+0.023] same-day 1/2 p=1.00 | - half50 +0.023 [+0.004,+0.047] same-day 2/4 p=1.00
+      A_units  real     -9,957 (days + 1/4 p=0.62) | - round100 +100 [-9,773,+11,103] same-day 0/2 p=0.50 | - half50 +9,932 [-1,191,+23,800] same-day 1/4 p=0.62
+      A_top    real     +0.007 (days + 2/4 p=1.00) | - round100 -0.048 [-0.102,+0.004] same-day 1/2 p=1.00 | - half50 -0.030 [-0.077,+0.016] same-day 2/4 p=1.00
+      A_flow   real    -10,507 (days + 1/4 p=0.62) | - round100 +829 [-6,950,+10,789] same-day 0/2 p=0.50 | - half50 -2,164 [-9,289,+6,575] same-day 1/4 p=0.62
+      rev_15   real    -12.274 (days + 1/4 p=0.62) | - round100 -11.173 [-24.763,+2.977] same-day 0/2 p=0.50 | - half50 -8.620 [-23.485,+5.256] same-day 3/4 p=0.62
+      rev_30   real    -10.065 (days + 1/4 p=0.62) | - round100 -6.572 [-23.347,+11.564] same-day 0/2 p=0.50 | - half50 -1.761 [-17.443,+14.009] same-day 3/4 p=0.62
+      broke_15 real     +0.709 (days + 4/4 p=0.12) | - round100 +0.150 [-0.193,+0.389] same-day 2/2 p=0.50 | - half50 +0.070 [-0.226,+0.302] same-day 2/4 p=1.00
+   put wall (from above): half50 521 minutes on 18 days (median OI at the level 4.6 M = 41 % of the wall); real 134 minutes on 8 days (median OI at the level 18.1 M = 100 % of the wall); round100 382 minutes on 17 days (median OI at the level 7.7 M = 79 % of the wall)
+      A_book   real     -0.039 (days + 0/8 p=0.01) | - round100 -0.005 [-0.033,+0.019] same-day 5/7 p=0.45 | - half50 -0.008 [-0.030,+0.013] same-day 3/8 p=0.73
+      A_units  real    -21,163 (days + 0/8 p=0.01) | - round100 -4,771 [-17,242,+5,921] same-day 5/7 p=0.45 | - half50 -4,930 [-14,984,+4,668] same-day 1/8 p=0.07
+      A_top    real     +0.084 (days + 6/8 p=0.29) | - round100 +0.053 [-0.018,+0.128] same-day 4/7 p=1.00 | - half50 +0.039 [-0.022,+0.102] same-day 7/8 p=0.07
+      A_flow   real    -14,878 (days + 0/8 p=0.01) | - round100 +13,081 [-3,159,+37,110] same-day 3/7 p=1.00 | - half50 -116 [-6,129,+5,645] same-day 4/8 p=1.00
+      rev_15   real    -13.494 (days + 4/8 p=1.00) | - round100 -18.169 [-37.987,-1.596] same-day 3/7 p=1.00 | - half50 -13.535 [-33.961,+5.080] same-day 5/8 p=0.73
+      rev_30   real     -4.280 (days + 4/8 p=1.00) | - round100 -15.388 [-47.353,+13.151] same-day 3/7 p=1.00 | - half50 -4.914 [-40.665,+28.156] same-day 6/8 p=0.29
+      broke_15 real     +0.670 (days + 7/7 p=0.02) | - round100 +0.131 [-0.101,+0.352] same-day 4/7 p=1.00 | - half50 +0.117 [-0.103,+0.334] same-day 5/8 p=0.73
+
+   -- discovery expiry days --
+   both sides: half50 308 minutes on 5 days (median OI at the level 19.2 M = 66 % of the wall); real 174 minutes on 5 days (median OI at the level 29.3 M = 100 % of the wall); round100 118 minutes on 5 days (median OI at the level 24.0 M = 81 % of the wall)
+      A_book   real     -0.042 (days + 0/5 p=0.06) | - round100 -0.048 [-0.069,-0.028] same-day 0/5 p=0.06 | - half50 -0.011 [-0.039,+0.011] same-day 2/5 p=1.00
+      A_units  real    -16,606 (days + 0/5 p=0.06) | - round100 -16,779 [-21,558,-11,686] same-day 0/5 p=0.06 | - half50 -7,091 [-24,899,+5,427] same-day 3/5 p=1.00
+      A_top    real     -0.003 (days + 3/5 p=1.00) | - round100 +0.007 [-0.077,+0.098] same-day 3/5 p=1.00 | - half50 -0.029 [-0.105,+0.034] same-day 3/5 p=1.00
+      A_flow   real    -15,639 (days + 0/5 p=0.06) | - round100 -13,560 [-23,879,-6,278] same-day 0/5 p=0.06 | - half50 -6,918 [-17,007,-622] same-day 1/5 p=0.38
+      rev_15   real     -3.395 (days + 1/5 p=0.38) | - round100 -8.397 [-30.572,+12.393] same-day 3/5 p=1.00 | - half50 -0.900 [-10.825,+5.946] same-day 3/5 p=1.00
+      rev_30   real     -5.622 (days + 2/5 p=1.00) | - round100 -6.087 [-37.980,+24.486] same-day 3/5 p=1.00 | - half50 -4.815 [-18.545,+10.443] same-day 1/5 p=0.38
+      broke_15 real     +0.594 (days + 5/5 p=0.06) | - round100 +0.049 [-0.139,+0.288] same-day 2/5 p=1.00 | - half50 -0.089 [-0.192,+0.012] same-day 3/5 p=1.00
+   call wall (from below): half50 147 minutes on 5 days (median OI at the level 18.9 M = 66 % of the wall); real 83 minutes on 5 days (median OI at the level 32.1 M = 100 % of the wall); round100 63 minutes on 4 days (median OI at the level 21.9 M = 76 % of the wall)
+      A_book   real     -0.058 (days + 0/5 p=0.06) | - round100 -0.068 [-0.099,-0.034] same-day 1/4 p=0.62 | - half50 -0.007 [-0.057,+0.040] same-day 3/5 p=1.00
+      A_units  real    -26,625 (days + 0/5 p=0.06) | - round100 -27,471 [-40,673,-14,351] same-day 1/4 p=0.62 | - half50 -6,331 [-23,581,+10,190] same-day 3/5 p=1.00
+      A_top    real     -0.011 (days + 3/5 p=1.00) | - round100 +0.039 [-0.060,+0.130] same-day 2/4 p=1.00 | - half50 -0.076 [-0.151,-0.003] same-day 2/5 p=1.00
+      A_flow   real    -21,106 (days + 0/5 p=0.06) | - round100 -18,463 [-29,486,-8,656] same-day 0/4 p=0.12 | - half50 -10,685 [-20,875,-1,597] same-day 1/5 p=0.38
+      rev_15   real     +2.287 (days + 3/5 p=1.00) | - round100 -2.314 [-35.874,+33.705] same-day 2/4 p=1.00 | - half50 +4.715 [-3.098,+11.408] same-day 4/5 p=0.38
+      rev_30   real     +0.830 (days + 1/5 p=0.38) | - round100 +8.523 [-52.080,+64.382] same-day 2/4 p=1.00 | - half50 +1.859 [-12.679,+14.872] same-day 3/5 p=1.00
+      broke_15 real     +0.478 (days + 4/4 p=0.12) | - round100 -0.069 [-0.336,+0.241] same-day 2/4 p=1.00 | - half50 -0.202 [-0.319,-0.085] same-day 1/5 p=0.38
+   put wall (from above): half50 161 minutes on 5 days (median OI at the level 19.4 M = 66 % of the wall); real 91 minutes on 5 days (median OI at the level 26.2 M = 100 % of the wall); round100 55 minutes on 5 days (median OI at the level 31.6 M = 92 % of the wall)
+      A_book   real     -0.017 (days + 2/5 p=1.00) | - round100 -0.030 [-0.053,-0.008] same-day 1/5 p=0.38 | - half50 +0.000 [-0.032,+0.021] same-day 4/5 p=0.38
+      A_units  real       -186 (days + 2/5 p=1.00) | - round100 -3,478 [-15,220,+7,369] same-day 2/5 p=1.00 | - half50 +1,715 [-9,151,+9,756] same-day 4/5 p=0.38
+      A_top    real     +0.017 (days + 3/5 p=1.00) | - round100 -0.023 [-0.143,+0.087] same-day 2/5 p=1.00 | - half50 +0.003 [-0.068,+0.071] same-day 3/5 p=1.00
+      A_flow   real    -10,177 (days + 0/5 p=0.06) | - round100 -9,071 [-13,047,-5,204] same-day 0/5 p=0.06 | - half50 -4,325 [-11,648,+2,987] same-day 2/5 p=1.00
+      rev_15   real     -3.712 (days + 1/5 p=0.38) | - round100 -0.755 [-28.996,+24.831] same-day 2/5 p=1.00 | - half50 -6.934 [-19.493,+3.340] same-day 2/5 p=1.00
+      rev_30   real     -3.720 (days + 1/5 p=0.38) | - round100 -11.744 [-37.293,+15.427] same-day 1/5 p=0.38 | - half50 -16.195 [-40.529,+2.755] same-day 1/5 p=0.38
+      broke_15 real     +0.689 (days + 5/5 p=0.06) | - round100 +0.031 [-0.227,+0.315] same-day 2/4 p=1.00 | - half50 -0.006 [-0.265,+0.269] same-day 3/5 p=1.00

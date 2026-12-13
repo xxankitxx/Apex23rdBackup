@@ -1,0 +1,255 @@
+{
+ "desk": "dealer",
+ "title": "Where option money settles",
+ "readings": [
+  {
+   "id": "settle_level",
+   "title": "Index against the settle level",
+   "how": "The settle level (max pain) is the index level at which all open options together would be paid the least at expiry; we measure how many points the index is short of it or past it in the direction of the trade.",
+   "bins": [
+    {
+     "bin": "toward",
+     "label": "trade heads back toward the settle level (index 25+ points short of it)",
+     "disc": {
+      "n": 25,
+      "lost": 14,
+      "sum": 163.3
+     },
+     "held": {
+      "n": 19,
+      "lost": 7,
+      "sum": 127.4
+     }
+    },
+    {
+     "bin": "at",
+     "label": "index within 25 points of the settle level",
+     "disc": {
+      "n": 47,
+      "lost": 20,
+      "sum": 381.6
+     },
+     "held": {
+      "n": 35,
+      "lost": 21,
+      "sum": 69.7
+     }
+    },
+    {
+     "bin": "past",
+     "label": "index already 25 to 75 points past it, trade goes further",
+     "disc": {
+      "n": 50,
+      "lost": 22,
+      "sum": 241.6
+     },
+     "held": {
+      "n": 36,
+      "lost": 11,
+      "sum": 135.8
+     }
+    },
+    {
+     "bin": "far_past",
+     "label": "index more than 75 points past it, trade goes further",
+     "disc": {
+      "n": 34,
+      "lost": 15,
+      "sum": 111.7
+     },
+     "held": {
+      "n": 11,
+      "lost": 5,
+      "sum": -12.7
+     }
+    }
+   ],
+   "note": "No steady difference. Share of losers by bin was 56 %, 43 %, 44 %, 44 % on the discovery days and 37 %, 60 %, 31 %, 45 % on the held-back days: the order changes. Trades entered with the index sitting on the settle level did best on discovery and had the most losers on held-back (21 of 35, the Leader 17 of 24); 'far past' is mostly the Breakout book (22 of 34, then 8 of 11), which buys a stretched index by design."
+  },
+  {
+   "id": "cost_100",
+   "title": "What 100 points costs writers",
+   "how": "The extra crore of rupees the option writers as a body would have to pay out if the index settled 100 points further in the trade's direction (minus means they would pay out less).",
+   "bins": [
+    {
+     "bin": "saves",
+     "label": "100 points the trade's way saves the writers money",
+     "disc": {
+      "n": 49,
+      "lost": 26,
+      "sum": 385.7
+     },
+     "held": {
+      "n": 31,
+      "lost": 11,
+      "sum": 254.3
+     }
+    },
+    {
+     "bin": "costs_small",
+     "label": "costs the writers up to 150 crore",
+     "disc": {
+      "n": 36,
+      "lost": 14,
+      "sum": 188.2
+     },
+     "held": {
+      "n": 33,
+      "lost": 17,
+      "sum": -51.9
+     }
+    },
+    {
+     "bin": "costs_mid",
+     "label": "costs the writers 150 to 300 crore",
+     "disc": {
+      "n": 36,
+      "lost": 14,
+      "sum": 267.0
+     },
+     "held": {
+      "n": 29,
+      "lost": 13,
+      "sum": 108.2
+     }
+    },
+    {
+     "bin": "costs_big",
+     "label": "costs the writers more than 300 crore",
+     "disc": {
+      "n": 35,
+      "lost": 17,
+      "sum": 57.3
+     },
+     "held": {
+      "n": 8,
+      "lost": 3,
+      "sum": 9.6
+     }
+    }
+   ],
+   "note": "Trades whose direction saves the writers money made the most per trade in both sets (+7.9 % and +8.2 %), but with more losers than winners on discovery (26 of 49), and the Leader drives it; trades with the largest bill made the least in both (+1.6 % and +1.2 %), on only 8 held-back trades and with the Breakout book behind the discovery losers (11 of 16). This is the same picture as the reading above seen in rupees (the bill is nil at the settle level), it was not tested against chance, and it is not a reason to take or skip a trade."
+  },
+  {
+   "id": "wall_ahead",
+   "title": "Big strike in the way",
+   "how": "Points from the index to the strike with the most open contracts in the trade's path: the biggest call strike above for a call, the biggest put strike below for a put.",
+   "bins": [
+    {
+     "bin": "near",
+     "label": "big strike ahead within 50 points",
+     "disc": {
+      "n": 25,
+      "lost": 13,
+      "sum": 168.6
+     },
+     "held": {
+      "n": 15,
+      "lost": 5,
+      "sum": 178.8
+     }
+    },
+    {
+     "bin": "mid",
+     "label": "big strike ahead 50 to 200 points away",
+     "disc": {
+      "n": 37,
+      "lost": 19,
+      "sum": 167.9
+     },
+     "held": {
+      "n": 35,
+      "lost": 16,
+      "sum": 69.2
+     }
+    },
+    {
+     "bin": "clear",
+     "label": "big strike ahead more than 200 points away",
+     "disc": {
+      "n": 94,
+      "lost": 39,
+      "sum": 561.8
+     },
+     "held": {
+      "n": 51,
+      "lost": 23,
+      "sum": 72.1
+     }
+    }
+   ],
+   "note": "A big strike close ahead was not a reason to stay out: those trades made money in both sets (13 of 25 lost, +168.6 %; then 5 of 15 lost, +178.8 %). Share of losers does not line up with distance (52 %, 51 %, 41 % on discovery; 33 %, 46 %, 45 % on held-back), so the record is no better than the books' own; the Leader holds most of the near and middle bins."
+  },
+  {
+   "id": "levels_30m",
+   "title": "Levels moved, last 30 minutes",
+   "how": "Whether the settle level and the big strike ahead are the same as 30 minutes ago, or have shifted the trade's way or against it; needs 30 minutes of session.",
+   "bins": [
+    {
+     "bin": "steady",
+     "label": "settle level and the big strike ahead both unchanged in 30 minutes",
+     "disc": {
+      "n": 65,
+      "lost": 28,
+      "sum": 391.3
+     },
+     "held": {
+      "n": 36,
+      "lost": 14,
+      "sum": 29.2
+     }
+    },
+    {
+     "bin": "with",
+     "label": "one or both moved the trade's way, none against",
+     "disc": {
+      "n": 41,
+      "lost": 19,
+      "sum": 111.2
+     },
+     "held": {
+      "n": 33,
+      "lost": 20,
+      "sum": 7.2
+     }
+    },
+    {
+     "bin": "against",
+     "label": "one or both moved against the trade",
+     "disc": {
+      "n": 19,
+      "lost": 9,
+      "sum": 243.7
+     },
+     "held": {
+      "n": 17,
+      "lost": 9,
+      "sum": 53.4
+     }
+    },
+    {
+     "bin": null,
+     "label": "no reading yet",
+     "disc": {
+      "n": 31,
+      "lost": 15,
+      "sum": 152.1
+     },
+     "held": {
+      "n": 15,
+      "lost": 1,
+      "sum": 230.4
+     }
+    }
+   ],
+   "note": "Trades entered after the levels had already moved their way made the least per trade in both sets (+2.7 % and +0.2 %) and had the most losers on held-back (20 of 33, the Leader 13 of 18); that fits the study's finding that losers were mostly bought after the move, and it is a fact about price, not about the money. Trades entered against the shift did no worse (nearly all the Leader, which buys pullbacks). 'No reading yet' is the first half hour, where the held-back days made most of their profit (15 trades, 1 lost, +230.4 %): this reading is blind there."
+  }
+ ],
+ "layout": "One horizontal ruler across the block, in index points: a mark for the index now, a mark for the settle level, the big put strike on the left and the big call strike on the right, and an arrow from the index in the trade's direction, so the eye lands first on what the arrow points at and how far away it is. Under the ruler, four short rows, one per reading: its title, the number, then the one sentence. Beside each row a small two-part count for the bin the trade is in, losers first: 'discovery 13 lost of 25, +169 %' and 'held-back 5 lost of 15, +179 %', in grey when the two sets disagree or either has fewer than 10 trades. If a level moved in the last 30 minutes, draw its old place on the ruler as a faint mark. Keep one fixed footnote: 'These levels follow the index; on 37 recorded days they did not hold it or pull it.' No green or red on the readings themselves, only on the trade's own gain.",
+ "would_need": [
+  "The settle level and the two big strikes as they stood at the session's first reading, saved with each trade: the engine has them live, but the entry file holds only 5, 15 and 30 minutes back, so 'moved since the morning' could not be counted.",
+  "The whole settlement curve in the live view (what holders are paid at each level), to say in rupees what settling at the big strike ahead would cost the writers; the view carries only the cost of the next 100 points.",
+  "Who holds each side (dealers or customers): no feed has it, so nothing about hedging pressure is shown.",
+  "More expiry days: 8 are too few to count expiry days apart, and the settle level matters most there if it matters at all."
+ ]
+}

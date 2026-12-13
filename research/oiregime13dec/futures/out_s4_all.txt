@@ -1,0 +1,155 @@
+== 1. sizes: the option book against the future ==
+   discovery normal days 18: |optD| median  13.2 M units (203 k lots) | G   171 k units a point (2,637 lots) | futures OI 13.0 M | futures volume per point of path 1,555 units | all futures volume / hedge need 0.8 % (max day 2.0 %) | net signed flow / need 0.36 %
+   discovery expiry days  5: |optD| median  12.9 M units (199 k lots) | G   651 k units a point (10,018 lots) | futures OI 12.2 M | futures volume per point of path 1,684 units | all futures volume / hedge need 0.2 % (max day 0.3 %) | net signed flow / need 0.08 %
+   held-back normal days 11: |optD| median   3.7 M units (57 k lots) | G   144 k units a point (2,223 lots) | futures OI 12.3 M | futures volume per point of path 1,197 units | all futures volume / hedge need 0.8 % (max day 2.0 %) | net signed flow / need 0.36 %
+   held-back expiry days  3: |optD| median  11.2 M units (172 k lots) | G   721 k units a point (11,086 lots) | futures OI 12.1 M | futures volume per point of path 1,299 units | all futures volume / hedge need 0.2 % (max day 0.3 %) | net signed flow / need 0.07 %
+
+== 2. net futures flow per index point, nf_5 = a + b dF_5 + c (G / mean G of the day - 1) dF_5 ==
+   discovery normal: flow per point b median 574 units; b / G median 0.33 % | gamma interaction c mean -2,102 [-4,133,-391] +5/18 p=0.10 | placebo (another day's gamma) mean -1,119 sd 504 | across days Spearman(b, G) -0.23 p=0.37
+   discovery expiry: flow per point b median 429 units; b / G median 0.08 % | gamma interaction c mean -657 [-1,380,-24] +1/5 p=0.38 | placebo (another day's gamma) mean -441 sd 97 | across days Spearman(b, G) +0.90 p=0.04
+   held-back normal: flow per point b median 470 units; b / G median 0.27 % | gamma interaction c mean -1,393 [-3,375,286] +4/11 p=0.55 | placebo (another day's gamma) mean -711 sd 269 | across days Spearman(b, G) -0.11 p=0.75
+   held-back expiry: flow per point b median 578 units; b / G median 0.08 % | gamma interaction c mean -428 [-826,-31] +1/3 p=1.00 | placebo (another day's gamma) mean -481 sd 39 | across days Spearman(b, G) +0.50 p=0.67
+
+== 3. after a 15-minute move of >= 20 points: are the writers hurt, do futures go with it, does it carry on? (points, F) ==
+   -- discovery normal: 183 moves of >= 20 points in 15 minutes on 18 days; hurt 136, futures with the move 155
+      net futures flow in the move's direction as a share of the hedge need: median 0.32 %, hurt 0.32 %, not hurt 0.33 %
+      share of events with futures flow WITH the move: hurt 85 %, not hurt 83 % | fresh OI: hurt 53 %, not hurt 51 %
+      cont_15: all              +5.0 (events 183, days 18, day-mean +4.73 [+2.23,+7.39] n=18, win 56 %)
+      cont_15: hurt             +7.4 (events 136, days 18, day-mean +6.35 [+2.67,+9.92] n=18, win 58 %)
+      cont_15: not hurt         -1.7 (events  47, days 17, day-mean -1.96 [-7.83,+4.17] n=17, win 49 %)
+      cont_15: hurt, fut with   +6.6 (events 116, days 18, day-mean +6.02 [+2.09,+9.71] n=18, win 57 %)
+      cont_15: hurt, fut agst  +11.7 (events  20, days 11, day-mean +8.72 [+2.97,+14.57] n=11, win 65 %)
+      cont_15: hurt, with+fresh   -0.8 (events  61, days 18, day-mean -1.62 [-6.94,+3.36] n=18, win 51 %)
+      cont_15: not hurt, with   -2.5 (events  39, days 17, day-mean -1.53 [-8.32,+5.34] n=17, win 51 %)
+      cont_15: hurt, with the day    +7.1 (events  96, days 18, day-mean +2.59 [-2.72,+7.63] n=18, win 57 %)
+      cont_15: hurt, against day     +7.9 (events  40, days 15, day-mean +6.90 [-1.61,+16.01] n=15, win 60 %)
+      cont_15: not hurt, with day    -0.5 (events  13, days  5, day-mean -0.28 [-9.49,+8.11] n=5, win 54 %)
+      cont_15: not hurt, agst day    -2.2 (events  34, days 16, day-mean -0.50 [-8.25,+7.44] n=16, win 47 %)
+      cont_15: price-only baseline: with the day +6.2 (n 109) against the day +3.3 (n 74); hurt and with-the-day agree on 71 % of events
+      cont_15: same-day difference hurt - not hurt +7.42 [-1.29,+15.78] n=17 sign p=0.14 | inside hurt, with - against -1.19 [-6.54,+4.66] n=11 sign p=0.55
+      cont_15: event-level hurt - not hurt +9.1; placebo (another day's pain_slope, 200 draws) mean +0.5 sd 4.6
+      cont_30: all              +3.8 (events 183, days 18, day-mean +3.36 [-1.05,+8.26] n=18, win 51 %)
+      cont_30: hurt             +5.6 (events 136, days 18, day-mean +3.11 [-3.59,+9.78] n=18, win 53 %)
+      cont_30: not hurt         -1.4 (events  47, days 17, day-mean -1.63 [-9.72,+6.54] n=17, win 47 %)
+      cont_30: hurt, fut with   +3.9 (events 116, days 18, day-mean +1.68 [-5.45,+8.66] n=18, win 53 %)
+      cont_30: hurt, fut agst  +15.5 (events  20, days 11, day-mean +10.60 [-1.49,+22.05] n=11, win 55 %)
+      cont_30: hurt, with+fresh   -3.4 (events  61, days 18, day-mean -8.02 [-21.89,+5.10] n=18, win 49 %)
+      cont_30: not hurt, with   -1.2 (events  39, days 17, day-mean -1.01 [-10.89,+8.90] n=17, win 46 %)
+      cont_30: hurt, with the day    +8.7 (events  96, days 18, day-mean -3.17 [-16.09,+8.15] n=18, win 57 %)
+      cont_30: hurt, against day     -1.8 (events  40, days 15, day-mean +1.37 [-8.03,+11.56] n=15, win 42 %)
+      cont_30: not hurt, with day    +1.0 (events  13, days  5, day-mean +3.80 [-5.22,+12.82] n=5, win 62 %)
+      cont_30: not hurt, agst day    -2.3 (events  34, days 16, day-mean -0.47 [-11.81,+11.47] n=16, win 41 %)
+      cont_30: price-only baseline: with the day +7.8 (n 109) against the day -2.1 (n 74); hurt and with-the-day agree on 71 % of events
+      cont_30: same-day difference hurt - not hurt +2.95 [-10.11,+15.80] n=17 sign p=1.00 | inside hurt, with - against -7.19 [-17.96,+3.46] n=11 sign p=0.55
+      cont_30: event-level hurt - not hurt +7.0; placebo (another day's pain_slope, 200 draws) mean +0.9 sd 8.9
+   -- discovery expiry: 60 moves of >= 20 points in 15 minutes on 5 days; hurt 48, futures with the move 51
+      net futures flow in the move's direction as a share of the hedge need: median 0.08 %, hurt 0.09 %, not hurt 0.07 %
+      share of events with futures flow WITH the move: hurt 88 %, not hurt 75 % | fresh OI: hurt 48 %, not hurt 25 %
+      cont_15: all              -3.6 (events  60, days  5, day-mean -3.71 [-11.21,+3.62] n=5, win 45 %)
+      cont_15: hurt             -2.9 (events  48, days  5, day-mean -2.01 [-10.52,+5.65] n=5, win 50 %)
+      cont_15: not hurt         -6.5 (events  12, days  5, day-mean -7.46 [-15.85,+0.77] n=5, win 25 %)
+      cont_15: hurt, fut with   -2.1 (events  42, days  5, day-mean -0.59 [-10.82,+8.13] n=5, win 50 %)
+      cont_15: hurt, fut agst   -8.2 (events   6, days  4, day-mean +3.14 [-14.99,+21.28] n=4, win 50 %)
+      cont_15: hurt, with+fresh   -1.5 (events  21, days  5, day-mean -2.05 [-16.45,+10.58] n=5, win 52 %)
+      cont_15: not hurt, with   -7.8 (events   9, days  5, day-mean -9.91 [-20.32,+1.13] n=5, win 22 %)
+      cont_15: hurt, with the day    -3.3 (events  26, days  5, day-mean -5.37 [-18.84,+6.77] n=5, win 50 %)
+      cont_15: hurt, against day     -2.4 (events  22, days  5, day-mean -3.44 [-25.46,+16.69] n=5, win 50 %)
+      cont_15: not hurt, with day    -8.9 (events   2, days  1, day-mean -8.90 [+nan,+nan] n=1, win 0 %)
+      cont_15: not hurt, agst day    -6.0 (events  10, days  5, day-mean -4.13 [-15.85,+8.85] n=5, win 30 %)
+      cont_15: price-only baseline: with the day -3.7 (n 28) against the day -3.5 (n 32); hurt and with-the-day agree on 60 % of events
+      cont_15: same-day difference hurt - not hurt +5.45 [-5.86,+15.78] n=5 sign p=1.00 | inside hurt, with - against -2.46 [-30.13,+23.06] n=4 sign p=1.00
+      cont_15: event-level hurt - not hurt +3.6; placebo (another day's pain_slope, 200 draws) mean +1.8 sd 10.7
+      cont_30: all              -0.8 (events  60, days  5, day-mean -0.13 [-11.78,+11.43] n=5, win 48 %)
+      cont_30: hurt             -4.6 (events  48, days  5, day-mean -2.54 [-10.07,+5.00] n=5, win 46 %)
+      cont_30: not hurt        +14.3 (events  12, days  5, day-mean +5.68 [-29.72,+42.98] n=5, win 58 %)
+      cont_30: hurt, fut with   -6.0 (events  42, days  5, day-mean -4.16 [-12.71,+5.12] n=5, win 48 %)
+      cont_30: hurt, fut agst   +5.3 (events   6, days  4, day-mean +16.80 [-16.69,+50.58] n=4, win 33 %)
+      cont_30: hurt, with+fresh   +2.1 (events  21, days  5, day-mean +11.11 [-0.80,+21.98] n=5, win 52 %)
+      cont_30: not hurt, with   -2.1 (events   9, days  5, day-mean -5.06 [-35.19,+25.45] n=5, win 44 %)
+      cont_30: hurt, with the day    -4.4 (events  26, days  5, day-mean -8.36 [-34.32,+16.39] n=5, win 50 %)
+      cont_30: hurt, against day     -4.8 (events  22, days  5, day-mean -6.77 [-26.11,+10.72] n=5, win 41 %)
+      cont_30: not hurt, with day   +47.1 (events   2, days  1, day-mean +47.09 [+nan,+nan] n=1, win 100 %)
+      cont_30: not hurt, agst day    +7.7 (events  10, days  5, day-mean +7.56 [-29.45,+44.80] n=5, win 50 %)
+      cont_30: price-only baseline: with the day -0.7 (n 28) against the day -0.9 (n 32); hurt and with-the-day agree on 60 % of events
+      cont_30: same-day difference hurt - not hurt -8.22 [-35.90,+20.62] n=5 sign p=1.00 | inside hurt, with - against -23.75 [-52.65,+4.93] n=4 sign p=0.62
+      cont_30: event-level hurt - not hurt -18.9; placebo (another day's pain_slope, 200 draws) mean +2.6 sd 13.0
+   -- held-back normal: 135 moves of >= 20 points in 15 minutes on 11 days; hurt 98, futures with the move 115
+      net futures flow in the move's direction as a share of the hedge need: median 0.40 %, hurt 0.43 %, not hurt 0.19 %
+      share of events with futures flow WITH the move: hurt 89 %, not hurt 76 % | fresh OI: hurt 60 %, not hurt 73 %
+      cont_15: all              -2.1 (events 135, days 11, day-mean -2.67 [-6.38,+1.12] n=11, win 49 %)
+      cont_15: hurt             -3.8 (events  98, days 11, day-mean -4.49 [-9.14,+0.30] n=11, win 47 %)
+      cont_15: not hurt         +2.4 (events  37, days 11, day-mean +5.27 [-2.83,+13.16] n=11, win 54 %)
+      cont_15: hurt, fut with   -1.5 (events  87, days 11, day-mean -2.07 [-7.20,+3.27] n=11, win 48 %)
+      cont_15: hurt, fut agst  -21.9 (events  11, days  7, day-mean -8.66 [-31.04,+10.37] n=7, win 36 %)
+      cont_15: hurt, with+fresh   -0.6 (events  54, days 11, day-mean -2.13 [-8.96,+5.15] n=11, win 57 %)
+      cont_15: not hurt, with   -2.9 (events  28, days 11, day-mean +2.74 [-6.30,+11.74] n=11, win 46 %)
+      cont_15: hurt, with the day    -0.4 (events  67, days 11, day-mean -1.54 [-7.06,+3.53] n=11, win 51 %)
+      cont_15: hurt, against day    -11.3 (events  31, days 10, day-mean -14.20 [-26.80,-2.76] n=10, win 39 %)
+      cont_15: not hurt, with day   +16.5 (events   6, days  2, day-mean +29.10 [+nan,+nan] n=2, win 67 %)
+      cont_15: not hurt, agst day    -0.3 (events  31, days 11, day-mean +3.62 [-4.01,+11.47] n=11, win 52 %)
+      cont_15: price-only baseline: with the day +1.0 (n 73) against the day -5.8 (n 62); hurt and with-the-day agree on 73 % of events
+      cont_15: same-day difference hurt - not hurt -9.76 [-19.45,-0.25] n=11 sign p=1.00 | inside hurt, with - against +8.14 [-16.23,+34.32] n=7 sign p=1.00
+      cont_15: event-level hurt - not hurt -6.2; placebo (another day's pain_slope, 200 draws) mean +0.0 sd 6.0
+      cont_30: all              +1.0 (events 135, days 11, day-mean -0.42 [-6.69,+6.21] n=11, win 53 %)
+      cont_30: hurt             -0.1 (events  98, days 11, day-mean -1.04 [-8.78,+6.86] n=11, win 52 %)
+      cont_30: not hurt         +4.2 (events  37, days 11, day-mean +3.57 [-10.80,+18.52] n=11, win 57 %)
+      cont_30: hurt, fut with   -0.4 (events  87, days 11, day-mean -1.35 [-10.03,+7.85] n=11, win 52 %)
+      cont_30: hurt, fut agst   +1.7 (events  11, days  7, day-mean +19.09 [-12.43,+52.83] n=7, win 55 %)
+      cont_30: hurt, with+fresh   +2.4 (events  54, days 11, day-mean -1.72 [-15.18,+11.92] n=11, win 57 %)
+      cont_30: not hurt, with   -1.3 (events  28, days 11, day-mean +9.74 [-13.87,+38.22] n=11, win 50 %)
+      cont_30: hurt, with the day    +7.1 (events  67, days 11, day-mean +4.34 [-6.80,+14.42] n=11, win 58 %)
+      cont_30: hurt, against day    -15.8 (events  31, days 10, day-mean -18.39 [-29.79,-7.44] n=10, win 39 %)
+      cont_30: not hurt, with day   +10.0 (events   6, days  2, day-mean +15.35 [+nan,+nan] n=2, win 83 %)
+      cont_30: not hurt, agst day    +3.0 (events  31, days 11, day-mean +2.40 [-12.12,+17.49] n=11, win 52 %)
+      cont_30: price-only baseline: with the day +7.4 (n 73) against the day -6.4 (n 62); hurt and with-the-day agree on 73 % of events
+      cont_30: same-day difference hurt - not hurt -4.62 [-22.20,+11.27] n=11 sign p=1.00 | inside hurt, with - against -19.53 [-59.31,+18.80] n=7 sign p=1.00
+      cont_30: event-level hurt - not hurt -4.3; placebo (another day's pain_slope, 200 draws) mean +1.1 sd 10.0
+   -- held-back expiry: 38 moves of >= 20 points in 15 minutes on 3 days; hurt 27, futures with the move 27
+      net futures flow in the move's direction as a share of the hedge need: median 0.09 %, hurt 0.13 %, not hurt 0.00 %
+      share of events with futures flow WITH the move: hurt 81 %, not hurt 45 % | fresh OI: hurt 33 %, not hurt 55 %
+      cont_15: all              -3.0 (events  38, days  3, day-mean -2.02 [-5.93,+1.89] n=3, win 39 %)
+      cont_15: hurt             -2.8 (events  27, days  3, day-mean -1.28 [-4.90,+2.33] n=3, win 41 %)
+      cont_15: not hurt         -3.5 (events  11, days  3, day-mean -4.13 [-11.65,+3.39] n=3, win 36 %)
+      cont_15: hurt, fut with   +2.7 (events  22, days  3, day-mean +2.78 [+1.49,+4.07] n=3, win 50 %)
+      cont_15: hurt, fut agst  -27.2 (events   5, days  1, day-mean -27.15 [+nan,+nan] n=1, win 0 %)
+      cont_15: hurt, with+fresh   +7.5 (events   9, days  2, day-mean +9.26 [+nan,+nan] n=2, win 56 %)
+      cont_15: not hurt, with  -20.9 (events   5, days  3, day-mean -15.86 [-30.91,-0.81] n=3, win 20 %)
+      cont_15: hurt, with the day    -1.6 (events  20, days  3, day-mean -4.02 [-9.96,+1.92] n=3, win 40 %)
+      cont_15: hurt, against day     -6.3 (events   7, days  2, day-mean -18.42 [+nan,+nan] n=2, win 43 %)
+      cont_15: not hurt, with day    -4.3 (events   2, days  2, day-mean -4.27 [+nan,+nan] n=2, win 0 %)
+      cont_15: not hurt, agst day    -3.3 (events   9, days  3, day-mean -4.12 [-14.97,+6.73] n=3, win 44 %)
+      cont_15: price-only baseline: with the day -1.8 (n 22) against the day -4.6 (n 16); hurt and with-the-day agree on 76 % of events
+      cont_15: same-day difference hurt - not hurt +2.85 [-1.90,+7.60] n=3 sign p=1.00 | inside hurt, with - against +31.67 [+nan,+nan] n=1 sign p=1.00
+      cont_15: event-level hurt - not hurt +0.7; placebo (another day's pain_slope, 200 draws) mean -1.6 sd 11.1
+      cont_30: all              +1.9 (events  38, days  3, day-mean +3.21 [-2.72,+9.14] n=3, win 58 %)
+      cont_30: hurt             -1.7 (events  27, days  3, day-mean -0.08 [-3.93,+3.76] n=3, win 59 %)
+      cont_30: not hurt        +10.6 (events  11, days  3, day-mean +10.93 [-2.31,+24.16] n=3, win 55 %)
+      cont_30: hurt, fut with   -1.5 (events  22, days  3, day-mean -0.93 [-5.62,+3.76] n=3, win 55 %)
+      cont_30: hurt, fut agst   -2.5 (events   5, days  1, day-mean -2.49 [+nan,+nan] n=1, win 80 %)
+      cont_30: hurt, with+fresh   +6.6 (events   9, days  2, day-mean +7.81 [+nan,+nan] n=2, win 67 %)
+      cont_30: not hurt, with   +7.0 (events   5, days  3, day-mean +16.71 [-11.52,+44.94] n=3, win 40 %)
+      cont_30: hurt, with the day    +5.6 (events  20, days  3, day-mean +3.85 [+0.84,+6.87] n=3, win 60 %)
+      cont_30: hurt, against day    -22.4 (events   7, days  2, day-mean -41.32 [+nan,+nan] n=2, win 57 %)
+      cont_30: not hurt, with day    +7.0 (events   2, days  2, day-mean +6.99 [+nan,+nan] n=2, win 50 %)
+      cont_30: not hurt, agst day   +11.5 (events   9, days  3, day-mean +17.58 [-13.56,+48.72] n=3, win 56 %)
+      cont_30: price-only baseline: with the day +5.7 (n 22) against the day -3.4 (n 16); hurt and with-the-day agree on 76 % of events
+      cont_30: same-day difference hurt - not hurt -11.01 [-21.64,-0.38] n=3 sign p=1.00 | inside hurt, with - against -6.58 [+nan,+nan] n=1 sign p=1.00
+      cont_30: event-level hurt - not hurt -12.3; placebo (another day's pain_slope, 200 draws) mean -12.5 sd 17.4
+
+== 4. the combined initiator position (option delta from new contracts + initiative-signed futures OI) and the next 30 minutes ==
+   discovery normal: 30-minute blocks 182 on 18 days; median |flowD_30| 3,146 k units, median |pos_30| 23 k, median |need_30| 5,579 k
+      sign(flowD_30) x move_30: -0.08 [-8.64,+8.92] n=18 points, days + 9/18 p=1.00; same-sign as the move that built it 21 %
+      sign(pos_30) x move_30: +4.14 [-2.18,+11.33] n=18 points, days + 11/18 p=0.48; same-sign as the move that built it 46 %
+      sign(comb_30) x move_30: -0.41 [-8.81,+8.57] n=18 points, days + 9/18 p=1.00; same-sign as the move that built it 21 %
+   discovery expiry: 30-minute blocks 53 on 5 days; median |flowD_30| 13,715 k units, median |pos_30| 20 k, median |need_30| 21,657 k
+      sign(flowD_30) x move_30: -0.35 [-10.24,+8.49] n=5 points, days + 3/5 p=1.00; same-sign as the move that built it 15 %
+      sign(pos_30) x move_30: +7.93 [-3.01,+19.26] n=5 points, days + 4/5 p=0.38; same-sign as the move that built it 45 %
+      sign(comb_30) x move_30: -0.35 [-10.24,+8.49] n=5 points, days + 3/5 p=1.00; same-sign as the move that built it 15 %
+   held-back normal: 30-minute blocks 118 on 11 days; median |flowD_30| 2,956 k units, median |pos_30| 13 k, median |need_30| 5,753 k
+      sign(flowD_30) x move_30: +2.36 [-6.35,+10.63] n=11 points, days + 6/11 p=1.00; same-sign as the move that built it 29 %
+      sign(pos_30) x move_30: +6.85 [+0.29,+12.85] n=11 points, days + 8/11 p=0.23; same-sign as the move that built it 52 %
+      sign(comb_30) x move_30: +2.36 [-6.35,+10.63] n=11 points, days + 6/11 p=1.00; same-sign as the move that built it 29 %
+   held-back expiry: 30-minute blocks 33 on 3 days; median |flowD_30| 11,739 k units, median |pos_30| 27 k, median |need_30| 17,969 k
+      sign(flowD_30) x move_30: -10.92 [-13.96,-7.88] n=3 points, days + 0/3 p=0.25; same-sign as the move that built it 15 %
+      sign(pos_30) x move_30: -3.66 [-18.92,+11.59] n=3 points, days + 1/3 p=1.00; same-sign as the move that built it 39 %
+      sign(comb_30) x move_30: -10.92 [-13.96,-7.88] n=3 points, days + 0/3 p=0.25; same-sign as the move that built it 15 %

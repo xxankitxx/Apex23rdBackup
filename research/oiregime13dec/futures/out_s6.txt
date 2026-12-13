@@ -1,0 +1,28 @@
+== (a) the monthly future in its last sessions: OI at the open as a share of its level 6 sessions before expiry ==
+   contract 2026-10-27: 10-19 open 16.66 M (100 %) day -144 k, recon +nan k; 10-21 open 16.35 M (98 %) day -672 k, recon -163 k; 10-22 open 15.29 M (92 %) day -711 k, recon -389 k; 10-23 open 13.81 M (83 %) day -427 k, recon -770 k; 10-26 open 11.32 M (68 %) day -95 k, recon -2,061 k; 10-27 open 8.22 M (49 %) day -1,653 k, recon -3,009 k
+   contract 2026-11-23: 11-16 open 11.79 M (100 %) day -177 k, recon -193 k; 11-17 open 11.47 M (97 %) day +107 k, recon -140 k; 11-18 open 11.40 M (97 %) day +153 k, recon -184 k; 11-19 open 10.64 M (90 %) day +638 k, recon -906 k; 11-20 open 8.75 M (74 %) day -189 k, recon -2,537 k; 11-23 open 6.70 M (57 %) day -2,027 k, recon -1,860 k
+   the contract that takes the OI is not on tape (one futures contract a day), so where the OI went is not observable.
+
+== (b) into the next weekly expiry over the last two sessions: 7 weeks ==
+       expiry next_expiry  strikes   F_close   K_lo   K_hi       dOI_c       dOI_p  money_c_cr  money_p_cr  tilt_oi  tilt_money  pcr_close  worth_pcr  week_move   next1   next2    next3
+0  2026-10-27  2026-11-03       12  22773.71  22500  23050  12564890.0   9067955.0       75.32      119.16    -0.16        0.23       0.78       0.75      43.70  -53.95  180.00   249.25
+1  2026-11-03  2026-11-09        5  23775.16  23250  23450    922350.0   7140445.0       -9.34       94.77     0.77        1.00       2.31       0.35     400.75  179.85  810.60  1207.05
+2  2026-11-09  2026-11-17        9  25007.03  24800  25200  14732380.0  12093120.0      188.76      298.29    -0.10        0.22       0.82       0.71      64.75  120.50  271.60   135.60
+3  2026-11-17  2026-11-23       10  25430.94  25100  25550  15863380.0  21669375.0      121.05      288.05     0.15        0.41       1.22       0.80     192.95 -192.55   90.70   371.75
+4  2026-11-23  2026-12-01       15  25336.37  25300  26000  26934700.0  11029005.0      387.78      237.55    -0.42       -0.24       0.50       1.58    -418.35  424.85  531.00   227.45
+5  2026-12-01  2026-12-08       20  25947.17  25400  26350  15997410.0  24247145.0      137.17      268.93     0.20        0.32       1.26       0.68      18.15 -391.85 -376.05  -248.20
+6  2026-12-08  2026-12-15        5  25929.58  25700  25900   2320695.0  10758800.0       31.38      148.72     0.65        0.65       2.53       0.77     106.20  -29.50 -195.90   -25.95
+
+   does the tilt say anything about the next sessions? (sign agreement, all weeks; + tilt = put-heavy)
+      tilt_oi    against next1: put-heavy followed by up / call-heavy by down in 2/7 weeks; rank correlation -0.18 (p=0.70); put-heavy weeks 4
+      tilt_oi    against next2: put-heavy followed by up / call-heavy by down in 2/7 weeks; rank correlation -0.18 (p=0.70); put-heavy weeks 4
+      tilt_oi    against next3: put-heavy followed by up / call-heavy by down in 2/7 weeks; rank correlation +0.04 (p=0.94); put-heavy weeks 4
+      tilt_money against next1: put-heavy followed by up / call-heavy by down in 2/7 weeks; rank correlation -0.21 (p=0.64); put-heavy weeks 6
+      tilt_money against next2: put-heavy followed by up / call-heavy by down in 4/7 weeks; rank correlation -0.14 (p=0.76); put-heavy weeks 6
+      tilt_money against next3: put-heavy followed by up / call-heavy by down in 4/7 weeks; rank correlation +0.29 (p=0.53); put-heavy weeks 6
+      pcr_close  against next1: put-heavy followed by up / call-heavy by down in 2/7 weeks; rank correlation -0.25 (p=0.59); put-heavy weeks 4
+      pcr_close  against next2: put-heavy followed by up / call-heavy by down in 2/7 weeks; rank correlation -0.36 (p=0.43); put-heavy weeks 4
+      pcr_close  against next3: put-heavy followed by up / call-heavy by down in 2/7 weeks; rank correlation -0.14 (p=0.76); put-heavy weeks 4
+      worth_pcr  against next1: put-heavy followed by up / call-heavy by down in 5/7 weeks; rank correlation +0.14 (p=0.76); put-heavy weeks 1
+      worth_pcr  against next2: put-heavy followed by up / call-heavy by down in 3/7 weeks; rank correlation -0.07 (p=0.88); put-heavy weeks 1
+      worth_pcr  against next3: put-heavy followed by up / call-heavy by down in 3/7 weeks; rank correlation +0.00 (p=1.00); put-heavy weeks 1

@@ -25,6 +25,10 @@ fresh learning state; --continue resumes the latest), and every replay run gets
 its own folder data/replay/<file-stem>/<YYYYmmdd-HHMMSS>/ (printed at start), so a
 second replay of the same day never stacks on the first (C-20) and neither ever
 touches the live paper account's record.  learn/report --dir <that folder>.
+
+13 Dec: `live` also starts the Forecast Lab (apex/companions.py) as its own process, asks it to finish at the close
+(15:45, from config.session_clock) and then stops by itself about five minutes later, once the engine has closed and
+learned the day.  --no-helpers / APEX_HELPERS=0: no Forecast Lab.  --stay-open / APEX_AUTO_CLOSE=0: runs until Ctrl+C.
 """
 import argparse
 import getpass
@@ -323,7 +327,40 @@ def create_shared(Table, StateBlob, data_dir, tries=3, wait_s=1.5, sleep=time.sl
              "console (Task Manager: python.exe) and retry.")
 
 
-def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None):
+def start_helpers(mode, data_dir, say, config, helpers=None, stay_open=False, now=None):
+    """13 Dec (owner: "I want forecast and other things to run automatically ... whenever it is 3.45 PM, I want them
+    to automatically wrap up and close"): the helpers of apex/companions.py (the Forecast Lab), started beside the
+    feed, engine and gateway as separate processes. Returns (companions or None, the close time or None when this
+    launcher does not end by itself). helpers: True for --helpers, False for --no-helpers, None for neither.
+    Never raises: a fault here is one line and the trading system starts without the helpers."""
+    try:
+        from apex import companions as C
+        now = now or config.now_ist()
+        trading = config.is_trading_day(now.date())
+        close_at = C.close_time(config, now.date()) if mode == "live" else None      # the one session clock
+        auto = close_at if (close_at is not None and trading and now < close_at
+                            and C.auto_close_wanted(mode, stay_open)) else None
+        want, why = C.wanted(mode, helpers)
+        if want and mode == "live" and not trading and helpers is not True:
+            want, why = False, "not a trading day"
+        if not want:
+            if why:
+                say(f"helpers not started ({why}): the Forecast Lab is off unless started by hand")
+            return None, auto
+        comp = C.Companions(C.HELPERS, data_dir, say=say, close_at=close_at, spawn=lambda h, extra: subprocess.Popen(
+            [sys.executable, "-m", h.module, *h.args], cwd=ROOT, env=dict(child_env(mode, data_dir), **extra)))
+        comp.start_all()
+        for s in comp.sts:
+            if s.state == "running":
+                say(f"{s.h.title} started with the system (pid {s.proc.pid})"
+                    + (f"; it stops by itself at {close_at.strftime('%H:%M')}" if close_at is not None else ""))
+        return comp, auto
+    except Exception as e:
+        say(f"helpers not started ({type(e).__name__}: {e}); the trading system is not affected")
+        return None, None
+
+
+def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, helpers=None, stay_open=False):
     data_dir = data_dir or data_dir_for(mode)
     os.environ["APEX_DATA"] = data_dir
     from apex import config
@@ -387,6 +424,18 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None):
             pass
     url = f"http://{config.HOST}:{config.PORT}"
     print(f"\n  ApexOptions [{mode.upper()} · PAPER]  dashboard: {url}\n  Ctrl+C to stop.\n", flush=True)
+    # 13 Dec: the helpers (the Forecast Lab), after the feed, engine and gateway are already started
+    launched_at = config.now_ist()
+    comp, auto_close_at = start_helpers(mode, data_dir, say, config, helpers, stay_open, now=launched_at)
+    if auto_close_at is not None:
+        from apex import companions as _C
+        say(f"this window stops by itself about {_C.AUTO_CLOSE_AFTER_S / 60:.0f} minutes after the "
+            f"{auto_close_at.strftime('%H:%M')} close, once the engine has closed and learned the day "
+            "(--stay-open keeps it running)")
+    elif mode == "live":
+        say("this window does not stop by itself today (started after the close, not a trading day, or switched off): "
+            "Ctrl+C to stop")
+    close_wait_said = 0.0
     if open_browser:
         time.sleep(1.5)
         try:
@@ -399,6 +448,8 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None):
     try:
         while True:
             time.sleep(1.0)
+            if comp is not None:
+                comp.tick()                     # 13 Dec: helper restarts and their stop at the close; never raises
             if procs["engine"].poll() is not None:
                 if mode == "live":
                     if eng["due"] is None:      # 15 Nov: the first restart is at once; a crash loop backs off
@@ -472,14 +523,37 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None):
                                     say(f"{name} STALE {age:.0f} s — heartbeat not advancing (see data/logs/{name.lower()}.log)")
                 except Exception:
                     pass
+            if auto_close_at is not None:       # 13 Dec: the launcher ends by itself once the day is closed
+                try:
+                    from apex import companions as _C
+                    hb = int(t.c("engine_hb_ns") or 0)
+                    verdict = _C.launcher_close(config.now_ist(), auto_close_at, launched_at,
+                                                (time.time_ns() - hb) / 1e9 if hb > 0 else None,
+                                                procs["engine"].poll() is None)
+                except Exception:
+                    verdict = None
+                if verdict == "close":
+                    say("the session is over and the engine has closed the day: stopping by itself — the feed first, "
+                        "then the engine saves the books, then the dashboard; please wait")
+                    break
+                if verdict == "wait" and time.time() - close_wait_said >= 300.0:
+                    close_wait_said = time.time()
+                    say("the session is over but the ENGINE is still busy or not answering (no fresh heartbeat): "
+                        "not stopping it. This window closes by itself when the engine is done; Ctrl+C stops it now")
     except KeyboardInterrupt:
         say("stop requested (Ctrl+C) — the feed stops first, then the engine saves the books; please wait")
     finally:
         t.set("stop", 1)
+        if comp is not None:
+            comp.request_stop()                 # 13 Dec: the helpers are asked now (returns at once) ...
         # the feed first, then the engine on its OWN deadline: the engine saves the books and
         # writes the learning record after the feed is gone, and nothing is terminated
         # before the engine has had its full time (C-09)
-        stop_children(procs, say)
+        try:
+            stop_children(procs, say)
+        finally:
+            if comp is not None:
+                comp.stop_all()                 # ... and waited for only after the engine has saved; by pid, ours only
         t.close(); b.close(); t.unlink(); b.unlink()
         try:
             slog.close()
@@ -560,7 +634,9 @@ PLACEHOLDER = re.compile(r"no-?key|your[_-]?|xxx|example|placeholder|dummy|chang
 SCAN_SKIP = {"secrets", "data", "logs", ".git", "__pycache__"}
 # exact (file, value) pairs known to be test vectors, not credentials: the council report
 # quotes the scanner's own test string. Anything else in that file is still reported.
-SCAN_ALLOW = {("docs/07_COUNCIL_REPORT.md", "abc/def=ghi.jkl")}
+# 14 Dec: the third-party skill library's sample code reads a key from the environment; it holds no key.
+SCAN_ALLOW = {("docs/07_COUNCIL_REPORT.md", "abc/def=ghi.jkl"),
+              ("agent-skills/skills/security-and-hardening/references/hardening-patterns.md", "process.env.STRIPE_API_KEY;")}
 SCAN_EXT = (".py", ".md", ".json", ".js", ".html", ".txt", ".cfg", ".ini",
             ".yml", ".yaml", ".toml", ".env", ".ps1", ".bat", ".csv", ".ipynb")
 
@@ -811,11 +887,17 @@ def main():
     ap.add_argument("--mode", default="live", help="for learn/report: live | sim | replay")
     ap.add_argument("--dir", default="", help="for learn/report: a run folder, e.g. data/replay/<day>/<stamp>")
     ap.add_argument("--no-browser", action="store_true")
+    ap.add_argument("--no-helpers", action="store_true", help="live: do not start the Forecast Lab with the system "
+                    "(APEX_HELPERS=0 does the same)")
+    ap.add_argument("--helpers", action="store_true", help="sim / replay: start the helpers too (off by default there)")
+    ap.add_argument("--stay-open", action="store_true", help="live: do not stop by itself after the close "
+                    "(APEX_AUTO_CLOSE=0 does the same)")
     ap.add_argument("--port", type=int, default=0, help="dashboard port (default 8780); each port gets its own "
                     "shared memory, so several replays/sims can run with dashboards at once")
     a = ap.parse_args()
     if a.port:
         os.environ["APEX_PORT"] = str(a.port)       # read by apex.config here and in every child process
+    helpers = False if a.no_helpers else (True if a.helpers else None)      # 13 Dec: apex/companions.py
     if a.cmd == "session":
         cmd_session(a.profile)
     elif a.cmd == "preflight":
@@ -831,12 +913,12 @@ def main():
     elif a.cmd == "live":
         if not config_gate():                    # 15 Nov: the self-check at every live start, not only in preflight
             sys.exit(2)
-        supervise("live", [a.profile] if a.profile else [], 1.0, not a.no_browser)
+        supervise("live", [a.profile] if a.profile else [], 1.0, not a.no_browser, helpers=helpers, stay_open=a.stay_open)
     elif a.cmd == "sim":
         args = ["--speed", str(a.speed), "--days", str(a.days), "--seed", str(a.seed)] + (["--record"] if a.record else [])
         if a.gap:
             args += ["--gap", a.gap]
-        supervise("sim", args, a.speed, not a.no_browser, data_dir=sim_run_dir(resume=a.resume))
+        supervise("sim", args, a.speed, not a.no_browser, data_dir=sim_run_dir(resume=a.resume), helpers=helpers)
     elif a.cmd == "acceptance":
         # D-119 (council 4, m27): replay a recorded day lock-step, then the behaviour checks of apex/acceptance.py
         if not a.file or not os.path.exists(a.file):
@@ -850,7 +932,7 @@ def main():
             from apex import replay_fast
             replay_fast.main()
         else:
-            supervise("replay", [os.path.abspath(a.file), "--speed", "1000"], 1000.0, False, data_dir=run_dir)
+            supervise("replay", [os.path.abspath(a.file), "--speed", "1000"], 1000.0, False, data_dir=run_dir, helpers=False)
         from apex import acceptance
         fails, notes = acceptance.check_run(run_dir)
         print("\n".join(notes))
@@ -873,7 +955,7 @@ def main():
         if not a.file or not os.path.exists(a.file):
             sys.exit("replay needs a recorded file, e.g. data/ticks/2026-10-19.jsonl.gz")
         supervise("replay", [os.path.abspath(a.file), "--speed", str(a.speed)], a.speed, not a.no_browser,
-                  data_dir=replay_run_dir(a.file))
+                  data_dir=replay_run_dir(a.file), helpers=helpers)
 
 
 if __name__ == "__main__":

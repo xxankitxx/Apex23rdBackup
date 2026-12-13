@@ -27,6 +27,14 @@ from apex.engine.trade_conviction import compute_trade_conviction, get_live_hold
 
 app = FastAPI(title="ApexOptions UI Preview")
 
+
+@app.middleware("http")
+async def no_cache(request, call_next):
+    """13 Dec: an edited panels.js / style.css must be picked up on a normal reload, as the gateway already does."""
+    resp = await call_next(request)
+    resp.headers["Cache-Control"] = "no-store, max-age=0"
+    return resp
+
 # Mount static directory
 STATIC_DIR = config.STATIC_DIR
 
@@ -92,6 +100,59 @@ def _make_samples():
         _SAMPLES["premium_hold.json"] = rv.view()
     except Exception as e:
         _SAMPLES["premium_hold.json"] = {"ok": False, "err": repr(e)}
+    try:                                                 # 13 Dec: the money map on the last taped day, to 13:30
+        import numpy as _np
+        from apex import fastlab as FL
+        from apex.engine import moneymap as MM, indpanel as IP
+        day = FL.days()[-1]
+        D = FL.load_day(day)
+        L = FL.live_day(D)
+        a = _np.load(os.path.join(config.ROOT, "research", "oiregime13dec", "out", f"aux_{day}.npz"), allow_pickle=True)
+        mmv = MM.Live(day, str(D["expiry"]))
+        from apex.engine import tradecard as TCM, winchance as WCH
+        tck = TCM.Tracker(day)
+        fw = FL._ffill0(D["fwd"])
+        try:                                             # the feed's own open interest, as the live engine has it
+            z = _np.load(os.path.join(config.ROOT, "research", "itm5dec", "out", f"opt_{day}.npz"))
+            oi = _np.full(L.bid.shape, _np.nan)
+            for jk, kk in enumerate(z["K"]):
+                for cc, rr in enumerate(("CE", "PE")):
+                    col = L.col.get((int(kk), rr))
+                    if col is not None:
+                        oi[:, col] = FL._ffill0(z["oi"][:len(oi), jk, cc].astype(float))
+            L.oi = oi
+        except Exception:
+            pass
+        for m in range(0, 255):
+            i = m * 60 + 59
+            n = int(_np.searchsorted(a["ct"], i, side="right")) - 1
+            if n < 0:
+                continue
+            ch = {str(int(k)): {"call": float(a["coi"][n, j, 0]), "put": float(a["coi"][n, j, 1])}
+                  for j, k in enumerate(a["KC"]) if _np.isfinite(a["coi"][n, j]).all()}
+            tck.note(mmv.minute(m, float(fw[i]), ch, MM.quotes_of(L, i), float(i - a["ct"][n]), MM.oi_of(L, i)))
+        _SAMPLES["money_map.json"] = IP._clean(mmv.view())
+        try:                                             # 13 Dec: the trade card for a sample call bought at that minute
+            vw = mmv.view()
+            row = next(r for r in vw["rows"] if r["atm"])
+            tr = {"side": "CE", "strike": row["k"], "entry": round(row["c"]["px"], 2), "book": "ts_c20_9y",
+                  "key": "sample", "time_in": vw["t"] + ":08", "name": "sample"}
+            chn = WCH.chance(WCH.load(), "ts_c20_9y", 4.2, 430.0)
+            from apex.engine.tradecard import leaders as TCL      # sample standing of the day's three best books
+            lead = TCL.top_books([
+                {"key": "ts_c20_9y", "pnl_pct": 18.4, "trades": 3, "lost": 1, "won": 2, "is_account": True,
+                 "pos": {"side": tr.get("side"), "since": "13:30", "held_min": 7, "open_pnl_pct": 4.2}},
+                {"key": "adv_expand", "pnl_pct": 31.2, "trades": 4, "lost": 1, "won": 3,
+                 "pos": {"side": "PE" if tr.get("side") == "CE" else "CE", "since": "13:21", "held_min": 16, "open_pnl_pct": -3.1}},
+                {"key": "c20_9h", "pnl_pct": 22.7, "trades": 2, "lost": 0, "won": 2, "pos": None,
+                 "last": {"side": tr.get("side"), "pnl_pct": 12.9, "t_out": "12:48"}},
+                {"key": "spot_orb45", "pnl_pct": 6.0, "trades": 1, "lost": 0, "won": 1, "is_account": True, "pos": None}],
+                {"side": tr.get("side"), "book": "ts_c20_9y"})
+            _SAMPLES["trade_card.json"] = IP._clean(TCM.build(vw, tck, tr, chn, 4.2, 430.0, leaders=lead))
+        except Exception as e:
+            _SAMPLES["trade_card.json"] = {"ok": False, "why": repr(e)}
+    except Exception as e:
+        _SAMPLES["money_map.json"] = {"ok": False, "why": repr(e)}
     try:
         from apex.engine import indpanel as IP, track, learning as _lg
         fs = sorted(f for f in _glob.glob(os.path.join(config.PAPER_DIR, "20??-??-??.json")))
@@ -144,10 +205,16 @@ def live_sample(name: str):
     from fastapi.responses import JSONResponse
     import re as _re
     name = _re.sub(r"_\d+\.json$", ".json", name)        # the page asks for <stem>_<port>.json off the live port
-    if name in ("indicators.json", "shadow_books.json", "premium_hold.json", "agree.json"):
-        with _SAMPLES_LOCK:                              # one build, however many panels ask at once
-            if not _SAMPLES:
-                _make_samples()
+    if name in ("indicators.json", "shadow_books.json", "premium_hold.json", "agree.json", "money_map.json", "trade_card.json"):
+        if not _SAMPLES.get("_done"):                    # one build, however many panels ask at once
+            if not _SAMPLES_LOCK.acquire(blocking=False):    # a build is running: answer at once, the page asks again
+                return JSONResponse({"ok": False, "why": "samples are being built"}, headers={"Cache-Control": "no-store"})
+            try:
+                if not _SAMPLES.get("_done"):
+                    _make_samples()
+                    _SAMPLES["_done"] = True
+            finally:
+                _SAMPLES_LOCK.release()
         run = _SAMPLES.get("agree_run")
         if name == "agree.json" and run:
             return JSONResponse(run[int((time.time() - _AGREE_T0[0]) / 2) % len(run)], headers={"Cache-Control": "no-store"})
@@ -267,6 +334,7 @@ def build_sample_state(sim_t: float) -> dict:
 
     pos = {
         "key": "NIFTY26NOV23550CE",
+        "src": "ts_c20_9y",
         "id": 10,
         "strike": 23550,
         "rr": "CE",
@@ -308,6 +376,12 @@ def build_sample_state(sim_t: float) -> dict:
     }
 
     pos["live_status"] = get_live_holding_status(pos, ltp)
+    try:                                             # 12 Dec (docs/130): the counted win chance, as the engine sends it
+        from .engine import winchance
+        pos["win_chance"] = winchance.chance(winchance.load(), "ts_c20_9y", 100.0 * ((ltp - 0.2) / entry_px - 1.0),
+                                             max(1.0, float(sim_t)))
+    except Exception:
+        pass
 
     closed_trade_1 = {
         "time_in": "09:32:10",

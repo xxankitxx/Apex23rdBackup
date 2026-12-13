@@ -1,0 +1,164 @@
+A. STATE AT ENTRY, all books (by-book rows are in the csv)
+sample                                        disc                          held                       
+                                            trades  lost sum_ret mean_ret trades  lost sum_ret mean_ret
+dim             value                                                                                  
+ALL             all                          156.0  71.0   898.2     5.76  101.0  44.0   320.2     3.17
+A_dir           against                       30.0  11.0   274.6     9.15   22.0  11.0   -16.5    -0.75
+                neutral                       24.0  10.0   164.6     6.86   12.0   1.0   244.5    20.37
+                with                         102.0  50.0   459.0     4.50   67.0  32.0    92.2     1.38
+A_vol           active                        24.0  13.0    53.6     2.23   24.0   8.0   146.5     6.10
+                quiet                        132.0  58.0   844.6     6.40   77.0  36.0   173.7     2.26
+A_oi_state      state0                        26.0   9.0   182.5     7.02    8.0   2.0    52.3     6.54
+                state1                        43.0  20.0   257.5     5.99   34.0  17.0   -19.7    -0.58
+                state2                        23.0  13.0     7.4     0.32   20.0   9.0    -0.6    -0.03
+                state3                        29.0  12.0   232.0     8.00   23.0  14.0    61.3     2.67
+                unknown                       35.0  17.0   218.8     6.25   16.0   2.0   226.9    14.18
+A_oi_state_side unknown                       35.0  17.0   218.8     6.25   16.0   2.0   226.9    14.18
+                state0_CE                     19.0   7.0   154.9     8.15    2.0   0.0     9.5     4.73
+                state0_PE                      7.0   2.0    27.6     3.94    6.0   2.0    42.9     7.15
+                state1_CE                     25.0  10.0   212.9     8.52   16.0   8.0   -35.3    -2.21
+                state1_PE                     18.0  10.0    44.6     2.47   18.0   9.0    15.6     0.87
+                state2_CE                      8.0   4.0    47.6     5.95    5.0   2.0    18.5     3.69
+                state2_PE                     15.0   9.0   -40.2    -2.68   15.0   7.0   -19.1    -1.27
+                state3_CE                     15.0   6.0    97.0     6.46   13.0   9.0    12.3     0.95
+                state3_PE                     14.0   6.0   135.1     9.65   10.0   5.0    49.0     4.90
+A_joint         unknown                       35.0  17.0   218.8     6.25   16.0   2.0   226.9    14.18
+                chasing (just moved my way)   49.0  24.0   166.0     3.39   43.0  23.0   -21.2    -0.49
+                fading (just moved against)   23.0  11.0   166.3     7.23   18.0  11.0     6.3     0.35
+                other                         49.0  19.0   347.1     7.08   24.0   8.0   108.3     4.51
+A_pcr15         unknown                       26.0  12.0    46.7     1.80   12.0   0.0   220.0    18.33
+                agrees                        85.0  37.0   445.2     5.24   54.0  31.0    36.9     0.68
+                disagrees                     45.0  22.0   406.4     9.03   35.0  13.0    63.3     1.81
+A_maxpain       unknown                        1.0   0.0     1.2     1.15    NaN   NaN     NaN      NaN
+                already beyond max pain      106.0  45.0   511.4     4.82   70.0  33.0    65.9     0.94
+                moving toward max pain        49.0  26.0   385.7     7.87   31.0  11.0   254.3     8.20
+A_wall          unknown                        1.0   0.0     1.2     1.15    NaN   NaN     NaN      NaN
+                0.3 - 1                       60.0  29.0   280.0     4.67   43.0  16.0   166.9     3.88
+                > 1                           68.0  26.0   430.9     6.34   35.0  21.0   -59.9    -1.71
+                wall ahead < 0.3              27.0  16.0   186.2     6.89   23.0   7.0   213.1     9.27
+A_writers       unknown                        1.0   0.0     1.2     1.15    NaN   NaN     NaN      NaN
+                writers of my side losing    106.0  46.0   521.4     4.92   62.0  26.0   119.4     1.93
+                writers of my side winning    49.0  25.0   375.7     7.67   39.0  18.0   200.7     5.15
+A_own_oi        unknown                       39.0  23.0    -4.7    -0.12   12.0   0.0   220.0    18.33
+                growing slowly or falling     64.0  23.0   559.8     8.75   39.0  20.0   -33.6    -0.86
+                my side's OI growing fast     53.0  25.0   343.2     6.48   50.0  24.0   133.8     2.68
+
+A. Leader only
+sample                                        disc                 held              
+                                            trades  lost sum_ret trades  lost sum_ret
+dim             value                                                                
+ALL             all                           74.0  34.0   588.9   55.0  29.0   100.4
+A_dir           against                       22.0   8.0   228.0   13.0   9.0   -84.8
+                neutral                        7.0   3.0   101.6    3.0   1.0    54.3
+                with                          45.0  23.0   259.4   39.0  19.0   130.9
+A_vol           active                         6.0   5.0   -23.0   12.0   5.0    94.3
+                quiet                         68.0  29.0   611.9   43.0  24.0     6.1
+A_oi_state      state0                        13.0   6.0     9.8    5.0   1.0    37.6
+                state1                        25.0  11.0   225.3   22.0  14.0   -57.8
+                state2                         9.0   4.0    21.9   10.0   6.0   -15.9
+                state3                        15.0   7.0   158.4   14.0   8.0    24.8
+                unknown                       12.0   6.0   173.6    4.0   0.0   111.8
+A_oi_state_side unknown                       12.0   6.0   173.6    4.0   0.0   111.8
+                state0_CE                      7.0   4.0     1.4    1.0   0.0     4.9
+                state0_PE                      6.0   2.0     8.4    4.0   1.0    32.7
+                state1_CE                     16.0   7.0   118.5   11.0   8.0   -75.4
+                state1_PE                      9.0   4.0   106.8   11.0   6.0    17.6
+                state2_CE                      3.0   1.0    30.2    2.0   2.0    -7.5
+                state2_PE                      6.0   3.0    -8.3    8.0   4.0    -8.4
+                state3_CE                      5.0   2.0    44.2    7.0   5.0   -33.9
+                state3_PE                     10.0   5.0   114.2    7.0   3.0    58.7
+A_joint         unknown                       12.0   6.0   173.6    4.0   0.0   111.8
+                chasing (just moved my way)   19.0   9.0   122.0   24.0  13.0   -64.6
+                fading (just moved against)   16.0   8.0   112.7   13.0   9.0     0.6
+                other                         27.0  11.0   180.7   14.0   7.0    52.6
+A_pcr15         unknown                        6.0   4.0   -23.9    3.0   0.0   100.5
+                agrees                        41.0  19.0   254.7   32.0  18.0    33.6
+                disagrees                     27.0  11.0   358.1   20.0  11.0   -33.7
+A_maxpain       already beyond max pain       37.0  15.0   249.7   35.0  20.0   -52.7
+                moving toward max pain        37.0  19.0   339.2   20.0   9.0   153.1
+A_wall          0.3 - 1                       34.0  18.0   163.3   24.0  12.0    73.5
+                > 1                           26.0   9.0   235.1   19.0  13.0   -49.3
+                wall ahead < 0.3              14.0   7.0   190.5   12.0   4.0    76.3
+A_writers       writers of my side losing     41.0  19.0   211.8   30.0  17.0   -46.3
+                writers of my side winning    33.0  15.0   377.1   25.0  12.0   146.7
+A_own_oi        unknown                        8.0   6.0   -44.2    3.0   0.0   100.5
+                growing slowly or falling     34.0  12.0   428.2   22.0  12.0   -14.9
+                my side's OI growing fast     32.0  16.0   204.9   30.0  17.0    14.8
+
+account, disc: {'trades': 156, 'lost': 71, 'won': 85, 'sum_ret': np.float64(898.2), 'mean_ret': np.float64(5.76)}
+
+account, held: {'trades': 101, 'lost': 44, 'won': 57, 'sum_ret': np.float64(320.2), 'mean_ret': np.float64(3.17)}
+
+B-D. RULES (refused = trades the rule would turn away; perm = share of random same-book refusals with a refused sum as low or lower; ci = bootstrap over days of the refused sum)
+                   rule  disc_refused  disc_losers  disc_winners  disc_sum_refused   disc_ci  disc_perm          disc_after  held_refused  held_losers  held_winners  held_sum_refused   held_ci  held_perm          held_after
+      r_b1_pe_in_state2            15            9             6             -40.2  -117..15      0.031 141 / 62 lost / 938            15            7             8             -19.1   -54..12      0.157  86 / 37 lost / 339
+       r_b2_against_dir            30           11            19             274.6   56..588      0.727 126 / 60 lost / 624            22           11            11             -16.5  -131..88      0.120  79 / 33 lost / 337
+             r_b3_quiet           132           58            74             844.6 170..1645      0.766   24 / 13 lost / 54            77           36            41             173.7  -29..457      0.190   24 / 8 lost / 146
+        r_b4_pcr_agrees            85           37            48             445.2   26..923      0.232  71 / 34 lost / 453            54           31            23              36.9 -130..293      0.092  47 / 13 lost / 283
+    r_b4x_pcr_disagrees            45           22            23             406.4   21..898      0.882 111 / 49 lost / 492            35           13            22              63.3  -39..168      0.293  66 / 31 lost / 257
+         r_c1_chase_ext             4            3             1             -14.1   -75..45      0.178 152 / 68 lost / 912             5            2             3              18.4  -61..118      0.563  96 / 42 lost / 302
+    r_c2_against_strong             1            0             1              18.2     0..55      0.800 155 / 71 lost / 880             1            1             0             -12.7    -38..0      0.236 100 / 43 lost / 333
+        r_c3_wall_close            15            8             7              93.8  -40..268      0.463 141 / 63 lost / 804            12            5             7              55.6  -83..270      0.584  89 / 39 lost / 265
+          r_c4_pain_far            15            9             6             -12.3   -79..50      0.192 141 / 62 lost / 910             2            1             1               5.8     0..17      0.509  99 / 43 lost / 314
+  r_c5_oi_build_against            22           10            12             282.8    8..596      0.952 134 / 61 lost / 615            16            9             7              15.2 -108..155      0.355  85 / 35 lost / 305
+       r_c6_joint_chase            49           24            25             166.0  -65..438      0.133 107 / 47 lost / 732            43           23            20             -21.2 -167..169      0.014  58 / 21 lost / 341
+          r_c7_fwd_dear            23            9            14             116.3  -20..262      0.471 133 / 62 lost / 782            11            7             4             -78.7 -129..-32      0.005  90 / 37 lost / 399
+         r_c8_dead_tape             0            0             0               0.0      0..0        NaN 156 / 71 lost / 898             0            0             0               0.0      0..0        NaN 101 / 44 lost / 320
+     r_c9_covering_move            19            6            13             229.9   42..441      0.903 137 / 65 lost / 668             7            4             3              -2.8   -56..41      0.392  94 / 40 lost / 323
+r_c10_pcr_level_against            23            9            14             266.3  -31..643      0.907 133 / 62 lost / 632             9            2             7              86.1   10..196      0.897  92 / 42 lost / 234
+
+B1 detail, inside OI state 2:
+  disc CE: {'trades': 8, 'lost': 4, 'won': 4, 'sum_ret': np.float64(47.6), 'mean_ret': np.float64(5.95)}
+  disc PE: {'trades': 15, 'lost': 9, 'won': 6, 'sum_ret': np.float64(-40.2), 'mean_ret': np.float64(-2.68)}
+  held CE: {'trades': 5, 'lost': 2, 'won': 3, 'sum_ret': np.float64(18.5), 'mean_ret': np.float64(3.69)}
+  held PE: {'trades': 15, 'lost': 7, 'won': 8, 'sum_ret': np.float64(-19.1), 'mean_ret': np.float64(-1.27)}
+B4 detail by book (agrees / disagrees):
+  disc Leader: agrees {'trades': 41, 'lost': 19, 'won': 22, 'sum_ret': np.float64(254.7), 'mean_ret': np.float64(6.21)}  disagrees {'trades': 27, 'lost': 11, 'won': 16, 'sum_ret': np.float64(358.1), 'mean_ret': np.float64(13.26)}
+  disc Pullback: agrees {'trades': 17, 'lost': 8, 'won': 9, 'sum_ret': np.float64(47.0), 'mean_ret': np.float64(2.76)}  disagrees {'trades': 6, 'lost': 3, 'won': 3, 'sum_ret': np.float64(38.1), 'mean_ret': np.float64(6.35)}
+  disc OpenRange: agrees {'trades': 14, 'lost': 3, 'won': 11, 'sum_ret': np.float64(118.0), 'mean_ret': np.float64(8.43)}  disagrees {'trades': 3, 'lost': 1, 'won': 2, 'sum_ret': np.float64(22.6), 'mean_ret': np.float64(7.54)}
+  disc Breakout: agrees {'trades': 13, 'lost': 7, 'won': 6, 'sum_ret': np.float64(25.5), 'mean_ret': np.float64(1.96)}  disagrees {'trades': 9, 'lost': 7, 'won': 2, 'sum_ret': np.float64(-12.5), 'mean_ret': np.float64(-1.39)}
+  held Leader: agrees {'trades': 32, 'lost': 18, 'won': 14, 'sum_ret': np.float64(33.6), 'mean_ret': np.float64(1.05)}  disagrees {'trades': 20, 'lost': 11, 'won': 9, 'sum_ret': np.float64(-33.7), 'mean_ret': np.float64(-1.68)}
+  held Pullback: agrees {'trades': 7, 'lost': 4, 'won': 3, 'sum_ret': np.float64(-7.3), 'mean_ret': np.float64(-1.04)}  disagrees {'trades': 4, 'lost': 1, 'won': 3, 'sum_ret': np.float64(18.6), 'mean_ret': np.float64(4.65)}
+  held OpenRange: agrees {'trades': 6, 'lost': 4, 'won': 2, 'sum_ret': np.float64(39.3), 'mean_ret': np.float64(6.55)}  disagrees {'trades': 6, 'lost': 1, 'won': 5, 'sum_ret': np.float64(44.7), 'mean_ret': np.float64(7.44)}
+  held Breakout: agrees {'trades': 9, 'lost': 5, 'won': 4, 'sum_ret': np.float64(-28.7), 'mean_ret': np.float64(-3.19)}  disagrees {'trades': 5, 'lost': 0, 'won': 5, 'sum_ret': np.float64(33.7), 'mean_ret': np.float64(6.74)}
+
+E. FORWARD F AFTER AN ONSET, signed points; 'minus clock' = minus the same-signed move at the same minute on the other days of the sample; per-day means, +- se
+sample                                          onset   n  days      move_15    move_15_minus_clock  up_share_15      move_30   move_30_minus_clock  up_share_30       move_60    move_60_minus_clock  up_share_60
+  disc           direction label onset (buy its side) 159    23  +0.7 +- 2.4   -1.4 +- 1.9 (p 0.48)         0.40  +0.5 +- 3.5  -0.4 +- 3.2 (p 0.89)         0.43   +2.6 +- 4.4   +1.9 +- 4.3 (p 0.66)         0.39
+  disc active-volatility onset (buy the label's side) 164    23  +2.9 +- 2.8   +3.8 +- 2.3 (p 0.11)         0.54  +7.6 +- 3.8  +9.0 +- 3.4 (p 0.02)         0.49   +5.4 +- 7.0   +8.6 +- 6.9 (p 0.23)         0.43
+  disc                 entry into OI state 2 (buy CE)  14     9 +11.9 +- 9.7 +10.4 +- 10.0 (p 0.33)         0.71  +8.7 +- 9.6 +7.7 +- 10.3 (p 0.47)         0.64  +5.4 +- 15.5  -2.4 +- 14.8 (p 0.88)         0.50
+  disc   entry into joint state 3, just rose (buy CE)  56    22  +2.6 +- 6.0   +0.9 +- 5.8 (p 0.87)         0.45  +9.6 +- 5.5  +5.5 +- 5.6 (p 0.34)         0.48  +2.4 +- 10.5  -7.8 +- 10.2 (p 0.46)         0.39
+  disc   entry into joint state 2, just fell (buy PE)  64    20  +0.6 +- 4.6   +4.5 +- 4.4 (p 0.32)         0.45  +2.8 +- 7.0  +8.1 +- 6.8 (p 0.25)         0.42   +5.0 +- 9.1  +14.4 +- 9.0 (p 0.12)         0.44
+  held           direction label onset (buy its side) 106    14  +2.6 +- 6.0   +2.1 +- 6.0 (p 0.73)         0.47  +6.9 +- 6.2  +5.9 +- 6.0 (p 0.34)         0.46   -2.0 +- 6.8   +0.5 +- 6.9 (p 0.94)         0.41
+  held active-volatility onset (buy the label's side) 111    14  +3.8 +- 4.5   +4.5 +- 4.7 (p 0.36)         0.43  +2.5 +- 5.2  +2.9 +- 5.5 (p 0.61)         0.44   -2.5 +- 6.7   -2.6 +- 8.0 (p 0.75)         0.39
+  held                 entry into OI state 2 (buy CE)  14    10  +5.7 +- 6.7   +0.2 +- 7.3 (p 0.98)         0.43 +7.8 +- 16.4 +1.9 +- 18.2 (p 0.92)         0.50 +30.2 +- 19.0 +21.9 +- 19.3 (p 0.29)         0.57
+  held   entry into joint state 3, just rose (buy CE)  28    12  +4.5 +- 5.6   +6.6 +- 5.8 (p 0.28)         0.50 +5.3 +- 11.6 +7.7 +- 11.9 (p 0.53)         0.43  -4.8 +- 18.9  +1.4 +- 19.4 (p 0.94)         0.32
+  held   entry into joint state 2, just fell (buy PE)  44    14  +5.0 +- 5.9   +4.7 +- 5.3 (p 0.39)         0.48 +12.9 +- 6.4 +12.3 +- 6.1 (p 0.06)         0.55  +4.8 +- 12.7  +7.2 +- 12.7 (p 0.58)         0.55
+
+F. 10 BIGGEST HELD-BACK LOSERS (signed columns: + = in the trade's favour / the trade's way)
+       day       book side  minute  ret_pct   A_dir  A_vol A_oi_state  mp_gap_s  wall_ahead  pcr15_s  pcr30_s  z_own_oi_15  F_chg30_s  cus_side  cus_opp  wpnl_s
+2026-12-01 spot_orb45   PE      46   -20.22    with  quiet     state1      0.11        0.97     0.11     0.18        -0.63     106.01      4.51     0.00    0.24
+2026-11-25 spot_orb45   PE     235   -20.21    with  quiet     state3      0.02        1.16     0.07     0.14        -2.16     126.91     17.22     0.00   -0.10
+2026-12-01  ts_c20_9y   PE     306   -20.05    with  quiet     state1      0.15        1.08     0.01     0.02        -0.76       1.11      3.73     0.00   -0.26
+2026-12-01  ts_c20_9y   PE     105   -16.68    with  quiet     state1      0.30        0.02     0.00     0.04         0.50      20.01      3.62     0.00   -0.20
+2026-11-30  noise_brk   CE      41   -16.57    with  quiet     state3      0.05        0.65     0.04     0.15         0.67      -2.09      0.00     2.82   -0.03
+2026-11-23  ts_c20_9y   PE     194   -16.22    with  quiet     state2     -0.06        0.06    -0.03     0.04         1.32       5.86      1.88     0.00   -0.27
+2026-12-08  ts_c20_9y   CE     253   -15.93 against  quiet     state1      0.30        0.77    -0.02    -0.07        -1.37     -12.28      2.74     3.10   -0.33
+2026-12-08  ts_c20_9y   PE     169   -15.81    with active     state1     -0.01        0.40     0.12     0.14        -2.42     101.00     11.17     0.00    0.45
+2026-12-08  ts_c20_9y   PE      39   -15.59 neutral  quiet     state3     -0.19        0.56    -0.06    -0.22         3.74     -31.03      0.98     1.32    0.69
+2026-12-08  ts_c20_9y   CE     133   -15.52    with  quiet     state1      0.67        0.47     0.02     0.02        -0.33      34.10      3.06     0.00   -0.96
+
+F. 10 BIGGEST HELD-BACK WINNERS
+       day       book side  minute  ret_pct   A_dir  A_vol A_oi_state  mp_gap_s  wall_ahead  pcr15_s  pcr30_s  z_own_oi_15  F_chg30_s  cus_side  cus_opp  wpnl_s
+2026-12-08 spot_orb45   CE      54    92.64 neutral  quiet     state3      0.36        0.02     0.05     0.11         0.51      34.18      1.38     0.00   -0.78
+2026-12-01  ts_c20_9y   CE      11    67.14 neutral active    unknown      0.09        0.19      NaN      NaN          NaN        NaN      0.38     0.82   -0.35
+2026-12-08  ts_c20_9y   PE     157    63.36    with  quiet     state1     -0.10        0.89     0.01    -0.01         0.49      18.56      3.54     0.00    0.78
+2026-12-01  ts_c20_9y   PE     197    45.94    with  quiet     state3     -0.23        0.60    -0.18    -0.14         2.17    -102.59      5.34     0.00    0.32
+2026-11-23  ts_c20_9y   PE     141    42.15    with  quiet     state3     -0.01        0.59     0.00     0.06         0.36     -73.44      1.50     0.00    0.04
+2026-12-01  ts_c20_9y   PE     262    30.07    with  quiet     state1     -0.18        0.18     0.03     0.05        -0.27      -5.19      2.82     0.37   -0.05
+2026-11-25  ts_c20_9y   PE     201    25.54    with active     state0     -0.12        0.62     0.01     0.07        -2.18      80.38      6.15     3.31    0.25
+2026-12-04 spot_orb45   PE      48    21.84 against  quiet     state1     -0.14        0.26    -0.01     0.03         1.73     -31.80      0.00     3.21    0.01
+2026-12-08  apex_edge   CE      17    21.33 neutral  quiet    unknown      0.40        0.30      NaN      NaN          NaN        NaN      3.10     0.00   -0.69
+2026-12-08  apex_edge   PE      84    20.63 against  quiet     state3     -0.28        0.62    -0.02    -0.20         1.33     -94.80      3.55     6.25    0.89
+  losers: with label 8, against 1; active 1; pcr15 agrees 7 disagrees 3; median F_chg30_s 13; median wall_ahead 0.60; median mp_gap_s 0.08; rules that would refuse: b1_=1, b2_=1, b3_=9, b4_=7, b4x=3, c1_=1, c2_=0, c3_=2, c4_=1, c5_=1, c6_=5, c7_=2, c8_=0, c9_=1, c10=2
+  winners: with label 5, against 2; active 2; pcr15 agrees 5 disagrees 3; median F_chg30_s -18; median wall_ahead 0.44; median mp_gap_s -0.11; rules that would refuse: b1_=0, b2_=2, b3_=8, b4_=5, b4x=3, c1_=0, c2_=0, c3_=1, c4_=1, c5_=2, c6_=3, c7_=0, c8_=0, c9_=1, c10=2

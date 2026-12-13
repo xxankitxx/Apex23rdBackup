@@ -111,10 +111,11 @@ def test_giveback_commentary_never_formats_none():
 
 def test_engine_publish_drops_the_spot_trail_and_lock_for_council_books():
     src = open(os.path.join(ROOT, "apex", "engine_main.py"), encoding="utf-8").read()
-    assert 'council = bool((champ.p or {}).get("council"))' in src
-    assert "on_spot=bool((champ.p or {}).get(\"spot_trail\")) and not council" in src
+    # 13 Dec: read from the book that gave the trade (pos["src"]), not the Conductor's own parameters
+    assert 'council = bool(sp.get("council"))' in src and 'self.books.get(p.get("src"))' in src
+    assert "on_spot=bool(sp.get(\"spot_trail\")) and not council" in src
     assert "lock_pct=None if council else" in src
-    assert 'time_exit=(p.get("rules") or {}).get("flat_at") if council else' in src
+    assert 'time_exit=(p.get("rules") or {}).get("flat_at") or' in src
 
 
 def test_exit_wait_has_its_own_column():

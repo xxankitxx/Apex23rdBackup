@@ -1,0 +1,233 @@
+{
+ "desk": "futures",
+ "title": "The move before the buy",
+ "readings": [
+  {
+   "id": "move30",
+   "title": "Forward, last 30 minutes",
+   "how": "The change of the forward (the index level the options are priced off) over the 30 minutes before the buy, counted as plus when it went the way the option needs (up for a call, down for a put).",
+   "bins": [
+    {
+     "bin": "against",
+     "label": "went against the trade (5 points or more)",
+     "disc": {
+      "n": 30,
+      "lost": 15,
+      "sum": 187.9
+     },
+     "held": {
+      "n": 18,
+      "lost": 11,
+      "sum": 36.7
+     }
+    },
+    {
+     "bin": "little",
+     "label": "moved little (between 5 against and 15 with)",
+     "disc": {
+      "n": 31,
+      "lost": 12,
+      "sum": 253.9
+     },
+     "held": {
+      "n": 12,
+      "lost": 7,
+      "sum": -51.3
+     }
+    },
+    {
+     "bin": "with",
+     "label": "went with the trade (15 to 45 points)",
+     "disc": {
+      "n": 32,
+      "lost": 16,
+      "sum": 141.3
+     },
+     "held": {
+      "n": 31,
+      "lost": 14,
+      "sum": 150.8
+     }
+    },
+    {
+     "bin": "far",
+     "label": "already ran far with the trade (more than 45 points)",
+     "disc": {
+      "n": 32,
+      "lost": 13,
+      "sum": 163.0
+     },
+     "held": {
+      "n": 25,
+      "lost": 11,
+      "sum": -46.5
+     }
+    },
+    {
+     "bin": "none",
+     "label": "no reading yet (first 30 minutes of the session)",
+     "disc": {
+      "n": 31,
+      "lost": 15,
+      "sum": 152.1
+     },
+     "held": {
+      "n": 15,
+      "lost": 1,
+      "sum": 230.4
+     }
+    }
+   ],
+   "note": "No steady difference. A buy after a long run lost 13 of 32 and made +163.0 on the discovery days, and lost 11 of 25 and gave back 46.5 on the held-back days: the usual share of losers both times, and the money disagrees (the held-back loss is the Opening range book, 8 trades, 5 lost). Buys against the last half hour lost 11 of 18 on the held-back days, all 11 in the Leader, against 15 of 30 before. The one large gap is in trades too early to have a reading: 1 lost of 15 (+230.4) on the held-back days, 15 lost of 31 before, so that is not steady either."
+  },
+  {
+   "id": "move5",
+   "title": "Forward, last 5 minutes",
+   "how": "The same count over the 5 minutes before the buy: plus when the forward went the way the option needs.",
+   "bins": [
+    {
+     "bin": "against",
+     "label": "pulling back against the trade (10 points or more)",
+     "disc": {
+      "n": 53,
+      "lost": 25,
+      "sum": 289.5
+     },
+     "held": {
+      "n": 31,
+      "lost": 14,
+      "sum": 53.8
+     }
+    },
+    {
+     "bin": "flat",
+     "label": "flat (inside 10 points either way)",
+     "disc": {
+      "n": 39,
+      "lost": 17,
+      "sum": 264.7
+     },
+     "held": {
+      "n": 20,
+      "lost": 12,
+      "sum": -98.5
+     }
+    },
+    {
+     "bin": "with",
+     "label": "pushing with the trade (10 points or more)",
+     "disc": {
+      "n": 64,
+      "lost": 29,
+      "sum": 344.1
+     },
+     "held": {
+      "n": 50,
+      "lost": 18,
+      "sum": 364.9
+     }
+    },
+    {
+     "bin": "none",
+     "label": "no reading yet",
+     "disc": {
+      "n": 0,
+      "lost": 0,
+      "sum": 0.0
+     },
+     "held": {
+      "n": 0,
+      "lost": 0,
+      "sum": 0.0
+     }
+    }
+   ],
+   "note": "A buy into a push already under way has the best total in both sets (29 lost of 64, +344.1 | 18 lost of 50, +364.9), but on the discovery days its share of losers (45 %) is the account's own (46 %), so it is not shown as better. A buy in a pause disagrees between the sets: 17 lost of 39 (+264.7), then 12 lost of 20 (-98.5), of which 8 of 9 are the Leader. Breakout and Opening range trades are in the push row by their nature; Pullback trades are in the pullback row by theirs."
+  },
+  {
+   "id": "oi15",
+   "title": "Open contracts, last 15 minutes",
+   "how": "Open option contracts within 400 points of the forward, now against 15 minutes ago, for the side bought (calls for a call, puts for a put) and for the other side: did each grow or shrink.",
+   "bins": [
+    {
+     "bin": "other_up",
+     "label": "other side grew, the side bought shrank",
+     "disc": {
+      "n": 53,
+      "lost": 22,
+      "sum": 244.4
+     },
+     "held": {
+      "n": 28,
+      "lost": 15,
+      "sum": 27.3
+     }
+    },
+    {
+     "bin": "both_up",
+     "label": "both sides grew",
+     "disc": {
+      "n": 41,
+      "lost": 20,
+      "sum": 335.3
+     },
+     "held": {
+      "n": 25,
+      "lost": 15,
+      "sum": 62.2
+     }
+    },
+    {
+     "bin": "own_up",
+     "label": "the side bought grew, other side shrank",
+     "disc": {
+      "n": 35,
+      "lost": 16,
+      "sum": 202.2
+     },
+     "held": {
+      "n": 30,
+      "lost": 11,
+      "sum": 55.7
+     }
+    },
+    {
+     "bin": "both_down",
+     "label": "both sides shrank",
+     "disc": {
+      "n": 9,
+      "lost": 5,
+      "sum": 70.9
+     },
+     "held": {
+      "n": 9,
+      "lost": 3,
+      "sum": -0.5
+     }
+    },
+    {
+     "bin": "none",
+     "label": "no reading yet (first 15 minutes of the session)",
+     "disc": {
+      "n": 18,
+      "lost": 8,
+      "sum": 45.4
+     },
+     "held": {
+      "n": 9,
+      "lost": 0,
+      "sum": 175.5
+     }
+    }
+   ],
+   "note": "No difference that holds. The row with the smallest share of losers on the discovery days (other side grew: 22 lost of 53) has nearly the largest on the held-back days (15 lost of 28), and every row made money in both sets except a flat -0.5. It is here as a picture of where new positions are going on, which report 131 found follows the index and does not lead it. No single book drives it."
+  }
+ ],
+ "layout": "One strip of three small arrows for the forward over the last 30, 15 and 5 minutes, each drawn as the points it moved and coloured only by whether that is with or against the trade; the eye should land first on the 30-minute arrow and its words (against you / little moved / your way / your way already); under the strip, one line in plain words: the 30-minute sentence, then the 5-minute sentence. Beside it, two short bars for open call and open put contracts over the last 15 minutes, grown to the right and shrunk to the left, with the side bought marked. Each reading carries its counted record on one line, losers first, discovery then held-back, in grey and the same size for every row so that no row looks like advice. A fixed footnote: this block describes the move before the buy; on 257 past trades no row was steadily better or worse than the account's own record (115 lost of 257). While the trade is held, the strip keeps updating and a fourth arrow shows the forward since the entry.",
+ "would_need": [
+  "The forward at 09:15 and the session's high and low so far, to say how far the forward has run TODAY and where in the day's range the buy sits. The live engine has the earlier minutes, but the study file holds only 5, 15 and 30 minutes back, so there is no counted record for it yet.",
+  "The futures price beside the forward: the future dear or cheap to the forward against its own half hour was one of the two rules in report 131 with the same sign on both sets of days (section 10.2). The money map does not carry the futures price.",
+  "How long the present futures state (longs being added, shorts being closed and so on) has lasted; it needs futures open interest and my phase-1 labels, neither of which is in the view.",
+  "The forward of every minute of the last 30, for a small line under the arrows; live has it, the study file does not."
+ ]
+}

@@ -54,3 +54,33 @@ def test_premium_panel_takes_only_four_points_dearer():
     assert lv.events == []                                                              # 3 points dearer: not shown, no sound
     lv._track(11, [dict(f, raw=RV.MIN_DEARER, p1=94.0, extra=4.5)])
     assert len(lv.events) == 1 and lv.view(11)["rule"]["min_dearer"] == 4.0
+
+
+def test_gateway_serves_every_live_panel_file():
+    """11 Dec: the who-agrees panel was empty on the live page because the gateway's list of live files did not have
+    its name (the preview server has its own list, so the preview showed it). Every file panels.js asks for must be
+    served by the gateway, on the live port and on any other."""
+    import os, re
+    from apex import gateway
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    js = open(os.path.join(root, "apex", "static", "panels.js"), encoding="utf-8").read()
+    names = re.findall(r'\bget\("([a-z_]+)"', js)
+    assert "agree" in names and len(names) >= 4, names
+    for n in names:
+        assert gateway._LIVE_RE.match(n + ".json") and gateway._LIVE_RE.match(n + "_8790.json"), n
+    html = open(os.path.join(root, "apex", "static", "index.html"), encoding="utf-8").read()
+    assert '<section class="agree" id="agree" hidden' in html            # owner: no panel when no trade is on
+    assert "sec.hidden = !(v.trade && v.trade.open)" in js
+
+
+def test_trade_card_names_the_book():
+    """12 Dec (owner: "the live panel still didn't show which book took the trade"): the trade card itself prints the
+    book, from the position's own "src" (the account's position carries it; the publish does not drop it)."""
+    import os
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    js = open(os.path.join(root, "apex", "static", "app.js"), encoding="utf-8").read()
+    assert 'const srcBook = p.src ||' in js and 'Trade given by <b>' in js and "${srcLine}" in js
+    eng = open(os.path.join(root, "apex", "engine_main.py"), encoding="utf-8").read()
+    assert 'pos.pop("src"' not in eng
+    con = open(os.path.join(root, "apex", "engine", "conductor.py"), encoding="utf-8").read()
+    assert '"src": own["book"]' in con

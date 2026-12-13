@@ -1,0 +1,97 @@
+share of labelled minutes by regime (regime_on), episodes a day, median duration (minutes)
+ DISCOVERY normal (18 days): UP_CALLWRITE 0.2%/0.3/4  UP_CHASE 1.0%/1.2/4  UP_SQUEEZE 4.9%/2.8/6  UP_TAKEPROFIT 0.3%/0.3/5  DN_PUTWRITE 0.0%/0.0/nan  DN_CHASE 1.1%/1.3/4  DN_SQUEEZE 2.7%/1.6/8  DN_TAKEPROFIT 0.2%/0.3/3  QUIET 10.9%/3.8/8  LEAN_BOTH 1.2%/1.3/4  LIQUIDATION 4.0%/1.6/6  NEUTRAL 44.6%/15.5/9
+ DISCOVERY expiry (5 days): UP_CALLWRITE 0.2%/0.4/4  UP_CHASE 0.1%/0.2/3  UP_SQUEEZE 6.9%/3.8/7  UP_TAKEPROFIT 0.2%/0.4/4  DN_PUTWRITE 0.0%/0.0/nan  DN_CHASE 0.0%/0.0/nan  DN_SQUEEZE 4.7%/2.8/6  DN_TAKEPROFIT 0.1%/0.2/4  QUIET 5.0%/2.4/7  LEAN_BOTH 1.9%/2.8/4  LIQUIDATION 1.8%/1.6/6  NEUTRAL 47.5%/19.4/8
+ HELD-BACK normal (11 days): UP_CALLWRITE 0.3%/0.6/3  UP_CHASE 1.4%/1.5/5  UP_SQUEEZE 5.1%/2.5/8  UP_TAKEPROFIT 0.2%/0.3/5  DN_PUTWRITE 0.1%/0.1/4  DN_CHASE 0.9%/1.4/4  DN_SQUEEZE 3.7%/2.4/6  DN_TAKEPROFIT 0.2%/0.4/3  QUIET 11.7%/4.0/10  LEAN_BOTH 0.7%/0.9/4  LIQUIDATION 3.6%/2.5/5  NEUTRAL 41.6%/15.8/8
+ HELD-BACK expiry (3 days): UP_CALLWRITE 0.0%/0.0/nan  UP_CHASE 0.0%/0.0/nan  UP_SQUEEZE 3.3%/1.3/12  UP_TAKEPROFIT 0.0%/0.0/nan  DN_PUTWRITE 0.0%/0.0/nan  DN_CHASE 0.0%/0.0/nan  DN_SQUEEZE 4.1%/2.3/5  DN_TAKEPROFIT 0.1%/0.3/3  QUIET 5.7%/2.7/7  LEAN_BOTH 2.6%/3.3/5  LIQUIDATION 0.8%/0.7/6  NEUTRAL 54.1%/17.3/8
+
+=== DISCOVERY normal days: TREND regimes. outcome = direction x move_h (points; + = the push continued). Baseline = all trend minutes/onsets whatever the flow ===
+ [onsets] all trend: n=139 on 18 days | d x move_15 +4.38 [-2.02,+11.70] | d x move_30 +4.22 [-4.33,+13.68] | d x move_60 +4.39 [-9.07,+17.97] | range_30 66 eff_30 0.162
+   WRITE      n=    5 days  4 | move_15  +29.8, vs rest +26.35 [-13.96,+80.49] | move_30   +1.9, vs rest -2.45 [-23.08,+27.90] | move_60  +16.4, vs rest +12.40 [-30.12,+102.61] | range_30 vs rest -10.18 [-30.45,+27.09] | eff_30 vs rest -0.07 [-0.11,-0.04] *
+   CHASE      n=   45 days 17 | move_15   -0.5, vs rest -7.17 [-19.84,+9.16] | move_30   +2.4, vs rest -2.69 [-13.15,+11.15] | move_60   +0.2, vs rest -6.33 [-22.17,+15.04] | range_30 vs rest +7.04 [-1.49,+13.86] | eff_30 vs rest -0.02 [-0.06,+0.02]
+   SQUEEZE    n=   78 days 18 | move_15   +6.0, vs rest +3.74 [-8.61,+12.95] | move_30   +7.1, vs rest +6.36 [-7.47,+18.06] | move_60   +5.5, vs rest +2.63 [-17.99,+21.86] | range_30 vs rest -4.04 [-11.84,+4.65] | eff_30 vs rest +0.03 [+0.00,+0.07] *
+   TAKEPROFIT n=   11 days  8 | move_15   +1.1, vs rest -3.61 [-26.13,+10.97] | move_30   -7.5, vs rest -12.67 [-35.06,+12.15] | move_60   +9.8, vs rest +5.79 [-31.89,+49.69] | range_30 vs rest -2.78 [-14.40,+10.18] | eff_30 vs rest -0.03 [-0.08,+0.04]
+ [minutes] all trend: n=627 on 18 days | d x move_15 -0.13 [-6.13,+6.76] | d x move_30 +0.25 [-10.71,+10.91] | d x move_60 +3.48 [-17.28,+24.38] | range_30 65 eff_30 0.176
+   WRITE      n=   11 days  4 | move_15  +19.7, vs rest +20.24 [-5.91,+62.16] | move_30   +2.6, vs rest +2.37 [-20.03,+30.33] | move_60   +4.6, vs rest +1.10 [-36.66,+109.39] | range_30 vs rest -18.25 [-30.36,+13.03] | eff_30 vs rest -0.06 [-0.09,-0.03] *
+   CHASE      n=  124 days 17 | move_15  -10.4, vs rest -12.91 [-32.82,+11.09] | move_30   -1.1, vs rest -1.68 [-22.11,+20.65] | move_60   -0.7, vs rest -5.30 [-37.46,+34.30] | range_30 vs rest +12.25 [-0.74,+21.15] | eff_30 vs rest -0.02 [-0.07,+0.02]
+   SQUEEZE    n=  463 days 18 | move_15   +2.3, vs rest +9.07 [-8.87,+23.90] | move_30   +0.9, vs rest +2.51 [-14.71,+18.35] | move_60   +4.2, vs rest +2.67 [-32.54,+35.19] | range_30 vs rest -6.75 [-15.32,+4.29] | eff_30 vs rest +0.04 [-0.00,+0.08]
+   TAKEPROFIT n=   29 days  8 | move_15   -1.1, vs rest -1.00 [-20.46,+13.40] | move_30   -6.1, vs rest -6.65 [-28.84,+16.05] | move_60  +14.8, vs rest +11.66 [-43.06,+68.79] | range_30 vs rest -9.33 [-17.16,-1.27] * | eff_30 vs rest -0.06 [-0.12,+0.01]
+   UP_CALLWRITE  onsets n=  5: d x move_30 mean +1.9; day means positive on 2/4 days (p=1.00)
+   DN_PUTWRITE   onsets n=  0: d x move_30 mean +nan; day means positive on 0/0 days (p=nan)
+   UP_SQUEEZE    onsets n= 50: d x move_30 mean +7.8; day means positive on 10/16 days (p=0.45)
+   DN_SQUEEZE    onsets n= 28: d x move_30 mean +5.9; day means positive on 5/13 days (p=0.58)
+   UP_CHASE      onsets n= 22: d x move_30 mean -12.1; day means positive on 6/13 days (p=1.00)
+   DN_CHASE      onsets n= 23: d x move_30 mean +15.7; day means positive on 7/11 days (p=0.55)
+=== DISCOVERY normal days: NON-TREND regimes against NEUTRAL (minutes with |z|<1). nrange = range_30/(sd1*sqrt(30)), amove = |move_30|/(sd1*sqrt(30)) ===
+   NEUTRAL     n=2697 nrange 1.093 eff_30 0.184 amove 0.646 range_30 65.7
+   QUIET       n=  661 days 18 range_30 55.5 | nrange vs NEUTRAL -0.13 [-0.24,-0.02] * | eff_30 -0.03 [-0.06,-0.00] * | amove -0.12 [-0.25,-0.01] * | nrange at equal past range -0.07 [-0.18,+0.04] || placebo (other day's label) nrange +0.01 [-0.15,+0.17] | eff_30 -0.00 [-0.05,+0.04]
+   LEAN_BOTH   n=   70 days 12 range_30 78.8 | nrange vs NEUTRAL +0.02 [-0.18,+0.26] | eff_30 -0.02 [-0.07,+0.03] | amove -0.01 [-0.23,+0.20] | nrange at equal past range +0.03 [-0.18,+0.27] || placebo (other day's label) nrange +0.02 [-0.21,+0.34] | eff_30 -0.05 [-0.11,+0.02]
+   LIQUIDATION n=  242 days 15 range_30 40.7 | nrange vs NEUTRAL -0.36 [-0.48,-0.26] * | eff_30 -0.05 [-0.10,+0.03] | amove -0.30 [-0.43,-0.15] * | nrange at equal past range -0.34 [-0.47,-0.24] * || placebo (other day's label) nrange +0.04 [-0.27,+0.32] | eff_30 +0.03 [-0.04,+0.08]
+
+=== DISCOVERY expiry days: TREND regimes. outcome = direction x move_h (points; + = the push continued). Baseline = all trend minutes/onsets whatever the flow ===
+ [onsets] all trend: n=39 on 5 days | d x move_15 -10.98 [-26.20,+2.09] | d x move_30 -15.74 [-40.82,+10.51] | d x move_60 -28.10 [-77.79,+4.80] | range_30 68 eff_30 0.194
+   WRITE      n=    2 days  1 | move_15   -7.4, vs rest +3.75 [-10.94,+18.00] | move_30   -1.8, vs rest +14.75 [-13.03,+38.03] | move_60  +36.3, vs rest +66.59 [+32.52,+103.10] * | range_30 vs rest -34.76 [-47.09,-19.35] * | eff_30 vs rest -0.17 [-0.23,-0.08] *
+   CHASE      n=    1 days  1 | move_15  +23.6, vs rest +35.59 [+23.99,+51.68] * | move_30  -14.4, vs rest +1.34 [-17.76,+28.22] | move_60   +7.4, vs rest +36.70 [+10.61,+89.51] * | range_30 vs rest -28.58 [-48.34,-18.85] * | eff_30 vs rest -0.10 [-0.20,-0.07] *
+   SQUEEZE    n=   33 days  5 | move_15  -12.1, vs rest -9.28 [-49.71,+12.94] | move_30  -16.3, vs rest -4.53 [-29.67,+21.95] | move_60  -31.7, vs rest -53.49 [-99.96,-17.72] * | range_30 vs rest +32.41 [+16.49,+48.13] * | eff_30 vs rest +0.13 [+0.05,+0.20] *
+   TAKEPROFIT n=    3 days  2 | move_15  -19.8, vs rest -9.11 [-23.35,+4.21] | move_30  -28.8, vs rest -13.46 [-40.34,+9.17] | move_60   +nan, vs rest +nan [+nan,+nan] | range_30 vs rest -21.84 [-33.84,-5.39] * | eff_30 vs rest -0.04 [-0.10,+0.06]
+ [minutes] all trend: n=211 on 5 days | d x move_15 -4.83 [-24.46,+5.61] | d x move_30 -10.82 [-36.25,+2.41] | d x move_60 -33.69 [-68.84,-1.44] * | range_30 61 eff_30 0.184
+   WRITE      n=    4 days  1 | move_15   -9.7, vs rest -5.01 [-14.89,+15.66] | move_30   +3.9, vs rest +15.08 [+3.29,+40.71] * | move_60  +36.3, vs rest +70.38 [+38.08,+106.84] * | range_30 vs rest -28.79 [-43.13,-16.64] * | eff_30 vs rest -0.13 [-0.16,-0.09] *
+   CHASE      n=    1 days  1 | move_15  +23.6, vs rest +28.54 [+17.33,+40.30] * | move_30  -14.4, vs rest -3.63 [-16.93,+15.46] | move_60   +7.4, vs rest +41.31 [+6.71,+65.37] * | range_30 vs rest -21.41 [-38.88,-11.73] * | eff_30 vs rest -0.09 [-0.13,-0.07] *
+   SQUEEZE    n=  201 days  5 | move_15   -4.6, vs rest +5.35 [-36.85,+15.78] | move_30  -10.9, vs rest -2.50 [-29.59,+16.67] | move_60  -34.4, vs rest -56.18 [-104.80,-14.23] * | range_30 vs rest +24.26 [+12.38,+39.69] * | eff_30 vs rest +0.09 [+0.06,+0.13] *
+   TAKEPROFIT n=    5 days  2 | move_15  -27.3, vs rest -22.66 [-32.43,-2.88] * | move_30  -30.1, vs rest -19.48 [-31.14,+4.80] | move_60   +nan, vs rest +nan [+nan,+nan] | range_30 vs rest -14.91 [-28.73,-2.76] * | eff_30 vs rest -0.02 [-0.04,+0.03]
+   UP_CALLWRITE  onsets n=  2: d x move_30 mean -1.8; day means positive on 0/1 days (p=1.00)
+   DN_PUTWRITE   onsets n=  0: d x move_30 mean +nan; day means positive on 0/0 days (p=nan)
+   UP_SQUEEZE    onsets n= 19: d x move_30 mean -22.9; day means positive on 1/5 days (p=0.38)
+   DN_SQUEEZE    onsets n= 14: d x move_30 mean -7.5; day means positive on 2/5 days (p=1.00)
+   UP_CHASE      onsets n=  1: d x move_30 mean -14.4; day means positive on 0/1 days (p=1.00)
+   DN_CHASE      onsets n=  0: d x move_30 mean +nan; day means positive on 0/0 days (p=nan)
+=== DISCOVERY expiry days: NON-TREND regimes against NEUTRAL (minutes with |z|<1). nrange = range_30/(sd1*sqrt(30)), amove = |move_30|/(sd1*sqrt(30)) ===
+   NEUTRAL     n=821 nrange 1.117 eff_30 0.185 amove 0.640 range_30 65.7
+   QUIET       n=   86 days  5 range_30 71.6 | nrange vs NEUTRAL -0.12 [-0.40,+0.09] | eff_30 +0.04 [-0.04,+0.10] | amove -0.00 [-0.26,+0.22] | nrange at equal past range -0.05 [-0.34,+0.16] || placebo (other day's label) nrange -0.15 [-0.33,+0.06] | eff_30 +0.04 [-0.03,+0.11]
+   LEAN_BOTH   n=   33 days  4 range_30 54.9 | nrange vs NEUTRAL -0.34 [-0.64,-0.04] * | eff_30 -0.04 [-0.10,+0.02] | amove -0.24 [-0.45,-0.03] * | nrange at equal past range -0.38 [-0.68,-0.08] * || placebo (other day's label) nrange -0.25 [-0.43,+0.05] | eff_30 -0.01 [-0.07,+0.12]
+   LIQUIDATION n=   32 days  5 range_30 98.9 | nrange vs NEUTRAL +1.47 [+1.27,+1.69] * | eff_30 +0.29 [+0.24,+0.31] * | amove +1.71 [+1.48,+1.85] * | nrange at equal past range +1.47 [+1.28,+1.67] * || placebo (other day's label) nrange -0.26 [-0.45,-0.08] * | eff_30 -0.15 [-0.19,-0.12] *
+
+=== HELD-BACK normal days: TREND regimes. outcome = direction x move_h (points; + = the push continued). Baseline = all trend minutes/onsets whatever the flow ===
+ [onsets] all trend: n=101 on 11 days | d x move_15 -2.07 [-7.33,+3.04] | d x move_30 +2.80 [-7.90,+12.96] | d x move_60 -3.20 [-24.10,+13.83] | range_30 68 eff_30 0.192
+   WRITE      n=    8 days  6 | move_15   -7.1, vs rest -5.43 [-29.29,+17.62] | move_30   -6.9, vs rest -10.56 [-48.27,+29.06] | move_60  -20.0, vs rest -18.68 [-58.21,+26.39] | range_30 vs rest +3.16 [-19.82,+31.04] | eff_30 vs rest +0.02 [-0.10,+0.19]
+   CHASE      n=   32 days 10 | move_15   -6.2, vs rest -6.05 [-16.47,+6.06] | move_30   +4.3, vs rest +2.20 [-11.99,+14.93] | move_60   -1.7, vs rest +2.26 [-21.79,+24.48] | range_30 vs rest +7.59 [-4.84,+22.77] | eff_30 vs rest +0.03 [-0.01,+0.06]
+   SQUEEZE    n=   54 days 10 | move_15   +0.4, vs rest +5.18 [-4.01,+16.39] | move_30   +4.7, vs rest +3.93 [-12.47,+21.22] | move_60   -0.3, vs rest +5.75 [-8.44,+21.38] | range_30 vs rest -3.66 [-21.36,+12.55] | eff_30 vs rest -0.01 [-0.06,+0.04]
+   TAKEPROFIT n=    7 days  5 | move_15   +4.1, vs rest +6.60 [-5.86,+22.42] | move_30   -7.5, vs rest -10.97 [-40.01,+10.93] | move_60   -7.8, vs rest -4.92 [-26.91,+18.99] | range_30 vs rest -16.89 [-41.33,+10.38] | eff_30 vs rest -0.09 [-0.17,-0.00] *
+ [minutes] all trend: n=450 on 11 days | d x move_15 +3.26 [-5.10,+11.69] | d x move_30 +6.55 [-5.71,+18.35] | d x move_60 +0.13 [-17.24,+14.41] | range_30 70 eff_30 0.187
+   WRITE      n=   14 days  6 | move_15   -9.2, vs rest -12.90 [-40.68,+9.86] | move_30   -7.0, vs rest -14.03 [-63.20,+38.33] | move_60  -10.9, vs rest -11.52 [-55.02,+30.92] | range_30 vs rest +5.46 [-23.74,+36.40] | eff_30 vs rest +0.07 [-0.08,+0.21]
+   CHASE      n=   88 days 10 | move_15   -0.3, vs rest -4.48 [-22.75,+11.69] | move_30  +10.4, vs rest +4.86 [-12.38,+24.32] | move_60   +3.7, vs rest +4.62 [-16.15,+24.34] | range_30 vs rest +1.06 [-14.94,+19.35] | eff_30 vs rest -0.02 [-0.09,+0.05]
+   SQUEEZE    n=  333 days 10 | move_15   +5.0, vs rest +6.70 [-8.50,+22.78] | move_30   +7.6, vs rest +3.63 [-19.58,+24.83] | move_60   +0.7, vs rest +1.81 [-19.87,+21.07] | range_30 vs rest +0.11 [-18.53,+18.10] | eff_30 vs rest +0.01 [-0.06,+0.08]
+   TAKEPROFIT n=   15 days  5 | move_15   -2.4, vs rest -5.88 [-17.17,+8.70] | move_30  -25.3, vs rest -32.93 [-58.29,+3.83] | move_60  -20.5, vs rest -21.40 [-56.71,+12.63] | range_30 vs rest -11.48 [-51.20,+22.91] | eff_30 vs rest -0.04 [-0.17,+0.06]
+   UP_CALLWRITE  onsets n=  7: d x move_30 mean -12.0; day means positive on 3/6 days (p=1.00)
+   DN_PUTWRITE   onsets n=  1: d x move_30 mean +29.0; day means positive on 1/1 days (p=1.00)
+   UP_SQUEEZE    onsets n= 28: d x move_30 mean +12.7; day means positive on 5/8 days (p=0.73)
+   DN_SQUEEZE    onsets n= 26: d x move_30 mean -3.4; day means positive on 4/9 days (p=1.00)
+   UP_CHASE      onsets n= 17: d x move_30 mean +6.4; day means positive on 6/9 days (p=0.51)
+   DN_CHASE      onsets n= 15: d x move_30 mean +1.7; day means positive on 3/8 days (p=0.73)
+=== HELD-BACK normal days: NON-TREND regimes against NEUTRAL (minutes with |z|<1). nrange = range_30/(sd1*sqrt(30)), amove = |move_30|/(sd1*sqrt(30)) ===
+   NEUTRAL     n=1582 nrange 1.080 eff_30 0.185 amove 0.617 range_30 64.8
+   QUIET       n=  445 days 11 range_30 59.0 | nrange vs NEUTRAL -0.03 [-0.12,+0.07] | eff_30 -0.01 [-0.05,+0.02] | amove -0.04 [-0.19,+0.12] | nrange at equal past range +0.06 [-0.03,+0.16] || placebo (other day's label) nrange +0.12 [-0.13,+0.41] | eff_30 +0.03 [-0.01,+0.08]
+   LEAN_BOTH   n=   25 days  6 range_30 76.9 | nrange vs NEUTRAL +0.19 [-0.22,+0.62] | eff_30 +0.06 [-0.03,+0.17] | amove +0.14 [-0.17,+0.50] | nrange at equal past range +0.17 [-0.24,+0.59] || placebo (other day's label) nrange +0.12 [-0.19,+0.31] | eff_30 +0.04 [-0.03,+0.10]
+   LIQUIDATION n=  136 days 11 range_30 57.8 | nrange vs NEUTRAL -0.13 [-0.36,+0.03] | eff_30 -0.04 [-0.11,+0.02] | amove -0.12 [-0.37,+0.05] | nrange at equal past range -0.20 [-0.45,-0.02] * || placebo (other day's label) nrange +0.29 [-0.05,+0.44] | eff_30 +0.05 [-0.05,+0.09]
+
+=== HELD-BACK expiry days: TREND regimes. outcome = direction x move_h (points; + = the push continued). Baseline = all trend minutes/onsets whatever the flow ===
+ [onsets] all trend: n=12 on 2 days | d x move_15 +3.84 [+1.92,+4.94] * | d x move_30 -15.63 [-19.47,-10.82] * | d x move_60 -11.59 [-14.23,-7.18] * | range_30 68 eff_30 0.137
+   WRITE      n=    0 days  0 | move_15   +nan, vs rest +nan [+nan,+nan] | move_30   +nan, vs rest +nan [+nan,+nan] | move_60   +nan, vs rest +nan [+nan,+nan] | range_30 vs rest +nan [+nan,+nan] | eff_30 vs rest +nan [+nan,+nan]
+   CHASE      n=    0 days  0 | move_15   +nan, vs rest +nan [+nan,+nan] | move_30   +nan, vs rest +nan [+nan,+nan] | move_60   +nan, vs rest +nan [+nan,+nan] | range_30 vs rest +nan [+nan,+nan] | eff_30 vs rest +nan [+nan,+nan]
+   SQUEEZE    n=   11 days  2 | move_15   +4.0, vs rest +1.93 [+1.93,+3.33] * | move_30  -17.2, vs rest -14.31 [-20.70,-14.31] * | move_60  -12.1, vs rest -4.07 [-7.76,-4.07] * | range_30 vs rest +32.60 [+32.60,+34.04] * | eff_30 vs rest +0.14 [+0.14,+0.17] *
+   TAKEPROFIT n=    1 days  1 | move_15   +2.1, vs rest -1.93 [-3.33,-1.93] * | move_30   -2.9, vs rest +14.31 [+14.31,+20.70] * | move_60   -8.0, vs rest +4.07 [+4.07,+7.76] * | range_30 vs rest -32.60 [-34.04,-32.60] * | eff_30 vs rest -0.14 [-0.17,-0.14] *
+ [minutes] all trend: n=80 on 2 days | d x move_15 -6.28 [-12.68,-0.36] * | d x move_30 -16.58 [-29.43,-2.99] * | d x move_60 -3.63 [-26.80,+16.24] | range_30 72 eff_30 0.155
+   WRITE      n=    0 days  0 | move_15   +nan, vs rest +nan [+nan,+nan] | move_30   +nan, vs rest +nan [+nan,+nan] | move_60   +nan, vs rest +nan [+nan,+nan] | range_30 vs rest +nan [+nan,+nan] | eff_30 vs rest +nan [+nan,+nan]
+   CHASE      n=    0 days  0 | move_15   +nan, vs rest +nan [+nan,+nan] | move_30   +nan, vs rest +nan [+nan,+nan] | move_60   +nan, vs rest +nan [+nan,+nan] | range_30 vs rest +nan [+nan,+nan] | eff_30 vs rest +nan [+nan,+nan]
+   SQUEEZE    n=   79 days  2 | move_15   -6.4, vs rest -8.48 [-8.48,-2.51] * | move_30  -16.8, vs rest -13.86 [-13.86,-0.08] * | move_60   -3.6, vs rest +4.47 [+4.47,+24.98] * | range_30 vs rest +33.61 [+27.27,+33.61] * | eff_30 vs rest +0.14 [+0.11,+0.14] *
+   TAKEPROFIT n=    1 days  1 | move_15   +2.1, vs rest +8.48 [+2.51,+8.48] * | move_30   -2.9, vs rest +13.86 [+0.08,+13.86] * | move_60   -8.0, vs rest -4.47 [-24.98,-4.47] * | range_30 vs rest -33.61 [-33.61,-27.27] * | eff_30 vs rest -0.14 [-0.14,-0.11] *
+   UP_CALLWRITE  onsets n=  0: d x move_30 mean +nan; day means positive on 0/0 days (p=nan)
+   DN_PUTWRITE   onsets n=  0: d x move_30 mean +nan; day means positive on 0/0 days (p=nan)
+   UP_SQUEEZE    onsets n=  4: d x move_30 mean -33.1; day means positive on 0/2 days (p=0.50)
+   DN_SQUEEZE    onsets n=  7: d x move_30 mean -1.3; day means positive on 1/2 days (p=1.00)
+   UP_CHASE      onsets n=  0: d x move_30 mean +nan; day means positive on 0/0 days (p=nan)
+   DN_CHASE      onsets n=  0: d x move_30 mean +nan; day means positive on 0/0 days (p=nan)
+=== HELD-BACK expiry days: NON-TREND regimes against NEUTRAL (minutes with |z|<1). nrange = range_30/(sd1*sqrt(30)), amove = |move_30|/(sd1*sqrt(30)) ===
+   NEUTRAL     n=575 nrange 0.933 eff_30 0.162 amove 0.509 range_30 66.3
+   QUIET       n=   61 days  3 range_30 91.5 | nrange vs NEUTRAL +0.41 [-0.20,+1.03] | eff_30 +0.05 [-0.08,+0.19] | amove +0.33 [-0.23,+0.99] | nrange at equal past range +0.48 [-0.09,+1.11] || placebo (other day's label) nrange -0.08 [-0.51,+0.42] | eff_30 +0.01 [-0.07,+0.13]
+   LEAN_BOTH   n=   28 days  3 range_30 96.0 | nrange vs NEUTRAL +0.44 [-0.13,+0.76] | eff_30 +0.09 [+0.00,+0.20] * | amove +0.41 [-0.05,+0.87] | nrange at equal past range +0.47 [-0.12,+0.76] || placebo (other day's label) nrange -0.32 [-0.49,-0.13] * | eff_30 +0.04 [-0.04,+0.13]
+   LIQUIDATION n=    9 days  2 range_30 43.4 | nrange vs NEUTRAL -0.14 [-0.55,-0.07] * | eff_30 -0.11 [-0.13,-0.10] * | amove -0.31 [-0.54,-0.26] * | nrange at equal past range -0.63 [-0.97,-0.57] * || placebo (other day's label) nrange -0.12 [-0.35,+0.12] | eff_30 -0.07 [-0.11,-0.06] *

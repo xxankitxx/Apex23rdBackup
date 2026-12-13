@@ -1,0 +1,66 @@
+[      0s] shortlist 31 best single pgb_c20_9y Rs 6,24,91,017
+[      0s] account Rs 33,91,32,844 257 115
+[     18s] triples 500
+[     36s] triples 1000
+[     54s] triples 1500
+[     72s] triples 2000
+[     91s] triples 2500
+[    112s] triples 3000
+[    134s] triples 3500
+[    151s] triples 4000
+[    165s] triples done 4495
+[    167s] quads 56
+[    168s] quads 112
+[    170s] quads 168
+[    172s] quads 224
+[    173s] quads 280
+[    175s] quads 336
+[    177s] quads 392
+[    179s] quads 448
+[    181s] quads 504
+[    182s] quads 560
+[    184s] quads 616
+[    186s] quads 672
+[    187s] quads 728
+[    189s] quads 784
+[    191s] quads 840
+[    193s] quads 896
+[    195s] quads 952
+[    196s] quads 1008
+[    198s] quads 1064
+[    200s] quads 1120
+[    202s] quads 1176
+[    204s] quads 1232
+[    205s] quads 1288
+[    207s] quads 1344
+[    208s] quads 1400
+[    210s] quads 1456
+[    212s] quads 1512
+[    213s] quads 1568
+[    215s] quads 1624
+[    217s] quads 1680
+[    218s] quads 1736
+[    220s] quads 1792
+[    222s] quads 1848
+[    224s] quads 1904
+[    226s] quads 1960
+[    227s] quads 2016
+[    229s] quads 2069
+[    231s] quads 2125
+[    233s] quads 2181
+[    235s] quads 2237
+[    237s] quads 2293
+[    238s] quads 2349
+[    240s] quads 2405
+[    242s] quads 2461
+[    243s] quads 2517
+[    245s] quads 2573
+[    247s] quads 2626
+[    249s] quads 2679
+[    250s] quads 2735
+[    252s] quads 2788
+[    252s] quads done 2788
+[    252s] worse than base 2158 worse than best sub 2225
+[    374s] reasons done {'busy_in_added_books_worse_trade': 23079, 'busy_in_added_books_better_trade': 71766, 'busy_other': 5260, 'not_busy_rule_or_lots': 3385}
+[    472s] first differences 30411 {"added book's trade held the account when a triple trade fired (or beat it on the same second): added trade did better, day lost later": 8122, "added book's extra trade, nothing displaced (it lost)": 14628, "added book's trade held the account when a triple trade fired (or beat it on the same second): added trade did worse": 5779, "added book's extra trade, nothing displaced (it won, later trades changed)": 1634, 'no added-book trade first: admission changed (leader place or same-side rule)': 248}
+[    472s] written

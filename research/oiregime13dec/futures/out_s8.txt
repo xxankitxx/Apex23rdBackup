@@ -1,0 +1,59 @@
+== (a) sizes ==
+   resting futures orders, median: buy 310 k units, sell 246 k units (together 8,543 lots, 1,392 crore notional)
+   call wall OI median 16.9 M units, put wall 14.5 M; futures OI 12.3 M; futures volume a minute 6,695 units
+   |net resting| (tbq - tsq) median 96 k units; between-day sd of the day's mean lean 0.22, within-day sd median 0.09
+
+== (b) the book's standing lean at 09:20-09:45 and the rest of the day ==
+   discovery: days 23, more resting buys on 14; sign(lean) x rest-of-day move mean +75.0 points, right 15/23 p=0.21; corr +0.23
+   held-back: days 14, more resting buys on 11; sign(lean) x rest-of-day move mean +28.1 points, right 7/14 p=1.00; corr -0.12
+   discovery: yesterday's mean lean against today's move: mean +55.0, right 12/22 p=0.83
+   held-back: yesterday's mean lean against today's move: mean -85.1, right 5/14 p=0.42
+   day-to-day correlation of the mean lean: +0.43
+
+== (c) spread of the fast readings (points), normal days ==
+   bdev: sd 5.9, 5-95 % -8.6 .. +10.8; discovery sd 5.8, held-back sd 6.1
+   cdev: sd 3.6, 5-95 % -6.1 .. +5.8; discovery sd 3.3, held-back sd 4.2
+   mis: sd 31.9, 5-95 % -22.3 .. +82.2; discovery sd 22.8, held-back sd 27.3
+
+== (d) every episode of 20 minutes or more ==
+   36 episodes on 25 days (discovery 24, held-back 12)
+   | 2026-10-21 | 09:59 | long liquidation | 35 | -240 k (-553 cr) | -24 k | +72 | +69 | +70 | discovery |
+   | 2026-10-21 | 11:20 | long liquidation | 27 | -60 k (-139 cr) | -14 k | +104 | +103 | +191 | discovery |
+   | 2026-10-22 | 10:28 | short-covering rally | 20 | -79 k (-180 cr) | +64 k | -1 | -4 | +24 | discovery, roll week |
+   | 2026-10-23 | 09:45 | long liquidation | 44 | -79 k (-181 cr) | -9 k | +177 | +174 | +189 | discovery, roll week |
+   | 2026-10-26 | 09:56 | short-covering rally | 29 | -178 k (-402 cr) | +1 k | +96 | +96 | +53 | discovery, roll week |
+   | 2026-10-26 | 10:37 | long liquidation | 32 | -55 k (-125 cr) | -35 k | +39 | +59 | +111 | discovery, roll week |
+   | 2026-10-27 | 14:38 | short-covering rally | 30 | -66 k (-149 cr) | +9 k | +39 | +33 |  | discovery, expiry day, roll week |
+   | 2026-10-28 | 12:42 | short-covering rally | 34 | -48 k (-110 cr) | +73 k | +71 | +68 | +64 | discovery |
+   | 2026-10-29 | 14:35 | short-covering rally | 21 | -38 k (-87 cr) | +85 k | +12 | +1 |  | discovery |
+   | 2026-10-30 | 11:39 | short-covering rally | 40 | -39 k (-90 cr) | +114 k | +30 | +42 | +26 | discovery |
+   | 2026-11-03 | 13:07 | short-covering rally | 21 | -123 k (-291 cr) | +53 k | +30 | +52 | +28 | discovery, expiry day |
+   | 2026-11-04 | 11:43 | long liquidation | 20 | -42 k (-100 cr) | -129 k | +5 | +26 | -67 | discovery |
+   | 2026-11-04 | 13:36 | fresh longs driving | 22 | +40 k (+95 cr) | +92 k | -18 | -51 | -2 | discovery |
+   | 2026-11-05 | 09:47 | short-covering rally | 21 | -67 k (-165 cr) | +128 k | -25 | -1 | -31 | discovery |
+   | 2026-11-05 | 13:22 | short-covering rally | 50 | -35 k (-87 cr) | +40 k | +86 | +95 | +36 | discovery |
+   | 2026-11-09 | 14:17 | fresh longs driving | 22 | +50 k (+126 cr) | +83 k | -12 | +3 | +12 | discovery, expiry day |
+   | 2026-11-11 | 12:16 | fresh shorts pressing | 26 | +155 k (+393 cr) | -19 k | +51 | +47 | +40 | discovery |
+   | 2026-11-11 | 14:58 | fresh shorts pressing | 25 | +93 k (+234 cr) | -89 k | +25 | +22 |  | discovery |
+   | 2026-11-12 | 12:05 | fresh shorts pressing | 34 | +46 k (+118 cr) | -50 k | +52 | +47 | +3 | discovery |
+   | 2026-11-17 | 11:57 | fresh longs driving | 29 | +55 k (+139 cr) | +108 k | +1 | +4 | -22 | discovery, expiry day |
+   | 2026-11-17 | 13:50 | fresh longs driving | 24 | +67 k (+171 cr) | +1 k | +54 | +32 | +9 | discovery, expiry day |
+   | 2026-11-19 | 14:01 | fresh longs driving | 40 | +72 k (+182 cr) | +2 k | +77 | +71 | +42 | discovery, roll week |
+   | 2026-11-20 | 09:50 | fresh longs driving | 25 | +93 k (+237 cr) | +63 k | +16 | -4 | +79 | discovery, roll week |
+   | 2026-11-20 | 12:21 | short-covering rally | 33 | -35 k (-91 cr) | +90 k | +79 | +90 | +83 | discovery, roll week |
+   | 2026-11-23 | 10:08 | long liquidation | 21 | -173 k (-442 cr) | -70 k | +13 | +37 | +55 | held-back, expiry day, roll week |
+   | 2026-11-23 | 14:49 | long liquidation | 22 | -105 k (-268 cr) | -33 k | +27 | +14 |  | held-back, expiry day, roll week |
+   | 2026-11-25 | 11:01 | fresh longs driving | 32 | +38 k (+99 cr) | +175 k | +42 | +39 | +19 | held-back |
+   | 2026-11-25 | 12:30 | long liquidation | 58 | -46 k (-119 cr) | -17 k | +220 | +199 | +181 | held-back |
+   | 2026-11-26 | 10:28 | fresh longs driving | 42 | +80 k (+207 cr) | +108 k | +81 | +112 | +41 | held-back |
+   | 2026-11-27 | 10:40 | long liquidation | 26 | -37 k (-97 cr) | -74 k | +59 | +35 | +70 | held-back |
+   | 2026-11-30 | 15:06 | fresh longs driving | 25 | +50 k (+130 cr) | +95 k | +60 |  |  | held-back |
+   | 2026-12-01 | 12:47 | fresh shorts pressing | 21 | +118 k (+307 cr) | -16 k | +21 | +26 | +30 | held-back, expiry day |
+   | 2026-12-03 | 09:56 | fresh shorts pressing | 25 | +76 k (+197 cr) | -8 k | +32 | +22 | +55 | held-back |
+   | 2026-12-03 | 13:29 | short-covering rally | 28 | -41 k (-107 cr) | +46 k | +37 | +23 | +32 | held-back |
+   | 2026-12-11 | 10:25 | fresh shorts pressing | 26 | +51 k (+132 cr) | -9 k | +49 | +44 | +31 | held-back |
+   | 2026-12-11 | 12:20 | fresh longs driving | 37 | +37 k (+96 cr) | +23 k | +117 | +111 | +127 | held-back |
+   discovery: 24 long episodes; move with the regime inside the episode +44.1 (positive in 20); 30 minutes after the onset +44.7 (positive in 20/24)
+   held-back: 12 long episodes; move with the regime inside the episode +63.2 (positive in 12); 30 minutes after the onset +60.2 (positive in 11/11)
+   note: an episode is called long only after the fact. At the onset nobody knows it will last.
+   two-way episodes of 20 minutes or more: 39 on 23 days; forward's net move inside them: mean |move| 17.0 points over a median 28 minutes

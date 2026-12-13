@@ -1,0 +1,48 @@
+a_best_book: 2s  11-36 Rs 2,68,366 (150 tr, 81 lost)  live Rs 1,35,405  changes 3
+  2000 new pool-days, 29s
+  4000 new pool-days, 48s
+  6000 new pool-days, 69s
+  8000 new pool-days, 90s
+  10000 new pool-days, 112s
+  12000 new pool-days, 139s
+  14000 new pool-days, 157s
+  16000 new pool-days, 175s
+  18000 new pool-days, 199s
+  20000 new pool-days, 220s
+  22000 new pool-days, 243s
+  24000 new pool-days, 264s
+  26000 new pool-days, 289s
+  28000 new pool-days, 310s
+  30000 new pool-days, 326s
+  32000 new pool-days, 345s
+  34000 new pool-days, 364s
+  36000 new pool-days, 380s
+  38000 new pool-days, 395s
+  40000 new pool-days, 410s
+  42000 new pool-days, 425s
+  44000 new pool-days, 438s
+b_best_pair: 430s  11-36 Rs 1,94,997 (193 tr, 110 lost)  live Rs 68,296  changes 4
+  46000 new pool-days, 464s
+  48000 new pool-days, 500s
+  50000 new pool-days, 531s
+c_greedy4: 110s  11-36 Rs 2,72,195 (268 tr, 149 lost)  live Rs 1,27,115  changes 5
+d_todays_four: 0s  11-36 Rs 90,44,384 (181 tr, 81 lost)  live Rs 2,83,326  changes 0
+e_c20_9y: 0s  11-36 Rs 3,51,088 (143 tr, 82 lost)  live Rs 2,61,996  changes 0
+choose_1_18_test_19_36 a_best_book: ('ts_c20_9y',) train Rs 3,00,62,835 test Rs 1,66,362 (109/59)
+  52000 new pool-days, 559s
+choose_1_18_test_19_36 b_best_pair: ('c20_9s', 'ch_break') train Rs 3,37,27,939 test Rs 1,18,411 (131/74)
+choose_1_18_test_19_36 c_greedy4: ('ts_c20_9y', 'rx_c20_9y', 'ch_break', 'c20_9t') train Rs 12,36,79,579 test Rs 22,978 (177/99)
+choose_1_18_test_19_36 d_todays_four: ('ts_c20_9y', 'spot_orb45', 'apex_edge', 'noise_brk') train Rs 25,88,253 test Rs 1,28,13,991 (130/53)
+choose_1_18_test_19_36 e_c20_9y: ('c20_9y',) train Rs 1,75,30,842 test Rs 2,78,672 (102/58)
+choose_19_36_test_1_18 a_best_book: ('apex_edge',) train Rs 7,70,452 test Rs 2,22,486 (51/23)
+  54000 new pool-days, 592s
+  56000 new pool-days, 618s
+  58000 new pool-days, 639s
+  60000 new pool-days, 666s
+  62000 new pool-days, 705s
+  64000 new pool-days, 740s
+choose_19_36_test_1_18 b_best_pair: ('st15_c20_9y', 'p02_clock') train Rs 46,92,962 test Rs 10,81,477 (344/182)
+choose_19_36_test_1_18 c_greedy4: ('apex_edge', 'st15_c20_9y', 'p02_clock', 'spot_orb45') train Rs 8,95,88,025 test Rs 26,77,559 (356/180)
+choose_19_36_test_1_18 d_todays_four: ('ts_c20_9y', 'spot_orb45', 'apex_edge', 'noise_brk') train Rs 1,28,13,991 test Rs 25,88,253 (127/62)
+choose_19_36_test_1_18 e_c20_9y: ('c20_9y',) train Rs 2,78,672 test Rs 1,75,30,842 (90/40)
+done 778 s

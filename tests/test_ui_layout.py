@@ -52,10 +52,11 @@ def test_commentary_directly_under_the_band_while_holding():
         # 13 Nov: the band and the voice card ("What I would do now", docs/56) only; 7 Dec (owner: "create a panel
         # and keep it at the top"): the premium-held-up panel sits above the band
         # 10 Dec (owner): the who-agrees panel sits under the band, with the trade it describes
-        assert set(t[:cmt]) <= {"phold", "pos", "agree", "voice"}, t
+        # 13 Dec (owner: "Yes, move it up"): the trade card of the five desks sits directly under the band
+        assert set(t[:cmt]) <= {"phold", "pos", "agree", "voice", "tcard"}, t
         # 10 Dec (owner, later): the trade card is the highlight and stays first, the who-agrees panel under it,
         # the premium panel below that
-        assert list(dict.fromkeys(t))[:3] == ["pos", "agree", "phold"], t
+        assert list(dict.fromkeys(t))[:4] == ["pos", "tcard", "agree", "phold"], t
 
 
 def test_flat_page_has_the_glance_row_before_the_lab():

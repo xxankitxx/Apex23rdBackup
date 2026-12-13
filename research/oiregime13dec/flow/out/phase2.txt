@@ -1,0 +1,255 @@
+ALL: disc 156 trades,  71 lost, sum   +898.2, mean  +5.76 | held 101 trades,  44 lost, sum   +320.2, mean  +3.17;  state known for 217 of 257 trades (disc 129, held 88)
+
+-- A. regime at entry, with or against the trade's side
+  AGAINST        disc   1 trades,   1 lost, sum    -14.3, mean -14.30 | held   1 trades,   1 lost, sum    -16.6, mean -16.57
+      ts_c20_9y   disc   1 trades,   1 lost, sum    -14.3, mean -14.30 | held   0 trades,   0 lost, sum     +0.0, mean   +nan
+      noise_brk   disc   0 trades,   0 lost, sum     +0.0, mean   +nan | held   1 trades,   1 lost, sum    -16.6, mean -16.57
+  LEAN_BOTH      disc   3 trades,   3 lost, sum    -19.8, mean  -6.58 | held   6 trades,   3 lost, sum     +3.4, mean  +0.56
+      ts_c20_9y   disc   2 trades,   2 lost, sum    -14.1, mean  -7.07 | held   3 trades,   2 lost, sum    -18.9, mean  -6.30
+      apex_edge   disc   0 trades,   0 lost, sum     +0.0, mean   +nan | held   2 trades,   1 lost, sum    +10.5, mean  +5.27
+      spot_orb45  disc   0 trades,   0 lost, sum     +0.0, mean   +nan | held   1 trades,   0 lost, sum    +11.7, mean +11.72
+      noise_brk   disc   1 trades,   1 lost, sum     -5.6, mean  -5.60 | held   0 trades,   0 lost, sum     +0.0, mean   +nan
+  LIQUIDATION    disc   1 trades,   1 lost, sum     -3.0, mean  -3.00 | held   2 trades,   1 lost, sum    -11.5, mean  -5.75
+      ts_c20_9y   disc   1 trades,   1 lost, sum     -3.0, mean  -3.00 | held   1 trades,   1 lost, sum    -15.9, mean -15.93
+      noise_brk   disc   0 trades,   0 lost, sum     +0.0, mean   +nan | held   1 trades,   0 lost, sum     +4.4, mean  +4.42
+  NA             disc  27 trades,  13 lost, sum    +35.9, mean  +1.33 | held  13 trades,   0 lost, sum   +229.3, mean +17.64
+      ts_c20_9y   disc   6 trades,   3 lost, sum    -13.3, mean  -2.21 | held   3 trades,   0 lost, sum   +100.5, mean +33.51
+      apex_edge   disc  10 trades,   4 lost, sum    +64.0, mean  +6.40 | held   5 trades,   0 lost, sum    +84.8, mean +16.96
+      noise_brk   disc  11 trades,   6 lost, sum    -14.8, mean  -1.35 | held   5 trades,   0 lost, sum    +44.0, mean  +8.79
+  NEUTRAL        disc  64 trades,  24 lost, sum   +537.0, mean  +8.39 | held  38 trades,  20 lost, sum    +16.1, mean  +0.42
+      ts_c20_9y   disc  34 trades,  16 lost, sum   +234.2, mean  +6.89 | held  23 trades,  12 lost, sum    +48.5, mean  +2.11
+      apex_edge   disc  10 trades,   2 lost, sum    +90.6, mean  +9.06 | held   4 trades,   3 lost, sum    -26.1, mean  -6.53
+      spot_orb45  disc  12 trades,   2 lost, sum   +141.9, mean +11.83 | held   4 trades,   3 lost, sum    -20.9, mean  -5.22
+      noise_brk   disc   8 trades,   4 lost, sum    +70.3, mean  +8.78 | held   7 trades,   2 lost, sum    +14.7, mean  +2.10
+  NONE           disc  47 trades,  22 lost, sum   +341.8, mean  +7.27 | held  28 trades,  11 lost, sum   +159.0, mean  +5.68
+      ts_c20_9y   disc  26 trades,  10 lost, sum   +364.5, mean +14.02 | held  16 trades,   8 lost, sum    +20.9, mean  +1.31
+      apex_edge   disc   8 trades,   5 lost, sum     +6.8, mean  +0.85 | held   5 trades,   1 lost, sum    +26.9, mean  +5.38
+      spot_orb45  disc   3 trades,   1 lost, sum     -0.9, mean  -0.31 | held   5 trades,   1 lost, sum   +110.4, mean +22.08
+      noise_brk   disc  10 trades,   6 lost, sum    -28.6, mean  -2.86 | held   2 trades,   1 lost, sum     +0.8, mean  +0.40
+  QUIET          disc   8 trades,   4 lost, sum     +8.3, mean  +1.04 | held   6 trades,   5 lost, sum    -45.1, mean  -7.52
+      ts_c20_9y   disc   3 trades,   1 lost, sum     +6.3, mean  +2.11 | held   6 trades,   5 lost, sum    -45.1, mean  -7.52
+      apex_edge   disc   4 trades,   2 lost, sum     +9.1, mean  +2.27 | held   0 trades,   0 lost, sum     +0.0, mean   +nan
+      noise_brk   disc   1 trades,   1 lost, sum     -7.1, mean  -7.11 | held   0 trades,   0 lost, sum     +0.0, mean   +nan
+  WITH           disc   5 trades,   3 lost, sum    +12.3, mean  +2.45 | held   7 trades,   3 lost, sum    -14.4, mean  -2.06
+      ts_c20_9y   disc   1 trades,   0 lost, sum    +28.6, mean +28.58 | held   3 trades,   1 lost, sum    +10.5, mean  +3.48
+      spot_orb45  disc   2 trades,   1 lost, sum     -0.4, mean  -0.19 | held   2 trades,   1 lost, sum    -17.3, mean  -8.63
+      noise_brk   disc   2 trades,   2 lost, sum    -15.9, mean  -7.97 | held   2 trades,   1 lost, sum     -7.6, mean  -3.81
+
+-- A. raw confirmed regime
+  DN_CHASE       disc   0 trades,   0 lost, sum     +0.0, mean   +nan | held   2 trades,   1 lost, sum    -13.6, mean  -6.81
+  DN_SQUEEZE     disc   1 trades,   1 lost, sum    -20.1, mean -20.13 | held   4 trades,   2 lost, sum     -9.8, mean  -2.44
+  LEAN_BOTH      disc   3 trades,   3 lost, sum    -19.8, mean  -6.58 | held   6 trades,   3 lost, sum     +3.4, mean  +0.56
+  LIQUIDATION    disc   1 trades,   1 lost, sum     -3.0, mean  -3.00 | held   2 trades,   1 lost, sum    -11.5, mean  -5.75
+  NEUTRAL        disc  64 trades,  24 lost, sum   +537.0, mean  +8.39 | held  38 trades,  20 lost, sum    +16.1, mean  +0.42
+  NONE           disc  74 trades,  35 lost, sum   +377.7, mean  +5.10 | held  41 trades,  11 lost, sum   +388.3, mean  +9.47
+  QUIET          disc   8 trades,   4 lost, sum     +8.3, mean  +1.04 | held   6 trades,   5 lost, sum    -45.1, mean  -7.52
+  UP_CHASE       disc   0 trades,   0 lost, sum     +0.0, mean   +nan | held   1 trades,   0 lost, sum     +7.0, mean  +6.95
+  UP_SQUEEZE     disc   5 trades,   3 lost, sum    +18.1, mean  +3.62 | held   1 trades,   1 lost, sum    -14.6, mean -14.56
+
+-- A. money behind the move
+  NA             disc  27 trades,  13 lost, sum    +35.9, mean  +1.33 | held  13 trades,   0 lost, sum   +229.3, mean +17.64
+      ts_c20_9y   disc   6 trades,   3 lost, sum    -13.3, mean  -2.21 | held   3 trades,   0 lost, sum   +100.5, mean +33.51
+      apex_edge   disc  10 trades,   4 lost, sum    +64.0, mean  +6.40 | held   5 trades,   0 lost, sum    +84.8, mean +16.96
+      noise_brk   disc  11 trades,   6 lost, sum    -14.8, mean  -1.35 | held   5 trades,   0 lost, sum    +44.0, mean  +8.79
+  behind built   disc 106 trades,  48 lost, sum   +666.4, mean  +6.29 | held  68 trades,  35 lost, sum    +63.3, mean  +0.93
+      ts_c20_9y   disc  53 trades,  24 lost, sum   +481.8, mean  +9.09 | held  37 trades,  21 lost, sum     -9.7, mean  -0.26
+      apex_edge   disc  21 trades,   9 lost, sum    +86.6, mean  +4.12 | held   9 trades,   5 lost, sum     +1.2, mean  +0.13
+      spot_orb45  disc  15 trades,   4 lost, sum    +97.5, mean  +6.50 | held  10 trades,   4 lost, sum    +80.5, mean  +8.05
+      noise_brk   disc  17 trades,  11 lost, sum     +0.5, mean  +0.03 | held  12 trades,   5 lost, sum     -8.7, mean  -0.72
+  behind not built disc  23 trades,  10 lost, sum   +195.9, mean  +8.52 | held  20 trades,   9 lost, sum    +27.6, mean  +1.38
+      ts_c20_9y   disc  15 trades,   7 lost, sum   +120.4, mean  +8.02 | held  15 trades,   8 lost, sum     +9.6, mean  +0.64
+      apex_edge   disc   1 trades,   0 lost, sum    +19.9, mean +19.93 | held   2 trades,   0 lost, sum    +10.1, mean  +5.06
+      spot_orb45  disc   2 trades,   0 lost, sum    +43.1, mean +21.55 | held   2 trades,   1 lost, sum     +3.5, mean  +1.75
+      noise_brk   disc   5 trades,   3 lost, sum    +12.5, mean  +2.51 | held   1 trades,   0 lost, sum     +4.4, mean  +4.42
+
+-- A. money ahead of the move
+  NA             disc  27 trades,  13 lost, sum    +35.9, mean  +1.33 | held  13 trades,   0 lost, sum   +229.3, mean +17.64
+  ahead closing  disc  60 trades,  28 lost, sum   +180.1, mean  +3.00 | held  40 trades,  20 lost, sum    -59.5, mean  -1.49
+  ahead opening  disc  69 trades,  30 lost, sum   +682.2, mean  +9.89 | held  48 trades,  24 lost, sum   +150.4, mean  +3.13
+
+-- A. behind x ahead
+  NA             disc  27 trades,  13 lost, sum    +35.9, mean  +1.33 | held  13 trades,   0 lost, sum   +229.3, mean +17.64
+  behind built / ahead closing disc  58 trades,  26 lost, sum   +198.7, mean  +3.43 | held  33 trades,  19 lost, sum    -99.3, mean  -3.01
+  behind built / ahead opening disc  48 trades,  22 lost, sum   +467.7, mean  +9.74 | held  35 trades,  16 lost, sum   +162.6, mean  +4.65
+  behind not built / ahead closing disc   2 trades,   2 lost, sum    -18.6, mean  -9.30 | held   7 trades,   1 lost, sum    +39.8, mean  +5.68
+  behind not built / ahead opening disc  21 trades,   8 lost, sum   +214.5, mean +10.22 | held  13 trades,   8 lost, sum    -12.1, mean  -0.93
+
+-- A. 15-minute push
+  NA             disc  27 trades,  13 lost, sum    +35.9, mean  +1.33 | held  13 trades,   0 lost, sum   +229.3, mean +17.64
+      ts_c20_9y   disc   6 trades,   3 lost, sum    -13.3, mean  -2.21 | held   3 trades,   0 lost, sum   +100.5, mean +33.51
+      apex_edge   disc  10 trades,   4 lost, sum    +64.0, mean  +6.40 | held   5 trades,   0 lost, sum    +84.8, mean +16.96
+      noise_brk   disc  11 trades,   6 lost, sum    -14.8, mean  -1.35 | held   5 trades,   0 lost, sum    +44.0, mean  +8.79
+  no push        disc 111 trades,  49 lost, sum   +805.3, mean  +7.25 | held  72 trades,  37 lost, sum   +110.1, mean  +1.53
+      ts_c20_9y   disc  62 trades,  29 lost, sum   +517.8, mean  +8.35 | held  46 trades,  27 lost, sum    -16.1, mean  -0.35
+      apex_edge   disc  22 trades,   9 lost, sum   +106.5, mean  +4.84 | held  10 trades,   5 lost, sum     +4.7, mean  +0.47
+      spot_orb45  disc  13 trades,   3 lost, sum   +121.6, mean  +9.35 | held   7 trades,   3 lost, sum    +91.6, mean +13.08
+      noise_brk   disc  14 trades,   8 lost, sum    +59.4, mean  +4.24 | held   9 trades,   2 lost, sum    +29.8, mean  +3.31
+  push against   disc   3 trades,   3 lost, sum    -28.0, mean  -9.33 | held   3 trades,   2 lost, sum    -19.9, mean  -6.64
+      ts_c20_9y   disc   1 trades,   1 lost, sum    -14.3, mean -14.30 | held   0 trades,   0 lost, sum     +0.0, mean   +nan
+      apex_edge   disc   0 trades,   0 lost, sum     +0.0, mean   +nan | held   1 trades,   0 lost, sum     +6.6, mean  +6.57
+      noise_brk   disc   2 trades,   2 lost, sum    -13.7, mean  -6.85 | held   2 trades,   2 lost, sum    -26.5, mean -13.24
+  push with      disc  15 trades,   6 lost, sum    +85.1, mean  +5.67 | held  13 trades,   5 lost, sum     +0.7, mean  +0.06
+      ts_c20_9y   disc   5 trades,   1 lost, sum    +98.7, mean +19.74 | held   6 trades,   2 lost, sum    +15.9, mean  +2.66
+      spot_orb45  disc   4 trades,   1 lost, sum    +19.0, mean  +4.76 | held   5 trades,   2 lost, sum     -7.6, mean  -1.52
+      noise_brk   disc   6 trades,   4 lost, sum    -32.7, mean  -5.44 | held   2 trades,   1 lost, sum     -7.6, mean  -3.81
+
+-- A. option delta flow
+  NA             disc  27 trades,  13 lost, sum    +35.9, mean  +1.33 | held  13 trades,   0 lost, sum   +229.3, mean +17.64
+  opt flow against disc  47 trades,  23 lost, sum   +286.4, mean  +6.09 | held  35 trades,  18 lost, sum    +62.3, mean  +1.78
+  opt flow with  disc  82 trades,  35 lost, sum   +576.0, mean  +7.02 | held  53 trades,  26 lost, sum    +28.6, mean  +0.54
+
+-- A. futures flow
+  NA             disc  27 trades,  13 lost, sum    +35.9, mean  +1.33 | held  13 trades,   0 lost, sum   +229.3, mean +17.64
+  fut flow against disc  42 trades,  21 lost, sum   +376.1, mean  +8.96 | held  33 trades,  16 lost, sum   +138.5, mean  +4.20
+  fut flow with  disc  87 trades,  37 lost, sum   +486.2, mean  +5.59 | held  55 trades,  28 lost, sum    -47.6, mean  -0.87
+
+-- A. bought option's premium, last 5 min
+  held down 5    disc 103 trades,  47 lost, sum   +662.9, mean  +6.44 | held  51 trades,  22 lost, sum   +275.1, mean  +5.39
+  held up 5      disc  53 trades,  24 lost, sum   +235.3, mean  +4.44 | held  50 trades,  22 lost, sum    +45.0, mean  +0.90
+
+-- A. bought option's premium, last 15 min
+  NA             disc  18 trades,   8 lost, sum    +45.4, mean  +2.52 | held   8 trades,   0 lost, sum   +155.0, mean +19.38
+      ts_c20_9y   disc   3 trades,   2 lost, sum    -12.2, mean  -4.06 | held   2 trades,   0 lost, sum    +80.9, mean +40.45
+      apex_edge   disc   6 trades,   2 lost, sum    +48.2, mean  +8.04 | held   2 trades,   0 lost, sum    +39.5, mean +19.75
+      noise_brk   disc   9 trades,   4 lost, sum     +9.4, mean  +1.04 | held   4 trades,   0 lost, sum    +34.7, mean  +8.66
+  held down 15   disc 103 trades,  50 lost, sum   +592.3, mean  +5.75 | held  56 trades,  27 lost, sum   +119.2, mean  +2.13
+      ts_c20_9y   disc  53 trades,  26 lost, sum   +418.2, mean  +7.89 | held  31 trades,  19 lost, sum    -25.5, mean  -0.82
+      apex_edge   disc  21 trades,   9 lost, sum    +92.9, mean  +4.43 | held   9 trades,   3 lost, sum    +31.8, mean  +3.53
+      spot_orb45  disc   9 trades,   2 lost, sum    +74.0, mean  +8.22 | held   6 trades,   2 lost, sum   +100.5, mean +16.75
+      noise_brk   disc  20 trades,  13 lost, sum     +7.2, mean  +0.36 | held  10 trades,   3 lost, sum    +12.4, mean  +1.24
+  held up 15     disc  35 trades,  13 lost, sum   +260.6, mean  +7.44 | held  37 trades,  17 lost, sum    +45.9, mean  +1.24
+      ts_c20_9y   disc  18 trades,   6 lost, sum   +182.9, mean +10.16 | held  22 trades,  10 lost, sum    +45.0, mean  +2.05
+      apex_edge   disc   5 trades,   2 lost, sum    +29.3, mean  +5.86 | held   5 trades,   2 lost, sum    +24.8, mean  +4.96
+      spot_orb45  disc   8 trades,   2 lost, sum    +66.7, mean  +8.33 | held   6 trades,   3 lost, sum    -16.5, mean  -2.75
+      noise_brk   disc   4 trades,   3 lost, sum    -18.3, mean  -4.58 | held   4 trades,   2 lost, sum     -7.4, mean  -1.84
+
+-- A. zone activity
+  NA             disc  38 trades,  20 lost, sum   +105.4, mean  +2.77 | held  16 trades,   2 lost, sum   +226.9, mean +14.18
+  act 0.6-2      disc 105 trades,  43 lost, sum   +812.5, mean  +7.74 | held  78 trades,  36 lost, sum   +147.0, mean  +1.88
+  act < 0.6      disc  13 trades,   8 lost, sum    -19.7, mean  -1.52 | held   7 trades,   6 lost, sum    -53.7, mean  -7.67
+
+-- A. money behind, normal days only
+  behind built       disc  83 trades,  40 lost, sum   +352.0, mean  +4.24 | held  44 trades,  22 lost, sum    -37.5, mean  -0.85
+  behind not built   disc  10 trades,   4 lost, sum    +75.7, mean  +7.57 | held  11 trades,   3 lost, sum    +40.1, mean  +3.65
+
+-- A. money behind, expiry days only
+  behind built       disc  23 trades,   8 lost, sum   +314.5, mean +13.67 | held  24 trades,  13 lost, sum   +100.8, mean  +4.20
+  behind not built   disc  13 trades,   6 lost, sum   +120.3, mean  +9.25 | held   9 trades,   6 lost, sum    -12.5, mean  -1.39
+
+==== B. PRE-REGISTERED RULES ====
+
+-- B1_not_built
+  disc: refused  23: LOSERS  10, winners  13, flat 0, sum of refused   +195.9 | account after: 133 trades,  61 lost, sum   +702.3 (before: 156, 71 lost, +898.2)
+  held: refused  20: LOSERS   9, winners  11, flat 0, sum of refused    +27.6 | account after:  81 trades,  35 lost, sum   +292.5 (before: 101, 44 lost, +320.2)
+  held: refused sum +27.6; random same-count-per-book refusals as low or lower in 37.6 % of 10,000 draws (random mean +55.6); day-cluster 95 % interval of the refused sum [-43.5, +108.9]
+
+-- B2_wall_writers
+  disc: refused   2: LOSERS   0, winners   2, flat 0, sum of refused    +56.1 | account after: 154 trades,  71 lost, sum   +842.2 (before: 156, 71 lost, +898.2)
+  held: refused   0: LOSERS   0, winners   0, flat 0, sum of refused     +0.0 | account after: 101 trades,  44 lost, sum   +320.2 (before: 101, 44 lost, +320.2)
+  held: nothing refused
+
+-- B3a_held_down5
+  disc: refused 103: LOSERS  47, winners  56, flat 0, sum of refused   +662.9 | account after:  53 trades,  24 lost, sum   +235.3 (before: 156, 71 lost, +898.2)
+  held: refused  51: LOSERS  22, winners  29, flat 0, sum of refused   +275.1 | account after:  50 trades,  22 lost, sum    +45.0 (before: 101, 44 lost, +320.2)
+  held: refused sum +275.1; random same-count-per-book refusals as low or lower in 90.3 % of 10,000 draws (random mean +154.2); day-cluster 95 % interval of the refused sum [+110.0, +476.3]
+
+-- B3b_held_down15
+  disc: refused 103: LOSERS  50, winners  53, flat 0, sum of refused   +592.3 | account after:  53 trades,  21 lost, sum   +306.0 (before: 156, 71 lost, +898.2)
+  held: refused  56: LOSERS  27, winners  29, flat 0, sum of refused   +119.2 | account after:  45 trades,  17 lost, sum   +201.0 (before: 101, 44 lost, +320.2)
+  held: refused sum +119.2; random same-count-per-book refusals as low or lower in 28.2 % of 10,000 draws (random mean +174.0); day-cluster 95 % interval of the refused sum [-32.5, +303.4]
+
+-- B4_regime_against
+  disc: refused   1: LOSERS   1, winners   0, flat 0, sum of refused    -14.3 | account after: 155 trades,  70 lost, sum   +912.5 (before: 156, 71 lost, +898.2)
+  held: refused   1: LOSERS   1, winners   0, flat 0, sum of refused    -16.6 | account after: 100 trades,  43 lost, sum   +336.7 (before: 101, 44 lost, +320.2)
+  held: refused sum -16.6; random same-count-per-book refusals as low or lower in 5.5 % of 10,000 draws (random mean +2.2); day-cluster 95 % interval of the refused sum [-49.7, +0.0]
+
+==== C. TEN SEARCH RULES (written before testing; discovery first, held-back once) ====
+
+-- C1_z_against
+  disc: refused   3: LOSERS   3, winners   0, flat 0, sum of refused    -28.0 | account after: 153 trades,  68 lost, sum   +926.2 (before: 156, 71 lost, +898.2)
+  held: refused   3: LOSERS   2, winners   1, flat 0, sum of refused    -19.9 | account after:  98 trades,  42 lost, sum   +340.1 (before: 101, 44 lost, +320.2)
+  held: refused sum -19.9; random same-count-per-book refusals as low or lower in 5.9 % of 10,000 draws (random mean +10.4); day-cluster 95 % interval of the refused sum [-62.9, +13.1]
+
+-- C2_ahead_built
+  disc: refused  69: LOSERS  30, winners  39, flat 0, sum of refused   +682.2 | account after:  87 trades,  41 lost, sum   +216.0 (before: 156, 71 lost, +898.2)
+  held: refused  48: LOSERS  24, winners  24, flat 0, sum of refused   +150.4 | account after:  53 trades,  20 lost, sum   +169.7 (before: 101, 44 lost, +320.2)
+  held: refused sum +150.4; random same-count-per-book refusals as low or lower in 54.7 % of 10,000 draws (random mean +138.2); day-cluster 95 % interval of the refused sum [-61.1, +492.2]
+
+-- C3_dflow_against
+  disc: refused  47: LOSERS  23, winners  24, flat 0, sum of refused   +286.4 | account after: 109 trades,  48 lost, sum   +611.9 (before: 156, 71 lost, +898.2)
+  held: refused  35: LOSERS  18, winners  17, flat 0, sum of refused    +62.3 | account after:  66 trades,  26 lost, sum   +257.8 (before: 101, 44 lost, +320.2)
+  held: refused sum +62.3; random same-count-per-book refusals as low or lower in 31.4 % of 10,000 draws (random mean +106.0); day-cluster 95 % interval of the refused sum [-85.0, +256.8]
+
+-- C4_fflow_against
+  disc: refused  42: LOSERS  21, winners  21, flat 0, sum of refused   +376.1 | account after: 114 trades,  50 lost, sum   +522.1 (before: 156, 71 lost, +898.2)
+  held: refused  33: LOSERS  16, winners  17, flat 0, sum of refused   +138.5 | account after:  68 trades,  28 lost, sum   +181.7 (before: 101, 44 lost, +320.2)
+  held: refused sum +138.5; random same-count-per-book refusals as low or lower in 68.7 % of 10,000 draws (random mean +94.8); day-cluster 95 % interval of the refused sum [-43.4, +392.4]
+
+-- C5_quiet
+  disc: refused   8: LOSERS   4, winners   4, flat 0, sum of refused     +8.3 | account after: 148 trades,  67 lost, sum   +889.9 (before: 156, 71 lost, +898.2)
+  held: refused   6: LOSERS   5, winners   1, flat 0, sum of refused    -45.1 | account after:  95 trades,  39 lost, sum   +365.3 (before: 101, 44 lost, +320.2)
+  held: refused sum -45.1; random same-count-per-book refusals as low or lower in 6.5 % of 10,000 draws (random mean +11.1); day-cluster 95 % interval of the refused sum [-98.6, +1.9]
+
+-- C6_late_chase
+  disc: refused   4: LOSERS   2, winners   2, flat 0, sum of refused    +22.1 | account after: 152 trades,  69 lost, sum   +876.2 (before: 156, 71 lost, +898.2)
+  held: refused   5: LOSERS   3, winners   2, flat 0, sum of refused    -42.9 | account after:  96 trades,  41 lost, sum   +363.1 (before: 101, 44 lost, +320.2)
+  held: refused sum -42.9; random same-count-per-book refusals as low or lower in 3.4 % of 10,000 draws (random mean +15.2); day-cluster 95 % interval of the refused sum [-102.4, +7.7]
+
+-- C7_lean_or_liq
+  disc: refused   4: LOSERS   4, winners   0, flat 0, sum of refused    -22.8 | account after: 152 trades,  67 lost, sum   +921.0 (before: 156, 71 lost, +898.2)
+  held: refused   8: LOSERS   4, winners   4, flat 0, sum of refused     -8.1 | account after:  93 trades,  40 lost, sum   +328.3 (before: 101, 44 lost, +320.2)
+  held: refused sum -8.1; random same-count-per-book refusals as low or lower in 24.2 % of 10,000 draws (random mean +28.8); day-cluster 95 % interval of the refused sum [-47.6, +27.6]
+
+-- C8_climax
+  disc: refused   0: LOSERS   0, winners   0, flat 0, sum of refused     +0.0 | account after: 156 trades,  71 lost, sum   +898.2 (before: 156, 71 lost, +898.2)
+  held: refused   0: LOSERS   0, winners   0, flat 0, sum of refused     +0.0 | account after: 101 trades,  44 lost, sum   +320.2 (before: 101, 44 lost, +320.2)
+  held: nothing refused
+
+-- C9_day_cap
+  disc: refused  43: LOSERS  20, winners  23, flat 0, sum of refused   +399.5 | account after: 113 trades,  51 lost, sum   +498.7 (before: 156, 71 lost, +898.2)
+  held: refused  36: LOSERS  19, winners  17, flat 0, sum of refused    +59.3 | account after:  65 trades,  25 lost, sum   +260.8 (before: 101, 44 lost, +320.2)
+  held: refused sum +59.3; random same-count-per-book refusals as low or lower in 23.5 % of 10,000 draws (random mean +126.5); day-cluster 95 % interval of the refused sum [-56.3, +157.7]
+
+-- C10_supply
+  disc: refused  28: LOSERS  14, winners  14, flat 0, sum of refused   +132.9 | account after: 128 trades,  57 lost, sum   +765.3 (before: 156, 71 lost, +898.2)
+  held: refused  19: LOSERS  10, winners   9, flat 0, sum of refused    -20.3 | account after:  82 trades,  34 lost, sum   +340.5 (before: 101, 44 lost, +320.2)
+  held: refused sum -20.3; random same-count-per-book refusals as low or lower in 15.8 % of 10,000 draws (random mean +50.4); day-cluster 95 % interval of the refused sum [-119.9, +103.3]
+
+-- X1_low_activity_posthoc
+  disc: refused  13: LOSERS   8, winners   5, flat 0, sum of refused    -19.7 | account after: 143 trades,  63 lost, sum   +917.9 (before: 156, 71 lost, +898.2)
+  held: refused   7: LOSERS   6, winners   1, flat 0, sum of refused    -53.7 | account after:  94 trades,  38 lost, sum   +373.9 (before: 101, 44 lost, +320.2)
+  held: refused sum -53.7; random same-count-per-book refusals as low or lower in 4.6 % of 10,000 draws (random mean +13.0); day-cluster 95 % interval of the refused sum [-109.0, -2.5]
+
+==== E. a buy in the regime's direction at its onset: direction x move_h of F, points ====
+  disc ALL TREND ONSETS (price-only baseline)   n=178 days 23 | move_15 +1.36 [-4.66,+7.54], up 90/173 | move_30 +0.13 [-9.09,+9.47], up 82/166 | move_60 -2.11 [-17.54,+11.88], up 74/150
+  disc SQUEEZE                                  n=111 days 23 | move_15 +0.99 [-5.77,+7.15], up 57/108 | move_30 +0.27 [-12.18,+11.66], up 50/103 | move_60 -5.32 [-23.67,+10.98], up 45/96
+  disc CHASE                                    n= 46 days 18 | move_15 +0.05 [-13.67,+16.94], up 23/46 | move_30 +2.05 [-10.58,+18.85], up 25/45 | move_60 +0.35 [-20.02,+24.55], up 22/41
+  disc WRITE                                    n=  7 days  5 | move_15 +19.14 [-5.31,+60.85], up 4/7 | move_30 +0.80 [-10.17,+17.11], up 3/7 | move_60 +20.35 [-12.62,+77.81], up 3/5
+  disc TAKEPROFIT                               n= 14 days 10 | move_15 -0.69 [-16.40,+9.06], up 6/12 | move_30 -9.43 [-25.50,+9.40], up 4/11 | move_60 +9.79 [-17.87,+48.32], up 4/8
+  held ALL TREND ONSETS (price-only baseline)   n=113 days 13 | move_15 -1.48 [-6.08,+2.97], up 57/110 | move_30 +1.20 [-9.17,+10.60], up 50/104 | move_60 -3.96 [-22.04,+12.26], up 42/89
+  held SQUEEZE                                  n= 65 days 12 | move_15 +0.97 [-6.41,+9.41], up 34/62 | move_30 +1.64 [-11.48,+15.80], up 28/58 | move_60 -2.05 [-21.87,+14.63], up 25/47
+  held CHASE                                    n= 32 days 10 | move_15 -6.17 [-13.08,+2.91], up 15/32 | move_30 +4.28 [-7.95,+12.39], up 16/31 | move_60 -1.73 [-31.76,+28.33], up 14/28
+  held WRITE                                    n=  8 days  6 | move_15 -7.07 [-30.26,+12.70], up 3/8 | move_30 -6.87 [-47.11,+26.16], up 4/8 | move_60 -20.04 [-49.47,+9.51], up 2/8
+  held TAKEPROFIT                               n=  8 days  6 | move_15 +3.81 [-3.27,+14.14], up 5/8 | move_30 -6.83 [-26.11,+8.76], up 2/7 | move_60 -7.86 [-14.95,+4.55], up 1/6
+
+==== F. held-back: 10 biggest losers and 10 biggest winners ====
+  L 2026-12-01 exp 10:01 spot_orb45 PE 26050 ret -20.2 | entry: NEUTRAL, z_with +0.7, ahead -54 behind +93, R15 +1.3 | -15 min: NONE, z_with +0.7, ahead +94 behind +122 | -30 min: n/a | flags: B3a,C9
+  L 2026-11-25 13:10 spot_orb45 PE 25750 ret -20.2 | entry: DN_SQUEEZE, z_with +1.9, ahead -38 behind +44, R15 -1.6 | -15 min: NONE, z_with +0.8, ahead -36 behind +27 | -30 min: DN_SQUEEZE, z_with +2.9, ahead -87 behind -33 | flags: B3b,C6,C9
+  L 2026-12-01 exp 14:21 ts_c20_9y PE 25900 ret -20.0 | entry: NEUTRAL, z_with +0.1, ahead +2 behind -12, R15 -0.2 | -15 min: NEUTRAL, z_with -0.1, ahead -1 behind +26 | -30 min: NEUTRAL, z_with +1.0, ahead +10 behind +15 | flags: B1,B3a,B3b,C2,C4
+  L 2026-12-01 exp 11:00 ts_c20_9y PE 25950 ret -16.7 | entry: QUIET, z_with +0.5, ahead +11 behind +44, R15 +2.1 | -15 min: NEUTRAL, z_with -0.1, ahead +5 behind +55 | -30 min: NONE, z_with +1.1, ahead -15 behind +36 | flags: C2,C5,X1
+  L 2026-11-30 09:56 noise_brk CE 25800 ret -16.6 | entry: DN_CHASE, z_with -1.6, ahead +63 behind +51, R15 -5.3 | -15 min: NONE, z_with +1.6, ahead +24 behind +141 | -30 min: n/a | flags: B3a,B3b,B4,C1,C2,C3,C4,C10
+  L 2026-11-23 exp 12:29 ts_c20_9y PE 25550 ret -16.2 | entry: NEUTRAL, z_with +0.4, ahead +28 behind +12, R15 +1.0 | -15 min: NEUTRAL, z_with -0.3, ahead -26 behind +58 | -30 min: NEUTRAL, z_with +0.6, ahead -27 behind +71 | flags: C2,C4
+  L 2026-12-08 exp 13:28 ts_c20_9y CE 26000 ret -15.9 | entry: LIQUIDATION, z_with -0.2, ahead -39 behind -14, R15 -0.5 | -15 min: NEUTRAL, z_with -0.1, ahead +48 behind -46 | -30 min: NONE, z_with -0.5, ahead +33 behind +15 | flags: B1,B3a,B3b,C7
+  L 2026-12-08 exp 12:04 ts_c20_9y PE 26100 ret -15.8 | entry: DN_SQUEEZE, z_with +2.3, ahead -79 behind +81, R15 +2.3 | -15 min: NEUTRAL, z_with +0.7, ahead +14 behind +36 | -30 min: NONE, z_with -0.9, ahead +52 behind -38 | flags: C6,C9
+  L 2026-12-08 exp 09:54 ts_c20_9y PE 26000 ret -15.6 | entry: LEAN_BOTH, z_with -0.4, ahead +91 behind +26, R15 -2.2 | -15 min: NONE, z_with -0.5, ahead +153 behind +1 | -30 min: n/a | flags: B3a,B3b,C2,C3,C4,C7,C9,C10
+  L 2026-12-08 exp 11:28 ts_c20_9y CE 26100 ret -15.5 | entry: QUIET, z_with +0.6, ahead -6 behind +33, R15 +0.8 | -15 min: QUIET, z_with +0.4, ahead +2 behind +35 | -30 min: NONE, z_with +0.8, ahead +36 behind +45 | flags: B3a,C5,X1
+  W 2026-12-08 exp 10:09 spot_orb45 CE 25900 ret +92.6 | entry: NONE, z_with +0.7, ahead +7 behind +58, R15 -0.3 | -15 min: LEAN_BOTH, z_with +0.4, ahead +26 behind +91 | -30 min: NONE, z_with +0.5, ahead +1 behind +153 | flags: B3a,B3b,C2,C4
+  W 2026-12-01 exp 09:26 ts_c20_9y CE 25950 ret +67.1 | entry: NONE, z_with +nan, ahead +202 behind +178, R15 +nan | -15 min: n/a | -30 min: n/a | flags: B3a
+  W 2026-12-08 exp 11:52 ts_c20_9y PE 26150 ret +63.4 | entry: NEUTRAL, z_with +0.8, ahead +8 behind +28, R15 +1.3 | -15 min: NEUTRAL, z_with -0.3, ahead +54 behind -24 | -30 min: QUIET, z_with -0.2, ahead +35 behind -4 | flags: C2,C9
+  W 2026-12-01 exp 12:32 ts_c20_9y PE 26050 ret +45.9 | entry: NONE, z_with +0.2, ahead +104 behind -133, R15 -0.3 | -15 min: NONE, z_with -2.5, ahead +18 behind -7 | -30 min: QUIET, z_with -0.1, ahead -1 behind +17 | flags: B1,B3a,B3b,C2,C3,C4,C9
+  W 2026-11-23 exp 11:36 ts_c20_9y PE 25650 ret +42.1 | entry: NEUTRAL, z_with -0.2, ahead +20 behind +18, R15 -0.9 | -15 min: NONE, z_with -0.7, ahead -16 behind -22 | -30 min: NEUTRAL, z_with +0.7, ahead -15 behind +70 | flags: B3a,B3b,C2,C3,C4
+  W 2026-12-01 exp 13:37 ts_c20_9y PE 25950 ret +30.1 | entry: NONE, z_with -0.3, ahead +9 behind +24, R15 +0.3 | -15 min: NEUTRAL, z_with +0.2, ahead +4 behind +7 | -30 min: NEUTRAL, z_with -0.3, ahead -54 behind +84 | flags: C2,C3,C4,C10
+  W 2026-11-25 12:36 ts_c20_9y PE 25950 ret +25.5 | entry: DN_SQUEEZE, z_with +1.4, ahead -84 behind -26, R15 +3.6 | -15 min: NEUTRAL, z_with +0.4, ahead -34 behind +16 | -30 min: NONE, z_with +1.1, ahead +23 behind +16 | flags: B1,B3a,C9
+  W 2026-12-04 10:03 spot_orb45 PE 25650 ret +21.8 | entry: NEUTRAL, z_with -0.3, ahead +46 behind +20, R15 -2.4 | -15 min: NEUTRAL, z_with -0.2, ahead -22 behind +83 | -30 min: n/a | flags: B3b,C2,C3,C4,C9
+  W 2026-12-08 exp 09:32 apex_edge CE 25850 ret +21.3 | entry: NONE, z_with +nan, ahead +169 behind +204, R15 -4.9 | -15 min: n/a | -30 min: n/a | flags: B3b
+  W 2026-12-08 exp 10:39 apex_edge PE 26200 ret +20.6 | entry: LEAN_BOTH, z_with -0.1, ahead +85 behind +35, R15 +0.4 | -15 min: UP_SQUEEZE, z_with -2.6, ahead +136 behind -134 | -30 min: NONE, z_with -0.7, ahead +58 behind +7 | flags: B3a,C2,C3,C4,C7,C9

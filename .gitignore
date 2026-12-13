@@ -32,7 +32,9 @@ data/research/hist_wx_q*.txt
 data/research/hist_wx_queue.txt
 data/sim/2*/
 *.lock
-.claude/
+# 12 Dec (owner: "Yes, un-ignore it"): the project skills travel with the code; the rest of .claude stays on the laptop
+.claude/*
+!.claude/skills/
 
 # 10 Dec (owner: "anything which involves the taped data and the replays should not get unnecessarily committed
 # and can be gitignored"): replay runs stay on the laptop. Tapes are data/ticks/, already ignored above.

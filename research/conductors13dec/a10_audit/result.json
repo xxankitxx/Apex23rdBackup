@@ -1,0 +1,755 @@
+{
+ "step1_rebuild": {
+  "days_raw": 36,
+  "days_pkl": 36,
+  "newer_raw_files_than_pkl": [],
+  "differences": "only noise_brk on the 28 days before 2 Dec (stand-in, not in the raw files); every other book, trade, time, price and return identical (44,177 trades)",
+  "noise_brk_standin_check": "57 stand-in trades on 28 days match research/winners/out/noise_fl.pkl exactly (that file was written 10 Dec 02:39)",
+  "difference_rows": [
+   {
+    "day": "2026-10-21",
+    "book": "noise_brk",
+    "what": "book only in pkl (6 trades)"
+   },
+   {
+    "day": "2026-10-22",
+    "book": "noise_brk",
+    "what": "book only in pkl (1 trades)"
+   },
+   {
+    "day": "2026-10-23",
+    "book": "noise_brk",
+    "what": "book only in pkl (1 trades)"
+   },
+   {
+    "day": "2026-10-26",
+    "book": "noise_brk",
+    "what": "book only in pkl (5 trades)"
+   },
+   {
+    "day": "2026-10-27",
+    "book": "noise_brk",
+    "what": "book only in pkl (0 trades)"
+   },
+   {
+    "day": "2026-10-28",
+    "book": "noise_brk",
+    "what": "book only in pkl (3 trades)"
+   },
+   {
+    "day": "2026-10-29",
+    "book": "noise_brk",
+    "what": "book only in pkl (3 trades)"
+   },
+   {
+    "day": "2026-10-30",
+    "book": "noise_brk",
+    "what": "book only in pkl (0 trades)"
+   },
+   {
+    "day": "2026-11-02",
+    "book": "noise_brk",
+    "what": "book only in pkl (4 trades)"
+   },
+   {
+    "day": "2026-11-03",
+    "book": "noise_brk",
+    "what": "book only in pkl (0 trades)"
+   },
+   {
+    "day": "2026-11-04",
+    "book": "noise_brk",
+    "what": "book only in pkl (3 trades)"
+   },
+   {
+    "day": "2026-11-05",
+    "book": "noise_brk",
+    "what": "book only in pkl (2 trades)"
+   },
+   {
+    "day": "2026-11-06",
+    "book": "noise_brk",
+    "what": "book only in pkl (4 trades)"
+   },
+   {
+    "day": "2026-11-09",
+    "book": "noise_brk",
+    "what": "book only in pkl (0 trades)"
+   },
+   {
+    "day": "2026-11-11",
+    "book": "noise_brk",
+    "what": "book only in pkl (2 trades)"
+   },
+   {
+    "day": "2026-11-12",
+    "book": "noise_brk",
+    "what": "book only in pkl (2 trades)"
+   },
+   {
+    "day": "2026-11-13",
+    "book": "noise_brk",
+    "what": "book only in pkl (1 trades)"
+   },
+   {
+    "day": "2026-11-16",
+    "book": "noise_brk",
+    "what": "book only in pkl (1 trades)"
+   },
+   {
+    "day": "2026-11-17",
+    "book": "noise_brk",
+    "what": "book only in pkl (0 trades)"
+   },
+   {
+    "day": "2026-11-18",
+    "book": "noise_brk",
+    "what": "book only in pkl (2 trades)"
+   },
+   {
+    "day": "2026-11-19",
+    "book": "noise_brk",
+    "what": "book only in pkl (3 trades)"
+   },
+   {
+    "day": "2026-11-20",
+    "book": "noise_brk",
+    "what": "book only in pkl (1 trades)"
+   },
+   {
+    "day": "2026-11-23",
+    "book": "noise_brk",
+    "what": "book only in pkl (0 trades)"
+   },
+   {
+    "day": "2026-11-25",
+    "book": "noise_brk",
+    "what": "book only in pkl (3 trades)"
+   },
+   {
+    "day": "2026-11-26",
+    "book": "noise_brk",
+    "what": "book only in pkl (0 trades)"
+   },
+   {
+    "day": "2026-11-27",
+    "book": "noise_brk",
+    "what": "book only in pkl (5 trades)"
+   },
+   {
+    "day": "2026-11-30",
+    "book": "noise_brk",
+    "what": "book only in pkl (5 trades)"
+   },
+   {
+    "day": "2026-12-01",
+    "book": "noise_brk",
+    "what": "book only in pkl (0 trades)"
+   }
+  ]
+ },
+ "step2_walk": {
+  "books": {
+   "ts_c20_9y": {
+    "mine_end_rs": 51404626.75,
+    "common_end_rs": 51404626.75,
+    "diff_rs": 0.0,
+    "trades": 205,
+    "lost": 101
+   },
+   "c20_9y": {
+    "mine_end_rs": 49614929.75,
+    "common_end_rs": 49614929.75,
+    "diff_rs": 0.0,
+    "trades": 192,
+    "lost": 98
+   },
+   "apex_edge": {
+    "mine_end_rs": 1784767.5,
+    "common_end_rs": 1784767.5,
+    "diff_rs": 0.0,
+    "trades": 93,
+    "lost": 38
+   },
+   "spot_orb45": {
+    "mine_end_rs": 794889.0,
+    "common_end_rs": 794889.0,
+    "diff_rs": 0.0,
+    "trades": 41,
+    "lost": 12
+   },
+   "noise_brk": {
+    "mine_end_rs": 92642.03,
+    "common_end_rs": 92642.03,
+    "diff_rs": 0.0,
+    "trades": 66,
+    "lost": 34
+   }
+  },
+  "today_four": {
+   "mine_end_rs": 318656520.65,
+   "common_end_rs": 318656520.65,
+   "diff_rs": 0.0,
+   "trades": 258,
+   "lost": 115
+  },
+  "hand_checks": [
+   {
+    "book": "apex_edge",
+    "day": "2026-10-21",
+    "money_before": 100000.0,
+    "entry": 203.8,
+    "exit": 183.9,
+    "lots": 7,
+    "lots_check": 7,
+    "profit": -9054.5,
+    "profit_check": -9054.5
+   },
+   {
+    "book": "apex_edge",
+    "day": "2026-10-21",
+    "money_before": 90945.5,
+    "entry": 190.25,
+    "exit": 183.7,
+    "lots": 7,
+    "lots_check": 7,
+    "profit": -2980.25,
+    "profit_check": -2980.25
+   },
+   {
+    "book": "apex_edge",
+    "day": "2026-11-11",
+    "money_before": 182751.5,
+    "entry": 263.5,
+    "exit": 294.0,
+    "lots": 10,
+    "lots_check": 10,
+    "profit": 19825.0,
+    "profit_check": 19825.0
+   },
+   {
+    "book": "account apex_edge",
+    "day": "2026-12-11",
+    "money_before": 299026514.15,
+    "entry": 153.85,
+    "exit": 163.95,
+    "lots": 29901,
+    "lots_check": 29901,
+    "profit": 19630006.5,
+    "profit_check": 19630006.5
+   }
+  ],
+  "sensitivity_today_four": {
+   "all_36_days": 318656521,
+   "without_27_Oct": 27343617,
+   "without_17_Nov": 71094355,
+   "without_both": 6097092,
+   "trades_over_100_lots": 220,
+   "max_lots_one_trade": 200442
+  }
+ },
+ "step3_live_vs_sim": {
+  "total": {
+   "live": 48,
+   "sim": 65,
+   "matched": 46
+  },
+  "per_day": {
+   "2026-11-30": {
+    "live_n": 1,
+    "sim_n": 5,
+    "matched": 0,
+    "live_books": [
+     "spot_orb45"
+    ],
+    "live_day_pct": 7.94,
+    "sim_day_pct": 11.38,
+    "only_live": [
+     {
+      "src": "spot_orb45",
+      "rr": "CE",
+      "time_in": "11:20:16",
+      "ret": 7.936,
+      "reason": "LOCK (157.50 fell 10.5 % from best 175.90; armed +18 % at 12:10:56)"
+     }
+    ],
+    "only_sim": [
+     {
+      "src": "noise_brk",
+      "rr": "CE",
+      "time_in": null,
+      "ret": 11.358
+     },
+     {
+      "src": "noise_brk",
+      "rr": "CE",
+      "time_in": null,
+      "ret": -16.572
+     },
+     {
+      "src": "noise_brk",
+      "rr": "CE",
+      "time_in": null,
+      "ret": 6.954
+     },
+     {
+      "src": "noise_brk",
+      "rr": "CE",
+      "time_in": null,
+      "ret": 4.59
+     },
+     {
+      "src": "noise_brk",
+      "rr": "CE",
+      "time_in": null,
+      "ret": 7.171
+     }
+    ]
+   },
+   "2026-12-01": {
+    "live_n": 1,
+    "sim_n": 13,
+    "matched": 1,
+    "live_books": [
+     "spot_orb45"
+    ],
+    "live_day_pct": -20.22,
+    "sim_day_pct": 53.47,
+    "only_live": [],
+    "only_sim": [
+     {
+      "src": "ts_c20_9y",
+      "rr": "CE",
+      "time_in": "09:26:39",
+      "ret": 67.144
+     },
+     {
+      "src": "ts_c20_9y",
+      "rr": "PE",
+      "time_in": "09:43:39",
+      "ret": 11.248
+     },
+     {
+      "src": "ts_c20_9y",
+      "rr": "PE",
+      "time_in": "10:23:08",
+      "ret": 4.224
+     },
+     {
+      "src": "ts_c20_9y",
+      "rr": "CE",
+      "time_in": "10:40:00",
+      "ret": -10.648
+     },
+     {
+      "src": "ts_c20_9y",
+      "rr": "PE",
+      "time_in": "11:00:11",
+      "ret": -16.675
+     },
+     {
+      "src": "ts_c20_9y",
+      "rr": "CE",
+      "time_in": "11:38:12",
+      "ret": -14.85
+     },
+     {
+      "src": "ts_c20_9y",
+      "rr": "PE",
+      "time_in": "12:32:30",
+      "ret": 45.942
+     },
+     {
+      "src": "ts_c20_9y",
+      "rr": "PE",
+      "time_in": "12:51:19",
+      "ret": 0.721
+     },
+     {
+      "src": "ts_c20_9y",
+      "rr": "CE",
+      "time_in": "13:07:11",
+      "ret": -0.761
+     },
+     {
+      "src": "ts_c20_9y",
+      "rr": "PE",
+      "time_in": "13:38:00",
+      "ret": 30.074
+     },
+     {
+      "src": "ts_c20_9y",
+      "rr": "CE",
+      "time_in": "14:12:26",
+      "ret": 3.208
+     },
+     {
+      "src": "ts_c20_9y",
+      "rr": "PE",
+      "time_in": "14:21:13",
+      "ret": -20.048
+     }
+    ]
+   },
+   "2026-12-02": {
+    "live_n": 3,
+    "sim_n": 4,
+    "matched": 2,
+    "live_books": [
+     "spot_orb45",
+     "ts_c20_9y"
+    ],
+    "live_day_pct": -3.47,
+    "sim_day_pct": 12.16,
+    "only_live": [
+     {
+      "src": "spot_orb45",
+      "rr": "PE",
+      "time_in": "10:00:17",
+      "ret": 4.911,
+      "reason": "BOOK at 25600 25600.0"
+     }
+    ],
+    "only_sim": [
+     {
+      "src": "noise_brk",
+      "rr": "PE",
+      "time_in": "09:21:01",
+      "ret": 10.102
+     },
+     {
+      "src": "noise_brk",
+      "rr": "PE",
+      "time_in": "11:33:00",
+      "ret": 10.713
+     }
+    ]
+   },
+   "2026-12-03": {
+    "live_n": 2,
+    "sim_n": 2,
+    "matched": 2,
+    "live_books": [
+     "ts_c20_9y"
+    ],
+    "live_day_pct": -15.81,
+    "sim_day_pct": -15.81,
+    "only_live": [],
+    "only_sim": []
+   },
+   "2026-12-04": {
+    "live_n": 6,
+    "sim_n": 6,
+    "matched": 6,
+    "live_books": [
+     "spot_orb45",
+     "ts_c20_9y"
+    ],
+    "live_day_pct": -3.72,
+    "sim_day_pct": -3.72,
+    "only_live": [],
+    "only_sim": []
+   },
+   "2026-12-07": {
+    "live_n": 4,
+    "sim_n": 4,
+    "matched": 4,
+    "live_books": [
+     "apex_edge",
+     "spot_orb45",
+     "ts_c20_9y"
+    ],
+    "live_day_pct": 3.07,
+    "sim_day_pct": 3.07,
+    "only_live": [],
+    "only_sim": []
+   },
+   "2026-12-08": {
+    "live_n": 13,
+    "sim_n": 13,
+    "matched": 13,
+    "live_books": [
+     "apex_edge",
+     "spot_orb45",
+     "ts_c20_9y"
+    ],
+    "live_day_pct": 80.52,
+    "sim_day_pct": 80.52,
+    "only_live": [],
+    "only_sim": []
+   },
+   "2026-12-09": {
+    "live_n": 9,
+    "sim_n": 9,
+    "matched": 9,
+    "live_books": [
+     "noise_brk",
+     "spot_orb45",
+     "ts_c20_9y"
+    ],
+    "live_day_pct": -9.22,
+    "sim_day_pct": -9.22,
+    "only_live": [],
+    "only_sim": []
+   },
+   "2026-12-10": {
+    "live_n": 3,
+    "sim_n": 3,
+    "matched": 3,
+    "live_books": [
+     "apex_edge",
+     "spot_orb45",
+     "ts_c20_9y"
+    ],
+    "live_day_pct": -13.57,
+    "sim_day_pct": -13.57,
+    "only_live": [],
+    "only_sim": []
+   },
+   "2026-12-11": {
+    "live_n": 6,
+    "sim_n": 6,
+    "matched": 6,
+    "live_books": [
+     "apex_edge",
+     "noise_brk",
+     "spot_orb45",
+     "ts_c20_9y"
+    ],
+    "live_day_pct": 20.58,
+    "sim_day_pct": 20.58,
+    "only_live": [],
+    "only_sim": []
+   }
+  },
+  "real_live_account_walk_10_days": {
+   "end_rs": 118730,
+   "trades": 48,
+   "lost": 25
+  },
+  "sim_account_walk_10_days": {
+   "end_rs": 283326,
+   "trades": 65,
+   "lost": 31
+  },
+  "real_live_3_to_11_Dec": {
+   "end_rs": 141379,
+   "trades": 43,
+   "lost": 23,
+   "note": "sim identical on these 7 days, trade for trade and price for price"
+  }
+ },
+ "step4_hindsight": {
+  "replay_files_written": "29 Nov 2026 (28 Nov code); every one of the 119 replay books existed then",
+  "book_only_on_live_days": "itm_vw (live from 7 Dec; absent 21 Oct - 4 Dec)",
+  "noise_brk": "stand-in 21 Oct - 1 Dec (incl. live 30 Nov, 1 Dec); added to account 3 Dec after its 2 Dec shadow win",
+  "rule_changes_after_replay": [
+   "spot_orb45 stop 20% -> 10% on 1 Dec evening: replay days and 30 Nov/1 Dec carry the 20% stop (8 replay trades at about -20%, 1 Dec -20.2%)",
+   "two account refusals off from 1 Dec, same-side rule from 2 Dec, V4 leader ts_c20_9y from 2 Dec, noise_brk from 3 Dec: all chosen after studying the 26 replayed days (docs/119-121) and applied to every day by system_report",
+   "session clock from 7 Dec: entries to 15:30, flatten 15:40 (replay days 15:15/15:25); 20 live exits after 15:30"
+  ],
+  "first_commit_per_book": "book_first_commit.txt (commit date is the latest a book could have been made; many shadow twins were first committed with data on 10 Dec although they ran on 29 Nov)",
+  "fields_not_known_at_trigger": [
+   "exit",
+   "t_out",
+   "time_out",
+   "ret_pct",
+   "pnl_rs",
+   "reason",
+   "hold_s"
+  ],
+  "fields_known_at_trigger": [
+   "key",
+   "strike",
+   "rr",
+   "expiry",
+   "trigger_t",
+   "delta_in",
+   "why",
+   "ep_type",
+   "weather_trig (state at trigger)"
+  ],
+  "field_cautions": [
+   "entry is the fill about 1 s after trigger_t",
+   "pnl_rs uses the book's own qty, not the all-in lots",
+   "noise_brk stand-in has trigger_t = t_in - 1 made up and no time_in/weather"
+  ]
+ },
+ "step5_data": {
+  "prices_zero_or_negative": 0,
+  "exit_before_entry": 0,
+  "duplicates": 0,
+  "ret_pct_not_matching_prices": 0,
+  "overlapping_trades_in_one_book": 0,
+  "trades_on_wrong_day": 0,
+  "books_with_no_trades_per_day": {
+   "2026-10-21": 15,
+   "2026-10-22": 16,
+   "2026-10-23": 16,
+   "2026-10-26": 18,
+   "2026-10-27": 10,
+   "2026-10-28": 33,
+   "2026-10-29": 16,
+   "2026-10-30": 27,
+   "2026-11-02": 13,
+   "2026-11-03": 16,
+   "2026-11-04": 22,
+   "2026-11-05": 32,
+   "2026-11-06": 27,
+   "2026-11-09": 10,
+   "2026-11-11": 19,
+   "2026-11-12": 37,
+   "2026-11-13": 34,
+   "2026-11-16": 15,
+   "2026-11-17": 15,
+   "2026-11-18": 19,
+   "2026-11-19": 27,
+   "2026-11-20": 28,
+   "2026-11-23": 14,
+   "2026-11-25": 13,
+   "2026-11-26": 25,
+   "2026-11-27": 20,
+   "2026-11-30": 55,
+   "2026-12-01": 19,
+   "2026-12-02": 20,
+   "2026-12-03": 81,
+   "2026-12-04": 12,
+   "2026-12-07": 30,
+   "2026-12-08": 8,
+   "2026-12-09": 23,
+   "2026-12-10": 27,
+   "2026-12-11": 27
+  },
+  "broken_days": {
+   "2026-12-03": "NIFTY index distrusted all session (76 DATA events); 80 of 120 books made no trade",
+   "2026-11-30": "54 books made no trade incl. the whole c20 family and apex_edge; data looked normal (6 short feed gaps) - quiet day, not broken"
+  }
+ },
+ "coordinator_check_account_trades_fix": {
+  "verdict": "fix is correct and matches the engine's REGIME_SHADOW path (lead= replaces ts_c20_9y in the admitted set and gets the same-side rule and the level-gate exemption; extra= books are admitted with the level gate, no same-side rule), as conductor.regime_admit and shadow_members/'cy','p1' do",
+  "caution": "when a pool has no c20_9 book, the fix puts a non-Leader book (e.g. fade3x) in the leader's place; the engine never did that, it is a choice, not the live rule",
+  "today_four_unchanged": [
+   318656521,
+   258,
+   115
+  ],
+  "old_vs_fixed": {
+   "c20_9y alone": {
+    "old": [
+     100000,
+     0,
+     0
+    ],
+    "fixed": [
+     22821423,
+     143,
+     72
+    ]
+   },
+   "ts_c20_9y+apex_edge+fade3x+p05_adaptive": {
+    "old": [
+     168741499,
+     193,
+     87
+    ],
+    "fixed": [
+     7334404646,
+     1267,
+     600
+    ]
+   },
+   "pgb_c20_9y+apex_edge+spot_orb45+p05_adaptive": {
+    "old": [
+     26414811,
+     106,
+     36
+    ],
+    "fixed": [
+     992812480,
+     1216,
+     584
+    ]
+   },
+   "c20_9y+spot_orb45+apex_edge+noise_brk": {
+    "old": [
+     12829727,
+     152,
+     61
+    ],
+    "fixed": [
+     150133585,
+     249,
+     114
+    ]
+   }
+  },
+  "analyse_py_engine_walk": "CONFIRMED same fault: analysis.json eng shows c20_9y alone 0 trades, and the 'top' pool's 193 trades equal ts_c20_9y+apex_edge alone (Rs 16,87,41,499 both) - fade3x and p05_adaptive never traded; docs/128's live-rules check of the top pools is wrong"
+ },
+ "new_defect_spot_in_dropped": {
+  "what": "build.py KEEP drops spot_in and signal_trig; regime_admit's level-rejection gate reads spot_in (falls back to 'spot NNN' in why, present on 11,949 of 44,177 trades) and the falling-knife gate reads signal_trig. Without them the gate cannot fire for most books, unlike live.",
+  "check": "spot_check.py adds the two fields back from the raw files (trades_with_spot.pkl) and walks the fixed account",
+  "results": {
+   "ts_c20_9y + spot_orb45 + apex_edge + noise_brk": {
+    "as_pkl": [
+     318656521,
+     258,
+     115
+    ],
+    "with_spot_in": [
+     339132844,
+     257,
+     115
+    ]
+   },
+   "c20_9y": {
+    "as_pkl": [
+     22821423,
+     143,
+     72
+    ],
+    "with_spot_in": [
+     22821423,
+     143,
+     72
+    ]
+   },
+   "ts_c20_9y + apex_edge + fade3x + p05_adaptive": {
+    "as_pkl": [
+     7334404646,
+     1267,
+     600
+    ],
+    "with_spot_in": [
+     2691734432,
+     993,
+     472
+    ]
+   },
+   "pgb_c20_9y + apex_edge + spot_orb45 + p05_adaptive": {
+    "as_pkl": [
+     992812480,
+     1216,
+     584
+    ],
+    "with_spot_in": [
+     307552905,
+     967,
+     465
+    ]
+   },
+   "c20_9y + spot_orb45 + apex_edge + noise_brk": {
+    "as_pkl": [
+     150133585,
+     249,
+     114
+    ],
+    "with_spot_in": [
+     166821016,
+     248,
+     113
+    ]
+   }
+  },
+  "meaning": "today's four moves little (Rs 31.87 cr -> 33.91 cr, one trade); pools with books outside the four fall by about two-thirds (Rs 733 cr -> 269 cr; Rs 99.3 cr -> 30.8 cr). Pool figures from common.account_trades with extra books are overstated until trades.pkl carries spot_in/signal_trig."
+ }
+}

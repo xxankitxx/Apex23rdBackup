@@ -1,116 +1,116 @@
-36 taped days 2026-10-19 to 2026-12-10; rows 18236 (no-reason 10470, event minutes 7766, first-flag events 1010)
+37 taped days 2026-10-19 to 2026-12-11; rows 18768 (no-reason 10766, event minutes 8002, first-flag events 1033)
 
 ===== win5  (C=0.01) =====
-  no-reason rows         n=10470 happened  44.9%  model said  45.0%  | Brier: model 0.2467  plain rate 0.2472  formula alone 0.2483  | log loss: model 0.6864  plain 0.6876  formula 0.6898
-  first-flag events      n= 1010 happened  42.7%  model said  42.7%  | Brier: model 0.2455  plain rate 0.2458  formula alone 0.2471  | log loss: model 0.6841  plain 0.6847  formula 0.6873
-  first-flag sat-still   n=  440 happened  40.0%  model said  41.5%  | Brier: model 0.2413  plain rate 0.2410  formula alone 0.2453  | log loss: model 0.6756  plain 0.6751  formula 0.6838
-  first-flag came-back   n=  570 happened  44.7%  model said  43.6%  | Brier: model 0.2488  plain rate 0.2495  formula alone 0.2484  | log loss: model 0.6907  plain 0.6922  formula 0.6900
+  no-reason rows         n=10766 happened  45.0%  model said  45.0%  | Brier: model 0.2467  plain rate 0.2472  formula alone 0.2483  | log loss: model 0.6864  plain 0.6875  formula 0.6898
+  first-flag events      n= 1033 happened  42.6%  model said  42.9%  | Brier: model 0.2453  plain rate 0.2457  formula alone 0.2470  | log loss: model 0.6837  plain 0.6845  formula 0.6872
+  first-flag sat-still   n=  450 happened  39.8%  model said  41.8%  | Brier: model 0.2407  plain rate 0.2403  formula alone 0.2452  | log loss: model 0.6744  plain 0.6736  formula 0.6836
+  first-flag came-back   n=  583 happened  44.8%  model said  43.7%  | Brier: model 0.2489  plain rate 0.2498  formula alone 0.2484  | log loss: model 0.6909  plain 0.6929  formula 0.6900
   reliability, left-out days (all no-reason rows and first-flag events):       and first-flag events alone
-    said  15- 25%: n=    3 said  24.6% happened  33.3%
-    said  25- 35%: n=  135 said  31.3% happened  28.1%      | events n=  11 said  32.1% happened  18.2%
-    said  35- 45%: n= 5946 said  42.3% happened  42.8%      | events n= 726 said  41.3% happened  44.1%
-    said  45- 55%: n= 5391 said  47.8% happened  47.4%      | events n= 273 said  47.0% happened  39.9%
-    said  55- 65%: n=    5 said  59.8% happened   0.0%
+    said  15- 25%: n=    2 said  24.5% happened  50.0%
+    said  25- 35%: n=  133 said  31.4% happened  26.3%      | events n=   9 said  31.8% happened   0.0%
+    said  35- 45%: n= 6136 said  42.3% happened  42.8%      | events n= 735 said  41.3% happened  44.4%
+    said  45- 55%: n= 5523 said  47.9% happened  47.4%      | events n= 289 said  47.1% happened  39.4%
+    said  55- 65%: n=    5 said  59.4% happened   0.0%
   weights (per standard deviation of each input; 90 % band from resampled days):
-    intercept   -0.240  (-0.295 to -0.183)
-    l_iv        +0.009  (-0.041 to +0.041)   band crosses zero
-    l_rv        +0.062  (+0.005 to +0.143)
-    put         -0.094  (-0.158 to -0.029)
-    dte0        -0.051  (-0.099 to -0.009)
-    log_px      -0.074  (-0.129 to -0.006)
-    spread_pct  +0.007  (-0.015 to +0.060)   band crosses zero
-    log_rv_iv   -0.104  (-0.159 to -0.061)
-    tod         -0.097  (-0.141 to -0.058)
-    sat         -0.042  (-0.092 to +0.012)   band crosses zero
-    away        -0.021  (-0.085 to +0.032)   band crosses zero
-    tight       +0.003  (-0.029 to +0.036)   band crosses zero
-    extra_pct   -0.015  (-0.047 to +0.023)   band crosses zero
-    both_up     +0.015  (-0.037 to +0.061)   band crosses zero
+    intercept   -0.239  (-0.291 to -0.190)
+    l_iv        +0.010  (-0.037 to +0.046)   band crosses zero
+    l_rv        +0.062  (-0.004 to +0.142)   band crosses zero
+    put         -0.099  (-0.162 to -0.037)
+    dte0        -0.049  (-0.094 to -0.000)
+    log_px      -0.072  (-0.115 to -0.008)
+    spread_pct  +0.007  (-0.018 to +0.059)   band crosses zero
+    log_rv_iv   -0.100  (-0.156 to -0.056)
+    tod         -0.096  (-0.132 to -0.059)
+    sat         -0.037  (-0.089 to +0.008)   band crosses zero
+    away        -0.021  (-0.079 to +0.039)   band crosses zero
+    tight       +0.002  (-0.035 to +0.033)   band crosses zero
+    extra_pct   -0.014  (-0.053 to +0.021)   band crosses zero
+    both_up     +0.006  (-0.042 to +0.068)   band crosses zero
 
 ===== lose5  (C=0.01) =====
-  no-reason rows         n=10470 happened  52.4%  model said  52.4%  | Brier: model 0.2477  plain rate 0.2491  formula alone 0.2494  | log loss: model 0.6884  plain 0.6913  formula 0.6920
-  first-flag events      n= 1010 happened  54.6%  model said  54.3%  | Brier: model 0.2479  plain rate 0.2494  formula alone 0.2482  | log loss: model 0.6889  plain 0.6919  formula 0.6895
-  first-flag sat-still   n=  440 happened  57.7%  model said  55.3%  | Brier: model 0.2444  plain rate 0.2459  formula alone 0.2463  | log loss: model 0.6818  plain 0.6850  formula 0.6857
-  first-flag came-back   n=  570 happened  52.1%  model said  53.6%  | Brier: model 0.2506  plain rate 0.2520  formula alone 0.2497  | log loss: model 0.6944  plain 0.6973  formula 0.6925
+  no-reason rows         n=10766 happened  52.4%  model said  52.4%  | Brier: model 0.2476  plain rate 0.2490  formula alone 0.2494  | log loss: model 0.6883  plain 0.6912  formula 0.6919
+  first-flag events      n= 1033 happened  54.7%  model said  54.3%  | Brier: model 0.2476  plain rate 0.2492  formula alone 0.2481  | log loss: model 0.6884  plain 0.6917  formula 0.6894
+  first-flag sat-still   n=  450 happened  58.0%  model said  55.1%  | Brier: model 0.2438  plain rate 0.2452  formula alone 0.2462  | log loss: model 0.6808  plain 0.6836  formula 0.6854
+  first-flag came-back   n=  583 happened  52.1%  model said  53.7%  | Brier: model 0.2505  plain rate 0.2523  formula alone 0.2496  | log loss: model 0.6942  plain 0.6979  formula 0.6924
   reliability, left-out days (all no-reason rows and first-flag events):       and first-flag events alone
-    said  25- 35%: n=   91 said  31.6% happened  15.4%      | events n=   1 said  33.4% happened   0.0%
-    said  35- 45%: n=  315 said  42.0% happened  39.4%      | events n=  15 said  41.7% happened  33.3%
-    said  45- 55%: n= 7573 said  51.1% happened  52.8%      | events n= 544 said  51.6% happened  54.6%
-    said  55- 65%: n= 3484 said  57.3% happened  54.3%      | events n= 449 said  58.1% happened  55.2%
-    said  65- 75%: n=   14 said  67.2% happened  42.9%      | events n=   1 said  65.6% happened 100.0%
-    said  75-100%: n=    3 said  78.2% happened  66.7%
+    said  25- 35%: n=   89 said  31.6% happened  15.7%      | events n=   1 said  33.5% happened   0.0%
+    said  35- 45%: n=  322 said  42.0% happened  39.1%      | events n=  16 said  42.0% happened  31.2%
+    said  45- 55%: n= 7723 said  51.0% happened  52.7%      | events n= 556 said  51.5% happened  54.5%
+    said  55- 65%: n= 3647 said  57.4% happened  54.6%      | events n= 459 said  58.1% happened  55.8%
+    said  65- 75%: n=   15 said  67.4% happened  40.0%      | events n=   1 said  65.5% happened 100.0%
+    said  75-100%: n=    3 said  78.6% happened  66.7%
   weights (per standard deviation of each input; 90 % band from resampled days):
-    intercept   +0.124  (+0.079 to +0.184)
-    l_iv        +0.029  (-0.009 to +0.049)   band crosses zero
-    l_rv        -0.028  (-0.073 to +0.039)   band crosses zero
-    put         +0.098  (+0.038 to +0.169)
-    dte0        -0.053  (-0.121 to -0.019)
-    log_px      +0.022  (-0.036 to +0.071)   band crosses zero
-    spread_pct  +0.030  (+0.000 to +0.060)
-    log_rv_iv   -0.155  (-0.199 to -0.119)
-    tod         -0.123  (-0.154 to -0.091)
-    sat         +0.034  (-0.005 to +0.087)   band crosses zero
-    away        +0.021  (-0.030 to +0.072)   band crosses zero
-    tight       -0.009  (-0.046 to +0.029)   band crosses zero
-    extra_pct   +0.026  (-0.010 to +0.053)   band crosses zero
-    both_up     -0.019  (-0.065 to +0.024)   band crosses zero
+    intercept   +0.125  (+0.077 to +0.179)
+    l_iv        +0.029  (-0.011 to +0.049)   band crosses zero
+    l_rv        -0.029  (-0.083 to +0.043)   band crosses zero
+    put         +0.103  (+0.048 to +0.158)
+    dte0        -0.055  (-0.106 to -0.019)
+    log_px      +0.019  (-0.041 to +0.078)   band crosses zero
+    spread_pct  +0.030  (-0.010 to +0.063)   band crosses zero
+    log_rv_iv   -0.154  (-0.198 to -0.117)
+    tod         -0.122  (-0.156 to -0.087)
+    sat         +0.030  (-0.013 to +0.077)   band crosses zero
+    away        +0.022  (-0.032 to +0.066)   band crosses zero
+    tight       -0.008  (-0.047 to +0.030)   band crosses zero
+    extra_pct   +0.024  (-0.009 to +0.050)   band crosses zero
+    both_up     -0.011  (-0.055 to +0.040)   band crosses zero
 
 ===== win10  (C=0.01) =====
-  no-reason rows         n=10470 happened  40.2%  model said  40.2%  | Brier: model 0.2373  plain rate 0.2410  formula alone 0.2445  | log loss: model 0.6673  plain 0.6751  formula 0.6820
-  first-flag events      n= 1010 happened  38.0%  model said  37.9%  | Brier: model 0.2342  plain rate 0.2365  formula alone 0.2435  | log loss: model 0.6611  plain 0.6659  formula 0.6802
-  first-flag sat-still   n=  440 happened  34.8%  model said  36.9%  | Brier: model 0.2299  plain rate 0.2284  formula alone 0.2424  | log loss: model 0.6523  plain 0.6493  formula 0.6778
-  first-flag came-back   n=  570 happened  40.5%  model said  38.6%  | Brier: model 0.2376  plain rate 0.2427  formula alone 0.2444  | log loss: model 0.6678  plain 0.6788  formula 0.6820
+  no-reason rows         n=10766 happened  40.2%  model said  40.2%  | Brier: model 0.2372  plain rate 0.2409  formula alone 0.2445  | log loss: model 0.6670  plain 0.6748  formula 0.6821
+  first-flag events      n= 1033 happened  38.0%  model said  38.1%  | Brier: model 0.2342  plain rate 0.2363  formula alone 0.2436  | log loss: model 0.6610  plain 0.6655  formula 0.6803
+  first-flag sat-still   n=  450 happened  34.7%  model said  37.2%  | Brier: model 0.2295  plain rate 0.2279  formula alone 0.2424  | log loss: model 0.6516  plain 0.6482  formula 0.6779
+  first-flag came-back   n=  583 happened  40.7%  model said  38.7%  | Brier: model 0.2378  plain rate 0.2428  formula alone 0.2445  | log loss: model 0.6682  plain 0.6788  formula 0.6822
   reliability, left-out days (all no-reason rows and first-flag events):       and first-flag events alone
-    said   0- 15%: n=   11 said  12.1% happened  18.2%
-    said  15- 25%: n=  125 said  22.4% happened  21.6%      | events n=  19 said  23.1% happened  10.5%
-    said  25- 35%: n= 2618 said  31.6% happened  32.8%      | events n= 326 said  30.9% happened  36.8%
-    said  35- 45%: n= 5747 said  40.0% happened  39.5%      | events n= 519 said  40.0% happened  37.2%
-    said  45- 55%: n= 2955 said  48.2% happened  48.3%      | events n= 145 said  47.6% happened  47.6%
-    said  55- 65%: n=   15 said  57.5% happened  53.3%      | events n=   1 said  55.6% happened   0.0%
-    said  65- 75%: n=    7 said  69.6% happened  14.3%
-    said  75-100%: n=    2 said  80.9% happened   0.0%
+    said   0- 15%: n=   11 said  11.9% happened  18.2%
+    said  15- 25%: n=  134 said  22.4% happened  21.6%      | events n=  18 said  23.0% happened  11.1%
+    said  25- 35%: n= 2670 said  31.6% happened  32.9%      | events n= 329 said  31.0% happened  36.5%
+    said  35- 45%: n= 5998 said  40.0% happened  39.7%      | events n= 530 said  40.1% happened  37.2%
+    said  45- 55%: n= 2960 said  48.4% happened  48.1%      | events n= 155 said  47.9% happened  47.7%
+    said  55- 65%: n=   18 said  57.7% happened  44.4%      | events n=   1 said  55.2% happened   0.0%
+    said  65- 75%: n=    6 said  70.4% happened  16.7%
+    said  75-100%: n=    2 said  81.0% happened   0.0%
   weights (per standard deviation of each input; 90 % band from resampled days):
-    intercept   -0.445  (-0.530 to -0.373)
-    l_iv        +0.086  (+0.013 to +0.186)
-    l_rv        +0.161  (+0.088 to +0.255)
-    put         -0.086  (-0.190 to +0.012)   band crosses zero
-    dte0        -0.004  (-0.067 to +0.057)   band crosses zero
-    log_px      -0.073  (-0.163 to +0.070)   band crosses zero
-    spread_pct  +0.047  (-0.015 to +0.173)   band crosses zero
-    log_rv_iv   -0.131  (-0.215 to -0.071)
-    tod         -0.108  (-0.163 to -0.057)
-    sat         -0.045  (-0.095 to +0.007)   band crosses zero
-    away        -0.031  (-0.090 to +0.022)   band crosses zero
-    tight       +0.007  (-0.031 to +0.044)   band crosses zero
-    extra_pct   -0.006  (-0.041 to +0.031)   band crosses zero
-    both_up     +0.042  (-0.017 to +0.106)   band crosses zero
+    intercept   -0.443  (-0.527 to -0.385)
+    l_iv        +0.084  (+0.003 to +0.179)
+    l_rv        +0.162  (+0.084 to +0.259)
+    put         -0.095  (-0.211 to +0.004)   band crosses zero
+    dte0        -0.006  (-0.067 to +0.062)   band crosses zero
+    log_px      -0.072  (-0.185 to +0.070)   band crosses zero
+    spread_pct  +0.046  (-0.015 to +0.181)   band crosses zero
+    log_rv_iv   -0.133  (-0.206 to -0.069)
+    tod         -0.111  (-0.159 to -0.066)
+    sat         -0.038  (-0.084 to +0.015)   band crosses zero
+    away        -0.028  (-0.085 to +0.017)   band crosses zero
+    tight       +0.005  (-0.031 to +0.046)   band crosses zero
+    extra_pct   -0.007  (-0.042 to +0.025)   band crosses zero
+    both_up     +0.037  (-0.015 to +0.097)   band crosses zero
 
 ===== lose10  (C=0.01) =====
-  no-reason rows         n=10470 happened  45.7%  model said  45.7%  | Brier: model 0.2427  plain rate 0.2477  formula alone 0.2482  | log loss: model 0.6781  plain 0.6886  formula 0.6896
-  first-flag events      n= 1010 happened  47.0%  model said  46.2%  | Brier: model 0.2411  plain rate 0.2491  formula alone 0.2475  | log loss: model 0.6747  plain 0.6913  formula 0.6881
-  first-flag sat-still   n=  440 happened  48.6%  model said  45.0%  | Brier: model 0.2350  plain rate 0.2495  formula alone 0.2461  | log loss: model 0.6620  plain 0.6921  formula 0.6854
-  first-flag came-back   n=  570 happened  45.8%  model said  47.2%  | Brier: model 0.2459  plain rate 0.2488  formula alone 0.2485  | log loss: model 0.6846  plain 0.6907  formula 0.6902
+  no-reason rows         n=10766 happened  45.7%  model said  45.7%  | Brier: model 0.2426  plain rate 0.2476  formula alone 0.2483  | log loss: model 0.6779  plain 0.6884  formula 0.6897
+  first-flag events      n= 1033 happened  47.2%  model said  46.2%  | Brier: model 0.2411  plain rate 0.2488  formula alone 0.2475  | log loss: model 0.6746  plain 0.6908  formula 0.6882
+  first-flag sat-still   n=  450 happened  49.1%  model said  45.0%  | Brier: model 0.2353  plain rate 0.2490  formula alone 0.2462  | log loss: model 0.6626  plain 0.6912  formula 0.6855
+  first-flag came-back   n=  583 happened  45.8%  model said  47.1%  | Brier: model 0.2455  plain rate 0.2486  formula alone 0.2486  | log loss: model 0.6839  plain 0.6904  formula 0.6903
   reliability, left-out days (all no-reason rows and first-flag events):       and first-flag events alone
-    said   0- 15%: n=    3 said  10.2% happened   0.0%
-    said  15- 25%: n=   60 said  22.4% happened  10.0%      | events n=   4 said  23.6% happened  25.0%
-    said  25- 35%: n= 1165 said  31.5% happened  28.6%      | events n= 112 said  31.6% happened  21.4%
-    said  35- 45%: n= 3916 said  40.7% happened  42.4%      | events n= 319 said  40.7% happened  43.9%
-    said  45- 55%: n= 4956 said  49.7% happened  50.6%      | events n= 423 said  49.9% happened  52.5%
-    said  55- 65%: n= 1313 said  58.0% happened  54.9%      | events n= 143 said  58.4% happened  57.3%
-    said  65- 75%: n=   47 said  67.6% happened  46.8%      | events n=   8 said  66.5% happened  62.5%
-    said  75-100%: n=   20 said  80.1% happened  55.0%      | events n=   1 said  81.7% happened 100.0%
+    said   0- 15%: n=    3 said  10.1% happened   0.0%
+    said  15- 25%: n=   63 said  22.4% happened   9.5%      | events n=   4 said  23.6% happened  25.0%
+    said  25- 35%: n= 1205 said  31.5% happened  28.7%      | events n= 114 said  31.5% happened  21.1%
+    said  35- 45%: n= 4015 said  40.7% happened  42.2%      | events n= 330 said  40.7% happened  44.2%
+    said  45- 55%: n= 5094 said  49.7% happened  50.7%      | events n= 433 said  49.9% happened  53.1%
+    said  55- 65%: n= 1347 said  58.0% happened  55.1%      | events n= 142 said  58.4% happened  57.0%
+    said  65- 75%: n=   52 said  67.5% happened  48.1%      | events n=   9 said  66.4% happened  55.6%
+    said  75-100%: n=   20 said  80.2% happened  55.0%      | events n=   1 said  81.6% happened 100.0%
   weights (per standard deviation of each input; 90 % band from resampled days):
-    intercept   -0.173  (-0.234 to -0.122)
-    l_iv        +0.116  (+0.046 to +0.186)
-    l_rv        +0.178  (+0.109 to +0.257)
-    put         +0.126  (+0.041 to +0.211)
-    dte0        -0.046  (-0.104 to +0.018)   band crosses zero
-    log_px      +0.055  (-0.025 to +0.147)   band crosses zero
-    spread_pct  +0.002  (-0.052 to +0.050)   band crosses zero
-    log_rv_iv   -0.126  (-0.183 to -0.085)
-    tod         -0.205  (-0.243 to -0.158)
-    sat         -0.003  (-0.068 to +0.044)   band crosses zero
-    away        +0.032  (-0.017 to +0.075)   band crosses zero
-    tight       -0.023  (-0.066 to +0.019)   band crosses zero
-    extra_pct   +0.031  (+0.005 to +0.055)
-    both_up     -0.037  (-0.105 to +0.020)   band crosses zero
+    intercept   -0.174  (-0.228 to -0.129)
+    l_iv        +0.116  (+0.047 to +0.185)
+    l_rv        +0.176  (+0.101 to +0.257)
+    put         +0.133  (+0.042 to +0.214)
+    dte0        -0.046  (-0.099 to +0.021)   band crosses zero
+    log_px      +0.056  (-0.026 to +0.156)   band crosses zero
+    spread_pct  +0.003  (-0.048 to +0.041)   band crosses zero
+    log_rv_iv   -0.125  (-0.172 to -0.083)
+    tod         -0.205  (-0.245 to -0.156)
+    sat         -0.001  (-0.057 to +0.046)   band crosses zero
+    away        +0.030  (-0.016 to +0.072)   band crosses zero
+    tight       -0.024  (-0.071 to +0.014)   band crosses zero
+    extra_pct   +0.030  (+0.006 to +0.054)
+    both_up     -0.031  (-0.090 to +0.025)   band crosses zero

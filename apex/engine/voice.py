@@ -38,6 +38,7 @@ BOOK_WORDS = {
     "spot_orb45": ("Opening-range book", "buys a break of the first 45 minutes' high or low"),
     "apex_edge": ("Pullback book", "buys a pullback to a level after an impulse"),
     "noise_brk": ("Breakout book", "buys when Nifty leaves its usual range for the time of day"),
+    "ec_noise_brk": ("Breakout book (early cut)", "the Breakout book, sold if 7 % under its entry in the first 3 minutes"),
     "itm_vw": ("ITM VWAP book", "on expiry days, buys when the in-the-money call, put and the future are on one side of their VWAPs"),
 }
 

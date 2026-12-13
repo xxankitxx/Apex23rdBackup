@@ -1,0 +1,60 @@
+frozen thresholds from 18 discovery normal days: thP = 29.6 points, thO = 35,165 units (541 lots, 86 crore)
+
+== share of minutes in each regime ==
+   discovery normal            days 12: FL  2.8 %  SC  7.2 %  FS  4.2 %  LL  3.5 %  TW 21.6 %  -- 60.5 % | price and OI moved but flow disagreed 4.5 %
+   discovery normal, roll week days  6: FL  7.9 %  SC  6.1 %  FS  1.8 %  LL  5.3 %  TW 25.5 %  -- 53.4 % | price and OI moved but flow disagreed 4.7 %
+   discovery expiry            days  5: FL  6.8 %  SC  7.4 %  FS  1.4 %  LL  4.1 %  TW 25.0 %  -- 55.4 % | price and OI moved but flow disagreed 3.9 %
+
+== what the forward did after each regime's onset (points) ==
+   -- discovery normal: onsets, median duration (min), then s x move after the onset: event mean [90 % day-bootstrap of day means] days-positive --
+      FL: n  47 on 15 days, dur   3 | in-episode   +0.9 [  -8.6,  +3.7] d+7/15 | c15   +1.9 [ -16.1,  +7.1] d+7/15 | c30  +10.7 [ -25.5, +14.7] d+7/15 | c60   +7.4 [ -37.0, +11.6] d+7/15 | win30 62 %
+      SC: n  54 on 15 days, dur   4 | in-episode   +8.5 [  +1.7, +12.7] d+11/14 | c15   +9.9 [  +2.3, +22.4] d+11/15 | c30  +18.9 [  +0.4, +33.4] d+12/15 | c60   +9.3 [ -24.5, +35.5] d+9/14 | win30 67 %
+      FS: n  44 on 14 days, dur   2 | in-episode   +4.6 [  +1.7,  +9.8] d+10/14 | c15   -1.5 [ -16.2,  +3.6] d+7/14 | c30   +6.2 [ -15.1, +17.4] d+4/14 | c60  -13.5 [ -42.3,  -1.9] d+3/14 | win30 45 %
+      LL: n  38 on 11 days, dur   3 | in-episode  +11.0 [  +1.4, +49.7] d+8/11 | c15   -4.4 [ -18.3, +20.5] d+4/11 | c30   +0.5 [ -20.8, +42.7] d+5/11 | c60   +3.3 [ -24.7, +48.4] d+4/11 | win30 39 %
+      UP: n  92 on 18 days, dur  13 | in-episode  +22.8 [ +16.9, +42.2] d+17/18 | c15   +4.9 [  -1.0, +23.3] d+13/18 | c30   +2.9 [  -8.0, +21.1] d+9/18 | c60   +8.9 [ -10.6, +30.6] d+10/18 | win30 53 %
+      DN: n  81 on 18 days, dur  10 | in-episode  +17.2 [ +10.7, +25.0] d+15/18 | c15   -0.3 [  -9.1,  +7.6] d+9/18 | c30   +2.3 [ -11.6, +12.4] d+8/18 | c60   -1.2 [ -29.9,  +5.3] d+8/18 | win30 46 %
+      TW: n 172 on 18 days, dur   4 | |move_30| 40.0 range_30 68.4 eff_30 0.18 | all minutes: |move_30| 36.5 range_30 63.3 eff_30 0.18
+      c15: OI-building (FL, FS) +0.2 (n 91) against OI-shedding (SC, LL) +4.0 (n 92); same-day difference -12.04 [-29.91,+4.30] n=14 days + 7/14 p=1.00
+      c30: OI-building (FL, FS) +8.5 (n 91) against OI-shedding (SC, LL) +11.3 (n 92); same-day difference -15.77 [-41.76,+7.75] n=14 days + 8/14 p=0.79
+      c60: OI-building (FL, FS) -2.4 (n 91) against OI-shedding (SC, LL) +6.6 (n 92); same-day difference -23.72 [-54.21,+6.62] n=14 days + 6/14 p=0.79
+   -- discovery expiry: onsets, median duration (min), then s x move after the onset: event mean [90 % day-bootstrap of day means] days-positive --
+      FL: n  12 on  3 days, dur   4 | in-episode   +0.4 [ -10.7,  +7.1] d+1/3 | c15   -7.9 [ -26.6,  +3.4] d+1/3 | c30   -9.5 [ -36.9, +12.1] d+1/3 | c60   -0.2 [ -32.2, +13.3] d+1/3 | win30 58 %
+      SC: n  17 on  4 days, dur   2 | in-episode   +6.6 [  +3.9, +10.8] d+4/4 | c15   +3.3 [  -7.2, +13.3] d+3/4 | c30   -3.1 [ -11.7, +13.7] d+3/4 | c60   +9.8 [ -11.3, +28.7] d+2/4 | win30 41 %
+      FS: n   5 on  2 days, dur   1 | in-episode   -7.2 [  +nan,  +nan] d+0/1 | c15  -12.8 [  +nan,  +nan] d+1/2 | c30  -13.1 [  +nan,  +nan] d+1/2 | c60 -124.5 [  +nan,  +nan] d+0/1 | win30 40 %
+      LL: n  18 on  4 days, dur   3 | in-episode   +1.2 [  +0.3,  +2.1] d+3/4 | c15   -8.3 [ -26.2, +40.2] d+2/4 | c30  -14.6 [ -42.8, +65.8] d+2/4 | c60  -45.4 [ -74.2, +53.1] d+1/4 | win30 28 %
+      UP: n  25 on  5 days, dur  15 | in-episode  +22.8 [ +15.0, +28.4] d+5/5 | c15  +10.5 [  -3.2, +20.7] d+3/5 | c30  +10.9 [ -10.7, +25.6] d+3/5 | c60   +0.2 [ -31.1, +16.6] d+3/5 | win30 64 %
+      DN: n  23 on  5 days, dur  18 | in-episode   +5.3 [  -0.3, +17.7] d+3/5 | c15   -6.0 [ -14.0,  +2.4] d+2/5 | c30   +2.5 [ -17.7, +26.5] d+3/5 | c60  -10.4 [ -38.3, +27.9] d+2/5 | win30 48 %
+      TW: n  52 on  5 days, dur   4 | |move_30| 42.3 range_30 67.3 eff_30 0.22 | all minutes: |move_30| 37.2 range_30 65.0 eff_30 0.19
+      c15: OI-building (FL, FS) -9.3 (n 17) against OI-shedding (SC, LL) -2.7 (n 35); same-day difference +1.67 [+nan,+nan] n=2 days + 1/2 p=1.00
+      c30: OI-building (FL, FS) -10.6 (n 17) against OI-shedding (SC, LL) -9.0 (n 35); same-day difference -5.47 [+nan,+nan] n=2 days + 1/2 p=1.00
+      c60: OI-building (FL, FS) -26.9 (n 17) against OI-shedding (SC, LL) -18.6 (n 35); same-day difference +23.32 [+nan,+nan] n=2 days + 2/2 p=0.50
+
+== OI placebo (normal days): building minus shedding when dOI comes from another day, 50 draws ==
+   discovery c15: real -3.8 | placebo mean -0.4 sd 5.8
+   discovery c30: real -2.8 | placebo mean +0.0 sd 9.0
+   discovery c60: real -9.0 | placebo mean +2.2 sd 16.0
+
+== every day: time in each regime (minutes) and the longest episodes ==
+   2026-10-19 E  F 23115->22886 | FL   0 SC   6 FS   0 LL   2 TW  14 | LL 09:49 2m dOI -82k (-190 cr) in +1 c30 +67; SC 09:57 6m dOI -87k (-202 cr) in +12 c30 +17
+   2026-10-21    F 23060->22733 | FL   0 SC  29 FS   0 LL  63 TW  60 | LL 09:59 35m dOI -240k (-553 cr) in +72 c30 +69; LL 11:20 27m dOI -60k (-139 cr) in +104 c30 +103; SC 15:11 16m dOI -54k (-123 cr) in +5 c30 +nan
+   2026-10-22  R F 22587->22713 | FL   6 SC  52 FS   0 LL  17 TW 115 | SC 10:28 20m dOI -79k (-180 cr) in -1 c30 -4; LL 12:02 13m dOI -97k (-219 cr) in +12 c30 -8; SC 14:40 11m dOI -230k (-523 cr) in +16 c30 -9
+   2026-10-23  R F 22819->22580 | FL   6 SC   3 FS   2 LL  44 TW  62 | LL 09:45 44m dOI -79k (-181 cr) in +177 c30 +174; SC 13:39 3m dOI -68k (-154 cr) in +30 c30 +65; FL 13:45 6m dOI +48k (+109 cr) in -27 c30 -38
+   2026-10-26  R F 22528->22773 | FL  27 SC  39 FS   4 LL  44 TW 110 | SC 09:56 29m dOI -178k (-402 cr) in +96 c30 +96; LL 10:37 32m dOI -55k (-125 cr) in +39 c30 +59; FL 13:34 10m dOI +46k (+105 cr) in -9 c30 +27
+   2026-10-27 ER F 22675->22750 | FL  15 SC  65 FS   0 LL  24 TW 104 | SC 12:41 16m dOI -299k (-681 cr) in -5 c30 -68; SC 14:38 30m dOI -66k (-149 cr) in +39 c30 +33; SC 15:13 10m dOI -125k (-284 cr) in -4 c30 +nan
+   2026-10-28    F 22571->22704 | FL  13 SC  48 FS  19 LL   0 TW  37 | FL 09:48 14m dOI +473k (+1,074 cr) in -35 c30 -125; FS 10:13 19m dOI +231k (+522 cr) in +33 c30 -10; SC 12:42 34m dOI -48k (-110 cr) in +71 c30 +68
+   2026-10-29    F 22679->22970 | FL   9 SC  48 FS   6 LL   3 TW  80 | SC 10:37 17m dOI -39k (-90 cr) in -15 c30 -26; SC 14:16 4m dOI -36k (-83 cr) in +5 c30 +60; SC 14:35 21m dOI -38k (-87 cr) in +12 c30 +1
+   2026-10-30    F 22946->23036 | FL   0 SC  42 FS   0 LL  16 TW  22 | SC 11:39 40m dOI -39k (-90 cr) in +30 c30 +42; LL 13:44 6m dOI -41k (-95 cr) in +12 c30 +7; LL 13:55 7m dOI -35k (-81 cr) in +23 c30 -46
+   2026-11-02    F 23245->23326 | FL   9 SC   6 FS   4 LL   0 TW  16 | SC 09:58 6m dOI -68k (-159 cr) in -23 c30 +10; FL 12:22 9m dOI +39k (+91 cr) in -1 c30 -51; FS 12:43 4m dOI +45k (+104 cr) in +8 c30 +93
+   2026-11-03 E  F 23509->23805 | FL   0 SC  46 FS   0 LL  16 TW 152 | SC 13:07 21m dOI -123k (-291 cr) in +30 c30 +52; SC 13:30 17m dOI -70k (-166 cr) in +13 c30 -11; LL 14:25 5m dOI -56k (-132 cr) in +1 c30 -17
+   2026-11-04    F 23768->23928 | FL  36 SC   5 FS  14 LL  36 TW  79 | LL 10:36 12m dOI -98k (-234 cr) in -7 c30 +52; LL 11:43 20m dOI -42k (-100 cr) in +5 c30 +26; FL 13:36 22m dOI +40k (+95 cr) in -18 c30 -51
+   2026-11-05    F 24313->24540 | FL   0 SC  69 FS  11 LL   6 TW 135 | SC 09:47 21m dOI -67k (-165 cr) in -25 c30 -1; SC 13:22 50m dOI -35k (-87 cr) in +86 c30 +95; FS 14:19 7m dOI +63k (+156 cr) in +18 c30 -9
+   2026-11-06    F 24370->25005 | FL  12 SC  13 FS   0 LL   0 TW  18 | SC 10:05 9m dOI -35k (-87 cr) in +29 c30 +80; SC 13:52 4m dOI -137k (-341 cr) in +4 c30 +6; FL 14:37 9m dOI +86k (+215 cr) in +16 c30 +91
+   2026-11-09 E  F 24996->25045 | FL  42 SC   0 FS  22 LL   0 TW  77 | FL 11:45 15m dOI +52k (+130 cr) in -29 c30 -64; FS 13:21 19m dOI +37k (+93 cr) in -34 c30 -59; FL 14:17 22m dOI +50k (+126 cr) in -12 c30 +3
+   2026-11-11    F 25360->25182 | FL   5 SC  14 FS  77 LL  14 TW 165 | FS 10:07 17m dOI +133k (+337 cr) in +12 c30 -4; FS 12:16 26m dOI +155k (+393 cr) in +51 c30 +47; FS 14:58 25m dOI +93k (+234 cr) in +25 c30 +22
+   2026-11-12    F 25243->25287 | FL  14 SC   0 FS  39 LL   0 TW 147 | FL 09:45 19m dOI +96k (+244 cr) in +20 c30 -12; FS 11:26 3m dOI +37k (+93 cr) in +14 c30 +24; FS 12:05 34m dOI +46k (+118 cr) in +52 c30 +47
+   2026-11-13    F 25129->25158 | FL   7 SC  22 FS   2 LL   8 TW  27 | FL 09:46 9m dOI +84k (+212 cr) in +21 c30 +31; SC 14:38 6m dOI -134k (-336 cr) in -2 c30 +1; SC 14:46 15m dOI -55k (-139 cr) in -1 c30 +15
+   2026-11-16    F 25305->25264 | FL  13 SC   4 FS   4 LL   0 TW 112 | FL 12:13 13m dOI +36k (+90 cr) in -39 c30 -35; FS 12:41 3m dOI +38k (+97 cr) in +5 c30 -5; SC 15:21 2m dOI -71k (-180 cr) in -3 c30 +nan
+   2026-11-17 E  F 25327->25387 | FL  60 SC  11 FS   2 LL  29 TW  85 | FL 11:57 29m dOI +55k (+139 cr) in +1 c30 +4; FL 13:50 24m dOI +67k (+171 cr) in +54 c30 +32; LL 15:03 12m dOI -39k (-100 cr) in -18 c30 +nan
+   2026-11-18  R F 25344->25240 | FL   5 SC   0 FS  21 LL   5 TW  64 | FS 09:45 13m dOI +89k (+224 cr) in -37 c30 -45; FS 12:55 3m dOI +38k (+97 cr) in +6 c30 +15; FL 14:12 5m dOI +62k (+156 cr) in +12 c30 +8
+   2026-11-19  R F 25165->25520 | FL  90 SC   0 FS   7 LL   0 TW 113 | FL 10:57 13m dOI +39k (+98 cr) in -18 c30 +11; FL 11:47 15m dOI +69k (+174 cr) in +33 c30 +19; FL 14:01 40m dOI +72k (+182 cr) in +77 c30 +71
+   2026-11-20  R F 25343->25767 | FL  31 SC  33 FS   3 LL   0 TW  65 | FL 09:50 25m dOI +93k (+237 cr) in +16 c30 -4; FS 11:21 7m dOI +35k (+90 cr) in +5 c30 -12; SC 12:21 33m dOI -35k (-91 cr) in +79 c30 +90

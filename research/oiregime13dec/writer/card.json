@@ -1,0 +1,228 @@
+{
+ "desk": "writer",
+ "title": "The sellers of your option",
+ "readings": [
+  {
+   "id": "strike_sellers",
+   "title": "Sellers of your option",
+   "how": "The price of your exact option now, against the average price its open positions were sold at since this expiry week began on our feed.",
+   "bins": [
+    {
+     "bin": "profit",
+     "label": "sellers of your option are in profit (it costs no more than they were paid)",
+     "disc": {
+      "n": 46,
+      "lost": 20,
+      "sum": 537.2
+     },
+     "held": {
+      "n": 35,
+      "lost": 18,
+      "sum": 85.9
+     }
+    },
+    {
+     "bin": "under",
+     "label": "sellers are losing a little (it costs up to 25 % more than they were paid)",
+     "disc": {
+      "n": 68,
+      "lost": 28,
+      "sum": 364.2
+     },
+     "held": {
+      "n": 50,
+      "lost": 17,
+      "sum": 189.3
+     }
+    },
+    {
+     "bin": "deep",
+     "label": "sellers are losing heavily (it costs over 25 % more than they were paid)",
+     "disc": {
+      "n": 42,
+      "lost": 23,
+      "sum": -3.1
+     },
+     "held": {
+      "n": 16,
+      "lost": 9,
+      "sum": 44.9
+     }
+    }
+   ],
+   "note": "The two sets disagree. On discovery days trades bought while the sellers were in profit did best (20 of 46 lost, +537) and trades bought with the sellers deep under water did worst (23 of 42 lost, -3); on held-back days the in-profit group lost more often than the account as a whole (18 of 35 against 44 of 101) and the deep group, only 16 trades, still made +45. The in-profit group is mostly the Leader (33 of 46, then 25 of 35), so it is largely the Leader's own record."
+  },
+  {
+   "id": "side_sellers",
+   "title": "Both sides' sellers now",
+   "how": "The running gain or loss of all call sellers and of all put sellers within 400 points of the index, each against what they were paid; the side losing more is named.",
+   "bins": [
+    {
+     "bin": "neither",
+     "label": "neither side's sellers are losing",
+     "disc": {
+      "n": 44,
+      "lost": 15,
+      "sum": 558.6
+     },
+     "held": {
+      "n": 47,
+      "lost": 25,
+      "sum": 95.3
+     }
+    },
+    {
+     "bin": "yours",
+     "label": "the sellers on your side are the ones losing (or losing more)",
+     "disc": {
+      "n": 80,
+      "lost": 39,
+      "sum": 256.7
+     },
+     "held": {
+      "n": 35,
+      "lost": 13,
+      "sum": 93.0
+     }
+    },
+    {
+     "bin": "other",
+     "label": "the sellers on the other side are the ones losing (or losing more)",
+     "disc": {
+      "n": 32,
+      "lost": 17,
+      "sum": 83.0
+     },
+     "held": {
+      "n": 19,
+      "lost": 6,
+      "sum": 131.9
+     }
+    }
+   ],
+   "note": "No difference that held. 'Neither side losing' looked best on discovery days (15 of 44 lost, +559) and was the worst for losers on held-back days (25 of 47 lost, +95), again mostly the Leader; buying from the side already under water lost about as often as the account as a whole in both sets. Show it as the picture of which way the index has already gone, nothing more."
+  },
+  {
+   "id": "breakeven",
+   "title": "Where your sellers start losing",
+   "how": "Your strike plus (call) or minus (put) the average price its sellers were paid, measured in points from where the index's forward level is now.",
+   "bins": [
+    {
+     "bin": "close",
+     "label": "sellers' break-even is within 50 points of the index, or already passed",
+     "disc": {
+      "n": 40,
+      "lost": 19,
+      "sum": 292.4
+     },
+     "held": {
+      "n": 29,
+      "lost": 13,
+      "sum": 197.6
+     }
+    },
+    {
+     "bin": "mid",
+     "label": "sellers' break-even is 50 to 100 points away",
+     "disc": {
+      "n": 46,
+      "lost": 19,
+      "sum": 285.5
+     },
+     "held": {
+      "n": 22,
+      "lost": 11,
+      "sum": 55.3
+     }
+    },
+    {
+     "bin": "far",
+     "label": "sellers' break-even is more than 100 points away",
+     "disc": {
+      "n": 70,
+      "lost": 33,
+      "sum": 320.4
+     },
+     "held": {
+      "n": 50,
+      "lost": 20,
+      "sum": 67.4
+     }
+    }
+   ],
+   "note": "No difference in how often trades lost: 19 of 40, 19 of 46, 33 of 70 on discovery days and 13 of 29, 11 of 22, 20 of 50 on held-back days. A close break-even mostly means little time is left to expiry (Leader trades, 25 of 40 and 23 of 29), not that the sellers are in trouble. Worth showing only because it puts the sellers' level and the owner's own break-even side by side."
+  },
+  {
+   "id": "adding_closing",
+   "title": "Sellers adding or closing",
+   "how": "The change over the last 15 minutes in open positions on your side (calls if you bought a call) within 400 points of the index; open interest counts buyer and seller together, so the feed cannot say which of them acted.",
+   "bins": [
+    {
+     "bin": "closing",
+     "label": "positions on your side are being closed (down 1 % or more in 15 minutes)",
+     "disc": {
+      "n": 51,
+      "lost": 23,
+      "sum": 244.5
+     },
+     "held": {
+      "n": 27,
+      "lost": 11,
+      "sum": 68.4
+     }
+    },
+    {
+     "bin": "steady",
+     "label": "positions on your side are steady (within 1 % in 15 minutes)",
+     "disc": {
+      "n": 17,
+      "lost": 5,
+      "sum": 167.3
+     },
+     "held": {
+      "n": 12,
+      "lost": 8,
+      "sum": -54.0
+     }
+    },
+    {
+     "bin": "adding",
+     "label": "positions on your side are being added (up 1 % or more in 15 minutes)",
+     "disc": {
+      "n": 70,
+      "lost": 35,
+      "sum": 441.0
+     },
+     "held": {
+      "n": 53,
+      "lost": 25,
+      "sum": 130.3
+     }
+    },
+    {
+     "bin": "none",
+     "label": "no reading yet",
+     "disc": {
+      "n": 18,
+      "lost": 8,
+      "sum": 45.4
+     },
+     "held": {
+      "n": 9,
+      "lost": 0,
+      "sum": 175.5
+     }
+    }
+   ],
+   "note": "No difference between sellers adding and positions closing in either set (closing 23 of 51 lost then 11 of 27; adding 35 of 70 then 25 of 53). 'Steady' is thin and flipped (5 of 17 lost, then 8 of 12). The trades entered before 15 minutes of data exist have no reading and were the account's best on held-back days (0 of 9 lost, +175.5): this block is blind exactly there."
+  }
+ ],
+ "layout": "One line across the top is what the eye should land on first: the price your option's sellers were paid on average, an arrow, the price now, and the words IN PROFIT or UNDER WATER with the per cent, in a calm colour (grey or amber, never green or red, because it is not a go or stop light). Under it a single horizontal strip of the index with three marks on it: the index now, the sellers' break-even level, and your own break-even if held to expiry, with the points between them written out. Then two small bars side by side, call sellers and put sellers, each showing crore in profit or under water against what they were paid, with your side outlined. Last a small up, flat or down arrow for whether positions on your side were added or closed in the last 15 minutes. Beside each of the four, in small type, the counted record for the state it is in now, losers first, as 'earlier days: 20 of 46 lost, +537 | later days: 18 of 35 lost, +86', and under the block one fixed line: 'This shows what the index has already done to the sellers. It has not told winners from losers.' While the trade is held the same four keep updating each minute; a reading that has no data yet shows 'no reading yet' in grey and no record.",
+ "would_need": [
+  "The sellers' true lifetime average price: the count restarts each expiry week, so on the first day of a week 'what they were paid' is only that day's prices.",
+  "Who is acting when open interest changes (the seller or the buyer), and whether a seller is hedged or part of a spread: no feed carries this, so 'sellers closing' is really 'positions closing'.",
+  "The change in open interest at the trade's own strike over the last 15 minutes: the live engine has it from its earlier minutes' views, but the entry file's 'prev' holds only side totals, so it could not be counted here.",
+  "A counted record for the readings while a trade is held (for example sellers going from profit to under water after entry): needs the money map at every held minute of the 257 trades, the entry file has only the entry minute.",
+  "A reading for the first 15 minutes of the session, where 27 of the 257 trades were entered and none can be read for adding or closing."
+ ]
+}

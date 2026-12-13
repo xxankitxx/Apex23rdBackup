@@ -1,0 +1,111 @@
+        set         x       y  days   n   slope    s_lo    s_hi    corr    c_lo    c_hi  slope_ctrl_ret  days_same_sign  days_n  sign_p
+disc/normal charm_tot flow_30    18 182 -0.1883 -0.4919  0.0597 -0.1215 -0.3212  0.0364         -0.1676               7      18  0.4807
+disc/normal charm_tot move_30    18 182  0.0000 -0.0002  0.0002  0.0277 -0.2554  0.2510         -0.0002               7      18  0.4807
+disc/normal charm_tot flow_60    18 149 -0.1725 -0.4421  0.0679 -0.1606 -0.4050  0.0596         -0.2398               7      18  0.4807
+disc/normal charm_tot move_60    18 149  0.0000 -0.0002  0.0003  0.0697 -0.3022  0.3658         -0.0002               8      18  0.8145
+disc/normal  charm_cp flow_30    18 182  0.0706 -0.0029  0.2141  0.1352 -0.0042  0.3239          0.0715              10      18  0.8145
+disc/normal  charm_cp move_30    18 182  0.0000 -0.0003  0.0000  0.0014 -0.2087  0.1648         -0.0000               5      18  0.0963
+disc/normal  charm_cp flow_60    18 149  0.0341 -0.0448  0.1955  0.0977 -0.1141  0.3990          0.0350              10      18  0.8145
+disc/normal  charm_cp move_60    18 149 -0.0000 -0.0003  0.0000 -0.0551 -0.3691  0.1911         -0.0000               5      18  0.0963
+disc/expiry charm_tot flow_30     5  47  0.0039 -0.0052  0.0115  0.2114 -0.3775  0.4907          0.0036               2       5  1.0000
+disc/expiry charm_tot move_30     5  47 -0.0000 -0.0000  0.0000 -0.1694 -0.5215  0.0845         -0.0000               1       5  0.3750
+disc/expiry charm_tot flow_60     5  37  0.0014 -0.0152  0.0062  0.0851 -0.7736  0.3934         -0.0137               2       5  1.0000
+disc/expiry charm_tot move_60     5  37 -0.0000 -0.0000 -0.0000 -0.3302 -0.8239 -0.0422         -0.0000               1       5  0.3750
+disc/expiry  charm_cp flow_30     5  47 -0.0019 -0.0035 -0.0001 -0.1428 -0.2615 -0.0055         -0.0022               2       5  1.0000
+disc/expiry  charm_cp move_30     5  47 -0.0000 -0.0000  0.0000 -0.1171 -0.2906  0.0151         -0.0000               1       5  0.3750
+disc/expiry  charm_cp flow_60     5  37 -0.0048 -0.0090 -0.0004 -0.2436 -0.6044 -0.0207         -0.0056               3       5  1.0000
+disc/expiry  charm_cp move_60     5  37 -0.0000 -0.0000 -0.0000 -0.2922 -0.5567 -0.0710         -0.0000               1       5  0.3750
+held/normal charm_tot flow_30    11 113  0.3224 -0.0035  0.5476  0.3216 -0.0014  0.4720          0.3420               5      11  1.0000
+held/normal charm_tot move_30    11 113  0.0001 -0.0003  0.0002  0.0866 -0.1145  0.2204          0.0002               5      11  1.0000
+held/normal charm_tot flow_60    11  94  0.2539 -0.3218  0.3739  0.3741 -0.1407  0.5855          0.3194               4      11  0.5488
+held/normal charm_tot move_60    11  94  0.0000 -0.0003  0.0002  0.0863 -0.1695  0.2587          0.0001               6      11  1.0000
+held/normal  charm_cp flow_30    11 113 -0.1262 -0.2517  0.4597 -0.2828 -0.4688  0.2022         -0.1045               3      11  0.2266
+held/normal  charm_cp move_30    11 113 -0.0001 -0.0002  0.0000 -0.1707 -0.3138  0.0127         -0.0001               4      11  0.5488
+held/normal  charm_cp flow_60    11  94 -0.1037 -0.1863  0.3212 -0.3495 -0.5782  0.2458         -0.0930               3      11  0.2266
+held/normal  charm_cp move_60    11  94 -0.0000 -0.0001  0.0001 -0.1807 -0.3649  0.0696         -0.0001               3      11  0.2266
+held/expiry charm_tot flow_30     3  33  0.0028 -0.0392  0.0154  0.1377 -0.6699  0.7641          0.0070               2       3  1.0000
+held/expiry charm_tot move_30     3  33 -0.0000 -0.0000  0.0000 -0.0520 -0.7063  0.2602         -0.0000               2       3  1.0000
+held/expiry charm_tot flow_60     3  27 -0.0058 -0.0331  0.0190 -0.3052 -0.9094  0.6278         -0.0140               1       3  1.0000
+held/expiry charm_tot move_60     3  27 -0.0000 -0.0000  0.0000 -0.1825 -0.8353  0.1009         -0.0000               2       3  1.0000
+held/expiry  charm_cp flow_30     3  33  0.0007 -0.0093  0.0060  0.0675 -0.7123  0.7448          0.0006               2       3  1.0000
+held/expiry  charm_cp move_30     3  33  0.0000 -0.0000  0.0000  0.0449 -0.1531  0.4727          0.0000               3       3  0.2500
+held/expiry  charm_cp flow_60     3  27 -0.0024 -0.0124  0.0105 -0.1823 -0.8120  0.7360         -0.0024               2       3  1.0000
+held/expiry  charm_cp move_60     3  27 -0.0000 -0.0000  0.0000 -0.0746 -0.4751  0.5504         -0.0000               2       3  1.0000
+
+day level, 13:30 -> 15:30 (lots of 65):
+       day  expiry  sess_left  bleed_tot_lots  bleed_cp_lots  flow_lots  futvol_lots   move  ret_to_1330  charm_1330_lots_h  disc
+2026-10-19    True          0       -289344.4      -397405.4      388.0      11697.0   41.6       -267.9          -120177.5  True
+2026-10-21   False          4         -2061.6        -3724.1      915.0      15722.0  -12.6       -310.9            -1026.5  True
+2026-10-22   False          3         -1893.7        -4354.9     2368.0      13721.0   61.9         72.5             -943.5  True
+2026-10-23   False          2         -4474.0        -7729.6    -6722.0      30140.0  114.0       -347.1            -2223.6  True
+2026-10-26   False          1          5663.4       -31983.3     2253.0      22127.0   83.3        162.5             2696.5  True
+2026-10-27    True          0       -245071.2      -336147.1     2569.0      22241.0   78.3         -3.2           -52794.6  True
+2026-10-28   False          4           480.8        -2616.5      247.0       9198.0  -43.0        179.0              238.3  True
+2026-10-29   False          3          1148.1        -3559.7     3206.0      18262.0  107.4        184.9              569.9  True
+2026-10-30   False          2          2190.4        -7009.8    -1802.0      13237.0   11.8         81.9             1086.4  True
+2026-11-02   False          1         -2142.7       -29089.3     2324.0      13001.0  117.9        -36.8             -961.4  True
+2026-11-03    True          0        392690.0      -511718.4     3047.0      18813.0   89.5        212.1           118511.0  True
+2026-11-04   False          3           118.3        -3659.5     3427.0      19774.0   72.6         96.7               58.2  True
+2026-11-05   False          2          1446.5        -4385.5    -1527.0      29099.0   46.6        173.4              719.0  True
+2026-11-06   False          1          4520.3        -9187.3    -2965.0      53008.0  284.2        356.1             2237.2  True
+2026-11-09    True          0       -296985.2      -479039.0      208.0      17680.0  163.6       -114.8           -76692.5  True
+2026-11-11   False          4          -348.6        -2694.1    -4628.0      26833.0 -103.3        -66.0             -172.7  True
+2026-11-12   False          3          -812.8        -3521.0    -1349.0      12756.0   45.5         -1.3             -403.0  True
+2026-11-13   False          2         -1914.0        -6126.9      108.0      12144.0   20.9          5.6             -950.3  True
+2026-11-16   False          1           258.3       -27037.8    -1415.0       8895.0   15.5        -46.2              125.0  True
+2026-11-17    True          0       -181157.7      -447920.6    -1359.0      11685.0   -1.9         62.2            -6108.8  True
+2026-11-18   False          3         -1569.1        -3740.2     1778.0      13542.0   49.2       -157.8             -778.7  True
+2026-11-19   False          2          2363.3        -4716.0      432.0      24183.0  122.8        231.5             1172.3  True
+2026-11-20   False          1          5371.1        -9059.1    -1858.0      28765.0   65.7        361.9             2663.8  True
+2026-11-23    True          0       -221777.5      -477400.8     -749.0      16532.0 -114.8       -510.4           -95335.7 False
+2026-11-25   False          4          -416.1        -2443.6     3068.0      17178.0   86.7         18.9             -206.6 False
+2026-11-26   False          3           248.3        -3246.9      -33.0      11633.0   77.7         60.4              122.9 False
+2026-11-27   False          2         -3710.2        -7053.4     -993.0      16153.0  -34.4       -238.5            -1841.4 False
+2026-11-30   False          1         12398.5       -25241.7     4586.0      14625.0   66.8        186.7             6040.1 False
+2026-12-01    True          0        -99972.6      -555865.0     1788.0      12357.0  -32.1        -56.9           -49439.8 False
+2026-12-02   False          4          -654.7        -2912.8     -762.0       8331.0  -27.2        -57.3             -326.3 False
+2026-12-03   False          3          -861.5        -3479.3      902.0      12292.0   37.7       -170.6             -428.3 False
+2026-12-04   False          2           549.8        -6320.1    -4188.0      16417.0  -18.0        119.2              272.2 False
+2026-12-07   False          1           786.5       -28121.9     2466.0      10964.0  106.8         24.2              352.7 False
+2026-12-08    True          0         95772.7      -482462.1    -1870.0      11850.0  -83.2         85.0           -21799.7 False
+2026-12-09   False          4          -468.8        -2596.5     1238.0       9465.0   56.7        -28.5             -233.3 False
+2026-12-10   False          3         -1563.1        -3716.4     -106.0      20850.0  -75.0       -134.4             -777.1 False
+2026-12-11   False          2          2862.0        -7406.5     1613.0      13345.0   24.3        315.5             1419.9 False
+  disc/normal bleed_tot_lots  vs flow_lots n 18  spearman  -0.13 p  0.60   same sign 8/18
+  disc/normal bleed_tot_lots  vs move      n 18  spearman   0.18 p  0.47   same sign 11/18
+  disc/normal bleed_cp_lots   vs flow_lots n 18  spearman   0.17 p  0.50   same sign 8/18
+  disc/normal bleed_cp_lots   vs move      n 18  spearman  -0.49 p  0.04   same sign 3/18
+  disc/normal ret_to_1330     vs flow_lots n 18  spearman   0.07 p  0.79   same sign 11/18
+  disc/normal ret_to_1330     vs move      n 18  spearman   0.37 p  0.13   same sign 12/18
+  disc/expiry bleed_tot_lots  vs flow_lots n  5  spearman   0.40 p  0.50   same sign 2/5
+  disc/expiry bleed_tot_lots  vs move      n  5  spearman  -0.30 p  0.62   same sign 2/5
+  disc/expiry bleed_cp_lots   vs flow_lots n  5  spearman  -0.10 p  0.87   same sign 1/5
+  disc/expiry bleed_cp_lots   vs move      n  5  spearman  -0.50 p  0.39   same sign 1/5
+  disc/expiry ret_to_1330     vs flow_lots n  5  spearman   0.30 p  0.62   same sign 1/5
+  disc/expiry ret_to_1330     vs move      n  5  spearman   0.00 p  1.00   same sign 1/5
+  disc/all    bleed_tot_lots  vs flow_lots n 23  spearman  -0.04 p  0.85   same sign 10/23
+  disc/all    bleed_tot_lots  vs move      n 23  spearman   0.13 p  0.57   same sign 13/23
+  disc/all    bleed_cp_lots   vs flow_lots n 23  spearman  -0.02 p  0.92   same sign 9/23
+  disc/all    bleed_cp_lots   vs move      n 23  spearman  -0.39 p  0.07   same sign 4/23
+  disc/all    ret_to_1330     vs flow_lots n 23  spearman   0.10 p  0.65   same sign 12/23
+  disc/all    ret_to_1330     vs move      n 23  spearman   0.27 p  0.21   same sign 13/23
+  held/normal bleed_tot_lots  vs flow_lots n 11  spearman   0.58 p  0.06   same sign 6/11
+  held/normal bleed_tot_lots  vs move      n 11  spearman   0.59 p  0.06   same sign 7/11
+  held/normal bleed_cp_lots   vs flow_lots n 11  spearman  -0.14 p  0.69   same sign 5/11
+  held/normal bleed_cp_lots   vs move      n 11  spearman   0.01 p  0.98   same sign 4/11
+  held/normal ret_to_1330     vs flow_lots n 11  spearman   0.43 p  0.19   same sign 7/11
+  held/normal ret_to_1330     vs move      n 11  spearman   0.44 p  0.18   same sign 8/11
+  held/expiry bleed_tot_lots  vs flow_lots n  3  spearman    nan p   nan   same sign 1/3
+  held/expiry bleed_tot_lots  vs move      n  3  spearman    nan p   nan   same sign 2/3
+  held/expiry bleed_cp_lots   vs flow_lots n  3  spearman    nan p   nan   same sign 2/3
+  held/expiry bleed_cp_lots   vs move      n  3  spearman    nan p   nan   same sign 3/3
+  held/expiry ret_to_1330     vs flow_lots n  3  spearman    nan p   nan   same sign 1/3
+  held/expiry ret_to_1330     vs move      n  3  spearman    nan p   nan   same sign 2/3
+  held/all    bleed_tot_lots  vs flow_lots n 14  spearman   0.17 p  0.56   same sign 7/14
+  held/all    bleed_tot_lots  vs move      n 14  spearman   0.45 p  0.11   same sign 9/14
+  held/all    bleed_cp_lots   vs flow_lots n 14  spearman   0.03 p  0.91   same sign 7/14
+  held/all    bleed_cp_lots   vs move      n 14  spearman   0.44 p  0.11   same sign 7/14
+  held/all    ret_to_1330     vs flow_lots n 14  spearman   0.26 p  0.37   same sign 8/14
+  held/all    ret_to_1330     vs move      n 14  spearman   0.45 p  0.11   same sign 10/14
+
+size: median |bleed_tot| / futures volume 13:30-15:30 = 0.13 ; expiry days: 14.46

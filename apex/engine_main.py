@@ -1129,6 +1129,18 @@ class Engine:
                 if not getattr(self, "_rv_warned", False):
                     self._rv_warned = True
                     log(f"premium-held-up panel: {e!r} (the panel has no reading; trading is not affected)")
+            try:
+                self._moneymap_feed(now_s, L, ip.live)
+            except Exception as e:                       # a display reading must never stop the engine's second
+                if not getattr(self, "_mm_warned", False):
+                    self._mm_warned = True
+                    log(f"money-map panel: {e!r} (the panel has no reading; trading is not affected)")
+            try:
+                self._tradecard_feed(now_s, ip.live)
+            except Exception as e:                       # a display reading must never stop the engine's second
+                if not getattr(self, "_tc_warned", False):
+                    self._tc_warned = True
+                    log(f"trade card panel: {e!r} (the panel has no reading; trading is not affected)")
             if ip.live and now_s - getattr(self, "_shadow_t", 0.0) >= self.SHADOW_EVERY_S:
                 self._shadow_t = now_s
                 self._shadow_write()
@@ -1187,6 +1199,125 @@ class Engine:
             threading.Thread(target=work, name="premium-hold", daemon=True).start()
         else:
             work()                                            # a replay stays in step with its own clock
+
+    def _moneymap_feed(self, now_s, L, write):
+        """13 Dec (owner: "Yes, build it", report 131): once a minute, the rupees of open interest standing at each
+        strike, the writers' cost and running gain or loss, max pain (apex/engine/moneymap.py). The engine's thread only
+        checks the minute and copies the quotes of one second; the arithmetic and the two small files are a thread's.
+        Display only: apex/static/live/money_map.json (money_map_<port>.json off the live port). The average-cost book
+        is kept through the expiry week in data/learning/money_map.json, written only by a live engine."""
+        if L is None or not self.w0:
+            return
+        from .engine import moneymap as mmm, indpanel as ipm
+        mm = getattr(self, "moneymap", None)
+        if mm is None or mm.day != self.day or mm.expiry != self.w0:
+            book, since = mmm.load_book(mmm.book_path(config.LEARN_DIR), self.w0)
+            mm = self.moneymap = mmm.Live(self.day, self.w0, book, since)
+            self._mm_m = -1
+            self._mm_path = os.path.join(ipm.LIVE_DIR, ipm.live_name("money_map"))
+        m = int(now_s - L.t_open) // 60 - 1                   # the minute that has just closed
+        if m <= self._mm_m or m < 0 or getattr(self, "_mm_busy", False):
+            return
+        chain = self.pressure.oi
+        if not chain or self.pressure.expiry != self.w0:      # no chain yet, or the chain of another expiry
+            return
+        F = float(L.fwd[L.i]) if L.i >= 0 else float("nan")
+        if not F == F:
+            return
+        self._mm_m = m
+        self._mm_busy = True
+        quotes, oi_feed = mmm.quotes_of(L), mmm.oi_of(L)
+        age = self.pressure.chain_age
+        path, keep = self._mm_path, write and self.mode == "live"
+
+        def work():
+            try:
+                v = mm.minute(m, F, chain, quotes, float(age) if age is not None else None, oi_feed)
+                if write:
+                    ipm.write_json(path, ipm._clean(v))
+                if keep:
+                    ipm.write_json(mmm.book_path(config.LEARN_DIR), ipm._clean(mm.saved()))
+            except Exception as e:
+                if getattr(mm, "err", None) is None:
+                    log(f"money-map panel: {e!r} (the map on the screen is not being renewed)")
+                mm.err = repr(e)
+            finally:
+                self._mm_busy = False
+        if self.mode == "live":
+            threading.Thread(target=work, name="money-map", daemon=True).start()
+        else:
+            work()                                            # a replay stays in step with its own clock
+
+    TRADECARD_EVERY_S = 5.0
+
+    def _tradecard_feed(self, now_s, write):
+        """13 Dec (owner: "ask those 5 agents to beautifully design the live trade panel", report 131 section 15): the
+        card of the held trade, apex/engine/tradecard. Every 5 seconds while a trade is held, and once when it ends.
+        The engine's thread copies a handful of numbers; the five desks' sentences and the file are a thread's (about
+        2 ms). Display only: apex/static/live/trade_card.json; nothing here is read by a book or the account."""
+        if not write:
+            return
+        mm = getattr(self, "moneymap", None)
+        view = mm.v if mm is not None and mm.day == self.day else None
+        if view and view.get("ok") and view.get("m") != getattr(self, "_tc_m", None):   # every minute, trade or not:
+            from .engine import tradecard as tcm                                         # the desks look 30 minutes back
+            tk = getattr(self, "_tc_tracker", None)
+            if tk is None or tk.day != self.day:
+                tk = self._tc_tracker = tcm.Tracker(self.day)
+            tk.note(view)
+            self._tc_m = view.get("m")
+        champ = self.books.get(getattr(self, "champion", ""), None)
+        p = getattr(champ, "pos", None) if champ is not None else None
+        if not p:
+            if getattr(self, "_tc_held", None) is not False:          # once, when the trade ends (or at the start)
+                from .engine import tradecard as tcm, indpanel as ipm          # tried again each second until it lands
+                if ipm.write_json(os.path.join(ipm.LIVE_DIR, ipm.live_name("trade_card")), dict(tcm.FLAT)):
+                    self._tc_held = False
+            return
+        # 13 Dec (owner: "the win chance is not being displayed immediately when a live trade is taken"): a trade this
+        # feed has not written a card for is written on the step it is first seen, whatever the 5-second clock says.
+        # Before, a trade that followed another inside one second (no flat step between) waited out the old clock
+        # with the previous trade's card still on the screen.
+        tkey = f"{p.get('key')}|{p.get('t_in')}"
+        new = tkey != getattr(self, "_tc_key", None) or not getattr(self, "_tc_held", False)
+        if getattr(self, "_tc_busy", False) or (not new and now_s - getattr(self, "_tc_t", 0.0) < self.TRADECARD_EVERY_S):
+            return
+        from .engine import tradecard as tcm, indpanel as ipm, winchance
+        tk = getattr(self, "_tc_tracker", None)
+        if tk is None or tk.day != self.day:
+            tk = self._tc_tracker = tcm.Tracker(self.day)
+        self._tc_t, self._tc_held, self._tc_busy, self._tc_key = now_s, True, True, tkey
+        src = p.get("src") or getattr(champ, "name", None)
+        last = p.get("last") or p["entry"]
+        gain = 100.0 * (last / p["entry"] - 1.0) if p.get("entry") else None
+        held_s = max(0.0, now_s - p["t_in"])                      # never negative: a negative age gave no number at all
+        trade = {"side": p.get("rr"), "strike": p.get("strike"), "entry": p.get("entry"), "book": src,
+                 "key": tkey, "time_in": p.get("time_in"), "name": p.get("key")}
+        t_open = (self.now_dt.replace(hour=9, minute=15, second=0, microsecond=0)).timestamp() - (self.now_dt.timestamp() - now_s)
+        entry_m = int((p["t_in"] - t_open) // 60) - 1
+        path = os.path.join(ipm.LIVE_DIR, ipm.live_name("trade_card"))
+        try:                                              # 13 Dec (owner: "the standing of that day's 3 top leader
+            from .engine.tradecard import leaders as tcl  # books wrt the trade taken"): read on the engine's thread,
+            if getattr(self, "_tc_lead_day", None) != self.day:          # the books' trade lists are live objects
+                self._tc_lead_day, self._tc_lead_cache = self.day, {}
+            lead = tcl.top_books(tcl.from_engine(self, now_s, self._tc_lead_cache), {"side": p.get("rr"), "book": src})
+        except Exception as e:
+            lead, self._tc_err = None, repr(e)
+
+        def work():
+            try:
+                ch = winchance.chance(winchance.load(), src, gain, held_s) if gain is not None else None
+                ipm.write_json(path, ipm._clean(tcm.build(view, tk, trade, ch, gain, held_s, entry_m, leaders=lead)))
+            except Exception as e:
+                if getattr(self, "_tc_err", None) != repr(e):
+                    log(f"trade card panel: {e!r} (the card on the screen is not being renewed)")
+                self._tc_err = repr(e)
+            finally:
+                self._tc_busy = False
+        if self.mode == "live":
+            threading.Thread(target=work, name="trade-card", daemon=True).start()
+        else:
+            work()
 
     SHADOW_EVERY_S = 5.0
     AGREE_EVERY_S = 2.0
@@ -2454,28 +2585,39 @@ class Engine:
             # display-only extras for the dashboard (nothing below feeds a decision)
             fut_now, stop = ctx.get("fut"), p.get("stop_fut")
             zero_dte = p.get("expiry") == self.now_dt.date().isoformat()
-            if (champ.p or {}).get("spot_trail"):           # D-124: the spot book's stop is on spot
+            # 13 Dec: the account's trade runs on the rules of the book that gave it (pos["src"]), so the screen reads
+            # that book's parameters, not the Conductor's own (which showed a lock and a flatten time no trade had)
+            sp = getattr(self.books.get(p.get("src")), "p", None) or champ.p or {}
+            if sp.get("spot_trail"):                        # D-124: the spot book's stop is on spot
                 fut_now, stop = ctx.get("spot"), p.get("stop_spot")
-            council = bool((champ.p or {}).get("council"))
+            council = bool(sp.get("council"))
             if council:                                     # 3 Nov: a council book never runs the spot trail or the
                 fut_now, stop = ctx.get("fut"), None        # profit lock; its real rules are in pos["rules"]
-            pos.update(d_star=None if council else ((champ.p or {}).get("spot_trail") or (champ.p or {}).get("d_star")),
+            pos.update(d_star=None if council else (sp.get("spot_trail") or sp.get("d_star")),
                        fut_now=fnum(fut_now, 2),
-                       on_spot=bool((champ.p or {}).get("spot_trail")) and not council,
-                       lock_pct=None if council else (champ.p or {}).get("lock_pct"),
-                       lock_trail_pct=None if council else (champ.p or {}).get("lock_trail_pct"),
+                       on_spot=bool(sp.get("spot_trail")) and not council,
+                       lock_pct=None if council else sp.get("lock_pct"),
+                       lock_trail_pct=None if council else sp.get("lock_trail_pct"),
                        spot_now=fnum(ctx.get("spot"), 2),
                        stop_pts=fnum((fut_now - stop) * p["dir"], 2) if fut_now is not None and stop is not None else None,
                        hold_s=fnum(self.now_s - p["t_in"], 0),
                        ret_pct=fnum(100.0 * (last - p["entry"]) / p["entry"], 2) if p["entry"] else None,
-                       time_exit=(p.get("rules") or {}).get("flat_at") if council else
-                                 "%02d:%02d" % (config.ZERO_DTE_FLATTEN if zero_dte else config.flatten_at(self.now_dt)))
+                       time_exit=(p.get("rules") or {}).get("flat_at") or
+                                 "%02d:%02d" % min(tuple(config.ZERO_DTE_FLATTEN if zero_dte else config.flatten_at(self.now_dt)),
+                                                   tuple(sp.get("pb_flatten") or (23, 59))))
             if pos.get("conviction"):
                 try:
                     from .engine.trade_conviction import get_live_holding_status
                     pos["live_status"] = get_live_holding_status(pos, last)
                 except Exception:
                     pass
+            try:                                        # 12 Dec (docs/130): the held trade's counted chance of ending in profit
+                from .engine import winchance
+                bid_now = (o or {}).get("bid") or last
+                pos["win_chance"] = winchance.chance(winchance.load(), p.get("src") or getattr(champ, "name", None),
+                                                     100.0 * (bid_now / p["entry"] - 1.0), self.now_s - p["t_in"])
+            except Exception:
+                pass
         state = {
             "mode": self.mode, "now": self.now_dt.strftime("%Y-%m-%d %H:%M:%S"),
             "phase": config.session_phase(self.now_dt),
@@ -2537,7 +2679,7 @@ class Engine:
             "book": champ.stats() if champ else None, "pos": pos, "pos_pending": pos_pending,
             "trades": [{k: t.get(k) for k in ("time_in", "time_out", "rr", "strike", "lots", "entry", "exit",
                                               "pnl_pts", "pnl_rs", "reason", "capital_after", "ep_type",
-                                              "spot_in", "best_spot", "qty", "hold_s", "ret_pct", "entry_bid", "entry_ask",
+                                              "spot_in", "best_spot", "qty", "hold_s", "ret_pct", "entry_bid", "entry_ask", "src",
                                               "lock_armed", "fill_delay_s", "fill_slip", "conviction")}
                        for t in (champ.trades[-25:] if champ else [])][::-1],
             "events": list(self.events)[:60],
@@ -2559,7 +2701,7 @@ class Engine:
             ideas = self._safe("ideas view", self.ideas.view, None) if getattr(self, "ideas", None) else None
             c = self._slow = dict(
                 t=now, series=dumps_part(list(self.watch.series)), ideas=dumps_part(ideas),
-                variants=dumps_part(sorted([b.stats() for b in self.books.values()], key=lambda s: -s["pnl_pts"])))
+                variants=dumps_part(sorted([b.stats() for b in self.books.values()], key=lambda s: -s["pnl_rs"])))
         sw = dumps_part(self.watch.view(series=False))
         sw = sw[:-1] + ("," if len(sw) > 2 else "") + '"series":' + c["series"] + "}"
         return {"straddle_watch": sw, "ideas": c["ideas"], "variants": c["variants"]}

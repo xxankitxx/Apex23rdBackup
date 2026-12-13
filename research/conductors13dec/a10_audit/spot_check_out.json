@@ -1,0 +1,62 @@
+{
+ "ts_c20_9y + spot_orb45 + apex_edge + noise_brk": {
+  "as_pkl": [
+   318656521,
+   258,
+   115
+  ],
+  "with_spot_in": [
+   339132844,
+   257,
+   115
+  ]
+ },
+ "c20_9y": {
+  "as_pkl": [
+   22821423,
+   143,
+   72
+  ],
+  "with_spot_in": [
+   22821423,
+   143,
+   72
+  ]
+ },
+ "ts_c20_9y + apex_edge + fade3x + p05_adaptive": {
+  "as_pkl": [
+   7334404646,
+   1267,
+   600
+  ],
+  "with_spot_in": [
+   2691734432,
+   993,
+   472
+  ]
+ },
+ "pgb_c20_9y + apex_edge + spot_orb45 + p05_adaptive": {
+  "as_pkl": [
+   992812480,
+   1216,
+   584
+  ],
+  "with_spot_in": [
+   307552905,
+   967,
+   465
+  ]
+ },
+ "c20_9y + spot_orb45 + apex_edge + noise_brk": {
+  "as_pkl": [
+   150133585,
+   249,
+   114
+  ],
+  "with_spot_in": [
+   166821016,
+   248,
+   113
+  ]
+ }
+}

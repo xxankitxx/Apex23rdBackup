@@ -1,0 +1,126 @@
+
+=== DISCOVERY normal days ===
+ wall: 33 episodes on 10 days (call 16, put 17)
+   dist +50.852  mv15 +30.362  breach30 +0.303  rev30 +0.606  adv15 +2.698  adv30 +1.430  adv60 +4.531  range30 +63.413  eff30 +0.175
+   dtsq -0.002  dtbq +0.069  book_tilt -0.895  spread_pct +0.002  E15_pct -0.002  a15 -0.001  wr_share +0.466  open_net +0.051
+ round: 96 episodes on 18 days (call 45, put 51)
+   dist +37.647  mv15 +24.948  breach30 +0.438  rev30 +0.500  adv15 -1.285  adv30 -2.105  adv60 -2.911  range30 +73.877  eff30 +0.171
+   dtsq +0.090  dtbq +0.057  book_tilt -1.148  spread_pct +0.002  E15_pct -0.001  a15 -0.002  wr_share +0.485  open_net +0.124
+   is_wall effect on breach30 at equal dist and mv15: -0.016 [-0.168,+0.193]
+   is_wall effect on adv30 at equal dist and mv15: +1.765 [-20.118,+35.990]
+   is_wall effect on range30 at equal dist and mv15: -11.589 [-23.639,+6.938]
+   is_wall effect on dtsq at equal dist and mv15: -0.053 [-0.127,+0.013]
+   is_wall effect on dtbq at equal dist and mv15: +0.022 [-0.015,+0.054]
+   is_wall effect on E15_pct at equal dist and mv15: -0.000 [-0.003,+0.002]
+   is_wall effect on wr_share at equal dist and mv15: -0.018 [-0.035,-0.007] *
+   wall H1 premium held up: yes n=12 breach 0.50 adv30 +23.7 | no n=21 breach 0.19 adv30 -11.3 | diff breach30 +0.31 [-0.09,+0.62] | diff adv30 +34.94 [-15.34,+95.96]
+   wall H2 writing>buying: yes n=5 breach 0.00 adv30 -19.1 | no n=28 breach 0.36 adv30 +5.1 | diff breach30 -0.36 [-0.57,-0.15] * | diff adv30 -24.16 [-53.08,+1.18]
+   wall H3 sell rest grew: yes n=14 breach 0.29 adv30 -7.8 | no n=19 breach 0.32 adv30 +8.2 | diff breach30 -0.03 [-0.36,+0.21] | diff adv30 -15.98 [-55.74,+24.53]
+   round H1 premium held up: yes n=44 breach 0.43 adv30 -4.6 | no n=52 breach 0.44 adv30 -0.0 | diff breach30 -0.01 [-0.23,+0.20] | diff adv30 -4.55 [-26.87,+21.22]
+   round H2 writing>buying: yes n=41 breach 0.54 adv30 +0.4 | no n=55 breach 0.36 adv30 -4.0 | diff breach30 +0.17 [-0.07,+0.39] | diff adv30 +4.35 [-17.08,+25.29]
+   round H3 sell rest grew: yes n=60 breach 0.57 adv30 +1.0 | no n=36 breach 0.22 adv30 -7.3 | diff breach30 +0.34 [+0.16,+0.52] * | diff adv30 +8.29 [-11.47,+30.63]
+
+=== DISCOVERY expiry days ===
+ wall: 32 episodes on 5 days (call 14, put 18)
+   dist +56.104  mv15 +29.450  breach30 +0.281  rev30 +0.500  adv15 +5.195  adv30 +2.704  adv60 -7.338  range30 +72.841  eff30 +0.188
+   dtsq +0.031  dtbq +0.001  book_tilt -2.063  spread_pct +0.003  E15_pct -0.028  a15 +0.001  wr_share +0.492  open_net +0.077
+ round: 19 episodes on 5 days (call 10, put 9)
+   dist +25.813  mv15 +25.856  breach30 +0.684  rev30 +0.579  adv15 -7.036  adv30 -7.468  adv60 -10.435  range30 +73.182  eff30 +0.196
+   dtsq +0.132  dtbq -0.008  book_tilt -2.216  spread_pct +0.002  E15_pct -0.015  a15 -0.001  wr_share +0.496  open_net +0.234
+   is_wall effect on breach30 at equal dist and mv15: +0.003 [-0.272,+0.216]
+   is_wall effect on adv30 at equal dist and mv15: +17.877 [-21.283,+46.900]
+   is_wall effect on range30 at equal dist and mv15: -6.663 [-13.447,+4.898]
+   is_wall effect on dtsq at equal dist and mv15: -0.043 [-0.206,+0.030]
+   is_wall effect on dtbq at equal dist and mv15: +0.011 [-0.040,+0.193]
+   is_wall effect on E15_pct at equal dist and mv15: +0.012 [-0.021,+0.062]
+   is_wall effect on wr_share at equal dist and mv15: -0.000 [-0.028,+0.021]
+   wall H1 premium held up: yes n=11 breach 0.45 adv30 +7.3 | no n=21 breach 0.19 adv30 +0.3 | diff breach30 +0.26 [-0.08,+0.65] | diff adv30 +7.00 [-29.91,+29.92]
+   wall H2 writing>buying: yes n=10 breach 0.10 adv30 -30.3 | no n=22 breach 0.36 adv30 +17.7 | diff breach30 -0.26 [-0.48,+0.03] | diff adv30 -47.94 [-60.32,-33.29] *
+   wall H3 sell rest grew: yes n=19 breach 0.26 adv30 -5.0 | no n=13 breach 0.31 adv30 +14.0 | diff breach30 -0.04 [-0.47,+0.40] | diff adv30 -19.06 [-47.06,+25.67]
+   round H1 premium held up: yes n=5 breach 0.60 adv30 -3.6 | no n=14 breach 0.71 adv30 -8.9 | diff breach30 -0.11 [-0.50,+0.44] | diff adv30 +5.26 [-30.36,+81.96]
+   round H2 writing>buying: yes n=9 breach 0.78 adv30 +7.8 | no n=10 breach 0.60 adv30 -21.2 | diff breach30 +0.18 [-0.30,+0.62] | diff adv30 +29.00 [-5.42,+78.24]
+   round H3 sell rest grew: yes n=13 breach 0.77 adv30 +1.9 | no n=6 breach 0.50 adv30 -27.8 | diff breach30 +0.27 [-0.40,+0.77] | diff adv30 +29.64 [-27.43,+80.61]
+
+=== DISCOVERY all days ===
+ wall: 65 episodes on 15 days (call 30, put 35)
+   dist +53.437  mv15 +29.913  breach30 +0.292  rev30 +0.554  adv15 +3.927  adv30 +2.057  adv60 -1.404  range30 +68.055  eff30 +0.182
+   dtsq +0.014  dtbq +0.036  book_tilt -1.470  spread_pct +0.003  E15_pct -0.015  a15 -0.000  wr_share +0.479  open_net +0.064
+ round: 115 episodes on 23 days (call 55, put 60)
+   dist +35.692  mv15 +25.098  breach30 +0.478  rev30 +0.513  adv15 -2.235  adv30 -2.991  adv60 -4.095  range30 +73.762  eff30 +0.175
+   dtsq +0.097  dtbq +0.047  book_tilt -1.325  spread_pct +0.002  E15_pct -0.003  a15 -0.002  wr_share +0.487  open_net +0.142
+   is_wall effect on breach30 at equal dist and mv15: -0.004 [-0.130,+0.124]
+   is_wall effect on adv30 at equal dist and mv15: +3.074 [-11.781,+19.426]
+   is_wall effect on range30 at equal dist and mv15: -6.877 [-17.892,+5.066]
+   is_wall effect on dtsq at equal dist and mv15: -0.036 [-0.094,+0.011]
+   is_wall effect on dtbq at equal dist and mv15: +0.001 [-0.022,+0.027]
+   is_wall effect on E15_pct at equal dist and mv15: -0.007 [-0.018,+0.001]
+   is_wall effect on wr_share at equal dist and mv15: -0.008 [-0.022,+0.005]
+   wall H1 premium held up: yes n=23 breach 0.48 adv30 +15.8 | no n=42 breach 0.19 adv30 -5.5 | diff breach30 +0.29 [+0.03,+0.52] * | diff adv30 +21.33 [-8.55,+54.83]
+   wall H2 writing>buying: yes n=15 breach 0.07 adv30 -26.5 | no n=50 breach 0.36 adv30 +10.6 | diff breach30 -0.29 [-0.48,-0.11] * | diff adv30 -37.16 [-56.02,-17.69] *
+   wall H3 sell rest grew: yes n=33 breach 0.27 adv30 -6.2 | no n=32 breach 0.31 adv30 +10.6 | diff breach30 -0.04 [-0.30,+0.21] | diff adv30 -16.77 [-38.22,+8.74]
+   round H1 premium held up: yes n=49 breach 0.45 adv30 -4.5 | no n=66 breach 0.50 adv30 -1.9 | diff breach30 -0.05 [-0.26,+0.14] | diff adv30 -2.58 [-24.71,+22.00]
+   round H2 writing>buying: yes n=50 breach 0.58 adv30 +1.7 | no n=65 breach 0.40 adv30 -6.6 | diff breach30 +0.18 [-0.05,+0.39] | diff adv30 +8.33 [-10.85,+27.55]
+   round H3 sell rest grew: yes n=73 breach 0.60 adv30 +1.2 | no n=42 breach 0.26 adv30 -10.2 | diff breach30 +0.34 [+0.18,+0.49] * | diff adv30 +11.37 [-7.74,+32.15]
+
+=== HELD-BACK normal days ===
+ wall: 31 episodes on 9 days (call 16, put 15)
+   dist +48.672  mv15 +28.389  breach30 +0.258  rev30 +0.452  adv15 +1.324  adv30 -2.738  adv60 -11.481  range30 +58.109  eff30 +0.158
+   dtsq -0.020  dtbq +0.048  book_tilt -1.032  spread_pct +0.002  E15_pct -0.001  a15 -0.001  wr_share +0.475  open_net +0.052
+ round: 57 episodes on 11 days (call 29, put 28)
+   dist +40.220  mv15 +31.258  breach30 +0.351  rev30 +0.596  adv15 -4.467  adv30 -11.908  adv60 -7.526  range30 +73.065  eff30 +0.206
+   dtsq -0.002  dtbq +0.045  book_tilt -1.076  spread_pct +0.002  E15_pct -0.001  a15 -0.000  wr_share +0.477  open_net +0.078
+   is_wall effect on breach30 at equal dist and mv15: -0.012 [-0.208,+0.143]
+   is_wall effect on adv30 at equal dist and mv15: +5.598 [-19.202,+21.504]
+   is_wall effect on range30 at equal dist and mv15: -11.762 [-23.464,+6.380]
+   is_wall effect on dtsq at equal dist and mv15: -0.036 [-0.065,-0.002] *
+   is_wall effect on dtbq at equal dist and mv15: +0.004 [-0.016,+0.026]
+   is_wall effect on E15_pct at equal dist and mv15: +0.000 [-0.001,+0.002]
+   is_wall effect on wr_share at equal dist and mv15: -0.006 [-0.025,+0.013]
+   wall H1 premium held up: yes n=14 breach 0.29 adv30 -5.7 | no n=17 breach 0.24 adv30 -0.3 | diff breach30 +0.05 [-0.20,+0.33] | diff adv30 -5.41 [-38.03,+25.40]
+   wall H2 writing>buying: yes n=7 breach 0.29 adv30 +11.3 | no n=24 breach 0.25 adv30 -6.8 | diff breach30 +0.04 [-0.32,+0.40] | diff adv30 +18.18 [-13.01,+48.29]
+   wall H3 sell rest grew: yes n=18 breach 0.39 adv30 -1.7 | no n=13 breach 0.08 adv30 -4.2 | diff breach30 +0.31 [-0.01,+0.56] | diff adv30 +2.50 [-25.50,+25.90]
+   round H1 premium held up: yes n=26 breach 0.42 adv30 +10.0 | no n=31 breach 0.29 adv30 -30.3 | diff breach30 +0.13 [-0.07,+0.37] | diff adv30 +40.22 [+9.94,+65.19] *
+   round H2 writing>buying: yes n=18 breach 0.39 adv30 -14.7 | no n=39 breach 0.33 adv30 -10.6 | diff breach30 +0.06 [-0.09,+0.19] | diff adv30 -4.02 [-27.87,+21.09]
+   round H3 sell rest grew: yes n=30 breach 0.43 adv30 -9.5 | no n=27 breach 0.26 adv30 -14.6 | diff breach30 +0.17 [+0.05,+0.28] * | diff adv30 +5.11 [-18.00,+23.99]
+
+=== HELD-BACK expiry days ===
+ wall: 19 episodes on 3 days (call 8, put 11)
+   dist +55.076  mv15 +30.571  breach30 +0.316  rev30 +0.368  adv15 +13.469  adv30 -1.145  adv60 +13.154  range30 +65.882  eff30 +0.135
+   dtsq -0.014  dtbq +0.025  book_tilt -2.262  spread_pct +0.004  E15_pct -0.079  a15 +0.004  wr_share +0.498  open_net +0.071
+ round: 15 episodes on 3 days (call 7, put 8)
+   dist +33.396  mv15 +52.024  breach30 +0.600  rev30 +0.400  adv15 -4.233  adv30 +7.222  adv60 +13.262  range30 +79.541  eff30 +0.194
+   dtsq -0.033  dtbq +0.041  book_tilt -2.542  spread_pct +0.004  E15_pct -0.069  a15 +0.002  wr_share +0.501  open_net +0.141
+   is_wall effect on breach30 at equal dist and mv15: -0.006 [-0.339,+0.425]
+   is_wall effect on adv30 at equal dist and mv15: -9.829 [-20.467,-6.640] *
+   is_wall effect on range30 at equal dist and mv15: -4.678 [-24.243,+23.105]
+   is_wall effect on dtsq at equal dist and mv15: +0.030 [-0.244,+0.161]
+   is_wall effect on dtbq at equal dist and mv15: -0.002 [-0.009,+0.014]
+   is_wall effect on E15_pct at equal dist and mv15: -0.085 [-0.126,+0.023]
+   is_wall effect on wr_share at equal dist and mv15: -0.008 [-0.033,+0.020]
+   wall H1 premium held up: yes n=3 breach 0.00 adv30 -53.5 | no n=16 breach 0.38 adv30 +8.7 | diff breach30 -0.38 [-0.57,-0.20] * | diff adv30 -62.17 [-93.65,-5.28] *
+   wall H2 writing>buying: yes n=9 breach 0.11 adv30 -6.1 | no n=10 breach 0.50 adv30 +3.4 | diff breach30 -0.39 [-1.00,+0.20] | diff adv30 -9.50 [-93.75,+24.51]
+   wall H3 sell rest grew: yes n=8 breach 0.25 adv30 -13.4 | no n=11 breach 0.36 adv30 +7.8 | diff breach30 -0.11 [-0.33,-0.03] * | diff adv30 -21.16 [-49.69,+10.62]
+   round H1 premium held up: yes n=6 breach 0.67 adv30 +5.3 | no n=9 breach 0.56 adv30 +8.5 | diff breach30 +0.11 [-0.75,+0.75] | diff adv30 -3.17 [-18.40,+48.95]
+   round H2 writing>buying: yes n=7 breach 0.86 adv30 -7.0 | no n=8 breach 0.38 adv30 +19.7 | diff breach30 +0.48 [+0.17,+0.75] * | diff adv30 -26.71 [-70.48,-6.76] *
+   round H3 sell rest grew: yes n=7 breach 0.71 adv30 +17.0 | no n=8 breach 0.50 adv30 -1.3 | diff breach30 +0.21 [+0.00,+0.50] | diff adv30 +18.34 [+12.09,+83.71] *
+
+=== HELD-BACK all days ===
+ wall: 50 episodes on 12 days (call 24, put 26)
+   dist +51.105  mv15 +29.218  breach30 +0.280  rev30 +0.420  adv15 +5.939  adv30 -2.133  adv60 -2.174  range30 +61.063  eff30 +0.150
+   dtsq -0.018  dtbq +0.039  book_tilt -1.499  spread_pct +0.003  E15_pct -0.031  a15 +0.001  wr_share +0.484  open_net +0.059
+ round: 72 episodes on 14 days (call 36, put 36)
+   dist +38.798  mv15 +35.584  breach30 +0.403  rev30 +0.556  adv15 -4.418  adv30 -7.922  adv60 -2.979  range30 +74.414  eff30 +0.204
+   dtsq -0.008  dtbq +0.044  book_tilt -1.381  spread_pct +0.003  E15_pct -0.015  a15 +0.000  wr_share +0.482  open_net +0.091
+   is_wall effect on breach30 at equal dist and mv15: +0.013 [-0.155,+0.155]
+   is_wall effect on adv30 at equal dist and mv15: +3.070 [-11.666,+16.007]
+   is_wall effect on range30 at equal dist and mv15: -8.935 [-19.989,+2.230]
+   is_wall effect on dtsq at equal dist and mv15: -0.019 [-0.077,+0.034]
+   is_wall effect on dtbq at equal dist and mv15: -0.001 [-0.018,+0.016]
+   is_wall effect on E15_pct at equal dist and mv15: -0.032 [-0.061,+0.002]
+   is_wall effect on wr_share at equal dist and mv15: -0.002 [-0.016,+0.013]
+   wall H1 premium held up: yes n=17 breach 0.24 adv30 -14.1 | no n=33 breach 0.30 adv30 +4.1 | diff breach30 -0.07 [-0.32,+0.19] | diff adv30 -18.19 [-52.42,+11.96]
+   wall H2 writing>buying: yes n=16 breach 0.19 adv30 +1.5 | no n=34 breach 0.32 adv30 -3.8 | diff breach30 -0.14 [-0.38,+0.12] | diff adv30 +5.35 [-21.41,+29.90]
+   wall H3 sell rest grew: yes n=26 breach 0.35 adv30 -5.3 | no n=24 breach 0.21 adv30 +1.3 | diff breach30 +0.14 [-0.10,+0.38] | diff adv30 -6.58 [-28.16,+17.09]
+   round H1 premium held up: yes n=32 breach 0.47 adv30 +9.1 | no n=40 breach 0.35 adv30 -21.5 | diff breach30 +0.12 [-0.10,+0.34] | diff adv30 +30.63 [+2.70,+53.76] *
+   round H2 writing>buying: yes n=25 breach 0.52 adv30 -12.5 | no n=47 breach 0.34 adv30 -5.5 | diff breach30 +0.18 [+0.01,+0.34] * | diff adv30 -7.04 [-25.64,+13.61]
+   round H3 sell rest grew: yes n=37 breach 0.49 adv30 -4.5 | no n=35 breach 0.31 adv30 -11.6 | diff breach30 +0.17 [+0.07,+0.27] * | diff adv30 +7.09 [-9.37,+22.27]

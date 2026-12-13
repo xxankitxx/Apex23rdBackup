@@ -1,0 +1,106 @@
+#### disc: 23 days; stake medians from discovery (crore): {'exp_am': 338.7, 'exp_pm': 276.3, 'normal': 623.6}
+
+== A. Where the forward sits against max pain (sampled minutes) ==
+        n_days  rows  abs_gap_pts  abs_gap_sig  F_above  slope_lakh_pt       curv  excess_cr  pain_now_cr
+bucket                                                                                                   
+exp_am       5    60        31.32         0.23     0.82         220.52 722,521.21      39.01     1,350.60
+exp_pm       5    45        27.96         0.24     0.56         294.62 867,737.56      61.15     1,271.57
+normal      18   368        59.17         0.16     0.66         164.49 270,039.30      55.81     1,410.88
+
+== B. Pull toward max pain against the placebos ==
+  normal     MAXPAIN    h=30  pull n=18 days  mean    -1.87 pts  90% [  -8.75,   +5.04]  days>0 10/18  sign p=0.81   beta -0.038 [-0.100, +0.043]
+  normal     MAXPAIN    h=60  pull n=18 days  mean    -6.37 pts  90% [ -19.17,   +6.00]  days>0 10/18  sign p=0.81   beta -0.081 [-0.204, +0.069]
+  normal     P2_open    h=30  pull n=18 days  mean    -4.53 pts  90% [ -10.53,   +1.28]  days>0 8/18  sign p=0.81   beta -0.039 [-0.069, +0.008]
+  normal     P2_open    h=60  pull n=18 days  mean    -8.93 pts  90% [ -20.85,   +2.88]  days>0 9/18  sign p=1.00   beta -0.082 [-0.148, +0.010]
+  normal     P3_round   h=30  pull n=18 days  mean    -7.20 pts  90% [ -12.82,   -1.41]  days>0 7/18  sign p=0.48   beta -0.039 [-0.067, +0.002]
+  normal     P3_round   h=60  pull n=18 days  mean   -13.51 pts  90% [ -24.61,   -1.96]  days>0 6/18  sign p=0.24   beta -0.079 [-0.140, -0.000]
+  normal     P1_shift2  h=30  pull n=18 days  mean    -6.66 pts  90% [ -14.07,   +1.30]  days>0 5/18  sign p=0.10   beta -0.088 [-0.215, +0.028]
+  normal     P1_shift2  h=60  pull n=18 days  mean   -13.82 pts  90% [ -26.14,   -1.04]  days>0 5/18  sign p=0.10   beta -0.178 [-0.379, +0.010]
+  normal     P1_shift3  h=30  pull n=18 days  mean    -4.76 pts  90% [ -11.06,   +1.66]  days>0 7/18  sign p=0.48   beta -0.008 [-0.093, +0.066]
+  normal     P1_shift3  h=60  pull n=18 days  mean    -8.15 pts  90% [ -18.95,   +3.45]  days>0 6/18  sign p=0.24   beta -0.035 [-0.195, +0.085]
+  normal     P1_shift5  h=30  pull n=18 days  mean    -0.51 pts  90% [  -7.32,   +5.86]  days>0 8/18  sign p=0.81   beta -0.035 [-0.094, +0.043]
+  normal     P1_shift5  h=60  pull n=18 days  mean    -0.08 pts  90% [ -12.04,  +11.26]  days>0 8/18  sign p=0.81   beta -0.048 [-0.161, +0.120]
+  normal     P1_shift7  h=30  pull n=18 days  mean    -3.97 pts  90% [  -8.19,   +0.44]  days>0 5/18  sign p=0.10   beta -0.056 [-0.145, +0.028]
+  normal     P1_shift7  h=60  pull n=18 days  mean    -7.09 pts  90% [ -13.87,   +0.46]  days>0 5/18  sign p=0.10   beta -0.078 [-0.205, +0.055]
+  exp_am     MAXPAIN    h=30  pull n= 5 days  mean    +2.48 pts  90% [ -11.50,  +17.05]  days>0 2/5  sign p=1.00   beta +0.178 [-0.188, +0.551]
+  exp_am     MAXPAIN    h=60  pull n= 5 days  mean    +4.61 pts  90% [ -14.96,  +24.72]  days>0 2/5  sign p=1.00   beta +0.326 [-0.258, +0.923]
+  exp_am     P2_open    h=30  pull n= 5 days  mean    +3.75 pts  90% [  -7.14,  +14.48]  days>0 3/5  sign p=1.00   beta +0.132 [-0.081, +0.407]
+  exp_am     P2_open    h=60  pull n= 5 days  mean    +5.25 pts  90% [ -12.92,  +25.89]  days>0 2/5  sign p=1.00   beta +0.302 [-0.054, +0.678]
+  exp_am     P3_round   h=30  pull n= 5 days  mean    -1.21 pts  90% [ -10.70,   +7.68]  days>0 3/5  sign p=1.00   beta +0.045 [-0.083, +0.307]
+  exp_am     P3_round   h=60  pull n= 5 days  mean    +1.67 pts  90% [ -15.75,  +20.21]  days>0 3/5  sign p=1.00   beta +0.127 [-0.078, +0.478]
+  exp_am     P1_shift2  h=30  pull n= 5 days  mean   -11.42 pts  90% [ -14.88,   -8.23]  days>0 0/5  sign p=0.06   beta -0.063 [-0.116, -0.044]
+  exp_am     P1_shift2  h=60  pull n= 5 days  mean   -17.54 pts  90% [ -22.83,  -10.79]  days>0 0/5  sign p=0.06   beta -0.093 [-0.105, -0.065]
+  exp_am     P1_shift3  h=30  pull n= 5 days  mean   -15.25 pts  90% [ -20.01,  -10.48]  days>0 0/5  sign p=0.06   beta -0.155 [-0.224, -0.109]
+  exp_am     P1_shift3  h=60  pull n= 5 days  mean   -24.98 pts  90% [ -34.30,  -16.08]  days>0 0/5  sign p=0.06   beta -0.269 [-0.396, -0.129]
+  exp_am     P1_shift5  h=30  pull n= 5 days  mean    +5.02 pts  90% [  -1.61,   +9.22]  days>0 4/5  sign p=0.38   beta -0.009 [-0.054, +0.122]
+  exp_am     P1_shift5  h=60  pull n= 5 days  mean    +1.51 pts  90% [  -9.18,  +12.16]  days>0 3/5  sign p=1.00   beta -0.110 [-0.154, +0.144]
+  exp_am     P1_shift7  h=30  pull n= 5 days  mean    +9.39 pts  90% [  +1.52,  +18.45]  days>0 4/5  sign p=0.38   beta +0.061 [-0.004, +0.218]
+  exp_am     P1_shift7  h=60  pull n= 5 days  mean   +14.61 pts  90% [  -0.26,  +29.76]  days>0 3/5  sign p=1.00   beta +0.105 [+0.015, +0.353]
+  exp_pm     MAXPAIN    h=30  pull n= 5 days  mean    +6.16 pts  90% [  -6.72,  +19.67]  days>0 2/5  sign p=1.00   beta +0.155 [-0.199, +0.649]
+  exp_pm     MAXPAIN    h=60  pull n= 5 days  mean    +5.49 pts  90% [ -21.46,  +33.59]  days>0 2/5  sign p=1.00   beta +0.119 [-0.417, +0.893]
+  exp_pm     P2_open    h=30  pull n= 5 days  mean   +11.17 pts  90% [  -3.03,  +26.61]  days>0 3/5  sign p=1.00   beta +0.188 [+0.048, +0.391]
+  exp_pm     P2_open    h=60  pull n= 5 days  mean   +15.17 pts  90% [  -9.73,  +41.46]  days>0 3/5  sign p=1.00   beta +0.229 [+0.022, +0.518]
+  exp_pm     P3_round   h=30  pull n= 5 days  mean    +7.45 pts  90% [  -3.54,  +18.26]  days>0 3/5  sign p=1.00   beta +0.122 [+0.023, +0.238]
+  exp_pm     P3_round   h=60  pull n= 5 days  mean    +7.71 pts  90% [ -12.15,  +27.57]  days>0 3/5  sign p=1.00   beta +0.161 [-0.005, +0.350]
+  exp_pm     P1_shift2  h=30  pull n= 5 days  mean    +6.61 pts  90% [  -5.36,  +19.54]  days>0 3/5  sign p=1.00   beta -0.010 [-0.055, +0.067]
+  exp_pm     P1_shift2  h=60  pull n= 5 days  mean    +1.31 pts  90% [ -14.93,  +17.54]  days>0 3/5  sign p=1.00   beta -0.082 [-0.174, +0.052]
+  exp_pm     P1_shift3  h=30  pull n= 5 days  mean    +3.46 pts  90% [  -6.09,  +13.54]  days>0 2/5  sign p=1.00   beta +0.026 [-0.060, +0.152]
+  exp_pm     P1_shift3  h=60  pull n= 5 days  mean    +7.95 pts  90% [ -15.67,  +30.39]  days>0 3/5  sign p=1.00   beta -0.002 [-0.169, +0.250]
+  exp_pm     P1_shift5  h=30  pull n= 5 days  mean    -5.64 pts  90% [ -10.31,   -0.36]  days>0 1/5  sign p=0.38   beta -0.075 [-0.381, -0.048]
+  exp_pm     P1_shift5  h=60  pull n= 5 days  mean    -5.44 pts  90% [ -17.53,   +6.39]  days>0 2/5  sign p=1.00   beta -0.121 [-0.447, -0.068]
+  exp_pm     P1_shift7  h=30  pull n= 5 days  mean    -4.19 pts  90% [ -17.05,   +8.16]  days>0 3/5  sign p=1.00   beta -0.058 [-0.178, +0.023]
+  exp_pm     P1_shift7  h=60  pull n= 5 days  mean    -5.04 pts  90% [ -25.82,  +15.21]  days>0 3/5  sign p=1.00   beta -0.122 [-0.299, +0.006]
+
+== C. By size of the gap in units of the expected remaining move (|gap|/sig_rem), MAXPAIN only, h=30 and 60 ==
+  normal  |gap|/sig <0.25     h=30: rows 246  n=17 days  mean   -10.25 pts  90% [ -22.55,   +0.86]  days>0 9/17  sign p=1.00
+  normal  |gap|/sig <0.25     h=60: rows 246  n=17 days  mean   -18.46 pts  90% [ -36.97,   -1.36]  days>0 9/17  sign p=1.00
+  normal  |gap|/sig 0.25-0.5  h=30: rows 109  n=15 days  mean    -4.48 pts  90% [ -15.93,   +7.14]  days>0 7/15  sign p=1.00
+  normal  |gap|/sig 0.25-0.5  h=60: rows 109  n=15 days  mean    -6.07 pts  90% [ -22.60,  +11.24]  days>0 6/15  sign p=0.61
+  normal  |gap|/sig 0.5-1     h=30: rows  13  n= 4 days  mean    -4.36 pts  90% [ -16.62,   +6.87]  days>0 2/4  sign p=1.00
+  normal  |gap|/sig 0.5-1     h=60: rows  13  n= 4 days  mean    -8.07 pts  90% [ -36.21,  +20.06]  days>0 1/4  sign p=0.62
+  exp_am  |gap|/sig <0.25     h=30: rows  38  n= 5 days  mean    -4.15 pts  90% [ -16.23,   +8.22]  days>0 2/5  sign p=1.00
+  exp_am  |gap|/sig <0.25     h=60: rows  38  n= 5 days  mean    -5.85 pts  90% [ -29.05,  +13.36]  days>0 3/5  sign p=1.00
+  exp_am  |gap|/sig 0.25-0.5  h=30: rows  20  n= 5 days  mean   +22.88 pts  90% [  -2.31,  +51.38]  days>0 3/5  sign p=1.00
+  exp_am  |gap|/sig 0.25-0.5  h=60: rows  20  n= 5 days  mean   +37.00 pts  90% [  -7.43,  +81.43]  days>0 2/5  sign p=1.00
+  exp_am  |gap|/sig 0.5-1     h=30: rows   2  n= 2 days  mean   -13.62 pts  90% [ -17.06,  -10.18]  days>0 0/2  sign p=0.50
+  exp_am  |gap|/sig 0.5-1     h=60: rows   2  n= 2 days  mean   -23.94 pts  90% [ -28.25,  -19.64]  days>0 0/2  sign p=0.50
+  exp_pm  |gap|/sig <0.25     h=30: rows  23  n= 5 days  mean    +1.41 pts  90% [ -20.17,  +25.55]  days>0 2/5  sign p=1.00
+  exp_pm  |gap|/sig <0.25     h=60: rows  23  n= 5 days  mean    -9.04 pts  90% [ -44.58,  +22.96]  days>0 2/5  sign p=1.00
+  exp_pm  |gap|/sig 0.25-0.5  h=30: rows  19  n= 5 days  mean    -0.35 pts  90% [ -27.42,  +34.63]  days>0 1/5  sign p=0.38
+  exp_pm  |gap|/sig 0.25-0.5  h=60: rows  19  n= 5 days  mean    +4.20 pts  90% [ -29.42,  +38.88]  days>0 2/5  sign p=1.00
+  exp_pm  |gap|/sig 0.5-1     h=30: rows   3  n= 3 days  mean   +14.09 pts  90% [  +0.65,  +27.54]  days>0 2/3  sign p=1.00
+  exp_pm  |gap|/sig 0.5-1     h=60: rows   3  n= 3 days  mean   +21.12 pts  90% [  -0.95,  +43.19]  days>0 2/3  sign p=1.00
+
+== D. Stake: pull_30/60 when |pain_slope| x sig_rem is above / below the discovery median of the bucket ==
+  normal  high stake h=30: rows 191  n=17 days  mean    -1.14 pts  90% [  -9.23,   +7.06]  days>0 9/17  sign p=1.00
+  normal  high stake h=60: rows 191  n=17 days  mean    +0.31 pts  90% [ -14.50,  +14.64]  days>0 11/17  sign p=0.33
+  normal  low stake  h=30: rows 177  n=17 days  mean   -12.96 pts  90% [ -30.01,   +1.97]  days>0 8/17  sign p=1.00
+  normal  low stake  h=60: rows 177  n=17 days  mean   -24.31 pts  90% [ -50.42,   -0.75]  days>0 8/17  sign p=1.00
+  exp_am  high stake h=30: rows  30  n= 5 days  mean    +0.91 pts  90% [  -7.97,   +8.62]  days>0 3/5  sign p=1.00
+  exp_am  high stake h=60: rows  30  n= 5 days  mean    +8.16 pts  90% [ -11.86,  +31.64]  days>0 3/5  sign p=1.00
+  exp_am  low stake  h=30: rows  30  n= 5 days  mean    +5.20 pts  90% [ -15.40,  +27.97]  days>0 2/5  sign p=1.00
+  exp_am  low stake  h=60: rows  30  n= 5 days  mean    +4.68 pts  90% [ -18.36,  +29.56]  days>0 2/5  sign p=1.00
+  exp_pm  high stake h=30: rows  27  n= 5 days  mean    +1.99 pts  90% [ -10.18,  +14.73]  days>0 3/5  sign p=1.00
+  exp_pm  high stake h=60: rows  27  n= 5 days  mean    +9.32 pts  90% [ -19.68,  +43.13]  days>0 2/5  sign p=1.00
+  exp_pm  low stake  h=30: rows  18  n= 5 days  mean    +4.63 pts  90% [ -21.36,  +31.28]  days>0 2/5  sign p=1.00
+  exp_pm  low stake  h=60: rows  18  n= 5 days  mean    -5.98 pts  90% [ -39.83,  +27.81]  days>0 3/5  sign p=1.00
+
+== E. Did the day END nearer max pain than it stood?  |F_close - maxpain(m)| < |F(m) - maxpain(m)|, m = 09:30, 12:30, 14:00 ==
+  m= 15 MAXPAIN   normal : ended nearer on 4/18 days;  toward-target move n=18 days  mean   -10.83 pts  90% [-103.29,  +79.79]  days>0 8/18  sign p=0.81
+  m= 15 MAXPAIN   expiry : ended nearer on 1/5 days;  toward-target move n= 5 days  mean   -82.02 pts  90% [-128.13,  -36.73]  days>0 1/5  sign p=0.38
+  m= 15 P3_round  normal : ended nearer on 3/18 days;  toward-target move n=18 days  mean   -55.15 pts  90% [-138.10,  +35.96]  days>0 5/18  sign p=0.10
+  m= 15 P3_round  expiry : ended nearer on 0/5 days;  toward-target move n= 5 days  mean   -49.58 pts  90% [-116.65,  +17.49]  days>0 1/5  sign p=0.38
+  m=195 MAXPAIN   normal : ended nearer on 6/18 days;  toward-target move n=18 days  mean   -26.00 pts  90% [ -66.54,  +14.58]  days>0 9/18  sign p=1.00
+  m=195 MAXPAIN   expiry : ended nearer on 1/5 days;  toward-target move n= 5 days  mean   +16.24 pts  90% [ -62.95,  +92.71]  days>0 3/5  sign p=1.00
+  m=195 P3_round  normal : ended nearer on 6/18 days;  toward-target move n=18 days  mean   -46.47 pts  90% [ -86.32,   -8.47]  days>0 6/18  sign p=0.24
+  m=195 P3_round  expiry : ended nearer on 2/5 days;  toward-target move n= 5 days  mean   +14.10 pts  90% [ -63.81,  +92.49]  days>0 2/5  sign p=1.00
+  m=285 MAXPAIN   normal : ended nearer on 8/18 days;  toward-target move n=18 days  mean   -12.63 pts  90% [ -38.26,  +12.32]  days>0 10/18  sign p=0.81
+  m=285 MAXPAIN   expiry : ended nearer on 2/5 days;  toward-target move n= 5 days  mean    -7.30 pts  90% [ -61.93,  +48.70]  days>0 3/5  sign p=1.00
+  m=285 P3_round  normal : ended nearer on 5/18 days;  toward-target move n=18 days  mean   -23.46 pts  90% [ -48.16,   +0.53]  days>0 6/18  sign p=0.24
+  m=285 P3_round  expiry : ended nearer on 3/5 days;  toward-target move n= 5 days  mean   +28.17 pts  90% [ -24.80,  +70.94]  days>0 4/5  sign p=0.38
+
+== F. Pin: per-day Spearman of range_30 with (a) pain curvature at F, (b) closeness to a 100-point round number (price only) ==
+  normal  pain_curv  : n=18 days  mean    -0.03 rho  90% [  -0.13,   +0.08]  days>0 7/18  sign p=0.48
+  normal  round_close: n=18 days  mean    -0.07 rho  90% [  -0.18,   +0.03]  days>0 7/18  sign p=0.48
+  expiry  pain_curv  : n= 5 days  mean    +0.12 rho  90% [  -0.07,   +0.35]  days>0 3/5  sign p=1.00
+  expiry  round_close: n= 5 days  mean    -0.06 rho  90% [  -0.16,   +0.04]  days>0 3/5  sign p=1.00

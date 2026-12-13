@@ -563,9 +563,12 @@ class Conductor:
         triggers, with pool priority among confirmed fills. A same-contract trigger keeps the existing owner and
         exit rules. An unaffordable replacement or missing sale quote leaves the original position untouched."""
         pos = cb.pos
-        if tier_of(pos) < 2 or (ctx.get("blackout") or {}).get("on") or pos.get("pending") or pos.get("unresolved"):
+        flip = getattr(self, "policy", None) == FLIP_POLICY and tier_of(pos) < 2      # 12 Dec: the switch (shadow "fl")
+        if (tier_of(pos) < 2 and not flip) or (ctx.get("blackout") or {}).get("on") or pos.get("pending") or pos.get("unresolved"):
             return None, None
+        px_now = self._sale_price(ctx, pos)[0] if flip else None
         ok = [(m, pe) for m, pe in fired if may_take_over(m) and m["book"] != held_by
+              and (not flip or flip_ok(pos, m, pe, px_now))
               and self._check(m, pe, cb, books, ctx, reg) is None]
         if not ok:
             return None, None
@@ -888,14 +891,17 @@ def _is_expiry_session(day, trade):
         return False
 
 
-def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breakers=False):
+def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breakers=False, lead=None, extra=()):
     """Regime-decoupled admission:
     - Through 2026-11-25: Expiry sessions (0-DTE) trade c20 pool + adv_expand; normal sessions trade t28 duo + adv_expand.
     - 2026-11-26 (REGIME_V2_FROM, C2): Expiry sessions trade spot_orb45 + apex_edge; normal sessions trade apex_edge + t28_dur20 + t28_fill.
     - From 2026-11-27 (REGIME_V3_FROM, C3): All sessions trade protected spot_orb45 (15% prem_hard_stop) + apex_edge only.
     - From 2026-12-02 (REGIME_V4_FROM): All sessions trade ts_c20_9y + spot_orb45 + apex_edge; no chop sieve on the leader.
     - From 2026-12-03 (REGIME_NOISE_FROM): noise_brk as well (v4_books).
+    lead, extra (12 Dec, the shadow accounts of REGIME_SHADOW): another book in the leader's place, and books added to
+    the V4 set. The live account passes neither.
     Unknown expiry or expired contracts fail closed."""
+    lead = lead or REGIME_V4_LEAD
     if day < REGIME_FROM:
         return "regime: before its observation window"
     expiry = _expiry_of(trade)
@@ -912,7 +918,7 @@ def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breaker
     v3 = str(day) >= REGIME_V3_FROM
     v2 = str(day) >= REGIME_V2_FROM
     if v4:
-        normal_books = expiry_books = v4_books(day)
+        normal_books = expiry_books = tuple(lead if b == REGIME_V4_LEAD else b for b in v4_books(day)) + tuple(extra)
     elif v3:
         normal_books = REGIME_V3_BOOKS
         expiry_books = REGIME_V3_BOOKS
@@ -1008,15 +1014,15 @@ def regime_admit(day, m, trade, closed=None, now_s=None, enforce_circuit_breaker
     # account has taken a leader trade on the other side (or a winning one). Not a pause: the other side, and the two
     # other books, trade on. Earlier year, never used to tune it: 48 expiry days -741 -> -31, 135 normal days +249 ->
     # +321, a third fewer losing trades. Off: config.REGIME_SAME_SIDE_FROM = "9999-12-31".
-    if closed and book == REGIME_V4_LEAD and str(day) >= SAME_SIDE_FROM and not veto_off(day, "sameside"):
-        mine = [x for x in closed if x.get("src") == REGIME_V4_LEAD]
+    if closed and book == lead and str(day) >= SAME_SIDE_FROM and not veto_off(day, "sameside"):
+        mine = [x for x in closed if x.get("src") == lead]
         if mine and (mine[-1].get("pnl_rs") or 0) <= 0 and _side_of(mine[-1]) == _side_of(trade):
             return f"regime: same side after the leader's losing trade ({_side_of(trade)}; free after its next trade on the other side)"
 
     # 1 Dec (V4): the leader (c20_9y that day, ts_c20_9y since the evening) trades as itself. On 1 Dec the level-rejection gate below would have turned the book's
     # +132.8 % day into +16.5 % for the account; over the 17 live days it cost 52 points, on the replayed days it was
     # neutral (research/winners/pools.py). The two other books keep it.
-    if closed and not (v4 and book == REGIME_V4_LEAD):
+    if closed and not (v4 and book == lead):
         trig_t = now_s if now_s is not None else float(trade.get("trigger_t") or trade.get("t_in") or 0.0)
         # Gate 6: Resistance Rejection / Price Level Memory (+/- 5.0 pts within 45 min)
         # Prevents re-entering the same side at a price level that was just rejected
@@ -1105,6 +1111,39 @@ SHADOW_FILLERS = {"f1": (("spot_dc12_t12",), "R-028"),     # quiet breakout rete
 # sessions do, so the one that is not live always runs beside the one that is (docs/65 section 2c).
 ALT_LEADER = {"st15_c20_9y": "c20_9y", "c20_9y": "st15_c20_9y"}
 LEADER_SWAP = {"ts": lambda lead: "ts_c20_9y", "alt": lambda lead: ALT_LEADER.get(lead)}
+# 12 Dec (owner: "Yes, set them up"; docs/128, research/books12dec/suggest.py): two shadow accounts that are the LIVE
+# account with one difference each, under the live account's own admission (regime_admit), so their record builds
+# beside the real one on live fills. Neither trades the real account.
+#   "cy": plain c20_9y in the leader's place (ts_c20_9y's entries, the plain exits). On the 36 counted days the two
+#         are level; on the last 18 and on the 10 live days the plain exits made more. Ten live days: a lead.
+#   "p1": the forecast book p02_top1 added as one more main-family book, last on a same-tick tie. On the counted days
+#         it raised the plain-walk total on every split, with about twice the trades, and it is not known whether the
+#         forecast model had already seen the replayed days.
+# The older accounts conductor_alt and conductor_f5 do not answer these: they carry no admission rule, and since the
+# V4 leader "alt" has no other leader to swap in.
+# 13 Dec (owner: "Yes, add the shadow"; docs/132): "c9s" = the live account with c20_9s in the leader's place. The only
+#         change of the ten-agent study that beat today's four on all 36 days, on the 10 live days and with charges;
+#         in-sample (c20_9s made 3 Nov) and weaker on days 19-36. Judge it on new live days by the 7-test standard.
+REGIME_SHADOW = {"cy": {"lead": "c20_9y"}, "p1": {"extra": ("p02_top1",)}, "fl": {}, "c9s": {"lead": "c20_9s"}}
+# 12 Dec (owner: "Yes, build both"; docs/129 section 6): "fl" = the live account with ONE more decision, the switch.
+# While it holds a trade that is not the leader's, the held option can be sold UNDER its entry price, and the leader
+# signals the OTHER side, it sells the held trade and takes the leader's (Conductor._takeover does the sale and the
+# entry: the sale waits for the leader's own fill, needs a fresh quote, never in a blackout). On the 36 counted days
+# this happened 4 times (21, 22 Oct, 26 Nov, 10 Dec): all four held trades were pullback trades that went on to lose
+# about 10 %, sold at -1 to -3 % instead, and all four leader trades won; no trade that would have won was sold.
+# Four cases, one of them carrying most of the gain: a shadow account. The offline twin (account_sim) does not
+# switch: for this policy it gives the plain account.
+FLIP_POLICY = "fl"
+
+
+def flip_ok(pos, m, pe, px, lead=None):
+    """The switch's own condition, in one place: the leader's trigger, on the other side from the held trade, the held
+    trade not the leader's, and its sale price px under its entry. None of the four -> no switch."""
+    lead = lead or REGIME_V4_LEAD
+    if (m or {}).get("book") != lead or (pos or {}).get("src") == lead or px is None:
+        return False
+    a, b = _side_of(pos), _side_of(pe)
+    return bool(a and b and a != b and float(px) < float(pos["entry"]))
 
 
 # ── 16 Nov (docs/65): the bench ─────────────────────────────────────────────────────────────────────────────────────
@@ -1304,6 +1343,15 @@ def shadow_members(policy, members, order, day, name):
         return sorted(active_entries(load_pool(), V1_DAY, ""), key=lambda e: priority_key(e, order))
     if policy == "main":                                # 16 Nov (docs/65): the live pool's main family alone, no fillers
         return [m for m in ms if tier_of(m) == 1]
+    if policy in REGIME_SHADOW:                         # 12 Dec: the live pool, another leader or one more main-family book
+        spec = REGIME_SHADOW[policy]
+        new = spec.get("lead")
+        if new and new in order:
+            ms = [dict(m, book=new, note=f"{name}: {new} in the place of {REGIME_V4_LEAD} (docs/128)") if m.get("book") == REGIME_V4_LEAD else m
+                  for m in ms if m.get("book") != new]
+        more = [dict(row(b, "one more main-family book (docs/128)"), tier=1) for b in spec.get("extra", ())
+                if b in order and all(m.get("book") != b for m in ms)]
+        return [m for m in ms if tier_of(m) == 1] + more + [m for m in ms if tier_of(m) == 2]
     if policy in LEADER_SWAP:                           # 16 Nov: the live pool with another book in the leader's row
         old = next((m.get("book") for m in ms if tier_of(m) == 1), None)        # the live leader: the first main-family row
         new = LEADER_SWAP[policy](old)
@@ -1344,7 +1392,7 @@ class AdaptiveConductor(Conductor):
     def __init__(self, day, book_order, policy, name, **kw):
         super().__init__(day, book_order, name=name, **kw)
         if policy not in ("sidelock", "whipsaw", "prexp", "fade", "fadeonly", "normal_duo", "regime", "xswitch", "rtfirst", "v1", "main", "candidate", "avwap") + tuple(GUARDS) + tuple(SHADOW_FILLERS) \
-                + tuple(LEADER_SWAP):
+                + tuple(LEADER_SWAP) + tuple(REGIME_SHADOW):
             raise ValueError(f"unknown shadow Conductor policy {policy!r}")
         self.policy = policy
         self.members = shadow_members(policy, self.members, self.order, day, name)
@@ -1390,6 +1438,9 @@ class AdaptiveConductor(Conductor):
             return regime_admit(self.day, m, pe, closed=ts, now_s=ctx.get("now_s"))
         if self.policy == "normal_duo":
             return normal_duo_block(self.day, pe)
+        if self.policy in REGIME_SHADOW:                            # 12 Dec: the live account's admission, one difference
+            ts = [t for t in cb.trades if not t.get("adjustment")]
+            return regime_admit(self.day, m, pe, closed=ts, now_s=ctx.get("now_s"), **REGIME_SHADOW[self.policy])
         if self.policy == "avwap":                                  # 5 Dec: the live account's own admission, then the
             ts = [t for t in cb.trades if not t.get("adjustment")]  # leader only beside the five-day AVWAP
             no = regime_admit(self.day, m, pe, closed=ts, now_s=ctx.get("now_s"))
@@ -1489,6 +1540,9 @@ def offline_admit(policy):
             "regime": lambda trig, m, t, taken, books: regime_admit(
                 datetime.fromtimestamp(float(trig), config.IST).date().isoformat(), m, t, closed=taken, now_s=float(trig)),
             "avwap": _offline_avwap,
+            **{k: (lambda trig, m, t, taken, books, spec=spec: regime_admit(
+                datetime.fromtimestamp(float(trig), config.IST).date().isoformat(), m, t, closed=taken, now_s=float(trig), **spec))
+               for k, spec in REGIME_SHADOW.items()},
             "fade": lambda trig, m, t, taken, books: None,
             "fadeonly": lambda trig, m, t, taken, books: None, "xswitch": xswitch,
             "rtfirst": lambda trig, m, t, taken, books: None, "v1": lambda trig, m, t, taken, books: None,

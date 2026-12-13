@@ -1,0 +1,129 @@
+C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\arraylike.py:402: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+        set             x  y  n_days  n_obs  coef_per_sd      lo      hi  days_pos  days_n  sign_p  shuffle_p
+   disc/all  A_ln_gex_tot y1      23   1481       0.1732  0.0412  0.2987        14      23  0.4049     0.0267
+   disc/all  A_ln_gex_tot y2      23   1481      -0.0028 -0.0277  0.0298        13      23  0.6776     0.8233
+   disc/all    B_cp_share y1      23   1481      -0.1036 -0.1851  0.0058         8      23  0.2100     0.0633
+   disc/all    B_cp_share y2      23   1481       0.0185 -0.0049  0.0387        15      23  0.2100     0.1067
+   disc/all C1_book_share y1      23   1481       0.0826 -0.0404  0.1889        11      23  1.0000     0.1933
+   disc/all C1_book_share y2      23   1481       0.0068 -0.0207  0.0341        14      23  0.4049     0.6500
+   disc/all C2_flow_share y1      23   1481      -0.0316 -0.0914  0.1941         9      23  0.4049     0.6067
+   disc/all C2_flow_share y2      23   1481       0.0078 -0.0292  0.0308        11      23  1.0000     0.5667
+   disc/all   P_ret_sofar y1      23   1481      -0.1375 -0.2374 -0.0518         8      23  0.2100     0.0067
+   disc/all   P_ret_sofar y2      23   1481       0.0038 -0.0305  0.0267         9      23  0.4049     0.7900
+disc/normal  A_ln_gex_tot y1      18   1150       0.2186  0.1185  0.3685        11      18  0.4807     0.0133
+disc/normal  A_ln_gex_tot y2      18   1150      -0.0006 -0.0287  0.0432        11      18  0.4807     0.9667
+disc/normal    B_cp_share y1      18   1150      -0.1625 -0.2484 -0.0185         4      18  0.0309     0.0167
+disc/normal    B_cp_share y2      18   1150       0.0150 -0.0111  0.0388        11      18  0.4807     0.3233
+disc/normal C1_book_share y1      18   1150       0.1383 -0.0600  0.2508        10      18  0.8145     0.1233
+disc/normal C1_book_share y2      18   1150      -0.0079 -0.0283  0.0354        10      18  0.8145     0.6100
+disc/normal C2_flow_share y1      18   1150      -0.0539 -0.3575  0.2083         7      18  0.4807     0.5067
+disc/normal C2_flow_share y2      18   1150       0.0103 -0.0508  0.0864        11      18  0.4807     0.5400
+disc/normal   P_ret_sofar y1      18   1150      -0.1568 -0.2572 -0.0708         6      18  0.2379     0.0167
+disc/normal   P_ret_sofar y2      18   1150       0.0048 -0.0348  0.0256         8      18  0.8145     0.7567
+disc/expiry  A_ln_gex_tot y1       5    331      -0.2032 -0.3307  0.0077         1       5  0.3750        NaN
+disc/expiry  A_ln_gex_tot y2       5    331      -0.0614 -0.1117  0.0687         2       5  1.0000        NaN
+disc/expiry    B_cp_share y1       5    331       0.1042  0.0155  0.1780         4       5  0.3750        NaN
+disc/expiry    B_cp_share y2       5    331       0.0322 -0.0443  0.0614         4       5  0.3750        NaN
+disc/expiry C1_book_share y1       5    331      -0.0166 -0.1880  0.1098         1       5  0.3750        NaN
+disc/expiry C1_book_share y2       5    331       0.0333 -0.0667  0.0747         3       5  1.0000        NaN
+disc/expiry C2_flow_share y1       5    331       0.1186 -0.0454  0.2169         3       5  1.0000        NaN
+disc/expiry C2_flow_share y2       5    331       0.0145 -0.0963  0.0627         1       5  0.3750        NaN
+disc/expiry   P_ret_sofar y1       5    331      -0.0619 -0.3866  0.0832         2       5  1.0000        NaN
+disc/expiry   P_ret_sofar y2       5    331      -0.0027 -0.2018  0.0659         3       5  1.0000        NaN
+   held/all  A_ln_gex_tot y1      14    939      -0.0453 -0.2346  0.1989         8      14  0.7905     0.6833
+   held/all  A_ln_gex_tot y2      14    939       0.0717  0.0027  0.1115        10      14  0.1796     0.0000
+   held/all    B_cp_share y1      14    939      -0.0078 -0.1135  0.0888         8      14  0.7905     0.8467
+   held/all    B_cp_share y2      14    939       0.0047 -0.0215  0.0393        10      14  0.1796     0.8833
+   held/all C1_book_share y1      14    939      -0.0165 -0.1245  0.1384         6      14  0.7905     0.7700
+   held/all C1_book_share y2      14    939      -0.0040 -0.0238  0.0188         8      14  0.7905     0.6400
+   held/all C2_flow_share y1      14    939       0.0214 -0.5032  0.2328         4      14  0.1796     0.8800
+   held/all C2_flow_share y2      14    939       0.0284 -0.1051  0.0934        10      14  0.1796     0.1367
+   held/all   P_ret_sofar y1      14    939       0.0783 -0.1581  0.1808         7      14  1.0000     0.5067
+   held/all   P_ret_sofar y2      14    939       0.0045 -0.0348  0.0190         6      14  0.7905     0.7800
+held/normal  A_ln_gex_tot y1      11    732      -0.1350 -0.2187  0.2155         6      11  1.0000     0.0700
+held/normal  A_ln_gex_tot y2      11    732       0.0870 -0.0145  0.1459         8      11  0.2266     0.0000
+held/normal    B_cp_share y1      11    732      -0.0293 -0.1387  0.1048         6      11  1.0000     0.5333
+held/normal    B_cp_share y2      11    732      -0.0016 -0.0226  0.0545         8      11  0.2266     0.9633
+held/normal C1_book_share y1      11    732       0.0136 -0.1278  0.1404         5      11  1.0000     0.7800
+held/normal C1_book_share y2      11    732       0.0047 -0.0176  0.0252         8      11  0.2266     0.8800
+held/normal C2_flow_share y1      11    732      -0.1405 -0.8020  0.2396         3      11  0.2266     1.0000
+held/normal C2_flow_share y2      11    732      -0.0254 -0.1711  0.2661         8      11  0.2266     0.6600
+held/normal   P_ret_sofar y1      11    732      -0.0379 -0.2756  0.1313         3      11  0.2266     0.2000
+held/normal   P_ret_sofar y2      11    732      -0.0031 -0.0436  0.0151         4      11  0.5488     0.9067
+held/expiry  A_ln_gex_tot y1       3    207       0.0350 -0.5418  0.3245         1       3  1.0000        NaN
+held/expiry  A_ln_gex_tot y2       3    207       0.0547 -0.1276  0.0722         2       3  1.0000        NaN
+held/expiry    B_cp_share y1       3    207      -0.0262 -0.2348  0.0716         2       3  1.0000        NaN
+held/expiry    B_cp_share y2       3    207       0.0226 -0.0787  0.0360         2       3  1.0000        NaN
+held/expiry C1_book_share y1       3    207       0.0188 -0.3760  0.3752         1       3  1.0000        NaN
+held/expiry C1_book_share y2       3    207      -0.0321 -0.0632  0.0932         0       3  0.2500        NaN
+held/expiry C2_flow_share y1       3    207       0.0249 -0.2243  0.2596         3       3  0.2500        NaN
+held/expiry C2_flow_share y2       3    207       0.0436 -0.1182  0.0579         2       3  1.0000        NaN
+held/expiry   P_ret_sofar y1       3    207       0.1063 -0.6340  0.3493         3       3  0.2500        NaN
+held/expiry   P_ret_sofar y2       3    207       0.0268 -0.0264  0.1753         3       3  0.2500        NaN
+disc/normal B_cp_share with the day's return so far in the baseline: y1 coef -0.1958 [-0.2618, -0.0927]
+disc/normal B_cp_share with the day's return so far in the baseline: y2 coef 0.0164 [-0.0112, 0.0397]
+held/normal B_cp_share with the day's return so far in the baseline: y1 coef -0.0537 [-0.1592, 0.1086]
+held/normal B_cp_share with the day's return so far in the baseline: y2 coef -0.0034 [-0.0301, 0.0546]
+A_ln_gex_tot y1 extra R2 beyond baseline {'disc': np.float64(0.1373), 'held': np.float64(-0.0291)}
+A_ln_gex_tot y2 extra R2 beyond baseline {'disc': np.float64(0.0002), 'held': np.float64(-0.0042)}
+B_cp_share y1 extra R2 beyond baseline {'disc': np.float64(0.0491), 'held': np.float64(-0.043)}
+B_cp_share y2 extra R2 beyond baseline {'disc': np.float64(0.0103), 'held': np.float64(0.0036)}
+C1_book_share y1 extra R2 beyond baseline {'disc': np.float64(0.0312), 'held': np.float64(-0.0137)}
+C1_book_share y2 extra R2 beyond baseline {'disc': np.float64(0.0014), 'held': np.float64(-0.0002)}
+C2_flow_share y1 extra R2 beyond baseline {'disc': np.float64(0.0046), 'held': np.float64(-0.0191)}
+C2_flow_share y2 extra R2 beyond baseline {'disc': np.float64(0.0018), 'held': np.float64(0.0107)}
+P_ret_sofar y1 extra R2 beyond baseline {'disc': np.float64(0.0865), 'held': np.float64(-0.0825)}
+P_ret_sofar y2 extra R2 beyond baseline {'disc': np.float64(0.0004), 'held': np.float64(0.0012)}
+
+baseline-free description, discovery: mean y by tercile of x (terciles cut on discovery)
+A_ln_gex_tot disc
+     n  days  rv_iv     ac    eff
+0  494    12  0.515 -0.045  0.165
+1  493    13  0.532 -0.025  0.197
+2  494     8  0.602 -0.006  0.183
+A_ln_gex_tot held
+     n  days  rv_iv     ac    eff
+0  397     9  0.482  0.005  0.197
+1  229     6  0.573  0.001  0.170
+2  313     5  0.647 -0.006  0.175
+B_cp_share disc
+     n  days  rv_iv     ac    eff
+0  494    17  0.533 -0.032  0.190
+1  493    22  0.647 -0.034  0.188
+2  494    18  0.479 -0.009  0.167
+B_cp_share held
+     n  days  rv_iv     ac    eff
+0  144    11  0.606 -0.000  0.161
+1  418    14  0.592 -0.010  0.179
+2  377    13  0.498  0.011  0.195
+C1_book_share disc
+     n  days  rv_iv     ac    eff
+0  494    17  0.477 -0.019  0.186
+1  493    17  0.549 -0.039  0.179
+2  494    14  0.630 -0.017  0.179
+C1_book_share held
+     n  days  rv_iv     ac    eff
+0  406    10  0.485  0.004  0.196
+1  122    10  0.426 -0.036  0.149
+2  411    10  0.684  0.007  0.180
+C2_flow_share disc
+     n  days  rv_iv     ac    eff
+0  494    22  0.648 -0.052  0.180
+1  493    21  0.516 -0.013  0.167
+2  494    12  0.494 -0.011  0.198
+C2_flow_share held
+     n  days  rv_iv     ac    eff
+0  282    13  0.622 -0.008  0.194
+1  263    13  0.521  0.012  0.185
+2  394     9  0.532 -0.002  0.173
+P_ret_sofar disc
+     n  days  rv_iv     ac    eff
+0  494    18  0.676 -0.029  0.180
+1  493    21  0.563  0.003  0.176
+2  494    16  0.434 -0.049  0.189
+P_ret_sofar held
+     n  days  rv_iv     ac    eff
+0  388    12  0.549 -0.006  0.173
+1  350    12  0.645  0.021  0.191
+2  201     9  0.435 -0.023  0.188

@@ -1,0 +1,45 @@
+DISCOVERY: share of traded quantity that is a net OI change (floor on position-changing volume): mean 0.109, range 0.077-0.139
+  calls: buyer-signed share of signed volume when the index rose > 1 sd in 2 min 0.582, flat 0.479, fell 0.382; up > down on 23/23 days
+  puts: buyer-signed share of signed volume when the index rose > 1 sd in 2 min 0.390, flat 0.493, fell 0.587; up > down on 0/23 days
+HELD-BACK: share of traded quantity that is a net OI change (floor on position-changing volume): mean 0.113, range 0.083-0.133
+  calls: buyer-signed share of signed volume when the index rose > 1 sd in 2 min 0.582, flat 0.487, fell 0.380; up > down on 14/14 days
+  puts: buyer-signed share of signed volume when the index rose > 1 sd in 2 min 0.385, flat 0.488, fell 0.587; up > down on 0/14 days
+
+DISCOVERY normal: push UP minutes n=737: call net opening -21.52 cr (3/18 days +), put net opening +37.41 cr (18/18 days +) | push DOWN n=523: call +25.17 cr (18/18 days +), put -13.32 cr (6/18 days +) | no push: call +6.54, put +10.35
+    threatened side's OI falling (nop <= 0): up 69% of minutes, down 62%;  other side's OI rising: up 77%, down 79%
+DISCOVERY expiry: push UP minutes n=224: call net opening -56.67 cr (0/5 days +), put net opening +50.79 cr (5/5 days +) | push DOWN n=161: call +44.47 cr (5/5 days +), put -54.73 cr (0/5 days +) | no push: call +13.59, put +15.84
+    threatened side's OI falling (nop <= 0): up 88% of minutes, down 88%;  other side's OI rising: up 91%, down 91%
+HELD-BACK normal: push UP minutes n=471: call net opening -12.43 cr (5/11 days +), put net opening +20.25 cr (7/11 days +) | push DOWN n=388: call +27.33 cr (10/11 days +), put -13.47 cr (2/11 days +) | no push: call +11.24, put +8.35
+    threatened side's OI falling (nop <= 0): up 63% of minutes, down 67%;  other side's OI rising: up 62%, down 75%
+HELD-BACK expiry: push UP minutes n=74: call net opening -62.14 cr (1/3 days +), put net opening +69.22 cr (2/3 days +) | push DOWN n=91: call +56.40 cr (3/3 days +), put -55.15 cr (0/3 days +) | no push: call +27.86, put +4.42
+    threatened side's OI falling (nop <= 0): up 77% of minutes, down 92%;  other side's OI rising: up 86%, down 87%
+
+DISCOVERY normal: LIQUIDATION minus NEUTRAL nrange per day: mean -0.295, lower on 8/8 days (p=0.008); clock of LIQUIDATION minutes: quartiles [348 358 364] (minute of session)
+HELD-BACK normal: LIQUIDATION minus NEUTRAL nrange per day: mean -0.284, lower on 7/8 days (p=0.070); clock of LIQUIDATION minutes: quartiles [348 356 364] (minute of session)
+
+DISCOVERY round: breach30 ~ dist + mv15 + [sell-side resting grew]: effect +0.199 [+0.067,+0.345]
+DISCOVERY wall: breach30 ~ dist + mv15 + [sell-side resting grew]: effect -0.050 [-0.261,+0.170]
+HELD-BACK round: breach30 ~ dist + mv15 + [sell-side resting grew]: effect -0.018 [-0.158,+0.120]
+HELD-BACK wall: breach30 ~ dist + mv15 + [sell-side resting grew]: effect +0.064 [-0.166,+0.272]
+
+premium-response residual per minute as % of price, mean over days (res = all, e = strike-specific, |e| = its mean size):
+                        res_pct   e_pct  eabs_pct
+expiry_day side bucket                           
+False      c    atm     -0.0269 -0.0015    0.2579
+                itm     -0.0049  0.0024    0.1904
+                o13     -0.0488 -0.0052    0.4551
+                o4p     -0.0964 -0.0208    1.1115
+           p    atm     -0.0309 -0.0014    0.2598
+                itm     -0.0110 -0.0018    0.1989
+                o13     -0.0418  0.0049    0.4254
+                o4p     -0.0424  0.0310    0.9407
+True       c    atm      0.0019 -0.0306    0.8708
+                itm      0.0089  0.0077    0.3270
+                o13      0.0754  0.0033    2.9168
+                o4p      0.1613  0.2413    7.4108
+           p    atm      0.0073 -0.0135    0.8962
+                itm      0.0070  0.0072    0.3292
+                o13      0.0107 -0.0045    2.9472
+                o4p      0.1181  0.2151    7.1851
+
+episodes >= 10 minutes outside NEUTRAL/QUIET: 84 on 34 days; by regime: {'UP_SQUEEZE': 40, 'DN_SQUEEZE': 22, 'LIQUIDATION': 18, 'LEAN_BOTH': 2, 'DN_CHASE': 1, 'UP_CHASE': 1}

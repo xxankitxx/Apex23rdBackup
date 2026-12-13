@@ -1,0 +1,241 @@
+{
+ "desk": "flow",
+ "title": "Where new money went",
+ "readings": [
+  {
+   "id": "new_at_strike",
+   "title": "New contracts at your strikes",
+   "how": "Open contracts added today at the trade's own strike and the strike each side of it, on the trade's side against the other side, read once 15 minutes of the session have passed.",
+   "bins": [
+    {
+     "bin": "other_side",
+     "label": "far more new contracts on the other side",
+     "disc": {
+      "n": 49,
+      "lost": 22,
+      "sum": 233.8
+     },
+     "held": {
+      "n": 34,
+      "lost": 13,
+      "sum": 210.6
+     }
+    },
+    {
+     "bin": "leaning_other",
+     "label": "somewhat more on the other side (the ordinary picture)",
+     "disc": {
+      "n": 43,
+      "lost": 25,
+      "sum": 148.8
+     },
+     "held": {
+      "n": 24,
+      "lost": 16,
+      "sum": -129.1
+     }
+    },
+    {
+     "bin": "own_side",
+     "label": "as many or more on your own side",
+     "disc": {
+      "n": 46,
+      "lost": 16,
+      "sum": 470.2
+     },
+     "held": {
+      "n": 34,
+      "lost": 15,
+      "sum": 63.3
+     }
+    },
+    {
+     "bin": "none",
+     "label": "no reading yet (first 15 minutes)",
+     "disc": {
+      "n": 18,
+      "lost": 8,
+      "sum": 45.4
+     },
+     "held": {
+      "n": 9,
+      "lost": 0,
+      "sum": 175.5
+     }
+    }
+   ],
+   "note": "The two sets of days do not agree: on discovery days trades with new contracts on their own side did best (16 of 46 lost, +470), on held-back days the best group was the opposite one (13 of 34 lost, +211) and the own-side group made little (15 of 34 lost, +63). The middle group lost most in both sets, which has no sensible reason behind it, and the Leader book drives every row; this is a picture of where today's positions sit, with no lean to take from the count."
+  },
+  {
+   "id": "half_hour",
+   "title": "Last half hour, both sides",
+   "how": "The 30-minute percentage change in open contracts within 400 points of the index on the trade's side, minus the same on the other side, read once the session is 30 minutes old.",
+   "bins": [
+    {
+     "bin": "other_faster",
+     "label": "the other side grew faster (usual after the index went your way)",
+     "disc": {
+      "n": 42,
+      "lost": 18,
+      "sum": 135.8
+     },
+     "held": {
+      "n": 21,
+      "lost": 12,
+      "sum": 90.0
+     }
+    },
+    {
+     "bin": "level",
+     "label": "both sides about level",
+     "disc": {
+      "n": 46,
+      "lost": 24,
+      "sum": 272.0
+     },
+     "held": {
+      "n": 26,
+      "lost": 11,
+      "sum": 68.7
+     }
+    },
+    {
+     "bin": "own_faster",
+     "label": "your side grew faster (usual after the index went against you)",
+     "disc": {
+      "n": 37,
+      "lost": 14,
+      "sum": 338.3
+     },
+     "held": {
+      "n": 39,
+      "lost": 20,
+      "sum": -68.9
+     }
+    },
+    {
+     "bin": "none",
+     "label": "no reading yet (first 30 minutes)",
+     "disc": {
+      "n": 31,
+      "lost": 15,
+      "sum": 152.1
+     },
+     "held": {
+      "n": 15,
+      "lost": 1,
+      "sum": 230.4
+     }
+    }
+   ],
+   "note": "The record reversed: trades taken while their own side was growing faster were the best group on discovery days (14 of 37 lost, +338) and the worst on held-back days (20 of 39 lost, -69), and the Leader book alone makes both figures. Worth showing because it tells at a glance whether the money has already been rebuilt behind the index's last move; the trades with no reading yet (first half hour) lost 1 of 15 on held-back days and made +230, so the block is blank exactly where the account earned most."
+  },
+  {
+   "id": "crowd",
+   "title": "Is your option crowded",
+   "how": "Open contracts in the trade's own option as a percentage of all open contracts on its side within 400 points of the index.",
+   "bins": [
+    {
+     "bin": "thin",
+     "label": "thinly held (6 % or less)",
+     "disc": {
+      "n": 53,
+      "lost": 26,
+      "sum": 260.9
+     },
+     "held": {
+      "n": 34,
+      "lost": 14,
+      "sum": 234.9
+     }
+    },
+    {
+     "bin": "ordinary",
+     "label": "ordinary (6 to 9.5 %)",
+     "disc": {
+      "n": 49,
+      "lost": 18,
+      "sum": 389.3
+     },
+     "held": {
+      "n": 27,
+      "lost": 15,
+      "sum": 62.6
+     }
+    },
+    {
+     "bin": "crowded",
+     "label": "crowded (more than 9.5 %)",
+     "disc": {
+      "n": 54,
+      "lost": 27,
+      "sum": 248.0
+     },
+     "held": {
+      "n": 40,
+      "lost": 15,
+      "sum": 22.7
+     }
+    }
+   ],
+   "note": "No difference: about half the trades lost in every group on discovery days and about four in ten on held-back days, whether the option was thinly held or crowded. Thinly held options made the most on held-back days (+235 against +23 for crowded) but not on discovery days, and the Breakout book supplies most of the crowded held-back trades (14 of 40)."
+  },
+  {
+   "id": "in_money",
+   "title": "Rupees already in the money",
+   "how": "Rupees of open contracts already in the money on the trade's side as a share of the in-the-money rupees of calls and puts together.",
+   "bins": [
+    {
+     "bin": "other_side",
+     "label": "mostly on the other side (45 % or less yours)",
+     "disc": {
+      "n": 57,
+      "lost": 26,
+      "sum": 409.0
+     },
+     "held": {
+      "n": 38,
+      "lost": 16,
+      "sum": 204.2
+     }
+    },
+    {
+     "bin": "shared",
+     "label": "shared (45 to 80 % yours)",
+     "disc": {
+      "n": 38,
+      "lost": 12,
+      "sum": 415.0
+     },
+     "held": {
+      "n": 55,
+      "lost": 26,
+      "sum": -1.8
+     }
+    },
+    {
+     "bin": "own_side",
+     "label": "nearly all on your side (more than 80 %)",
+     "disc": {
+      "n": 61,
+      "lost": 33,
+      "sum": 74.2
+     },
+     "held": {
+      "n": 8,
+      "lost": 2,
+      "sum": 117.8
+     }
+    }
+   ],
+   "note": "On discovery days trades taken with nearly all the in-the-money rupees already on their own side were the poorest group (33 of 61 lost, +74), mostly the Breakout book (27 trades, 18 lost); on held-back days that state came up only 8 times (2 lost, +118), too few to count and pointing the other way. The discovery days were one long rise, which put most call purchases in that state, so the two sets are not alike and the record is no better than the books' own."
+  }
+ ],
+ "layout": "Head the block with one line in the trade's own words, for example 'Your 23,050 call: 8.2 % of the open calls near the index, 42 lakh new calls against 80 lakh new puts at your strikes today', because the eye should land first on the trade's own option and not on a market total. Under it, four short rows, one per reading: the title, the number, a three-step strip with the present step lit, and the sentence. Beside each row put the counted record of the lit step as two small pairs, discovery then held-back, written '22 lost, 27 won, +234' with the losers first, and print the note under the pair whenever the two sets disagree. Use one neutral colour for the lit step, never green or red, because no step here is good or bad. While the trade is held the numbers and sentences keep updating each minute, but the counted record stays the one for the state at entry and is labelled 'at entry'. Close the block with the fixed line 'This money follows the index, it does not lead it (37 days studied)'.",
+ "would_need": [
+  "Whether today's new contracts at the strike were opened by buyers or by writers: the feed gives only the net change in open contracts, so 'new money' here is new positions, not who is behind them.",
+  "The traded quantity at the trade's own strike over the last few minutes, to say how much of the trading was new positions and how much was positions changing hands (in the study only about 11 % of volume was a net change).",
+  "A strike-by-strike 30-minute change in open contracts: the live view keeps the 30-minute change for the whole side only, and the per-strike figure only as change since the first chain of the day.",
+  "Open contracts carried in from the previous session per strike, so that 'today' on the first day of an expiry week can be told apart from the book simply being built."
+ ]
+}

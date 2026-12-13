@@ -1,0 +1,127 @@
+principal components of the 30 OI variables (discovery): variance shares [0.264, 0.123, 0.091, 0.088, 0.068, 0.058]  sum 0.692
+  pc1: d_mi_15 +0.32, d_mi_30 +0.31, mp_gap -0.28, pain_tilt -0.26, wpnl_imb +0.25
+  pc2: d_oi_p_30 -0.49, d_oi_p_15 -0.47, d_oi_c_30 -0.29, d_worth_p_15 -0.29, d_worth_p_30 -0.29
+  pc3: d_worth_c_15 +0.40, d_worth_c_30 +0.37, wpnl_imb +0.32, d_worth_p_15 -0.32, pcr_oi -0.31
+  pc4: d_worth_c_15 +0.36, pcr_worth -0.32, d_oi_c_30 +0.32, pain_tilt +0.30, d_oi_c_15 +0.29
+  pc5: foi_30 +0.41, pwall_d +0.40, foi_15 +0.35, pcr_oi -0.34, gam +0.33
+  pc6: foi_signed_30 -0.41, foi_30 -0.37, foi_15 -0.34, gam +0.34, pwall_d +0.31
+
+oi: held-out log-likelihood per observation by number of states (5 folds of 23 discovery days)
+ K  ll_per_obs   gain     se      p  days_better
+ 1     -8.8269    NaN    NaN    NaN          NaN
+ 2     -8.3505 0.4764 0.1251 0.0010       0.7826
+ 3     -8.0997 0.2507 0.1147 0.0398       0.6957
+ 4     -7.6823 0.4174 0.1746 0.0258       0.6087
+ 5     -7.5545 0.1278 0.0755 0.1044       0.6087
+ 6     -7.3864 0.1681 0.1097 0.1395       0.6957
+ 7     -7.2792 0.1072 0.0732 0.1571       0.5652
+chosen K = 4
+
+=== oi: K = 4; state means in observation units (sd of discovery days), ordered by share of time
+    pc1   pc2   pc3   pc4   pc5   pc6  dwell_model_min
+0 -0.13 -0.09 -0.21  0.52  0.64  0.61            224.0
+1  0.14  0.05 -0.38  0.01 -0.67 -0.56             79.0
+2  0.74 -0.28  0.86 -0.59  0.43 -0.03            143.0
+3 -0.66  0.30  0.16 -0.27 -0.27 -0.01             32.0
+  state 0: gam +0.72, pain_tilt +0.63, pcr_worth -0.57, pwall_d +0.55, cwall_d +0.50, mp_gap +0.41
+  state 1: gam -0.61, pcr_oi +0.51, pwall_d -0.49, cwall_d -0.38, d_cc_15 -0.26, d_cc_30 -0.26
+  state 2: pain_tilt -1.14, wpnl_imb +1.13, mp_gap -1.04, pcr_worth +1.04, pcr_oi -0.84, gam +0.52
+  state 3: d_cc_30 +0.62, d_cc_15 +0.60, d_mi_30 -0.57, d_mi_15 -0.56, d_mp_30 +0.46, gam -0.44
+  disc: switches a day median 6 (min 1, max 10); distinct states a day median 3; share of the variance of the state indicator that is BETWEEN days: 0.46
+  disc: log-likelihood per observation -6.820
+  held: switches a day median 4 (min 2, max 18); distinct states a day median 3; share of the variance of the state indicator that is BETWEEN days: 0.42
+  held: log-likelihood per observation -6.727
+  refit on held-back days alone, states matched by means: correlation of matched state mean-vectors [-0.56, 0.76, 0.85, 0.39]; rms distance [0.61, 0.51, 0.33, 0.52] sd
+sample  state  share  days_present  n_runs  median_run_min  expiry_share  mean_minute  move_30_s  move_30_s_diff  move_30_s_p  abs_move_30_s_diff  abs_move_30_s_p  lrange_30_s_diff  lrange_30_s_p  eff_30_diff  eff_30_p  truth_up  truth_down  truth_range
+  disc      0  0.284            12      20            80.0         0.000      212.151      0.173           0.060        0.753               0.019            0.865            -0.148          0.152        0.039     0.195     0.390       0.193        0.417
+  disc      1  0.333            17      41            40.0         0.399      197.571      0.089           0.109        0.569              -0.075            0.398            -0.041          0.578       -0.009     0.680     0.365       0.318        0.318
+  disc      2  0.169             9      14            67.5         0.019      211.213      0.068           0.441        0.020               0.033            0.612             0.086          0.423       -0.016     0.413     0.168       0.295        0.537
+  disc      3  0.214            23      70            20.0         0.381      202.168     -0.040          -0.268        0.067               0.017            0.804             0.041          0.675        0.008     0.821     0.478       0.215        0.307
+  held      0  0.163             6      11            60.0         0.000      236.879      0.079          -0.322        0.327              -0.051            0.787            -0.109          0.310        0.016     0.725     0.376       0.274        0.350
+  held      1  0.325            12      27            35.0         0.354      200.653     -0.001          -0.169        0.455              -0.164            0.209            -0.104          0.293       -0.031     0.267     0.347       0.408        0.245
+  held      2  0.303            10      14            25.0         0.024      204.744      0.034           0.446        0.016               0.080            0.512             0.013          0.902        0.025     0.418     0.246       0.307        0.447
+  held      3  0.209            14      44            20.0         0.441      187.351     -0.018          -0.025        0.888               0.035            0.758             0.132          0.121       -0.024     0.349     0.381       0.450        0.168
+
+joint: held-out log-likelihood per observation by number of states (5 folds of 23 discovery days)
+ K  ll_per_obs   gain     se      p  days_better
+ 1    -13.5837    NaN    NaN    NaN          NaN
+ 2    -12.8433 0.7404 0.1471 0.0000       0.9565
+ 3    -12.1081 0.7352 0.1148 0.0000       0.9130
+ 4    -11.6586 0.4495 0.1662 0.0129       0.7391
+ 5    -11.6042 0.0545 0.1250 0.6673       0.5652
+ 6    -11.4691 0.1350 0.1395 0.3436       0.5652
+ 7    -11.4511 0.0181 0.0828 0.8292       0.4783
+chosen K = 4
+
+=== joint: K = 4; state means in observation units (sd of discovery days), ordered by share of time
+    pc1   pc2   pc3   pc4   pc5   pc6  p_ret15  p_ret30  p_lrv30  dwell_model_min
+0  0.01 -0.10 -0.06  0.46  0.94  0.69    -0.03    -0.05    -0.44            144.0
+1 -0.23 -0.03 -0.15  0.27 -0.52 -0.36     0.20     0.18    -0.10             40.0
+2  1.03  0.00 -0.02 -0.47 -0.13 -0.19    -0.81    -0.94     0.29             40.0
+3 -1.07  0.15  0.30 -0.28 -0.20 -0.05     0.85     1.09     0.36             28.0
+  state 0: pwall_d +0.85, gam +0.81, cwall_d +0.72, pcr_oi -0.60, pcr_worth -0.51, pain_tilt +0.44
+  state 1: pcr_oi +0.53, pwall_d -0.45, wpnl_imb -0.41, cwall_d -0.31, mp_gap +0.31, pain_tilt +0.27
+  state 2: pain_tilt -0.96, mp_gap -0.93, pcr_worth +0.84, d_mi_15 +0.80, wpnl_imb +0.80, d_mi_30 +0.78
+  state 3: d_mi_15 -0.97, d_mi_30 -0.93, d_cc_30 +0.86, d_cc_15 +0.84, d_mp_30 +0.70, d_oi_c_15 -0.69
+  disc: switches a day median 9 (min 1, max 18); distinct states a day median 3; share of the variance of the state indicator that is BETWEEN days: 0.30
+  disc: log-likelihood per observation -10.878
+  held: switches a day median 10 (min 3, max 16); distinct states a day median 4; share of the variance of the state indicator that is BETWEEN days: 0.21
+  held: log-likelihood per observation -10.636
+  refit on held-back days alone, states matched by means: correlation of matched state mean-vectors [0.28, 0.61, 0.94, 0.86]; rms distance [0.51, 0.39, 0.22, 0.51] sd
+sample  state  share  days_present  n_runs  median_run_min  expiry_share  mean_minute  move_30_s  move_30_s_diff  move_30_s_p  abs_move_30_s_diff  abs_move_30_s_p  lrange_30_s_diff  lrange_30_s_p  eff_30_diff  eff_30_p  truth_up  truth_down  truth_range
+  disc      0  0.225            12      23            45.0         0.000      212.297      0.072           0.121        0.681               0.214            0.180            -0.140          0.326        0.101     0.021     0.308       0.213        0.479
+  disc      1  0.278            20      68            22.5         0.236      211.859      0.163          -0.184        0.152               0.015            0.854             0.001          0.986        0.011     0.586     0.494       0.163        0.342
+  disc      2  0.284            20      66            25.0         0.280      195.511      0.087           0.277        0.027              -0.008            0.902             0.111          0.149       -0.032     0.096     0.149       0.458        0.393
+  disc      3  0.214            23      77            20.0         0.339      200.988     -0.022          -0.254        0.008              -0.053            0.437             0.003          0.972       -0.001     0.973     0.534       0.156        0.310
+  held      0  0.139             8      22            15.0         0.000      261.269     -0.381          -0.589        0.009              -0.049            0.639            -0.108          0.254       -0.015     0.556     0.187       0.284        0.530
+  held      1  0.295            13      43            20.0         0.105      218.702      0.216           0.208        0.267               0.031            0.663            -0.021          0.792        0.030     0.126     0.488       0.158        0.354
+  held      2  0.407            14      48            30.0         0.328      184.440     -0.027           0.166        0.059              -0.094            0.221             0.003          0.966       -0.031     0.058     0.145       0.598        0.257
+  held      3  0.159            13      38            15.0         0.312      183.149      0.056          -0.048        0.774               0.136            0.297             0.113          0.174        0.017     0.538     0.623       0.221        0.156
+
+price: held-out log-likelihood per observation by number of states (5 folds of 23 discovery days)
+ K  ll_per_obs   gain     se      p  days_better
+ 1     -4.1372    NaN    NaN    NaN          NaN
+ 2     -3.7758 0.3615 0.0266 0.0000       1.0000
+ 3     -3.4373 0.3385 0.0383 0.0000       0.9565
+ 4     -3.2769 0.1604 0.0499 0.0040       0.7391
+ 5     -3.1041 0.1728 0.0457 0.0010       0.7826
+ 6     -2.9928 0.1113 0.0344 0.0038       0.8261
+ 7     -2.8596 0.1332 0.0418 0.0043       0.7826
+chosen K = 7
+
+=== price: K = 7; state means in observation units (sd of discovery days), ordered by share of time
+   p_ret15  p_ret30  p_lrv30  dwell_model_min
+0     0.10     0.11    -0.67             33.0
+1    -0.62    -0.75    -0.23             26.0
+2     0.94     1.10    -0.04             25.0
+3     0.01     0.02     0.28             20.0
+4    -1.15    -1.47     0.85             30.0
+5     0.79     1.19     1.30             28.0
+6    -0.10    -0.19    -4.91             37.0
+  state 0: pwall_d +0.29, pain_tilt +0.22, d_oi_c_30 -0.21, d_worth_p_30 -0.17, d_oi_c_15 -0.16, cwall_d +0.15
+  state 1: d_worth_c_30 -0.67, d_mi_15 +0.56, d_worth_p_30 +0.55, d_mi_30 +0.51, pain_tilt -0.49, d_cc_30 -0.48
+  state 2: d_mi_15 -0.96, d_mi_30 -0.84, d_worth_p_30 -0.81, d_cc_15 +0.77, d_worth_c_30 +0.75, d_oi_c_15 -0.74
+  state 3: d_oi_c_30 +0.20, d_oi_c_15 +0.20, gam +0.16, pwall_d -0.14, d_mp_30 +0.13, d_oi_p_15 +0.12
+  state 4: d_mi_30 +1.11, d_mi_15 +1.11, d_worth_c_30 -1.03, d_pc_30 -0.98, d_worth_p_30 +0.78, pain_tilt -0.78
+  state 5: d_oi_p_30 +1.23, d_oi_p_15 +0.98, d_worth_c_30 +0.93, d_pc_30 +0.84, d_mi_30 -0.72, d_mi_15 -0.59
+  state 6: mp_gap +nan, pain_tilt +nan, wpnl_imb +nan, cwall_d +nan, pwall_d +nan, gam +nan
+  disc: switches a day median 15 (min 11, max 25); distinct states a day median 6; share of the variance of the state indicator that is BETWEEN days: 0.07
+  disc: log-likelihood per observation -2.595
+  held: switches a day median 18 (min 11, max 22); distinct states a day median 6; share of the variance of the state indicator that is BETWEEN days: 0.06
+  held: log-likelihood per observation -2.841
+  refit on held-back days alone, states matched by means: correlation of matched state mean-vectors [1.0, 1.0, 0.99, 0.98, 1.0, 0.95, 0.97]; rms distance [0.48, 0.36, 0.69, 0.24, 0.21, 0.44, 2.42] sd
+sample  state  share  days_present  n_runs  median_run_min  expiry_share  mean_minute  move_30_s  move_30_s_diff  move_30_s_p  abs_move_30_s_diff  abs_move_30_s_p  lrange_30_s_diff  lrange_30_s_p  eff_30_diff  eff_30_p  truth_up  truth_down  truth_range
+  disc      0  0.231            23      82            15.0         0.218      247.248      0.187           0.152        0.265              -0.071            0.282            -0.124          0.052       -0.006     0.598     0.406       0.144        0.450
+  disc      1  0.188            23      70            15.0         0.237      224.666      0.077           0.108        0.451              -0.027            0.733            -0.053          0.388       -0.017     0.388     0.114       0.425        0.462
+  disc      2  0.174            22      70            15.0         0.236      236.159      0.232          -0.013        0.910              -0.007            0.928            -0.010          0.799        0.007     0.692     0.717       0.087        0.196
+  disc      3  0.192            23      92            15.0         0.204      181.184      0.035          -0.046        0.672               0.094            0.098             0.050          0.268        0.019     0.138     0.365       0.224        0.411
+  disc      4  0.117            19      37            25.0         0.194      163.952      0.026           0.107        0.469              -0.040            0.560             0.080          0.198       -0.023     0.181     0.172       0.478        0.349
+  disc      5  0.089            19      27            25.0         0.218       94.296     -0.069          -0.365        0.042               0.083            0.371             0.156          0.167        0.017     0.675     0.366       0.232        0.401
+  disc      6  0.008             2       2            32.5         0.000      251.923     -1.284             NaN          NaN                 NaN              NaN               NaN            NaN          NaN       NaN     0.000       1.000        0.000
+  held      0  0.227            14      62            15.0         0.164      240.457      0.063           0.020        0.911               0.080            0.403             0.037          0.536        0.023     0.306     0.379       0.224        0.397
+  held      1  0.256            14      62            15.0         0.219      225.567      0.033           0.067        0.601              -0.062            0.467            -0.069          0.238       -0.006     0.763     0.150       0.510        0.340
+  held      2  0.144            11      39            10.0         0.108      217.410      0.219           0.109        0.510               0.139            0.444             0.046          0.640        0.039     0.271     0.727       0.079        0.194
+  held      3  0.195            14      57            15.0         0.218      195.745     -0.046          -0.078        0.505              -0.077            0.324            -0.024          0.695       -0.015     0.432     0.287       0.335        0.378
+  held      4  0.114            13      27            15.0         0.373      137.818     -0.185          -0.228        0.070              -0.133            0.302             0.027          0.789       -0.049     0.091     0.082       0.773        0.145
+  held      5  0.065            10      19            10.0         0.317      118.651     -0.029          -0.067        0.843               0.158            0.230             0.220          0.078        0.013     0.654     0.524       0.286        0.190
+  held      6  0.000             0       0             NaN           NaN          NaN        NaN             NaN          NaN                 NaN              NaN               NaN            NaN          NaN       NaN       NaN         NaN          NaN

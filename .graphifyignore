@@ -1,0 +1,31 @@
+# graphify reads code only here: no recorded market data, no broker keys, no generated output
+data/
+secrets/
+work/
+logs/
+graphify-out/
+apex/graphify-out/
+research/**/out/
+*.pkl
+*.parquet
+*.joblib
+*.json
+*.jsonl
+*.csv
+*.mp3
+*.wav
+# logs and lists are not documents
+log_*.txt
+requirements*.txt
+*.docx
+*.log
+docs/**/*.html
+# not project documents
+ind_*.pdf
+*.png
+research/**/*.txt
+apex/static/index.html
+CLAUDE.md
+
+# third-party skill library (reference text, not project code)
+agent-skills/

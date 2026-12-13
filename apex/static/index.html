@@ -85,7 +85,7 @@
   <div class="tradeflash" id="tradeflash" role="alert" aria-live="assertive" hidden></div>
   <!-- 10 Dec: the account's trade against every other book: which agree, which disagree, which are silent, and the
        counted win chance as that moves (apex/engine/agree.py, panels.js). Display only. /static/live/agree.json -->
-  <section class="agree" id="agree" aria-label="Who agrees with the trade">
+  <section class="agree" id="agree" hidden aria-label="Who agrees with the trade">
     <div class="sec-head"><h2>Who agrees with the trade <small>every other book, shadow books included · a counted win chance that moves with them · display only</small></h2><span id="agreehint"></span></div>
     <div id="agreebody"><p class="ph-none">No trade yet today.</p></div>
   </section>
@@ -99,6 +99,14 @@
   <section class="pos is-flat" id="posband" aria-label="Paper position">
     <div id="pos"></div>
     <span id="posann" class="sr-only" aria-live="polite"></span>
+  </section>
+
+  <!-- 13 Dec (report 131, section 15): the trade card. Shown only while a trade is held. Five desks read the money map
+       for this trade; beside each reading, what the account's past trades in the same state did. Display only:
+       apex/engine/tradecard, panels.js, /static/live/trade_card.json every 5 seconds. Nothing here trades. -->
+  <section class="tcard" id="tcard" aria-label="Trade card" hidden>
+    <div class="sec-head"><h2>Trade card <small id="tcardsub">what the chances are, and what five desks see · a record, not an instruction</small></h2><span id="tcardhint"></span></div>
+    <div id="tcardbody"></div>
   </section>
 
   <!-- 12 Nov: the held-trade card (filled by held.js when it is installed) and the forecast glance row. Both have fixed
@@ -204,6 +212,14 @@
     <div class="sec-head"><h2>Futures, last 5 minutes</h2><span id="tracehint"></span></div>
     <canvas id="futline" height="170"></canvas>
     <p id="futbook" class="small"></p>
+  </section>
+
+  <!-- 13 Dec: the open-interest money map: rupees standing at each strike, what the writers were paid, who is under
+       water, max pain (apex/engine/moneymap.py, panels.js). A PICTURE ONLY: on 37 taped days this money followed the
+       index and did not lead it (docs/131). Nothing here trades. /static/live/money_map.json -->
+  <section class="mmap" id="mmap" aria-label="Open-interest money map">
+    <div class="sec-head"><h2>OI money map <small>rupees standing at each strike · a picture of what has happened, not a forecast · display only</small></h2><span id="mmaphint"></span></div>
+    <div id="mmapbody"><p class="ph-none">Waiting for the first open-interest chain of the session.</p></div>
   </section>
 
   <!-- 6 Dec: every shadow book's trades today, book by book, with its counted record (panels.js). -->

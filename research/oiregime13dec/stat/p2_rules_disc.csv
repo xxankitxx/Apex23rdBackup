@@ -1,0 +1,16 @@
+rule,disc_refused,disc_losers,disc_winners,disc_sum_refused,disc_ci,disc_perm,disc_after
+r_b1_pe_in_state2,15,9,6,-40.2,-117..15,0.031,141 / 62 lost / 938
+r_b2_against_dir,30,11,19,274.6,55..586,0.729,126 / 60 lost / 624
+r_b3_quiet,132,58,74,844.6,168..1673,0.762,24 / 13 lost / 54
+r_b4_pcr_agrees,85,37,48,445.2,28..917,0.233,71 / 34 lost / 453
+r_b4x_pcr_disagrees,45,22,23,406.4,21..878,0.88,111 / 49 lost / 492
+r_c1_chase_ext,4,3,1,-14.1,-74..46,0.181,152 / 68 lost / 912
+r_c2_against_strong,1,0,1,18.2,0..55,0.794,155 / 71 lost / 880
+r_c3_wall_close,15,8,7,93.8,-40..263,0.467,141 / 63 lost / 804
+r_c4_pain_far,15,9,6,-12.3,-79..52,0.184,141 / 62 lost / 910
+r_c5_oi_build_against,22,10,12,282.8,9..601,0.951,134 / 61 lost / 615
+r_c6_joint_chase,49,24,25,166.0,-70..427,0.138,107 / 47 lost / 732
+r_c7_fwd_dear,23,9,14,116.3,-16..262,0.477,133 / 62 lost / 782
+r_c8_dead_tape,0,0,0,0.0,0..0,,156 / 71 lost / 898
+r_c9_covering_move,19,6,13,229.9,45..436,0.905,137 / 65 lost / 668
+r_c10_pcr_level_against,23,9,14,266.3,-35..606,0.906,133 / 62 lost / 632

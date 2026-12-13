@@ -1,0 +1,149 @@
+#### held: 243 events on 14 days.  smove_h in index points, mean of day means, 90% day-bootstrap, days>0/n
+defence rupee terciles (discovery): 5.57 and 12.56 crore of premium
+
+=== NORMAL DAYS ===
+-- A. is a wall different from any strike? (round-number placebo)
+  wall (rank 1-3), all                         ev  47 days 11 | break   40% reject   35% stall   25% (n 40) | h5:   +2.0 [  -2.7,  +6.9] 6/11 | h15:   -1.4 [  -7.8,  +4.7] 6/11 | h30:   +4.5 [  -3.0, +12.4] 7/11 | h60:   +2.4 [ -10.1, +14.5] 7/11 | rng30  66.2
+    the wall itself (rank 1)                   ev  18 days  8 | break   25% reject   44% stall   31% (n 16) | h5:   +6.7 [  -1.1, +14.7] 6/8 | h15:   -5.3 [ -13.6,  +3.8] 3/8 | h30:   +2.1 [ -12.3, +15.8] 5/8 | h60:  -10.1 [ -38.9, +24.1] 2/8 | rng30  56.2
+    wall on a 500 multiple                     ev   9 days  6 | break   14% reject   71% stall   14% (n 7) | h5:   +1.9 [  -9.8, +13.7] 3/6 | h15:   -3.2 [ -13.1,  +7.1] 2/6 | h30:  -17.5 [ -46.0,  +9.1] 3/6 | h60:  -38.3 [ -71.4,  -2.3] 1/6 | rng30  52.4
+  not a wall (rank 4+), round 100              ev  34 days  8 | break   43% reject   43% stall   14% (n 28) | h5:   -1.3 [  -8.5,  +5.6] 4/8 | h15:   -7.3 [ -19.1,  +3.0] 3/8 | h30:   +7.7 [ -15.4, +23.0] 6/7 | h60:  -10.9 [ -53.6, +25.2] 4/7 | rng30  85.2
+  not a wall (rank 4+), 50s only               ev  76 days 11 | break   39% reject   30% stall   31% (n 70) | h5:   -1.1 [  -4.0,  +2.1] 4/11 | h15:   -0.7 [  -6.0,  +4.9] 4/11 | h30:   +1.7 [  -3.9,  +7.4] 6/11 | h60:   -2.6 [ -10.0,  +5.0] 4/11 | rng30  65.4
+  not a wall (rank 6+), any                    ev  87 days 11 | break   40% reject   31% stall   29% (n 78) | h5:   -1.1 [  -5.2,  +2.8] 5/11 | h15:   -3.0 [  -8.6,  +2.1] 5/11 | h30:   +3.3 [  -4.6, +10.8] 7/10 | h60:   +0.5 [  -8.0,  +8.0] 6/10 | rng30  66.5
+  DIFF wall - nonwall round100                smove_15:  -3.19  90% [-10.28,  +7.74]  P(diff>0) 0.30
+  DIFF wall - nonwall round100                smove_30: -13.07  90% [-21.25,  -2.73]  P(diff>0) 0.02
+  DIFF wall - nonwall round100                smove_60:  -3.56  90% [-40.91, +32.53]  P(diff>0) 0.47
+  DIFF wall - nonwall round100                range_30: -14.42  90% [-28.24,  -1.09]  P(diff>0) 0.03
+  DIFF wall - nonwall round100                is_reject:  -0.08  90% [ -0.20,  +0.02]  P(diff>0) 0.10
+  DIFF wall - nonwall round100                is_break:  -0.03  90% [ -0.19,  +0.14]  P(diff>0) 0.40
+  DIFF wall - nonwall any                     smove_30:  -4.27  90% [-10.52,  +3.92]  P(diff>0) 0.18
+-- B. defence against capitulation AT WALLS
+  wall, defence                                ev  16 days  9 | break   40% reject   40% stall   20% (n 15) | h5:   -3.6 [ -13.8,  +5.6] 5/9 | h15:  -18.9 [ -32.6,  -5.3] 3/9 | h30:   +0.1 [ -14.2, +15.0] 4/9 | h60:  +25.5 [  +2.3, +55.4] 7/9 | rng30  75.6
+  wall, flat                                   ev  12 days  8 | break   27% reject   36% stall   36% (n 11) | h5:   +7.4 [  -1.0, +15.8] 5/8 | h15:  +15.5 [  +3.5, +28.9] 6/8 | h30:  +18.6 [  -3.7, +42.6] 5/8 | h60:  -11.5 [ -54.9, +36.5] 3/8 | rng30  48.8
+  wall, capitulation                           ev  19 days  9 | break   50% reject   29% stall   21% (n 14) | h5:   +4.9 [  -4.5, +15.3] 6/9 | h15:   +0.9 [ -11.6, +12.5] 4/9 | h30:   +4.8 [ -21.0, +31.8] 5/9 | h60:  +13.7 [ -17.7, +47.2] 4/8 | rng30  66.1
+  DIFF wall defence - wall capitulation       smove_5:  -4.56  90% [-18.00,  +6.57]  P(diff>0) 0.25
+  DIFF wall defence - wall capitulation       smove_15: -21.36  90% [-46.08,  +1.50]  P(diff>0) 0.06
+  DIFF wall defence - wall capitulation       smove_30: -12.51  90% [-35.52, +11.27]  P(diff>0) 0.20
+  DIFF wall defence - wall capitulation       smove_60: +19.06  90% [-24.20, +55.61]  P(diff>0) 0.77
+  DIFF wall defence - wall capitulation       range_30: +20.03  90% [-10.41, +39.98]  P(diff>0) 0.88
+  DIFF wall defence - wall capitulation       is_reject:  +0.11  90% [ -0.20,  +0.40]  P(diff>0) 0.72
+  DIFF wall defence - wall capitulation       is_break:  -0.10  90% [ -0.46,  +0.16]  P(diff>0) 0.25
+-- C. the same split at strikes that are NOT walls (placebo for B)
+  non-wall, defence                            ev  59 days 11 | break   31% reject   40% stall   29% (n 55) | h5:   -3.0 [  -6.1,  +0.1] 3/11 | h15:   -8.6 [ -15.8,  +0.1] 2/11 | h30:   -9.7 [ -17.3,  -2.2] 2/11 | h60:  -18.6 [ -32.0,  -6.9] 2/11 | rng30  75.0
+  non-wall, flat                               ev  21 days  9 | break   38% reject   29% stall   33% (n 21) | h5:   +2.6 [  -4.3,  +9.7] 5/9 | h15:  +24.2 [  +5.5, +42.7] 6/9 | h30:  +24.3 [  +6.1, +42.7] 7/9 | h60:  +18.7 [  -5.8, +43.3] 6/9 | rng30  61.2
+  non-wall, capitulation                       ev  30 days 11 | break   64% reject   23% stall   14% (n 22) | h5:   -0.1 [  -6.9,  +6.7] 6/11 | h15:   +2.0 [  -7.2, +10.9] 6/11 | h30:  +15.7 [  -7.1, +36.5] 7/10 | h60:  +11.7 [ -29.5, +49.8] 7/9 | rng30  82.4
+  DIFF nonwall defence - capitulation         smove_30: -32.83  90% [-57.09,  -4.96]  P(diff>0) 0.03
+-- D. dose: rupees of premium written in the 15 minutes (defence events, all strikes; then walls)
+  defence low  third (med  3.76 cr)            ev  34 days 11 | break   25% reject   38% stall   38% (n 32) | h5:   -3.4 [  -8.0,  +0.9] 4/11 | h15:  -10.7 [ -22.7,  +0.9] 3/11 | h30:   -6.5 [ -22.4,  +8.8] 6/11 | h60:  -14.0 [ -28.4,  -1.2] 4/11 | rng30  69.0
+  defence mid  third (med  9.06 cr)            ev  23 days 11 | break   40% reject   40% stall   20% (n 20) | h5:   -9.7 [ -20.8,  -1.0] 3/11 | h15:  -18.6 [ -35.5,  -1.0] 3/11 | h30:  -11.9 [ -31.0,  +5.8] 4/11 | h60:  -18.1 [ -47.6, +11.8] 3/11 | rng30  76.7
+  defence high third (med 21.46 cr)            ev  18 days  8 | break   39% reject   44% stall   17% (n 18) | h5:   +2.6 [ -15.3, +19.6] 5/8 | h15:  -10.4 [ -33.4, +12.6] 4/8 | h30:   -4.2 [ -28.8, +20.3] 3/8 | h60:  -15.6 [ -48.6, +16.0] 4/8 | rng30  77.1
+  wall defence, high third                     ev   4 days  3 | break  100% reject    0% stall    0% (n 4) | h5:  -16.8 [ -35.9,  +2.4] 1/3 | h15:  -18.8 [ -56.7, +19.1] 1/3 | h30:  -14.4 [ -28.3,  -0.5] 1/3 | h60:  +24.5 [  +3.2, +45.7] 2/3 | rng30  76.4
+  DIFF defence high - low third               smove_30: -23.63  90% [-50.27, +14.67]  P(diff>0) 0.14
+-- E. calls (forward coming up) and puts (coming down) apart, walls only
+  side c wall defence                          ev   7 days  6 | break   33% reject   50% stall   17% (n 6) | h5:   -9.4 [ -21.2,  +0.1] 2/6 | h15:  -36.3 [ -53.1, -19.3] 1/6 | h30:   +0.1 [ -32.4, +32.7] 3/6 | h60:  +27.8 [ -34.0, +87.4] 4/6 | rng30  83.4
+  side c wall capitulation                     ev  11 days  8 | break   29% reject   29% stall   43% (n 7) | h5:   +8.9 [  -4.5, +23.0] 5/8 | h15:   +0.1 [ -12.6, +12.1] 4/8 | h30:   -0.7 [ -29.7, +32.8] 4/7 | h60:  +12.0 [ -28.8, +59.1] 2/5 | rng30  59.2
+  side p wall defence                          ev   9 days  6 | break   44% reject   33% stall   22% (n 9) | h5:   +2.0 [ -10.0, +12.7] 4/6 | h15:   -2.8 [ -26.1, +20.7] 2/6 | h30:   -5.6 [ -14.9,  +4.5] 2/6 | h60:   +3.0 [ -25.8, +30.2] 3/6 | rng30  74.4
+  side p wall capitulation                     ev   8 days  5 | break   71% reject   29% stall    0% (n 7) | h5:   -5.3 [ -11.4,  +0.5] 2/5 | h15:   +5.8 [ -13.3, +23.8] 3/5 | h30:  +17.8 [  -2.4, +39.7] 3/4 | h60:   +5.8 [ -41.1, +53.0] 2/4 | rng30  66.2
+-- F. pre-touch speed (points gained toward the strike in the 15 minutes before the touch), by class, walls
+                 count  median  mean
+   cls                              
+   capitulation     19    46.9  48.8
+   defence          14    30.3  38.0
+   flat             12    30.1  40.8
+
+=== EXPIRY DAYS ===
+-- A. is a wall different from any strike? (round-number placebo)
+  wall (rank 1-3), all                         ev  52 days  3 | break   75% reject   25% stall    0% (n 40) | h5:   -1.9 [  -3.1,  -0.6] 0/3 | h15:   -2.1 [  -8.4,  +4.1] 1/3 | h30:   +3.2 [  -4.5, +10.8] 1/3 | h60:  +16.0 [  +1.0, +31.0] 2/3 | rng30  63.4
+    the wall itself (rank 1)                   ev  23 days  3 | break   74% reject   26% stall    0% (n 19) | h5:   -2.7 [  -5.4,  -0.1] 1/3 | h15:   -3.8 [ -13.4,  +5.7] 1/3 | h30:   +8.0 [ -14.6, +30.5] 2/3 | h60:  +28.2 [  -5.4, +61.8] 2/3 | rng30  63.4
+    wall on a 500 multiple                     ev  16 days  3 | break   77% reject   23% stall   -0% (n 13) | h5:   -6.2 [ -10.7,  -1.7] 1/3 | h15:   -5.1 [ -15.6,  +5.3] 1/3 | h30:   -1.7 [ -32.1, +28.8] 2/3 | h60:  +17.0 [ -23.0, +57.0] 2/3 | rng30  74.7
+  not a wall (rank 4+), round 100              ev  11 days  3 | break   64% reject   36% stall    0% (n 11) | h5:  +23.5 [ +13.0, +34.0] 3/3 | h15:  +16.6 [ -16.3, +49.5] 2/3 | h30:  +26.5 [ -11.5, +64.5] 2/3 | h60:  +15.8 [ -15.3, +46.8] 2/3 | rng30 100.2
+  not a wall (rank 4+), 50s only               ev  23 days  3 | break   59% reject   41% stall   -0% (n 22) | h5:   +3.5 [  -9.2, +16.1] 2/3 | h15:  -10.9 [ -24.9,  +3.1] 1/3 | h30:  -21.8 [ -36.6,  -7.0] 1/3 | h60:  -20.1 [ -51.2, +11.0] 1/3 | rng30  75.1
+  not a wall (rank 6+), any                    ev  25 days  3 | break   56% reject   44% stall   -0% (n 25) | h5:   +7.1 [  -0.2, +14.4] 2/3 | h15:  -14.4 [ -28.2,  -0.6] 1/3 | h30:  -16.4 [ -34.1,  +1.2] 1/3 | h60:  -11.7 [ -44.7, +21.3] 2/3 | rng30  97.2
+  DIFF wall - nonwall round100                smove_15:  -9.15  90% [-38.44,  +2.87]  P(diff>0) 0.15
+  DIFF wall - nonwall round100                smove_30: -10.92  90% [-56.04,  +9.83]  P(diff>0) 0.26
+  DIFF wall - nonwall round100                smove_60:  -4.84  90% [-36.57, +26.02]  P(diff>0) 0.40
+  DIFF wall - nonwall round100                range_30: -24.89  90% [-35.02,  -0.28]  P(diff>0) 0.04
+  DIFF wall - nonwall round100                is_reject:  -0.11  90% [ -0.14,  +0.23]  P(diff>0) 0.30
+  DIFF wall - nonwall round100                is_break:  +0.11  90% [ -0.23,  +0.14]  P(diff>0) 0.70
+  DIFF wall - nonwall any                     smove_30:  +4.36  90% [ -6.32, +25.88]  P(diff>0) 0.74
+-- B. defence against capitulation AT WALLS
+  wall, defence                                ev  23 days  3 | break   74% reject   26% stall    0% (n 19) | h5:   -3.5 [  -6.1,  -0.9] 1/3 | h15:   +2.5 [  +0.5,  +4.5] 2/3 | h30:  +11.0 [  +0.0, +22.0] 2/3 | h60:  +23.9 [  -2.2, +50.1] 2/3 | rng30  57.9
+  wall, flat                                   ev   8 days  3 | break   50% reject   50% stall    0% (n 8) | h5:   -7.1 [ -10.6,  -3.6] 0/3 | h15:  -20.5 [ -40.5,  -0.5] 1/3 | h30:   -9.1 [ -30.2, +12.0] 1/3 | h60:   +3.7 [ -30.8, +38.3] 2/3 | rng30  73.1
+  wall, capitulation                           ev  21 days  3 | break   92% reject    8% stall    0% (n 13) | h5:   +4.1 [  +1.4,  +6.8] 3/3 | h15:   -4.1 [  -8.9,  +0.7] 1/3 | h30:   -1.0 [  -6.9,  +5.0] 2/3 | h60:  +22.5 [  +5.7, +39.2] 2/3 | rng30  66.4
+  DIFF wall defence - wall capitulation       smove_5: -10.07  90% [-14.52,  -2.53]  P(diff>0) 0.00
+  DIFF wall defence - wall capitulation       smove_15:  +7.13  90% [ -0.84, +12.75]  P(diff>0) 0.85
+  DIFF wall defence - wall capitulation       smove_30:  +7.31  90% [ +3.94, +13.53]  P(diff>0) 0.97
+  DIFF wall defence - wall capitulation       smove_60: -15.59  90% [-15.78,  +7.48]  P(diff>0) 0.15
+  DIFF wall defence - wall capitulation       range_30:  +0.84  90% [ -4.03,  +7.37]  P(diff>0) 0.63
+  DIFF wall defence - wall capitulation       is_reject:  +0.19  90% [ -0.02,  +0.30]  P(diff>0) 0.85
+  DIFF wall defence - wall capitulation       is_break:  -0.19  90% [ -0.30,  +0.02]  P(diff>0) 0.15
+-- C. the same split at strikes that are NOT walls (placebo for B)
+  non-wall, defence                            ev  29 days  3 | break   61% reject   39% stall    0% (n 28) | h5:   +6.7 [  -2.8, +16.3] 2/3 | h15:   -5.2 [ -15.3,  +5.0] 1/3 | h30:  -12.6 [ -18.4,  -6.7] 0/3 | h60:  -11.2 [ -22.2,  -0.3] 1/3 | rng30  79.6
+  non-wall, flat                               ev   1 days  1 | break  100% reject    0% stall    0% (n 1) | h5:  +22.3 [ +22.3, +22.3] 1/1 | h15:  +51.1 [ +51.1, +51.1] 1/1 | h30:  +47.9 [ +47.9, +47.9] 1/1 | h60:  +91.7 [ +91.7, +91.7] 1/1 | rng30  99.8
+  non-wall, capitulation                       ev   4 days  1 | break   50% reject   50% stall    0% (n 4) | h5:  +14.2 [ +14.2, +14.2] 1/1 | h15:  +13.6 [ +13.6, +13.6] 1/1 | h30:  +36.1 [ +36.1, +36.1] 1/1 | h60:  +55.9 [ +55.9, +55.9] 1/1 | rng30 103.8
+  DIFF nonwall defence - capitulation         smove_30: -45.80  90% [-48.49, -42.02]  P(diff>0) 0.00
+-- D. dose: rupees of premium written in the 15 minutes (defence events, all strikes; then walls)
+  defence low  third (med  3.00 cr)            ev  14 days  3 | break   75% reject   25% stall    0% (n 12) | h5:   +4.5 [ -11.4, +20.4] 1/3 | h15:   +3.1 [  -5.6, +11.8] 2/3 | h30:  -16.4 [ -33.6,  +0.8] 1/3 | h60:  -15.4 [ -42.3, +11.6] 1/3 | rng30  66.4
+  defence mid  third (med  8.81 cr)            ev  15 days  3 | break   69% reject   31% stall    0% (n 13) | h5:   -4.3 [  -8.5,  -0.1] 1/3 | h15:   +5.3 [  -1.7, +12.2] 2/3 | h30:  +25.2 [  +9.5, +40.8] 3/3 | h60:  +31.2 [ +17.3, +45.2] 3/3 | rng30  79.3
+  defence high third (med 24.72 cr)            ev  23 days  3 | break   59% reject   41% stall   -0% (n 22) | h5:   +1.2 [  -3.1,  +5.5] 1/3 | h15:   -7.2 [ -14.8,  +0.3] 1/3 | h30:  -11.3 [ -16.5,  -6.0] 0/3 | h60:  -12.6 [ -22.3,  -3.0] 1/3 | rng30  79.6
+  wall defence, high third                     ev   8 days  3 | break   57% reject   43% stall    0% (n 7) | h5:  -10.1 [ -18.1,  -2.0] 1/3 | h15:   -0.4 [  -9.7,  +8.8] 1/3 | h30:  -10.2 [ -26.0,  +5.6] 1/3 | h60:  -32.9 [ -70.0,  +4.1] 1/3 | rng30  59.3
+  DIFF defence high - low third               smove_30:  -4.46  90% [-21.34, +26.90]  P(diff>0) 0.42
+-- E. calls (forward coming up) and puts (coming down) apart, walls only
+  side c wall defence                          ev  12 days  3 | break   67% reject   33% stall    0% (n 9) | h5:   -9.8 [ -16.0,  -3.7] 1/3 | h15:   -0.1 [  -1.3,  +1.1] 1/3 | h30:   -5.8 [ -26.9, +15.3] 1/3 | h60:  -24.2 [ -81.4, +33.1] 1/3 | rng30  77.5
+  side c wall capitulation                     ev   8 days  3 | break  100% reject    0% stall    0% (n 4) | h5:   +9.1 [  +5.2, +12.9] 3/3 | h15:  -12.8 [ -15.0, -10.6] 0/2 | h30:  -20.3 [ -45.6,  +5.0] 1/2 | h60:  -20.1 [ -76.6, +36.3] 1/2 | rng30  75.1
+  side p wall defence                          ev  11 days  2 | break   80% reject   20% stall    0% (n 10) | h5:   +0.8 [  -2.6,  +4.3] 1/2 | h15:   +5.9 [  -0.0, +11.8] 1/2 | h30:  +14.1 [  +9.4, +18.8] 2/2 | h60:  +32.7 [ +11.3, +54.2] 2/2 | rng30  51.0
+  side p wall capitulation                     ev  13 days  3 | break   89% reject   11% stall    0% (n 9) | h5:   -0.5 [  -1.3,  +0.3] 1/3 | h15:   +0.7 [  -7.4,  +8.8] 1/3 | h30:  +10.6 [  +3.9, +17.4] 3/3 | h60:  +37.1 [ +32.9, +41.3] 3/3 | rng30  52.7
+-- F. pre-touch speed (points gained toward the strike in the 15 minutes before the touch), by class, walls
+                 count  median  mean
+   cls                              
+   capitulation     21    42.3  43.2
+   defence          22    13.5  11.3
+   flat              8    16.4  24.3
+
+=== ALL DAYS ===
+-- A. is a wall different from any strike? (round-number placebo)
+  wall (rank 1-3), all                         ev  99 days 14 | break   57% reject   30% stall   13% (n 80) | h5:   +1.2 [  -2.7,  +5.3] 6/14 | h15:   -1.6 [  -7.0,  +3.6] 7/14 | h30:   +4.2 [  -2.0, +10.9] 8/14 | h60:   +5.3 [  -5.5, +16.0] 9/14 | rng30  66.1
+    the wall itself (rank 1)                   ev  41 days 11 | break   51% reject   34% stall   14% (n 35) | h5:   +4.1 [  -1.8, +10.5] 7/11 | h15:   -4.9 [ -12.0,  +3.0] 4/11 | h30:   +3.7 [  -9.1, +16.4] 7/11 | h60:   +0.3 [ -25.8, +28.9] 4/11 | rng30  59.9
+    wall on a 500 multiple                     ev  25 days  9 | break   55% reject   40% stall    5% (n 20) | h5:   -0.8 [  -8.8,  +7.8] 4/9 | h15:   -3.9 [ -11.6,  +4.4] 3/9 | h30:  -12.2 [ -34.6,  +9.8] 5/9 | h60:  -19.9 [ -50.9, +12.9] 3/9 | rng30  68.0
+  not a wall (rank 4+), round 100              ev  45 days 11 | break   49% reject   41% stall   10% (n 39) | h5:   +5.5 [  -2.7, +13.8] 7/11 | h15:   -0.8 [ -14.6, +14.4] 5/11 | h30:  +13.3 [  -6.4, +32.7] 8/10 | h60:   -2.9 [ -33.9, +24.3] 6/10 | rng30  89.3
+  not a wall (rank 4+), 50s only               ev  99 days 14 | break   43% reject   33% stall   24% (n 92) | h5:   -0.1 [  -4.3,  +4.1] 6/14 | h15:   -2.9 [  -9.0,  +3.5] 5/14 | h30:   -3.3 [ -10.8,  +3.4] 7/14 | h60:   -6.4 [ -17.2,  +3.3] 5/14 | rng30  67.2
+  not a wall (rank 6+), any                    ev 112 days 14 | break   44% reject   34% stall   22% (n 103) | h5:   +0.7 [  -3.3,  +4.7] 7/14 | h15:   -5.4 [ -11.7,  +0.6] 6/14 | h30:   -1.3 [ -10.1,  +6.7] 8/13 | h60:   -2.3 [ -14.2,  +8.0] 8/13 | rng30  72.0
+  DIFF wall - nonwall round100                smove_15:  -4.18  90% [-11.35,  +5.40]  P(diff>0) 0.20
+  DIFF wall - nonwall round100                smove_30: -12.83  90% [-23.46,  -1.69]  P(diff>0) 0.03
+  DIFF wall - nonwall round100                smove_60:  -2.21  90% [-31.33, +25.06]  P(diff>0) 0.48
+  DIFF wall - nonwall round100                range_30: -17.31  90% [-28.48,  -5.94]  P(diff>0) 0.01
+  DIFF wall - nonwall round100                is_reject:  -0.11  90% [ -0.17,  -0.03]  P(diff>0) 0.01
+  DIFF wall - nonwall round100                is_break:  +0.09  90% [ -0.07,  +0.20]  P(diff>0) 0.82
+  DIFF wall - nonwall any                     smove_30:  -2.46  90% [ -8.82,  +6.70]  P(diff>0) 0.32
+-- B. defence against capitulation AT WALLS
+  wall, defence                                ev  39 days 12 | break   59% reject   32% stall    9% (n 34) | h5:   -3.6 [ -11.1,  +3.4] 6/12 | h15:  -13.6 [ -25.6,  -2.8] 5/12 | h30:   +2.8 [  -8.8, +14.8] 6/12 | h60:  +25.1 [  +5.5, +49.0] 9/12 | rng30  70.7
+  wall, flat                                   ev  20 days 11 | break   37% reject   42% stall   21% (n 19) | h5:   +3.4 [  -3.3, +10.6] 5/11 | h15:   +5.7 [  -8.1, +19.8] 7/11 | h30:  +11.1 [  -7.8, +31.1] 6/11 | h60:   -7.3 [ -42.3, +29.5] 5/11 | rng30  55.8
+  wall, capitulation                           ev  40 days 12 | break   70% reject   19% stall   11% (n 27) | h5:   +4.7 [  -2.5, +12.5] 9/12 | h15:   -0.3 [  -9.6,  +8.7] 5/12 | h30:   +3.4 [ -15.6, +23.7] 7/12 | h60:  +16.1 [  -8.1, +41.8] 6/11 | rng30  66.1
+  DIFF wall defence - wall capitulation       smove_5:  -7.42  90% [-14.00,  +0.23]  P(diff>0) 0.06
+  DIFF wall defence - wall capitulation       smove_15:  -5.27  90% [-25.15,  +5.95]  P(diff>0) 0.25
+  DIFF wall defence - wall capitulation       smove_30:  -2.21  90% [-18.42,  +9.26]  P(diff>0) 0.41
+  DIFF wall defence - wall capitulation       smove_60:  +1.35  90% [-17.67, +30.48]  P(diff>0) 0.56
+  DIFF wall defence - wall capitulation       range_30:  +9.60  90% [ -6.14, +26.78]  P(diff>0) 0.85
+  DIFF wall defence - wall capitulation       is_reject:  +0.14  90% [ -0.04,  +0.30]  P(diff>0) 0.90
+  DIFF wall defence - wall capitulation       is_break:  -0.12  90% [ -0.32,  +0.06]  P(diff>0) 0.13
+-- C. the same split at strikes that are NOT walls (placebo for B)
+  non-wall, defence                            ev  88 days 14 | break   41% reject   40% stall   19% (n 83) | h5:   -0.9 [  -4.8,  +3.2] 5/14 | h15:   -7.8 [ -14.4,  -0.4] 3/14 | h30:  -10.3 [ -16.6,  -4.0] 2/14 | h60:  -17.0 [ -27.9,  -7.4] 3/14 | rng30  78.7
+  non-wall, flat                               ev  22 days 10 | break   41% reject   27% stall   32% (n 22) | h5:   +4.6 [  -2.6, +11.6] 6/10 | h15:  +26.9 [  +9.4, +44.0] 7/10 | h30:  +26.7 [  +9.5, +44.1] 8/10 | h60:  +26.0 [  +0.9, +50.7] 7/10 | rng30  62.5
+  non-wall, capitulation                       ev  34 days 12 | break   62% reject   27% stall   12% (n 26) | h5:   +1.1 [  -5.5,  +7.6] 7/12 | h15:   +3.0 [  -5.0, +11.1] 7/12 | h30:  +17.6 [  -3.4, +36.3] 8/11 | h60:  +16.2 [ -22.4, +52.2] 8/10 | rng30  85.3
+  DIFF nonwall defence - capitulation         smove_30: -35.60  90% [-54.55, -13.77]  P(diff>0) 0.01
+-- D. dose: rupees of premium written in the 15 minutes (defence events, all strikes; then walls)
+  defence low  third (med  3.53 cr)            ev  48 days 14 | break   39% reject   34% stall   27% (n 44) | h5:   -1.7 [  -7.1,  +4.1] 5/14 | h15:   -7.7 [ -17.8,  +2.0] 5/14 | h30:   -8.6 [ -22.3,  +4.0] 7/14 | h60:  -14.3 [ -27.3,  -2.0] 5/14 | rng30  67.3
+  defence mid  third (med  8.93 cr)            ev  38 days 14 | break   52% reject   36% stall   12% (n 33) | h5:   -8.6 [ -17.8,  -1.6] 4/14 | h15:  -13.5 [ -27.8,  +0.6] 5/14 | h30:   -3.9 [ -21.3, +11.8] 7/14 | h60:   -7.5 [ -33.7, +18.1] 6/14 | rng30  76.7
+  defence high third (med 24.11 cr)            ev  41 days 11 | break   50% reject   42% stall    8% (n 40) | h5:   +2.2 [ -10.4, +14.9] 6/11 | h15:   -9.5 [ -26.5,  +7.1] 5/11 | h30:   -6.1 [ -23.2, +11.8] 3/11 | h60:  -14.8 [ -38.7,  +8.0] 5/11 | rng30  79.1
+  wall defence, high third                     ev  12 days  6 | break   73% reject   27% stall   -0% (n 11) | h5:  -13.4 [ -26.2,  +0.0] 2/6 | h15:   -9.6 [ -35.7, +16.3] 2/6 | h30:  -12.3 [ -25.6,  +0.5] 2/6 | h60:   -4.2 [ -39.8, +24.9] 3/6 | rng30  74.1
+  DIFF defence high - low third               smove_30: -15.88  90% [-34.81,  +6.09]  P(diff>0) 0.12
+-- E. calls (forward coming up) and puts (coming down) apart, walls only
+  side c wall defence                          ev  19 days  9 | break   53% reject   40% stall    7% (n 15) | h5:   -9.5 [ -17.6,  -2.3] 3/9 | h15:  -24.2 [ -39.8, -10.7] 2/9 | h30:   -1.9 [ -24.1, +21.3] 4/9 | h60:  +10.5 [ -36.2, +59.4] 5/9 | rng30  79.6
+  side c wall capitulation                     ev  19 days 11 | break   55% reject   18% stall   27% (n 11) | h5:   +8.9 [  -0.9, +19.2] 8/11 | h15:   -2.5 [ -13.0,  +7.6] 4/10 | h30:   -5.1 [ -29.2, +21.7] 5/9 | h60:   +2.8 [ -33.2, +41.7] 3/7 | rng30  68.0
+  side p wall defence                          ev  20 days  8 | break   63% reject   26% stall   11% (n 19) | h5:   +1.7 [  -7.3, +10.0] 5/8 | h15:   -0.6 [ -18.1, +16.9] 3/8 | h30:   -0.7 [ -10.0,  +8.0] 4/8 | h60:  +10.5 [ -14.0, +32.5] 5/8 | rng30  59.9
+  side p wall capitulation                     ev  21 days  8 | break   81% reject   19% stall    0% (n 16) | h5:   -3.5 [  -7.8,  +0.4] 3/8 | h15:   +3.9 [  -8.1, +15.3] 4/8 | h30:  +14.7 [  +3.0, +27.3] 6/7 | h60:  +19.2 [  -7.6, +43.8] 5/7 | rng30  63.1
+-- F. pre-touch speed (points gained toward the strike in the 15 minutes before the touch), by class, walls
+                 count  median  mean
+   cls                              
+   capitulation     40    42.7  45.9
+   defence          36    15.8  21.7
+   flat             20    23.8  34.2

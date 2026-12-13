@@ -145,7 +145,7 @@ function connectState() {
     try {
       const d = JSON.parse(m.data);
       noteAges(d);
-      if (d.hb) { checkStale(); return; }
+      if (d.hb || nil(d.now)) { checkStale(); return; }
       S = d; render(S); checkStale();
     } catch (e) { console.log(e); }
   };
@@ -203,9 +203,52 @@ function updateDayRange() {
 
 let liveHoldBase = null;
 let liveHoldSince = 0;
+// 12 Dec (docs/130, apex/engine/winchance.py): the held trade's chance of ending in profit, from its book, the minutes
+// held and the gain on the bid now. 13 Dec: in the first minute the engine sends the book's own record as `p_show`
+// (`source` says which); an older engine sends only `p`. Shown as a half ring, with what it was counted on beneath.
+const winShown = (w) => (!w || (nil(w.p_show) && nil(w.p))) ? null : Number(nil(w.p_show) ? w.p : w.p_show);
+const prTone = (v) => nil(v) ? "none" : v < 40 ? "lo" : v < 60 ? "mid" : "hi";       // the colour of the numeral only
+const prInt = (x) => nil(x) ? "—" : Math.round(Number(x)).toLocaleString("en-IN");
+const prEsc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const prLbl = (t) => String(t ?? "").replace(/(^|\s)-(?=\d)/g, "$1−");            // the engine writes a plain hyphen for minus
+function winBadge(w) { const v = winShown(w); return v === null ? "Chance of ending in profit: not counted for this book" : `ENDS IN PROFIT NOW: ${fmt(v, 0)} IN 100`; }
+function winLine(w) {
+  const v = winShown(w);
+  if (v === null) return "";
+  if (w.source === "book record")
+    return `<span class="pr-basis">This book's record: <b>${winBook(w)}</b> taped trades</span>` +
+      `<span class="pr-check">The first minute shows the record; after that the reading moves with the trade</span>`;
+  const b = w.band;
+  return `<span class="pr-basis">Counted on <b>${nil(w.trades) ? "the" : prInt(w.trades)} taped trades</b>${nil(w.days) ? "" : `, ${prInt(w.days)} days`}</span>` +
+    (b ? `<span class="pr-check">Checked on unseen days: readings of ${b.lo} to ${b.hi} ended in profit <b>${fmt(b.happened, 0)} in 100</b> (${prInt(b.n)} readings)</span>` : "");
+}
+// the book's own record, losers first
+const winBook = (w) => (nil(w.book_n) || nil(w.book_won)) ? "not recorded" : `${prInt(w.book_n - w.book_won)} lost, ${prInt(w.book_won)} won of ${prInt(w.book_n)}`;
+function winTitle(w) {
+  if (winShown(w) === null) return "No count exists for this book: the table covers the account's four books only.";
+  return "The chance this trade ends in profit, from its book, the minutes held and the gain on the bid now. " +
+    `In the first minute it is the book's own share of winners (this book: ${winBook(w)} taped trades). Half way round the ring is 50 in 100.` +
+    (nil(w.brier) || nil(w.brier_flat) ? "" : ` On days the table had not seen, its error score was ${fmt(w.brier, 3)} against ${fmt(w.brier_flat, 3)} for one flat number (lower is better).`);
+}
+// the ring, the numeral and the line beneath: called once a second, writes only what changed
+function prGaugeSet(w) {
+  const g = E.hudgauge; if (!g || !g.isConnected) return;
+  const v = winShown(w), key = v === null ? "none" : `${Math.round(v)}|${w.source || ""}|${w.band ? w.band.lo : ""}`;
+  if (g.dataset.k === key) return;
+  const was = g.dataset.n;
+  g.dataset.k = key; g.dataset.n = v === null ? "" : String(Math.round(v)); g.dataset.tone = prTone(v);
+  g.title = winTitle(w);
+  if (E.hudarc) E.hudarc.style.strokeDasharray = `${v === null ? 0 : clamp(v, 0, 100)} 100`;
+  if (E.hudneedle) E.hudneedle.style.transform = `rotate(${(v === null ? 0 : clamp(v, 0, 100)) * 1.8}deg)`;
+  put(E.hudwinp, v === null ? "—" : fmt(v, 0));
+  put(E.hudbadge, winBadge(w));
+  if (E.hudwin) E.hudwin.innerHTML = v === null ? `<span class="pr-basis">Not counted for this book: the table covers the account's four books</span>` : winLine(w);
+  if (was && was !== g.dataset.n && Math.abs(Number(was) - Math.round(v ?? 0)) >= 5) pop(E.hudwinp);      // a jump of 5 or more flares once
+}
 function updateLiveHold() {
   if (!S || !S.pos || !E.poshold) return;
   const p = S.pos;
+  prGaugeSet(p.win_chance || null);
   let secs = p.hold_s;
   if (liveHoldBase !== null && liveHoldSince > 0) {
     secs = Math.max(0, liveHoldBase + Math.floor((Date.now() - liveHoldSince) / 1000));
@@ -214,6 +257,13 @@ function updateLiveHold() {
     secs = Math.max(0, curNow - inNow);
   }
   put(E.poshold, dur(secs));
+  // the card's own clock (the third way the race ends), beside the distance
+  const mins = ((p.conviction || {}).reach || {}).minutes;
+  if (E.hudclock && !nil(mins) && mins > 0 && !nil(secs)) {
+    put(E.hudclock, dur(Math.min(secs, mins * 60)));
+    const wd = clamp(secs / (mins * 60), 0, 1) * 100 + "%";
+    if (E.hudclockbar && E.hudclockbar.style.width !== wd) E.hudclockbar.style.width = wd;
+  }
 }
 setInterval(updateLiveHold, 1000);
 
@@ -316,7 +366,7 @@ function renderHeader(s, now) {
   }
 
   // ── VIX: violet → magenta by level; sub-line = day change and 5-min arrow in the tile hue ──
-  const vix = s.vix;
+  const vix = s.vix > 0 ? s.vix : null;
   if (H.vixOpen === undefined && !nil(vix)) H.vixOpen = vix;
   if (!nil(vix)) { H.vixBuf.push([now, vix]); while (H.vixBuf.length && now - H.vixBuf[0][0] > 300) H.vixBuf.shift(); }
   const v5 = H.vixBuf.length > 1 ? vix - H.vixBuf[0][1] : null;
@@ -366,7 +416,7 @@ function renderHeader(s, now) {
   const chipTxt = ({ PRE: "pre-open", CTS: "entries open", LATE: now < e1 ? "last entries" : "exits only", CAS: "auction", POST: "post", CLOSED: "closed" })[ph];
   if (ph !== "CAS" && /^CAS/.test(s.phase || "")) sub = `CAS · ${sub}`;   // CAS test: entries run into the auction; say so
   if (chip.textContent !== chipTxt) chip.textContent = chipTxt;
-  tc.title = `Engine clock · phase ${s.phase}${s.cas_test ? " (CAS test)" : ""} · entries ${w0}–${w1} · flatten ${hhmm(flat)}`;
+  tc.title = `Engine clock · phase ${s.phase || "—"}${s.cas_test ? " (CAS test)" : ""} · entries ${w0}–${w1} · flatten ${hhmm(flat)}`;
   chip.hidden = false;
   if ($("clocksub").textContent !== sub) $("clocksub").textContent = sub;
   const off = (119.4 * (1 - clamp(isNaN(frac) ? 0 : frac, 0, 1))).toFixed(1);
@@ -402,13 +452,13 @@ function render(s) {
     $("fut").title = "No Nifty futures trade yet today (futures open at 09:15). Until then the engine uses Nifty spot internally.";
     $("futchg").textContent = "no futures trade yet"; $("futchg").className = "q-chg";
   } else if (!nil(s.fut) && !(last[idOf("NIFTY|FUT")] > 0)) $("fut").textContent = fmt(s.fut);
-  if (futTraded && !nil(s.fut_prev) && !nil(s.fut)) { const c = s.fut - s.fut_prev; $("futchg").textContent = `${sgn(c)} (${sgn(c / s.fut_prev * 100)}%)`; $("futchg").className = "q-chg " + tone(c); }
+  if (futTraded && !nil(s.fut_prev) && !nil(s.fut)) { const fl = last[idOf("NIFTY|FUT")], c = (fl > 0 ? fl : s.fut) - s.fut_prev; $("futchg").textContent = `${sgn(c)} (${sgn(c / s.fut_prev * 100)}%)`; $("futchg").className = "q-chg " + tone(c); }
   if (s.book && !s.pos) {
     $("caplabel").textContent = "Paper capital";
     $("cap").textContent = inr(s.book.capital);
     const d = $("daypnl"); d.textContent = `${inr(s.book.pnl_rs)} today, ${sgn(s.book.pnl_pts)} points`; d.className = tone(s.book.pnl_rs); d.dataset.h = "";
   }
-  if (!nil(s.fut)) { futBuf.push([now, s.fut]); while (futBuf.length && now - futBuf[0][0] > 300) futBuf.shift(); }
+  if (!nil(s.fut)) { if (futBuf.length && now < futBuf[futBuf.length - 1][0]) futBuf.length = 0; futBuf.push([now, s.fut]); while (futBuf.length && now - futBuf[0][0] > 300) futBuf.shift(); }
   renderVerdict(s); renderLadder(s); renderPos(s, now);
   if (typeof renderVoice === "function") { try { renderVoice(s); } catch (e) { const v = $("voicecard"); if (v) v.textContent = "Voice panel error: " + e.message; } }   // voice.js (13 Nov)
   if (typeof renderCommentary === "function") renderCommentary(s, now);   // commentary.js (T09)
@@ -599,7 +649,7 @@ const pct = (x) => nil(x) ? "—" : Math.round(x * 100) + "%";
 const sinr = (x) => nil(x) ? "—" : (x > 0 ? "+" : "") + inr(x);
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dmy = (d) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ""); return m ? `${+m[3]} ${MON[+m[2] - 1]}` : (d || "—"); };
-const dur = (s) => (nil(s) || isNaN(s) || s < 0) ? "—" : s < 60 ? `${Math.round(s)}s` : s < 3600 ? `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, "0")}s` : `${Math.floor(s / 3600)}h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}m`;
+const dur = (s0) => { const s = Math.round(s0); return (nil(s0) || isNaN(s) || s < 0) ? "—" : s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s` : `${Math.floor(s / 3600)}h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}m`; };
 const code = (r) => { const w = (r || "").split(" "); return w[0] === "COUNCIL" && w[1] ? w[1] : w[0]; };
 const isStale = () => document.body.classList.contains("stale");
 let futId = -1, receipt = null, prevHad = null, bandMode = "";
@@ -709,6 +759,160 @@ function ratchetMapHtml(p, s) {
 }
 
 // ── template ────────────────────────────────────────────────────────────────
+// The race, set at entry: [label, chance in 100] for touch, target first, stop first. Where the counted correction
+// exists (chips_checked, docs/130) the corrected chance is the one shown, as before; the card's own figures go to the
+// tooltip and the fold. "Neither" is what is left of 100.
+function prRace(cv) {
+  const raw = cv.chips, ck = cv.chips_checked && cv.chips_checked.chips;
+  if (!raw || raw.length !== 3) return null;
+  const c = (i) => (ck && ck[i]) ? ck[i] : raw[i];
+  const touch = c(0), tgt = c(1), stop = c(2);
+  if (nil(tgt[1]) || nil(stop[1])) return null;
+  const s = clamp(Number(stop[1]), 0, 100), t = clamp(Number(tgt[1]), 0, 100);
+  return { touch, tgt, stop, s, t, none: Math.max(0, 100 - s - t), checked: !!ck };
+}
+function prRaceBasis(cv, race) {
+  const k = cv.chips_checked;
+  if (race.checked) return `Corrected on <b>${prInt(k.n)} taped trades</b>${nil(k.days) ? "" : `, ${prInt(k.days)} days`}`;
+  if (cv.probability_status === "first_passage_v3") return "Base rate from <b>two years of history</b>, not yet corrected on taped trades";
+  if (cv.probability_status === "first_passage_v3_shown") return "Base rate from <b>two years of history</b>, if held to the stop or the flatten";
+  return "A rough guide: this entry is outside what the history covered";
+}
+// Index points from entry to the target, and back to the stop: the reach card's own (delta and gamma at entry).
+function prDist(cv) {
+  const need = (cv.reach && cv.reach.need) || {};
+  const a = !nil(need["20"]) ? need["20"] : cv.premium_plan?.required_underlying_points?.["20"]?.["0.0"];
+  if (nil(a) || !(a > 0)) return null;
+  const b = (!nil(need.stop) && need.stop > 0) ? Number(need.stop) : null;
+  const lo = b === null ? Number(a) * 0.25 : b;                    // no stop distance: a quarter of the way shown behind entry
+  return { a: Number(a), b, lo, e: lo / (lo + Number(a)) * 100, card: !nil(need["20"]) };
+}
+function prGaugeSvg(v) {
+  const x = v === null ? 0 : clamp(v, 0, 100), arc = "M16 100 A84 84 0 0 1 184 100";
+  return `<svg class="pg-svg" viewBox="0 0 200 108" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="pgGrad" gradientUnits="userSpaceOnUse" x1="16" y1="0" x2="184" y2="0"><stop offset="0" class="pg-s0"/><stop offset=".5" class="pg-s1"/><stop offset="1" class="pg-s2"/></linearGradient></defs>
+          <path class="pg-track" d="${arc}" pathLength="100"/>
+          <path class="pg-scale" d="${arc}" pathLength="100"/>
+          <path class="pg-val" id="hudarc" d="${arc}" pathLength="100" style="stroke-dasharray:${x} 100"/>
+          <line class="pg-even" x1="100" y1="2" x2="100" y2="7"/>
+          <g class="pg-needle" id="hudneedle" style="transform:rotate(${x * 1.8}deg)"><circle cx="16" cy="100" r="5.5"/></g>
+        </svg>`;
+}
+function probHud(p) {
+  const cv = p.conviction || {}, rc = cv.reach || {}, w = p.win_chance || null, v = winShown(w);
+  const ls = p.live_status || getClientLiveStatus(p, p.entry, 0, 0);
+  const race = prRace(cv), dist = prDist(cv);
+  const tgtPct = "+20 %";
+
+  // 1. the hero
+  const heroHtml = `
+      <div class="hud-left">
+        <div class="pr-head"><span class="hud-subhead">Ends in profit</span><span class="pr-when live">now</span></div>
+        <div class="pg" id="hudgauge" data-tone="${prTone(v)}" data-n="${v === null ? "" : Math.round(v)}" title="${prEsc(winTitle(w))}">
+          ${prGaugeSvg(v)}
+          <div class="pg-read"><b class="pg-n" id="hudwinp">${v === null ? "—" : fmt(v, 0)}</b><span class="pg-of">in 100</span></div>
+          <span class="hud-badge" id="hudbadge">${winBadge(w)}</span>
+        </div>
+        <div class="pg-ends" aria-hidden="true"><span>0</span><span>100</span></div>
+        <div class="hud-win" id="hudwin">${v === null ? `<span class="pr-basis">Not counted for this book: the table covers the account's four books</span>` : winLine(w)}</div>
+      </div>`;
+
+  // 2. the race
+  let raceHtml;
+  if (race) {
+    const card = (nil(rc.p_stop_first) || !rc.p) ? "" : `The card as written at entry: stop first ${fmt(rc.p_stop_first, 0)}, target first ${fmt(rc.p["20"], 0)}, the clock ${fmt(rc.p_clock, 0)} in 100. `;
+    const tip = `${card}${race.checked ? "Shown here: the same chances after the correction counted on taped trades. " : ""}The middle is what is left of 100: neither the stop nor the target comes.`;
+    raceHtml = `
+        <div class="tug" id="hudtug" role="img" title="${prEsc(tip)}" aria-label="${prEsc(`${prLbl(race.stop[0])} ${fmt(race.s, 0)} in 100, neither ${fmt(race.none, 0)} in 100, ${race.tgt[0]} ${fmt(race.t, 0)} in 100`)}">
+          <div class="tug-seg stop" style="flex-grow:${Math.max(race.s, 1)}"><b id="hudp30">${fmt(race.s, 0)}</b></div>
+          <div class="tug-seg none" style="flex-grow:${Math.max(race.none, 1)}"><b id="hudpnone">${fmt(race.none, 0)}</b></div>
+          <div class="tug-seg tgt" style="flex-grow:${Math.max(race.t, 1)}"><b id="hudp20">${fmt(race.t, 0)}</b></div>
+        </div>
+        <div class="tug-lab" aria-hidden="true"><span class="l">${prLbl(race.stop[0])}</span><span class="m">Neither</span><span class="r">${race.tgt[0]}</span></div>
+        ${nil(race.touch[1]) ? "" : `<div class="pr-line" title="${prEsc(nil(rc.go_on_after_10) ? "The premium touches this gain at some point while the trade is held." : `Of the trades that touch +10 %, about ${fmt(rc.go_on_after_10, 0)} in 100 go on to +20 % (the card at entry).`)}">
+          <span>${race.touch[0].charAt(0) + race.touch[0].slice(1).toLowerCase()} on the way</span><i class="pr-mini"><i style="width:${clamp(race.touch[1], 0, 100)}%"></i></i>
+          <span class="fig"><b id="hudp10">${fmt(race.touch[1], 0)}</b><small>in 100</small></span></div>`}
+        <span class="pr-basis">${prRaceBasis(cv, race)}</span>`;
+  } else {
+    raceHtml = `<p class="pr-none">No counted odds for this entry: the card needs the entry price, the option's readings and 30 minutes of Nifty history.</p>
+        <b id="hudp10" hidden></b><b id="hudp20" hidden></b><b id="hudp30" hidden></b>`;
+  }
+
+  // 3. the distance
+  let distHtml;
+  if (dist) {
+    distHtml = `
+        <div class="dist-fig"><b class="hud-peak" id="hudpeak">${fmt(dist.a, 1)} pts</b><span>of Nifty, entry to the ${tgtPct} target</span></div>
+        <div class="dist-wrap" style="--e:${dist.e.toFixed(2)}%" title="How far Nifty has to travel with the trade for the premium to gain 20 %, and how far against it for the stop. Worked out once, at entry.">
+          <span class="dist-entry" aria-hidden="true">Entry</span>
+          <div class="dist" id="huddist"><i class="d-fill with" id="huddfill"></i>${dist.b === null ? "" : `<i class="d-mk stop"></i>`}<i class="d-mk entry"></i><i class="d-mk tgt"></i><i class="d-now" id="huddnow"></i></div>
+          <div class="dist-lab"><span class="l">${dist.b === null ? "" : `Stop −${fmt(dist.b, 1)}`}</span><span class="r">Target +${fmt(dist.a, 1)}</span></div>
+        </div>
+        <div class="dist-now" id="huddtxt" aria-live="off">Waiting for the index</div>
+        ${nil(rc.minutes) ? `<span class="hud-horizon">${cv.holding_horizon || ""}</span>` : `<div class="pr-line" title="${prEsc(cv.holding_horizon || "")}">
+          <span class="hud-horizon">Clock used</span><i class="pr-mini"><i id="hudclockbar" style="width:0%"></i></i>
+          <span class="fig"><b id="hudclock">—</b><small>of ${fmt(rc.minutes, 0)} min</small></span></div>`}
+        <span class="hud-elasticity">${prLbl(cv.trail_elasticity)}</span>
+        <span class="pr-basis">${dist.card ? "An estimate from how the option moved with Nifty at entry; time decay not counted" : "An estimate at entry, option pricing held steady"}</span>`;
+  } else {
+    distHtml = `<p class="pr-none">The distance to the target could not be worked out at entry.</p><b id="hudpeak" hidden></b>
+        <span class="hud-horizon">${cv.holding_horizon || ""}</span><span class="hud-elasticity">${prLbl(cv.trail_elasticity)}</span>`;
+  }
+
+  // the fold: every sentence the old block printed in the open
+  const k = cv.chips_checked;
+  const foldHtml = `
+    <details class="hud-fold">
+      <summary>How these were counted</summary>
+      <div class="hud-fold-body">
+        <b class="hud-directive" id="huddirective">${race ? "The card as written at entry: " : ""}${cv.directive || ""}</b>
+        <p class="hud-guidance" id="hudguidance">${cv.guidance_detail || ""}</p>
+        ${k && k.note ? `<p>${k.note}</p>` : ""}
+        ${v === null ? "" : `<p><b>Ends in profit:</b> ${winTitle(w)}</p>`}
+        ${cv.chips ? "" : `<p>Entry score ${cv.score ?? "—"} of 100 (a hand-written score, not a chance).</p>`}
+      </div>
+    </details>`;
+
+  return `
+  <div class="pb-hud ${cv.badge_class || "cv-trend"}">
+    <div class="hud-top">${heroHtml}
+      <div class="hud-mid">
+        <div class="pr-head"><span class="hud-subhead">Stop or target: which comes first</span><span class="pr-when">set at entry · in 100</span></div>${raceHtml}
+      </div>
+      <div class="hud-right">
+        <div class="pr-head"><span class="hud-subhead">How far it has to go</span><span class="pr-when">Nifty points</span></div>${distHtml}
+      </div>
+    </div>${foldHtml}
+    <div class="hud-bot">
+      <div class="hud-live-status">
+        <span class="hud-live-tag ${ls.status_tone || ls.tone || "neutral"}" id="hudlivetag">${ls.status_tag || ls.tag || "FRESH ENTRY"}</span>
+        <span class="hud-live-msg" id="hudlivemsg">${ls.live_msg || ls.msg || "Monitoring position."}</span>
+      </div>
+      <div class="hud-ratchet-map" id="hudratchetmap">${ratchetMapHtml(p, typeof S !== "undefined" ? S : null)}</div>
+    </div>
+  </div>`;
+}
+// the distance track, per state frame: where Nifty stands between the stop distance and the target distance
+function probTrack(s, p) {
+  if (!E.huddnow || !E.huddnow.isConnected) return;
+  const d = prDist(p.conviction || {}); if (!d) return;
+  const dir = p.dir || (p.rr === "CE" ? 1 : -1), onSpot = !nil(p.spot_in);
+  const base = onSpot ? p.spot_in : p.fut_in, now = onSpot ? (spotNow(s) ?? p.spot_now) : futNow(s);
+  let h;
+  if (nil(base) || nil(now)) h = "Waiting for the index";
+  else {
+    const m = (now - base) * dir, x = clamp((m + d.lo) / (d.lo + d.a), 0, 1) * 100, left = d.a - m;
+    E.huddnow.style.left = x + "%";
+    E.huddfill.style.left = Math.min(d.e, x) + "%"; E.huddfill.style.width = Math.abs(x - d.e) + "%";
+    const cls = "d-fill " + (m >= 0 ? "with" : "against"); if (E.huddfill.className !== cls) E.huddfill.className = cls;
+    const go = `<b class="${m >= 0 ? "with" : "against"}">${fmt(Math.abs(m), 1)} pts</b> ${m >= 0 ? "with" : "against"} the trade`;
+    h = left <= 0 ? `Nifty ${go} · the target distance is covered`
+      : (d.b !== null && m <= -d.b) ? `Nifty ${go} · past the stop distance`
+      : `Nifty ${go} · <b>${fmt(left, 1)}</b> to go`;
+  }
+  if (E.huddtxt.dataset.h !== h) { E.huddtxt.innerHTML = h; E.huddtxt.dataset.h = h; }
+}
+
 function bandTemplate(p, b) {
   const qty = p.qty || p.lots * LOT, dep = p.entry * qty, cap = nil(b.capital) ? 100000 : b.capital;
   const mid = (!nil(p.entry_bid) && !nil(p.entry_ask)) ? (p.entry_bid + p.entry_ask) / 2 : null;
@@ -718,56 +922,7 @@ function bandTemplate(p, b) {
   const ex = (cv && cv.explanation) || p.explanation || {};
   const ls = p.live_status || getClientLiveStatus(p, p.entry, 0, 0);
 
-  // 29 Nov (docs/118): with a reach card the three chips are the card's own (label, chance in 100), set at entry
-  const cvChip3 = (i, lbl, v) => (cv.chips && cv.chips[i]) ? [cv.chips[i][0], cv.chips[i][1]] : [lbl, v];
-  const c10 = cvChip3(0, "P(≥10%)", cv.p_10), c20 = cvChip3(1, "P(≥20%)", cv.p_20), c30 = cvChip3(2, "P(≥30%)", cv.p_30);
-  const needPts = (cv.reach && cv.reach.need && cv.reach.need['20'] != null) ? cv.reach.need['20'] : cv.premium_plan?.required_underlying_points?.['20']?.['0.0'];
-  const hudHtml = `
-  <div class="pb-hud ${cv.badge_class || 'cv-trend'}">
-    <div class="hud-top">
-      <div class="hud-left">
-        <div class="hud-tag-row">
-          <span class="hud-badge">${cv.badge || "HOLDING CONVICTION"}</span>
-          ${cv.chips ? "" : `<span class="hud-score">Score: <b>${cv.score ?? 50}</b>/100</span>`}
-        </div>
-        <b class="hud-directive" id="huddirective">${cv.directive || "HOLD FOR TARGET EXPANSION"}</b>
-        <span class="hud-guidance" id="hudguidance">${cv.guidance_detail || ""}</span>
-      </div>
-      <div class="hud-mid">
-        <span class="hud-subhead">${nil(cv.p_20) ? "TARGET ODDS NOT CALIBRATED" : (cv.probability_status === "first_passage_v3" ? "BASE RATE AT ENTRY (TWO YEARS OF HISTORY)" : (cv.probability_status === "first_passage_v3_shown" ? "BASE RATE AT ENTRY, IF HELD TO THE STOP OR THE FLATTEN" : "ROUGH GUIDE AT ENTRY (OUTSIDE WHAT THE HISTORY COVERED)"))}</span>
-        <div class="hud-triad">
-          <div class="triad-chip">
-            <span class="lbl">${c10[0]}</span>
-            <b class="val" id="hudp10">${nil(c10[1]) ? "Unavailable" : fmt(c10[1], 0) + (cv.chips ? " in 100" : "%")}</b>
-            <div class="triad-bar"><i style="width:${nil(c10[1]) ? 0 : Math.max(0, Math.min(100, c10[1]))}%"></i></div>
-          </div>
-          <div class="triad-chip">
-            <span class="lbl">${c20[0]}</span>
-            <b class="val" id="hudp20">${nil(c20[1]) ? "Unavailable" : fmt(c20[1], 0) + (cv.chips ? " in 100" : "%")}</b>
-            <div class="triad-bar"><i style="width:${nil(c20[1]) ? 0 : Math.max(0, Math.min(100, c20[1]))}%"></i></div>
-          </div>
-          <div class="triad-chip">
-            <span class="lbl">${c30[0]}</span>
-            <b class="val" id="hudp30">${nil(c30[1]) ? "Unavailable" : fmt(c30[1], 0) + (cv.chips ? " in 100" : "%")}</b>
-            <div class="triad-bar"><i style="width:${nil(c30[1]) ? 0 : Math.max(0, Math.min(100, c30[1]))}%"></i></div>
-          </div>
-        </div>
-      </div>
-      <div class="hud-right">
-        <span class="hud-subhead">${cv.chips ? "+20 % NEEDS (NIFTY POINTS)" : "+20% NEEDS (FLAT IV SCENARIO)"}</span>
-        <b class="hud-peak" id="hudpeak">${needPts != null ? fmt(needPts, 1) + ' pts' : 'Unavailable'}</b>
-        <span class="hud-horizon">${cv.holding_horizon || "Multi-minute hold"}</span>
-        <span class="hud-elasticity">${cv.trail_elasticity || "Standard leash"}</span>
-      </div>
-    </div>
-    <div class="hud-bot">
-      <div class="hud-live-status">
-        <span class="hud-live-tag ${ls.status_tone || 'neutral'}" id="hudlivetag">${ls.status_tag || "FRESH ENTRY"}</span>
-        <span class="hud-live-msg" id="hudlivemsg">${ls.live_msg || (cv.chips ? "" : cv.guidance_detail) || "Monitoring position."}</span>
-      </div>
-      <div class="hud-ratchet-map" id="hudratchetmap">${ratchetMapHtml(p, typeof S !== "undefined" ? S : null)}</div>
-    </div>
-  </div>`;
+  const hudHtml = probHud(p);
 
   const explHtml = `
   <details class="pb-expl" open>
@@ -795,9 +950,13 @@ function bandTemplate(p, b) {
     </div>
   </details>`;
 
+  // 12 Dec (owner: "the live panel still didn't show which book took the trade"): the book is named on the card itself
+  const srcBook = p.src || ((S && S.conductor) || {}).src || "";
+  const srcLine = `<div class="pb-book">Trade given by <b>${srcBook ? (typeof bookName === "function" ? bookName(srcBook) : srcBook) : "book not recorded"}</b></div>`;
   return `<div class="pb-open" data-rr="${p.rr}">
   <div class="pb-id">
     <div class="row"><span class="side">LONG</span><span class="k">${p.strike} ${p.rr}</span><span class="rr">${p.rr === "CE" ? "CALLS ▲" : "PUTS ▼"}</span></div>
+    ${srcLine}
     <div class="row"><span class="pb-tag" id="pbtag">FRESH ●</span><span class="exp">expiry <b>${dmy(p.expiry)}</b>${p.expiry === (S && S.now || "").slice(0, 10) ? " · <b>0DTE</b>" : ""}</span><span class="pb-frozen" id="pbfrozen"></span></div>
     <div class="pb-fill">${fill}in at <b>${p.time_in}</b>${nil(p.spot_in) ? "" : ` · spot <b>${fmt(p.spot_in, 1)}</b>`}${p.why ? ` · ${(p.why || "").replace(/^spot /, "")}` : ""}</div>
   </div>
@@ -838,7 +997,8 @@ function bandTemplate(p, b) {
 function bindBand() {
   for (const id of ["pbtag", "pbfrozen", "pospnl", "pospts", "posret", "railcap", "rail", "railseg", "railmid", "railarm", "railnow", "raill", "railm", "railr",
                     "pblock", "pbchips", "poslast", "pospeak", "posline", "gdelta", "gdelta2", "gtheta", "gtheta2", "giv", "giv2", "poshold", "poshold2", "posexit", "exittile",
-                    "huddirective", "hudguidance", "hudlivetag", "hudlivemsg", "hudpeak", "hudp10", "hudp20", "hudp30",
+                    "huddirective", "hudguidance", "hudlivetag", "hudlivemsg", "hudpeak", "hudp10", "hudp20", "hudp30", "hudbadge", "hudwin", "hudgauge", "hudarc", "hudneedle", "hudwinp", "hudpnone", "hudclock", "hudclockbar",
+                    "huddist", "huddfill", "huddnow", "huddtxt",
                     "stepsl", "stepcushion", "stepbe", "steprunner"]) E[id] = $(id);
 }
 
@@ -885,14 +1045,11 @@ function renderPos(s, now) {
   const ltp = last[p.id] ?? p.last;
   if (key !== posKey) {
     const fresh = prevHad === false;               // we saw it flat, then saw it open: a real entry
-    const prevBest = st.bestPx;
-    const sameTrade = posKey && posKey.startsWith(p.key);
     posKey = key; pnlBuf.length = 0; receipt = null; tz.cur = tz.cand = ""; bandMode = "";
     st.state = "fresh"; st.nearSince = 0; st.nearOff = 0; st.peakSeen = -1e9; st.bestSeen = -1e9;
     st.bestPx = -1e9; st.rail = null;
     // Monotonic non-decreasing best: NEVER drop an established peak across frames
     st.bestPx = Math.max(
-      sameTrade ? prevBest : -1e9,
       p.best_prem || 0,
       p.entry + (p.peak_pts || 0),
       Number.isFinite(ltp) ? ltp : -1e9,
@@ -922,7 +1079,7 @@ function renderPos(s, now) {
   // greeks now vs entry
   const g = p.g || {}, qty = p.qty || p.lots * LOT;
   put(E.gdelta, nil(g.delta) ? "—" : fmt(Math.abs(g.delta), 2));
-  put(E.gdelta2, nil(g.delta) || nil(p.delta_in) ? `at entry ${fmt(Math.abs(p.delta_in || 0), 2)}` : `${sgn(Math.abs(g.delta) - Math.abs(p.delta_in), 2)} since entry (${fmt(Math.abs(p.delta_in), 2)})`);
+  put(E.gdelta2, nil(g.delta) || nil(p.delta_in) ? `at entry ${(nil(p.delta_in) ? "—" : fmt(Math.abs(p.delta_in), 2))}` : `${sgn(Math.abs(g.delta) - Math.abs(p.delta_in), 2)} since entry (${fmt(Math.abs(p.delta_in), 2)})`);
   put(E.gtheta, nil(g.theta_min) ? "—" : `${sgn(g.theta_min, 3)}`);
   put(E.gtheta2, nil(g.theta_min) ? "—" : `${inr(g.theta_min * qty)}/min · ${inr(g.theta_min * qty * 60)}/hr at this size`);
   put(E.giv, nil(g.iv) ? "—" : fmt(g.iv, 1));
@@ -930,6 +1087,7 @@ function renderPos(s, now) {
   E.giv.className = nil(g.iv) || nil(p.iv_in) ? "" : tone(g.iv - p.iv_in);           // IV up helps a long option
   E.gdelta.className = nil(g.delta) || nil(p.delta_in) ? "" : tone(Math.abs(g.delta) - Math.abs(p.delta_in));
   const rl = renderRail(s, p);                   // {near, locked, lock}
+  probTrack(s, p);
   // the profit lock (engine lock_* fields): one gold row under the rail
   let lk = "";
   const cr = p.rules && p.rules.book === "council" ? p.rules : null;
@@ -939,7 +1097,7 @@ function renderPos(s, now) {
   } else if (p.lock_armed) {
     lk = `<span class="lk">LOCK ${sgn(p.lock_pct, 0)} %${nil(p.lock_floor) ? "" : ` <small>· floor ${fmt(p.lock_floor)}</small>`}</span>` +
       `<span>${nil(p.lock_trail_pct) ? "" : `trails ${fmt(p.lock_trail_pct, 0)} % off the best`}${nil(p.best_prem) ? "" : ` ${fmt(p.best_prem)}`}${p.lock_armed_at ? ` · armed ${p.lock_armed_at}` : ""}</span>`;
-  } else if (!nil(p.lock_pct)) {
+  } else if (p.lock_pct > 0) {
     lk = `<span class="lk armed-not">LOCK ARMS AT ${sgn(p.lock_pct, 0)} %</span><span>${nil(p.ret_pct) ? "" : `premium ${sgn(p.ret_pct, 1)} % now`}</span>`;
   }
   if (E.pblock.dataset.h !== lk) { E.pblock.innerHTML = lk; E.pblock.dataset.h = lk; E.pblock.hidden = !lk; }
@@ -1057,7 +1215,7 @@ function livePos(ltp, force) {
   const band = $("posband");
   if (band.dataset.state !== state) { band.dataset.state = state; if (state === "locked" || state === "near") pop(E.pbtag); }
   band.classList.toggle("t-up", tz.cur === "up"); band.classList.toggle("t-down", tz.cur === "down"); band.classList.toggle("near", !!rl.near);
-  const lockTag = p.lock_armed ? `LOCKED ${sgn(p.lock_pct, 0)} %${nil(p.lock_floor) ? "" : ` · FLOOR ${fmt(p.lock_floor)}`}` : `LOCKED ${sgn(rl.lock, 1)} ${p.on_spot === false ? "FUT" : "SPOT"} PTS`;
+  const lockTag = p.lock_armed ? `LOCKED ${sgn(p.lock_pct, 0)} %${nil(p.lock_floor) ? "" : ` · FLOOR ${fmt(p.lock_floor)}`}` : `LOCKED ${sgn(rl.lock, 1)} ${p.rules && p.rules.book === "council" ? "PREMIUM" : p.on_spot === false ? "FUT" : "SPOT"} PTS`;
   put(E.pbtag, { pending: `EXIT PENDING · ${code((p.pending || {}).reason)}`, near: `NEAR ${rl.lock !== null && rl.lock !== undefined ? "TRAIL" : "STOP"} ⚠`,
                  locked: lockTag, profit: "IN PROFIT ▲", loss: "IN LOSS ▼", fresh: "FRESH ●", flat: "AT ENTRY ●" }[state]);
   // header: equity marked to market, one number with the band
@@ -1273,7 +1431,7 @@ function drawOI(s) {
   if (!rows.length) { g.fillStyle = C.mist; g.font = `500 14px ${NUMF}`; g.fillText("Waiting for the option chain", 10, 24); return; }
   const mid = w / 2, half = mid - 34, mx = Math.max(...rows.map(r => Math.max(r[1], r[2])), 1);
   const rowH = (h - 20) / rows.length, top = 10;
-  const walls = new Set([...(pr.walls_up || []), ...(pr.walls_dn || [])].map(x => x[0]));
+  const wUp = new Set((pr.walls_up || []).map(x => x[0])), wDn = new Set((pr.walls_dn || []).map(x => x[0]));
   const Y = (k) => { // strike -> y by interpolation over the rows (rows are descending)
     if (k >= rows[0][0]) return top + rowH / 2; if (k <= rows[rows.length - 1][0]) return top + rowH * (rows.length - .5);
     for (let i = 0; i < rows.length - 1; i++) if (k <= rows[i][0] && k >= rows[i + 1][0]) return top + rowH * (i + .5 + (rows[i][0] - k) / (rows[i][0] - rows[i + 1][0]));
@@ -1282,23 +1440,23 @@ function drawOI(s) {
   rrect(g, mid - 27, top, 54, rowH * rows.length, 6); g.fillStyle = alpha(C.card, .95); g.fill(); g.strokeStyle = alpha(C.line, .8); g.lineWidth = 1; g.stroke();
   g.textAlign = "center";
   rows.forEach(([k, ce, pe, cec, pec], i) => {
-    const y = top + i * rowH, bh = Math.max(4, rowH - 7), isW = walls.has(k), rr = Math.min(3, bh / 2);
+    const y = top + i * rowH, bh = Math.max(4, rowH - 7), isWc = wUp.has(k), isWp = wDn.has(k), isW = isWc || isWp, rr = Math.min(3, bh / 2);
     g.fillStyle = alpha(C.shelf, .28);
     rrect(g, mid - 30 - half, y + 3, half, bh, rr); g.fill(); rrect(g, mid + 30, y + 3, half, bh, rr); g.fill();
-    const pEnd = alpha(C.down, isW ? 1 : .62); const pw = pe / mx * half;      // puts: PE colour
-    const cEnd = alpha(C.up, isW ? 1 : .62); const cw = ce / mx * half;        // calls: CE colour
+    const pEnd = alpha(C.down, isWp ? 1 : .62); const pw = pe / mx * half;      // puts: PE colour
+    const cEnd = alpha(C.up, isWc ? 1 : .62); const cw = ce / mx * half;        // calls: CE colour
     if (pw >= .5) {                                 // puts: PE colour, brightening toward the bar's end; walls solid and lit
       const pg = g.createLinearGradient(mid - 30, 0, mid - 30 - pw, 0);
-      pg.addColorStop(0, alpha(C.down, isW ? .78 : .28)); pg.addColorStop(1, pEnd);
-      g.fillStyle = pg; if (isW) lit(g, C.down, 8, .5); rrect(g, mid - 30 - pw, y + 3, pw, bh, rr); g.fill(); unlit(g);
+      pg.addColorStop(0, alpha(C.down, isWp ? .78 : .28)); pg.addColorStop(1, pEnd);
+      g.fillStyle = pg; if (isWp) lit(g, C.down, 8, .5); rrect(g, mid - 30 - pw, y + 3, pw, bh, rr); g.fill(); unlit(g);
     }
     if (cw >= .5) {                                 // calls: CE colour
       const cg = g.createLinearGradient(mid + 30, 0, mid + 30 + cw, 0);
-      cg.addColorStop(0, alpha(C.up, isW ? .78 : .28)); cg.addColorStop(1, cEnd);
-      g.fillStyle = cg; if (isW) lit(g, C.up, 8, .5); rrect(g, mid + 30, y + 3, cw, bh, rr); g.fill(); unlit(g);
+      cg.addColorStop(0, alpha(C.up, isWc ? .78 : .28)); cg.addColorStop(1, cEnd);
+      g.fillStyle = cg; if (isWc) lit(g, C.up, 8, .5); rrect(g, mid + 30, y + 3, cw, bh, rr); g.fill(); unlit(g);
     }
-    g.fillStyle = alpha(C.ink, .9); if (pec) { g.fillRect(mid - 30 - Math.abs(pec) / mx * half, y + rowH - 4, Math.abs(pec) / mx * half, 2); }
-    if (cec) { g.fillRect(mid + 30, y + rowH - 4, Math.abs(cec) / mx * half, 2); }
+    if (pec) { g.fillStyle = alpha(pec > 0 ? C.ink : C.mist, .9); g.fillRect(mid - 30 - Math.abs(pec) / mx * half, y + rowH - 4, Math.abs(pec) / mx * half, 2); }
+    if (cec) { g.fillStyle = alpha(cec > 0 ? C.ink : C.mist, .9); g.fillRect(mid + 30, y + rowH - 4, Math.abs(cec) / mx * half, 2); }
     g.font = `${isW ? 700 : 500} 12px ${NUMF}`; g.fillStyle = isW ? C.ink : C.mist; g.fillText(k, mid, y + rowH / 2 + 4);
   });
   g.font = `600 12px ${NUMF}`;
@@ -1462,7 +1620,7 @@ function renderStraddle(s, now) {
     const l = L[rr] || {};
     const dd = l.ddelta, rising = !nil(dd) && dd >= 0.03;
     return `<div class="sw-leg ${rr.toLowerCase()}${w.leg === rr ? " gamma" : ""}">
-      <div class="h"><b>${w.K} ${rr}</b><span class="px ${tone(l.chg5)}">${fmt(l.px, 2)}</span></div>
+      <div class="h"><b>${w.K} ${rr}</b><span class="px ${tone(l.chg5)}">${fmt(l.px ?? (rr === "CE" ? w.ce : w.pe), 2)}</span></div>
       <span>5 min <b class="${tone(l.chg5)}">${sgn(l.chg5, 1)}</b></span><span>1 min <b class="${tone(l.chg1)}">${sgn(l.chg1, 2)}</b>${nil(l.acc) ? "" : ` <small class="${tone(l.acc)}">${l.acc > 0 ? "faster" : l.acc < 0 ? "slower" : ""}</small>`}</span>
       <span>delta <b>${fmt(l.delta5, 2)}</b> → <b class="${rising ? "beacon" : ""}">${fmt(l.delta, 2)}</b></span><span>gamma <b>${nil(l.gamma) ? "—" : (l.gamma * 1000).toFixed(2) + "‰"}</b></span>
       <span>theta <b>${nil(l.theta) ? "—" : fmt(l.theta, 3)}</b>/min</span><span>${nil(l.theta) || nil(l.chg5) ? "" : `vs <b class="${tone(l.chg5 - l.theta * 5)}">${sgn(l.chg5 - l.theta * 5, 1)}</b> over theta`}</span>
@@ -1567,9 +1725,9 @@ function renderHeavy(s) {
 let tradesSig = "";
 function renderTrades(s) {
   const b = s.book || {};
-  const ts = b.trades ? `<span class="tsum">${b.trades} trades · ${b.wins} won · <span class="${tone(b.pnl_rs)}">${sinr(b.pnl_rs)}</span> · ${sgn(b.pnl_pts)} pts</span>` : "";
+  const ts = b.trades ? `<span class="tsum">${b.trades} trades · ${b.wins} won · <span class="${tone(b.pnl_rs)}">${sinr(b.pnl_rs)}</span> · ${sgn(b.pnl_pts)} pts${b.trades > (s.trades || []).length ? ` · newest ${(s.trades || []).length} shown` : ""}</span>` : "";
   if ($("tstats").dataset.h !== ts) { $("tstats").innerHTML = ts; $("tstats").dataset.h = ts; }
-  const why = (r) => councilWhy(r) || ({ TRAIL: "Trailing stop", STOP: "Stop loss" }[r] || (r || "").replace(/^TRAIL \(locked ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Trailing stop · locked $1 % at $2").replace(/^STOP \(locked ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Stop · locked $1 % at $2").replace(/^LOCK \(([\d.]+) fell ([\d.]+) % from best ([\d.]+); armed ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Profit lock · $2 % off the best $3").replace(/^STOP \(futures: spot quote (\d+) s old\)/, "Stop on futures · index frozen $1 s").replace("THESIS-VOID (synchrony flipped)", "Heavyweights turned against it").replace(/TIME \((\d\d:\d\d) flatten\)/, "$1 close").replace("TIME (0DTE 15:00)", "Expiry-day 15:00 close").replace(/^BOOK .*/, "Sellers refilled"));
+  const why = (r) => councilWhy(r) || ({ TRAIL: "Trailing stop", STOP: "Stop loss" }[r] || (r || "").replace(/^TRAIL \(locked ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Trailing stop · locked $1 % at $2").replace(/^STOP \(locked ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Stop · locked $1 % at $2").replace(/^LOCK \(([\d.]+) fell ([\d.]+) % from best ([\d.]+); armed ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Profit lock · $2 % off the best $3").replace(/^STOP \(futures: spot quote (\d+) s old\)/, "Stop on futures · index frozen $1 s").replace("THESIS-VOID (synchrony flipped)", "Heavyweights turned against it").replace(/TIME \((\d\d:\d\d) flatten\)/, "$1 close").replace("TIME (0DTE 15:00)", "Expiry-day 15:00 close").replace(/^BOOK at (\S+).*/, "Booked at level $1").replace(/^BOOK \(.*/, "Sellers refilled"));
   const html = (s.trades || []).length ? s.trades.map(t => {
     const rawHold = nil(t.hold_s) ? hm(t.time_out) - hm(t.time_in) : t.hold_s;
     const hold = Math.max(0, Number.isFinite(rawHold) ? rawHold : 0);
@@ -1580,25 +1738,25 @@ function renderTrades(s) {
       <td>${t.time_in}<small>→ ${t.time_out}</small></td><td class="r">${dur(hold)}</td><td class="bk" title="${t.src || ""}">${typeof bookName === "function" && t.src ? bookName(t.src).replace(/ \(.*/, "") : (t.src || "—")}<small>${t.src || ""}</small></td><td class="ct">${t.strike} ${t.rr}${cvChip}</td>
       <td class="r">${t.lots} lots<small>${qty} qty</small></td><td class="r">${inr(dep)}</td><td class="r">${fmt(t.entry)}<small>→ ${fmt(t.exit)}</small></td>
       <td class="r rs ${tone(t.pnl_rs)}">${sinr(t.pnl_rs)}<small><span class="pts ${tone(t.pnl_pts)}">${sgn(t.pnl_pts)} pts</span> <span class="ret">· ${sgn(ret, 1)}%</span></small></td>
-      <td class="why" title="${(t.reason || "").replace(/"/g, "'")}">${why(t.reason)}</td><td class="r">${inr(t.capital_after)}</td></tr>`; }).join("")
+      <td class="why" title="${(t.reason || "").replace(/"/g, "'")}">${why(t.reason)}</td><td class="r">${inr(nil(t.capital_after) ? t.capital_after : Math.floor(t.capital_after + 0.4999))}</td></tr>`; }).join("")
     : `<tr><td colspan="10" class="empty">No trades yet today. Entries appear here the moment the triangle closes.</td></tr>`;
   if (html !== tradesSig) { tradesSig = html; $("tt").querySelector("tbody").innerHTML = html; }
 }
 
 function renderBooks(s) {
-  const vs = s.variants || [], mx = Math.max(1, ...vs.map(v => Math.abs(v.pnl_pts)));
+  const vs = s.variants || [], mx = Math.max(1, ...vs.map(v => Math.abs(v.pnl_rs)));
   const CTRL = { futures_only: "control: futures only", random_entry: "control: random entry", premium_momentum: "control: premium momentum" };
   const name = (n) => CTRL[n] ? CTRL[n] : n.startsWith("gate:") ? `champion + gate ${ADV[n.slice(5)] || n.slice(5)}` : n === "RAW" ? "No rules (RAW)" : n === "conductor" ? "Conductor (pool account)" : n === "straddle_spike" ? "straddle spike leg" : n === "spot_dual_lvl" ? "dual + range mode + level booking" : n === "spot_dual_rg" ? "dual + range mode" : n === "spot_orb45" ? "opening-range breakout, level booking" : n === "spot_ft_prem10" ? "first touch, ±10 % premium" : n === "spot_dual" ? "dual: retest on expiry day, pullback otherwise" : n === "spot_pb45" ? "pullback of a 45-min impulse" : n === "spot_dc12_t12" ? "spot breakout, retest entry" : n === "spot_dc12_t12_first" ? "spot breakout, first touch (old entry)" : n === "spot_dc12_t12_1130" ? "spot breakout, expiry entries to 11:30" : n === "fade_switch" ? "follow / fade switch" : n.startsWith("gap") ? n.replace(/^gap([\d.]+)_s([\d.]+)$/, (_, g, x) => `basket gap ${g}, ${Math.round(x * 100)}%`)
     : n.endsWith("_bookexit") ? "push 2.0, 50% + book exit" : n.replace(/^m([\d.]+)_s([\d.]+)$/, (_, m, x) => `push ${m}, ${Math.round(x * 100)}%`);
   $("books").hh = vs.map(v => {
-    const wd = Math.abs(v.pnl_pts) / mx * 50;
+    const wd = Math.abs(v.pnl_rs) / mx * 50;
     return `<div class="book ${v.name === s.champion ? "champ" : ""} ${CTRL[v.name] || v.name.startsWith("gate:") ? "ctl" : ""}"><span class="n">${name(v.name)}${v.open ? " ●" : ""}</span>
-      <span class="track"><i style="left:${v.pnl_pts >= 0 ? 50 : 50 - wd}%;width:${wd}%;background:${v.pnl_pts >= 0 ? C.up : C.down}"></i></span>
+      <span class="track"><i style="left:${v.pnl_rs >= 0 ? 50 : 50 - wd}%;width:${wd}%;background:${v.pnl_rs >= 0 ? C.up : C.down}"></i></span>
       <span class="v ${tone(v.pnl_rs)}">${inr(v.pnl_rs)}</span></div>`;
   }).join("");
   const l = s.learning || {}, sb = l.scoreboard || {};
   $("lstat").textContent = { COLLECTING: "collecting evidence", GO: "edge looks real", KILL: "lead book retired", "NO-EDGE": "no edge found" }[l.status] || "collecting evidence";
-  $("sprt").textContent = `Lead book since ${l.champion_since || "—"}: ${sb.n ?? 0} trades, ${sgn(sb.sum ?? 0, 1)} points. Proven at ${fmt(sb.go_line, 1)}, retired at ${fmt(sb.kill_line, 1)}. Changes happen only after the close.`;
+  $("sprt").textContent = `Lead book since ${l.champion_since || "—"}: ${sb.n ?? "—"} trades, sum of returns ${sgn(sb.sum, 1)} %. Proven at ${sgn(sb.go_line, 1)} %, retired at ${sgn(sb.kill_line, 1)} %. Changes happen only after the close.`;
 }
 
 function renderTape(s) {
@@ -1944,7 +2102,7 @@ function labPoll() {
   if (LAB.busy) { labSchedule(); return; }
   LAB.busy = true;
   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 5000);
-  fetch(`/static/live/forecast_lab.json?ts=${Date.now()}`, { cache: "no-store", signal: ctl.signal })
+  fetch(`/static/live/forecast_lab${typeof location !== "undefined" && location.port && location.port !== "8780" ? "_" + location.port : ""}.json?ts=${Date.now()}`, { cache: "no-store", signal: ctl.signal })
     .then((r) => {
       const d = r.headers && r.headers.get ? Date.parse(r.headers.get("date") || "") : NaN;
       if (Number.isFinite(d)) LAB.skew = d + 500 - Date.now();     // the header has whole seconds
@@ -1977,8 +2135,8 @@ function labStaleOf(p) {
   if (nil(p.t)) return { kind: "fault", msg: "The forecaster's file has no time on it." + from };
   const now = labNow();
   if (now - p.t > LAB_FRESH_S || labDay(p.t) < labDay(now))
-    return { kind: "old", msg: `Forecaster stopped at ${labWhen(p.t)}: the numbers below are from ${LAB.p && !nil(LAB.p.t) && LAB.p.t !== p.t ? labWhen(LAB.p.t) : "then"}.` };
-  if (!p.ok) return { kind: "fault", msg: `No forecast at ${labWhen(p.t)}: ${p.why || "the forecaster reports a fault"}.` + from };
+    return { kind: "old", msg: `Forecaster stopped at ${labWhen(p.t)}${LAB.p && !nil(LAB.p.t) ? `: the numbers below are from ${LAB.p.t !== p.t ? labWhen(LAB.p.t) : "then"}.` : ". Nothing is shown until it runs again."}` };
+  if (!p.ok) return { kind: "fault", msg: `No forecast at ${labWhen(p.t)}: ${String(p.why || "the forecaster reports a fault").replace(/\.$/, "")}.` + from };
   return { msg: null, kind: "" };
 }
 function labTake(p) {
@@ -2201,8 +2359,8 @@ function labGlance(p) {
       tip: "the futures movement that pays for time decay (a calendar day's decay over the 375 trading minutes) against the last 10 minutes, one clock" });
   } else chips.push({ k: "rent", lab: "Decay", val: "—", tip: live ? "no option chain right now" : "not shown: the forecaster is not live" });
   const way = live ? ((p.plain || {}).rows || []).find((r) => r.k === "way") : null;
-  if (way) { const m = /(no lean|(?:slight|clear) lean (?:up|down))/i.exec(way.text); chips.push({ k: "dir", lab: "Which way, 2 min", val: m ? m[1].toLowerCase() : "—", cls: way.tone === "good" ? "up" : way.tone === "bad" ? "down" : "", tip: way.note || "" }); }
-  else chips.push({ k: "dir", lab: "Which way, 2 min", val: "—", tip: live ? "no lean is stated yet" : "not shown: the forecaster is not live" });
+  if (way) { const m = /(no lean|(?:slight|clear) lean (?:up|down))/i.exec(way.text); chips.push({ k: "dir", lab: way && /1 minute/.test(way.text) ? "Which way, 1 min" : "Which way, 2 min", val: m ? m[1].toLowerCase() : "—", cls: way.tone === "good" ? "up" : way.tone === "bad" ? "down" : "", tip: way.note || "" }); }
+  else chips.push({ k: "dir", lab: way && /1 minute/.test(way.text) ? "Which way, 1 min" : "Which way, 2 min", val: "—", tip: live ? "no lean is stated yet" : "not shown: the forecaster is not live" });
   const rd = live ? (p.plain || {}).verdict : null;     // 12 Nov late: the forecaster's read replaces the buy-case chip
   chips.push({ k: "read", lab: "Forecaster's read", val: rd ? rd.word : "—", cls: !rd ? "" : rd.tone === "good" ? "up" : rd.tone === "bad" ? "down" : "",
     tip: rd ? `${rd.why} (confidence: ${rd.conf}; display only)` : "not shown: the forecaster is not live" });

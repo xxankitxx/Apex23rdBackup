@@ -243,29 +243,50 @@ class RestLedger:
         self.path = os.path.join(config.DATA_DIR, "rest_ledger.json")
         self.day = config.now_ist().date().isoformat()
         self.n = 0
+        self.chain = 0                          # 13 Dec: whole-chain calls today (their own allowance at the broker)
         self.minute = []
         try:
             d = json.load(open(self.path))
             if d.get("day") == self.day:
                 self.n = int(d.get("n", 0))
+                self.chain = int(d.get("chain", 0))
         except Exception:
             pass
         self.lock = threading.Lock()
 
-    def take(self, cap=config.REST_DAY_DATA_CAP) -> bool:
+    def take(self, cap=config.REST_DAY_DATA_CAP, chain=False) -> bool:
         with self.lock:
             now = time.time()
             self.minute = [t for t in self.minute if now - t < 60]
             if self.n >= cap or len(self.minute) >= 60:
                 return False
             self.n += 1
+            if chain:
+                self.chain += 1
             self.minute.append(now)
             self.t.set("rest_today", self.n)
             try:                                # 13 Nov (R13 idea 10): atomic, never torn by a crash
-                fsutil.write_text(self.path, json.dumps({"day": self.day, "n": self.n}), budget_s=0.25, must=False)
+                fsutil.write_text(self.path, json.dumps({"day": self.day, "n": self.n, "chain": self.chain}), budget_s=0.25, must=False)
             except Exception:
                 pass
             return True
+
+
+def chain_wait_s(sec_of_day, used, cap=None, base=None):
+    """13 Dec: seconds to wait before the next whole-chain poll, or None when today's allowance is spent.
+    sec_of_day = seconds since IST midnight; used = chain calls made today (two a poll: calls and puts)."""
+    cap = config.CHAIN_DAY_CALLS if cap is None else cap
+    base = config.CHAIN_POLL_S if base is None else base
+    left = (cap - used) // 2
+    if left <= 0:
+        return None
+    full = config.CHAIN_FULL_FROM[0] * 3600 + config.CHAIN_FULL_FROM[1] * 60
+    end = config.CHAIN_UNTIL[0] * 3600 + config.CHAIN_UNTIL[1] * 60
+    if sec_of_day < full:
+        return min(config.CHAIN_PREOPEN_POLL_S, max(base, full - sec_of_day))
+    if sec_of_day >= end:
+        return base
+    return max(base, (end - sec_of_day) / left)
 
 
 class BreezeFeed:
@@ -606,7 +627,15 @@ class BreezeFeed:
                         if 5 <= v <= 90:
                             self.t.set("vix", v); self.t.set("vix_ns", time.time_ns())
                             self.rec.put("vix", time.time_ns(), v)
-                if now - last_chain >= config.CHAIN_POLL_S:
+                ist = config.now_ist()
+                wait = chain_wait_s(ist.hour * 3600 + ist.minute * 60 + ist.second, self.ledger.chain)
+                if wait is None or getattr(self, "_chain_refused", False):
+                    if not getattr(self, "_chain_done", False):
+                        self._chain_done = True
+                        log("no more whole-chain polls today (" + ("the broker refused them" if getattr(self, "_chain_refused", False)
+                            else f"{self.ledger.chain} calls made, allowance {config.CHAIN_DAY_CALLS}") +
+                            "); the option feed's own open interest carries on")
+                elif last_chain == 0.0 or now - last_chain >= wait:
                     last_chain = now
                     self.poll_chain()
             except Exception as e:
@@ -617,7 +646,7 @@ class BreezeFeed:
         out = {}
         legs = {"call": 0, "put": 0}
         for right in ("call", "put"):
-            if not self.ledger.take():
+            if not self.ledger.take(chain=True):
                 return
             try:
                 r = self.breeze.get_option_chain_quotes(
@@ -625,6 +654,14 @@ class BreezeFeed:
                     expiry_date=config.rest_expiry(self.w0), right=right, strike_price="")
             except Exception as e:
                 log(f"chain {right}: {e}")
+                return
+            err = (r or {}).get("Error")
+            if err and not (r or {}).get("Success"):      # 13 Dec: say what the broker said, once per reason
+                if err != getattr(self, "_chain_err", None):
+                    self._chain_err = err
+                    log(f"chain {right} refused by the broker: {str(err).strip()} ({self.ledger.chain} chain calls today)")
+                if "limit exceed" in str(err).lower() and "day" in str(err).lower():
+                    self._chain_refused = True            # the poller stops asking until tomorrow
                 return
             for row in (r or {}).get("Success") or []:
                 try:

@@ -1,0 +1,429 @@
+#### LOSERS FIRST.  all trades: DISC 156 tr  71 lost    +898% (avg  +5.8) | HELD 101 tr  44 lost    +320% (avg  +3.2)
+  Leader     DISC  74 tr  34 lost    +589% (avg  +8.0)           | HELD  55 tr  29 lost    +100% (avg  +1.8)
+  Pullback   DISC  32 tr  13 lost    +170% (avg  +5.3)           | HELD  16 tr   5 lost     +96% (avg  +6.0)
+  OpenRange  DISC  17 tr   4 lost    +141% (avg  +8.3)           | HELD  12 tr   5 lost     +84% (avg  +7.0)
+  Breakout   DISC  33 tr  20 lost      -2% (avg  -0.1)           | HELD  18 tr   5 lost     +40% (avg  +2.2)
+
+================ A. DESCRIBE: the state at entry ================
+
+-- regime at entry
+  BOXED                  DISC  16 tr   7 lost     +65% (avg  +4.1)           | HELD  21 tr  13 lost    -107% (avg  -5.1)
+      Leader             DISC   5 tr   4 lost      -2% (avg  -0.4)           | HELD  10 tr   7 lost     -78% (avg  -7.8)
+      Pullback           DISC   3 tr   1 lost     +24% (avg  +7.8)           | HELD   0 tr
+      OpenRange          DISC   6 tr   1 lost     +50% (avg  +8.4)           | HELD   8 tr   4 lost      -7% (avg  -0.9)
+      Breakout           DISC   2 tr   1 lost      -6% (avg  -3.2)           | HELD   3 tr   2 lost     -22% (avg  -7.3)
+  CALL_CTRL              DISC  32 tr  11 lost    +214% (avg  +6.7)           | HELD  26 tr  11 lost     +30% (avg  +1.1)
+      Leader             DISC  19 tr   5 lost    +167% (avg  +8.8)           | HELD  19 tr  10 lost     +24% (avg  +1.2)
+      Pullback           DISC   6 tr   2 lost     +36% (avg  +6.0)           | HELD   2 tr   0 lost     +10% (avg  +5.1)
+      OpenRange          DISC   4 tr   2 lost      +8% (avg  +2.1)           | HELD   2 tr   1 lost     -17% (avg  -8.6)
+      Breakout           DISC   3 tr   2 lost      +4% (avg  +1.2)           | HELD   3 tr   0 lost     +13% (avg  +4.3)
+  FIGHT_C                DISC  10 tr   5 lost     +69% (avg  +6.9)           | HELD   3 tr   1 lost     +80% (avg +26.7)
+      Leader             DISC   5 tr   2 lost     +56% (avg +11.1)           | HELD   2 tr   1 lost     -13% (avg  -6.3)
+      Pullback           DISC   1 tr   0 lost     +20% (avg +19.8)           | HELD   0 tr
+      OpenRange          DISC   1 tr   0 lost     +24% (avg +23.9)           | HELD   1 tr   0 lost     +93% (avg +92.6)
+      Breakout           DISC   3 tr   3 lost     -31% (avg -10.3)           | HELD   0 tr
+  FIGHT_P                DISC   1 tr   0 lost     +19% (avg +19.2)           | HELD   2 tr   0 lost     +13% (avg  +6.7)
+      Leader             DISC   0 tr                                         | HELD   1 tr   0 lost      +3% (avg  +2.8)
+      OpenRange          DISC   1 tr   0 lost     +19% (avg +19.2)           | HELD   0 tr
+      Breakout           DISC   0 tr                                         | HELD   1 tr   0 lost     +11% (avg +10.7)
+  NONE                   DISC  40 tr  21 lost    +203% (avg  +5.1)           | HELD  19 tr   5 lost    +198% (avg +10.4)
+      Leader             DISC  13 tr   7 lost    +170% (avg +13.1)           | HELD   6 tr   2 lost     +93% (avg +15.4)
+      Pullback           DISC  11 tr   5 lost     +54% (avg  +4.9)           | HELD   7 tr   2 lost     +65% (avg  +9.2)
+      OpenRange          DISC   1 tr   0 lost     +13% (avg +13.1)           | HELD   0 tr
+      Breakout           DISC  15 tr   9 lost     -35% (avg  -2.3)           | HELD   6 tr   1 lost     +40% (avg  +6.7)
+  PUT_CTRL               DISC  27 tr  12 lost    +167% (avg  +6.2)           | HELD  14 tr   8 lost     +32% (avg  +2.3)
+      Leader             DISC  11 tr   4 lost    +129% (avg +11.7)           | HELD  10 tr   7 lost     +10% (avg  +1.0)
+      Pullback           DISC   7 tr   4 lost      +6% (avg  +0.9)           | HELD   0 tr
+      OpenRange          DISC   3 tr   1 lost     +18% (avg  +5.9)           | HELD   1 tr   0 lost     +16% (avg +15.8)
+      Breakout           DISC   6 tr   3 lost     +14% (avg  +2.4)           | HELD   3 tr   1 lost      +6% (avg  +2.1)
+  QUIET                  DISC  15 tr   8 lost     +90% (avg  +6.0)           | HELD  11 tr   5 lost     +48% (avg  +4.3)
+      Leader             DISC  13 tr   8 lost     +62% (avg  +4.8)           | HELD   6 tr   2 lost     +58% (avg  +9.7)
+      Pullback           DISC   1 tr   0 lost     +20% (avg +19.9)           | HELD   3 tr   2 lost      -2% (avg  -0.6)
+      OpenRange          DISC   1 tr   0 lost      +8% (avg  +8.4)           | HELD   0 tr
+      Breakout           DISC   0 tr                                         | HELD   2 tr   1 lost      -9% (avg  -4.4)
+  SLIDE                  DISC   5 tr   4 lost     -32% (avg  -6.5)           | HELD   2 tr   1 lost      -4% (avg  -2.0)
+      Leader             DISC   2 tr   1 lost      -8% (avg  -4.2)           | HELD   0 tr
+      Pullback           DISC   1 tr   1 lost     -10% (avg -10.1)           | HELD   2 tr   1 lost      -4% (avg  -2.0)
+      Breakout           DISC   2 tr   2 lost     -14% (avg  -6.8)           | HELD   0 tr
+  SQUEEZE                DISC  10 tr   3 lost    +103% (avg +10.3)           | HELD   3 tr   0 lost     +30% (avg +10.1)
+      Leader             DISC   6 tr   3 lost     +16% (avg  +2.7)           | HELD   1 tr   0 lost      +3% (avg  +3.1)
+      Pullback           DISC   2 tr   0 lost     +21% (avg +10.6)           | HELD   2 tr   0 lost     +27% (avg +13.6)
+      Breakout           DISC   2 tr   0 lost     +66% (avg +32.9)           | HELD   0 tr
+
+-- trade against the regime's expected direction
+  with regime            DISC  55 tr  21 lost    +389% (avg  +7.1)           | HELD  27 tr  13 lost     +29% (avg  +1.1)
+      Leader             DISC  23 tr   7 lost    +246% (avg +10.7)           | HELD  17 tr  10 lost     +20% (avg  +1.2)
+      Pullback           DISC  14 tr   5 lost     +61% (avg  +4.4)           | HELD   3 tr   1 lost      +3% (avg  +0.9)
+      OpenRange          DISC   6 tr   2 lost     +27% (avg  +4.4)           | HELD   3 tr   1 lost      -1% (avg  -0.5)
+      Breakout           DISC  12 tr   7 lost     +55% (avg  +4.6)           | HELD   4 tr   1 lost      +8% (avg  +1.9)
+  against regime         DISC  30 tr  14 lost    +152% (avg  +5.1)           | HELD  23 tr   8 lost    +153% (avg  +6.7)
+      Leader             DISC  20 tr   8 lost    +113% (avg  +5.7)           | HELD  16 tr   8 lost      +7% (avg  +0.5)
+      Pullback           DISC   3 tr   2 lost     +12% (avg  +3.9)           | HELD   3 tr   0 lost     +31% (avg +10.2)
+      OpenRange          DISC   3 tr   1 lost     +42% (avg +14.1)           | HELD   1 tr   0 lost     +93% (avg +92.6)
+      Breakout           DISC   4 tr   3 lost     -16% (avg  -4.0)           | HELD   3 tr   0 lost     +22% (avg  +7.4)
+  no direction           DISC  71 tr  36 lost    +358% (avg  +5.0)           | HELD  51 tr  23 lost    +138% (avg  +2.7)
+      Leader             DISC  31 tr  19 lost    +230% (avg  +7.4)           | HELD  22 tr  11 lost     +73% (avg  +3.3)
+      Pullback           DISC  15 tr   6 lost     +98% (avg  +6.5)           | HELD  10 tr   4 lost     +63% (avg  +6.3)
+      OpenRange          DISC   8 tr   1 lost     +72% (avg  +9.0)           | HELD   8 tr   4 lost      -7% (avg  -0.9)
+      Breakout           DISC  17 tr  10 lost     -41% (avg  -2.4)           | HELD  11 tr   4 lost     +10% (avg  +0.9)
+
+-- stress of the writers the trade must beat
+  opp trapped (S>=.25)   DISC  41 tr  22 lost     +53% (avg  +1.3)           | HELD  12 tr   5 lost     +80% (avg  +6.7)
+      Leader             DISC  10 tr   5 lost     -30% (avg  -3.0)           | HELD   4 tr   2 lost     -20% (avg  -5.0)
+      Pullback           DISC   7 tr   3 lost      -3% (avg  -0.4)           | HELD   2 tr   1 lost     +10% (avg  +5.1)
+      OpenRange          DISC   3 tr   0 lost     +84% (avg +28.0)           | HELD   1 tr   0 lost     +93% (avg +92.6)
+      Breakout           DISC  21 tr  14 lost      +3% (avg  +0.1)           | HELD   5 tr   2 lost      -3% (avg  -0.5)
+  opp losing (0..25)     DISC  37 tr  16 lost    +172% (avg  +4.7)           | HELD  20 tr   6 lost     +27% (avg  +1.4)
+      Leader             DISC  12 tr   8 lost     +47% (avg  +3.9)           | HELD   8 tr   3 lost      +2% (avg  +0.3)
+      Pullback           DISC   9 tr   2 lost     +78% (avg  +8.7)           | HELD   2 tr   0 lost     +14% (avg  +6.9)
+      OpenRange          DISC   8 tr   2 lost     +40% (avg  +4.9)           | HELD   5 tr   2 lost     -15% (avg  -2.9)
+      Breakout           DISC   8 tr   4 lost      +8% (avg  +0.9)           | HELD   5 tr   1 lost     +26% (avg  +5.2)
+  opp in profit          DISC  78 tr  33 lost    +673% (avg  +8.6)           | HELD  69 tr  33 lost    +213% (avg  +3.1)
+      Leader             DISC  52 tr  21 lost    +572% (avg +11.0)           | HELD  43 tr  24 lost    +118% (avg  +2.8)
+      Pullback           DISC  16 tr   8 lost     +95% (avg  +6.0)           | HELD  12 tr   4 lost     +72% (avg  +6.0)
+      OpenRange          DISC   6 tr   2 lost     +17% (avg  +2.9)           | HELD   6 tr   3 lost      +6% (avg  +1.0)
+      Breakout           DISC   4 tr   2 lost     -12% (avg  -3.0)           | HELD   8 tr   2 lost     +16% (avg  +2.0)
+
+-- trade with the writers' pressure index (losing writers are the ones it squeezes)
+  with WPI               DISC 108 tr  46 lost    +524% (avg  +4.9)           | HELD  64 tr  26 lost    +182% (avg  +2.8)
+      Leader             DISC  39 tr  18 lost    +203% (avg  +5.2)           | HELD  29 tr  14 lost     +38% (avg  +1.3)
+      Pullback           DISC  22 tr   5 lost    +193% (avg  +8.8)           | HELD   9 tr   3 lost     +45% (avg  +5.0)
+      OpenRange          DISC  16 tr   4 lost    +121% (avg  +7.6)           | HELD  11 tr   5 lost     +62% (avg  +5.6)
+      Breakout           DISC  31 tr  19 lost      +7% (avg  +0.2)           | HELD  15 tr   4 lost     +37% (avg  +2.5)
+  against WPI            DISC  48 tr  25 lost    +374% (avg  +7.8)           | HELD  37 tr  18 lost    +138% (avg  +3.7)
+      Leader             DISC  35 tr  16 lost    +386% (avg +11.0)           | HELD  26 tr  15 lost     +62% (avg  +2.4)
+      Pullback           DISC  10 tr   8 lost     -22% (avg  -2.2)           | HELD   7 tr   2 lost     +51% (avg  +7.3)
+      OpenRange          DISC   1 tr   0 lost     +19% (avg +19.2)           | HELD   1 tr   0 lost     +22% (avg +21.8)
+      Breakout           DISC   2 tr   1 lost      -9% (avg  -4.4)           | HELD   3 tr   1 lost      +3% (avg  +0.9)
+
+-- 30-minute OI flow of the OPPOSING writers
+  writing (>+3%)         DISC  45 tr  23 lost    +153% (avg  +3.4)           | HELD  36 tr  18 lost    +121% (avg  +3.4)
+      Leader             DISC  30 tr  16 lost    +126% (avg  +4.2)           | HELD  20 tr  11 lost     +19% (avg  +0.9)
+      Pullback           DISC   2 tr   0 lost     +39% (avg +19.6)           | HELD   3 tr   1 lost     +20% (avg  +6.8)
+      OpenRange          DISC   5 tr   1 lost     +48% (avg  +9.7)           | HELD   6 tr   3 lost     +83% (avg +13.8)
+      Breakout           DISC   8 tr   6 lost     -60% (avg  -7.5)           | HELD   7 tr   3 lost      -1% (avg  -0.1)
+  flat                   DISC  42 tr  16 lost    +392% (avg  +9.3)           | HELD  28 tr  13 lost     -15% (avg  -0.5)
+      Leader             DISC  21 tr   7 lost    +267% (avg +12.7)           | HELD  18 tr  11 lost     -31% (avg  -1.7)
+      Pullback           DISC   6 tr   2 lost     +18% (avg  +3.0)           | HELD   1 tr   0 lost      +0% (avg  +0.3)
+      OpenRange          DISC   7 tr   1 lost     +61% (avg  +8.7)           | HELD   4 tr   1 lost      +6% (avg  +1.4)
+      Breakout           DISC   8 tr   6 lost     +46% (avg  +5.8)           | HELD   5 tr   1 lost     +11% (avg  +2.2)
+  covering (<-3%)        DISC  40 tr  19 lost    +190% (avg  +4.8)           | HELD  22 tr  12 lost     -17% (avg  -0.8)
+      Leader             DISC  16 tr   9 lost     +77% (avg  +4.8)           | HELD  13 tr   7 lost      +1% (avg  +0.1)
+      Pullback           DISC  13 tr   6 lost     +59% (avg  +4.6)           | HELD   6 tr   3 lost      +1% (avg  +0.1)
+      OpenRange          DISC   5 tr   2 lost     +32% (avg  +6.3)           | HELD   2 tr   1 lost      -4% (avg  -2.2)
+      Breakout           DISC   6 tr   2 lost     +22% (avg  +3.7)           | HELD   1 tr   1 lost     -15% (avg -14.6)
+  n/a (before 09:45/gap) DISC  29 tr  13 lost    +163% (avg  +5.6)           | HELD  15 tr   1 lost    +230% (avg +15.4)
+      Leader             DISC   7 tr   2 lost    +119% (avg +17.0)           | HELD   4 tr   0 lost    +112% (avg +27.9)
+      Pullback           DISC  11 tr   5 lost     +54% (avg  +4.9)           | HELD   6 tr   1 lost     +75% (avg +12.5)
+      Breakout           DISC  11 tr   6 lost     -10% (avg  -0.9)           | HELD   5 tr   0 lost     +44% (avg  +8.8)
+
+-- 30-minute OI flow of the trade's OWN-side writers
+  writing (>+3%)         DISC  85 tr  38 lost    +460% (avg  +5.4)           | HELD  51 tr  29 lost     -98% (avg  -1.9)
+      Leader             DISC  35 tr  17 lost    +266% (avg  +7.6)           | HELD  27 tr  17 lost    -121% (avg  -4.5)
+      Pullback           DISC  19 tr   7 lost     +99% (avg  +5.2)           | HELD   5 tr   3 lost     -17% (avg  -3.4)
+      OpenRange          DISC  14 tr   3 lost    +143% (avg +10.2)           | HELD  10 tr   4 lost     +80% (avg  +8.0)
+      Breakout           DISC  17 tr  11 lost     -48% (avg  -2.8)           | HELD   9 tr   5 lost     -40% (avg  -4.4)
+  flat                   DISC  31 tr  14 lost    +147% (avg  +4.7)           | HELD  22 tr   9 lost    +115% (avg  +5.2)
+      Leader             DISC  22 tr  10 lost     +60% (avg  +2.7)           | HELD  16 tr   8 lost     +66% (avg  +4.1)
+      Pullback           DISC   2 tr   1 lost     +18% (avg  +8.9)           | HELD   3 tr   1 lost      +8% (avg  +2.7)
+      OpenRange          DISC   3 tr   1 lost      -3% (avg  -0.8)           | HELD   1 tr   0 lost     +16% (avg +15.8)
+      Breakout           DISC   4 tr   2 lost     +72% (avg +18.0)           | HELD   2 tr   0 lost     +24% (avg +12.2)
+  covering (<-3%)        DISC  11 tr   6 lost    +129% (avg +11.7)           | HELD  13 tr   5 lost     +73% (avg  +5.6)
+      Leader             DISC  10 tr   5 lost    +145% (avg +14.5)           | HELD   8 tr   4 lost     +43% (avg  +5.4)
+      Pullback           DISC   0 tr                                         | HELD   2 tr   0 lost     +30% (avg +15.2)
+      OpenRange          DISC   0 tr                                         | HELD   1 tr   1 lost     -12% (avg -12.4)
+      Breakout           DISC   1 tr   1 lost     -16% (avg -15.6)           | HELD   2 tr   0 lost     +11% (avg  +5.7)
+  n/a (before 09:45/gap) DISC  29 tr  13 lost    +163% (avg  +5.6)           | HELD  15 tr   1 lost    +230% (avg +15.4)
+      Leader             DISC   7 tr   2 lost    +119% (avg +17.0)           | HELD   4 tr   0 lost    +112% (avg +27.9)
+      Pullback           DISC  11 tr   5 lost     +54% (avg  +4.9)           | HELD   6 tr   1 lost     +75% (avg +12.5)
+      Breakout           DISC  11 tr   6 lost     -10% (avg  -0.9)           | HELD   5 tr   0 lost     +44% (avg  +8.8)
+
+-- trade toward or away from max pain
+  away from max pain     DISC 107 tr  45 lost    +513% (avg  +4.8)           | HELD  70 tr  33 lost     +66% (avg  +0.9)
+      Leader             DISC  37 tr  15 lost    +250% (avg  +6.7)           | HELD  35 tr  20 lost     -53% (avg  -1.5)
+      Pullback           DISC  21 tr   6 lost    +143% (avg  +6.8)           | HELD   7 tr   3 lost     +21% (avg  +3.1)
+      OpenRange          DISC  16 tr   4 lost    +121% (avg  +7.6)           | HELD  10 tr   5 lost     +57% (avg  +5.7)
+      Breakout           DISC  33 tr  20 lost      -2% (avg  -0.1)           | HELD  18 tr   5 lost     +40% (avg  +2.2)
+  toward max pain        DISC  49 tr  26 lost    +386% (avg  +7.9)           | HELD  31 tr  11 lost    +254% (avg  +8.2)
+      Leader             DISC  37 tr  19 lost    +339% (avg  +9.2)           | HELD  20 tr   9 lost    +153% (avg  +7.7)
+      Pullback           DISC  11 tr   7 lost     +27% (avg  +2.5)           | HELD   9 tr   2 lost     +75% (avg  +8.3)
+      OpenRange          DISC   1 tr   0 lost     +19% (avg +19.2)           | HELD   2 tr   0 lost     +26% (avg +13.2)
+
+-- points to the largest opposing OI strike ahead
+  0-25 pts               DISC  13 tr   6 lost    +113% (avg  +8.7)           | HELD  10 tr   3 lost     +93% (avg  +9.3)
+      Leader             DISC   6 tr   2 lost     +82% (avg +13.6)           | HELD   6 tr   2 lost      +3% (avg  +0.6)
+      Pullback           DISC   2 tr   2 lost     -14% (avg  -6.8)           | HELD   1 tr   0 lost      +4% (avg  +3.5)
+      OpenRange          DISC   4 tr   1 lost     +46% (avg +11.4)           | HELD   3 tr   1 lost     +86% (avg +28.8)
+      Breakout           DISC   1 tr   1 lost      -1% (avg  -0.7)           | HELD   0 tr
+  25-75                  DISC  21 tr  11 lost    +214% (avg +10.2)           | HELD  15 tr   7 lost     +43% (avg  +2.9)
+      Leader             DISC  18 tr  10 lost    +205% (avg +11.4)           | HELD  11 tr   6 lost     +11% (avg  +1.0)
+      Pullback           DISC   1 tr   0 lost     +20% (avg +19.8)           | HELD   3 tr   1 lost     +18% (avg  +5.9)
+      OpenRange          DISC   2 tr   1 lost     -11% (avg  -5.3)           | HELD   0 tr
+      Breakout           DISC   0 tr                                         | HELD   1 tr   0 lost     +14% (avg +13.7)
+  75-150                 DISC  18 tr  10 lost     +30% (avg  +1.6)           | HELD  19 tr   9 lost    +122% (avg  +6.4)
+      Leader             DISC  11 tr   4 lost     +80% (avg  +7.2)           | HELD  12 tr   7 lost     +82% (avg  +6.9)
+      Pullback           DISC   1 tr   1 lost      -7% (avg  -6.6)           | HELD   2 tr   1 lost      +8% (avg  +4.2)
+      OpenRange          DISC   2 tr   1 lost     -15% (avg  -7.3)           | HELD   3 tr   0 lost     +42% (avg +13.9)
+      Breakout           DISC   4 tr   4 lost     -29% (avg  -7.2)           | HELD   2 tr   1 lost     -10% (avg  -5.1)
+  >150                   DISC 104 tr  44 lost    +542% (avg  +5.2)           | HELD  57 tr  25 lost     +61% (avg  +1.1)
+      Leader             DISC  39 tr  18 lost    +223% (avg  +5.7)           | HELD  26 tr  14 lost      +3% (avg  +0.1)
+      Pullback           DISC  28 tr  10 lost    +171% (avg  +6.1)           | HELD  10 tr   3 lost     +66% (avg  +6.6)
+      OpenRange          DISC   9 tr   1 lost    +120% (avg +13.4)           | HELD   6 tr   4 lost     -44% (avg  -7.4)
+      Breakout           DISC  28 tr  15 lost     +28% (avg  +1.0)           | HELD  15 tr   4 lost     +36% (avg  +2.4)
+  wall behind/none       DISC   0 tr                                         | HELD   0 tr
+  nan                    DISC   0 tr                                         | HELD   0 tr
+
+-- latest wall touch in the trade's direction, last 30 minutes
+  defence                DISC  21 tr  11 lost    +142% (avg  +6.7)           | HELD  14 tr   8 lost     -53% (avg  -3.8)
+      Leader             DISC  12 tr   7 lost    +120% (avg +10.0)           | HELD   9 tr   5 lost     -32% (avg  -3.6)
+      Pullback           DISC   3 tr   0 lost     +48% (avg +16.1)           | HELD   1 tr   0 lost      +4% (avg  +3.5)
+      OpenRange          DISC   3 tr   1 lost      +3% (avg  +0.9)           | HELD   2 tr   1 lost      -4% (avg  -2.1)
+      Breakout           DISC   3 tr   3 lost     -29% (avg  -9.7)           | HELD   2 tr   2 lost     -20% (avg -10.1)
+  capitulation           DISC  13 tr   5 lost    +107% (avg  +8.2)           | HELD   9 tr   5 lost     -60% (avg  -6.7)
+      Leader             DISC   4 tr   2 lost     +27% (avg  +6.7)           | HELD   5 tr   3 lost     -29% (avg  -5.8)
+      Pullback           DISC   4 tr   1 lost     +51% (avg +12.7)           | HELD   1 tr   0 lost      +7% (avg  +6.6)
+      OpenRange          DISC   4 tr   2 lost     +12% (avg  +3.0)           | HELD   3 tr   2 lost     -37% (avg -12.5)
+      Breakout           DISC   1 tr   0 lost     +18% (avg +17.6)           | HELD   0 tr
+  flat                   DISC   3 tr   2 lost      -4% (avg  -1.2)           | HELD   8 tr   3 lost    +113% (avg +14.2)
+      Leader             DISC   1 tr   0 lost     +13% (avg +13.3)           | HELD   5 tr   2 lost     +28% (avg  +5.6)
+      Pullback           DISC   0 tr                                         | HELD   1 tr   1 lost     -12% (avg -12.1)
+      OpenRange          DISC   0 tr                                         | HELD   2 tr   0 lost     +97% (avg +48.6)
+      Breakout           DISC   2 tr   2 lost     -17% (avg  -8.5)           | HELD   0 tr
+  none                   DISC 119 tr  53 lost    +653% (avg  +5.5)           | HELD  70 tr  28 lost    +320% (avg  +4.6)
+      Leader             DISC  57 tr  25 lost    +429% (avg  +7.5)           | HELD  36 tr  19 lost    +134% (avg  +3.7)
+      Pullback           DISC  25 tr  12 lost     +71% (avg  +2.9)           | HELD  13 tr   4 lost     +98% (avg  +7.5)
+      OpenRange          DISC  10 tr   1 lost    +126% (avg +12.6)           | HELD   5 tr   2 lost     +28% (avg  +5.7)
+      Breakout           DISC  27 tr  15 lost     +26% (avg  +1.0)           | HELD  16 tr   3 lost     +60% (avg  +3.7)
+
+-- latest call-wall roll, last 30 minutes
+  with call-wall roll    DISC   9 tr   5 lost    +101% (avg +11.2)           | HELD   6 tr   5 lost     -42% (avg  -6.9)
+      Leader             DISC   4 tr   2 lost    +104% (avg +26.0)           | HELD   5 tr   5 lost     -45% (avg  -8.9)
+      Pullback           DISC   1 tr   1 lost      -7% (avg  -6.6)           | HELD   0 tr
+      OpenRange          DISC   0 tr                                         | HELD   1 tr   0 lost      +3% (avg  +3.0)
+      Breakout           DISC   4 tr   2 lost      +4% (avg  +0.9)           | HELD   0 tr
+  against roll           DISC   5 tr   3 lost     +35% (avg  +7.0)           | HELD   3 tr   2 lost      -2% (avg  -0.7)
+      Leader             DISC   3 tr   2 lost     +26% (avg  +8.6)           | HELD   1 tr   1 lost     -13% (avg -12.7)
+      Pullback           DISC   2 tr   1 lost      +9% (avg  +4.6)           | HELD   1 tr   0 lost     +21% (avg +20.6)
+      Breakout           DISC   0 tr                                         | HELD   1 tr   1 lost     -10% (avg  -9.9)
+  no roll                DISC 142 tr  63 lost    +762% (avg  +5.4)           | HELD  92 tr  37 lost    +364% (avg  +4.0)
+      Leader             DISC  67 tr  30 lost    +459% (avg  +6.9)           | HELD  49 tr  23 lost    +158% (avg  +3.2)
+      Pullback           DISC  29 tr  11 lost    +168% (avg  +5.8)           | HELD  15 tr   5 lost     +75% (avg  +5.0)
+      OpenRange          DISC  17 tr   4 lost    +141% (avg  +8.3)           | HELD  11 tr   5 lost     +81% (avg  +7.4)
+      Breakout           DISC  29 tr  18 lost      -6% (avg  -0.2)           | HELD  17 tr   4 lost     +50% (avg  +2.9)
+
+-- 30-minute shift of the book centre, in the trade's direction
+  book moved >20 with    DISC  38 tr  22 lost      -5% (avg  -0.1)           | HELD  26 tr  11 lost     +75% (avg  +2.9)
+      Leader             DISC  14 tr  11 lost     -72% (avg  -5.2)           | HELD   9 tr   3 lost     +16% (avg  +1.8)
+      Pullback           DISC   7 tr   1 lost     +59% (avg  +8.5)           | HELD   7 tr   3 lost      +1% (avg  +0.1)
+      OpenRange          DISC   6 tr   2 lost     +49% (avg  +8.1)           | HELD   5 tr   2 lost     +86% (avg +17.2)
+      Breakout           DISC  11 tr   8 lost     -40% (avg  -3.7)           | HELD   5 tr   3 lost     -29% (avg  -5.7)
+  book within 20         DISC  79 tr  30 lost    +608% (avg  +7.7)           | HELD  55 tr  29 lost     -20% (avg  -0.4)
+      Leader             DISC  43 tr  15 lost    +410% (avg  +9.5)           | HELD  38 tr  23 lost     -43% (avg  -1.1)
+      Pullback           DISC  14 tr   7 lost     +57% (avg  +4.1)           | HELD   2 tr   1 lost      +0% (avg  +0.0)
+      OpenRange          DISC  11 tr   2 lost     +92% (avg  +8.4)           | HELD   7 tr   3 lost      -2% (avg  -0.3)
+      Breakout           DISC  11 tr   6 lost     +49% (avg  +4.4)           | HELD   8 tr   2 lost     +24% (avg  +3.0)
+  book moved >20 against DISC  10 tr   6 lost    +132% (avg +13.2)           | HELD   5 tr   3 lost     +36% (avg  +7.1)
+      Leader             DISC  10 tr   6 lost    +132% (avg +13.2)           | HELD   4 tr   3 lost     +15% (avg  +3.7)
+      Pullback           DISC   0 tr                                         | HELD   1 tr   0 lost     +21% (avg +20.6)
+  n/a                    DISC  29 tr  13 lost    +163% (avg  +5.6)           | HELD  15 tr   1 lost    +230% (avg +15.4)
+      Leader             DISC   7 tr   2 lost    +119% (avg +17.0)           | HELD   4 tr   0 lost    +112% (avg +27.9)
+      Pullback           DISC  11 tr   5 lost     +54% (avg  +4.9)           | HELD   6 tr   1 lost     +75% (avg +12.5)
+      Breakout           DISC  11 tr   6 lost     -10% (avg  -0.9)           | HELD   5 tr   0 lost     +44% (avg  +8.8)
+
+-- expiry and normal days
+  expiry day             DISC  41 tr  16 lost    +452% (avg +11.0)           | HELD  38 tr  19 lost    +230% (avg  +6.1)
+      Leader             DISC  36 tr  16 lost    +377% (avg +10.5)           | HELD  31 tr  17 lost     +96% (avg  +3.1)
+      Pullback           DISC   1 tr   0 lost     +23% (avg +22.7)           | HELD   4 tr   1 lost     +50% (avg +12.4)
+      OpenRange          DISC   4 tr   0 lost     +52% (avg +13.0)           | HELD   3 tr   1 lost     +84% (avg +28.0)
+  normal day             DISC 115 tr  55 lost    +446% (avg  +3.9)           | HELD  63 tr  25 lost     +90% (avg  +1.4)
+      Leader             DISC  38 tr  18 lost    +211% (avg  +5.6)           | HELD  24 tr  12 lost      +4% (avg  +0.2)
+      Pullback           DISC  31 tr  13 lost    +148% (avg  +4.8)           | HELD  12 tr   4 lost     +46% (avg  +3.9)
+      OpenRange          DISC  13 tr   4 lost     +89% (avg  +6.8)           | HELD   9 tr   4 lost      -0% (avg  -0.0)
+      Breakout           DISC  33 tr  20 lost      -2% (avg  -0.1)           | HELD  18 tr   5 lost     +40% (avg  +2.2)
+
+================ B, C. RULES (True = refuse).  refused: n, LOSERS, winners, sum of their ret_pct; then the account after ================
+(refusing a trade frees the all-in account for a later signal; that cannot be replayed here, so 'after' is the same trades minus the refused)
+
+B1_defended_wall
+   DISC refused  21:  11 LOSERS  10 winners, sum    +142% | after: 135 tr  60 lost    +757%
+   HELD refused  14:   8 LOSERS   6 winners, sum     -53% | after:  87 tr  36 lost    +374%
+      Leader     DISC refused 12:  7 L  5 W   +120% | HELD refused  9:  5 L  4 W    -32%
+      Pullback   DISC refused  3:  0 L  3 W    +48% | HELD refused  1:  0 L  1 W     +4%
+      OpenRange  DISC refused  3:  1 L  2 W     +3% | HELD refused  2:  1 L  1 W     -4%
+      Breakout   DISC refused  3:  3 L  0 W    -29% | HELD refused  2:  2 L  0 W    -20%
+   D. held back: gain +53% ; random same-count refusals did as well in 6.3 % of 10,000 ; day-bootstrap 90 % of gain [+1, +114] ; days helped 5, hurt 2
+
+B2_against_roll
+   DISC refused   5:   3 LOSERS   2 winners, sum     +35% | after: 151 tr  68 lost    +863%
+   HELD refused   3:   2 LOSERS   1 winners, sum      -2% | after:  98 tr  42 lost    +322%
+      Leader     DISC refused  3:  2 L  1 W    +26% | HELD refused  1:  1 L  0 W    -13%
+      Pullback   DISC refused  2:  1 L  1 W     +9% | HELD refused  1:  0 L  1 W    +21%
+      Breakout   DISC refused  0:  0 L  0 W     +0% | HELD refused  1:  1 L  0 W    -10%
+   D. held back: gain +2% ; random same-count refusals did as well in 32.2 % of 10,000 ; day-bootstrap 90 % of gain [-41, +44] ; days helped 2, hurt 1
+
+B3_pe_in_callctrl
+   DISC refused  19:   7 LOSERS  12 winners, sum     +67% | after: 137 tr  64 lost    +831%
+   HELD refused  13:   6 LOSERS   7 winners, sum     +37% | after:  88 tr  38 lost    +283%
+      Leader     DISC refused  9:  2 L  7 W    +72% | HELD refused 10:  5 L  5 W    +53%
+      Pullback   DISC refused  5:  1 L  4 W    +37% | HELD refused  0:  0 L  0 W     +0%
+      OpenRange  DISC refused  3:  2 L  1 W    -31% | HELD refused  2:  1 L  1 W    -17%
+      Breakout   DISC refused  2:  2 L  0 W    -11% | HELD refused  1:  0 L  1 W     +1%
+   D. held back: gain -37% ; random same-count refusals did as well in 55.4 % of 10,000 ; day-bootstrap 90 % of gain [-151, +65] ; days helped 4, hurt 4
+
+B4_after_touch15
+   DISC refused  38:  18 LOSERS  20 winners, sum    +312% | after: 118 tr  53 lost    +587%
+   HELD refused  30:  15 LOSERS  15 winners, sum     +56% | after:  71 tr  29 lost    +265%
+      Leader     DISC refused 25: 12 L 13 W   +279% | HELD refused 21: 11 L 10 W    -32%
+      Pullback   DISC refused  3:  0 L  3 W    +55% | HELD refused  3:  1 L  2 W    +12%
+      OpenRange  DISC refused  7:  3 L  4 W    +12% | HELD refused  5:  2 L  3 W    +79%
+      Breakout   DISC refused  3:  3 L  0 W    -34% | HELD refused  1:  1 L  0 W     -4%
+   D. held back: gain -56% ; random same-count refusals did as well in 34.2 % of 10,000 ; day-bootstrap 90 % of gain [-188, +59] ; days helped 3, hurt 6
+
+X_leader25
+   DISC refused   7:   4 LOSERS   3 winners, sum     +15% | after: 149 tr  67 lost    +883%
+   HELD refused   3:   1 LOSERS   2 winners, sum      -3% | after:  98 tr  43 lost    +323%
+      Leader     DISC refused  1:  0 L  1 W     +1% | HELD refused  0:  0 L  0 W     +0%
+      Pullback   DISC refused  2:  2 L  0 W    -14% | HELD refused  1:  0 L  1 W     +4%
+      OpenRange  DISC refused  3:  1 L  2 W    +28% | HELD refused  2:  1 L  1 W     -6%
+      Breakout   DISC refused  1:  1 L  0 W     -1% | HELD refused  0:  0 L  0 W     +0%
+   D. held back: gain +3% ; random same-count refusals did as well in 30.8 % of 10,000 ; day-bootstrap 90 % of gain [-16, +24] ; days helped 1, hurt 1
+
+C1_opp_writing
+   DISC refused  22:  11 LOSERS  11 winners, sum     +32% | after: 134 tr  60 lost    +866%
+   HELD refused  18:   7 LOSERS  11 winners, sum    +100% | after:  83 tr  37 lost    +220%
+      Leader     DISC refused 19:  8 L 11 W    +82% | HELD refused 13:  6 L  7 W    +65%
+      Pullback   DISC refused  0:  0 L  0 W     +0% | HELD refused  2:  0 L  2 W    +30%
+      OpenRange  DISC refused  1:  1 L  0 W    -20% | HELD refused  1:  1 L  0 W    -12%
+      Breakout   DISC refused  2:  2 L  0 W    -29% | HELD refused  2:  0 L  2 W    +18%
+   D. held back: gain -100% ; random same-count refusals did as well in 78.2 % of 10,000 ; day-bootstrap 90 % of gain [-266, +25] ; days helped 3, hurt 7
+
+C2_chase_cover
+   DISC refused  11:   5 LOSERS   6 winners, sum     +55% | after: 145 tr  66 lost    +843%
+   HELD refused   4:   3 LOSERS   1 winners, sum     -33% | after:  97 tr  41 lost    +354%
+      Leader     DISC refused  2:  2 L  0 W    -17% | HELD refused  2:  1 L  1 W     -8%
+      Pullback   DISC refused  3:  1 L  2 W    +11% | HELD refused  1:  1 L  0 W    -11%
+      OpenRange  DISC refused  1:  0 L  1 W    +39% | HELD refused  0:  0 L  0 W     +0%
+      Breakout   DISC refused  5:  2 L  3 W    +21% | HELD refused  1:  1 L  0 W    -15%
+   D. held back: gain +33% ; random same-count refusals did as well in 3.8 % of 10,000 ; day-bootstrap 90 % of gain [+8, +63] ; days helped 3, hurt 0
+
+C3_boxed
+   DISC refused  16:   7 LOSERS   9 winners, sum     +65% | after: 140 tr  64 lost    +833%
+   HELD refused  21:  13 LOSERS   8 winners, sum    -107% | after:  80 tr  31 lost    +427%
+      Leader     DISC refused  5:  4 L  1 W     -2% | HELD refused 10:  7 L  3 W    -78%
+      Pullback   DISC refused  3:  1 L  2 W    +24% | HELD refused  0:  0 L  0 W     +0%
+      OpenRange  DISC refused  6:  1 L  5 W    +50% | HELD refused  8:  4 L  4 W     -7%
+      Breakout   DISC refused  2:  1 L  1 W     -6% | HELD refused  3:  2 L  1 W    -22%
+   D. held back: gain +107% ; random same-count refusals did as well in 0.4 % of 10,000 ; day-bootstrap 90 % of gain [+31, +194] ; days helped 8, hurt 3
+
+C4_away_maxpain
+   DISC refused  38:  17 LOSERS  21 winners, sum    +149% | after: 118 tr  54 lost    +749%
+   HELD refused   9:   4 LOSERS   5 winners, sum     +58% | after:  92 tr  40 lost    +262%
+      Leader     DISC refused 13:  4 L  9 W    +70% | HELD refused  6:  3 L  3 W    -42%
+      Pullback   DISC refused  5:  2 L  3 W     +6% | HELD refused  1:  0 L  1 W    +21%
+      OpenRange  DISC refused  3:  0 L  3 W    +50% | HELD refused  1:  0 L  1 W    +93%
+      Breakout   DISC refused 17: 11 L  6 W    +23% | HELD refused  1:  1 L  0 W    -15%
+   D. held back: gain -58% ; random same-count refusals did as well in 73.7 % of 10,000 ; day-bootstrap 90 % of gain [-236, +60] ; days helped 2, hurt 1
+
+C5_own_trapped
+   DISC refused  11:   6 LOSERS   5 winners, sum     +21% | after: 145 tr  65 lost    +877%
+   HELD refused   5:   1 LOSERS   4 winners, sum     +83% | after:  96 tr  43 lost    +237%
+      Leader     DISC refused  7:  4 L  3 W     -6% | HELD refused  4:  1 L  3 W    +62%
+      Pullback   DISC refused  3:  2 L  1 W     +8% | HELD refused  1:  0 L  1 W    +21%
+      OpenRange  DISC refused  1:  0 L  1 W    +19% | HELD refused  0:  0 L  0 W     +0%
+   D. held back: gain -83% ; random same-count refusals did as well in 94.7 % of 10,000 ; day-bootstrap 90 % of gain [-211, -3] ; days helped 0, hurt 3
+
+C6_quiet
+   DISC refused  15:   8 LOSERS   7 winners, sum     +90% | after: 141 tr  63 lost    +808%
+   HELD refused  11:   5 LOSERS   6 winners, sum     +48% | after:  90 tr  39 lost    +273%
+      Leader     DISC refused 13:  8 L  5 W    +62% | HELD refused  6:  2 L  4 W    +58%
+      Pullback   DISC refused  1:  0 L  1 W    +20% | HELD refused  3:  2 L  1 W     -2%
+      OpenRange  DISC refused  1:  0 L  1 W     +8% | HELD refused  0:  0 L  0 W     +0%
+      Breakout   DISC refused  0:  0 L  0 W     +0% | HELD refused  2:  1 L  1 W     -9%
+   D. held back: gain -48% ; random same-count refusals did as well in 64.2 % of 10,000 ; day-bootstrap 90 % of gain [-147, +43] ; days helped 3, hurt 4
+
+C7_confident_opp
+   DISC refused  26:  12 LOSERS  14 winners, sum    +178% | after: 130 tr  59 lost    +720%
+   HELD refused  29:  17 LOSERS  12 winners, sum      +2% | after:  72 tr  27 lost    +318%
+      Leader     DISC refused 23: 11 L 12 W   +154% | HELD refused 17: 11 L  6 W     +4%
+      Pullback   DISC refused  1:  0 L  1 W    +19% | HELD refused  3:  1 L  2 W    +20%
+      OpenRange  DISC refused  1:  0 L  1 W    +20% | HELD refused  5:  3 L  2 W    -10%
+      Breakout   DISC refused  1:  1 L  0 W    -15% | HELD refused  4:  2 L  2 W    -12%
+   D. held back: gain -2% ; random same-count refusals did as well in 15.5 % of 10,000 ; day-bootstrap 90 % of gain [-154, +130] ; days helped 7, hurt 5
+
+C8_late_follow
+   DISC refused  38:  22 LOSERS  16 winners, sum      -5% | after: 118 tr  49 lost    +903%
+   HELD refused  26:  11 LOSERS  15 winners, sum     +75% | after:  75 tr  33 lost    +246%
+      Leader     DISC refused 14: 11 L  3 W    -72% | HELD refused  9:  3 L  6 W    +16%
+      Pullback   DISC refused  7:  1 L  6 W    +59% | HELD refused  7:  3 L  4 W     +1%
+      OpenRange  DISC refused  6:  2 L  4 W    +49% | HELD refused  5:  2 L  3 W    +86%
+      Breakout   DISC refused 11:  8 L  3 W    -40% | HELD refused  5:  3 L  2 W    -29%
+   D. held back: gain -75% ; random same-count refusals did as well in 37.1 % of 10,000 ; day-bootstrap 90 % of gain [-237, +49] ; days helped 6, hurt 4
+
+C9_expiry_pin
+   DISC refused  15:   4 LOSERS  11 winners, sum    +281% | after: 141 tr  67 lost    +618%
+   HELD refused  17:  10 LOSERS   7 winners, sum    +106% | after:  84 tr  34 lost    +215%
+      Leader     DISC refused 14:  4 L 10 W   +264% | HELD refused 14:  8 L  6 W    +45%
+      Pullback   DISC refused  0:  0 L  0 W     +0% | HELD refused  1:  1 L  0 W    -12%
+      OpenRange  DISC refused  1:  0 L  1 W    +17% | HELD refused  2:  1 L  1 W    +72%
+   D. held back: gain -106% ; random same-count refusals did as well in 79.7 % of 10,000 ; day-bootstrap 90 % of gain [-302, +0] ; days helped 0, hurt 2
+
+C10_wall_noise
+   DISC refused  10:   6 LOSERS   4 winners, sum     +54% | after: 146 tr  65 lost    +845%
+   HELD refused   7:   3 LOSERS   4 winners, sum     +60% | after:  94 tr  41 lost    +260%
+      Leader     DISC refused  4:  2 L  2 W    +40% | HELD refused  3:  2 L  1 W    -30%
+      Pullback   DISC refused  2:  2 L  0 W    -14% | HELD refused  1:  0 L  1 W     +4%
+      OpenRange  DISC refused  3:  1 L  2 W    +28% | HELD refused  3:  1 L  2 W    +86%
+      Breakout   DISC refused  1:  1 L  0 W     -1% | HELD refused  0:  0 L  0 W     +0%
+   D. held back: gain -60% ; random same-count refusals did as well in 69.6 % of 10,000 ; day-bootstrap 90 % of gain [-252, +66] ; days helped 3, hurt 2
+
+================ E1. states where the trades TAKEN did better (mirror flags, for the trade card) ================
+  latest own-direction wall touch (30 min) was a CAPITULATION  DISC  13 tr   5 lost    +107% (avg  +8.2)           | HELD   9 tr   5 lost     -60% (avg  -6.7)
+  trade WITH the latest call-wall roll                         DISC   9 tr   5 lost    +101% (avg +11.2)           | HELD   6 tr   5 lost     -42% (avg  -6.9)
+  CE bought while regime CALL_CTRL                             DISC  13 tr   4 lost    +147% (avg +11.3)           | HELD  13 tr   5 lost      -8% (avg  -0.6)
+
+================ E2. regime ONSETS as new entries, measured on the forward only (points; mean of day means, days up / days) ================
+  SQUEEZE buy CE                         DISC onsets  25 | h15:   +3.4 (6/11) mom   +3.4 (6/11) | h30:   +4.8 (6/11) mom   +4.8 (6/11) | h60:   +2.9 (7/11) mom   +2.9 (7/11) |
+  SQUEEZE buy CE                         HELD onsets   7 | h15:   +1.1 (2/6) mom   +1.1 (2/6) | h30:   +6.7 (2/5) mom   +6.7 (2/5) | h60:   +4.8 (2/5) mom   +4.8 (2/5) |
+  SLIDE buy PE                           DISC onsets   7 | h15:  +24.2 (4/4) mom  +24.2 (4/4) | h30:  +30.7 (4/4) mom  +30.7 (4/4) | h60:  +38.6 (3/4) mom  +38.6 (3/4) |
+  SLIDE buy PE                           HELD onsets  10 | h15:  -21.9 (1/6) mom  -21.9 (1/6) | h30:  -24.6 (0/6) mom  -24.6 (0/6) | h60:  -34.8 (2/6) mom  -34.8 (2/6) |
+  PUT_CTRL buy CE                        DISC onsets  30 | h15:   +7.1 (12/20) mom   -2.4 (8/20) | h30:   -4.4 (10/20) mom  -14.4 (6/20) | h60:   -6.3 (10/20) mom  -16.5 (9/20) |
+  PUT_CTRL buy CE                        HELD onsets  19 | h15:   +9.3 (8/12) mom   +9.6 (7/12) | h30:  +12.9 (8/12) mom  +15.8 (7/12) | h60:  +17.0 (6/12) mom  +22.5 (6/12) |
+  CALL_CTRL buy PE (the label's sense)   DISC onsets  32 | h15:   +8.1 (10/18) mom   +5.7 (10/18) | h30:   +6.0 (12/18) mom   +4.8 (11/18) | h60:  +10.3 (12/17) mom   -0.6 (10/17) |
+  CALL_CTRL buy PE (the label's sense)   HELD onsets  29 | h15:   +4.4 (9/14) mom   +4.6 (8/14) | h30:   +3.4 (9/14) mom   -0.8 (9/14) | h60:  -11.7 (6/14) mom  -17.5 (6/14) |
+  CALL_CTRL buy CE (phase-1 lead 3)      DISC onsets  32 | h15:   -8.1 (8/18) mom   +5.7 (10/18) | h30:   -6.0 (6/18) mom   +4.8 (11/18) | h60:  -10.3 (5/17) mom   -0.6 (10/17) |
+  CALL_CTRL buy CE (phase-1 lead 3)      HELD onsets  29 | h15:   -4.4 (5/14) mom   +4.6 (8/14) | h30:   -3.4 (5/14) mom   -0.8 (9/14) | h60:  +11.7 (8/14) mom  -17.5 (6/14) |
+  FIGHT_C buy PE                         DISC onsets  18 | h15:   +1.5 (6/8) mom   -0.5 (4/8) | h30:   +1.1 (3/8) mom   -9.2 (4/8) | h60:   +8.7 (3/8) mom   -8.6 (4/8) |
+  FIGHT_C buy PE                         HELD onsets   3 | h15:   +2.2 (1/2) mom   +8.9 (2/2) | h30:  -12.1 (1/2) mom  +43.0 (2/2) | h60:  +79.3 (1/2) mom +133.4 (2/2) |
+  FIGHT_C buy CE (against the defenders) DISC onsets  18 | h15:   -1.5 (2/8) mom   -0.5 (4/8) | h30:   -1.1 (5/8) mom   -9.2 (4/8) | h60:   -8.7 (5/8) mom   -8.6 (4/8) |
+  FIGHT_C buy CE (against the defenders) HELD onsets   3 | h15:   -2.2 (1/2) mom   +8.9 (2/2) | h30:  +12.1 (1/2) mom  +43.0 (2/2) | h60:  -79.3 (1/2) mom +133.4 (2/2) |
+  BOXED either way: |move|               DISC onsets  16 | h15:  +49.1 (13/13) mom    n/a | h30:  +56.4 (13/13) mom    n/a | h60:  +60.2 (13/13) mom    n/a |
+  BOXED either way: |move|               HELD onsets  15 | h15:  +33.1 (12/12) mom    n/a | h30:  +30.7 (12/12) mom    n/a | h60:  +77.9 (12/12) mom    n/a |
+  QUIET either way: |move|               DISC onsets  40 | h15:  +27.1 (22/22) mom    n/a | h30:  +46.4 (21/21) mom    n/a | h60:  +69.8 (20/20) mom    n/a |
+  QUIET either way: |move|               HELD onsets  25 | h15:  +24.5 (14/14) mom    n/a | h30:  +38.6 (14/14) mom    n/a | h60:  +43.2 (12/12) mom    n/a |
+  baseline, all onsets, always-up:
+                                         DISC onsets 181 | h15:   +0.0 (13/23)  |move|  +25.5 (23/23) | h30:   +0.6 (15/23)  |move|  +39.5 (23/23) | h60:   +2.0 (12/23)  |move|  +54.4 (23/23)
+                                         HELD onsets 118 | h15:   -1.4 (6/14)  |move|  +28.5 (14/14) | h30:   +1.0 (7/14)  |move|  +38.4 (14/14) | h60:   +3.1 (9/14)  |move|  +57.7 (14/14)
+
+================ F. ANATOMY: held back, 10 biggest losers then 10 biggest winners ================
+LOSERS
+  2026-12-01 10:01 OpenRange PE  -20.2% | regime BOXED     (30 min before: NONE/BOXED) | opp S -0.34 flow    +36 cr, own flow   +178 cr | wall ahead  +179 | to max pain   -21 | F past30  +106 book   +8 | touch capitulation | rules B4,C3,C7,C9
+  2026-11-25 13:10 OpenRange PE  -20.2% | regime CALL_CTRL (30 min before: QUIET) | opp S +0.20 flow   -218 cr, own flow    +92 cr | wall ahead  +686 | to max pain   -14 | F past30  +127 book  +55 | touch capitulation | rules B3,B4,C8
+  2026-12-01 14:21 Leader    PE  -20.0% | regime BOXED     (30 min before: BOXED) | opp S -0.16 flow    -18 cr, own flow    +11 cr | wall ahead   +88 | to max pain   -12 | F past30    +1 book   +3 | touch none | rules C3,C9
+  2026-12-01 11:00 Leader    PE  -16.7% | regime CALL_CTRL (30 min before: BOXED/CALL_CTRL) | opp S -0.02 flow    -70 cr, own flow   +104 cr | wall ahead    +2 | to max pain   -48 | F past30   +20 book  +11 | touch defence | rules B1,B3,B4,C4,C9,C10
+  2026-11-30 09:56 Breakout  CE  -16.6% | regime BOXED     (30 min before: NONE/BOXED) | opp S -0.18 flow     -3 cr, own flow   +213 cr | wall ahead  +187 | to max pain   -13 | F past30    -2 book  +24 | touch defence | rules B1,C3,C7,C8
+  2026-11-23 12:29 Leader    PE  -16.2% | regime CALL_CTRL (30 min before: CALL_CTRL) | opp S +0.05 flow    -62 cr, own flow    +85 cr | wall ahead   +10 | to max pain   +10 | F past30    +6 book   +7 | touch defence | rules B1,B3,B4,C10
+  2026-12-08 13:28 Leader    CE  -15.9% | regime CALL_CTRL (30 min before: CALL_CTRL) | opp S -0.12 flow    -18 cr, own flow   -118 cr | wall ahead   +72 | to max pain   -28 | F past30   -12 book  -10 | touch none | rules B4,C4,C9
+  2026-12-08 12:04 Leader    PE  -15.8% | regime PUT_CTRL  (30 min before: PUT_CTRL) | opp S -0.37 flow   -145 cr, own flow   +120 cr | wall ahead   +51 | to max pain    +1 | F past30  +101 book  +20 | touch capitulation | rules B4
+  2026-12-08 09:54 Leader    PE  -15.6% | regime FIGHT_C   (30 min before: NONE/FIGHT_C) | opp S -0.58 flow   +330 cr, own flow   -113 cr | wall ahead   +75 | to max pain   +25 | F past30   -31 book  -50 | touch none | rules C5,C7,C9
+  2026-12-08 11:28 Leader    CE  -15.5% | regime PUT_CTRL  (30 min before: FIGHT_C) | opp S +1.22 flow    -57 cr, own flow    +87 cr | wall ahead   +62 | to max pain   -88 | F past30   +34 book  +18 | touch none | rules C4
+WINNERS
+  2026-12-08 10:09 OpenRange CE  +92.6% | regime FIGHT_C   (30 min before: NONE/FIGHT_C) | opp S +0.53 flow    -57 cr, own flow   +197 cr | wall ahead    +3 | to max pain   -47 | F past30   +34 book  +21 | touch flat | rules B4,C4,C8,C9,C10
+  2026-12-01 09:26 Leader    CE  +67.1% | regime NONE      (30 min before: NONE) | opp S -0.08 flow   +nan cr, own flow   +nan cr | wall ahead   +34 | to max pain   -16 | F past30  +nan book +nan | touch none | rules -
+  2026-12-08 11:52 Leader    PE  +63.4% | regime PUT_CTRL  (30 min before: FIGHT_C/PUT_CTRL) | opp S -0.54 flow    +79 cr, own flow    -84 cr | wall ahead  +113 | to max pain   +13 | F past30   +19 book   -8 | touch none | rules C1,C5,C7,C9
+  2026-12-01 12:32 Leader    PE  +45.9% | regime CALL_CTRL (30 min before: CALL_CTRL) | opp S -0.44 flow   +131 cr, own flow   -620 cr | wall ahead   +81 | to max pain   +31 | F past30  -103 book  -51 | touch none | rules B3,B4,C1,C7,C9
+  2026-11-23 11:36 Leader    PE  +42.1% | regime QUIET     (30 min before: BOXED/CALL_CTRL/QUIET) | opp S -0.22 flow    -45 cr, own flow    -73 cr | wall ahead  +102 | to max pain    +2 | F past30   -73 book  -12 | touch flat | rules C6
+  2026-12-01 13:37 Leader    PE  +30.1% | regime CALL_CTRL (30 min before: CALL_CTRL) | opp S -0.25 flow    +11 cr, own flow    +18 cr | wall ahead   +19 | to max pain   +19 | F past30    -5 book   -2 | touch defence | rules B1,B3,B4,C9
+  2026-11-25 12:36 Leader    PE  +25.5% | regime QUIET     (30 min before: FIGHT_C/QUIET) | opp S -0.12 flow   -178 cr, own flow    -24 cr | wall ahead  +375 | to max pain   +75 | F past30   +80 book  +23 | touch none | rules C6,C8
+  2026-12-04 10:03 OpenRange PE  +21.8% | regime BOXED     (30 min before: NONE/BOXED) | opp S -0.13 flow    +29 cr, own flow   +136 cr | wall ahead  +109 | to max pain   +59 | F past30   -32 book  +18 | touch none | rules B4,C3,C7
+  2026-12-08 09:32 Pullback  CE  +21.3% | regime NONE      (30 min before: NONE) | opp S +0.38 flow   +nan cr, own flow   +nan cr | wall ahead   +42 | to max pain   -58 | F past30  +nan book +nan | touch none | rules C4
+  2026-12-08 10:39 Pullback  PE  +20.6% | regime SQUEEZE   (30 min before: FIGHT_C/SQUEEZE) | opp S -0.60 flow   +285 cr, own flow   -702 cr | wall ahead   +92 | to max pain   +42 | F past30   -95 book  -90 | touch none | rules B2,B4,C1,C5,C7

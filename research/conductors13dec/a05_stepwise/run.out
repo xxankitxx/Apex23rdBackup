@@ -1,0 +1,73 @@
+[     13s] check ok {'walk_pool': 339132844, 'cached': 339132844} [{'pool': ['pgb_c20_9y', 'spot_orb45', 'apex_edge'], 'walk_pool': 391435812, 'cached': 391435812}, {'pool': ['spot_orb45', 'c20_9y', 'apex_edge'], 'walk_pool': 349609836, 'cached': 349609836}, {'pool': ['fade60', 'm2.0_s0.6', 'spot_dual', 'c20_9t'], 'walk_pool': 17684, 'cached': 17684}, {'pool': ['t28_fill', 'p05_adaptive'], 'walk_pool': 351505, 'cached': 351505}, {'pool': ['m2.0_s0.5_ivinterp', 's01_ctl_sfut'], 'walk_pool': 54357, 'cached': 54357}, {'pool': ['thr_hw', 'orbfade'], 'walk_pool': 114050, 'cached': 114050}]
+[     46s] A(today4) start ['ts_c20_9y', 'spot_orb45', 'apex_edge', 'noise_brk'] Rs 33,91,32,844
+[    156s] A(today4) step 1 add p02_clock at end -> Rs 1,35,17,21,221 916 442 (236 moves, 109s)
+[    413s] A(today4) step 2 add fade3x at end -> Rs 5,89,43,37,622 907 434 (235 moves, 257s)
+[    540s] A(today4) step 3 remove noise_brk -> Rs 15,35,06,36,451 913 431 (234 moves, 128s)
+[    647s] A(today4) step 4 add tp_c20_9y at end -> Rs 32,61,60,33,308 907 429 (235 moves, 107s)
+[    871s] A(today4) step 5 add fade60x at front -> Rs 43,42,33,10,493 909 429 (234 moves, 223s)
+[    914s] A(today4) step 6 add edge_gate_trail at end -> Rs 52,19,51,49,270 918 431 (233 moves, 44s)
+[   1088s] A(today4) step 7 add t28_fill at end -> Rs 75,06,71,55,658 983 471 (232 moves, 174s)
+[   1353s] A(today4) step 8 add spot_pb45_r002 at end -> Rs 1,10,00,22,39,813 966 460 (231 moves, 265s)
+[   1466s] A(today4) step 9 add n01_absorb at end -> Rs 1,36,74,62,86,171 994 477 (230 moves, 113s)
+[   1695s] A(today4) step 10 add n01_release at end -> Rs 1,43,54,01,35,704 1003 484 (229 moves, 229s)
+[   1848s] A(today4) stop: nothing raises end rupees; 228 moves in 153s
+[   1848s] B(empty) start [] Rs 1,00,000
+[   1848s] B(empty) step 1 add ts_c20_9y at end -> Rs 4,19,40,344 152 74 (120 moves, 0s)
+[   1925s] B(empty) step 2 add apex_edge at end -> Rs 18,00,14,381 192 87 (239 moves, 77s)
+[   1986s] B(empty) step 3 add spot_orb45 at end -> Rs 72,51,33,940 218 93 (238 moves, 61s)
+[   2049s] B(empty) step 4 add p02_clock at end -> Rs 3,52,83,77,392 922 439 (237 moves, 63s)
+[   2190s] B(empty) step 5 add fade3x at end -> Rs 15,35,06,36,451 913 431 (236 moves, 141s)
+[   2254s] B(empty) step 6 add tp_c20_9y at end -> Rs 32,61,60,33,308 907 429 (235 moves, 64s)
+[   2418s] B(empty) step 7 add fade60x at front -> Rs 43,42,33,10,493 909 429 (234 moves, 165s)
+[   2464s] B(empty) step 8 add edge_gate_trail at end -> Rs 52,19,51,49,270 918 431 (233 moves, 46s)
+[   2632s] B(empty) step 9 add t28_fill at end -> Rs 75,06,71,55,658 983 471 (232 moves, 168s)
+[   2841s] B(empty) step 10 add spot_pb45_r002 at end -> Rs 1,10,00,22,39,813 966 460 (231 moves, 209s)
+[   2923s] B(empty) step 11 add n01_absorb at end -> Rs 1,36,74,62,86,171 994 477 (230 moves, 82s)
+[   3126s] B(empty) step 12 add n01_release at end -> Rs 1,43,54,01,35,704 1003 484 (229 moves, 203s)
+[   3244s] B(empty) stop: nothing raises end rupees; 228 moves in 118s
+[   3244s] C(c20_9y) start ['c20_9y'] Rs 2,28,21,423
+[   3300s] C(c20_9y) step 1 add apex_edge at end -> Rs 10,62,38,835 182 85 (239 moves, 56s)
+[   3358s] C(c20_9y) step 2 add ch_break at end -> Rs 35,47,57,781 261 129 (238 moves, 58s)
+[   3408s] C(c20_9y) step 3 add p02_top1 at end -> Rs 79,03,93,224 497 248 (237 moves, 50s)
+[   3509s] C(c20_9y) step 4 add fade3x at end -> Rs 2,46,44,06,432 496 245 (236 moves, 102s)
+[   3562s] C(c20_9y) step 5 add t28_fill at end -> Rs 4,59,94,26,404 611 308 (235 moves, 53s)
+[   3721s] C(c20_9y) step 6 add spot_orb45 at end -> Rs 8,77,65,35,967 629 310 (234 moves, 159s)
+[   3882s] C(c20_9y) step 7 add n01_release at end -> Rs 11,20,02,33,474 637 315 (233 moves, 160s)
+[   3981s] C(c20_9y) step 8 add ts_c20_9y at end -> Rs 13,60,66,85,509 645 319 (232 moves, 99s)
+[   4166s] C(c20_9y) step 9 add spot_pb45_r002 at end -> Rs 22,84,97,85,154 635 310 (231 moves, 185s)
+[   4241s] C(c20_9y) step 10 add tp_c20_9y at front -> Rs 26,43,85,31,123 634 310 (230 moves, 75s)
+[   4413s] C(c20_9y) step 11 add fade60x at front -> Rs 33,46,72,09,923 635 310 (229 moves, 172s)
+[   4457s] C(c20_9y) step 12 add edge_gate_trail at end -> Rs 36,64,66,84,169 636 310 (228 moves, 43s)
+[   4699s] C(c20_9y) step 13 add n01_absorb at end -> Rs 39,82,61,41,583 661 324 (227 moves, 243s)
+[   4900s] C(c20_9y) step 14 add rx_c20_9y at end -> Rs 39,89,90,24,536 660 323 (226 moves, 201s)
+[   5108s] C(c20_9y) stop: nothing raises end rupees; 225 moves in 208s
+[   5835s] orders forward_from_today_four 12 books 720 orders Rs 8,16,55,42,526 .. Rs 1,43,54,01,35,704 727s
+[   6477s] orders forward_from_empty 12 books 720 orders Rs 8,16,55,42,526 .. Rs 1,43,54,01,35,704 642s
+[   7119s] orders forward_from_c20_9y 15 books 720 orders Rs 6,18,38,39,110 .. Rs 39,89,90,24,536 643s
+[   7119s] H(first18) start ['ts_c20_9y', 'spot_orb45', 'apex_edge', 'noise_brk'] Rs 25,88,253
+[   7120s] H(first18) step 1 add fr_c20_9y at end -> Rs 1,09,99,066 137 64 (236 moves, 0s)
+[   7158s] H(first18) step 2 remove noise_brk -> Rs 2,75,96,076 114 47 (235 moves, 38s)
+[   7182s] H(first18) step 3 add n02_ctl_mr at end -> Rs 10,80,88,884 923 450 (236 moves, 24s)
+[   7324s] H(first18) step 4 add ch_break at end -> Rs 62,09,80,744 826 397 (235 moves, 143s)
+[   7432s] H(first18) step 5 add t28_tt8 at end -> Rs 1,13,57,10,430 831 389 (234 moves, 107s)
+[   7586s] H(first18) step 6 add n02_relax at front -> Rs 2,21,49,00,542 904 412 (233 moves, 154s)
+[   7787s] H(first18) step 7 add m2.0_s0.5_d20 at end -> Rs 2,63,91,91,322 901 407 (232 moves, 201s)
+[   7908s] H(first18) step 8 add fade3x at end -> Rs 3,02,70,97,506 899 405 (231 moves, 122s)
+[   7946s] H(first18) step 9 add orbfade at end -> Rs 3,28,71,66,656 898 404 (230 moves, 38s)
+[   8070s] H(first18) step 10 add t28_all at front -> Rs 3,45,75,35,026 897 403 (229 moves, 124s)
+[   8271s] H(first18) step 11 add fade20 at end -> Rs 3,52,40,43,296 894 401 (228 moves, 201s)
+[   8331s] H(first18) stop: nothing raises end rupees; 227 moves in 60s
+[   8332s] H2(first18,empty) start [] Rs 1,00,000
+[   8332s] H2(first18,empty) step 1 add c20_9s at end -> Rs 86,99,789 75 35 (120 moves, 0s)
+[   8360s] H2(first18,empty) step 2 add ch_break at end -> Rs 3,37,27,939 116 59 (239 moves, 28s)
+[   8381s] H2(first18,empty) step 3 add t28_mh15 at end -> Rs 9,16,01,936 175 83 (238 moves, 21s)
+[   8423s] H2(first18,empty) step 4 add fade3x at end -> Rs 17,80,74,036 174 80 (237 moves, 42s)
+[   8437s] H2(first18,empty) step 5 add n02_ctl_mr at end -> Rs 43,85,41,289 848 412 (236 moves, 15s)
+[   8592s] H2(first18,empty) step 6 add apex_edge at front -> Rs 94,15,04,077 816 386 (235 moves, 154s)
+[   8751s] H2(first18,empty) step 7 add tp_c20_9y at end -> Rs 1,53,95,14,022 804 378 (234 moves, 160s)
+[   8919s] H2(first18,empty) step 8 add spot_orb45_r002 at end -> Rs 1,69,25,64,507 808 379 (233 moves, 167s)
+[   8966s] H2(first18,empty) step 9 add n01_release at end -> Rs 1,82,97,53,771 812 382 (232 moves, 47s)
+[   9074s] H2(first18,empty) step 10 add orbfade at end -> Rs 1,90,56,84,223 813 382 (231 moves, 108s)
+[   9251s] H2(first18,empty) step 11 add fade60x at front -> Rs 1,91,70,62,470 813 382 (230 moves, 177s)
+[   9271s] H2(first18,empty) stop: nothing raises end rupees; 229 moves in 20s
+[   9271s] done 16688 evaluations

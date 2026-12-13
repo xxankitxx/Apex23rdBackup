@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability block of the live trade panel: redesign mock, 13 Dec</title>
+<style>
+/* ── copied from apex/static/style.css :root (only what this block reads) ── */
+:root {
+  --abyss: #040c13; --deep: #0a1721; --shelf: #12283a; --line: #1c3547; --ink: #e2edf3; --mist: #82a0b0;
+  --up: #3ddc97; --down: #ff6b5e; --beacon: #ffc24b; --refill: #6cb8ff;
+  --num: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --txt: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --s1: #0a1721; --s2: #0f2130; --s3: #15304a;
+  --card-bg: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, 0) 60%), var(--s2);
+  --ink-2: #b9cdd8; --ink-dim: #5d7888;
+  --hair: rgba(140, 190, 220, .09); --hair-2: rgba(140, 190, 220, .16); --line-strong: #2a4a60; --hi: rgba(255, 255, 255, .055);
+  --up-tint: rgba(61, 220, 151, .10); --up-line: rgba(61, 220, 151, .38);
+  --down-tint: rgba(255, 107, 94, .10); --down-line: rgba(255, 107, 94, .38);
+  --beacon-tint: rgba(255, 194, 75, .12); --beacon-line: rgba(255, 194, 75, .45);
+  --focus: #7cc4ff; --ice: #6cb8ff;
+  --r-xs: 4px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;
+  --shadow-1: inset 0 1px 0 var(--hi), 0 1px 0 rgba(0, 0, 0, .35), 0 10px 28px -14px rgba(0, 0, 0, .7);
+  --shadow-2: inset 0 1px 0 var(--hi), 0 2px 0 rgba(0, 0, 0, .35), 0 22px 48px -20px rgba(0, 0, 0, .85);
+  --shadow-in: inset 0 1px 2px rgba(0, 0, 0, .45);
+  --fs-2xs: 10px; --fs-xs: 11px; --fs-sm: 13px; --fs-md: 15px; --fs-lg: 18px; --fs-xl: 24px;
+  --track-label: .12em;
+  --ease: cubic-bezier(.2, .7, .2, 1); --dur-fast: 140ms; --dur: 220ms; --dur-slow: 420ms;
+}
+* { box-sizing: border-box; }
+html { background: var(--abyss); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 15px/1.45 var(--txt); min-height: 100vh; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background: radial-gradient(1100px 620px at 18% -6%, rgba(36, 104, 150, .22) 0%, transparent 62%), var(--abyss); }
+b { font-family: var(--num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* the band's own frame, cut down (style.css .pos.is-open) */
+.pos { position: relative; overflow: hidden; border: 1px solid var(--up-line); border-radius: var(--r-md);
+  padding: var(--sp-5) var(--sp-6) var(--sp-5) var(--sp-8);
+  background: linear-gradient(100deg, var(--up-tint) 0%, transparent 52%), linear-gradient(180deg, rgba(120, 180, 220, .05), rgba(120, 180, 220, 0) 40%), var(--deep);
+  box-shadow: var(--shadow-2); }
+.pos::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--st, var(--up)); }
+.pos .pop { animation: pb-pop .6s var(--ease) 1; }
+@keyframes pb-pop { 0% { filter: brightness(1.7); } 100% { filter: brightness(1); } }
+@media (max-width: 820px) { .pos { padding: var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-6); } .pos::before { width: 5px; } }
+
+/* ── mock-only chrome ── */
+.mk-wrap { max-width: 1560px; margin: 0 auto; padding: var(--sp-5) var(--sp-5) var(--sp-8); }
+.mk-h { font: 600 var(--fs-lg)/1.3 var(--num); margin: 0 0 4px; }
+.mk-sub { margin: 0 0 var(--sp-4); color: var(--mist); font-size: var(--fs-sm); max-width: 100ch; }
+.mk-bar { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-4); }
+.mk-bar button { font: 600 var(--fs-xs)/28px var(--num); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+  background: var(--s2); border: 1px solid var(--hair-2); border-radius: var(--r-pill); padding: 0 var(--sp-3); cursor: pointer; }
+.mk-bar button[aria-pressed="true"] { color: var(--abyss); background: var(--ink); border-color: var(--ink); }
+.mk-bar button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mk-ctx { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px var(--sp-4); margin-bottom: var(--sp-3);
+  font: 500 var(--fs-sm)/1.3 var(--num); color: var(--mist); }
+.mk-ctx .k { font: 700 var(--fs-lg)/1 var(--num); color: var(--ink); }
+.mk-ctx b { color: var(--ink); }
+.mk-ctx b.up { color: var(--up); } .mk-ctx b.down { color: var(--down); }
+.mk-foot { margin-top: var(--sp-4); color: var(--mist); font-size: 12px; line-height: 1.5; max-width: 120ch; }
+@media (max-width: 480px) { .mk-wrap { padding: var(--sp-3) var(--sp-2) var(--sp-6); } }
+
+/* ═════════ prob.css, verbatim ═════════ */
+/* ── 13 Dec: the probability block of the position band, redrawn ─────────────────────────────────────────
+   REPLACES, in apex/static/style.css:
+     1. lines 910-1153: from the comment "21 Nov (100-Agent Council): Advance Holding Conviction & Guidance HUD"
+        through the rule ".hud-ratchet-map .arr { ... }" (every .pb-hud, .cv-*, .hud-*, .triad-* rule).
+        The next rule in the file, "Post-Entry Detailed Explanation Card" (.pb-expl), stays as it is.
+     2. inside "@media (max-width: 820px)" at lines 1258-1260, the three rules
+          .hud-top { flex-direction: column; gap: 12px; }
+          .hud-mid { border-left: 0; ... }
+          .hud-right { text-align: left; }
+        are deleted: the media blocks at the end of this file do that work.
+   KEPT selectors (same names, new look): .pb-hud .hud-top .hud-left .hud-mid .hud-right .hud-subhead .hud-badge
+     .hud-directive .hud-guidance .hud-peak .hud-horizon .hud-elasticity .hud-bot .hud-live-status .hud-live-tag
+     (.neutral .cyan .green .amber .red) .hud-live-msg .hud-win .hud-ratchet-map .map-step .arr
+   DROPPED selectors (no longer in the markup): .hud-tag-row .hud-score .hud-triad .triad-chip .triad-bar,
+     and the four card tints .pb-hud.cv-super / .cv-trend / .cv-scalp / .cv-risk (the class stays on the
+     element and does nothing: the entry class is not a statement of risk, docs/118 and docs/130).
+   NEW selectors: .pr-head .pr-when .pr-basis .pr-check .pr-none .pg .pg-* .tug .tug-seg .tug-lab .pr-line
+     .pr-mini .dist .dist-* .hud-fold
+   The grid placement ".pb-hud { grid-area: hud; }" at line 779 is not touched.
+   Colours: red, amber and green here mean low, middling and high chance. No new colour is introduced. */
+
+.pb-hud {
+  --pr-lo: var(--down); --pr-mid: var(--beacon); --pr-hi: var(--up);
+  margin: var(--sp-2) 0;
+  padding: var(--sp-4) 18px var(--sp-3);
+  border-radius: var(--r-sm);
+  background: var(--card-bg);
+  border: 1px solid var(--hair-2);
+  box-shadow: var(--shadow-1);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* three readings side by side: the live chance, the race, the distance */
+.hud-top {
+  display: grid;
+  grid-template-columns: minmax(210px, .82fr) minmax(0, 1.5fr) minmax(0, 1.18fr);
+  align-items: stretch;
+}
+.hud-left, .hud-mid, .hud-right { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.hud-left { padding-right: var(--sp-5); }
+.hud-mid { padding: 0 var(--sp-5); border-left: 1px solid var(--hair); border-right: 1px solid var(--hair); }
+.hud-right { padding-left: var(--sp-5); }
+
+/* one head line per reading: what it is on the left, when it was set on the right; all three on one baseline */
+.pr-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2); min-height: 14px; }
+.hud-subhead { font: 600 var(--fs-xs)/1.25 var(--num); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.pr-when { flex: none; font: 600 var(--fs-2xs)/1.25 var(--num); letter-spacing: .1em; text-transform: uppercase; color: var(--mist); white-space: nowrap; }
+.pr-when.live { color: var(--up); }
+.pr-when.live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%;
+  background: var(--up); vertical-align: 1px; }
+body.stale .pr-when.live { color: var(--mist); } body.stale .pr-when.live::before { background: var(--mist); }
+
+/* what a figure was counted on: small, at the foot of its column, the three on one baseline */
+.pr-basis { margin-top: auto; padding-top: 2px; font: 500 12px/1.35 var(--txt); color: var(--mist); }
+.pr-basis b, .pr-check b { color: var(--ink-2); font-weight: 600; }
+.pr-check { display: block; font: 500 12px/1.35 var(--txt); color: var(--mist); }
+.pr-none { font: 500 var(--fs-sm)/1.4 var(--txt); color: var(--mist); padding: var(--sp-3) 0; }
+
+/* ── 1. the hero: the chance the trade ends in profit, a half ring on a red, amber, green scale ── */
+.pg { --pt: var(--mist); --ptg: rgba(130, 160, 176, 0);
+  position: relative; width: 100%; max-width: 224px; margin: 0 auto; }
+.pg[data-tone="lo"]  { --pt: var(--pr-lo);  --ptg: rgba(255, 107, 94, .28); }
+.pg[data-tone="mid"] { --pt: var(--pr-mid); --ptg: rgba(255, 194, 75, .26); }
+.pg[data-tone="hi"]  { --pt: var(--pr-hi);  --ptg: rgba(61, 220, 151, .28); }
+.pg-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pg-svg path { fill: none; stroke-linecap: round; stroke-width: 13; }
+.pg-track { stroke: var(--shelf); }
+.pg-scale { stroke: url(#pgGrad); opacity: .2; }
+.pg-val { stroke: url(#pgGrad); transition: stroke-dasharray var(--dur-slow) var(--ease); }
+.pg-s0 { stop-color: var(--pr-lo); } .pg-s1 { stop-color: var(--pr-mid); } .pg-s2 { stop-color: var(--pr-hi); }
+.pg-even { stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.pg-needle { transform-origin: 100px 100px; transition: transform var(--dur-slow) var(--ease); }
+.pg-needle circle { fill: var(--ink); stroke: var(--abyss); stroke-width: 3; }
+.pg[data-tone="none"] .pg-val, .pg[data-tone="none"] .pg-needle { visibility: hidden; }
+.pg-read { position: absolute; left: 0; right: 0; bottom: 2px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  pointer-events: none; }
+.pg-n { font: 700 46px/1 var(--num); letter-spacing: .01em; color: var(--pt); text-shadow: 0 0 16px var(--ptg);
+  transition: color var(--dur) var(--ease); }
+.pg-of { font: 600 var(--fs-sm)/1 var(--num); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.pg-ends { display: flex; justify-content: space-between; max-width: 224px; width: 100%; margin: -4px auto 0; padding: 0 2px;
+  font: 500 var(--fs-2xs)/1 var(--num); letter-spacing: .08em; text-transform: uppercase; color: var(--mist); }
+.hud-win { display: flex; flex-direction: column; gap: 2px; margin-top: auto; }
+.hud-win .pr-basis { margin-top: 0; }
+.hud-win:empty { display: none; }
+.hud-badge { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  /* read out, not drawn: the ring says it */
+body.stale .pg-val, body.stale .tug, body.stale .dist { filter: saturate(.3); }
+
+/* ── 2. the race: one bar. Stop first on the left, neither in the middle, target first on the right ── */
+.tug { display: flex; gap: 2px; height: 38px; margin-top: 2px; border-radius: var(--r-sm); overflow: hidden; box-shadow: var(--shadow-in); }
+.tug-seg { flex: 1 1 0; min-width: 44px; display: flex; align-items: center; padding: 0 10px;
+  transition: flex-grow var(--dur-slow) var(--ease); }
+.tug-seg b { font: 700 20px/1 var(--num); }
+.tug-seg.stop { justify-content: flex-start; background: var(--pr-lo); color: var(--abyss); }
+.tug-seg.none { justify-content: center; background: var(--line-strong); color: var(--ink); }
+.tug-seg.tgt { justify-content: flex-end; background: var(--pr-hi); color: var(--abyss); }
+.tug-lab { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--sp-2); align-items: start;
+  font: 600 var(--fs-xs)/1.3 var(--num); letter-spacing: .08em; text-transform: uppercase; }
+.tug-lab .l { color: var(--pr-lo); } .tug-lab .m { color: var(--ink-2); text-align: center; } .tug-lab .r { color: var(--pr-hi); text-align: right; }
+
+/* a one-line figure with a small bar: "touches +10 %" and the clock */
+.pr-line { display: grid; grid-template-columns: minmax(0, auto) minmax(40px, 1fr) auto; align-items: center; gap: 10px;
+  font: 500 var(--fs-sm)/1.3 var(--txt); color: var(--ink-2); }
+.pr-line b { font: 700 var(--fs-md)/1 var(--num); color: var(--ink); }
+.pr-line small { font: 500 12px/1 var(--txt); color: var(--mist); margin-left: 4px; }
+.pr-line .fig { white-space: nowrap; text-align: right; min-width: 78px; }
+.pr-mini { display: block; height: 4px; border-radius: 2px; background: var(--shelf); overflow: hidden; }
+.pr-mini i { display: block; height: 100%; border-radius: 2px; background: var(--ink-2); transition: width var(--dur-slow) var(--ease); }
+.hud-horizon { font: 500 var(--fs-sm)/1.3 var(--txt); color: var(--ink-2); }
+.hud-elasticity { font: 500 12px/1.35 var(--txt); color: var(--mist); }
+
+/* ── 3. the distance: entry to target in index points, the stop marked ── */
+.dist-fig { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.hud-peak { font: 700 var(--fs-xl)/1 var(--num); color: var(--ink); }
+.dist-fig span { font: 500 var(--fs-sm)/1.3 var(--txt); color: var(--ink-2); }
+.dist-wrap { --e: 35%; position: relative; padding-top: 16px; }
+.dist-entry { position: absolute; top: 0; left: var(--e); transform: translateX(-50%);
+  font: 600 var(--fs-2xs)/1 var(--num); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+.dist { position: relative; height: 10px; border-radius: 5px; box-shadow: var(--shadow-in);
+  background: linear-gradient(90deg, rgba(255, 107, 94, .20) 0, rgba(255, 107, 94, .20) var(--e), rgba(61, 220, 151, .16) var(--e), rgba(61, 220, 151, .16) 100%); }
+.dist .d-fill { position: absolute; top: 0; bottom: 0; left: var(--e); width: 0; border-radius: 5px;
+  transition: left var(--dur) var(--ease), width var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+.dist .d-fill.with { background: var(--pr-hi); } .dist .d-fill.against { background: var(--pr-lo); }
+.dist .d-mk { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; }
+.dist .d-mk.entry { left: var(--e); background: var(--ink-2); }
+.dist .d-mk.stop { left: 0; margin-left: 0; background: var(--pr-lo); }
+.dist .d-mk.tgt { left: 100%; margin-left: -2px; background: var(--pr-hi); }
+.dist .d-now { position: absolute; top: 50%; left: var(--e); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: var(--ink); border: 3px solid var(--abyss); box-shadow: 0 0 0 1px var(--ink-2);
+  transition: left var(--dur) var(--ease); }
+.dist-lab { display: flex; justify-content: space-between; gap: var(--sp-2); margin-top: 7px;
+  font: 600 var(--fs-xs)/1.2 var(--num); letter-spacing: .08em; text-transform: uppercase; }
+.dist-lab .l { color: var(--pr-lo); } .dist-lab .r { color: var(--pr-hi); text-align: right; }
+.dist-now { font: 500 var(--fs-sm)/1.3 var(--txt); color: var(--ink-2); min-height: 17px; }
+.dist-now b { font: 700 var(--fs-md)/1 var(--num); color: var(--ink); }
+.dist-now b.with { color: var(--pr-hi); } .dist-now b.against { color: var(--pr-lo); }
+
+/* ── the fold: every sentence that used to sit in the open ── */
+.hud-fold { margin-top: var(--sp-3); border-top: 1px solid var(--hair); }
+.hud-fold summary { display: flex; align-items: center; gap: var(--sp-2); padding: 9px 0 1px; cursor: pointer; list-style: none; user-select: none;
+  font: 600 var(--fs-xs)/1.2 var(--num); letter-spacing: .1em; text-transform: uppercase; color: var(--mist); }
+.hud-fold summary::-webkit-details-marker { display: none; }
+.hud-fold summary::before { content: "+"; display: inline-block; width: 12px; font: 700 var(--fs-sm)/1 var(--num); color: var(--ink-2); }
+.hud-fold[open] summary::before { content: "−"; }
+.hud-fold summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-xs); }
+.hud-fold-body { display: grid; gap: 6px; padding: var(--sp-2) 0 2px; max-width: 110ch; }
+.hud-directive { font: 600 var(--fs-sm)/1.35 var(--num); letter-spacing: .04em; color: var(--ink-2); }
+.hud-guidance, .hud-fold-body p { margin: 0; font: 500 var(--fs-sm)/1.5 var(--txt); color: var(--ink-2); }
+.hud-fold-body p b { color: var(--ink); font-weight: 600; }
+
+/* ── the foot row: the live floor status and the exit steps (unchanged in content) ── */
+.hud-bot { margin-top: var(--sp-3); padding-top: 10px; border-top: 1px solid var(--hair);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-4); flex-wrap: wrap; }
+.hud-live-status { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+.hud-live-tag { font: 700 var(--fs-xs)/1 var(--num); padding: 4px 8px; border-radius: var(--r-xs); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.hud-live-tag.neutral { background: var(--s3); color: var(--ink); border: 1px solid var(--line); }
+.hud-live-tag.cyan { background: rgba(108, 184, 255, .15); color: var(--refill); border: 1px solid rgba(108, 184, 255, .4); }
+.hud-live-tag.green { background: var(--up-tint); color: var(--up); border: 1px solid var(--up-line); }
+.hud-live-tag.amber { background: var(--beacon-tint); color: var(--beacon); border: 1px solid var(--beacon-line); }
+.hud-live-tag.red { background: var(--down-tint); color: var(--down); border: 1px solid var(--down-line); }
+.hud-live-msg { font: 500 var(--fs-sm)/1.3 var(--txt); color: var(--ink); }
+.hud-ratchet-map { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font: 600 var(--fs-xs)/1 var(--num); color: var(--mist); }
+.hud-ratchet-map .map-step { padding: 4px 7px; border-radius: var(--r-xs); background: rgba(255, 255, 255, .04); border: 1px solid transparent;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.hud-ratchet-map .map-step.active { background: var(--up-tint); color: var(--up); border-color: var(--up-line); }
+.hud-ratchet-map .arr { color: var(--mist); font-style: normal; }
+
+/* ── widths ── */
+@media (max-width: 1180px) {          /* the band is about 900 px wide here: the ring and the race share a row, the distance takes the next */
+  .hud-top { grid-template-columns: minmax(210px, .7fr) minmax(0, 1.3fr); row-gap: var(--sp-4); }
+  .hud-mid { border-right: 0; padding-right: 0; }
+  .hud-right { grid-column: 1 / -1; padding: var(--sp-4) 0 0; border-top: 1px solid var(--hair); }
+}
+@media (max-width: 820px) {
+  .pb-hud { padding: var(--sp-3) var(--sp-3) 10px; }
+  .hud-top { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .hud-left { padding: 0 0 var(--sp-4); }
+  .hud-mid { padding: var(--sp-4) 0; border-left: 0; border-top: 1px solid var(--hair); }
+  .hud-right { padding: var(--sp-4) 0 0; }
+  .hud-win { align-items: center; text-align: center; }
+  .tug-seg { min-width: 40px; padding: 0 8px; }
+  .pr-line { grid-template-columns: minmax(0, 1fr) auto; }
+  .pr-line .pr-mini { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-val, .pg-needle, .pg-n, .tug-seg, .pr-mini i, .dist .d-fill, .dist .d-now, .hud-ratchet-map .map-step { transition: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="mk-wrap">
+  <h1 class="mk-h">Live trade panel: the chances, redrawn</h1>
+  <p class="mk-sub">Three readings, left to right: will it end in profit (moves while the trade is held), which comes first of the stop and the target (set once, at entry), and how far Nifty has to go. Hover any of them for how it was counted. The buttons below exist only in this mock.</p>
+  <div class="mk-bar" id="mkbar" role="group" aria-label="Mock scenes"></div>
+  <section class="pos is-open" id="posband" aria-label="Paper position">
+    <div class="mk-ctx" id="mkctx"></div>
+    <div id="pos"></div>
+  </section>
+  <p class="mk-foot" id="mkfoot"></p>
+</div>
+<script>
+"use strict";
+// ── the few helpers of apex/static/app.js this block calls, copied as they are there ──
+const $ = (id) => document.getElementById(id);
+const nil = (x) => x === null || x === undefined || Number.isNaN(x);
+const NFC = new Map();
+const NF = (d) => { let f = NFC.get(d); if (!f) { f = new Intl.NumberFormat("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }); NFC.set(d, f); } return f; };
+const fmt = (x, d = 2) => nil(x) ? "—" : NF(d).format(Number(x));
+const sgn = (x, d = 2) => nil(x) ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x), d);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const RM = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+const dur = (s) => (nil(s) || isNaN(s) || s < 0) ? "—" : s < 60 ? `${Math.round(s)}s` : s < 3600 ? `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, "0")}s` : `${Math.floor(s / 3600)}h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}m`;
+const hm = (s) => { const t = (s || "").split(":").map(Number); return t.length >= 2 ? t[0] * 3600 + t[1] * 60 + (t[2] || 0) : 0; };
+const put = (el, txt) => { if (el && el.textContent !== txt) el.textContent = txt; };
+const pop = (el) => { if (!el || RM.matches) return; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); };
+const E = {};
+let S = null, liveHoldBase = null, liveHoldSince = 0;
+// mock stand-ins for the parts of app.js this block only passes through
+let mkSpot = null;
+const spotNow = () => mkSpot, futNow = () => mkSpot;
+function getClientLiveStatus(p, ltp, ret) {
+  return ret >= 20 ? { tag: `IN PROFIT (+${fmt(ret, 1)}%)`, tone: "green", msg: `Open gain +${fmt(ret, 1)}%. Monitoring — no strategy floor armed.` }
+    : ret >= 8 ? { tag: `GAINING (+${fmt(ret, 1)}%)`, tone: "cyan", msg: `Open gain +${fmt(ret, 1)}%. Monitoring — no breakeven floor armed by strategy.` }
+    : ret >= 4.5 ? { tag: `POSITIVE (+${fmt(ret, 1)}%)`, tone: "cyan", msg: `Open gain +${fmt(ret, 1)}%. Monitoring — no early cushion armed by strategy.` }
+    : ret <= -10 ? { tag: "STOP DANGER ZONE", tone: "red", msg: `Approaching configured stop at −15.0%. Loss is currently ${fmt(ret, 1)}%.` }
+    : { tag: "FRESH ENTRY", tone: "neutral", msg: "Holding position." };
+}
+function ratchetMapHtml() {
+  return ['<span class="map-step active" id="stepsl">Stop −15%</span>', '<span class="map-step" id="stepbe">Breakeven +8.0%</span>', '<span class="map-step" id="steprunner">Runner +20%+</span>'].join('<i class="arr">→</i>');
+}
+
+/* ═════════ prob.js, verbatim ═════════ */
+// ── 13 Dec: the probability block of the position band, redrawn (owner: "the probability calculations are
+// not being displayed aesthetically"). Display only: nothing here is read for a decision.
+//
+// HOW TO PORT INTO apex/static/app.js (line numbers as the file stood on 13 Dec, 2,438 lines, CRLF):
+//
+//   A. lines 206-231  the comment above winBadge, winBadge(), winLine(), updateLiveHold() and its
+//                     `// (mock: the page's own driver calls updateLiveHold)`
+//        -> replace with PART A of this file. `liveHoldBase` / `liveHoldSince` (lines 204-205) stay.
+//
+//   B. lines 734-786  inside bandTemplate(): from the comment "29 Nov (docs/118): with a reach card the three
+//                     chips are the card's own" through the closing backtick of `const hudHtml = ...;`
+//                     (the consts ck, cvChip3, c10, c20, c30, needPts and hudHtml)
+//        -> replace with the single line:      const hudHtml = probHud(p);
+//           and paste PART B of this file above `function bandTemplate`. Lines 730-732 (cv, ex, ls) stay:
+//           `ex` is still read by explHtml; cv and ls become unused there and may be deleted.
+//
+//   C. line 861       in bindBand(), the id list
+//        -> add:  "hudgauge", "hudarc", "hudneedle", "hudwinp", "hudpnone", "hudclock", "hudclockbar",
+//                 "huddist", "huddfill", "huddnow", "huddtxt"
+//
+//   D. line 952       in renderPos(), directly after `const rl = renderRail(s, p);`
+//        -> add the line:      probTrack(s, p);
+//
+// Every element id the old block had is still there, on the element that now carries the same figure:
+//   hudbadge (read out, not drawn)  huddirective + hudguidance (inside the fold)  hudp10 (touches +10 %)
+//   hudp20 (target first)  hudp30 (stop first: chip index 2, as before)  hudpeak (points to the target)
+//   hudwin (what the live chance was counted on)  hudlivetag  hudlivemsg  hudratchetmap  stepsl stepcushion
+//   stepbe steprunner (from ratchetMapHtml, untouched).
+// Every field the old block read is still read: pos.win_chance {p, band, book_n, book_won} and now also
+//   {p_show, source, book_p, trades, days, brier, brier_flat}; pos.conviction {badge_class, badge, score, chips,
+//   chips_checked {chips, n, days, note}, p_10, p_20, p_30, probability_status, reach.need, reach.p,
+//   reach.p_stop_first, reach.p_clock, reach.minutes, premium_plan.required_underlying_points, directive,
+//   guidance_detail, holding_horizon, trail_elasticity}; pos.live_status; and for the distance track
+//   pos.dir, pos.rr, pos.spot_in, pos.fut_in, pos.spot_now.
+
+// ═══ PART A ══════════════════════════════════════════════════════════════════════════════════════════════
+// 12 Dec (docs/130, apex/engine/winchance.py): the held trade's chance of ending in profit, from its book, the minutes
+// held and the gain on the bid now. 13 Dec: in the first minute the engine sends the book's own record as `p_show`
+// (`source` says which); an older engine sends only `p`. Shown as a half ring, with what it was counted on beneath.
+const winShown = (w) => (!w || (nil(w.p_show) && nil(w.p))) ? null : Number(nil(w.p_show) ? w.p : w.p_show);
+const prTone = (v) => nil(v) ? "none" : v < 40 ? "lo" : v < 60 ? "mid" : "hi";       // the colour of the numeral only
+const prInt = (x) => nil(x) ? "—" : Math.round(Number(x)).toLocaleString("en-IN");
+const prEsc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const prLbl = (t) => String(t ?? "").replace(/(^|\s)-(?=\d)/g, "$1−");            // the engine writes a plain hyphen for minus
+function winBadge(w) { const v = winShown(w); return v === null ? "Chance of ending in profit: not counted for this book" : `ENDS IN PROFIT NOW: ${fmt(v, 0)} IN 100`; }
+function winLine(w) {
+  const v = winShown(w);
+  if (v === null) return "";
+  if (w.source === "book record")
+    return `<span class="pr-basis">This book's record: <b>${winBook(w)}</b> taped trades</span>` +
+      `<span class="pr-check">The first minute shows the record; after that the reading moves with the trade</span>`;
+  const b = w.band;
+  return `<span class="pr-basis">Counted on <b>${nil(w.trades) ? "the" : prInt(w.trades)} taped trades</b>${nil(w.days) ? "" : `, ${prInt(w.days)} days`}</span>` +
+    (b ? `<span class="pr-check">Checked on unseen days: readings of ${b.lo} to ${b.hi} ended in profit <b>${fmt(b.happened, 0)} in 100</b> (${prInt(b.n)} readings)</span>` : "");
+}
+// the book's own record, losers first
+const winBook = (w) => (nil(w.book_n) || nil(w.book_won)) ? "not recorded" : `${prInt(w.book_n - w.book_won)} lost, ${prInt(w.book_won)} won of ${prInt(w.book_n)}`;
+function winTitle(w) {
+  if (winShown(w) === null) return "No count exists for this book: the table covers the account's four books only.";
+  return "The chance this trade ends in profit, from its book, the minutes held and the gain on the bid now. " +
+    `In the first minute it is the book's own share of winners (this book: ${winBook(w)} taped trades). Half way round the ring is 50 in 100.` +
+    (nil(w.brier) || nil(w.brier_flat) ? "" : ` On days the table had not seen, its error score was ${fmt(w.brier, 3)} against ${fmt(w.brier_flat, 3)} for one flat number (lower is better).`);
+}
+// the ring, the numeral and the line beneath: called once a second, writes only what changed
+function prGaugeSet(w) {
+  const g = E.hudgauge; if (!g || !g.isConnected) return;
+  const v = winShown(w), key = v === null ? "none" : `${Math.round(v)}|${w.source || ""}|${w.band ? w.band.lo : ""}`;
+  if (g.dataset.k === key) return;
+  const was = g.dataset.n;
+  g.dataset.k = key; g.dataset.n = v === null ? "" : String(Math.round(v)); g.dataset.tone = prTone(v);
+  g.title = winTitle(w);
+  if (E.hudarc) E.hudarc.style.strokeDasharray = `${v === null ? 0 : clamp(v, 0, 100)} 100`;
+  if (E.hudneedle) E.hudneedle.style.transform = `rotate(${(v === null ? 0 : clamp(v, 0, 100)) * 1.8}deg)`;
+  put(E.hudwinp, v === null ? "—" : fmt(v, 0));
+  put(E.hudbadge, winBadge(w));
+  if (E.hudwin) E.hudwin.innerHTML = v === null ? `<span class="pr-basis">Not counted for this book: the table covers the account's four books</span>` : winLine(w);
+  if (was && was !== g.dataset.n && Math.abs(Number(was) - Math.round(v ?? 0)) >= 5) pop(E.hudwinp);      // a jump of 5 or more flares once
+}
+function updateLiveHold() {
+  if (!S || !S.pos || !E.poshold) return;
+  const p = S.pos;
+  prGaugeSet(p.win_chance || null);
+  let secs = p.hold_s;
+  if (liveHoldBase !== null && liveHoldSince > 0) {
+    secs = Math.max(0, liveHoldBase + Math.floor((Date.now() - liveHoldSince) / 1000));
+  } else if (p.time_in && S.now) {
+    const curNow = hm(S.now.slice(11)), inNow = hm(p.time_in);
+    secs = Math.max(0, curNow - inNow);
+  }
+  put(E.poshold, dur(secs));
+  // the card's own clock (the third way the race ends), beside the distance
+  const mins = ((p.conviction || {}).reach || {}).minutes;
+  if (E.hudclock && !nil(mins) && mins > 0 && !nil(secs)) {
+    put(E.hudclock, dur(Math.min(secs, mins * 60)));
+    const wd = clamp(secs / (mins * 60), 0, 1) * 100 + "%";
+    if (E.hudclockbar && E.hudclockbar.style.width !== wd) E.hudclockbar.style.width = wd;
+  }
+}
+// (mock: the page's own driver calls updateLiveHold)
+
+// ═══ PART B ══════════════════════════════════════════════════════════════════════════════════════════════
+// The race, set at entry: [label, chance in 100] for touch, target first, stop first. Where the counted correction
+// exists (chips_checked, docs/130) the corrected chance is the one shown, as before; the card's own figures go to the
+// tooltip and the fold. "Neither" is what is left of 100.
+function prRace(cv) {
+  const raw = cv.chips, ck = cv.chips_checked && cv.chips_checked.chips;
+  if (!raw || raw.length !== 3) return null;
+  const c = (i) => (ck && ck[i]) ? ck[i] : raw[i];
+  const touch = c(0), tgt = c(1), stop = c(2);
+  if (nil(tgt[1]) || nil(stop[1])) return null;
+  const s = clamp(Number(stop[1]), 0, 100), t = clamp(Number(tgt[1]), 0, 100);
+  return { touch, tgt, stop, s, t, none: Math.max(0, 100 - s - t), checked: !!ck };
+}
+function prRaceBasis(cv, race) {
+  const k = cv.chips_checked;
+  if (race.checked) return `Corrected on <b>${prInt(k.n)} taped trades</b>${nil(k.days) ? "" : `, ${prInt(k.days)} days`}`;
+  if (cv.probability_status === "first_passage_v3") return "Base rate from <b>two years of history</b>, not yet corrected on taped trades";
+  if (cv.probability_status === "first_passage_v3_shown") return "Base rate from <b>two years of history</b>, if held to the stop or the flatten";
+  return "A rough guide: this entry is outside what the history covered";
+}
+// Index points from entry to the target, and back to the stop: the reach card's own (delta and gamma at entry).
+function prDist(cv) {
+  const need = (cv.reach && cv.reach.need) || {};
+  const a = !nil(need["20"]) ? need["20"] : cv.premium_plan?.required_underlying_points?.["20"]?.["0.0"];
+  if (nil(a) || !(a > 0)) return null;
+  const b = (!nil(need.stop) && need.stop > 0) ? Number(need.stop) : null;
+  const lo = b === null ? Number(a) * 0.25 : b;                    // no stop distance: a quarter of the way shown behind entry
+  return { a: Number(a), b, lo, e: lo / (lo + Number(a)) * 100, card: !nil(need["20"]) };
+}
+function prGaugeSvg(v) {
+  const x = v === null ? 0 : clamp(v, 0, 100), arc = "M16 100 A84 84 0 0 1 184 100";
+  return `<svg class="pg-svg" viewBox="0 0 200 108" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="pgGrad" gradientUnits="userSpaceOnUse" x1="16" y1="0" x2="184" y2="0"><stop offset="0" class="pg-s0"/><stop offset=".5" class="pg-s1"/><stop offset="1" class="pg-s2"/></linearGradient></defs>
+          <path class="pg-track" d="${arc}" pathLength="100"/>
+          <path class="pg-scale" d="${arc}" pathLength="100"/>
+          <path class="pg-val" id="hudarc" d="${arc}" pathLength="100" style="stroke-dasharray:${x} 100"/>
+          <line class="pg-even" x1="100" y1="2" x2="100" y2="7"/>
+          <g class="pg-needle" id="hudneedle" style="transform:rotate(${x * 1.8}deg)"><circle cx="16" cy="100" r="5.5"/></g>
+        </svg>`;
+}
+function probHud(p) {
+  const cv = p.conviction || {}, rc = cv.reach || {}, w = p.win_chance || null, v = winShown(w);
+  const ls = p.live_status || getClientLiveStatus(p, p.entry, 0, 0);
+  const race = prRace(cv), dist = prDist(cv);
+  const tgtPct = "+20 %";
+
+  // 1. the hero
+  const heroHtml = `
+      <div class="hud-left">
+        <div class="pr-head"><span class="hud-subhead">Ends in profit</span><span class="pr-when live">now</span></div>
+        <div class="pg" id="hudgauge" data-tone="${prTone(v)}" data-n="${v === null ? "" : Math.round(v)}" title="${prEsc(winTitle(w))}">
+          ${prGaugeSvg(v)}
+          <div class="pg-read"><b class="pg-n" id="hudwinp">${v === null ? "—" : fmt(v, 0)}</b><span class="pg-of">in 100</span></div>
+          <span class="hud-badge" id="hudbadge">${winBadge(w)}</span>
+        </div>
+        <div class="pg-ends" aria-hidden="true"><span>0</span><span>100</span></div>
+        <div class="hud-win" id="hudwin">${v === null ? `<span class="pr-basis">Not counted for this book: the table covers the account's four books</span>` : winLine(w)}</div>
+      </div>`;
+
+  // 2. the race
+  let raceHtml;
+  if (race) {
+    const card = (nil(rc.p_stop_first) || !rc.p) ? "" : `The card as written at entry: stop first ${fmt(rc.p_stop_first, 0)}, target first ${fmt(rc.p["20"], 0)}, the clock ${fmt(rc.p_clock, 0)} in 100. `;
+    const tip = `${card}${race.checked ? "Shown here: the same chances after the correction counted on taped trades. " : ""}The middle is what is left of 100: neither the stop nor the target comes.`;
+    raceHtml = `
+        <div class="tug" id="hudtug" role="img" title="${prEsc(tip)}" aria-label="${prEsc(`${prLbl(race.stop[0])} ${fmt(race.s, 0)} in 100, neither ${fmt(race.none, 0)} in 100, ${race.tgt[0]} ${fmt(race.t, 0)} in 100`)}">
+          <div class="tug-seg stop" style="flex-grow:${Math.max(race.s, 1)}"><b id="hudp30">${fmt(race.s, 0)}</b></div>
+          <div class="tug-seg none" style="flex-grow:${Math.max(race.none, 1)}"><b id="hudpnone">${fmt(race.none, 0)}</b></div>
+          <div class="tug-seg tgt" style="flex-grow:${Math.max(race.t, 1)}"><b id="hudp20">${fmt(race.t, 0)}</b></div>
+        </div>
+        <div class="tug-lab" aria-hidden="true"><span class="l">${prLbl(race.stop[0])}</span><span class="m">Neither</span><span class="r">${race.tgt[0]}</span></div>
+        ${nil(race.touch[1]) ? "" : `<div class="pr-line" title="${prEsc(nil(rc.go_on_after_10) ? "The premium touches this gain at some point while the trade is held." : `Of the trades that touch +10 %, about ${fmt(rc.go_on_after_10, 0)} in 100 go on to +20 % (the card at entry).`)}">
+          <span>${race.touch[0].charAt(0) + race.touch[0].slice(1).toLowerCase()} on the way</span><i class="pr-mini"><i style="width:${clamp(race.touch[1], 0, 100)}%"></i></i>
+          <span class="fig"><b id="hudp10">${fmt(race.touch[1], 0)}</b><small>in 100</small></span></div>`}
+        <span class="pr-basis">${prRaceBasis(cv, race)}</span>`;
+  } else {
+    raceHtml = `<p class="pr-none">No counted odds for this entry: the card needs the entry price, the option's readings and 30 minutes of Nifty history.</p>
+        <b id="hudp10" hidden></b><b id="hudp20" hidden></b><b id="hudp30" hidden></b>`;
+  }
+
+  // 3. the distance
+  let distHtml;
+  if (dist) {
+    distHtml = `
+        <div class="dist-fig"><b class="hud-peak" id="hudpeak">${fmt(dist.a, 1)} pts</b><span>of Nifty, entry to the ${tgtPct} target</span></div>
+        <div class="dist-wrap" style="--e:${dist.e.toFixed(2)}%" title="How far Nifty has to travel with the trade for the premium to gain 20 %, and how far against it for the stop. Worked out once, at entry.">
+          <span class="dist-entry" aria-hidden="true">Entry</span>
+          <div class="dist" id="huddist"><i class="d-fill with" id="huddfill"></i>${dist.b === null ? "" : `<i class="d-mk stop"></i>`}<i class="d-mk entry"></i><i class="d-mk tgt"></i><i class="d-now" id="huddnow"></i></div>
+          <div class="dist-lab"><span class="l">${dist.b === null ? "" : `Stop −${fmt(dist.b, 1)}`}</span><span class="r">Target +${fmt(dist.a, 1)}</span></div>
+        </div>
+        <div class="dist-now" id="huddtxt" aria-live="off">Waiting for the index</div>
+        ${nil(rc.minutes) ? `<span class="hud-horizon">${cv.holding_horizon || ""}</span>` : `<div class="pr-line" title="${prEsc(cv.holding_horizon || "")}">
+          <span class="hud-horizon">Clock used</span><i class="pr-mini"><i id="hudclockbar" style="width:0%"></i></i>
+          <span class="fig"><b id="hudclock">—</b><small>of ${fmt(rc.minutes, 0)} min</small></span></div>`}
+        <span class="hud-elasticity">${prLbl(cv.trail_elasticity)}</span>
+        <span class="pr-basis">${dist.card ? "An estimate from how the option moved with Nifty at entry; time decay not counted" : "An estimate at entry, option pricing held steady"}</span>`;
+  } else {
+    distHtml = `<p class="pr-none">The distance to the target could not be worked out at entry.</p><b id="hudpeak" hidden></b>
+        <span class="hud-horizon">${cv.holding_horizon || ""}</span><span class="hud-elasticity">${prLbl(cv.trail_elasticity)}</span>`;
+  }
+
+  // the fold: every sentence the old block printed in the open
+  const k = cv.chips_checked;
+  const foldHtml = `
+    <details class="hud-fold">
+      <summary>How these were counted</summary>
+      <div class="hud-fold-body">
+        <b class="hud-directive" id="huddirective">${race ? "The card as written at entry: " : ""}${cv.directive || ""}</b>
+        <p class="hud-guidance" id="hudguidance">${cv.guidance_detail || ""}</p>
+        ${k && k.note ? `<p>${k.note}</p>` : ""}
+        ${v === null ? "" : `<p><b>Ends in profit:</b> ${winTitle(w)}</p>`}
+        ${cv.chips ? "" : `<p>Entry score ${cv.score ?? "—"} of 100 (a hand-written score, not a chance).</p>`}
+      </div>
+    </details>`;
+
+  return `
+  <div class="pb-hud ${cv.badge_class || "cv-trend"}">
+    <div class="hud-top">${heroHtml}
+      <div class="hud-mid">
+        <div class="pr-head"><span class="hud-subhead">Stop or target: which comes first</span><span class="pr-when">set at entry · in 100</span></div>${raceHtml}
+      </div>
+      <div class="hud-right">
+        <div class="pr-head"><span class="hud-subhead">How far it has to go</span><span class="pr-when">Nifty points</span></div>${distHtml}
+      </div>
+    </div>${foldHtml}
+    <div class="hud-bot">
+      <div class="hud-live-status">
+        <span class="hud-live-tag ${ls.status_tone || ls.tone || "neutral"}" id="hudlivetag">${ls.status_tag || ls.tag || "FRESH ENTRY"}</span>
+        <span class="hud-live-msg" id="hudlivemsg">${ls.live_msg || ls.msg || "Monitoring position."}</span>
+      </div>
+      <div class="hud-ratchet-map" id="hudratchetmap">${ratchetMapHtml(p, typeof S !== "undefined" ? S : null)}</div>
+    </div>
+  </div>`;
+}
+// the distance track, per state frame: where Nifty stands between the stop distance and the target distance
+function probTrack(s, p) {
+  if (!E.huddnow || !E.huddnow.isConnected) return;
+  const d = prDist(p.conviction || {}); if (!d) return;
+  const dir = p.dir || (p.rr === "CE" ? 1 : -1), onSpot = !nil(p.spot_in);
+  const base = onSpot ? p.spot_in : p.fut_in, now = onSpot ? (spotNow(s) ?? p.spot_now) : futNow(s);
+  let h;
+  if (nil(base) || nil(now)) h = "Waiting for the index";
+  else {
+    const m = (now - base) * dir, x = clamp((m + d.lo) / (d.lo + d.a), 0, 1) * 100, left = d.a - m;
+    E.huddnow.style.left = x + "%";
+    E.huddfill.style.left = Math.min(d.e, x) + "%"; E.huddfill.style.width = Math.abs(x - d.e) + "%";
+    const cls = "d-fill " + (m >= 0 ? "with" : "against"); if (E.huddfill.className !== cls) E.huddfill.className = cls;
+    const go = `<b class="${m >= 0 ? "with" : "against"}">${fmt(Math.abs(m), 1)} pts</b> ${m >= 0 ? "with" : "against"} the trade`;
+    h = left <= 0 ? `Nifty ${go} · the target distance is covered`
+      : (d.b !== null && m <= -d.b) ? `Nifty ${go} · past the stop distance`
+      : `Nifty ${go} · <b>${fmt(left, 1)}</b> to go`;
+  }
+  if (E.huddtxt.dataset.h !== h) { E.huddtxt.innerHTML = h; E.huddtxt.dataset.h = h; }
+}
+
+
+// ── the mock's driver ──────────────────────────────────────────────────────────────────────────────────
+const DATA = {"pos":{"key":"NIFTY26NOV23550CE","src":"ts_c20_9y","strike":23550,"rr":"CE","expiry":"2026-11-26","entry":142.5,"dir":1,"spot_in":23550.0,"delta_in":0.53,"time_in":"19:02:18","rules":{"book":"council","sl_pct":15.0,"sl_px":121.12,"floor_kind":"RUNNER_LOCK","floor_px":163.88,"peak_pct":33.02,"peak_bid":189.56,"be_arm_pct":8.0,"be_early_arm_pct":4.5},"live_status":{"status_tag":"SUPER-RUNNER TRAILING ACTIVE","status_tone":"green","live_msg":"Profit retention armed! Peak gain: +33.0%. Trailing bid floor ₹163.88 (+15.0%).","ret_pct":29.0,"peak_pct":33.0},"conviction":{"score":95.0,"tier":"LOWER-ODDS","badge":"LOWER ODDS AT ENTRY: 22 IN 100","badge_class":"cv-scalp","p_10":50.3,"p_20":22.5,"p_30":8.0,"expected_peak":null,"probability_status":"first_passage_v3","reach":{"version":3,"model":"first_passage_theta_drag","status":"first_passage_v3","p":{"10":50.3,"20":22.5,"30":8.0},"need":{"stop":27.8,"10":26.1,"20":50.8,"30":74.4},"speed":{"pts_per_min":13.9,"age_s":150.0,"cls":"FAST"},"kind":"pullback","expiry_day":false,"sigma_pts_root_min":9.22,"one_sigma_pts":42.9,"speed_after":0.85,"bounce_pts":1.8,"theta_drag_pts_min":0.085,"minutes":30.0,"stop_pct":10.0,"p_stop_first":50.9,"p_clock":26.6,"go_on_after_10":45.0,"cls":"LOWER ODDS","clock_text":"30-minute clock from entry","exit_text":"Fixed exits: +20 % target, -10 % stop, no trail","headline":"+20 % TARGET BEFORE THE STOP: 22 IN 100","chips":[["TOUCHES +10 %",50],["+20 % TARGET FIRST",22],["-10 % STOP FIRST",51]],"commentary":"At entry. +20 % needs 51 Nifty points with the trade before 28 against it, inside 30 minutes. The target comes first 22 in 100, the stop 51 in 100, the clock 27 in 100. The premium touches +10 % 50 in 100; of those, about 45 in 100 go on to +20 % and the rest come back. Base rate from two years of history, not a forecast of this trade. Pullback speed 14 points a minute (recorded for a later check; not used)."},"chips":[["TOUCHES +10 %",50],["+20 % TARGET FIRST",22],["-10 % STOP FIRST",51]],"chips_checked":{"chips":[["TOUCHES +10 %",59],["+20 % TARGET FIRST",21],["-10 % STOP FIRST",40]],"n":344,"days":36,"note":"Checked on 344 taped trades of the account's books (36 days): for +10 % it said 48 in 100 and 57 happened; +20 % it said 27 in 100 and 25 happened; the stop first it said 55 in 100 and 44 happened. The three chips show the corrected chances; the sentence above is the card as it was written at entry."},"directive":"+20 % TARGET BEFORE THE STOP: 22 IN 100","guidance_detail":"At entry. +20 % needs 51 Nifty points with the trade before 28 against it, inside 30 minutes. The target comes first 22 in 100, the stop 51 in 100, the clock 27 in 100. The premium touches +10 % 50 in 100; of those, about 45 in 100 go on to +20 % and the rest come back. Base rate from two years of history, not a forecast of this trade. Pullback speed 14 points a minute (recorded for a later check; not used).","holding_horizon":"30-minute clock from entry","trail_elasticity":"Fixed exits: +20 % target, -10 % stop, no trail"}},"path":[{"held":1,"gain":-0.14,"wc":{"p":49.8,"book_n":206,"book_won":104,"book_p":50.5,"source":"book record","p_show":50.5,"band":{"lo":40,"hi":50,"n":990,"happened":50.6},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":30,"gain":-0.9,"wc":{"p":48.0,"book_n":206,"book_won":104,"book_p":50.5,"source":"book record","p_show":50.5,"band":{"lo":40,"hi":50,"n":990,"happened":50.6},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":60,"gain":-1.7,"wc":{"p":45.9,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":45.9,"band":{"lo":40,"hi":50,"n":990,"happened":50.6},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":90,"gain":-4.6,"wc":{"p":37.6,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":37.6,"band":{"lo":30,"hi":40,"n":778,"happened":41.3},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":120,"gain":-7.0,"wc":{"p":30.5,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":30.5,"band":{"lo":30,"hi":40,"n":778,"happened":41.3},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":150,"gain":-6.2,"wc":{"p":32.1,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":32.1,"band":{"lo":30,"hi":40,"n":778,"happened":41.3},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":180,"gain":1.2,"wc":{"p":54.7,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":54.7,"band":{"lo":50,"hi":60,"n":1337,"happened":57.7},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":210,"gain":4.5,"wc":{"p":65.3,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":65.3,"band":{"lo":60,"hi":70,"n":1326,"happened":71.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":240,"gain":1.2,"wc":{"p":55.0,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":55.0,"band":{"lo":50,"hi":60,"n":1337,"happened":57.7},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":270,"gain":3.0,"wc":{"p":61.2,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":61.2,"band":{"lo":60,"hi":70,"n":1326,"happened":71.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":300,"gain":4.9,"wc":{"p":67.5,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":67.5,"band":{"lo":60,"hi":70,"n":1326,"happened":71.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":330,"gain":7.0,"wc":{"p":73.9,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":73.9,"band":{"lo":70,"hi":80,"n":1194,"happened":79.1},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":360,"gain":21.3,"wc":{"p":95.8,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":95.8,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":390,"gain":19.3,"wc":{"p":94.6,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":94.6,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":420,"gain":19.5,"wc":{"p":94.9,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":94.9,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":450,"gain":25.1,"wc":{"p":97.8,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":97.8,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":480,"gain":14.8,"wc":{"p":90.7,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":90.7,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":510,"gain":19.7,"wc":{"p":95.5,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":95.5,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":540,"gain":13.8,"wc":{"p":89.7,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":89.7,"band":{"lo":80,"hi":90,"n":1117,"happened":85.8},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":570,"gain":14.5,"wc":{"p":90.8,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":90.8,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":600,"gain":13.5,"wc":{"p":89.6,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":89.6,"band":{"lo":80,"hi":90,"n":1117,"happened":85.8},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":630,"gain":16.4,"wc":{"p":93.2,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":93.2,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":660,"gain":17.6,"wc":{"p":94.4,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":94.4,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":690,"gain":19.4,"wc":{"p":95.8,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":95.8,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":720,"gain":15.5,"wc":{"p":92.6,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":92.6,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":750,"gain":10.9,"wc":{"p":85.9,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":85.9,"band":{"lo":80,"hi":90,"n":1117,"happened":85.8},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":780,"gain":13.5,"wc":{"p":90.3,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":90.3,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":810,"gain":13.3,"wc":{"p":90.1,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":90.1,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":840,"gain":15.0,"wc":{"p":92.4,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":92.4,"band":{"lo":90,"hi":100,"n":1247,"happened":95.5},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}},{"held":870,"gain":11.8,"wc":{"p":88.0,"book_n":206,"book_won":104,"book_p":50.5,"source":"in-trade count","p_show":88.0,"band":{"lo":80,"hi":90,"n":1117,"happened":85.8},"trades":406,"days":36,"brier":0.1818,"brier_flat":0.2223}}],"table":{"trades":406,"days":36,"last":"2026-12-11"}};
+const IDS = ["poshold", "huddirective", "hudguidance", "hudlivetag", "hudlivemsg", "hudpeak", "hudp10", "hudp20", "hudp30", "hudbadge", "hudwin",
+             "hudgauge", "hudarc", "hudneedle", "hudwinp", "hudpnone", "hudclock", "hudclockbar", "huddist", "huddfill", "huddnow", "huddtxt"];
+const clone = (o) => JSON.parse(JSON.stringify(o));
+let mkKey = "", mkTimer = 0;
+// one frame of a scene: the position as the engine would send it at that moment
+function mkPos(step, kind) {
+  const p = clone(DATA.pos), cv = p.conviction, need = cv.reach.need;
+  p.hold_s = step.held; p.ret_pct = step.gain; p.win_chance = kind === "nobook" ? null : step.wc;
+  if (kind === "nobook") p.src = "a book outside the four";
+  if (kind === "nocard") {
+    cv.chips = null; cv.chips_checked = null; cv.p_10 = cv.p_20 = cv.p_30 = null; cv.probability_status = "uncalibrated";
+    cv.reach = { status: "unavailable", p: {}, need: {} }; cv.directive = "FOLLOW STRATEGY RULES; TARGET REACHABILITY IS CONDITIONAL";
+    cv.guidance_detail = "Reach is unavailable: the entry price, the greeks or 30 minutes of Nifty history are missing.";
+    cv.holding_horizon = "15-minute scenario; actual exit follows strategy policy"; cv.trail_elasticity = "Standard Leash (per book trail rules)";
+  }
+  // MOCK ONLY: the index move is read back from the premium gain, so the dot has somewhere to stand
+  const move = step.gain >= 0 ? step.gain / 20 * need["20"] : step.gain / cv.reach.stop_pct * need.stop;
+  p.spot_now = p.spot_in + p.dir * move;
+  const ls = getClientLiveStatus(p, 0, step.gain); p.live_status = { status_tag: ls.tag, status_tone: ls.tone, live_msg: ls.msg };
+  return p;
+}
+function mkFrame(step, kind) {
+  const p = mkPos(step, kind), key = kind;
+  S = { pos: p, now: "" }; mkSpot = p.spot_now;
+  if (key !== mkKey) {                                   // as renderPos does on a new trade: template once, then bind
+    mkKey = key; $("pos").innerHTML = probHud(p);
+    for (const id of IDS) E[id] = $(id);
+    E.poshold = E.poshold || document.createElement("b");   // the "In trade" tile lives elsewhere in the band
+  }
+  liveHoldBase = p.hold_s; liveHoldSince = Date.now();
+  probTrack(S, p); updateLiveHold();
+  if (E.hudlivetag) { put(E.hudlivetag, p.live_status.status_tag); E.hudlivetag.className = "hud-live-tag " + p.live_status.status_tone; put(E.hudlivemsg, p.live_status.live_msg); }
+  $("posband").style.setProperty("--st", step.gain > 0.35 ? "var(--up)" : step.gain < -0.35 ? "var(--down)" : "var(--ice)");
+  $("mkctx").innerHTML = `<span class="k">LONG ${p.strike} ${p.rr}</span><span>Trade given by <b>${p.src}</b></span><span>in at <b>${fmt(p.entry)}</b></span>` +
+    `<span>held <b>${dur(p.hold_s)}</b></span><span>premium <b class="${step.gain > 0 ? "up" : step.gain < 0 ? "down" : ""}">${sgn(step.gain, 1)} %</b></span>`;
+}
+const P = DATA.path;
+const SCENES = [
+  { name: "First second", kind: "card", steps: [P[0]] },
+  { name: "2 min, losing", kind: "card", steps: [P[4]] },
+  { name: "5 min, ahead", kind: "card", steps: [P[10]] },
+  { name: "6 min, at the target", kind: "card", steps: [P[12]] },
+  { name: "Play the whole trade", kind: "card", steps: P },
+  { name: "A book with no count", kind: "nobook", steps: [P[10]] },
+  { name: "No card at entry", kind: "nocard", steps: [P[10]] },
+];
+function mkShow(i) {
+  clearInterval(mkTimer);
+  [...$("mkbar").children].forEach((b, j) => b.setAttribute("aria-pressed", j === i ? "true" : "false"));
+  const sc = SCENES[i]; let n = 0;
+  mkFrame(sc.steps[0], sc.kind);
+  if (sc.steps.length > 1) mkTimer = setInterval(() => { n = (n + 1) % sc.steps.length; mkFrame(sc.steps[n], sc.kind); }, 900);
+}
+SCENES.forEach((sc, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = sc.name; b.onclick = () => mkShow(i); $("mkbar").appendChild(b); });
+$("mkfoot").textContent = `Where the numbers come from. The race and the distance are the card the dashboard's own preview builds (apex/preview_server.py through compute_trade_conviction and reach.py), with the correction counted in data/learning/win_chance.json (${DATA.table.trades} taped trades, ${DATA.table.days} days, to ${DATA.table.last}). The ring's values are apex/engine/winchance.chance() run on the stored 30-second gain path of one taped trade of ts_c20_9y (27 Oct 2026, a winner that first fell 7 %). Mock only: the position of the dot on the distance track is read back from the premium gain, and the status line at the foot is a stand-in.`;
+mkShow(Number(new URLSearchParams(location.search).get("scene") || 2));
+</script>
+</body>
+</html>

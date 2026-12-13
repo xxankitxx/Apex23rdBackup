@@ -1,0 +1,2897 @@
+{
+ "days": 36,
+ "live_days": [
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11"
+ ],
+ "big_days": [
+  "2026-10-27",
+  "2026-11-17"
+ ],
+ "rows": [
+  {
+   "name": "today4",
+   "pool": [
+    "ts_c20_9y",
+    "spot_orb45",
+    "apex_edge",
+    "noise_brk"
+   ],
+   "common_py_as_is": {
+    "end_rs": 339132844,
+    "trades": 257,
+    "lost": 115
+   },
+   "trades_by_book": {
+    "noise_brk": 51,
+    "ts_c20_9y": 129,
+    "spot_orb45": 29,
+    "apex_edge": 48
+   },
+   "as_is": {
+    "end_rs": 339132844,
+    "trades": 257,
+    "lost": 115
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 28560407,
+    "trades": 245,
+    "lost": 114
+   },
+   "no_17nov": {
+    "end_rs": 75696033,
+    "trades": 248,
+    "lost": 112
+   },
+   "no_both": {
+    "end_rs": 6162329,
+    "trades": 236,
+    "lost": 111
+   },
+   "no_own_best3": {
+    "end_rs": 2002739,
+    "trades": 226,
+    "lost": 108
+   },
+   "charge_0.25": {
+    "end_rs": 95131606,
+    "trades": 257,
+    "lost": 120
+   },
+   "charge_0.5": {
+    "end_rs": 28914263,
+    "trades": 257,
+    "lost": 126
+   },
+   "cap_25L": {
+    "end_rs": 21948672,
+    "trades": 257,
+    "lost": 115
+   },
+   "cap_1cr": {
+    "end_rs": 62180674,
+    "trades": 257,
+    "lost": 115
+   },
+   "real_0.5_25L": {
+    "end_rs": 14299346,
+    "trades": 257,
+    "lost": 126
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 648677,
+    "trades": 236,
+    "lost": 122
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 140162,
+    "trades": 65,
+    "lost": 33
+   },
+   "replay_only": {
+    "end_rs": 123957214,
+    "trades": 192,
+    "lost": 84
+   },
+   "live_only": {
+    "end_rs": 283326,
+    "trades": 65,
+    "lost": 31
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.3,
+    "p10_rs": 5389216,
+    "median_rs": 275552027,
+    "p90_rs": 26044299025
+   },
+   "boot_real": {
+    "below_1lakh_pct": 2.7,
+    "p10_rs": 425850,
+    "median_rs": 12210002,
+    "p90_rs": 26877408
+   },
+   "same_as": null
+  },
+  {
+   "name": "today3_no_noise",
+   "pool": [
+    "ts_c20_9y",
+    "spot_orb45",
+    "apex_edge"
+   ],
+   "common_py_as_is": {
+    "end_rs": 725133940,
+    "trades": 218,
+    "lost": 93
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 133,
+    "spot_orb45": 35,
+    "apex_edge": 50
+   },
+   "as_is": {
+    "end_rs": 725133940,
+    "trades": 218,
+    "lost": 93
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 61651295,
+    "trades": 206,
+    "lost": 92
+   },
+   "no_17nov": {
+    "end_rs": 162025579,
+    "trades": 209,
+    "lost": 90
+   },
+   "no_both": {
+    "end_rs": 13654850,
+    "trades": 197,
+    "lost": 89
+   },
+   "no_own_best3": {
+    "end_rs": 3292936,
+    "trades": 190,
+    "lost": 88
+   },
+   "charge_0.25": {
+    "end_rs": 251083967,
+    "trades": 218,
+    "lost": 97
+   },
+   "charge_0.5": {
+    "end_rs": 79231351,
+    "trades": 218,
+    "lost": 103
+   },
+   "cap_25L": {
+    "end_rs": 23640150,
+    "trades": 218,
+    "lost": 93
+   },
+   "cap_1cr": {
+    "end_rs": 77869562,
+    "trades": 218,
+    "lost": 93
+   },
+   "real_0.5_25L": {
+    "end_rs": 17745360,
+    "trades": 218,
+    "lost": 103
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 2374109,
+    "trades": 197,
+    "lost": 99
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 126084,
+    "trades": 55,
+    "lost": 30
+   },
+   "replay_only": {
+    "end_rs": 313942064,
+    "trades": 163,
+    "lost": 65
+   },
+   "live_only": {
+    "end_rs": 225427,
+    "trades": 55,
+    "lost": 28
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.0,
+    "p10_rs": 11672574,
+    "median_rs": 570077220,
+    "p90_rs": 54623886773
+   },
+   "boot_real": {
+    "below_1lakh_pct": 0.8,
+    "p10_rs": 1669982,
+    "median_rs": 15427878,
+    "p90_rs": 29733651
+   },
+   "same_as": null
+  },
+  {
+   "name": "c20_orb_edge",
+   "pool": [
+    "c20_9y",
+    "spot_orb45",
+    "apex_edge"
+   ],
+   "common_py_as_is": {
+    "end_rs": 349609836,
+    "trades": 208,
+    "lost": 91
+   },
+   "trades_by_book": {
+    "c20_9y": 123,
+    "spot_orb45": 35,
+    "apex_edge": 50
+   },
+   "as_is": {
+    "end_rs": 349609836,
+    "trades": 208,
+    "lost": 91
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 33019139,
+    "trades": 196,
+    "lost": 90
+   },
+   "no_17nov": {
+    "end_rs": 75139591,
+    "trades": 199,
+    "lost": 88
+   },
+   "no_both": {
+    "end_rs": 7066089,
+    "trades": 187,
+    "lost": 87
+   },
+   "no_own_best3": {
+    "end_rs": 1625105,
+    "trades": 180,
+    "lost": 86
+   },
+   "charge_0.25": {
+    "end_rs": 114978474,
+    "trades": 208,
+    "lost": 94
+   },
+   "charge_0.5": {
+    "end_rs": 41314759,
+    "trades": 208,
+    "lost": 100
+   },
+   "cap_25L": {
+    "end_rs": 21566754,
+    "trades": 208,
+    "lost": 91
+   },
+   "cap_1cr": {
+    "end_rs": 68564130,
+    "trades": 208,
+    "lost": 91
+   },
+   "real_0.5_25L": {
+    "end_rs": 15969643,
+    "trades": 208,
+    "lost": 100
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 1039784,
+    "trades": 187,
+    "lost": 96
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 110586,
+    "trades": 52,
+    "lost": 27
+   },
+   "replay_only": {
+    "end_rs": 190383317,
+    "trades": 156,
+    "lost": 65
+   },
+   "live_only": {
+    "end_rs": 182313,
+    "trades": 52,
+    "lost": 26
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.4,
+    "p10_rs": 4964551,
+    "median_rs": 281748663,
+    "p90_rs": 26081000394
+   },
+   "boot_real": {
+    "below_1lakh_pct": 2.1,
+    "p10_rs": 701033,
+    "median_rs": 13205542,
+    "p90_rs": 27671238
+   },
+   "same_as": null
+  },
+  {
+   "name": "pgb_orb_edge",
+   "pool": [
+    "pgb_c20_9y",
+    "spot_orb45",
+    "apex_edge"
+   ],
+   "common_py_as_is": {
+    "end_rs": 391435812,
+    "trades": 208,
+    "lost": 91
+   },
+   "trades_by_book": {
+    "pgb_c20_9y": 123,
+    "spot_orb45": 35,
+    "apex_edge": 50
+   },
+   "as_is": {
+    "end_rs": 391435812,
+    "trades": 208,
+    "lost": 91
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 37015219,
+    "trades": 196,
+    "lost": 90
+   },
+   "no_17nov": {
+    "end_rs": 84151230,
+    "trades": 199,
+    "lost": 88
+   },
+   "no_both": {
+    "end_rs": 7895167,
+    "trades": 187,
+    "lost": 87
+   },
+   "no_own_best3": {
+    "end_rs": 1804186,
+    "trades": 180,
+    "lost": 86
+   },
+   "charge_0.25": {
+    "end_rs": 128630011,
+    "trades": 208,
+    "lost": 94
+   },
+   "charge_0.5": {
+    "end_rs": 46237499,
+    "trades": 208,
+    "lost": 100
+   },
+   "cap_25L": {
+    "end_rs": 21873970,
+    "trades": 208,
+    "lost": 91
+   },
+   "cap_1cr": {
+    "end_rs": 70068051,
+    "trades": 208,
+    "lost": 91
+   },
+   "real_0.5_25L": {
+    "end_rs": 16275323,
+    "trades": 208,
+    "lost": 100
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 1211041,
+    "trades": 187,
+    "lost": 96
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 110586,
+    "trades": 52,
+    "lost": 27
+   },
+   "replay_only": {
+    "end_rs": 213161875,
+    "trades": 156,
+    "lost": 65
+   },
+   "live_only": {
+    "end_rs": 182313,
+    "trades": 52,
+    "lost": 26
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.3,
+    "p10_rs": 5458008,
+    "median_rs": 309787437,
+    "p90_rs": 29099245579
+   },
+   "boot_real": {
+    "below_1lakh_pct": 1.7,
+    "p10_rs": 796166,
+    "median_rs": 13507940,
+    "p90_rs": 27904367
+   },
+   "same_as": null
+  },
+  {
+   "name": "ts_c20_9y_alone",
+   "pool": [
+    "ts_c20_9y"
+   ],
+   "trades_by_book": {
+    "ts_c20_9y": 205
+   },
+   "as_is": {
+    "end_rs": 51404627,
+    "trades": 205,
+    "lost": 101
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 7200399,
+    "trades": 192,
+    "lost": 98
+   },
+   "no_17nov": {
+    "end_rs": 13860357,
+    "trades": 195,
+    "lost": 96
+   },
+   "no_both": {
+    "end_rs": 1941326,
+    "trades": 182,
+    "lost": 93
+   },
+   "no_own_best3": {
+    "end_rs": 581263,
+    "trades": 178,
+    "lost": 93
+   },
+   "charge_0.25": {
+    "end_rs": 18935821,
+    "trades": 205,
+    "lost": 105
+   },
+   "charge_0.5": {
+    "end_rs": 6667202,
+    "trades": 205,
+    "lost": 110
+   },
+   "cap_25L": {
+    "end_rs": 16744498,
+    "trades": 205,
+    "lost": 101
+   },
+   "cap_1cr": {
+    "end_rs": 50081562,
+    "trades": 205,
+    "lost": 101
+   },
+   "real_0.5_25L": {
+    "end_rs": 11480000,
+    "trades": 205,
+    "lost": 110
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 344683,
+    "trades": 182,
+    "lost": 102
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 81893,
+    "trades": 56,
+    "lost": 31
+   },
+   "replay_only": {
+    "end_rs": 38067511,
+    "trades": 149,
+    "lost": 73
+   },
+   "live_only": {
+    "end_rs": 135405,
+    "trades": 56,
+    "lost": 28
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 2.9,
+    "p10_rs": 757963,
+    "median_rs": 51914438,
+    "p90_rs": 4288019838
+   },
+   "boot_real": {
+    "below_1lakh_pct": 10.7,
+    "p10_rs": 91247,
+    "median_rs": 7910133,
+    "p90_rs": 23309309
+   },
+   "same_as": null
+  },
+  {
+   "name": "c20_9y_alone",
+   "pool": [
+    "c20_9y"
+   ],
+   "trades_by_book": {
+    "c20_9y": 192
+   },
+   "as_is": {
+    "end_rs": 49614930,
+    "trades": 192,
+    "lost": 98
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 7699033,
+    "trades": 179,
+    "lost": 95
+   },
+   "no_17nov": {
+    "end_rs": 12878392,
+    "trades": 182,
+    "lost": 93
+   },
+   "no_both": {
+    "end_rs": 1993918,
+    "trades": 169,
+    "lost": 90
+   },
+   "no_own_best3": {
+    "end_rs": 589326,
+    "trades": 165,
+    "lost": 90
+   },
+   "charge_0.25": {
+    "end_rs": 18913286,
+    "trades": 192,
+    "lost": 100
+   },
+   "charge_0.5": {
+    "end_rs": 7364486,
+    "trades": 192,
+    "lost": 105
+   },
+   "cap_25L": {
+    "end_rs": 17447424,
+    "trades": 192,
+    "lost": 98
+   },
+   "cap_1cr": {
+    "end_rs": 52217760,
+    "trades": 192,
+    "lost": 98
+   },
+   "real_0.5_25L": {
+    "end_rs": 12450805,
+    "trades": 192,
+    "lost": 105
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 396298,
+    "trades": 169,
+    "lost": 97
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 153073,
+    "trades": 50,
+    "lost": 26
+   },
+   "replay_only": {
+    "end_rs": 18979504,
+    "trades": 142,
+    "lost": 73
+   },
+   "live_only": {
+    "end_rs": 261996,
+    "trades": 50,
+    "lost": 25
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 2.4,
+    "p10_rs": 794018,
+    "median_rs": 46474117,
+    "p90_rs": 3308973675
+   },
+   "boot_real": {
+    "below_1lakh_pct": 9.4,
+    "p10_rs": 116719,
+    "median_rs": 8034240,
+    "p90_rs": 22992731
+   },
+   "same_as": null
+  },
+  {
+   "name": "pgb_c20_9y_alone",
+   "pool": [
+    "pgb_c20_9y"
+   ],
+   "trades_by_book": {
+    "pgb_c20_9y": 192
+   },
+   "as_is": {
+    "end_rs": 62491017,
+    "trades": 192,
+    "lost": 97
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 9703432,
+    "trades": 179,
+    "lost": 94
+   },
+   "no_17nov": {
+    "end_rs": 16213861,
+    "trades": 182,
+    "lost": 92
+   },
+   "no_both": {
+    "end_rs": 2505520,
+    "trades": 169,
+    "lost": 89
+   },
+   "no_own_best3": {
+    "end_rs": 771177,
+    "trades": 165,
+    "lost": 89
+   },
+   "charge_0.25": {
+    "end_rs": 23836959,
+    "trades": 192,
+    "lost": 99
+   },
+   "charge_0.5": {
+    "end_rs": 9275862,
+    "trades": 192,
+    "lost": 104
+   },
+   "cap_25L": {
+    "end_rs": 18061590,
+    "trades": 192,
+    "lost": 97
+   },
+   "cap_1cr": {
+    "end_rs": 55097654,
+    "trades": 192,
+    "lost": 97
+   },
+   "real_0.5_25L": {
+    "end_rs": 13061900,
+    "trades": 192,
+    "lost": 104
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 524242,
+    "trades": 169,
+    "lost": 96
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 153073,
+    "trades": 50,
+    "lost": 26
+   },
+   "replay_only": {
+    "end_rs": 23906952,
+    "trades": 142,
+    "lost": 72
+   },
+   "live_only": {
+    "end_rs": 261996,
+    "trades": 50,
+    "lost": 25
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 1.9,
+    "p10_rs": 979430,
+    "median_rs": 60004435,
+    "p90_rs": 4201331918
+   },
+   "boot_real": {
+    "below_1lakh_pct": 8.1,
+    "p10_rs": 143377,
+    "median_rs": 9066109,
+    "p90_rs": 23656123
+   },
+   "same_as": null
+  },
+  {
+   "name": "doc128_best",
+   "pool": [
+    "ts_c20_9y",
+    "apex_edge",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "common_py_as_is": {
+    "end_rs": 2691734432,
+    "trades": 993,
+    "lost": 472
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 132,
+    "apex_edge": 45,
+    "p05_adaptive": 809,
+    "fade3x": 7
+   },
+   "as_is": {
+    "end_rs": 2691734432,
+    "trades": 993,
+    "lost": 472
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 261734639,
+    "trades": 970,
+    "lost": 465
+   },
+   "no_17nov": {
+    "end_rs": 543488774,
+    "trades": 965,
+    "lost": 460
+   },
+   "no_both": {
+    "end_rs": 52923283,
+    "trades": 942,
+    "lost": 453
+   },
+   "no_own_best3": {
+    "end_rs": 15083774,
+    "trades": 936,
+    "lost": 452
+   },
+   "charge_0.25": {
+    "end_rs": 17184687,
+    "trades": 993,
+    "lost": 535
+   },
+   "charge_0.5": {
+    "end_rs": 133444,
+    "trades": 993,
+    "lost": 593
+   },
+   "cap_25L": {
+    "end_rs": 26933456,
+    "trades": 993,
+    "lost": 472
+   },
+   "cap_1cr": {
+    "end_rs": 86802619,
+    "trades": 993,
+    "lost": 472
+   },
+   "real_0.5_25L": {
+    "end_rs": 195977,
+    "trades": 993,
+    "lost": 593
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 10052,
+    "trades": 886,
+    "lost": 541
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 15393,
+    "trades": 405,
+    "lost": 251
+   },
+   "replay_only": {
+    "end_rs": 504462680,
+    "trades": 588,
+    "lost": 278
+   },
+   "live_only": {
+    "end_rs": 519663,
+    "trades": 405,
+    "lost": 194
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.0,
+    "p10_rs": 43810472,
+    "median_rs": 2162316966,
+    "p90_rs": 191531543590
+   },
+   "boot_real": {
+    "below_1lakh_pct": 46.0,
+    "p10_rs": 8305,
+    "median_rs": 133520,
+    "p90_rs": 10710583
+   },
+   "same_as": null
+  },
+  {
+   "name": "today3_p02",
+   "pool": [
+    "ts_c20_9y",
+    "spot_orb45",
+    "apex_edge",
+    "p02_top1"
+   ],
+   "common_py_as_is": {
+    "end_rs": 1108065644,
+    "trades": 496,
+    "lost": 232
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 134,
+    "spot_orb45": 32,
+    "apex_edge": 48,
+    "p02_top1": 282
+   },
+   "as_is": {
+    "end_rs": 1108065644,
+    "trades": 496,
+    "lost": 232
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 90671439,
+    "trades": 475,
+    "lost": 228
+   },
+   "no_17nov": {
+    "end_rs": 167572627,
+    "trades": 475,
+    "lost": 226
+   },
+   "no_both": {
+    "end_rs": 13697402,
+    "trades": 454,
+    "lost": 222
+   },
+   "no_own_best3": {
+    "end_rs": 3305511,
+    "trades": 447,
+    "lost": 221
+   },
+   "charge_0.25": {
+    "end_rs": 95246493,
+    "trades": 496,
+    "lost": 238
+   },
+   "charge_0.5": {
+    "end_rs": 7509896,
+    "trades": 496,
+    "lost": 247
+   },
+   "cap_25L": {
+    "end_rs": 25382156,
+    "trades": 496,
+    "lost": 232
+   },
+   "cap_1cr": {
+    "end_rs": 84551958,
+    "trades": 496,
+    "lost": 232
+   },
+   "real_0.5_25L": {
+    "end_rs": 12500505,
+    "trades": 496,
+    "lost": 247
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 146570,
+    "trades": 454,
+    "lost": 236
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 41002,
+    "trades": 193,
+    "lost": 105
+   },
+   "replay_only": {
+    "end_rs": 472015688,
+    "trades": 303,
+    "lost": 130
+   },
+   "live_only": {
+    "end_rs": 218859,
+    "trades": 193,
+    "lost": 102
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.0,
+    "p10_rs": 16972557,
+    "median_rs": 929042784,
+    "p90_rs": 108483790737
+   },
+   "boot_real": {
+    "below_1lakh_pct": 8.2,
+    "p10_rs": 131065,
+    "median_rs": 8094881,
+    "p90_rs": 24430424
+   },
+   "same_as": null
+  },
+  {
+   "name": "top01",
+   "pool": [
+    "ts_c20_9y",
+    "apex_edge",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "common_py_as_is": {
+    "end_rs": 2691734432,
+    "trades": 993,
+    "lost": 472
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 132,
+    "apex_edge": 45,
+    "p05_adaptive": 809,
+    "fade3x": 7
+   },
+   "as_is": {
+    "end_rs": 2691734432,
+    "trades": 993,
+    "lost": 472
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 261734639,
+    "trades": 970,
+    "lost": 465
+   },
+   "no_17nov": {
+    "end_rs": 543488774,
+    "trades": 965,
+    "lost": 460
+   },
+   "no_both": {
+    "end_rs": 52923283,
+    "trades": 942,
+    "lost": 453
+   },
+   "no_own_best3": {
+    "end_rs": 15083774,
+    "trades": 936,
+    "lost": 452
+   },
+   "charge_0.25": {
+    "end_rs": 17184687,
+    "trades": 993,
+    "lost": 535
+   },
+   "charge_0.5": {
+    "end_rs": 133444,
+    "trades": 993,
+    "lost": 593
+   },
+   "cap_25L": {
+    "end_rs": 26933456,
+    "trades": 993,
+    "lost": 472
+   },
+   "cap_1cr": {
+    "end_rs": 86802619,
+    "trades": 993,
+    "lost": 472
+   },
+   "real_0.5_25L": {
+    "end_rs": 195977,
+    "trades": 993,
+    "lost": 593
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 10052,
+    "trades": 886,
+    "lost": 541
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 15393,
+    "trades": 405,
+    "lost": 251
+   },
+   "replay_only": {
+    "end_rs": 504462680,
+    "trades": 588,
+    "lost": 278
+   },
+   "live_only": {
+    "end_rs": 519663,
+    "trades": 405,
+    "lost": 194
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.0,
+    "p10_rs": 43810472,
+    "median_rs": 2162316966,
+    "p90_rs": 191531543590
+   },
+   "boot_real": {
+    "below_1lakh_pct": 46.0,
+    "p10_rs": 8305,
+    "median_rs": 133520,
+    "p90_rs": 10710583
+   },
+   "same_as": "doc128_best"
+  },
+  {
+   "name": "top02",
+   "pool": [
+    "ts_c20_9y",
+    "fx_c20_9y",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "common_py_as_is": {
+    "end_rs": 1009172415,
+    "trades": 1042,
+    "lost": 479
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 141,
+    "fx_c20_9y": 80,
+    "p05_adaptive": 814,
+    "fade3x": 7
+   },
+   "as_is": {
+    "end_rs": 1009172415,
+    "trades": 1042,
+    "lost": 479
+   },
+   "best3_days": [
+    "2026-11-17",
+    "2026-10-27",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 141445201,
+    "trades": 1016,
+    "lost": 470
+   },
+   "no_17nov": {
+    "end_rs": 131663653,
+    "trades": 1010,
+    "lost": 467
+   },
+   "no_both": {
+    "end_rs": 18428333,
+    "trades": 984,
+    "lost": 458
+   },
+   "no_own_best3": {
+    "end_rs": 5547253,
+    "trades": 980,
+    "lost": 458
+   },
+   "charge_0.25": {
+    "end_rs": 5422171,
+    "trades": 1042,
+    "lost": 549
+   },
+   "charge_0.5": {
+    "end_rs": 34475,
+    "trades": 1042,
+    "lost": 610
+   },
+   "cap_25L": {
+    "end_rs": 25737440,
+    "trades": 1042,
+    "lost": 479
+   },
+   "cap_1cr": {
+    "end_rs": 84894255,
+    "trades": 1042,
+    "lost": 479
+   },
+   "real_0.5_25L": {
+    "end_rs": 105622,
+    "trades": 1042,
+    "lost": 610
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 9934,
+    "trades": 708,
+    "lost": 412
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 17048,
+    "trades": 414,
+    "lost": 248
+   },
+   "replay_only": {
+    "end_rs": 128924296,
+    "trades": 628,
+    "lost": 290
+   },
+   "live_only": {
+    "end_rs": 760598,
+    "trades": 414,
+    "lost": 189
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.0,
+    "p10_rs": 13308618,
+    "median_rs": 877853806,
+    "p90_rs": 100566230428
+   },
+   "boot_real": {
+    "below_1lakh_pct": 58.7,
+    "p10_rs": 4885,
+    "median_rs": 46997,
+    "p90_rs": 7966055
+   },
+   "same_as": null
+  },
+  {
+   "name": "top03",
+   "pool": [
+    "ts_c20_9y",
+    "spot_orb45",
+    "p02_top1",
+    "fade3x"
+   ],
+   "common_py_as_is": {
+    "end_rs": 913447909,
+    "trades": 471,
+    "lost": 223
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 139,
+    "spot_orb45": 32,
+    "p02_top1": 292,
+    "fade3x": 8
+   },
+   "as_is": {
+    "end_rs": 913447909,
+    "trades": 471,
+    "lost": 223
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 100945972,
+    "trades": 448,
+    "lost": 217
+   },
+   "no_17nov": {
+    "end_rs": 138186923,
+    "trades": 450,
+    "lost": 217
+   },
+   "no_both": {
+    "end_rs": 15256479,
+    "trades": 427,
+    "lost": 211
+   },
+   "no_own_best3": {
+    "end_rs": 3805133,
+    "trades": 422,
+    "lost": 211
+   },
+   "charge_0.25": {
+    "end_rs": 88464607,
+    "trades": 471,
+    "lost": 228
+   },
+   "charge_0.5": {
+    "end_rs": 8315087,
+    "trades": 471,
+    "lost": 236
+   },
+   "cap_25L": {
+    "end_rs": 25259495,
+    "trades": 471,
+    "lost": 223
+   },
+   "cap_1cr": {
+    "end_rs": 84386992,
+    "trades": 471,
+    "lost": 223
+   },
+   "real_0.5_25L": {
+    "end_rs": 13317550,
+    "trades": 471,
+    "lost": 236
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 221075,
+    "trades": 427,
+    "lost": 223
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 28918,
+    "trades": 186,
+    "lost": 104
+   },
+   "replay_only": {
+    "end_rs": 583849832,
+    "trades": 285,
+    "lost": 122
+   },
+   "live_only": {
+    "end_rs": 156693,
+    "trades": 186,
+    "lost": 101
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.0,
+    "p10_rs": 15055658,
+    "median_rs": 753949876,
+    "p90_rs": 69094798052
+   },
+   "boot_real": {
+    "below_1lakh_pct": 7.4,
+    "p10_rs": 164987,
+    "median_rs": 8229764,
+    "p90_rs": 23939287
+   },
+   "same_as": null
+  },
+  {
+   "name": "top04",
+   "pool": [
+    "ts_c20_9y",
+    "p02_top1",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "common_py_as_is": {
+    "end_rs": 573097756,
+    "trades": 1066,
+    "lost": 519
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 141,
+    "p05_adaptive": 714,
+    "p02_top1": 204,
+    "fade3x": 7
+   },
+   "as_is": {
+    "end_rs": 573097756,
+    "trades": 1066,
+    "lost": 519
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 64161283,
+    "trades": 1037,
+    "lost": 511
+   },
+   "no_17nov": {
+    "end_rs": 107945618,
+    "trades": 1035,
+    "lost": 506
+   },
+   "no_both": {
+    "end_rs": 12099799,
+    "trades": 1006,
+    "lost": 498
+   },
+   "no_own_best3": {
+    "end_rs": 3558975,
+    "trades": 1002,
+    "lost": 498
+   },
+   "charge_0.25": {
+    "end_rs": 2802278,
+    "trades": 1066,
+    "lost": 584
+   },
+   "charge_0.5": {
+    "end_rs": 20887,
+    "trades": 1066,
+    "lost": 644
+   },
+   "cap_25L": {
+    "end_rs": 23746431,
+    "trades": 1066,
+    "lost": 519
+   },
+   "cap_1cr": {
+    "end_rs": 76880502,
+    "trades": 1066,
+    "lost": 519
+   },
+   "real_0.5_25L": {
+    "end_rs": 28187,
+    "trades": 1066,
+    "lost": 644
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 10035,
+    "trades": 749,
+    "lost": 449
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 9525,
+    "trades": 386,
+    "lost": 243
+   },
+   "replay_only": {
+    "end_rs": 150230123,
+    "trades": 627,
+    "lost": 297
+   },
+   "live_only": {
+    "end_rs": 363812,
+    "trades": 439,
+    "lost": 222
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.0,
+    "p10_rs": 10750019,
+    "median_rs": 475548555,
+    "p90_rs": 39903635012
+   },
+   "boot_real": {
+    "below_1lakh_pct": 68.2,
+    "p10_rs": 5798,
+    "median_rs": 26151,
+    "p90_rs": 2875883
+   },
+   "same_as": null
+  },
+  {
+   "name": "top05",
+   "pool": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45",
+    "p02_top1"
+   ],
+   "common_py_as_is": {
+    "end_rs": 1108065644,
+    "trades": 496,
+    "lost": 232
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 134,
+    "spot_orb45": 32,
+    "apex_edge": 48,
+    "p02_top1": 282
+   },
+   "as_is": {
+    "end_rs": 1108065644,
+    "trades": 496,
+    "lost": 232
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 90671439,
+    "trades": 475,
+    "lost": 228
+   },
+   "no_17nov": {
+    "end_rs": 167572627,
+    "trades": 475,
+    "lost": 226
+   },
+   "no_both": {
+    "end_rs": 13697402,
+    "trades": 454,
+    "lost": 222
+   },
+   "no_own_best3": {
+    "end_rs": 3305511,
+    "trades": 447,
+    "lost": 221
+   },
+   "charge_0.25": {
+    "end_rs": 95246493,
+    "trades": 496,
+    "lost": 238
+   },
+   "charge_0.5": {
+    "end_rs": 7509896,
+    "trades": 496,
+    "lost": 247
+   },
+   "cap_25L": {
+    "end_rs": 25382156,
+    "trades": 496,
+    "lost": 232
+   },
+   "cap_1cr": {
+    "end_rs": 84551958,
+    "trades": 496,
+    "lost": 232
+   },
+   "real_0.5_25L": {
+    "end_rs": 12500505,
+    "trades": 496,
+    "lost": 247
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 146570,
+    "trades": 454,
+    "lost": 236
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 41002,
+    "trades": 193,
+    "lost": 105
+   },
+   "replay_only": {
+    "end_rs": 472015688,
+    "trades": 303,
+    "lost": 130
+   },
+   "live_only": {
+    "end_rs": 218859,
+    "trades": 193,
+    "lost": 102
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.0,
+    "p10_rs": 16972557,
+    "median_rs": 929042784,
+    "p90_rs": 108483790737
+   },
+   "boot_real": {
+    "below_1lakh_pct": 8.2,
+    "p10_rs": 131065,
+    "median_rs": 8094881,
+    "p90_rs": 24430424
+   },
+   "same_as": "today3_p02"
+  },
+  {
+   "name": "top06",
+   "pool": [
+    "ts_c20_9y",
+    "fx_c20_9y",
+    "p02_top1",
+    "fade3x"
+   ],
+   "common_py_as_is": {
+    "end_rs": 288614015,
+    "trades": 531,
+    "lost": 248
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 143,
+    "fx_c20_9y": 87,
+    "p02_top1": 293,
+    "fade3x": 8
+   },
+   "as_is": {
+    "end_rs": 288614015,
+    "trades": 531,
+    "lost": 248
+   },
+   "best3_days": [
+    "2026-11-17",
+    "2026-10-27",
+    "2026-11-09"
+   ],
+   "no_27oct": {
+    "end_rs": 38181566,
+    "trades": 507,
+    "lost": 241
+   },
+   "no_17nov": {
+    "end_rs": 33760481,
+    "trades": 506,
+    "lost": 243
+   },
+   "no_both": {
+    "end_rs": 4467707,
+    "trades": 482,
+    "lost": 236
+   },
+   "no_own_best3": {
+    "end_rs": 1212098,
+    "trades": 435,
+    "lost": 221
+   },
+   "charge_0.25": {
+    "end_rs": 19938614,
+    "trades": 531,
+    "lost": 253
+   },
+   "charge_0.5": {
+    "end_rs": 1429445,
+    "trades": 531,
+    "lost": 262
+   },
+   "cap_25L": {
+    "end_rs": 22496358,
+    "trades": 531,
+    "lost": 248
+   },
+   "cap_1cr": {
+    "end_rs": 72188292,
+    "trades": 531,
+    "lost": 248
+   },
+   "real_0.5_25L": {
+    "end_rs": 8874141,
+    "trades": 531,
+    "lost": 262
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 38255,
+    "trades": 482,
+    "lost": 248
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 24312,
+    "trades": 196,
+    "lost": 107
+   },
+   "replay_only": {
+    "end_rs": 216653652,
+    "trades": 335,
+    "lost": 144
+   },
+   "live_only": {
+    "end_rs": 128769,
+    "trades": 196,
+    "lost": 104
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.2,
+    "p10_rs": 3649572,
+    "median_rs": 245891715,
+    "p90_rs": 34525533901
+   },
+   "boot_real": {
+    "below_1lakh_pct": 22.1,
+    "p10_rs": 20794,
+    "median_rs": 2365821,
+    "p90_rs": 19883611
+   },
+   "same_as": null
+  },
+  {
+   "name": "top07",
+   "pool": [
+    "ts_c20_9y",
+    "apex_edge",
+    "p02_top1",
+    "fade3x"
+   ],
+   "common_py_as_is": {
+    "end_rs": 1073956768,
+    "trades": 474,
+    "lost": 228
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 134,
+    "apex_edge": 50,
+    "p02_top1": 282,
+    "fade3x": 8
+   },
+   "as_is": {
+    "end_rs": 1073956768,
+    "trades": 474,
+    "lost": 228
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 102815135,
+    "trades": 456,
+    "lost": 225
+   },
+   "no_17nov": {
+    "end_rs": 183238085,
+    "trades": 455,
+    "lost": 223
+   },
+   "no_both": {
+    "end_rs": 17492602,
+    "trades": 437,
+    "lost": 220
+   },
+   "no_own_best3": {
+    "end_rs": 4945890,
+    "trades": 431,
+    "lost": 219
+   },
+   "charge_0.25": {
+    "end_rs": 91911285,
+    "trades": 474,
+    "lost": 234
+   },
+   "charge_0.5": {
+    "end_rs": 9169625,
+    "trades": 474,
+    "lost": 244
+   },
+   "cap_25L": {
+    "end_rs": 24452354,
+    "trades": 474,
+    "lost": 228
+   },
+   "cap_1cr": {
+    "end_rs": 77600498,
+    "trades": 474,
+    "lost": 228
+   },
+   "real_0.5_25L": {
+    "end_rs": 11720717,
+    "trades": 474,
+    "lost": 244
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 226505,
+    "trades": 437,
+    "lost": 235
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 31859,
+    "trades": 181,
+    "lost": 104
+   },
+   "replay_only": {
+    "end_rs": 683557843,
+    "trades": 293,
+    "lost": 127
+   },
+   "live_only": {
+    "end_rs": 158968,
+    "trades": 181,
+    "lost": 101
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.0,
+    "p10_rs": 18029538,
+    "median_rs": 825535244,
+    "p90_rs": 78528801202
+   },
+   "boot_real": {
+    "below_1lakh_pct": 6.1,
+    "p10_rs": 191207,
+    "median_rs": 8209551,
+    "p90_rs": 23467950
+   },
+   "same_as": null
+  },
+  {
+   "name": "top08",
+   "pool": [
+    "ts_c20_9y",
+    "spot_orb45_r002",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "common_py_as_is": {
+    "end_rs": 1087580196,
+    "trades": 985,
+    "lost": 468
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 139,
+    "p05_adaptive": 833,
+    "spot_orb45_r002": 6,
+    "fade3x": 7
+   },
+   "as_is": {
+    "end_rs": 1087580196,
+    "trades": 985,
+    "lost": 468
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 133096376,
+    "trades": 961,
+    "lost": 461
+   },
+   "no_17nov": {
+    "end_rs": 216570147,
+    "trades": 958,
+    "lost": 456
+   },
+   "no_both": {
+    "end_rs": 26384823,
+    "trades": 934,
+    "lost": 449
+   },
+   "no_own_best3": {
+    "end_rs": 7814830,
+    "trades": 930,
+    "lost": 449
+   },
+   "charge_0.25": {
+    "end_rs": 7982430,
+    "trades": 985,
+    "lost": 536
+   },
+   "charge_0.5": {
+    "end_rs": 62500,
+    "trades": 985,
+    "lost": 597
+   },
+   "cap_25L": {
+    "end_rs": 25143795,
+    "trades": 985,
+    "lost": 468
+   },
+   "cap_1cr": {
+    "end_rs": 83430566,
+    "trades": 985,
+    "lost": 468
+   },
+   "real_0.5_25L": {
+    "end_rs": 114799,
+    "trades": 985,
+    "lost": 597
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 10018,
+    "trades": 844,
+    "lost": 518
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 15724,
+    "trades": 403,
+    "lost": 252
+   },
+   "replay_only": {
+    "end_rs": 189144694,
+    "trades": 582,
+    "lost": 273
+   },
+   "live_only": {
+    "end_rs": 562192,
+    "trades": 403,
+    "lost": 195
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.1,
+    "p10_rs": 19296057,
+    "median_rs": 950674657,
+    "p90_rs": 73412280666
+   },
+   "boot_real": {
+    "below_1lakh_pct": 54.5,
+    "p10_rs": 6986,
+    "median_rs": 71579,
+    "p90_rs": 8404657
+   },
+   "same_as": null
+  },
+  {
+   "name": "top09",
+   "pool": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45",
+    "fade3x"
+   ],
+   "common_py_as_is": {
+    "end_rs": 1908707675,
+    "trades": 221,
+    "lost": 93
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 130,
+    "spot_orb45": 35,
+    "apex_edge": 48,
+    "fade3x": 8
+   },
+   "as_is": {
+    "end_rs": 1908707675,
+    "trades": 221,
+    "lost": 93
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 161373827,
+    "trades": 209,
+    "lost": 92
+   },
+   "no_17nov": {
+    "end_rs": 426459908,
+    "trades": 212,
+    "lost": 90
+   },
+   "no_both": {
+    "end_rs": 35937045,
+    "trades": 200,
+    "lost": 89
+   },
+   "no_own_best3": {
+    "end_rs": 8800185,
+    "trades": 193,
+    "lost": 88
+   },
+   "charge_0.25": {
+    "end_rs": 650228215,
+    "trades": 221,
+    "lost": 97
+   },
+   "charge_0.5": {
+    "end_rs": 202213674,
+    "trades": 221,
+    "lost": 103
+   },
+   "cap_25L": {
+    "end_rs": 26370280,
+    "trades": 221,
+    "lost": 93
+   },
+   "cap_1cr": {
+    "end_rs": 88805685,
+    "trades": 221,
+    "lost": 93
+   },
+   "real_0.5_25L": {
+    "end_rs": 20386949,
+    "trades": 221,
+    "lost": 103
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 6980729,
+    "trades": 200,
+    "lost": 99
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 111492,
+    "trades": 56,
+    "lost": 31
+   },
+   "replay_only": {
+    "end_rs": 967975438,
+    "trades": 165,
+    "lost": 64
+   },
+   "live_only": {
+    "end_rs": 195446,
+    "trades": 56,
+    "lost": 29
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.0,
+    "p10_rs": 29281012,
+    "median_rs": 1571068955,
+    "p90_rs": 156934877239
+   },
+   "boot_real": {
+    "below_1lakh_pct": 0.2,
+    "p10_rs": 5006399,
+    "median_rs": 18555684,
+    "p90_rs": 32464562
+   },
+   "same_as": null
+  },
+  {
+   "name": "top10",
+   "pool": [
+    "ts_c20_9y",
+    "fx_c20_9y",
+    "spot_orb45",
+    "p02_top1"
+   ],
+   "common_py_as_is": {
+    "end_rs": 173249892,
+    "trades": 543,
+    "lost": 249
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 143,
+    "spot_orb45": 30,
+    "fx_c20_9y": 79,
+    "p02_top1": 291
+   },
+   "as_is": {
+    "end_rs": 173249892,
+    "trades": 543,
+    "lost": 249
+   },
+   "best3_days": [
+    "2026-11-17",
+    "2026-10-27",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 21840001,
+    "trades": 518,
+    "lost": 242
+   },
+   "no_17nov": {
+    "end_rs": 19308862,
+    "trades": 516,
+    "lost": 243
+   },
+   "no_both": {
+    "end_rs": 2433721,
+    "trades": 491,
+    "lost": 236
+   },
+   "no_own_best3": {
+    "end_rs": 612525,
+    "trades": 486,
+    "lost": 236
+   },
+   "charge_0.25": {
+    "end_rs": 11695995,
+    "trades": 543,
+    "lost": 254
+   },
+   "charge_0.5": {
+    "end_rs": 777068,
+    "trades": 543,
+    "lost": 263
+   },
+   "cap_25L": {
+    "end_rs": 21836036,
+    "trades": 543,
+    "lost": 249
+   },
+   "cap_1cr": {
+    "end_rs": 70076881,
+    "trades": 543,
+    "lost": 249
+   },
+   "real_0.5_25L": {
+    "end_rs": 8161642,
+    "trades": 543,
+    "lost": 263
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 24220,
+    "trades": 491,
+    "lost": 248
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 23999,
+    "trades": 202,
+    "lost": 108
+   },
+   "replay_only": {
+    "end_rs": 122331431,
+    "trades": 341,
+    "lost": 144
+   },
+   "live_only": {
+    "end_rs": 135314,
+    "trades": 202,
+    "lost": 105
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 1.1,
+    "p10_rs": 1660169,
+    "median_rs": 159231771,
+    "p90_rs": 22259754092
+   },
+   "boot_real": {
+    "below_1lakh_pct": 28.8,
+    "p10_rs": 7882,
+    "median_rs": 1071537,
+    "p90_rs": 18978707
+   },
+   "same_as": null
+  },
+  {
+   "name": "top11",
+   "pool": [
+    "ts_c20_9y",
+    "spot_orb45",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "common_py_as_is": {
+    "end_rs": 1139663149,
+    "trades": 963,
+    "lost": 458
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 137,
+    "spot_orb45": 29,
+    "p05_adaptive": 790,
+    "fade3x": 7
+   },
+   "as_is": {
+    "end_rs": 1139663149,
+    "trades": 963,
+    "lost": 458
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 138713065,
+    "trades": 939,
+    "lost": 451
+   },
+   "no_17nov": {
+    "end_rs": 226882062,
+    "trades": 936,
+    "lost": 446
+   },
+   "no_both": {
+    "end_rs": 27510841,
+    "trades": 912,
+    "lost": 439
+   },
+   "no_own_best3": {
+    "end_rs": 7028522,
+    "trades": 907,
+    "lost": 439
+   },
+   "charge_0.25": {
+    "end_rs": 9400103,
+    "trades": 963,
+    "lost": 522
+   },
+   "charge_0.5": {
+    "end_rs": 81863,
+    "trades": 963,
+    "lost": 580
+   },
+   "cap_25L": {
+    "end_rs": 26333262,
+    "trades": 963,
+    "lost": 458
+   },
+   "cap_1cr": {
+    "end_rs": 88708484,
+    "trades": 963,
+    "lost": 458
+   },
+   "real_0.5_25L": {
+    "end_rs": 1748315,
+    "trades": 963,
+    "lost": 580
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 10046,
+    "trades": 838,
+    "lost": 512
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 15273,
+    "trades": 398,
+    "lost": 249
+   },
+   "replay_only": {
+    "end_rs": 234841965,
+    "trades": 565,
+    "lost": 263
+   },
+   "live_only": {
+    "end_rs": 469223,
+    "trades": 398,
+    "lost": 195
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.1,
+    "p10_rs": 16338037,
+    "median_rs": 999569591,
+    "p90_rs": 90377103863
+   },
+   "boot_real": {
+    "below_1lakh_pct": 50.9,
+    "p10_rs": 6606,
+    "median_rs": 92641,
+    "p90_rs": 10540268
+   },
+   "same_as": null
+  },
+  {
+   "name": "top12",
+   "pool": [
+    "pgb_c20_9y",
+    "apex_edge",
+    "spot_orb45",
+    "p02_top1"
+   ],
+   "common_py_as_is": {
+    "end_rs": 521978828,
+    "trades": 475,
+    "lost": 227
+   },
+   "trades_by_book": {
+    "pgb_c20_9y": 124,
+    "spot_orb45": 32,
+    "apex_edge": 48,
+    "p02_top1": 271
+   },
+   "as_is": {
+    "end_rs": 521978828,
+    "trades": 475,
+    "lost": 227
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 45344855,
+    "trades": 456,
+    "lost": 224
+   },
+   "no_17nov": {
+    "end_rs": 75963801,
+    "trades": 454,
+    "lost": 221
+   },
+   "no_both": {
+    "end_rs": 6590052,
+    "trades": 435,
+    "lost": 218
+   },
+   "no_own_best3": {
+    "end_rs": 1546903,
+    "trades": 428,
+    "lost": 217
+   },
+   "charge_0.25": {
+    "end_rs": 45165948,
+    "trades": 475,
+    "lost": 232
+   },
+   "charge_0.5": {
+    "end_rs": 4269650,
+    "trades": 475,
+    "lost": 241
+   },
+   "cap_25L": {
+    "end_rs": 23528340,
+    "trades": 475,
+    "lost": 227
+   },
+   "cap_1cr": {
+    "end_rs": 77372764,
+    "trades": 475,
+    "lost": 227
+   },
+   "real_0.5_25L": {
+    "end_rs": 11277519,
+    "trades": 475,
+    "lost": 241
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 81133,
+    "trades": 435,
+    "lost": 231
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 30716,
+    "trades": 182,
+    "lost": 100
+   },
+   "replay_only": {
+    "end_rs": 301274048,
+    "trades": 293,
+    "lost": 129
+   },
+   "live_only": {
+    "end_rs": 166960,
+    "trades": 182,
+    "lost": 98
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.1,
+    "p10_rs": 6552257,
+    "median_rs": 418115744,
+    "p90_rs": 52709088485
+   },
+   "boot_real": {
+    "below_1lakh_pct": 13.7,
+    "p10_rs": 62324,
+    "median_rs": 5934955,
+    "p90_rs": 23024323
+   },
+   "same_as": null
+  },
+  {
+   "name": "top13",
+   "pool": [
+    "ts_c20_9y",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "common_py_as_is": {
+    "end_rs": 812392747,
+    "trades": 985,
+    "lost": 469
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 141,
+    "p05_adaptive": 837,
+    "fade3x": 7
+   },
+   "as_is": {
+    "end_rs": 812392747,
+    "trades": 985,
+    "lost": 469
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 117019101,
+    "trades": 962,
+    "lost": 461
+   },
+   "no_17nov": {
+    "end_rs": 164124100,
+    "trades": 957,
+    "lost": 457
+   },
+   "no_both": {
+    "end_rs": 23593002,
+    "trades": 934,
+    "lost": 449
+   },
+   "no_own_best3": {
+    "end_rs": 7060843,
+    "trades": 930,
+    "lost": 449
+   },
+   "charge_0.25": {
+    "end_rs": 5973237,
+    "trades": 985,
+    "lost": 537
+   },
+   "charge_0.5": {
+    "end_rs": 49288,
+    "trades": 985,
+    "lost": 598
+   },
+   "cap_25L": {
+    "end_rs": 23939299,
+    "trades": 985,
+    "lost": 469
+   },
+   "cap_1cr": {
+    "end_rs": 78043986,
+    "trades": 985,
+    "lost": 469
+   },
+   "real_0.5_25L": {
+    "end_rs": 87455,
+    "trades": 985,
+    "lost": 598
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 10054,
+    "trades": 825,
+    "lost": 503
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 15496,
+    "trades": 405,
+    "lost": 252
+   },
+   "replay_only": {
+    "end_rs": 154687050,
+    "trades": 580,
+    "lost": 274
+   },
+   "live_only": {
+    "end_rs": 514245,
+    "trades": 405,
+    "lost": 195
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.0,
+    "p10_rs": 17934775,
+    "median_rs": 737612181,
+    "p90_rs": 44236417869
+   },
+   "boot_real": {
+    "below_1lakh_pct": 57.7,
+    "p10_rs": 7262,
+    "median_rs": 55940,
+    "p90_rs": 6394981
+   },
+   "same_as": null
+  },
+  {
+   "name": "top14",
+   "pool": [
+    "ts_c20_9y",
+    "fade3x",
+    "p05_adaptive",
+    "fade60x"
+   ],
+   "common_py_as_is": {
+    "end_rs": 812392747,
+    "trades": 985,
+    "lost": 469
+   },
+   "trades_by_book": {
+    "ts_c20_9y": 141,
+    "p05_adaptive": 837,
+    "fade3x": 7
+   },
+   "as_is": {
+    "end_rs": 812392747,
+    "trades": 985,
+    "lost": 469
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 117019101,
+    "trades": 962,
+    "lost": 461
+   },
+   "no_17nov": {
+    "end_rs": 164124100,
+    "trades": 957,
+    "lost": 457
+   },
+   "no_both": {
+    "end_rs": 23593002,
+    "trades": 934,
+    "lost": 449
+   },
+   "no_own_best3": {
+    "end_rs": 7060843,
+    "trades": 930,
+    "lost": 449
+   },
+   "charge_0.25": {
+    "end_rs": 5973237,
+    "trades": 985,
+    "lost": 537
+   },
+   "charge_0.5": {
+    "end_rs": 49288,
+    "trades": 985,
+    "lost": 598
+   },
+   "cap_25L": {
+    "end_rs": 23939299,
+    "trades": 985,
+    "lost": 469
+   },
+   "cap_1cr": {
+    "end_rs": 78043986,
+    "trades": 985,
+    "lost": 469
+   },
+   "real_0.5_25L": {
+    "end_rs": 87455,
+    "trades": 985,
+    "lost": 598
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 10054,
+    "trades": 825,
+    "lost": 503
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 15496,
+    "trades": 405,
+    "lost": 252
+   },
+   "replay_only": {
+    "end_rs": 154687050,
+    "trades": 580,
+    "lost": 274
+   },
+   "live_only": {
+    "end_rs": 514245,
+    "trades": 405,
+    "lost": 195
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.0,
+    "p10_rs": 17934775,
+    "median_rs": 737612181,
+    "p90_rs": 44236417869
+   },
+   "boot_real": {
+    "below_1lakh_pct": 57.7,
+    "p10_rs": 7262,
+    "median_rs": 55940,
+    "p90_rs": 6394981
+   },
+   "same_as": "top13"
+  },
+  {
+   "name": "top15",
+   "pool": [
+    "pgb_c20_9y",
+    "apex_edge",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "common_py_as_is": {
+    "end_rs": 861106828,
+    "trades": 983,
+    "lost": 469
+   },
+   "trades_by_book": {
+    "pgb_c20_9y": 124,
+    "apex_edge": 45,
+    "p05_adaptive": 809,
+    "fade3x": 5
+   },
+   "as_is": {
+    "end_rs": 861106828,
+    "trades": 983,
+    "lost": 469
+   },
+   "best3_days": [
+    "2026-10-27",
+    "2026-11-17",
+    "2026-10-26"
+   ],
+   "no_27oct": {
+    "end_rs": 77676986,
+    "trades": 962,
+    "lost": 464
+   },
+   "no_17nov": {
+    "end_rs": 167360262,
+    "trades": 955,
+    "lost": 457
+   },
+   "no_both": {
+    "end_rs": 15084713,
+    "trades": 934,
+    "lost": 452
+   },
+   "no_own_best3": {
+    "end_rs": 4373285,
+    "trades": 928,
+    "lost": 451
+   },
+   "charge_0.25": {
+    "end_rs": 6033700,
+    "trades": 983,
+    "lost": 533
+   },
+   "charge_0.5": {
+    "end_rs": 50138,
+    "trades": 983,
+    "lost": 590
+   },
+   "cap_25L": {
+    "end_rs": 24291690,
+    "trades": 983,
+    "lost": 469
+   },
+   "cap_1cr": {
+    "end_rs": 77023324,
+    "trades": 983,
+    "lost": 469
+   },
+   "real_0.5_25L": {
+    "end_rs": 61203,
+    "trades": 983,
+    "lost": 590
+   },
+   "real_0.5_25L_no_both": {
+    "end_rs": 8660,
+    "trades": 810,
+    "lost": 487
+   },
+   "real_0.5_25L_live": {
+    "end_rs": 9516,
+    "trades": 338,
+    "lost": 209
+   },
+   "replay_only": {
+    "end_rs": 304516405,
+    "trades": 582,
+    "lost": 280
+   },
+   "live_only": {
+    "end_rs": 277668,
+    "trades": 401,
+    "lost": 189
+   },
+   "boot_as_is": {
+    "below_1lakh_pct": 0.0,
+    "p10_rs": 13269780,
+    "median_rs": 606677744,
+    "p90_rs": 64659003075
+   },
+   "boot_real": {
+    "below_1lakh_pct": 58.0,
+    "p10_rs": 6159,
+    "median_rs": 54850,
+    "p90_rs": 8001406
+   },
+   "same_as": null
+  }
+ ],
+ "rank_real": [
+  {
+   "rank": 1,
+   "as_is_rank": 3,
+   "name": "top09",
+   "pool": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45",
+    "fade3x"
+   ],
+   "end_rs": 20386949,
+   "trades": 221,
+   "lost": 103
+  },
+  {
+   "rank": 2,
+   "as_is_rank": 14,
+   "name": "today3_no_noise",
+   "pool": [
+    "ts_c20_9y",
+    "spot_orb45",
+    "apex_edge"
+   ],
+   "end_rs": 17745360,
+   "trades": 218,
+   "lost": 103
+  },
+  {
+   "rank": 3,
+   "as_is_rank": 17,
+   "name": "pgb_orb_edge",
+   "pool": [
+    "pgb_c20_9y",
+    "spot_orb45",
+    "apex_edge"
+   ],
+   "end_rs": 16275323,
+   "trades": 208,
+   "lost": 100
+  },
+  {
+   "rank": 4,
+   "as_is_rank": 18,
+   "name": "c20_orb_edge",
+   "pool": [
+    "c20_9y",
+    "spot_orb45",
+    "apex_edge"
+   ],
+   "end_rs": 15969643,
+   "trades": 208,
+   "lost": 100
+  },
+  {
+   "rank": 5,
+   "as_is_rank": 19,
+   "name": "today4",
+   "pool": [
+    "ts_c20_9y",
+    "spot_orb45",
+    "apex_edge",
+    "noise_brk"
+   ],
+   "end_rs": 14299346,
+   "trades": 257,
+   "lost": 126
+  },
+  {
+   "rank": 6,
+   "as_is_rank": 10,
+   "name": "top03",
+   "pool": [
+    "ts_c20_9y",
+    "spot_orb45",
+    "p02_top1",
+    "fade3x"
+   ],
+   "end_rs": 13317550,
+   "trades": 471,
+   "lost": 236
+  },
+  {
+   "rank": 7,
+   "as_is_rank": 22,
+   "name": "pgb_c20_9y_alone",
+   "pool": [
+    "pgb_c20_9y"
+   ],
+   "end_rs": 13061900,
+   "trades": 192,
+   "lost": 104
+  },
+  {
+   "rank": 8,
+   "as_is_rank": 5,
+   "name": "today3_p02",
+   "pool": [
+    "ts_c20_9y",
+    "spot_orb45",
+    "apex_edge",
+    "p02_top1"
+   ],
+   "end_rs": 12500505,
+   "trades": 496,
+   "lost": 247
+  },
+  {
+   "rank": 9,
+   "as_is_rank": 6,
+   "name": "top05",
+   "pool": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45",
+    "p02_top1"
+   ],
+   "end_rs": 12500505,
+   "trades": 496,
+   "lost": 247
+  },
+  {
+   "rank": 10,
+   "as_is_rank": 24,
+   "name": "c20_9y_alone",
+   "pool": [
+    "c20_9y"
+   ],
+   "end_rs": 12450805,
+   "trades": 192,
+   "lost": 105
+  },
+  {
+   "rank": 11,
+   "as_is_rank": 8,
+   "name": "top07",
+   "pool": [
+    "ts_c20_9y",
+    "apex_edge",
+    "p02_top1",
+    "fade3x"
+   ],
+   "end_rs": 11720717,
+   "trades": 474,
+   "lost": 244
+  },
+  {
+   "rank": 12,
+   "as_is_rank": 23,
+   "name": "ts_c20_9y_alone",
+   "pool": [
+    "ts_c20_9y"
+   ],
+   "end_rs": 11480000,
+   "trades": 205,
+   "lost": 110
+  },
+  {
+   "rank": 13,
+   "as_is_rank": 16,
+   "name": "top12",
+   "pool": [
+    "pgb_c20_9y",
+    "apex_edge",
+    "spot_orb45",
+    "p02_top1"
+   ],
+   "end_rs": 11277519,
+   "trades": 475,
+   "lost": 241
+  },
+  {
+   "rank": 14,
+   "as_is_rank": 20,
+   "name": "top06",
+   "pool": [
+    "ts_c20_9y",
+    "fx_c20_9y",
+    "p02_top1",
+    "fade3x"
+   ],
+   "end_rs": 8874141,
+   "trades": 531,
+   "lost": 262
+  },
+  {
+   "rank": 15,
+   "as_is_rank": 21,
+   "name": "top10",
+   "pool": [
+    "ts_c20_9y",
+    "fx_c20_9y",
+    "spot_orb45",
+    "p02_top1"
+   ],
+   "end_rs": 8161642,
+   "trades": 543,
+   "lost": 263
+  },
+  {
+   "rank": 16,
+   "as_is_rank": 4,
+   "name": "top11",
+   "pool": [
+    "ts_c20_9y",
+    "spot_orb45",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "end_rs": 1748315,
+   "trades": 963,
+   "lost": 580
+  },
+  {
+   "rank": 17,
+   "as_is_rank": 1,
+   "name": "doc128_best",
+   "pool": [
+    "ts_c20_9y",
+    "apex_edge",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "end_rs": 195977,
+   "trades": 993,
+   "lost": 593
+  },
+  {
+   "rank": 18,
+   "as_is_rank": 2,
+   "name": "top01",
+   "pool": [
+    "ts_c20_9y",
+    "apex_edge",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "end_rs": 195977,
+   "trades": 993,
+   "lost": 593
+  },
+  {
+   "rank": 19,
+   "as_is_rank": 7,
+   "name": "top08",
+   "pool": [
+    "ts_c20_9y",
+    "spot_orb45_r002",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "end_rs": 114799,
+   "trades": 985,
+   "lost": 597
+  },
+  {
+   "rank": 20,
+   "as_is_rank": 9,
+   "name": "top02",
+   "pool": [
+    "ts_c20_9y",
+    "fx_c20_9y",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "end_rs": 105622,
+   "trades": 1042,
+   "lost": 610
+  },
+  {
+   "rank": 21,
+   "as_is_rank": 12,
+   "name": "top13",
+   "pool": [
+    "ts_c20_9y",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "end_rs": 87455,
+   "trades": 985,
+   "lost": 598
+  },
+  {
+   "rank": 22,
+   "as_is_rank": 13,
+   "name": "top14",
+   "pool": [
+    "ts_c20_9y",
+    "fade3x",
+    "p05_adaptive",
+    "fade60x"
+   ],
+   "end_rs": 87455,
+   "trades": 985,
+   "lost": 598
+  },
+  {
+   "rank": 23,
+   "as_is_rank": 11,
+   "name": "top15",
+   "pool": [
+    "pgb_c20_9y",
+    "apex_edge",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "end_rs": 61203,
+   "trades": 983,
+   "lost": 590
+  },
+  {
+   "rank": 24,
+   "as_is_rank": 15,
+   "name": "top04",
+   "pool": [
+    "ts_c20_9y",
+    "p02_top1",
+    "fade3x",
+    "p05_adaptive"
+   ],
+   "end_rs": 28187,
+   "trades": 1066,
+   "lost": 644
+  }
+ ],
+ "seconds": 99
+}

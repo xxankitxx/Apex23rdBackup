@@ -186,7 +186,7 @@ function renderVoice(s) {
 function labStand(p) {
   const el = $("labstand");
   if (!el) return;
-  const s = p && p.stand;
+  const s = (typeof LAB !== "undefined" && LAB.stale) ? { ok: false, why: String(LAB.stale).replace(/\.$/, "") } : p && p.stand;
   if (!s || !s.ok) { el.className = "lab-stand st-none"; el.innerHTML = `<p class="st-wait">My stand: ${vesc((s && s.why) || (p && p.why) || "waiting for the forecaster")}.</p>`; return; }
   const cls = s.word === "BULLISH" ? "st-bull" : s.word === "BEARISH" ? "st-bear" : "st-side";
   const pos = Math.max(0, Math.min(100, 50 + s.strength / 2));

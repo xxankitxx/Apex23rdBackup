@@ -1,0 +1,97 @@
+LEDGER: 758 hypotheses; discovery p < 0.05: 97 (5 % of 758 = 38); carried (BH q <= 0.10 over the whole ledger): 38; confirmed on held-back days: 31
+                                 tests  p05  carried  confirmed  held_p05_same_sign  sign_agree
+family                                                                                         
+A partial effect given price       300   11        0          0                   5        0.47
+B1 follow (after a trend onset)     72   32       19         16                  27        0.78
+B1 lead (before a trend onset)      72    7        1          1                   9        0.46
+B2 trend pivots v other pivots      72    3        0          0                   0        0.44
+B3 at causal entries                38    2        0          0                   2        0.66
+B4 OI leads price                   72    8        0          0                   0        0.39
+B4 price leads OI                   72   29       18         14                  24        0.85
+C hidden-state outcomes             32    4        0          0                   1        0.62
+N nested model gain                 24    0        0          0                   0        0.75
+S price only                         4    1        0          0                   0        0.75
+
+correlation of the discovery statistic with the held-back statistic across the tests of a family (0 = discovery says nothing about held-back):
+                                     n  corr
+family                                      
+A partial effect given price     300.0 -0.19
+B1 follow (after a trend onset)   72.0  0.77
+B1 lead (before a trend onset)    72.0 -0.09
+B2 trend pivots v other pivots    72.0 -0.36
+B3 at causal entries              38.0  0.27
+B4 OI leads price                 72.0 -0.13
+B4 price leads OI                 72.0  0.94
+C hidden-state outcomes           32.0  0.22
+N nested model gain               24.0  0.47
+S price only                       4.0  1.00
+
+CARRIED rows:
+ id                          family   kind                                                                                hypothesis    disc  n_days_disc  p_disc   q_bh    held  n_days_held  p_held  confirmed
+335 B1 follow (after a trend onset) normal     residual loi_p moves, signed by the trend, over post15 of a retrospective trend onset -0.3185           17  0.0005 0.0146 -0.1943           11  0.0230       True
+336 B1 follow (after a trend onset) normal     residual loi_p moves, signed by the trend, over post30 of a retrospective trend onset -0.3778           17  0.0005 0.0146 -0.1706           11  0.2260      False
+339 B1 follow (after a trend onset) normal    residual pcr_oi moves, signed by the trend, over post15 of a retrospective trend onset -0.5099           17  0.0005 0.0146 -0.5553           11  0.0005       True
+340 B1 follow (after a trend onset) normal    residual pcr_oi moves, signed by the trend, over post30 of a retrospective trend onset -0.5253           17  0.0005 0.0146 -0.5472           11  0.0100       True
+343 B1 follow (after a trend onset) normal  residual lworth_c moves, signed by the trend, over post15 of a retrospective trend onset  0.4134           17  0.0005 0.0146  0.6467           11  0.0005       True
+344 B1 follow (after a trend onset) normal  residual lworth_c moves, signed by the trend, over post30 of a retrospective trend onset  0.6221           17  0.0005 0.0146  0.6922           11  0.0005       True
+347 B1 follow (after a trend onset) normal  residual lworth_p moves, signed by the trend, over post15 of a retrospective trend onset -0.3456           17  0.0005 0.0146 -0.3146           11  0.0005       True
+348 B1 follow (after a trend onset) normal  residual lworth_p moves, signed by the trend, over post30 of a retrospective trend onset -0.4447           17  0.0005 0.0146 -0.3370           11  0.0015       True
+351 B1 follow (after a trend onset) normal residual pcr_worth moves, signed by the trend, over post15 of a retrospective trend onset -0.5247           17  0.0005 0.0146 -0.6057           11  0.0005       True
+352 B1 follow (after a trend onset) normal residual pcr_worth moves, signed by the trend, over post30 of a retrospective trend onset -0.7104           17  0.0005 0.0146 -0.6533           11  0.0005       True
+363 B1 follow (after a trend onset) normal    residual mi_net moves, signed by the trend, over post15 of a retrospective trend onset  0.5567           17  0.0005 0.0146  0.4051           11  0.0005       True
+364 B1 follow (after a trend onset) normal    residual mi_net moves, signed by the trend, over post30 of a retrospective trend onset  0.6239           17  0.0005 0.0146  0.4233           11  0.0140       True
+379 B1 follow (after a trend onset) normal  residual wpnl_imb moves, signed by the trend, over post15 of a retrospective trend onset -0.3424           17  0.0005 0.0146 -0.6445           11  0.0005       True
+380 B1 follow (after a trend onset) normal  residual wpnl_imb moves, signed by the trend, over post30 of a retrospective trend onset -0.6268           17  0.0005 0.0146 -0.7970           11  0.0005       True
+376 B1 follow (after a trend onset) normal residual pain_tilt moves, signed by the trend, over post30 of a retrospective trend onset  0.5035           17  0.0005 0.0146  0.2465           11  0.1960      False
+372 B1 follow (after a trend onset) normal    residual mp_gap moves, signed by the trend, over post30 of a retrospective trend onset  0.3083           17  0.0010 0.0271  0.2547           11  0.0040       True
+435 B1 follow (after a trend onset) expiry    residual mi_net moves, signed by the trend, over post15 of a retrospective trend onset  0.5824            4  0.0015 0.0392  0.5970            3  0.0170       True
+368 B1 follow (after a trend onset) normal        residual mp moves, signed by the trend, over post30 of a retrospective trend onset -0.4244           17  0.0025 0.0592 -0.6017           11  0.0005       True
+359 B1 follow (after a trend onset) normal        residual pc moves, signed by the trend, over post15 of a retrospective trend onset -0.3308           17  0.0035 0.0780 -0.0907           11  0.4565      False
+378  B1 lead (before a trend onset) normal   residual wpnl_imb moves, signed by the trend, over pre15 of a retrospective trend onset  0.2380           17  0.0040 0.0842  0.4000           11  0.0010       True
+616               B4 price leads OI normal            5-min change of mi_net (raw) correlates with the index change 5-15 min EARLIER -1.0303           18  0.0000 0.0000 -1.0496           11  0.0000       True
+592               B4 price leads OI normal            5-min change of pcr_oi (raw) correlates with the index change 5-15 min EARLIER  0.7296           18  0.0000 0.0000  0.7497           11  0.0000       True
+604               B4 price leads OI normal         5-min change of pcr_worth (raw) correlates with the index change 5-15 min EARLIER  0.3846           18  0.0000 0.0000  0.3943           11  0.0000       True
+628               B4 price leads OI normal         5-min change of pain_tilt (raw) correlates with the index change 5-15 min EARLIER -0.2420           18  0.0000 0.0000 -0.1884           11  0.0124       True
+620               B4 price leads OI normal                5-min change of mp (raw) correlates with the index change 5-15 min EARLIER  0.4540           17  0.0000 0.0000  0.3890           11  0.0001       True
+588               B4 price leads OI normal             5-min change of loi_p (raw) correlates with the index change 5-15 min EARLIER  0.5810           18  0.0000 0.0000  0.6870           11  0.0001       True
+612               B4 price leads OI normal                5-min change of pc (raw) correlates with the index change 5-15 min EARLIER  0.4829           18  0.0000 0.0001  0.5941           11  0.0002       True
+596               B4 price leads OI normal          5-min change of lworth_c (raw) correlates with the index change 5-15 min EARLIER -0.3214           18  0.0000 0.0002 -0.3633           11  0.0002       True
+608               B4 price leads OI normal                5-min change of cc (raw) correlates with the index change 5-15 min EARLIER  0.4356           18  0.0000 0.0003  0.3276           11  0.0000       True
+600               B4 price leads OI normal          5-min change of lworth_p (raw) correlates with the index change 5-15 min EARLIER  0.3812           18  0.0000 0.0003  0.3964           11  0.0002       True
+624               B4 price leads OI normal            5-min change of mp_gap (raw) correlates with the index change 5-15 min EARLIER -0.2993           18  0.0000 0.0008 -0.2544           11  0.0009       True
+584               B4 price leads OI normal             5-min change of loi_c (raw) correlates with the index change 5-15 min EARLIER -0.4198           18  0.0007 0.0187 -0.3639           11  0.0001       True
+700               B4 price leads OI expiry         5-min change of pain_tilt (raw) correlates with the index change 5-15 min EARLIER -0.3275            5  0.0016 0.0400 -0.1503            3  0.2272      False
+676               B4 price leads OI expiry         5-min change of pcr_worth (raw) correlates with the index change 5-15 min EARLIER  0.4135            5  0.0021 0.0513  0.2080            3  0.1635      False
+656               B4 price leads OI expiry             5-min change of loi_c (raw) correlates with the index change 5-15 min EARLIER -0.3801            5  0.0032 0.0743 -0.5706            3  0.1829      False
+618               B4 price leads OI normal       5-min change of mi_net (residual) correlates with the index change 5-15 min EARLIER -0.2822           18  0.0038 0.0820 -0.2607           11  0.0113       True
+672               B4 price leads OI expiry          5-min change of lworth_p (raw) correlates with the index change 5-15 min EARLIER  0.4047            5  0.0044 0.0904  0.2059            3  0.3015      False
+610               B4 price leads OI normal           5-min change of cc (residual) correlates with the index change 5-15 min EARLIER  0.1244           18  0.0046 0.0925  0.1175           11  0.0171       True
+
+Not carried but discovery p < 0.02 (shown so that nothing is hidden):
+ id                          family   kind                                                                              hypothesis    disc  p_disc   q_bh    held  p_held
+367 B1 follow (after a trend onset) normal      residual mp moves, signed by the trend, over post15 of a retrospective trend onset -0.2866  0.0060 0.1145 -0.2363  0.0320
+668               B4 price leads OI expiry        5-min change of lworth_c (raw) correlates with the index change 5-15 min EARLIER -0.3582  0.0060 0.1145 -0.1902  0.0645
+590               B4 price leads OI normal      5-min change of loi_p (residual) correlates with the index change 5-15 min EARLIER  0.1909  0.0064 0.1185  0.3217  0.0082
+334  B1 lead (before a trend onset) normal    residual loi_p moves, signed by the trend, over pre15 of a retrospective trend onset -0.1937  0.0070 0.1239 -0.2786  0.0045
+594               B4 price leads OI normal     5-min change of pcr_oi (residual) correlates with the index change 5-15 min EARLIER  0.2211  0.0074 0.1239  0.3227  0.0014
+664               B4 price leads OI expiry          5-min change of pcr_oi (raw) correlates with the index change 5-15 min EARLIER  0.7177  0.0075 0.1239  0.8740  0.0509
+331 B1 follow (after a trend onset) normal   residual loi_c moves, signed by the trend, over post15 of a retrospective trend onset  0.2040  0.0075 0.1239  0.4049  0.0005
+633               B4 OI leads price normal     5-min change of wpnl_imb (residual) correlates with the index change 5-15 min LATER -0.1179  0.0075 0.1239  0.0032  0.9643
+755         C hidden-state outcomes    all   joint model state 3: move_30_s inside the state differs from the rest of the same day -0.2544  0.0081 0.1258 -0.0479  0.7744
+606               B4 price leads OI normal  5-min change of pcr_worth (residual) correlates with the index change 5-15 min EARLIER  0.2432  0.0081 0.1258  0.3279  0.0003
+692               B4 price leads OI expiry              5-min change of mp (raw) correlates with the index change 5-15 min EARLIER  0.4886  0.0081 0.1258  0.5996  0.0055
+688               B4 price leads OI expiry          5-min change of mi_net (raw) correlates with the index change 5-15 min EARLIER -0.8099  0.0085 0.1291 -1.0713  0.0232
+642               B4 price leads OI normal      5-min change of basis (residual) correlates with the index change 5-15 min EARLIER -0.0959  0.0087 0.1291 -0.0070  0.8992
+377  B1 lead (before a trend onset) normal residual wpnl_imb moves, signed by the trend, over pre30 of a retrospective trend onset  0.3245  0.0100 0.1458  0.6131  0.0005
+696               B4 price leads OI expiry          5-min change of mp_gap (raw) correlates with the index change 5-15 min EARLIER -0.2882  0.0109 0.1544 -0.2280  0.0753
+436 B1 follow (after a trend onset) expiry  residual mi_net moves, signed by the trend, over post30 of a retrospective trend onset  0.6086  0.0110 0.1544  0.5661  0.1135
+641               B4 OI leads price normal        5-min change of basis (residual) correlates with the index change 5-15 min LATER -0.0898  0.0118 0.1632  0.0216  0.6112
+639               B4 OI leads price normal             5-min change of basis (raw) correlates with the index change 5-15 min LATER -0.0919  0.0127 0.1721 -0.0253  0.5097
+ 65    A partial effect given price normal                                mp_gap at m predicts move_60_s beyond the price baseline  0.1546  0.0153 0.2026 -0.1644  1.0000
+371 B1 follow (after a trend onset) normal  residual mp_gap moves, signed by the trend, over post15 of a retrospective trend onset  0.1727  0.0155 0.2026  0.0581  0.3865
+632               B4 price leads OI normal        5-min change of wpnl_imb (raw) correlates with the index change 5-15 min EARLIER  0.1043  0.0164 0.2104  0.0997  0.2358
+487  B2 trend pivots v other pivots normal residual pc over pre15 differs between pivots that start a trend and pivots that do not  0.4640  0.0175 0.2175 -0.3742  0.0995
+360 B1 follow (after a trend onset) normal      residual pc moves, signed by the trend, over post30 of a retrospective trend onset -0.3104  0.0175 0.2175  0.0051  0.9715
+459 B1 follow (after a trend onset) expiry   residual basis moves, signed by the trend, over post15 of a retrospective trend onset  0.1714  0.0180 0.2201  0.0465  0.6545
+735         C hidden-state outcomes    all      oi model state 2: move_30_s inside the state differs from the rest of the same day  0.4409  0.0197 0.2328  0.4458  0.0156
+  3                    S price only    all                        more (or fewer) causal CUSUM entries a day than shuffled minutes -1.0337  0.0200 0.2328 -0.2893  0.6100

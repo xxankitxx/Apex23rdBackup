@@ -222,7 +222,7 @@ def _fake_feed(chain_by_right, cache=None):
 
     f = feed_breeze.BreezeFeed.__new__(feed_breeze.BreezeFeed)
     f.t = FakeTable()
-    f.ledger = type("L", (), {"take": lambda self, cap=0: True})()
+    f.ledger = type("L", (), {"chain": 0, "take": lambda self, cap=0, chain=False: True})()
     f.rec = Recorder("x", enabled=False)
     f.breeze = FakeBreeze()
     f.reg = Registry()

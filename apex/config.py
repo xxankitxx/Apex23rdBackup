@@ -638,11 +638,25 @@ VARIANTS["conductor_rg"] = dict(_G, conductor=True, shadow_policy="regime", twin
 # its record builds beside the real one and it never trades the real account. Two years of real option prices
 # favour this band; the recorded days do not (docs: research/tapes3dec/out/avwap_real.txt).
 VARIANTS["conductor_av"] = dict(_G, conductor=True, shadow_policy="avwap", twin=True, raw_of="c20_9x")
+# 12 Dec (owner: "Yes, set them up"; docs/128): two shadow accounts, each the live account with one difference
+# (apex/engine/conductor.py REGIME_SHADOW): conductor_cy has plain c20_9y as the leader, conductor_p1 adds the forecast
+# book p02_top1. Their records build beside the real one; they never trade the real account.
+VARIANTS["conductor_cy"] = dict(_G, conductor=True, shadow_policy="cy", twin=True, raw_of="c20_9x")
+VARIANTS["conductor_p1"] = dict(_G, conductor=True, shadow_policy="p1", twin=True, raw_of="c20_9x")
+# 12 Dec (owner: "Yes, build both"; docs/129): conductor_fl = the live account plus the switch to the leader's
+# opposite signal while a non-leader trade is held under its entry (conductor.FLIP_POLICY, flip_ok). Shadow only.
+VARIANTS["conductor_fl"] = dict(_G, conductor=True, shadow_policy="fl", twin=True, raw_of="c20_9x")
+# 13 Dec (owner: "Yes, add the shadow"; docs/132): conductor_c9s = the live account with c20_9s in the leader's place
+# (conductor.REGIME_SHADOW "c9s"). Shadow only: its record builds beside the real one.
+VARIANTS["conductor_c9s"] = dict(_G, conductor=True, shadow_policy="c9s", twin=True, raw_of="c20_9x")
 # 5 Dec (owner: "Yes, build it"; research/itm5dec): itm_vw = on expiry days, buy with the in-the-money call, the
 # in-the-money put and the future when all three sit on one side of their own VWAP (apex/engine/council/itm_vw.py).
 # 101 expiry days of real option minute bars: +1.05 % a trade, both halves up, 71 % of trades lost; it loses on normal
 # sessions, so it trades expiry days only. Shadow only, in no pool.
 VARIANTS["itm_vw"] = dict(_G, council="itm_vw", twin=True)
+# 12 Dec (owner: "Yes, build both"; docs/129): ec_noise_brk = noise_brk that also sells a trade 7 % under its entry
+# inside its first 3 minutes (apex/engine/council/noise_brk_ec.py). A shadow sister book; the account copies noise_brk.
+VARIANTS["ec_noise_brk"] = dict(_G, council="noise_brk_ec", twin=True)
 # 2 Dec (owner: "Yes, build shadow"; research/published, memory published-strategies-test-1dec): noise_brk = the
 # noise-area breakout (Zarattini, Aziz, Barbon 2024) as an option buy, normal days only. On 372 sessions of real
 # option minute bars it made +0.76 % a trade (both halves up); on the 29 recorded sessions about zero. Shadow only,
@@ -727,6 +741,16 @@ LEARN_DECIDE = False
 
 # ── REST budget (ICICI: 100/min and 5,000/day across all endpoints) ─────────
 CHAIN_POLL_S = 90.0
+# 13 Dec: the broker has a separate, unpublished daily allowance for the whole-chain call. Its own log
+# (logs/apiLogs.log, 22 sessions) shows it refusing with "Limit exceed: API call per day" after 518 to 594 good chain
+# calls, never fewer, while the VIX quote kept working and the day's total was near 1,250 of 5,000. The feed spent 80
+# of them an hour from the moment it was started, so every start before about 08:40 ran out before the close (10 Dec
+# at 14:53, 11 Dec at 14:34, and five November days). Now: one chain at the start, a slow poll until CHAIN_FULL_FROM,
+# and the rest of the allowance spread evenly to CHAIN_UNTIL, never faster than CHAIN_POLL_S.
+CHAIN_DAY_CALLS = 500          # under the lowest count the broker has refused at (518)
+CHAIN_PREOPEN_POLL_S = 900.0
+CHAIN_FULL_FROM = (9, 0)
+CHAIN_UNTIL = (15, 45)
 VIX_POLL_S = 60.0
 REST_DAY_BUDGET = 5000
 REST_DAY_DATA_CAP = 3000

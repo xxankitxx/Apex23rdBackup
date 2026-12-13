@@ -1,0 +1,111 @@
+
+== disc / expiry day: 5 days ==
+       day   n  pin_grid  d50_close  near_big  near_round_when_small  n_round_small  kappa_star  kappa_plc25  kappa_round_notstar  kappa_last30  wstar_share  gstar_lots  absdist_star
+2026-10-19 121     1.104     10.950     0.347                    NaN             17       0.090        0.045                0.031         0.237        0.265    3433.607        32.294
+2026-10-27 121    -0.719      0.200     0.669                    NaN             16       0.033        0.058               -0.087        -0.136        0.295    3321.971        23.076
+2026-11-03 121    -0.198     10.688     0.810                    NaN              6       0.017        0.185                  NaN        -0.602        0.300    4244.886        15.931
+2026-11-09 121     0.694      5.338     0.488                    NaN              6       0.151        0.505                  NaN         0.092        0.245    2335.574        26.917
+2026-11-17 121    -0.742     12.725     0.678                    0.0             36      -0.207       -0.095                0.163        -0.296        0.283    4039.997        19.280
+  pin_grid                 mean    0.028  median   -0.198  days above null 2/5  sign p 1.000
+  near_big                 mean    0.598  median    0.669  days above null 3/5  sign p 1.000
+  near_round_when_small    mean    0.000  median    0.000  days above null 0/1  sign p 1.000
+  kappa_star               mean    0.017  median    0.033  days above null 4/5  sign p 0.375
+  kappa_plc25              mean    0.140  median    0.058  days above null 4/5  sign p 0.375
+  kappa_round_notstar      mean    0.036  median    0.031  days above null 2/3  sign p 1.000
+  kappa_last30             mean   -0.141  median   -0.136  days above null 2/5  sign p 1.000
+
+== disc / day before: 5 days ==
+       day   n  pin_grid  d50_close  near_big  near_round_when_small  n_round_small  kappa_star  kappa_plc25  kappa_round_notstar  kappa_last30  wstar_share  gstar_lots  absdist_star
+2026-10-26 121     1.296     23.525     0.314                    NaN              0       0.003        0.098               -0.065         0.017        0.140     743.923        42.336
+2026-11-02 121     0.419     24.125     0.686                    NaN              0       0.184        0.165                  NaN         0.041        0.178     974.251        20.951
+2026-11-06 121    -1.965     10.713     0.661                    NaN              6      -0.031        0.246                0.095         0.634        0.099     259.180        27.185
+2026-11-16 121    -0.379     24.762     0.347                    NaN              0      -0.082       -0.070                0.270        -0.106        0.179     921.579        32.236
+2026-11-20 121     0.326     20.312     0.496                  0.317             41      -0.081       -0.105                0.017        -0.166        0.117     417.430        41.997
+  pin_grid                 mean   -0.060  median    0.326  days above null 3/5  sign p 1.000
+  near_big                 mean    0.501  median    0.496  days above null 2/5  sign p 1.000
+  near_round_when_small    mean    0.317  median    0.317  days above null 0/1  sign p 1.000
+  kappa_star               mean   -0.001  median   -0.031  days above null 2/5  sign p 1.000
+  kappa_plc25              mean    0.067  median    0.098  days above null 3/5  sign p 1.000
+  kappa_round_notstar      mean    0.079  median    0.056  days above null 3/4  sign p 0.625
+  kappa_last30             mean    0.084  median    0.017  days above null 3/5  sign p 1.000
+
+== disc / other days: 13 days ==
+       day   n  pin_grid  d50_close  near_big  near_round_when_small  n_round_small  kappa_star  kappa_plc25  kappa_round_notstar  kappa_last30  wstar_share  gstar_lots  absdist_star
+2026-10-21 121     2.101     13.900     0.603                    NaN              0      -0.039       -0.025                0.157         0.050        0.084     205.340        24.128
+2026-10-22 121    -2.856     21.738     0.570                    NaN              0       0.273        0.125                  NaN         0.561        0.099     265.822        22.787
+2026-10-23 121    -2.030     14.200     0.107                    NaN              0      -0.102        0.130                0.102        -0.068        0.096     342.329        54.529
+2026-10-28 121     5.471      7.088     0.694                    NaN              0       0.194        0.209                  NaN         0.305        0.111     177.643        19.612
+2026-10-29 121    -8.461     20.950     0.496                    NaN              0      -0.075        0.022                  NaN         0.010        0.099     213.000        25.963
+2026-10-30 121    -2.827     10.038     0.455                    NaN              0       0.097        0.286               -0.162         0.109        0.136     523.023        28.392
+2026-11-04 121     0.249     12.200     0.537                    NaN              0       0.178        0.209                  NaN         0.063        0.116     235.291        22.014
+2026-11-05 121     3.204     17.263     0.207                    NaN              0       0.005        0.064               -0.081         0.054        0.119     250.698        45.108
+2026-11-11 121    -0.511      9.075     0.488                    NaN              0       0.047       -0.002               -0.107         0.215        0.086     122.198        31.847
+2026-11-12 121     1.911     12.350     0.182                    NaN              0       0.091        0.046               -0.274         0.183        0.110     197.655        38.801
+2026-11-13 121    -0.133      5.737     0.413                    NaN              0      -0.009        0.005                0.091        -0.012        0.121     374.273        30.403
+2026-11-18 121     5.069     14.237     0.157                    NaN              0      -0.024        0.004               -0.009        -0.068        0.101     221.458        39.747
+2026-11-19 121    -3.747     19.000     0.702                    NaN              0      -0.024        0.135                0.244         0.215        0.118     302.139        22.094
+  pin_grid                 mean   -0.197  median   -0.133  days above null 6/13  sign p 1.000
+  near_big                 mean    0.432  median    0.488  days above null 5/13  sign p 0.581
+  near_round_when_small    mean      nan  median      nan  days above null 0/0  sign p nan
+  kappa_star               mean    0.047  median    0.005  days above null 7/13  sign p 1.000
+  kappa_plc25              mean    0.093  median    0.064  days above null 11/13  sign p 0.022
+  kappa_round_notstar      mean   -0.004  median   -0.009  days above null 4/9  sign p 1.000
+  kappa_last30             mean    0.124  median    0.063  days above null 10/13  sign p 0.092
+
+disc: pooled kappa (per 5 min) toward K*, expiry day + day before, bootstrap over days; share cut 0.191 from discovery
+  all                                          days 10 n  1210  kappa  0.0016 [-0.0551,  0.0652]   placebo+25  0.0724 [-0.0008,  0.1597]
+  K* gamma share above the discovery median    days  6 n   605  kappa  0.0467 [-0.0924,  0.1205]   placebo+25  0.0765 [-0.0124,  0.2809]
+  K* gamma share below                         days  6 n   605  kappa -0.0227 [-0.0746,  0.0553]   placebo+25  0.0673 [-0.0545,  0.1799]
+  last 35 min                                  days 10 n   360  kappa  0.0070 [-0.1389,  0.1806]   placebo+25  0.1010 [-0.0915,  0.3004]
+  13:30-14:55                                  days 10 n   850  kappa -0.0004 [-0.0806,  0.0860]   placebo+25  0.0642 [ 0.0033,  0.1398]
+
+== held / expiry day: 3 days ==
+       day   n  pin_grid  d50_close  near_big  near_round_when_small  n_round_small  kappa_star  kappa_plc25  kappa_round_notstar  kappa_last30  wstar_share  gstar_lots  absdist_star
+2026-11-23 121    -0.301      0.412     0.397                    NaN             10      -0.089       -0.076               -0.013         0.009        0.247    2436.631        30.945
+2026-12-01 121     2.069      6.700     0.694                    NaN              6       0.204        0.065                  NaN         0.544        0.293    4334.833        18.276
+2026-12-08 121     0.610     19.275     0.917                    0.0             31       0.050       -0.056                0.047        -0.515        0.391    7272.271        12.959
+  pin_grid                 mean    0.793  median    0.610  days above null 2/3  sign p 1.000
+  near_big                 mean    0.669  median    0.694  days above null 2/3  sign p 1.000
+  near_round_when_small    mean    0.000  median    0.000  days above null 0/1  sign p 1.000
+  kappa_star               mean    0.055  median    0.050  days above null 2/3  sign p 1.000
+  kappa_plc25              mean   -0.022  median   -0.056  days above null 1/3  sign p 1.000
+  kappa_round_notstar      mean    0.017  median    0.017  days above null 1/2  sign p 1.000
+  kappa_last30             mean    0.013  median    0.009  days above null 2/3  sign p 1.000
+
+== held / day before: 2 days ==
+       day   n  pin_grid  d50_close  near_big  near_round_when_small  n_round_small  kappa_star  kappa_plc25  kappa_round_notstar  kappa_last30  wstar_share  gstar_lots  absdist_star
+2026-11-30 121    -4.719     11.613     0.537                    NaN              0       0.084        0.051                  NaN         0.025        0.153     743.311        26.104
+2026-12-07 121    -5.432     24.312     0.298                    NaN              0      -0.046        0.016                0.375        -0.213        0.171    1011.680        35.328
+  pin_grid                 mean   -5.075  median   -5.075  days above null 0/2  sign p 0.500
+  near_big                 mean    0.417  median    0.417  days above null 1/2  sign p 1.000
+  near_round_when_small    mean      nan  median      nan  days above null 0/0  sign p nan
+  kappa_star               mean    0.019  median    0.019  days above null 1/2  sign p 1.000
+  kappa_plc25              mean    0.034  median    0.034  days above null 2/2  sign p 0.500
+  kappa_round_notstar      mean    0.375  median    0.375  days above null 1/1  sign p 1.000
+  kappa_last30             mean   -0.094  median   -0.094  days above null 1/2  sign p 1.000
+
+== held / other days: 9 days ==
+       day   n  pin_grid  d50_close  near_big  near_round_when_small  n_round_small  kappa_star  kappa_plc25  kappa_round_notstar  kappa_last30  wstar_share  gstar_lots  absdist_star
+2026-11-25 121    -2.336     12.775     0.537                    NaN              0       0.269        0.173                  NaN        -0.012        0.089     121.908        25.999
+2026-11-26 121    -2.536     20.463     0.281                    NaN              0      -0.012        0.021                0.007        -0.031        0.100     176.258        44.444
+2026-11-27 121    -0.164     10.900     0.372                    NaN              0       0.037        0.003               -0.080        -0.172        0.101     324.572        34.029
+2026-12-02 121     7.975      1.838     0.215                    NaN              0       0.041        0.011               -0.130         0.036        0.122     208.375        43.498
+2026-12-03 121     6.271      9.550     0.744                    NaN              0       0.367        0.143               -0.368         0.425        0.116     218.974        17.902
+2026-12-04 121    -1.481      7.225     0.537                    NaN              0      -0.107       -0.136                0.160         0.116        0.110     346.424        33.556
+2026-12-09 121     4.605      7.613     0.612                    NaN              0       0.046        0.041                0.004         1.358        0.154     268.515        27.284
+2026-12-10 121    -2.828     14.237     0.636                    NaN              0      -0.040       -0.044                0.167         0.035        0.103     226.945        25.811
+2026-12-11 121    -2.111      5.013     0.298                    NaN              0       0.022        0.018               -0.157         0.033        0.110     381.308        41.534
+  pin_grid                 mean    0.822  median   -1.481  days above null 3/9  sign p 0.508
+  near_big                 mean    0.470  median    0.537  days above null 5/9  sign p 1.000
+  near_round_when_small    mean      nan  median      nan  days above null 0/0  sign p nan
+  kappa_star               mean    0.069  median    0.037  days above null 6/9  sign p 0.508
+  kappa_plc25              mean    0.026  median    0.018  days above null 7/9  sign p 0.180
+  kappa_round_notstar      mean   -0.050  median   -0.038  days above null 4/8  sign p 1.000
+  kappa_last30             mean    0.199  median    0.035  days above null 6/9  sign p 0.508
+
+held: pooled kappa (per 5 min) toward K*, expiry day + day before, bootstrap over days; share cut 0.191 from discovery
+  all                                          days  5 n   605  kappa  0.0015 [-0.0619,  0.1320]   placebo+25 -0.0034 [-0.0547,  0.0458]
+  K* gamma share above the discovery median    days  3 n   363  kappa  0.0020 [-0.0890,  0.2043]   placebo+25 -0.0368 [-0.0764,  0.0649]
+  K* gamma share below                         days  2 n   242  kappa  0.0010 [-0.0460,  0.0836]   placebo+25  0.0328 [ 0.0158,  0.0513]
+  last 35 min                                  days  5 n   180  kappa -0.1031 [-0.2720,  0.2414]   placebo+25 -0.0658 [-0.1681,  0.0834]
+  13:30-14:55                                  days  5 n   425  kappa  0.0340 [-0.0531,  0.1694]   placebo+25  0.0120 [-0.0462,  0.0619]

@@ -1,0 +1,2438 @@
+{
+ "made": "13 Dec 2026, a04_triples, rerun after both common.py fixes (lead=/extra= admission; spot_in and signal_trig restored, trades_full.pkl)",
+ "start_rs": 100000,
+ "shortlist": [
+  "pgb_c20_9y",
+  "rx_c20_9y",
+  "st15_c20_9y",
+  "ts_c20_9y",
+  "c20_9y",
+  "lw_c20_9y",
+  "fr_c20_9y",
+  "tp_c20_9y",
+  "c20_9s",
+  "pm_c20_9y",
+  "c20_9v",
+  "c20_9x",
+  "c20_9x_r004",
+  "fx_c20_9y",
+  "t28_ts",
+  "t28_tt8",
+  "apex_edge",
+  "t28_gap_ts",
+  "lvl_trail_rx_be",
+  "c20_9x_r002",
+  "c20_9h",
+  "c20_9e",
+  "t28_st20",
+  "t28_mh15",
+  "t28_gap",
+  "t28_cheapK",
+  "lvl_trail_re",
+  "spot_orb45",
+  "spot_orb45_r005",
+  "spot_orb45_r003",
+  "noise_brk"
+ ],
+ "shortlist_solo": {
+  "pgb_c20_9y": {
+   "end_rs": 62491017,
+   "trades": 192,
+   "lost": 97,
+   "live10_end_rs": 261996
+  },
+  "rx_c20_9y": {
+   "end_rs": 57452461,
+   "trades": 193,
+   "lost": 98,
+   "live10_end_rs": 261996
+  },
+  "st15_c20_9y": {
+   "end_rs": 52646374,
+   "trades": 203,
+   "lost": 100,
+   "live10_end_rs": 175572
+  },
+  "ts_c20_9y": {
+   "end_rs": 51404627,
+   "trades": 205,
+   "lost": 101,
+   "live10_end_rs": 135405
+  },
+  "c20_9y": {
+   "end_rs": 49614930,
+   "trades": 192,
+   "lost": 98,
+   "live10_end_rs": 261996
+  },
+  "lw_c20_9y": {
+   "end_rs": 49614930,
+   "trades": 192,
+   "lost": 98,
+   "live10_end_rs": 261996
+  },
+  "fr_c20_9y": {
+   "end_rs": 48826587,
+   "trades": 192,
+   "lost": 100,
+   "live10_end_rs": 241128
+  },
+  "tp_c20_9y": {
+   "end_rs": 48504135,
+   "trades": 194,
+   "lost": 99,
+   "live10_end_rs": 204725
+  },
+  "c20_9s": {
+   "end_rs": 39977565,
+   "trades": 194,
+   "lost": 99,
+   "live10_end_rs": 301741
+  },
+  "pm_c20_9y": {
+   "end_rs": 39074497,
+   "trades": 173,
+   "lost": 88,
+   "live10_end_rs": 330958
+  },
+  "c20_9v": {
+   "end_rs": 25819756,
+   "trades": 214,
+   "lost": 105,
+   "live10_end_rs": 201147
+  },
+  "c20_9x": {
+   "end_rs": 15702584,
+   "trades": 211,
+   "lost": 111,
+   "live10_end_rs": 191179
+  },
+  "c20_9x_r004": {
+   "end_rs": 6300513,
+   "trades": 162,
+   "lost": 85,
+   "live10_end_rs": 277096
+  },
+  "fx_c20_9y": {
+   "end_rs": 2869907,
+   "trades": 330,
+   "lost": 106,
+   "live10_end_rs": 68192
+  },
+  "t28_ts": {
+   "end_rs": 1837655,
+   "trades": 241,
+   "lost": 136,
+   "live10_end_rs": 37561
+  },
+  "t28_tt8": {
+   "end_rs": 1795613,
+   "trades": 242,
+   "lost": 114,
+   "live10_end_rs": 67403
+  },
+  "apex_edge": {
+   "end_rs": 1784768,
+   "trades": 93,
+   "lost": 38,
+   "live10_end_rs": 126062
+  },
+  "t28_gap_ts": {
+   "end_rs": 1681658,
+   "trades": 238,
+   "lost": 134,
+   "live10_end_rs": 37561
+  },
+  "lvl_trail_rx_be": {
+   "end_rs": 1493606,
+   "trades": 235,
+   "lost": 125,
+   "live10_end_rs": 49391
+  },
+  "c20_9x_r002": {
+   "end_rs": 1393867,
+   "trades": 116,
+   "lost": 58,
+   "live10_end_rs": 273703
+  },
+  "c20_9h": {
+   "end_rs": 1301174,
+   "trades": 224,
+   "lost": 112,
+   "live10_end_rs": 148399
+  },
+  "c20_9e": {
+   "end_rs": 1264998,
+   "trades": 254,
+   "lost": 112,
+   "live10_end_rs": 61475
+  },
+  "t28_st20": {
+   "end_rs": 1166556,
+   "trades": 228,
+   "lost": 117,
+   "live10_end_rs": 21841
+  },
+  "t28_mh15": {
+   "end_rs": 1068029,
+   "trades": 245,
+   "lost": 133,
+   "live10_end_rs": 49979
+  },
+  "t28_gap": {
+   "end_rs": 878001,
+   "trades": 237,
+   "lost": 132,
+   "live10_end_rs": 33082
+  },
+  "t28_cheapK": {
+   "end_rs": 864803,
+   "trades": 227,
+   "lost": 121,
+   "live10_end_rs": 34132
+  },
+  "lvl_trail_re": {
+   "end_rs": 820622,
+   "trades": 240,
+   "lost": 134,
+   "live10_end_rs": 33082
+  },
+  "spot_orb45": {
+   "end_rs": 794889,
+   "trades": 41,
+   "lost": 12,
+   "live10_end_rs": 176996
+  },
+  "spot_orb45_r005": {
+   "end_rs": 794889,
+   "trades": 41,
+   "lost": 12,
+   "live10_end_rs": 176996
+  },
+  "spot_orb45_r003": {
+   "end_rs": 764895,
+   "trades": 38,
+   "lost": 11,
+   "live10_end_rs": 176996
+  },
+  "noise_brk": {
+   "end_rs": 92642,
+   "trades": 66,
+   "lost": 34,
+   "live10_end_rs": 143888
+  }
+ },
+ "best_single": {
+  "book": "pgb_c20_9y",
+  "end_rs": 62491017,
+  "live10_end_rs": 261996
+ },
+ "account": {
+  "books": [
+   "ts_c20_9y",
+   "spot_orb45",
+   "apex_edge",
+   "noise_brk"
+  ],
+  "end_rs": 339132844,
+  "end": "Rs 33,91,32,844",
+  "trades": 257,
+  "lost": 115,
+  "won": 142,
+  "down_days": 14,
+  "up_days": 22,
+  "worst_day_pct": -34.7,
+  "max_drawdown_pct": -66.5,
+  "live10_end_rs": 283326,
+  "live10_trades": 65,
+  "live10_lost": 31,
+  "live10_down_days": 4,
+  "live10_up_days": 6,
+  "beats_best_single": true,
+  "beats_account": false,
+  "live10_beats_best_single": true,
+  "live10_beats_account": false
+ },
+ "n_triples": 4495,
+ "n_quads": 2788,
+ "triples_beating_account": 28,
+ "triples_beating_best_single": 716,
+ "quads_beating_account": 622,
+ "triples_live10_beating_account": 88,
+ "quads_live10_beating_account": 76,
+ "top30_triples": [
+  {
+   "books": [
+    "c20_9s",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "end_rs": 811546139,
+   "end": "Rs 81,15,46,139",
+   "trades": 209,
+   "lost": 88,
+   "won": 121,
+   "down_days": 13,
+   "up_days": 23,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -60.6,
+   "live10_end_rs": 287977,
+   "live10_trades": 49,
+   "live10_lost": 23,
+   "live10_down_days": 4,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": true,
+   "live10_beats_account": true
+  },
+  {
+   "books": [
+    "c20_9s",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 811546139,
+   "end": "Rs 81,15,46,139",
+   "trades": 209,
+   "lost": 88,
+   "won": 121,
+   "down_days": 13,
+   "up_days": 23,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -60.6,
+   "live10_end_rs": 287977,
+   "live10_trades": 49,
+   "live10_lost": 23,
+   "live10_down_days": 4,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": true,
+   "live10_beats_account": true
+  },
+  {
+   "books": [
+    "c20_9s",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 768582231,
+   "end": "Rs 76,85,82,231",
+   "trades": 207,
+   "lost": 87,
+   "won": 120,
+   "down_days": 13,
+   "up_days": 23,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -58.6,
+   "live10_end_rs": 287977,
+   "live10_trades": 49,
+   "live10_lost": 23,
+   "live10_down_days": 4,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": true,
+   "live10_beats_account": true
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "end_rs": 725133940,
+   "end": "Rs 72,51,33,940",
+   "trades": 218,
+   "lost": 93,
+   "won": 125,
+   "down_days": 14,
+   "up_days": 22,
+   "worst_day_pct": -24.8,
+   "max_drawdown_pct": -63.7,
+   "live10_end_rs": 225427,
+   "live10_trades": 55,
+   "live10_lost": 28,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 725133940,
+   "end": "Rs 72,51,33,940",
+   "trades": 218,
+   "lost": 93,
+   "won": 125,
+   "down_days": 14,
+   "up_days": 22,
+   "worst_day_pct": -24.8,
+   "max_drawdown_pct": -63.7,
+   "live10_end_rs": 225427,
+   "live10_trades": 55,
+   "live10_lost": 28,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 699388886,
+   "end": "Rs 69,93,88,886",
+   "trades": 216,
+   "lost": 92,
+   "won": 124,
+   "down_days": 14,
+   "up_days": 22,
+   "worst_day_pct": -24.8,
+   "max_drawdown_pct": -61.5,
+   "live10_end_rs": 225427,
+   "live10_trades": 55,
+   "live10_lost": 28,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "c20_9s",
+    "lvl_trail_rx_be",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 621181653,
+   "end": "Rs 62,11,81,653",
+   "trades": 312,
+   "lost": 149,
+   "won": 163,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -44.6,
+   "max_drawdown_pct": -70.1,
+   "live10_end_rs": 102909,
+   "live10_trades": 81,
+   "live10_lost": 47,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "c20_9s",
+    "lvl_trail_rx_be",
+    "spot_orb45"
+   ],
+   "end_rs": 603042766,
+   "end": "Rs 60,30,42,766",
+   "trades": 313,
+   "lost": 149,
+   "won": 164,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -44.6,
+   "max_drawdown_pct": -70.1,
+   "live10_end_rs": 102909,
+   "live10_trades": 81,
+   "live10_lost": 47,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "c20_9s",
+    "lvl_trail_rx_be",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 603042766,
+   "end": "Rs 60,30,42,766",
+   "trades": 313,
+   "lost": 149,
+   "won": 164,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -44.6,
+   "max_drawdown_pct": -70.1,
+   "live10_end_rs": 102909,
+   "live10_trades": 81,
+   "live10_lost": 47,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "st15_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "end_rs": 505094662,
+   "end": "Rs 50,50,94,662",
+   "trades": 218,
+   "lost": 93,
+   "won": 125,
+   "down_days": 14,
+   "up_days": 22,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -68.4,
+   "live10_end_rs": 190581,
+   "live10_trades": 55,
+   "live10_lost": 28,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "st15_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 505094662,
+   "end": "Rs 50,50,94,662",
+   "trades": 218,
+   "lost": 93,
+   "won": 125,
+   "down_days": 14,
+   "up_days": 22,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -68.4,
+   "live10_end_rs": 190581,
+   "live10_trades": 55,
+   "live10_lost": 28,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "tp_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "end_rs": 502183855,
+   "end": "Rs 50,21,83,855",
+   "trades": 208,
+   "lost": 91,
+   "won": 117,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -32.6,
+   "max_drawdown_pct": -72.8,
+   "live10_end_rs": 214835,
+   "live10_trades": 52,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "tp_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 502183855,
+   "end": "Rs 50,21,83,855",
+   "trades": 208,
+   "lost": 91,
+   "won": 117,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -32.6,
+   "max_drawdown_pct": -72.8,
+   "live10_end_rs": 214835,
+   "live10_trades": 52,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "st15_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 486720127,
+   "end": "Rs 48,67,20,127",
+   "trades": 216,
+   "lost": 92,
+   "won": 124,
+   "down_days": 14,
+   "up_days": 22,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -61.6,
+   "live10_end_rs": 190581,
+   "live10_trades": 55,
+   "live10_lost": 28,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "tp_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 480553083,
+   "end": "Rs 48,05,53,083",
+   "trades": 206,
+   "lost": 90,
+   "won": 116,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -24.8,
+   "max_drawdown_pct": -65.9,
+   "live10_end_rs": 214835,
+   "live10_trades": 52,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "pgb_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "end_rs": 391435812,
+   "end": "Rs 39,14,35,812",
+   "trades": 208,
+   "lost": 91,
+   "won": 117,
+   "down_days": 14,
+   "up_days": 22,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -75.0,
+   "live10_end_rs": 182313,
+   "live10_trades": 52,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "pgb_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 391435812,
+   "end": "Rs 39,14,35,812",
+   "trades": 208,
+   "lost": 91,
+   "won": 117,
+   "down_days": 14,
+   "up_days": 22,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -75.0,
+   "live10_end_rs": 182313,
+   "live10_trades": 52,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "fr_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "end_rs": 376425479,
+   "end": "Rs 37,64,25,479",
+   "trades": 207,
+   "lost": 91,
+   "won": 116,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -36.5,
+   "max_drawdown_pct": -75.4,
+   "live10_end_rs": 205050,
+   "live10_trades": 51,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "fr_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 376425479,
+   "end": "Rs 37,64,25,479",
+   "trades": 207,
+   "lost": 91,
+   "won": 116,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -36.5,
+   "max_drawdown_pct": -75.4,
+   "live10_end_rs": 205050,
+   "live10_trades": 51,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "pgb_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 374398798,
+   "end": "Rs 37,43,98,798",
+   "trades": 206,
+   "lost": 90,
+   "won": 116,
+   "down_days": 14,
+   "up_days": 22,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -68.6,
+   "live10_end_rs": 182313,
+   "live10_trades": 52,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "c20_9x_r004",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "end_rs": 363905296,
+   "end": "Rs 36,39,05,296",
+   "trades": 192,
+   "lost": 81,
+   "won": 111,
+   "down_days": 13,
+   "up_days": 22,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -67.0,
+   "live10_end_rs": 267749,
+   "live10_trades": 45,
+   "live10_lost": 21,
+   "live10_down_days": 3,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": true,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "c20_9x_r004",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 363905296,
+   "end": "Rs 36,39,05,296",
+   "trades": 192,
+   "lost": 81,
+   "won": 111,
+   "down_days": 13,
+   "up_days": 22,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -67.0,
+   "live10_end_rs": 267749,
+   "live10_trades": 45,
+   "live10_lost": 21,
+   "live10_down_days": 3,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": true,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "fr_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 359592513,
+   "end": "Rs 35,95,92,513",
+   "trades": 205,
+   "lost": 90,
+   "won": 115,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -36.5,
+   "max_drawdown_pct": -69.2,
+   "live10_end_rs": 205050,
+   "live10_trades": 51,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "end_rs": 349609836,
+   "end": "Rs 34,96,09,836",
+   "trades": 208,
+   "lost": 91,
+   "won": 117,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -76.3,
+   "live10_end_rs": 182313,
+   "live10_trades": 52,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 349609836,
+   "end": "Rs 34,96,09,836",
+   "trades": 208,
+   "lost": 91,
+   "won": 117,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -76.3,
+   "live10_end_rs": 182313,
+   "live10_trades": 52,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "lw_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "end_rs": 349609836,
+   "end": "Rs 34,96,09,836",
+   "trades": 208,
+   "lost": 91,
+   "won": 117,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -76.3,
+   "live10_end_rs": 182313,
+   "live10_trades": 52,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "lw_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 349609836,
+   "end": "Rs 34,96,09,836",
+   "trades": 208,
+   "lost": 91,
+   "won": 117,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -76.3,
+   "live10_end_rs": 182313,
+   "live10_trades": 52,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "c20_9x_r004",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 348466827,
+   "end": "Rs 34,84,66,827",
+   "trades": 190,
+   "lost": 80,
+   "won": 110,
+   "down_days": 13,
+   "up_days": 22,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -61.0,
+   "live10_end_rs": 267749,
+   "live10_trades": 45,
+   "live10_lost": 21,
+   "live10_down_days": 3,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": true,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "rx_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "end_rs": 336334733,
+   "end": "Rs 33,63,34,733",
+   "trades": 208,
+   "lost": 91,
+   "won": 117,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -76.3,
+   "live10_end_rs": 182313,
+   "live10_trades": 52,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": false,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  },
+  {
+   "books": [
+    "rx_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 336334733,
+   "end": "Rs 33,63,34,733",
+   "trades": 208,
+   "lost": 91,
+   "won": 117,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -34.6,
+   "max_drawdown_pct": -76.3,
+   "live10_end_rs": 182313,
+   "live10_trades": 52,
+   "live10_lost": 26,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": false,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false
+  }
+ ],
+ "top30_quads": [
+  {
+   "books": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003",
+    "pm_c20_9y"
+   ],
+   "end_rs": 1054562048,
+   "end": "Rs 1,05,45,62,048",
+   "trades": 240,
+   "lost": 106,
+   "won": 134,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.1,
+   "max_drawdown_pct": -72.5,
+   "live10_end_rs": 221612,
+   "live10_trades": 59,
+   "live10_lost": 30,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "added": "pm_c20_9y",
+   "added_at": "end",
+   "base_triple_end_rs": 699388886,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  },
+  {
+   "books": [
+    "spot_orb45_r003",
+    "ts_c20_9y",
+    "pm_c20_9y",
+    "apex_edge"
+   ],
+   "end_rs": 1054562048,
+   "end": "Rs 1,05,45,62,048",
+   "trades": 240,
+   "lost": 106,
+   "won": 134,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.1,
+   "max_drawdown_pct": -72.5,
+   "live10_end_rs": 221612,
+   "live10_trades": 59,
+   "live10_lost": 30,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "pm_c20_9y",
+    "apex_edge"
+   ],
+   "added": "spot_orb45_r003",
+   "added_at": "front",
+   "base_triple_end_rs": 262391744,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "pm_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 1054562048,
+   "end": "Rs 1,05,45,62,048",
+   "trades": 240,
+   "lost": 106,
+   "won": 134,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.1,
+   "max_drawdown_pct": -72.5,
+   "live10_end_rs": 221612,
+   "live10_trades": 59,
+   "live10_lost": 30,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "pm_c20_9y",
+    "apex_edge"
+   ],
+   "added": "spot_orb45_r003",
+   "added_at": "end",
+   "base_triple_end_rs": 262391744,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  },
+  {
+   "books": [
+    "tp_c20_9y",
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "end_rs": 1028034323,
+   "end": "Rs 1,02,80,34,323",
+   "trades": 250,
+   "lost": 112,
+   "won": 138,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -49.5,
+   "max_drawdown_pct": -77.6,
+   "live10_end_rs": 191140,
+   "live10_trades": 65,
+   "live10_lost": 33,
+   "live10_down_days": 6,
+   "live10_up_days": 4,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "added": "tp_c20_9y",
+   "added_at": "front",
+   "base_triple_end_rs": 725133940,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "tp_c20_9y",
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 1028034323,
+   "end": "Rs 1,02,80,34,323",
+   "trades": 250,
+   "lost": 112,
+   "won": 138,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -49.5,
+   "max_drawdown_pct": -77.6,
+   "live10_end_rs": 191140,
+   "live10_trades": 65,
+   "live10_lost": 33,
+   "live10_down_days": 6,
+   "live10_up_days": 4,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "added": "tp_c20_9y",
+   "added_at": "front",
+   "base_triple_end_rs": 725133940,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "tp_c20_9y",
+    "apex_edge",
+    "spot_orb45",
+    "ts_c20_9y"
+   ],
+   "end_rs": 1028034323,
+   "end": "Rs 1,02,80,34,323",
+   "trades": 250,
+   "lost": 112,
+   "won": 138,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -49.5,
+   "max_drawdown_pct": -77.6,
+   "live10_end_rs": 191140,
+   "live10_trades": 65,
+   "live10_lost": 33,
+   "live10_down_days": 6,
+   "live10_up_days": 4,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "tp_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "added": "ts_c20_9y",
+   "added_at": "end",
+   "base_triple_end_rs": 502183855,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "tp_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005",
+    "ts_c20_9y"
+   ],
+   "end_rs": 1028034323,
+   "end": "Rs 1,02,80,34,323",
+   "trades": 250,
+   "lost": 112,
+   "won": 138,
+   "down_days": 15,
+   "up_days": 21,
+   "worst_day_pct": -49.5,
+   "max_drawdown_pct": -77.6,
+   "live10_end_rs": 191140,
+   "live10_trades": 65,
+   "live10_lost": 33,
+   "live10_down_days": 6,
+   "live10_up_days": 4,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "tp_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "added": "ts_c20_9y",
+   "added_at": "end",
+   "base_triple_end_rs": 502183855,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003",
+    "tp_c20_9y"
+   ],
+   "end_rs": 1012063180,
+   "end": "Rs 1,01,20,63,180",
+   "trades": 247,
+   "lost": 108,
+   "won": 139,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 216019,
+   "live10_trades": 63,
+   "live10_lost": 31,
+   "live10_down_days": 4,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "added": "tp_c20_9y",
+   "added_at": "end",
+   "base_triple_end_rs": 699388886,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "tp_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 1012063180,
+   "end": "Rs 1,01,20,63,180",
+   "trades": 247,
+   "lost": 108,
+   "won": 139,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 216019,
+   "live10_trades": 63,
+   "live10_lost": 31,
+   "live10_down_days": 4,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "tp_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "added": "ts_c20_9y",
+   "added_at": "front",
+   "base_triple_end_rs": 480553083,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  },
+  {
+   "books": [
+    "spot_orb45_r003",
+    "ts_c20_9y",
+    "tp_c20_9y",
+    "apex_edge"
+   ],
+   "end_rs": 1012063180,
+   "end": "Rs 1,01,20,63,180",
+   "trades": 247,
+   "lost": 108,
+   "won": 139,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 216019,
+   "live10_trades": 63,
+   "live10_lost": 31,
+   "live10_down_days": 4,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "tp_c20_9y",
+    "apex_edge"
+   ],
+   "added": "spot_orb45_r003",
+   "added_at": "front",
+   "base_triple_end_rs": 251815799,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45",
+    "pm_c20_9y"
+   ],
+   "end_rs": 986449267,
+   "end": "Rs 98,64,49,267",
+   "trades": 241,
+   "lost": 107,
+   "won": 134,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.1,
+   "max_drawdown_pct": -72.5,
+   "live10_end_rs": 221612,
+   "live10_trades": 59,
+   "live10_lost": 30,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "added": "pm_c20_9y",
+   "added_at": "end",
+   "base_triple_end_rs": 725133940,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005",
+    "pm_c20_9y"
+   ],
+   "end_rs": 986449267,
+   "end": "Rs 98,64,49,267",
+   "trades": 241,
+   "lost": 107,
+   "won": 134,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.1,
+   "max_drawdown_pct": -72.5,
+   "live10_end_rs": 221612,
+   "live10_trades": 59,
+   "live10_lost": 30,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "added": "pm_c20_9y",
+   "added_at": "end",
+   "base_triple_end_rs": 725133940,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "spot_orb45",
+    "ts_c20_9y",
+    "pm_c20_9y",
+    "apex_edge"
+   ],
+   "end_rs": 986449267,
+   "end": "Rs 98,64,49,267",
+   "trades": 241,
+   "lost": 107,
+   "won": 134,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.1,
+   "max_drawdown_pct": -72.5,
+   "live10_end_rs": 221612,
+   "live10_trades": 59,
+   "live10_lost": 30,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "pm_c20_9y",
+    "apex_edge"
+   ],
+   "added": "spot_orb45",
+   "added_at": "front",
+   "base_triple_end_rs": 262391744,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "pm_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "end_rs": 986449267,
+   "end": "Rs 98,64,49,267",
+   "trades": 241,
+   "lost": 107,
+   "won": 134,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.1,
+   "max_drawdown_pct": -72.5,
+   "live10_end_rs": 221612,
+   "live10_trades": 59,
+   "live10_lost": 30,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "pm_c20_9y",
+    "apex_edge"
+   ],
+   "added": "spot_orb45",
+   "added_at": "end",
+   "base_triple_end_rs": 262391744,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "spot_orb45_r005",
+    "ts_c20_9y",
+    "pm_c20_9y",
+    "apex_edge"
+   ],
+   "end_rs": 986449267,
+   "end": "Rs 98,64,49,267",
+   "trades": 241,
+   "lost": 107,
+   "won": 134,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.1,
+   "max_drawdown_pct": -72.5,
+   "live10_end_rs": 221612,
+   "live10_trades": 59,
+   "live10_lost": 30,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "pm_c20_9y",
+    "apex_edge"
+   ],
+   "added": "spot_orb45_r005",
+   "added_at": "front",
+   "base_triple_end_rs": 262391744,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "pm_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 986449267,
+   "end": "Rs 98,64,49,267",
+   "trades": 241,
+   "lost": 107,
+   "won": 134,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.1,
+   "max_drawdown_pct": -72.5,
+   "live10_end_rs": 221612,
+   "live10_trades": 59,
+   "live10_lost": 30,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "pm_c20_9y",
+    "apex_edge"
+   ],
+   "added": "spot_orb45_r005",
+   "added_at": "end",
+   "base_triple_end_rs": 262391744,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003",
+    "fr_c20_9y"
+   ],
+   "end_rs": 980551492,
+   "end": "Rs 98,05,51,492",
+   "trades": 246,
+   "lost": 109,
+   "won": 137,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -52.9,
+   "max_drawdown_pct": -72.5,
+   "live10_end_rs": 189758,
+   "live10_trades": 62,
+   "live10_lost": 32,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "added": "fr_c20_9y",
+   "added_at": "end",
+   "base_triple_end_rs": 699388886,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "fr_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 980551492,
+   "end": "Rs 98,05,51,492",
+   "trades": 246,
+   "lost": 109,
+   "won": 137,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -52.9,
+   "max_drawdown_pct": -72.5,
+   "live10_end_rs": 189758,
+   "live10_trades": 62,
+   "live10_lost": 32,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "fr_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "added": "ts_c20_9y",
+   "added_at": "front",
+   "base_triple_end_rs": 359592513,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45",
+    "tp_c20_9y"
+   ],
+   "end_rs": 946456096,
+   "end": "Rs 94,64,56,096",
+   "trades": 248,
+   "lost": 109,
+   "won": 139,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 216019,
+   "live10_trades": 63,
+   "live10_lost": 31,
+   "live10_down_days": 4,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "added": "tp_c20_9y",
+   "added_at": "end",
+   "base_triple_end_rs": 725133940,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005",
+    "tp_c20_9y"
+   ],
+   "end_rs": 946456096,
+   "end": "Rs 94,64,56,096",
+   "trades": 248,
+   "lost": 109,
+   "won": 139,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 216019,
+   "live10_trades": 63,
+   "live10_lost": 31,
+   "live10_down_days": 4,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "added": "tp_c20_9y",
+   "added_at": "end",
+   "base_triple_end_rs": 725133940,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "tp_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "end_rs": 946456096,
+   "end": "Rs 94,64,56,096",
+   "trades": 248,
+   "lost": 109,
+   "won": 139,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 216019,
+   "live10_trades": 63,
+   "live10_lost": 31,
+   "live10_down_days": 4,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "tp_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "added": "ts_c20_9y",
+   "added_at": "front",
+   "base_triple_end_rs": 502183855,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "tp_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "end_rs": 946456096,
+   "end": "Rs 94,64,56,096",
+   "trades": 248,
+   "lost": 109,
+   "won": 139,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 216019,
+   "live10_trades": 63,
+   "live10_lost": 31,
+   "live10_down_days": 4,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "tp_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "added": "ts_c20_9y",
+   "added_at": "front",
+   "base_triple_end_rs": 502183855,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "spot_orb45",
+    "ts_c20_9y",
+    "tp_c20_9y",
+    "apex_edge"
+   ],
+   "end_rs": 946456096,
+   "end": "Rs 94,64,56,096",
+   "trades": 248,
+   "lost": 109,
+   "won": 139,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 216019,
+   "live10_trades": 63,
+   "live10_lost": 31,
+   "live10_down_days": 4,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "tp_c20_9y",
+    "apex_edge"
+   ],
+   "added": "spot_orb45",
+   "added_at": "front",
+   "base_triple_end_rs": 251815799,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "spot_orb45_r005",
+    "ts_c20_9y",
+    "tp_c20_9y",
+    "apex_edge"
+   ],
+   "end_rs": 946456096,
+   "end": "Rs 94,64,56,096",
+   "trades": 248,
+   "lost": 109,
+   "won": 139,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 216019,
+   "live10_trades": 63,
+   "live10_lost": 31,
+   "live10_down_days": 4,
+   "live10_up_days": 6,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "tp_c20_9y",
+    "apex_edge"
+   ],
+   "added": "spot_orb45_r005",
+   "added_at": "front",
+   "base_triple_end_rs": 251815799,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r005"
+   ],
+   "best_sub_triple_end_rs": 725133940
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003",
+    "pgb_c20_9y"
+   ],
+   "end_rs": 941978620,
+   "end": "Rs 94,19,78,620",
+   "trades": 246,
+   "lost": 108,
+   "won": 138,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 198716,
+   "live10_trades": 62,
+   "live10_lost": 31,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "added": "pgb_c20_9y",
+   "added_at": "end",
+   "base_triple_end_rs": 699388886,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003",
+    "c20_9y"
+   ],
+   "end_rs": 941978620,
+   "end": "Rs 94,19,78,620",
+   "trades": 246,
+   "lost": 108,
+   "won": 138,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 198716,
+   "live10_trades": 62,
+   "live10_lost": 31,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "added": "c20_9y",
+   "added_at": "end",
+   "base_triple_end_rs": 699388886,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003",
+    "lw_c20_9y"
+   ],
+   "end_rs": 941978620,
+   "end": "Rs 94,19,78,620",
+   "trades": 246,
+   "lost": 108,
+   "won": 138,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 198716,
+   "live10_trades": 62,
+   "live10_lost": 31,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "added": "lw_c20_9y",
+   "added_at": "end",
+   "base_triple_end_rs": 699388886,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "pgb_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 941978620,
+   "end": "Rs 94,19,78,620",
+   "trades": 246,
+   "lost": 108,
+   "won": 138,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 198716,
+   "live10_trades": 62,
+   "live10_lost": 31,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "pgb_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "added": "ts_c20_9y",
+   "added_at": "front",
+   "base_triple_end_rs": 374398798,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 941978620,
+   "end": "Rs 94,19,78,620",
+   "trades": 246,
+   "lost": 108,
+   "won": 138,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 198716,
+   "live10_trades": 62,
+   "live10_lost": 31,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "added": "ts_c20_9y",
+   "added_at": "front",
+   "base_triple_end_rs": 333990957,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  },
+  {
+   "books": [
+    "ts_c20_9y",
+    "lw_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "end_rs": 941978620,
+   "end": "Rs 94,19,78,620",
+   "trades": 246,
+   "lost": 108,
+   "won": 138,
+   "down_days": 12,
+   "up_days": 24,
+   "worst_day_pct": -55.7,
+   "max_drawdown_pct": -72.9,
+   "live10_end_rs": 198716,
+   "live10_trades": 62,
+   "live10_lost": 31,
+   "live10_down_days": 5,
+   "live10_up_days": 5,
+   "beats_best_single": true,
+   "beats_account": true,
+   "live10_beats_best_single": false,
+   "live10_beats_account": false,
+   "built_from": [
+    "lw_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "added": "ts_c20_9y",
+   "added_at": "front",
+   "base_triple_end_rs": 333990957,
+   "best_sub_triple": [
+    "ts_c20_9y",
+    "apex_edge",
+    "spot_orb45_r003"
+   ],
+   "best_sub_triple_end_rs": 699388886
+  }
+ ],
+ "cost_of_adding": {
+  "quads": 2788,
+  "worse_than_triple_built_from": 2158,
+  "worse_than_best_sub_triple": 2225,
+  "live10_worse_than_triple_built_from": 2029,
+  "worse_by_position": {
+   "front": [
+    1108,
+    1400
+   ],
+   "end": [
+    1050,
+    1388
+   ]
+  },
+  "missed_triple_trades_by_cause_ALL_knock_on_counted": {
+   "busy_in_added_books_worse_trade": 23079,
+   "busy_in_added_books_better_trade": 71766,
+   "busy_other": 5260,
+   "not_busy_rule_or_lots": 3385
+  },
+  "worse_days_first_difference": {
+   "added book's trade held the account when a triple trade fired (or beat it on the same second): added trade did better, day lost later": 8122,
+   "added book's extra trade, nothing displaced (it lost)": 14628,
+   "added book's trade held the account when a triple trade fired (or beat it on the same second): added trade did worse": 5779,
+   "added book's extra trade, nothing displaced (it won, later trades changed)": 1634,
+   "no added-book trade first: admission changed (leader place or same-side rule)": 248
+  },
+  "worse_days_counted": 30411,
+  "examples": [
+   {
+    "day": "2026-10-21",
+    "missed_book": "c20_9s",
+    "missed_trigger": "11:15:10",
+    "missed_in": "11:15:11",
+    "missed_out": "12:30:25",
+    "missed_ret_pct": 80.93,
+    "busy_with": "apex_edge",
+    "busy_in": "11:07:12",
+    "busy_out": "11:19:24",
+    "busy_ret_pct": -10.043,
+    "busy_is_added_book": true,
+    "quad_day_pct": -6.958,
+    "triple_day_pct": 83.275,
+    "quad": [
+     "c20_9s",
+     "t28_tt8",
+     "spot_orb45",
+     "apex_edge"
+    ],
+    "base_triple": [
+     "c20_9s",
+     "t28_tt8",
+     "spot_orb45"
+    ],
+    "quad_end_rs": 155431423,
+    "triple_end_rs": 330053588
+   },
+   {
+    "day": "2026-12-08",
+    "missed_book": "c20_9s",
+    "missed_trigger": "10:15:03",
+    "missed_in": "10:15:05",
+    "missed_out": "10:29:08",
+    "missed_ret_pct": 93.047,
+    "busy_with": "c20_9e",
+    "busy_in": "10:15:05",
+    "busy_out": "10:15:37",
+    "busy_ret_pct": 16.958,
+    "busy_is_added_book": true,
+    "quad_day_pct": -32.074,
+    "triple_day_pct": -6.916,
+    "quad": [
+     "c20_9e",
+     "c20_9s",
+     "t28_tt8",
+     "spot_orb45"
+    ],
+    "base_triple": [
+     "c20_9s",
+     "t28_tt8",
+     "spot_orb45"
+    ],
+    "quad_end_rs": 13830480,
+    "triple_end_rs": 330053588
+   }
+  ],
+  "more_live_examples": [
+   {
+    "day": "2026-12-08",
+    "missed_book": "c20_9s",
+    "missed_trigger": "10:15:03",
+    "missed_in": "10:15:05",
+    "missed_out": "10:29:08",
+    "missed_ret_pct": 93.047,
+    "busy_with": "c20_9e",
+    "busy_in": "10:15:05",
+    "busy_out": "10:15:37",
+    "busy_ret_pct": 16.958,
+    "busy_is_added_book": true,
+    "quad_day_pct": -32.074,
+    "triple_day_pct": -6.916,
+    "quad": [
+     "c20_9e",
+     "c20_9s",
+     "t28_tt8",
+     "spot_orb45"
+    ],
+    "base_triple": [
+     "c20_9s",
+     "t28_tt8",
+     "spot_orb45"
+    ]
+   },
+   {
+    "day": "2026-12-08",
+    "missed_book": "c20_9s",
+    "missed_trigger": "10:15:03",
+    "missed_in": "10:15:05",
+    "missed_out": "10:29:08",
+    "missed_ret_pct": 93.047,
+    "busy_with": "c20_9e",
+    "busy_in": "10:15:05",
+    "busy_out": "10:15:37",
+    "busy_ret_pct": 16.958,
+    "busy_is_added_book": true,
+    "quad_day_pct": -32.074,
+    "triple_day_pct": -6.916,
+    "quad": [
+     "c20_9e",
+     "c20_9s",
+     "t28_tt8",
+     "spot_orb45_r005"
+    ],
+    "base_triple": [
+     "c20_9s",
+     "t28_tt8",
+     "spot_orb45_r005"
+    ]
+   },
+   {
+    "day": "2026-12-08",
+    "missed_book": "c20_9s",
+    "missed_trigger": "10:15:03",
+    "missed_in": "10:15:05",
+    "missed_out": "10:29:08",
+    "missed_ret_pct": 93.047,
+    "busy_with": "c20_9e",
+    "busy_in": "10:15:05",
+    "busy_out": "10:15:37",
+    "busy_ret_pct": 16.958,
+    "busy_is_added_book": true,
+    "quad_day_pct": -32.074,
+    "triple_day_pct": -6.916,
+    "quad": [
+     "c20_9e",
+     "c20_9s",
+     "t28_tt8",
+     "spot_orb45_r003"
+    ],
+    "base_triple": [
+     "c20_9s",
+     "t28_tt8",
+     "spot_orb45_r003"
+    ]
+   },
+   {
+    "day": "2026-12-08",
+    "missed_book": "pgb_c20_9y",
+    "missed_trigger": "10:15:03",
+    "missed_in": "10:15:05",
+    "missed_out": "10:29:08",
+    "missed_ret_pct": 93.047,
+    "busy_with": "c20_9e",
+    "busy_in": "10:15:05",
+    "busy_out": "10:15:37",
+    "busy_ret_pct": 16.958,
+    "busy_is_added_book": true,
+    "quad_day_pct": -48.178,
+    "triple_day_pct": 8.57,
+    "quad": [
+     "c20_9e",
+     "pgb_c20_9y",
+     "ts_c20_9y",
+     "apex_edge"
+    ],
+    "base_triple": [
+     "pgb_c20_9y",
+     "ts_c20_9y",
+     "apex_edge"
+    ]
+   },
+   {
+    "day": "2026-12-08",
+    "missed_book": "st15_c20_9y",
+    "missed_trigger": "10:15:03",
+    "missed_in": "10:15:05",
+    "missed_out": "10:29:08",
+    "missed_ret_pct": 93.047,
+    "busy_with": "c20_9e",
+    "busy_in": "10:15:05",
+    "busy_out": "10:15:37",
+    "busy_ret_pct": 16.958,
+    "busy_is_added_book": true,
+    "quad_day_pct": -45.757,
+    "triple_day_pct": 57.96,
+    "quad": [
+     "c20_9e",
+     "st15_c20_9y",
+     "pm_c20_9y",
+     "apex_edge"
+    ],
+    "base_triple": [
+     "st15_c20_9y",
+     "pm_c20_9y",
+     "apex_edge"
+    ]
+   }
+  ]
+ },
+ "seconds": 472
+}
