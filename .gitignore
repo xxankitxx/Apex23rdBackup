@@ -2,6 +2,8 @@
 data/token_cache.json
 **/token_cache.json
 .env
+/.venv/
+/venv/
 
 # ── too large for GitHub (100 MB per-file limit) ────────────────────────────
 data/ticks/

@@ -48,17 +48,29 @@ def credentials_mtime(profile: str = ""):
         return None
 
 
+def read_profile(path):
+    """Read the saved profile without including file contents in errors."""
+    try:
+        with open(path, encoding="utf-8-sig") as stream:
+            profile = json.load(stream)
+        if not isinstance(profile, dict):
+            raise ValueError
+    except (OSError, ValueError):
+        raise SystemExit(f"Cannot read {path}. Check access or restore a valid JSON object before retrying.") from None
+    return profile
+
+
 def load_credentials(profile: str = ""):
     name = f"breeze_{profile}.json" if profile else "breeze.json"
     path = os.path.join(config.SECRETS_DIR, name)
     if not os.path.exists(path):
         raise SystemExit(f"Missing {path}. Run:  python run_apex.py session"
                          + (f" --profile {profile}" if profile else ""))
-    with open(path, encoding="utf-8") as f:
-        c = json.load(f)
+    c = read_profile(path)
     for k in ("api_key", "api_secret", "session_token"):
-        if not c.get(k):
-            raise SystemExit(f"{path} lacks '{k}'. Run: python run_apex.py session")
+        if not isinstance(c.get(k), str) or not c[k].strip():
+            raise SystemExit(f"{path} lacks a valid '{k}'. Run: python run_apex.py session"
+                             + (f" --profile {profile}" if profile else ""))
     return c
 
 

@@ -103,8 +103,8 @@ def allowed_url(url) -> bool:
     return bool(segs) and segs[-1].lower() in ALLOWED_SEGMENTS
 
 
-def patch_requests():
-    """Refuse any HTTP request whose last path segment is not a data endpoint."""
+def patch_requests(timeout=None):
+    """Allow only data endpoints. Preflight can bound requests without an SDK timeout."""
     try:
         import requests
     except Exception:
@@ -117,6 +117,8 @@ def patch_requests():
         if not allowed_url(url):
             seg = [s for s in urlsplit(str(url)).path.split("/") if s]
             raise PaperOnlyError(f"PAPER_ONLY: blocked {seg[-1] if seg else url}")
+        if timeout is not None:
+            k.setdefault("timeout", timeout)
         return cur(self_, method, url, *a, **k)
     setattr(request, _MARK, True)
     requests.Session.request = request

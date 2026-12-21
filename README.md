@@ -1,45 +1,52 @@
 # ApexOptions
 
-A Nifty weekly options **buying** system for one trader — Nifty only, buy only (CE or PE, never sell), ₹1,00,000 a day, all-in every trade, profits compounded into the next trade.
+A standalone Nifty options dashboard for **live market data and paper trading**. It buys calls or puts on paper with an all-in, whole-lot account starting at ₹1,00,000. It does not submit orders to the broker.
 
-**Status (17 Oct 2026): v1 built — PAPER TRADING ONLY.** It watches the market tick by tick, takes trades on paper, and tells you each one. No order is ever sent to ICICI. Slippage and charges are ignored (fills at LTP, gross). No static IP needed.
+## Start on Windows
 
-## Run it
+Use **64-bit Python 3.13** with the Windows `py` launcher. Clone or extract the **whole repository** into a short, writable folder. Keep the supplied `data` directory alongside `apex`. The four accounts use the saved learning state, rules, probability model and prior-session summaries. No second application, research process, replay, Node installation or raw tick archive is required to launch.
 
-One-time setup (Windows, in `D:\ApexOptions`):
+In PowerShell, open the folder containing `ApexOptions.cmd` and run this once.
 
-```
-pip install -r requirements.txt
-```
-
-Try it right now, no login needed — a synthetic market at 10× speed:
-
-```
-python run_apex.py sim
+```powershell
+.\ApexOptions.cmd setup
 ```
 
-Every trading morning, live data:
+Setup creates a project-local `.venv`, installs the versions tested on Windows from [the constraints file](requirements-win313.txt), checks dependencies and runs local diagnostics. Internet access is required to install packages. To repeat just the offline diagnostics use `.\ApexOptions.cmd check`. **Installation OK** confirms the local setup only.
 
+### Each trading day
+
+```powershell
+.\ApexOptions.cmd session
+.\ApexOptions.cmd start
 ```
-python run_apex.py session --profile p2     # paste today's session token (once a day)
-python run_apex.py preflight --profile p2   # must say GO
-python run_apex.py live --profile p2        # opens http://127.0.0.1:8780
-```
 
-`--profile p2` reads `secrets\breeze_p2.json` — use your **second** API key here and leave the first to MYTHOS (see below). Without `--profile` it uses `secrets\breeze.json`. The `session` command asks for the key and secret the first time and stores them only in `secrets\` (gitignored, never committed).
+1. Complete Breeze login in the browser. Paste the new session value or the redirect URL into the hidden prompt in PowerShell. The default profile is `secrets\breeze.json`. No `p2` profile is needed. This repository tracks the default profile, so keep daily session changes local.
+2. `start` runs the online preflight. It starts the app only if preflight succeeds. To check connectivity without launching use `.\ApexOptions.cmd preflight`. If you get **NO-GO**, read the failed line. An expired session requires a new login. A busy port can mean the app is already open.
+3. Check [the local dashboard](http://127.0.0.1:8780/) for fresh data, four active accounts and the actual symbol coverage. The independent stock candle feed can be unavailable even when index quotes work. Forecast Lab starts alongside the engine. Use Ctrl+C to stop and wait for the final save message.
 
-Other commands:
+| Paper account | Purpose |
+| --- | --- |
+| Conductor | Advanced Entry + Exits + Pressure, the lead account |
+| Original Summit | Baseline |
+| Exits + Pressure | Exit and pressure changes |
+| Advanced Entry | Entry changes |
 
-| Command | What it does |
-|---|---|
-| `python run_apex.py replay data\ticks\2026-10-19.jsonl.gz --speed 20` | replay a recorded live day through the same code |
-| `python run_apex.py sim --days 3 --speed 10 --record` | several synthetic days back to back (shows the learning loop working) |
-| `python run_apex.py report` | today's paper trades (CSV) and the learning report |
-| `python run_apex.py learn` | re-run the after-close learning step by hand |
+These accounts evaluate alternative decisions on the same market. Their balances are separate. See [Doc 166](docs/166_FOUR_ACCOUNT_READINESS_AND_DOC165_CLOSEOUT_22DEC.md) for the gross and estimated net figures.
 
-Ctrl+C stops everything cleanly; books are saved continuously.
+### Date-dependent checks
 
-## What you see on the dashboard
+The 22 December 2026 snapshot has verified calendar coverage through 2026. Starting with the 23 December preflight, the second weekly expiry reaches 2027. Until the full [NSE derivatives calendar](https://www.nseindia.com/resources/exchange-communication-holidays) is verified and included, preflight will flag 2027 and stop. The installation check runs on weekends as well.
+
+Previous-session inputs are dated. SIDE WATCH and other panels can withhold readings when the corresponding nightly files are stale. The launcher does not schedule the separate [nightly maintenance](research/nightly_all.py). A fresh checkout cannot supply future sessions' history.
+
+### Direct Python commands
+
+The wrapper uses `.venv\Scripts\python.exe run_apex.py` with `check`, `session`, `preflight` and `live`. For a separate profile append `--profile NAME` consistently to each of the last three commands. For a demonstration with generated prices and no broker login use `.\.venv\Scripts\python.exe run_apex.py sim`. Simulation uses a separate data folder and different defaults from the four-account live launch.
+
+## Dashboard reference from the original release
+
+This section describes the original books and learning loop. Use the table above for the current live paper accounts.
 
 - **Header** — clock, feed state, Nifty / futures / VIX / ATM IV (and its 5-min change), tick age, hot-path time per packet, messages per second, paper capital and the day's P&L.
 - **Ladder** — the ten hero contracts (weekly ATM ± 2, CE and PE), updated on every tick: LTP (flashes green/red), bid/ask, Δ, IV, volume per second, OI change, standing **buyers** and **sellers** as quantity (the tug bar) AND as number of orders, each with its rate class — REFILLING, HOLDING, DRAIN-SLOW, DRAIN-FAST, **PULLED** (sellers leaving, not being eaten) — plus the contract's **book→price** score (does its book lead its price right now). The header shows the ATM straddle against its VWAP (premium being bought or sold).
@@ -67,10 +74,6 @@ Ctrl+C stops everything cleanly; books are saved continuously.
 
 Changes take effect the next morning, never mid-session, and it never invents new numbers. The report is in `data\learning\report.md`.
 
-## API keys — read before Monday
-
-ApexOptions and MYTHOS can share one API key for data, but one key means one daily session and one websocket session: two programs on it can knock each other's subscriptions off and share the 100-per-minute / 5,000-per-day REST limit. **Use your second API key for ApexOptions** (`--profile p2`).
-
 ## Layout
 
 ```
@@ -82,12 +85,12 @@ apex/feed_sim.py       synthetic market        apex/feed_replay.py   recorded-da
 apex/feed_core.py      the one packet parser    apex/table.py         shared-memory table
 apex/engine_main.py    engine loop              apex/engine/          flow, domino, levels, paper, learning
 apex/greeks.py         Black-76, IV, Greeks     apex/gateway.py + static/   dashboard
-data/                  ticks, paper books, trades CSVs, learning state, logs (gitignored)
-secrets/               credentials only (gitignored)
+data/                  ticks, paper books, trades CSVs, learning state, logs
+secrets/               Breeze profiles (the default profile is tracked)
 docs/                  the design: master design, decision log (D-001…D-053), open questions, team memos
 tests/test_core.py     offline checks:  python tests\test_core.py
 ```
 
 ## House rules
-- No credentials in any file in this tree, ever (preflight fails if it finds one).
+- Preflight scans project files for credentials outside the dedicated profiles folder.
 - Sim results say the plumbing works — nothing about edge. Only live paper sessions count.

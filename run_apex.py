@@ -1,6 +1,7 @@
 """
 ApexOptions — one entry point.  PAPER TRADING ONLY: no order is ever sent.
 
+  python run_apex.py check                       installation check only, no broker connection
   python run_apex.py session  [--profile p2]     save today's Breeze session token (once a day)
   python run_apex.py preflight [--profile p2]    checks before the open: GO / NO-GO
   python run_apex.py live     [--profile p2]     live data from Breeze, paper trades
@@ -627,15 +628,15 @@ def session_value(text):
 
 def cmd_session(profile):
     from apex import config
+    from apex.feed_breeze import read_profile
     name = f"breeze_{profile}.json" if profile else "breeze.json"
     path = os.path.join(config.SECRETS_DIR, name)
-    c = {}
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            c = json.load(f)
-    if not c.get("api_key"):
-        c["api_key"] = getpass.getpass("Breeze API key (hidden): ").strip()
-        c["api_secret"] = getpass.getpass("Breeze API secret (hidden): ").strip()
+    c = read_profile(path) if os.path.exists(path) else {}
+    for key, label in (("api_key", "key"), ("api_secret", "secret")):
+        if not isinstance(c.get(key), str) or not c[key].strip():
+            c[key] = getpass.getpass(f"Breeze API {label} (hidden): ").strip()
+            if not c[key]:
+                raise SystemExit(f"Empty API {label}. Saved credentials are unchanged.")
     login = "https://api.icicidirect.com/apiuser/login?api_key=" + urllib.parse.quote_plus(c["api_key"])
     print("\nComplete the browser login, then copy the API_Session value from the address bar.")
     try:
@@ -650,8 +651,9 @@ def cmd_session(profile):
     os.makedirs(config.SECRETS_DIR, exist_ok=True)
     from apex import fsutil
     fsutil.write_text(path, json.dumps(c), fsync=True)
-    print(f"saved to {path} (gitignored, never committed). Now: python run_apex.py preflight"
-          + (f" --profile {profile}" if profile else ""))
+    next_step = (r".\ApexOptions.cmd start" if os.environ.get("APEX_WINDOWS_LAUNCHER") == "1" and not profile
+                 else "python run_apex.py preflight" + (f" --profile {profile}" if profile else ""))
+    print(f"Saved to {path}. Keep the session local. Next run {next_step}")
 
 
 # ── preflight ──────────────────────────────────────────────────────────────
@@ -685,6 +687,14 @@ def scan_credentials(root=ROOT):
         if rel != "." and rel.split(os.sep)[0] in SCAN_SKIP:
             dn[:] = []
             continue
+        # A local virtual environment contains third-party credential examples
+        # (Breeze, FastAPI). Only prune installed packages, not .env or project files.
+        parts = rel.split(os.sep)
+        if (parts[0] in (".venv", "venv") and
+                (parts[1:] == ["Lib"] or
+                 (len(parts) == 3 and parts[1] == "lib" and parts[2].startswith("python"))) and
+                "site-packages" in dn and os.path.isfile(os.path.join(root, parts[0], "pyvenv.cfg"))):
+            dn.remove("site-packages")
         for f in fn:
             if f.endswith(SCAN_EXT) or f == ".env" or f.startswith(".env."):
                 try:
@@ -750,7 +760,30 @@ def summit_preflight(day):
             raise ValueError("Missing source history")
 
 
-def cmd_preflight(profile):
+def missing_dashboard_files(folder):
+    """Check startup assets in the shipped page. Live JSON is created later by the workers."""
+    from html.parser import HTMLParser
+    missing = []
+
+    class Assets(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if tag not in ("script", "link") or attrs.get("onerror") == "this.remove()":
+                return  # held.js and twins.css are optional extensions
+            url = attrs.get("src") or attrs.get("href") or ""
+            path = urllib.parse.urlsplit(url).path
+            if path.startswith("/static/") and not os.path.isfile(os.path.join(folder, path[8:])):
+                missing.append(path)
+
+    parser = Assets()
+    with open(os.path.join(folder, "index.html"), encoding="utf-8") as page:
+        parser.feed(page.read())
+    parser.close()
+    return missing
+
+
+def cmd_preflight(profile, *, offline=False):
+    from importlib.util import find_spec
     from apex import config
     res = []
 
@@ -758,18 +791,24 @@ def cmd_preflight(profile):
         res.append(ok)
         print(f"  [{'PASS' if ok else 'FAIL'}] {name}{(' — ' + note) if note else ''}")
 
-    print("ApexOptions preflight (paper mode)\n")
+    print("ApexOptions installation check (offline)\n" if offline else "ApexOptions preflight (paper mode)\n")
     probs = config.validate()
     check("configuration self-check", not probs, "; ".join(probs) if probs else "")
     # wsproto: the gateway's websocket backend (uvicorn ws="wsproto"); truststore: Windows-store
     # TLS trust for the live stream.  Both are in requirements.txt; a missing one is a real FAIL
     # (an earlier version printed PASS for a missing truststore, which hid the problem).
-    for mod in ("numpy", "fastapi", "uvicorn", "wsproto", "breeze_connect", "truststore"):
+    for mod in ("numpy", "scipy", "pandas", "sklearn", "joblib", "fastapi", "uvicorn", "wsproto",
+                "breeze_connect", "truststore", "websocket", "socketio", "engineio"):
         try:
-            __import__(mod)
-            check(f"python package {mod}", True)
-        except Exception:
-            check(f"python package {mod}", False, f"pip install {mod}   (or: pip install -r requirements.txt)")
+            if mod == "breeze_connect":
+                # SDK 1.0.69 downloads SecurityMaster.zip on import. Never do that
+                # offline or before Truststore and the socket timeout are in place.
+                check("Breeze SDK installed", find_spec(mod) is not None)
+            else:
+                __import__(mod)
+                check(f"python package {mod}", True)
+        except Exception as e:
+            check(f"python package {mod}", False, f"{type(e).__name__} — reinstall from requirements.txt")
     now = config.now_ist()
     if config.SUMMIT_LIVE_PARALLEL:
         label = "four Summit paper accounts, next-print fills and net probability model"
@@ -780,6 +819,34 @@ def cmd_preflight(profile):
             check(label, False, f"{type(e).__name__} {e}")
     else:
         print("  [NOTE] Four-account mode is off. Check APEX_SUMMIT_* overrides.")
+    if offline:
+        # Import the real process entry points. Their main() functions are never called here.
+        for mod in ("apex.feed_breeze", "apex.engine_main", "apex.gateway", "apex.breadth_live",
+                    "apex.forecast_lab.live", "apex.engine.indworker", "pygame"):
+            try:
+                __import__(mod)
+                check(mod, True)
+            except Exception as e:
+                check(mod, False, f"{type(e).__name__} — check the installation")
+        if not config.SUMMIT_LIVE_PARALLEL:
+            check("default four-account setup", False, "check APEX_SUMMIT_* overrides")
+        check("paper trading only", config.PAPER_ONLY)
+        try:
+            from apex.breadth_live import roster
+            check("Nifty 50 symbols and weights", len(roster()) == 50)
+        except Exception as e:
+            check("Nifty 50 symbols and weights", False, type(e).__name__)
+        try:
+            missing = missing_dashboard_files(config.STATIC_DIR)
+            check("dashboard files", not missing, ", ".join(missing))
+        except (OSError, ValueError) as e:
+            check("dashboard files", False, str(e))
+        leaks = scan_credentials(ROOT)
+        check("no credential-shaped strings outside secrets/", not leaks, ", ".join(leaks))
+        ok = all(res)
+        print("\n  " + ("Installation OK" if ok else "Installation check failed") +
+              ". Offline only. Run preflight before using live data.")
+        return ok
     gaps = config.holiday_coverage_gaps(now)
     check("NSE holiday calendar covers today .. the farthest expiry", not gaps,
           f"incomplete NSE holiday coverage for {', '.join(map(str, gaps))} — add them to config.NSE_HOLIDAYS" if gaps else "")
@@ -815,14 +882,19 @@ def cmd_preflight(profile):
         c = load_credentials(profile)
         check("credentials file", True, "secrets/" + (f"breeze_{profile}.json" if profile else "breeze.json"))
         br = None
+        sdk_loaded = False
+        previous_timeout = socket.getdefaulttimeout()
         try:
+            socket.setdefaulttimeout(60)
             from breeze_connect import BreezeConnect
+            sdk_loaded = True
             br = BreezeConnect(api_key=c["api_key"])
             # paper-only interlock (C-33): order-like methods raise, and only data endpoints
             # (customerdetails, SecurityMaster.zip, quotes, optionchain, ...) may be requested
             from apex import interlock
             interlock.install(br)
-            interlock.patch_requests()
+            if not interlock.patch_requests(timeout=15):
+                raise RuntimeError("Could not install the paper-only request guard")
             br.generate_session(api_secret=c["api_secret"], session_token=c["session_token"])
             check("Breeze session valid today", True)
         except Exception as e:
@@ -830,11 +902,16 @@ def cmd_preflight(profile):
             reason = str(e).lower()
             if "session key is expired" in reason or "could not authenticate" in reason:
                 note = ("Expired session key" if "expired" in reason else "Authentication refused")
-                note += " — run python run_apex.py session" + (f" --profile {profile}" if profile else "")
+                if os.environ.get("APEX_WINDOWS_LAUNCHER") == "1" and not profile:
+                    note += r" — run .\ApexOptions.cmd session"
+                else:
+                    note += " — run python run_apex.py session" + (f" --profile {profile}" if profile else "")
             else:
                 note = f"{type(e).__name__} during Breeze login. Verify connectivity and the security master."
             check("Breeze session valid today", False, note)
             print("  [SKIP] Quotes, instrument tokens and stream authentication require a valid Breeze session.")
+        finally:
+            socket.setdefaulttimeout(previous_timeout)
         if br is not None:
             # the contracts the feed must resolve offline (the SDK returns '4.1!False' for unknown ones)
             br.interval = ""
@@ -874,12 +951,16 @@ def cmd_preflight(profile):
         proxies = sorted(k for k in os.environ if k.lower() in ("https_proxy", "http_proxy", "all_proxy", "wss_proxy"))
         if proxies:
             print(f"         note: proxy variables set ({', '.join(proxies)}) — the websocket goes through that proxy too")
-        try:
-            ok, det = stream_probe()
-        except Exception as e:
-            ok, det = False, f"{type(e).__name__}: {str(e)[:140]}"
-        hint = stream_hint(det) if not ok else ""
-        check("livestream engine.io handshake (raw websocket)", ok, det + (f" → {hint}" if hint else ""))
+        ok = False
+        if sdk_loaded:
+            try:
+                ok, det = stream_probe()
+            except Exception as e:
+                ok, det = False, f"{type(e).__name__}: {str(e)[:140]}"
+            hint = stream_hint(det) if not ok else ""
+            check("livestream engine.io handshake (raw websocket)", ok, det + (f" → {hint}" if hint else ""))
+        else:
+            print("  [SKIP] Stream probe requires the Breeze SDK and its instrument download.")
         if ok and br is not None:
             try:
                 connect_stream(br)
@@ -895,7 +976,8 @@ def cmd_preflight(profile):
     except SystemExit as e:
         check("credentials file", False, str(e))
     ok = all(res)
-    go = "GO — start with:  python run_apex.py live" + (f" --profile {profile}" if profile else "")
+    go = ("GO — preflight passed" if os.environ.get("APEX_WINDOWS_LAUNCHER") == "1" and not profile
+          else "GO — start with:  python run_apex.py live" + (f" --profile {profile}" if profile else ""))
     print("\n  " + (go if ok else "NO-GO — fix the FAIL lines above"))
     return ok
 
@@ -942,7 +1024,7 @@ def main():
     except Exception:
         pass
     ap = argparse.ArgumentParser(description="ApexOptions (paper trading)")
-    ap.add_argument("cmd", choices=["live", "sim", "replay", "acceptance", "session", "preflight", "learn", "report"])
+    ap.add_argument("cmd", choices=["live", "sim", "replay", "acceptance", "session", "check", "preflight", "learn", "report"])
     ap.add_argument("file", nargs="?")
     ap.add_argument("--profile", default="", help="second Breeze account: secrets/breeze_<profile>.json")
     ap.add_argument("--speed", type=float, default=10.0)
@@ -965,7 +1047,7 @@ def main():
     ap.add_argument("--port", type=int, default=0, help="dashboard port (default 8780); each port gets its own "
                     "shared memory, so several replays/sims can run with dashboards at once")
     a = ap.parse_args()
-    if a.cmd in ("live", "preflight"):
+    if a.cmd in ("live", "preflight", "check"):
         live_policy_defaults(os.environ)
         # Validate exactly the directory that child_env("live") gives the engine.
         os.environ["APEX_DATA"] = data_dir_for("live")
@@ -974,8 +1056,8 @@ def main():
     helpers = False if a.no_helpers else (True if a.helpers else None)      # 13 Dec: apex/companions.py
     if a.cmd == "session":
         cmd_session(a.profile)
-    elif a.cmd == "preflight":
-        sys.exit(0 if cmd_preflight(a.profile) else 1)
+    elif a.cmd in ("preflight", "check"):
+        sys.exit(0 if cmd_preflight(a.profile, offline=a.cmd == "check") else 1)
     elif a.cmd == "learn":
         if a.dir and not os.path.isdir(a.dir):
             sys.exit(f"--dir {a.dir}: no such folder")
