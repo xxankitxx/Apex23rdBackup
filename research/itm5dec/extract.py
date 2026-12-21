@@ -14,7 +14,9 @@ IST = timezone(timedelta(hours=5, minutes=30))
 F = dict(ltp=2, bid=6, ask=8, avg=11, oi=12, ttq=14, tbq=15, tsq=16)
 
 
-def one(day):
+def one(day, which=0, out=None):
+    """which=0: the nearest expiry (the nightly file). which=1 (16 Dec): NEXT week's contracts, which the feed also
+    records every day; written to `out` (research/conductor/fall_levels.py needs them on an expiry day)."""
     y, m, d = (int(x) for x in day.split("-"))
     t_open = datetime(y, m, d, 9, 15, tzinfo=IST).timestamp()
     tok, rows, exp = {}, {}, None
@@ -48,7 +50,7 @@ def one(day):
                         es = sorted({r["expiry"] for r in reg if r.get("kind") == "opt" or "|OPT|" in r.get("key", "")} - {""})
                         es = [e for e in es if e >= day]
                         if exp is None and es:
-                            exp = es[0]
+                            exp = es[which] if len(es) > which else '-'
                         for r in reg:
                             if "|OPT|" in r.get("key", "") and r.get("expiry") == exp:
                                 tok[r["token"]] = (int(float(r["strike"])), 0 if r["key"].endswith("CE") else 1)
@@ -70,7 +72,7 @@ def one(day):
                 except (TypeError, ValueError):
                     continue
                 A[f][i, j, s] = v
-    np.savez_compressed(os.path.join(OUT, f"opt_{day}.npz"), K=K, expiry=str(exp), t_open=t_open, **A)
+    np.savez_compressed(out or os.path.join(OUT, f"opt_{day}.npz"), K=K, expiry=str(exp), t_open=t_open, **A)
     return n
 
 

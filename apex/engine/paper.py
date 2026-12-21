@@ -1063,6 +1063,13 @@ def base_gate(book, ctx, d):
     return ""
 
 
+def entry_clock(now, w0):
+    """Session facts shared by all paper variants on this engine step."""
+    minute = config.hm(now)
+    return (now, w0, config.mins(config.SUPPRESS_UNTIL) <= minute < config.mins(config.last_entry(now)),
+            now.date().isoformat() == w0, minute)
+
+
 def _daily_brake(book, ctx):
     """D-113 / D-117 (council 4): the reason this book may not enter now, or ''.
     * KILL file present (data/KILL): no new entries in any book (exits keep running);
@@ -1100,9 +1107,12 @@ def _daily_brake(book, ctx):
         return f"DAILY STOP: {cap} entries taken today (limit)"
     end = config.EXPIRY_ENTRY_END
     now = ctx.get("now_dt")
-    if end and not book.p.get("expiry_window_exempt") and now is not None \
-            and now.date().isoformat() == ctx.get("w0") and config.hm(now) >= config.mins(end):
-        return "expiry day: no new entries after %02d:%02d" % tuple(end)
+    if end and not book.p.get("expiry_window_exempt") and now is not None:
+        clock = ctx.get("_entry_clock")
+        if not clock or clock[0] is not now or clock[1] != ctx.get("w0"):
+            clock = entry_clock(now, ctx.get("w0"))
+        if clock[3] and clock[4] >= config.mins(end):
+            return "expiry day: no new entries after %02d:%02d" % tuple(end)
     return ""
 
 
@@ -1126,7 +1136,9 @@ def evaluate_entry(book, ctx, gates):
     dom = ctx["domino"]
     ep = ctx["episode"]
     now = ctx["now_dt"]
-    hmn = config.hm(now)
+    clock = ctx.get("_entry_clock")
+    if not clock or clock[0] is not now:
+        clock = entry_clock(now, ctx.get("w0"))
     if p.get("momentum"):
         _momentum_rearm(book, ctx)
     if p.get("pb_gap_block_s"):
@@ -1135,7 +1147,7 @@ def evaluate_entry(book, ctx, gates):
         return False, "in position"
     if book.ctl.get("pending_entry"):
         return False, "entry pending"
-    if hmn < config.mins(config.SUPPRESS_UNTIL) or hmn >= config.mins(config.last_entry(now)):
+    if not clock[2]:
         return False, "outside entry window"
     bo = ctx.get("blackout") or {}
     if bo.get("on"):                         # D-063: no entry on frozen or just-resumed data
@@ -1389,6 +1401,21 @@ def entry_wait_s(book, pe, ctx):
     return config.ENTRY_FILL_MAX_S
 
 
+def _post_trigger_print(quote, trigger, now):
+    """A refreshed receive timestamp cannot turn a known older print into a fill.
+
+    Exchange last-trade times have one-second granularity. In the same
+    second keep D-126's receipt ordering. Without LTT retain the feed's
+    receipt-time convention and make no stronger claim.
+    """
+    if not quote or not quote.get("ltp"):
+        return False
+    age, stamp = quote.get("age"), quote.get("ltt")
+    if age is None or not 0 <= age < now - trigger:
+        return False
+    return stamp is None or (math.isfinite(stamp) and math.floor(trigger) <= stamp <= now + 2)
+
+
 def try_fill_entry(book, ctx):
     """D-126: fill a pending entry on the first print after its trigger. Returns (pos|None, reason).
 
@@ -1414,7 +1441,7 @@ def try_fill_entry(book, ctx):
         pe["max_gap"] = gap
     max_s = entry_wait_s(book, pe, ctx)
     late_cap = max(max_s, config.ENTRY_LATE_LOOK_MAX_S)
-    printed = bool(o is not None and o.get("ltp") and o.get("age") is not None and o["age"] < waited)
+    printed = _post_trigger_print(o, pe["t"], now)
     stalled = pe.get("max_gap", 0.0) >= ENGINE_STALL_S   # the engine's own step was slow while this entry waited
     too_late = waited > late_cap                      # even a printed option is not bought this long after its signal
     kill = bool(ctx.get("kill"))                      # D-117: the kill switch stops an entry that has not filled yet
@@ -1486,7 +1513,7 @@ def try_fill_entry(book, ctx):
 
 def open_trade(book, ctx, opt, reason):
     px = opt["ltp"]
-    lots = int(book.capital // (px * config.LOT_SIZE))   # owner's rule: all-in on every trade, no position sizing
+    lots = config.all_in_lots(book.capital, px)   # owner's rule: all-in on every trade, no position sizing
     if lots < 1:
         book.blocked = f"premium ₹{px:.1f} unaffordable"
         return None
@@ -1500,7 +1527,7 @@ def open_trade(book, ctx, opt, reason):
         ep_id, ep_type = book.ctl["fire_id"], book.ctl.get("ep_type")
     book.pos = {
         "key": opt["key"], "id": opt["id"], "strike": opt["strike"], "rr": opt["rr"],
-        "expiry": opt["expiry"], "lots": lots, "qty": qty, "slices": -(-qty // config.FREEZE_QTY),
+        "expiry": opt["expiry"], "lots": lots, "qty": qty, "slices": config.slices(qty, ctx["now_dt"].date()),
         "entry": px, "entry_bid": opt.get("bid"), "entry_ask": opt.get("ask"),
         "t_in": ctx["now_s"], "time_in": ctx["now_dt"].strftime("%H:%M:%S"),
         "dir": d, "fut_in": _fx(ctx), "best": _fx(ctx), "trail": False, "fut_in_ltp": ctx["fut"], "spot_in": ctx.get("spot"),
@@ -1709,7 +1736,7 @@ def check_exit(book, ctx):
         waited = ctx["now_s"] - pend["since"]
         if config.FILL_NEXT_PRINT:
             # D-126: fill on the first print that arrives AFTER the trigger (age < time since the trigger)
-            fresh = age is not None and age < waited
+            fresh = _post_trigger_print(o, pend["since"], ctx["now_s"])
         else:
             fresh = age is not None and age <= config.EXIT_QUOTE_STALE_S
         if not fresh:
@@ -1718,6 +1745,7 @@ def check_exit(book, ctx):
             pos["stale_exit"] = True
         pos["exit_fill_delay_s"] = round(waited, 2)      # 3 Nov: fill_delay_s stays the entry's wait
         pos["exit_trigger_px"] = pend.get("trigger_px")
+        pos["exit_trigger_t"] = pend["since"]
     if reason and px is None:
         px = pos.get("last", pos["entry"])
         pos["stale_exit"] = True
@@ -1764,7 +1792,7 @@ def try_fill_exit(book, ctx):
     if not timed:
         age = o.get("age") if o else None
         if config.FILL_NEXT_PRINT:
-            fresh = age is not None and age < waited and not blackout
+            fresh = _post_trigger_print(o, pend["since"], ctx["now_s"]) and not blackout
         else:
             fresh = age is not None and age <= config.EXIT_QUOTE_STALE_S and not blackout
         if not fresh:
@@ -1773,6 +1801,7 @@ def try_fill_exit(book, ctx):
             pos["stale_exit"] = True
         pos["exit_fill_delay_s"] = round(waited, 2)      # 3 Nov: fill_delay_s stays the entry's wait
         pos["exit_trigger_px"] = pend.get("trigger_px")
+        pos["exit_trigger_t"] = pend["since"]
     if px is None:
         px = pos.get("last", pos["entry"])
         pos["stale_exit"] = True
@@ -1785,7 +1814,7 @@ def try_fill_exit(book, ctx):
 def close_trade(book, ctx, px, reason, o=None):
     pos = book.pos
     pnl_pts = round(px - pos["entry"], 2)
-    pnl_rs = round(pnl_pts * pos["qty"], 2)
+    pnl_rs = round((px - pos["entry"]) * pos["qty"], 2)  # swept VWAP can have fractional paise
     # D-064: under all-in sizing the account earns the RETURN ON PREMIUM, not premium points
     ret_pct = round(100.0 * (px - pos["entry"]) / pos["entry"], 3) if pos["entry"] else 0.0
     book.capital = round(book.capital + pnl_rs, 2)
@@ -1800,6 +1829,21 @@ def close_trade(book, ctx, px, reason, o=None):
               "exit_quote_age": (o or {}).get("age"),
               "fut_out": _fx(ctx), "fut_out_ltp": ctx["fut"], "capital_after": book.capital,
               "phase_out": config.session_phase(ctx["now_dt"])})
+    if "depth_buy" in pos:
+        from .summit_entry import fees, visible_bid
+        qty = pos["qty"]
+        buy = pos["depth_buy"]
+        sell = (visible_bid(ctx, o, qty, pos.get("exit_trigger_t"))
+                if o and not pos.get("late_source_exit") and not pos.get("stale_exit") else None)
+        day = ctx["now_dt"].date()
+        t.update(depth_sell=sell, depth_net_estimate=None,
+                 fee_estimate=round(fees(qty, pos["entry"]*qty, True, day) + fees(qty, px*qty, False, day), 2))
+        if buy is not None and sell is not None:
+            t["depth_net_estimate"] = round((sell-buy)*qty - fees(qty, buy*qty, True, day)
+                                           - fees(qty, sell*qty, False, day), 2)
+    if "funded" in pos:
+        from . import summit_net
+        t["funded"] = summit_net.sell(book, ctx, o, t)
     t.update(_exit_observers(pos, ctx, o))
     book.trades.append(t)
     book.pos = None
@@ -1995,13 +2039,13 @@ def _write_tmp(path, chunks, suffix=".tmp"):
         with open(tmp, "wb", buffering=1024 * 1024) as f:
             f.write(chunks)
             f.flush()
-            if suffix.endswith(".sync") and not config.REPLAY_FAST:       # only fsync explicit sync shutdown saves; routine saves use atomic rename
+            if not config.REPLAY_FAST:  # routine commits run on BooksSaver
                 os.fsync(f.fileno())
     else:
         with open(tmp, "w", encoding="utf-8", newline="\n", buffering=1024 * 1024) as f:
             f.writelines(chunks)
             f.flush()
-            if suffix.endswith(".sync") and not config.REPLAY_FAST:
+            if not config.REPLAY_FAST:
                 os.fsync(f.fileno())
     return tmp
 
@@ -2218,11 +2262,13 @@ def _quarantine(path):
             return None
 
 
-def load_books(day):
+def load_books(day, *, strict=False):
     global LAST_LOAD_ERROR, LAST_LOAD_NOTE
     LAST_LOAD_ERROR = LAST_LOAD_NOTE = ""
     if not save_flush():                                 # 9 Nov: never read behind this process's own pending write
         st = save_status()                               # 10 Nov (O3): and say so when that write has not landed
+        if strict:
+            raise RuntimeError("Cannot resume four accounts with an outstanding book save")
         LAST_LOAD_NOTE = (f"books {day}.json read while a save of this process was not yet on disk "
                           f"(lag {st['lag']}, last error {st['last_error']}): the file may be one save behind")
     path = os.path.join(config.PAPER_DIR, f"{day}.json")
@@ -2233,6 +2279,8 @@ def load_books(day):
             d = json.load(f)
         return {n: Book.from_json(v) for n, v in d.items()}
     except Exception as e:
+        if strict:
+            raise RuntimeError(f"Cannot read {day} paper accounts. Original file retained") from e
         bad = _quarantine(path)
         LAST_LOAD_ERROR = (f"paper books {day}.json unreadable ({type(e).__name__}: {e}); "
                            f"kept as {os.path.basename(bad) if bad else 'NOT MOVED'}; starting fresh books")

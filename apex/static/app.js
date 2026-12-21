@@ -19,6 +19,7 @@ const C = { up: css("--up"), down: css("--down"), beacon: css("--beacon"), ink: 
 const NUMF = '"Chakra Petch", "Segoe UI", sans-serif';
 
 let INST = {}, REGV = -1, loading = false;
+const instrumentIds = new Map();
 const tickQ = [];
 let S = null;
 const last = {};            // id -> last ltp
@@ -31,6 +32,7 @@ const SOUND_KEY = "apex.sound";   // the toggle survives a reload
 const futBuf = [];          // [t_s, fut] from state, virtual clock
 const pnlBuf = [];          // [t_s, pts] for the open position
 function pushPnl(t, v) {    // past 3000 points, thin the older half to every other point (its highest point kept)
+  if (pnlBuf.length && t < pnlBuf[pnlBuf.length - 1][0]) pnlBuf.length = 0;
   pnlBuf.push([t, v]);
   if (pnlBuf.length <= 3000) return;
   const half = pnlBuf.length >> 1; let hi = 0;
@@ -51,6 +53,11 @@ async function loadInstruments() {
       ATM.ce = -1; ATM.pe = -1; ATM.ba = {};
     }
     INST = {}; for (const it of d.items) INST[it.id] = it;
+    instrumentIds.clear();
+    for (const id in INST) {
+      const key = INST[id].key;
+      if (!instrumentIds.has(key)) instrumentIds.set(key, +id);
+    }
     REGV = d.version;
     if (tickQ.length) {
       const pending = tickQ.splice(0, tickQ.length);
@@ -115,13 +122,15 @@ function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age]) {
   const L = legs[id];
   if (L) {
     paintPx(L.px, ltp, prev, !!(S && S.pos && S.pos.id !== id));   // while holding, only the held leg flashes
-    L.ba.textContent = `${fmt(bid)} / ${fmt(ask)}`;
+    put(L.ba, `${fmt(bid)} / ${fmt(ask)}`);
   }
   if (S && S.pos && S.pos.id === id) livePos(ltp);
 }
 
 function paintPx(el, v, prev, quiet) {
-  el.firstChild ? (el.firstChild.nodeValue = fmt(v)) : (el.textContent = fmt(v));
+  const text = fmt(v);
+  if (!el.firstChild) el.textContent = text;
+  else if (el.firstChild.nodeValue !== text) el.firstChild.nodeValue = text;
   if (prev === undefined || v === prev || quiet || RM.matches) return;
   el.classList.remove("flash-up", "flash-down");
   requestAnimationFrame(() => {
@@ -146,7 +155,9 @@ function connectState() {
       const d = JSON.parse(m.data);
       noteAges(d);
       if (d.hb || nil(d.now)) { checkStale(); return; }
-      S = d; render(S); checkStale();
+      S = d; checkStale();
+      try { render(S); }
+      finally { window.ApexInsights?.update(S); }  // independent even if another panel failed
     } catch (e) { console.log(e); }
   };
   ws.onclose = () => { live.open = false; checkStale(); retry("state", connectState); };
@@ -159,10 +170,13 @@ function checkStale() {
   if (since > STALE_MS || (!live.open && live.everOpen)) msg = "DISCONNECTED — no data from the gateway, reconnecting";
   else if (live.engineAge === null) msg = "ENGINE STALE — no engine heartbeat yet";
   else if (!nil(live.engineAge) && live.engineAge + since > STALE_MS) msg = `ENGINE STALE ${Math.round((live.engineAge + since) / 1000)} s — verdict, position and stop are frozen`;
+  else if (S?.mode === "live" && (live.feedAge === null || live.feedAge + since > STALE_MS)) msg = "FEED STALE — waiting for market data";
   const b = $("stale");
   if (b.textContent !== msg) b.textContent = msg;
   b.hidden = !msg;
   document.body.classList.toggle("stale", !!msg);
+  if (msg) window.ApexInsights?.pause();
+  else window.ApexInsights?.checkAge(STALE_MS);
   const fz = $("pbfrozen");
   if (fz && msg) {
     const secs = since > STALE_MS || !live.open ? since : (live.engineAge ?? 0) + since;
@@ -197,7 +211,7 @@ function updateDayRange() {
   }
   const el = $("dayrange");
   if (el && futHi !== null && futLo !== null) {
-    el.textContent = `H ${fmt(futHi, 2)}  ·  L ${fmt(futLo, 2)}`;
+    put(el, `H ${fmt(futHi, 2)}  ·  L ${fmt(futLo, 2)}`);
   }
 }
 
@@ -225,7 +239,7 @@ function winLine(w) {
 // the book's own record, losers first
 const winBook = (w) => (nil(w.book_n) || nil(w.book_won)) ? "not recorded" : `${prInt(w.book_n - w.book_won)} lost, ${prInt(w.book_won)} won of ${prInt(w.book_n)}`;
 function winTitle(w) {
-  if (winShown(w) === null) return "No count exists for this book: the table covers the account's four books only.";
+  if (winShown(w) === null) return "No count exists for this book: the table covers the account's four counted books, not the filler.";
   return "The chance this trade ends in profit, from its book, the minutes held and the gain on the bid now. " +
     `In the first minute it is the book's own share of winners (this book: ${winBook(w)} taped trades). Half way round the ring is 50 in 100.` +
     (nil(w.brier) || nil(w.brier_flat) ? "" : ` On days the table had not seen, its error score was ${fmt(w.brier, 3)} against ${fmt(w.brier_flat, 3)} for one flat number (lower is better).`);
@@ -242,7 +256,7 @@ function prGaugeSet(w) {
   if (E.hudneedle) E.hudneedle.style.transform = `rotate(${(v === null ? 0 : clamp(v, 0, 100)) * 1.8}deg)`;
   put(E.hudwinp, v === null ? "—" : fmt(v, 0));
   put(E.hudbadge, winBadge(w));
-  if (E.hudwin) E.hudwin.innerHTML = v === null ? `<span class="pr-basis">Not counted for this book: the table covers the account's four books</span>` : winLine(w);
+  if (E.hudwin) E.hudwin.hh = v === null ? `<span class="pr-basis">Not counted for this book: the table covers the four counted books, not the filler</span>` : winLine(w);
   if (was && was !== g.dataset.n && Math.abs(Number(was) - Math.round(v ?? 0)) >= 5) pop(E.hudwinp);      // a jump of 5 or more flares once
 }
 function updateLiveHold() {
@@ -288,9 +302,13 @@ function renderHealth(h) {
   const fr = (h.frozen || []);
   if (fr.length) parts.push(`FROZEN: ${fr.slice(0, 3).join(", ")}${fr.length > 3 ? " …" : ""}`);
   if (h.feed_sync === -1) parts.push("FEED SLOW MODE (D-106)");   // 7 Nov: sync dispatch not installed
-  el.textContent = parts.join(" · ");
-  const bad = h.feed_sync === -1 || fr.length || (!nil(h.ce_live) && h.ce_live < 0.5) || (!nil(h.pe_live) && h.pe_live < 0.5);
-  const warn = !nil(h.lag_s) && h.lag_s > 3;
+  if (h.rec_state === -1) parts.push("RECORDER STOPPED");
+  if (h.rec_dropped > 0) parts.push(h.rec_dropped + " recording drops");
+  if (h.packet_errors > 0) parts.push(h.packet_errors + " packet errors");
+  if (h.rec_backlog >= 10000) parts.push(h.rec_backlog + " waiting to record");
+  put(el, parts.join(" · "));
+  const bad = h.rec_state === -1 || h.rec_dropped > 0 || h.packet_errors > 0 || h.feed_sync === -1 || fr.length || (!nil(h.ce_live) && h.ce_live < 0.5) || (!nil(h.pe_live) && h.pe_live < 0.5);
+  const warn = h.rec_backlog >= 10000 || (!nil(h.lag_s) && h.lag_s > 3);
   el.className = "dhealth" + (bad ? " bad" : warn ? " warn" : "");
   el.title = "From exchange time stamps: share of this week's options that traded in the last minute, the hero contracts with no trade for 5+ minutes, and how far the feed runs behind the exchange.";
 }
@@ -318,7 +336,7 @@ function hdrNum(id, v, d = 2) {
   if (el.textContent !== txt) el.textContent = txt;
   H.prev[id] = v;
   if (prev === undefined || nil(v) || v === prev || RM.matches || isStale()) return;
-  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  el.classList.add("flash");
   clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("flash"), 300);
 }
 const delta = (v, ref, d = 2, pct = false) => nil(v) || nil(ref) || !ref ? "" :
@@ -331,8 +349,8 @@ Object.defineProperty(Element.prototype, "hh", { set(h) { if (this._hh !== h) { 
 
 function renderHeader(s, now) {
   // ── Spot: gold numeral; sub-line = change vs previous close (green/red) ─────────────────
-  const spot = spotNow(s) ?? s.spot;                       // live tick first, state second
-  if (H.spotOpen === undefined && !nil(s.spot)) H.spotOpen = s.spot;
+  const spot = spotNow(s);
+  if (H.spotOpen === undefined && s.spot > 0) H.spotOpen = s.spot;
   const spotRef = !nil(s.spot_prev) ? s.spot_prev : H.spotOpen;   // engine field or session-first
   $("t-spot").classList.toggle("nodata", nil(spot));
   hdrNum("spot", spot);
@@ -430,17 +448,19 @@ const PHASE_TXT = { "CAS-ENTRY": "Closing auction · stocks not trading · F&O o
 const clockSecs = (s) => { const t = (s || "").slice(11).split(":").map(Number); return t.length === 3 ? t[0] * 3600 + t[1] * 60 + t[2] : 0; };
 
 function render(s) {
+  LOT = Number.isSafeInteger(s.lot_size) && s.lot_size>0 ? s.lot_size :
+    s.pos?.lots && s.pos?.qty ? s.pos.qty/s.pos.lots : null;
   try { tapeSound(s); } catch (e) { console.log(e); }      // first: the cue and the banner never wait for a panel
   const now = clockSecs(s.now);
-  $("mode").textContent = s.mode === "live" ? "paper · live data" : s.mode === "sim" ? "paper · simulated market" : "paper · replay";
+  put($("mode"), s.mode === "live" ? "Paper · live" : s.mode === "sim" ? "Paper · sim" : "Paper · replay");
   if (!nil(s.fut_ltp)) $("fut").title = `Bid/ask midpoint (what the system trades on). Last traded: ${fmt(s.fut_ltp, 2)}`;
   renderHealth(s.health);
   if (s.entry_window) ENTRY_WINDOW = s.entry_window;
   renderHeader(s, now);                            // T03: spot / atm ce / atm pe / vix / atm iv / clock tiles
   const bo = s.blackout || {};
-  $("feed").textContent = ({ LIVE: "Live", SIM: "Simulated", REPLAY: "Replay", RECONNECTING: "Reconnecting", DEAD: "Feed down", CONNECTING: "Connecting", DONE: "Session over" }[s.feed] || s.feed)
+  put($("feed"), ({ LIVE: "Live", SIM: "Simulated", REPLAY: "Replay", RECONNECTING: "Reconnecting", DEAD: "Feed down", CONNECTING: "Connecting", DONE: "Session over" }[s.feed] || s.feed)
     + (bo.on ? ` · entries paused (${bo.why || "data gap"}${nil(bo.resume_in) ? "" : `, resume in ${fmt(bo.resume_in, 0)} s`})` : "")
-    + (bo.gaps_today ? ` · ${bo.gaps_today} gap${bo.gaps_today > 1 ? "s" : ""} today` : "");
+    + (bo.gaps_today ? ` · ${bo.gaps_today} gap${bo.gaps_today > 1 ? "s" : ""} today` : ""));
   $("feed").classList.toggle("gap", !!bo.on);
   $("feed").title = $("feed").textContent;
   updateDayRange();
@@ -454,13 +474,13 @@ function render(s) {
   } else if (!nil(s.fut) && !(last[idOf("NIFTY|FUT")] > 0)) $("fut").textContent = fmt(s.fut);
   if (futTraded && !nil(s.fut_prev) && !nil(s.fut)) { const fl = last[idOf("NIFTY|FUT")], c = (fl > 0 ? fl : s.fut) - s.fut_prev; $("futchg").textContent = `${sgn(c)} (${sgn(c / s.fut_prev * 100)}%)`; $("futchg").className = "q-chg " + tone(c); }
   if (s.book && !s.pos) {
-    $("caplabel").textContent = "Paper capital";
-    $("cap").textContent = inr(s.book.capital);
-    const d = $("daypnl"); d.textContent = `${inr(s.book.pnl_rs)} today, ${sgn(s.book.pnl_pts)} points`; d.className = tone(s.book.pnl_rs); d.dataset.h = "";
+    put($("caplabel"), "Paper capital");
+    put($("cap"), inr(s.book.capital));
+    const d = $("daypnl"); put(d, `${inr(s.book.pnl_rs)} today, ${sgn(s.book.pnl_pts)} points`); d.className = tone(s.book.pnl_rs); d.dataset.h = "";
   }
   if (!nil(s.fut)) { if (futBuf.length && now < futBuf[futBuf.length - 1][0]) futBuf.length = 0; futBuf.push([now, s.fut]); while (futBuf.length && now - futBuf[0][0] > 300) futBuf.shift(); }
   renderVerdict(s); renderLadder(s); renderPos(s, now);
-  if (typeof renderVoice === "function") { try { renderVoice(s); } catch (e) { const v = $("voicecard"); if (v) v.textContent = "Voice panel error: " + e.message; } }   // voice.js (13 Nov)
+  if (typeof renderVoice === "function") { try { renderVoice(s); } catch (e) { const v = $("voicecard"); if (v) { v._body = null; v.textContent = "Voice panel error: " + e.message; } } }   // voice.js (13 Nov)
   if (typeof renderCommentary === "function") renderCommentary(s, now);   // commentary.js (T09)
   drawTrace(s); drawOI(s); renderQuant(s);
   renderIdeas(s);
@@ -468,12 +488,13 @@ function render(s) {
   renderStraddle(s, now); renderHeavy(s); renderTrades(s); renderBooks(s); renderTape(s);
 }
 
-const idOf = (key) => { for (const id in INST) if (INST[id].key === key) return +id; return -1; };
+const idOf = (key) => instrumentIds.get(key) ?? -1;
 
 function isSpotMode(s) { return !!((s && s.params) || {}).spot_dc; }
 function spotNow(s) {
   const id = idOf("NIFTY|SPOT");
-  return (id >= 0 ? last[id] : undefined) ?? (s && s.pos && s.pos.on_spot && s.pos.fut_now) ?? (s && s.spot);
+  return [id >= 0 ? last[id] : null, s?.spot, s?.pos?.spot_now, s?.pos?.on_spot ? s.pos.fut_now : null]
+    .find(x => Number.isFinite(x) && x > 0) ?? null;
 }
 function spotCorners(s) {
   // D-124: the spot-breakout champion has three conditions — the break, a free swing, fresh data
@@ -566,10 +587,10 @@ const ADV = { iv_late: "IV not stretched", room: "Room to the next wall", cohere
 function renderVerdict(s) {
   const v = $("verdict"), c = corners(s);
   if (s.pos) {
-    v.textContent = `In a trade (${s.pos.strike} ${s.pos.rr}). The position is at the top of the page.`;
+    put(v, `In a trade (${s.pos.strike} ${s.pos.rr}). The position is at the top of the page.`);
     v.className = "verdict quiet";
   } else {
-    v.textContent = humanReason(s.reason, s);
+    put(v, humanReason(s.reason, s));
     v.className = "verdict" + (c.closed ? " fire" : c.ep && Math.min(c.push, c.crowd, c.fresh) >= 0.8 ? " near" : "");
   }
   const ep = s.episode;
@@ -583,11 +604,18 @@ function renderVerdict(s) {
     return `<li class="${cls}${gates.includes(k) ? " gate" : ""}" title="${x ? x.why.replace(/"/g, "'") : "waits for a move"}">${ADV[k]}${gates.includes(k) ? " (rule)" : ""}${x && x.veto ? ": no" : ""}</li>`;
   }).join("");
   const p = s.params || {};
+  if (!p.conductor) renderRefused(null);                    // 17 Dec: another lead book on show: the account's list is hidden, not left as it was
   if (p.conductor) {
     const cd = s.conductor || {}, mem = cd.members || [];
-    const pairs = mem.length ? mem.map(m => `${m.book}${m.rule ? " [" + m.rule + "]" : ""}`).join(", ") : "none yet";
-    $("champ").textContent = `Conductor: one account, one position, all-in. It takes the first pool book whose trigger passes its rule and copies that book's fill and exit. Pool (${mem.length}): ${pairs}. ` +
-      (cd.src ? `Holding via ${cd.src}.` : cd.owner ? `Entry pending via ${cd.owner}.` : `${cd.reason || "Flat."}`);
+    if (cd.parallel?.length || cd.features?.length || cd.fault) {
+      put($("champ"), summitLabel(cd) + " · " +
+        (cd.src ? "Holding via " + (REF_BOOK[cd.src] || cd.src) : cd.owner ? "Pending via " + (REF_BOOK[cd.owner] || cd.owner) : cd.reason || "Flat"));
+    } else {
+      const pairs = mem.length ? mem.map(m => `${m.book}${m.rule ? " [" + m.rule + "]" : ""}`).join(", ") : "none yet";
+      put($("champ"), `Conductor: one account, one position, all-in. It takes the first pool book whose trigger passes its rule and copies that book's fill and exit. Pool (${mem.length}): ${pairs}. ` +
+        (cd.src ? `Holding via ${cd.src}.` : cd.owner ? `Entry pending via ${cd.owner}.` : `${cd.reason || "Flat."}`));
+    }
+    renderRefused(cd);
   } else if (p.council) $("champ").textContent = councilText(s);
   else if (isSpotMode(s)) {
     const r = s.spot_range || {}, c2 = c;
@@ -654,7 +682,7 @@ const code = (r) => { const w = (r || "").split(" "); return w[0] === "COUNCIL" 
 const isStale = () => document.body.classList.contains("stale");
 let futId = -1, receipt = null, prevHad = null, bandMode = "";
 const tz = { cur: "", cand: "", since: 0 };          // P&L tone with hysteresis (D4): 3 s beyond ±0.5 pt
-const LOT = 65;                                      // config.LOT_SIZE (display only; qty from the blob wins)
+let LOT = null;  // engine-published lot size or the actual position ratio
 const E = {};                                        // cached element refs of the open template (bindBand)
 const st = { state: "", nearSince: 0, nearOff: 0, peakSeen: -1e9, bestSeen: -1e9, bestPx: -1e9, rail: null };   // band state machine (view only)
 const hm = (s) => { const t = (s || "").split(":").map(Number); return t.length >= 2 ? t[0] * 3600 + t[1] * 60 + (t[2] || 0) : 0; };
@@ -692,7 +720,7 @@ function getClientLiveStatus(p, ltp, ret, bestRet) {
   const flGainTxt = flGain !== null ? ` (${flGain >= 0 ? "+" : ""}${fmt(flGain, 1)}%)` : "";
   const fk = r.floor_kind || "";
   if (fk === "STALL_LOCK") {
-    return { tag: "STALL DETECTED · HARVEST NOW", tone: "amber", msg: `Momentum stalled at peak +${fmt(bestRet, 1)}%. Floor locked at ${flTxt}${flGainTxt}. Harvest remaining profit now!` };
+    return { tag: "MOMENTUM STALLED", tone: "amber", msg: `Momentum stalled at peak +${fmt(bestRet, 1)}%. Gross trigger ${flTxt}${flGainTxt}. Execution can differ.` };
   }
   if (fk === "RUNNER_LOCK" || fk === "GIVEBACK") {
     return { tag: fk === "RUNNER_LOCK" ? "RUNNER TRAILING ACTIVE" : "GIVEBACK FLOOR ARMED", tone: "green", msg: `Profit retention armed! Peak gain: +${fmt(bestRet, 1)}%. Trailing bid floor ${flTxt}${flGainTxt}.` };
@@ -701,10 +729,10 @@ function getClientLiveStatus(p, ltp, ret, bestRet) {
     return { tag: `RAMP FLOOR ARMED${flGainTxt}`, tone: "green", msg: `Progressive ramp floor active at ${flTxt}${flGainTxt} (peak +${fmt(bestRet, 1)}%).` };
   }
   if (fk === "BREAKEVEN" || fk === "BE_LOCK" || fk === "HALF_LOCK") {
-    return { tag: `BREAKEVEN LOCKED${flGainTxt}`, tone: "cyan", msg: `Profit floor secured at ${flTxt}${flGainTxt}. Holding for further expansion.` };
+    return { tag: `BREAKEVEN TRIGGER${flGainTxt}`, tone: "cyan", msg: `Gross trigger ${flTxt}${flGainTxt}. Fees and slippage can leave a loss.` };
   }
   if (fk === "EARLY_CUSHION") {
-    return { tag: `EARLY CUSHION ARMED${flGainTxt}`, tone: "cyan", msg: `Free roll active! Capital protected at ${flTxt}${flGainTxt}. Let it run.` };
+    return { tag: `EARLY CUSHION ARMED${flGainTxt}`, tone: "cyan", msg: `Gross trigger ${flTxt}${flGainTxt}. Fees, spread and delayed fills can leave a loss.` };
   }
   if (fk) {
     return { tag: `${String(fk).replace(/_/g, " ")} ARMED`, tone: "cyan", msg: `Strategy floor active at ${flTxt}${flGainTxt}.` };
@@ -768,7 +796,9 @@ function prRace(cv) {
   const c = (i) => (ck && ck[i]) ? ck[i] : raw[i];
   const touch = c(0), tgt = c(1), stop = c(2);
   if (nil(tgt[1]) || nil(stop[1])) return null;
-  const s = clamp(Number(stop[1]), 0, 100), t = clamp(Number(tgt[1]), 0, 100);
+  const s = Number(stop[1]), t = Number(tgt[1]);
+  if (![s,t].every(Number.isFinite) || s < 0 || t < 0 || s + t > 100 ||
+      (!nil(touch[1]) && !(Number(touch[1]) >= t && Number(touch[1]) <= 100))) return null;
   return { touch, tgt, stop, s, t, none: Math.max(0, 100 - s - t), checked: !!ck };
 }
 function prRaceBasis(cv, race) {
@@ -798,6 +828,95 @@ function prGaugeSvg(v) {
           <g class="pg-needle" id="hudneedle" style="transform:rotate(${x * 1.8}deg)"><circle cx="16" cy="100" r="5.5"/></g>
         </svg>`;
 }
+// Reuse the history and evidence panels while the estimate stays in one band.
+function refreshNet(el, p) {
+  const w = p.win_chance || {};
+  if (w.method !== "summit_net_v1" || w.source !== "held estimate" || !Number.isFinite(w.p)) {
+    el._held = null;
+    el.hh = netMarkup(p);
+    return;
+  }
+  const key = JSON.stringify([w.book_p, w.paid, w.band, w.trades, w.days]);
+  if (el._held !== key) {
+    el.hh = netMarkup(p);
+    el._held = key;
+    return;
+  }
+  put(el.querySelector(".netHeadline strong"), netPercent(w.p));
+  el.querySelector(".netScale").style.setProperty("--val", w.p + "%");
+  put(el.querySelector(".netChange"), netChange(w));
+  put(el.querySelector(".netBid"), "₹" + fmt(w.bid, 2));
+  const gain = el.querySelector(".netGain");
+  gain.className = "netGain " + tone(w.gain_pct);
+  put(gain, sgn(w.gain_pct, 2) + "%");
+  put(el.querySelector(".netAge"), netAge(w));
+}
+const netPercent = x => x < 1 ? "<1%" : x > 99 ? ">99%" : fmt(x, 0) + "%";
+const netChange = w => `Source base rate ${netPercent(w.book_p)} · different model after 60s`;
+const netAge = w => `Held ${dur(w.held_s)} · quote age ${fmt(w.age,1)}s${w.clipped ? " · model input capped" : ""}`;
+function netMarkup(p) {
+  const w = p.win_chance || {}, b = w.band;
+  const available = w.method === "summit_net_v1" && Number.isFinite(w.p);
+  const held = available && w.source === "held estimate";
+  const kind = !available ? "Unavailable" : held ? "Replay model · bid" : "Replay base rate";
+  const note = !available ? prEsc(w.reason || "Waiting for a reading") :
+    held ? prEsc(netChange(w)) : "First minute · based on source history";
+  const metrics = !available ? "No current estimate" :
+    held ? `₹${fmt(w.paid, 2)} <span>→</span> <b class="netBid">₹${fmt(w.bid, 2)}</b>` : `${w.book_won} <span>of</span> ${w.book_n} <span>profitable</span>`;
+  const evidence = held ? `Entry ask to current bid · <b class="netGain ${tone(w.gain_pct)}">${sgn(w.gain_pct, 2)}%</b> before fees` :
+    available ? "Source results after estimated costs" : "Last traded price cannot substitute for a bid.";
+  const time = held ? netAge(w) :
+    available ? "At 60s the model changes. The estimate can jump without a price move." : "Estimate window · 1 to 30 minutes";
+  const history = held && b ? `
+      <div class="netLabel">History for ${b.lo}–${b.hi}% estimates</div>
+      <div class="netMetric">${fmt(b.happened,1)}% <span>finished profitable</span></div>
+      <div class="netRange" aria-hidden="true" style="--low:${b.low}%;--high:${b.high}%;--result:${b.happened}%"><i></i></div>
+      <div>90% range ${fmt(b.low,0)}–${fmt(b.high,0)}% · ${b.n} trades on ${b.days} days</div>` :
+      `<div class="netLabel">Reference sample</div><div class="netMetric">${w.trades ?? "—"} <span>trades ·</span> ${w.days ?? "—"} <span>days</span></div>
+      <div>Exits + Pressure · paper replay</div><div>Advanced Entry still needs its own results.</div>`;
+  return `<div class="netHero" title="Experimental historical reference. The method changes at one minute.">
+      <div class="netLabel">Probability of net profit at exit</div>
+      <div class="netHeadline"><strong>${available ? prEsc(netPercent(w.p)) : "—"}</strong><span>${kind}</span></div>
+      ${available ? `<div class="netScale" aria-hidden="true" style="--base:${w.book_p}%;--val:${w.p}%"><i></i></div>` : ""}
+      <div class="netChange">${note}</div></div>
+    <div><div class="netLabel">${held ? "Premium movement" : "Source evidence"}</div><div class="netMetric">${metrics}</div>
+      <div>${evidence}</div><div class="netAge">${time}</div></div>
+    <div>${history}</div>`;
+}
+
+function netHud(p, w, raceHtml, distHtml) {
+  const e = p.entry_model || {};
+  const action = e.action === "fallback" ? "Entry check incomplete" : e.action === "keep" ? "Entry accepted" : "Entry check";
+  const source = REF_BOOK[p.src] || p.src || "Source unknown";
+  const plan = ({source:"source exits",premium:"premium exits",structure:"structure exits"})[p.exit_plan];
+  const breakdown = Number.isFinite(e.reached) && Number.isFinite(e.paths) ?
+    `<p>At the trigger, ${e.backing} peers supported the trade and ${e.against} opposed it. In ${e.paths} completed three-minute scenarios, ${e.cleared} covered estimated costs and ${e.reached} reached +3% before −3%. A brief recovery can happen even with zero drift. These counts do not predict profit at exit.</p>` : "";
+  const why = e.action === "fallback" ? `Summit rules applied · ${e.why || "missing data"}` :
+    e.protected && e.backing >= 2 ? "At least two peers supported the move." :
+    e.protected ? "The bid advanced or the opposite premium retreated as the index moved in favour." :
+    e.action === "keep" ? "The conditions for declining this entry did not all occur together." :
+    (e.why || "No recorded assessment");
+  const proof = w.validated ? `<p>Earlier days only in each test. Across ${w.validated} held trades on ${w.tested_days} days, mean squared probability error was ${fmt(w.brier,3)} vs ${fmt(w.brier_flat,3)} for the pooled rate. Lower is better. The previous model did better at 60 seconds. This estimate uses an older exit policy and costs. At one minute the method changes even if the price is flat.</p>` : "";
+  return `<div class="pb-hud netHud">
+    <div class="netPause">Feed paused · waiting for fresh data</div>
+    <div id="netForecast">${netMarkup(p)}</div>
+    <div class="netDecision"><b>${action}</b> ${prEsc(why)}
+      <span>${prEsc(source)}${plan ? " · "+plan : ""}</span></div>
+    <details class="netDetail">
+      <summary>How to read this estimate · based on Exits + Pressure history</summary>
+      ${breakdown}
+      <p>This replay estimate uses top quotes and modelled charges. It assumes full size at those prices. The method changes at 60 seconds, which can move the estimate even on a flat bid. The history comes from Exits + Pressure${w.last ? " through " + prEsc(w.last) : ""}. Advanced Entry changes which trades qualify, so actual outcomes may differ. This estimate never triggers a trade.</p>
+      <p>For the first minute the source record (${w.book_won ?? "—"} wins from ${w.book_n ?? "—"}) is blended with 20 trades at the overall win rate. The thin tick marks this reference. After one minute the model uses the source, time held, expiry day and bid movement from the entry ask. Moves are capped at −12% and +20% for this calculation.</p>
+      <p>The history bar shows the weighted share that finished profitable in a similar forecast range. The 90% range measures uncertainty in that historical rate by resampling days. It does not predict the return on this trade.</p>${proof}
+    </details>
+    <details class="netDetail">
+      <summary>Entry targets &amp; distance · fixed at entry</summary>
+      <div class="netTargets"><div class="hud-mid">${raceHtml}</div><div class="hud-right">${distHtml}</div></div>
+    </details>
+    <div class="hud-ratchet-map" id="hudratchetmap">${ratchetMapHtml(p, typeof S !== "undefined" ? S : null)}</div>
+  </div>`;
+}
+
 function probHud(p) {
   const cv = p.conviction || {}, rc = cv.reach || {}, w = p.win_chance || null, v = winShown(w);
   const ls = p.live_status || getClientLiveStatus(p, p.entry, 0, 0);
@@ -814,7 +933,7 @@ function probHud(p) {
           <span class="hud-badge" id="hudbadge">${winBadge(w)}</span>
         </div>
         <div class="pg-ends" aria-hidden="true"><span>0</span><span>100</span></div>
-        <div class="hud-win" id="hudwin">${v === null ? `<span class="pr-basis">Not counted for this book: the table covers the account's four books</span>` : winLine(w)}</div>
+        <div class="hud-win" id="hudwin">${v === null ? `<span class="pr-basis">Not counted for this book: the table covers the four counted books, not the filler</span>` : winLine(w)}</div>
       </div>`;
 
   // 2. the race
@@ -834,7 +953,7 @@ function probHud(p) {
           <span class="fig"><b id="hudp10">${fmt(race.touch[1], 0)}</b><small>in 100</small></span></div>`}
         <span class="pr-basis">${prRaceBasis(cv, race)}</span>`;
   } else {
-    raceHtml = `<p class="pr-none">No counted odds for this entry: the card needs the entry price, the option's readings and 30 minutes of Nifty history.</p>
+    raceHtml = `<p class="pr-none">Target probabilities are unavailable. Entry readings are missing or the estimates disagree.</p>
         <b id="hudp10" hidden></b><b id="hudp20" hidden></b><b id="hudp30" hidden></b>`;
   }
 
@@ -859,6 +978,7 @@ function probHud(p) {
         <span class="hud-horizon">${cv.holding_horizon || ""}</span><span class="hud-elasticity">${prLbl(cv.trail_elasticity)}</span>`;
   }
 
+  if (w?.method === "summit_net_v1") return netHud(p, w, raceHtml, distHtml);
   // the fold: every sentence the old block printed in the open
   const k = cv.chips_checked;
   const foldHtml = `
@@ -917,7 +1037,7 @@ function bandTemplate(p, b) {
   const qty = p.qty || p.lots * LOT, dep = p.entry * qty, cap = nil(b.capital) ? 100000 : b.capital;
   const mid = (!nil(p.entry_bid) && !nil(p.entry_ask)) ? (p.entry_bid + p.entry_ask) / 2 : null;
   const fill = mid === null ? "" : `paid <b>${fmt(p.entry)}</b> vs mid ${fmt(mid)} (<b>${sgn(p.entry - mid)}</b> over mid, spread ${fmt(p.entry_ask - p.entry_bid)}) · `;
-  const more = Math.max(0, Math.floor((cap - dep) / (p.entry * LOT)));
+  const more = LOT && p.entry > 0 ? Math.max(0, Math.floor((cap - dep) / (p.entry * LOT))) : 0;
   const cv = p.conviction || {};
   const ex = (cv && cv.explanation) || p.explanation || {};
   const ls = p.live_status || getClientLiveStatus(p, p.entry, 0, 0);
@@ -925,34 +1045,36 @@ function bandTemplate(p, b) {
   const hudHtml = probHud(p);
 
   const explHtml = `
-  <details class="pb-expl" open>
+  <details class="pb-expl">
     <summary>
-      <span class="expl-title"><b>POST-ENTRY THESIS &amp; EXECUTION EXPLANATION</b></span>
-      <span class="expl-toggle">Click to fold / expand</span>
+      <span class="expl-title"><b>Entry evidence &amp; exit plan</b></span>
+      <span class="expl-toggle">Details</span>
     </summary>
     <div class="expl-grid">
       <div class="expl-card">
         <span class="expl-lbl">1. SETUP THESIS &amp; TRIGGER</span>
-        <p class="expl-txt" id="explthesis">${ex.thesis || "Triggered on momentum breakout."}</p>
+        <p class="expl-txt" id="explthesis">${prEsc(ex.thesis || "No trigger description recorded.")}</p>
       </div>
       <div class="expl-card">
         <span class="expl-lbl">2. STRUCTURAL HEADROOM</span>
-        <p class="expl-txt" id="explheadroom">${ex.headroom || "Unobstructed runway to next structural level."}</p>
+        <p class="expl-txt" id="explheadroom">${prEsc(ex.headroom || "Distance to the next level is unknown.")}</p>
       </div>
       <div class="expl-card">
         <span class="expl-lbl">3. ORDER FLOW &amp; BREADTH</span>
-        <p class="expl-txt" id="explflow">${ex.order_flow || "Heavyweight bank alignment confirmed."}</p>
+        <p class="expl-txt" id="explflow">${prEsc(ex.order_flow || "No order flow or breadth reading recorded.")}</p>
       </div>
       <div class="expl-card">
         <span class="expl-lbl">4. ACTIONABLE HOLDING ROADMAP</span>
-        <p class="expl-txt pre-wrap" id="explplan">${ex.holding_plan || "Hold position according to dynamic ratchets."}</p>
+        <p class="expl-txt pre-wrap" id="explplan">${prEsc(ex.holding_plan || "No holding plan recorded.")}</p>
       </div>
     </div>
   </details>`;
 
   // 12 Dec (owner: "the live panel still didn't show which book took the trade"): the book is named on the card itself
   const srcBook = p.src || ((S && S.conductor) || {}).src || "";
-  const srcLine = `<div class="pb-book">Trade given by <b>${srcBook ? (typeof bookName === "function" ? bookName(srcBook) : srcBook) : "book not recorded"}</b></div>`;
+  const plan = Number.isFinite(p.premium_target_pct) ? " · premium target +" + fmt(p.premium_target_pct,1) +
+    "%" + (Number.isFinite(p.premium_stop_pct) ? " / stop −" + fmt(Math.abs(p.premium_stop_pct),1) + "%" : "") : "";
+  const srcLine = `<div class="pb-book" title="${prEsc(srcBook || "")}">Trade given by <b>${prEsc(REF_BOOK[srcBook] || srcBook || "Unknown")}</b>${plan}</div>`;
   return `<div class="pb-open" data-rr="${p.rr}">
   <div class="pb-id">
     <div class="row"><span class="side">LONG</span><span class="k">${p.strike} ${p.rr}</span><span class="rr">${p.rr === "CE" ? "CALLS ▲" : "PUTS ▼"}</span></div>
@@ -961,9 +1083,10 @@ function bandTemplate(p, b) {
     <div class="pb-fill">${fill}in at <b>${p.time_in}</b>${nil(p.spot_in) ? "" : ` · spot <b>${fmt(p.spot_in, 1)}</b>`}${p.why ? ` · ${(p.why || "").replace(/^spot /, "")}` : ""}</div>
   </div>
   <div class="pb-pnl">
-    <span class="lbl">Unrealised P&amp;L · ${p.lots} lots × ${qty} qty</span>
+    <span class="lbl">Unrealised P&amp;L · ${p.lots} lots · ${qty} units</span>
     <b class="pb-big" id="pospnl">—</b>
     <span class="pb-sec" id="pospts">—</span><span class="pb-sec" id="posret">—</span>
+    <small class="pb-basis">Last price · before costs</small>
   </div>
   <div class="pb-rail">
     <div class="pb-cap" id="railcap">—</div>
@@ -974,12 +1097,12 @@ function bandTemplate(p, b) {
   </div>
   <div class="pb-path">
     <div class="trip"><span>Entry<b>${fmt(p.entry)}</b></span><i>→</i><span class="now">Now<b id="poslast">—</b></span><i>→</i><span class="best">Best<b id="pospeak">—</b></span></div>
-    <canvas id="posline" height="72"></canvas>
+    <canvas id="posline" height="72" aria-label="Change in premium since entry, in points"></canvas>
   </div>
   ${hudHtml}
   ${explHtml}
   <div class="tiles pb-size">
-    <div class="tile hi"><span class="l">Lots</span><b>${p.lots}</b><small>× ${LOT} per lot</small></div>
+    <div class="tile hi"><span class="l">Lots</span><b>${p.lots}</b><small>× ${LOT ?? "—"} per lot</small></div>
     <div class="tile hi"><span class="l">Quantity</span><b>${qty.toLocaleString("en-IN")}</b><small>${p.slices > 1 ? `${p.slices} freeze slices` : "one order"}</small></div>
     <div class="tile"><span class="l">Capital deployed</span><b>${inr(dep)}</b><small>${Math.round(dep / cap * 100)}% of ${inr(cap)}</small><div class="util"><i style="width:${clamp(dep / cap * 100, 0, 100)}%"></i></div></div>
     <div class="tile"><span class="l">Cash left</span><b>${inr(cap - dep)}</b><small>${more} more lot${more === 1 ? "" : "s"} affordable</small></div>
@@ -1005,8 +1128,14 @@ function bindBand() {
 // ── per state frame (4 Hz) ─────────────────────────────────────────────────
 function renderPos(s, now) {
   const p = s.pos;
+  const accounts = $("liveAccounts");
+  if (accounts) {
+    accounts.hidden = !s.conductor?.parallel?.length;
+    if (!accounts.hidden) renderSummitLive(accounts, s.conductor);
+  }
   document.body.classList.toggle("holding", !!p);
   if (!p) {
+    if (liveT) { clearTimeout(liveT); liveT = 0; }
     if (prevHad && (s.trades || []).length) {
       const t = s.trades[0];
       receipt = { t, until: Date.now() + 60000 };
@@ -1019,17 +1148,17 @@ function renderPos(s, now) {
       const strike = parts[3] || "", rr = parts[4] || "";
       setBand("pending", `<div class="pb-pending" style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);border-radius:6px;">
         <span class="lbl chip" style="background:#f59e0b;color:#000;font-weight:700;padding:2px 8px;border-radius:4px;">ORDER PENDING FILL</span>
-        <span><b>${strike} ${rr}</b> · triggered at ${pe.time || ""} via ${pe.book || (s.conductor || {}).owner || "algorithm"}</span>
-        <span class="mist" style="opacity:0.75;">${pe.why || "waiting for quote print"}</span></div>`);
+        <span><b>${prEsc(strike)} ${prEsc(rr)}</b> · triggered at ${prEsc(pe.time || "")} via ${prEsc(pe.book || (s.conductor || {}).owner || "algorithm")}</span>
+        <span class="mist" style="opacity:0.75;">${prEsc(pe.why || "waiting for quote print")}</span></div>`);
       $("posband").dataset.state = "pending";
       return;
     }
     if (receipt && Date.now() < receipt.until) {
       const t = receipt.t, qty = t.qty || t.lots * LOT, hold = nil(t.hold_s) ? hm(t.time_out) - hm(t.time_in) : t.hold_s;
-      setBand("receipt", `<div class="pb-receipt"><span class="lbl">CLOSED</span><span class="chip ink">${code(t.reason)}</span>
+      setBand("receipt", `<div class="pb-receipt"><span class="lbl">CLOSED</span><span class="chip ink">${prEsc(code(t.reason))}</span>
         <span>${t.strike} ${t.rr} · ${t.lots} lots · ${qty} qty · ${inr(t.entry * qty)} deployed</span><b class="rs ${tone(t.pnl_rs)}">${sinr(t.pnl_rs)}</b>
         <span>${sgn(t.pnl_pts)} pts · ${sgn(nil(t.ret_pct) ? t.pnl_pts / t.entry * 100 : t.ret_pct, 1)}%</span><span class="mist">${t.time_in} → ${t.time_out} (${dur(hold)} held)</span>
-        ${t.reason !== code(t.reason) ? `<span class="mist">${t.reason}</span>` : ""}</div>`);
+        ${t.reason !== code(t.reason) ? `<span class="mist">${prEsc(t.reason)}</span>` : ""}</div>`);
       $("posband").dataset.state = "";
       return;
     }
@@ -1042,8 +1171,9 @@ function renderPos(s, now) {
     return;
   }
   const key = p.key + p.time_in;
-  const ltp = last[p.id] ?? p.last;
+  const ltp = p.mark_stale ? p.last : last[p.id] ?? p.last;
   if (key !== posKey) {
+    if (liveT) { clearTimeout(liveT); liveT = 0; }
     const fresh = prevHad === false;               // we saw it flat, then saw it open: a real entry
     posKey = key; pnlBuf.length = 0; receipt = null; tz.cur = tz.cand = ""; bandMode = "";
     st.state = "fresh"; st.nearSince = 0; st.nearOff = 0; st.peakSeen = -1e9; st.bestSeen = -1e9;
@@ -1063,6 +1193,8 @@ function renderPos(s, now) {
   }
   prevHad = true;
   if (isStale()) { $("posband").dataset.state = "stale"; return; }     // frozen: keep the last good picture (D4)
+  if ($("netForecast")) refreshNet($("netForecast"), p);
+  if (p.mark_stale) { $("posband").dataset.state = "stale"; put(E.pbtag,"STALE MARK · LAST KNOWN PRICE"); return; }
   if (Number.isFinite(ltp)) pushPnl(now, ltp - p.entry);
   // best premium since entry: never falls. The engine samples one print a second (peak_pts, best_prem) while the
   // tick stream shows every print, so a tick high between samples would otherwise show and then vanish.
@@ -1194,11 +1326,21 @@ function renderRail(s, p) {
 // ── per tick (≤4 Hz) ───────────────────────────────────────────────────────
 let liveAt = 0, liveQ = null, liveT = 0;
 function livePos(ltp, force) {
-  const p = S && S.pos; if (!p || !E.pospnl || !E.pospnl.isConnected || isStale()) return;
+  const p = S && S.pos; if (!p || p.mark_stale || !E.pospnl || !E.pospnl.isConnected || isStale()) return;
   const t = performance.now();
-  if (!force && t - liveAt < 250) {                 // text changes at most 4× a second
-    liveQ = ltp; if (!liveT) liveT = setTimeout(() => { liveT = 0; livePos(liveQ, true); }, 250); return;
+  // A pending timer must never overwrite a newer state or a different position.
+  // Track intra-frame highs even when the displayed last price is coalesced.
+  if (Number.isFinite(ltp) && ltp > st.bestPx) {
+    st.bestPx = ltp;
+    put(E.pospeak, fmt(ltp));
   }
+  const remaining = 250 - (t - liveAt);
+  if (!force && remaining > 0) {
+    liveQ = ltp;
+    if (!liveT) liveT = setTimeout(() => { liveT = 0; livePos(liveQ, true); }, remaining);
+    return;
+  }
+  if (liveT) { clearTimeout(liveT); liveT = 0; }
   liveAt = t;
   const qty = p.qty || p.lots * LOT, pts = ltp - p.entry, rs = pts * qty;
   put(E.pospnl, sinr(rs)); put(E.pospts, `${sgn(pts)} pts`); put(E.posret, p.entry ? `${sgn(pts / p.entry * 100, 1)}%` : "");
@@ -1220,15 +1362,11 @@ function livePos(ltp, force) {
                  locked: lockTag, profit: "IN PROFIT ▲", loss: "IN LOSS ▼", fresh: "FRESH ●", flat: "AT ENTRY ●" }[state]);
   // header: equity marked to market, one number with the band
   const b = (S && S.book) || {};
-  $("caplabel").textContent = "Equity";
-  $("cap").textContent = inr((b.capital || 0) + rs);
+  put($("caplabel"), "Equity");
+  put($("cap"), inr((b.capital || 0) + rs));
   const dp = `<span class="${tone(rs)}">${sinr(rs)} open</span><br><span class="mist">${sinr(b.pnl_rs || 0)} booked</span>`;
   if ($("daypnl").dataset.h !== dp) { $("daypnl").innerHTML = dp; $("daypnl").dataset.h = dp; }
   $("daypnl").className = "";
-  if (Number.isFinite(ltp) && ltp > st.bestPx) {
-    st.bestPx = ltp;
-    if (E.pospeak) put(E.pospeak, fmt(st.bestPx));
-  }
   const ret = p.entry ? pts / p.entry * 100 : 0;
   const bestRet = p.entry ? (Math.max(st.bestPx, ltp, p.entry) - p.entry) / p.entry * 100 : 0;
   const fk = (p.rules && p.rules.floor_kind) || "";
@@ -1348,7 +1486,31 @@ function drawPosLine(p) {
   if (Math.abs(ly - ey) >= 13) { g.fillStyle = C.mist; g.font = `500 13px ${NUMF}`; g.fillText("entry", w - 62, ey); }
 }
 
+// Keep collecting data while a chart is off screen. Repaint from the latest state
+// as it approaches the viewport, even if the feed has stopped since scrolling.
+const bar = document.querySelector("header.bar");
+if (bar && typeof ResizeObserver !== "undefined") {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--bar-height", bar.offsetHeight + "px");
+  }).observe(bar);
+}
+const away = new Set();
+if (typeof IntersectionObserver !== "undefined") {
+  const visible = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      const id = target.id;
+      if (!isIntersecting) { away.add(id); continue; }
+      if (!away.delete(id) || !S) continue;
+      if (id === "futline") drawTrace(S);
+      if (id === "oi") drawOI(S);
+      if (id === "swline") drawStraddle(S.straddle_watch, clockSecs(S.now));
+    }
+  }, {rootMargin:"200px"});
+  for (const id of ["tri", "futline", "oi", "swline"]) if ($(id)) visible.observe($(id));
+}
+
 function drawTrace(s) {
+  if (away.has("futline")) return;
   const cv = $("futline"); const [g, w, h] = fit(cv); g.clearRect(0, 0, w, h);
   if (futBuf.length < 2) { $("tracehint").textContent = ""; return; }
   const t1 = futBuf[futBuf.length - 1][0], t0 = t1 - 300;
@@ -1424,10 +1586,12 @@ function renderQuant(s) {
 }
 
 function drawOI(s) {
-  const cv = $("oi"); const rows = (s.chain || []).slice().sort((a, b) => b[0] - a[0]);
-  const [g, w, h] = fit(cv, Math.max(220, rows.length * 22 + 20)); g.clearRect(0, 0, w, h);
+  const cv = $("oi"), height = Math.max(220, (s.chain || []).length * 22 + 20);
   const pr = s.pressure || {};
-  $("pcr").textContent = nil(pr.pcr) ? "" : `put/call ${fmt(pr.pcr, 2)}, chain ${fmt(pr.chain_age, 0)} s old`;
+  put($("pcr"), nil(pr.pcr) ? "" : `put/call ${fmt(pr.pcr, 2)}, chain ${fmt(pr.chain_age, 0)} s old`);
+  if (away.has("oi")) { cv.style.height = height + "px"; return; }
+  const rows = (s.chain || []).slice().sort((a, b) => b[0] - a[0]);
+  const [g, w, h] = fit(cv, height); g.clearRect(0, 0, w, h);
   if (!rows.length) { g.fillStyle = C.mist; g.font = `500 14px ${NUMF}`; g.fillText("Waiting for the option chain", 10, 24); return; }
   const mid = w / 2, half = mid - 34, mx = Math.max(...rows.map(r => Math.max(r[1], r[2])), 1);
   const rowH = (h - 20) / rows.length, top = 10;
@@ -1495,7 +1659,7 @@ function frame(tms) {
   requestAnimationFrame(frame);
   if (tms - anim.t < 30) return;                     // 10 Dec: 30 frames a second, not 60 (half the canvas work)
   const dt = Math.min(.1, (tms - anim.t) / 1000); anim.t = tms;
-  if (S) drawTriangle(dt, tms);
+  if (S && !away.has("tri") && !document.hidden) drawTriangle(dt, tms);
 }
 
 function drawTriangle(dt, tms) {
@@ -1611,12 +1775,12 @@ function renderStraddle(s, now) {
   const w = s.straddle_watch;
   const hint = $("swhint"), stateEl = $("swstate"), legsEl = $("swlegs"), tb = $("swt").querySelector("tbody");
   if (!w || nil(w.K)) {
-    hint.textContent = ""; stateEl.textContent = "Waiting for the ATM straddle"; legsEl.innerHTML = ""; tb.innerHTML = "";
+    hint.hh = ""; stateEl.hh = "Waiting for the ATM straddle"; legsEl.hh = ""; tb.hh = ""; swSig = null;
     drawStraddle(null); return;
   }
-  hint.innerHTML = `strike <b>${w.K}</b> since ${w.since || "—"}${s.atm !== w.K ? ` · live ATM ${s.atm}` : ""} · straddle <b>${fmt(w.px, 1)}</b> from ${fmt(w.open_px, 1)}${nil(w.vwap) ? "" : `, VWAP ${fmt(w.vwap, 1)}`}`;
+  hint.hh = `strike <b>${w.K}</b> since ${w.since || "—"}${s.atm !== w.K ? ` · live ATM ${s.atm}` : ""} · straddle <b>${fmt(w.px, 1)}</b> from ${fmt(w.open_px, 1)}${nil(w.vwap) ? "" : `, VWAP ${fmt(w.vwap, 1)}`}`;
   const L = w.legs || {}, sp = w.spike;
-  legsEl.innerHTML = ["CE", "PE"].map(rr => {
+  legsEl.hh = ["CE", "PE"].map(rr => {
     const l = L[rr] || {};
     const dd = l.ddelta, rising = !nil(dd) && dd >= 0.03;
     return `<div class="sw-leg ${rr.toLowerCase()}${w.leg === rr ? " gamma" : ""}">
@@ -1637,15 +1801,16 @@ function renderStraddle(s, now) {
   } else {
     txt = `${w.state === "DECAYING" ? "Decaying as a straddle should" : "Flat"}: <b>${sgn(w.drift_min, 2)}</b>/min over 10 min vs theta <b>${sgn(w.theta_min, 2)}</b>; 5-min change ${sgn(w.chg5, 1)} (${sgn(w.excess, 1)} over theta, spike at +${fmt(w.thr, 1)}).`;
   }
-  stateEl.className = cls; stateEl.innerHTML = txt;
+  stateEl.className = cls; stateEl.hh = txt;
   const rows = (w.spikes || []).map(x => `<tr><td>${x.t0}</td><td class="${x.leg === "CE" ? "up" : "down"}">${x.K} ${x.leg}</td><td class="r">+${fmt(x.peak_excess, 1)}</td><td class="r ${tone(x.leg_move)}">${sgn(x.leg_move, 1)}</td><td class="r ${tone(x.fut_move)}">${sgn(x.fut_move, 1)}</td><td>${x.ended ? `${x.ended} · ${x.end_why}` : "<b class=\"beacon\">live</b>"}</td></tr>`)
     .concat((w.shifts || []).slice().reverse().map(x => `<tr class="mist"><td>${x.t}</td><td colspan="5">ATM rolled ${x.from} → ${x.to}: straddle ${fmt(x.s_before, 1)} → ${fmt(x.s_after, 1)}</td></tr>`));
   const sig = rows.join("|");
-  if (sig !== swSig) { swSig = sig; tb.innerHTML = rows.length ? rows.join("") : `<tr><td colspan="6" class="empty">No spike yet today. A spike is the straddle gaining more than theta should let it in 5 minutes.</td></tr>`; }
+  if (sig !== swSig) { swSig = sig; tb.hh = rows.length ? rows.join("") : `<tr><td colspan="6" class="empty">No spike yet today. A spike is the straddle gaining more than theta should let it in 5 minutes.</td></tr>`; }
   drawStraddle(w, now);
 }
 
 function drawStraddle(w, now) {
+  if (away.has("swline")) return;
   const cv = $("swline"); const [g, wd, h] = fit(cv); g.clearRect(0, 0, wd, h);
   const ser = (w && w.series) || [];
   if (ser.length < 2) { g.fillStyle = C.mist; g.font = `500 13px ${NUMF}`; g.fillText("Collecting the straddle's path", 10, 24); return; }
@@ -1763,7 +1928,77 @@ function renderTape(s) {
   const ev = s.events || [];
   const names = { ENTRY: "Bought", EXIT: "Sold", "RAW-ENTRY": "RAW bought", "RAW-EXIT": "RAW sold", SYSTEM: "System", LEARN: "Learned", ARMED: "Armed",
                   SPIKE: "Straddle spike", SHIFT: "ATM rolled", GAP: "Data gap", PREMIUM: "Premium growing" };
-  $("ev").hh = ev.map(e => `<li class="${e.k}"><span class="t">${e.t}</span><span class="k">${names[e.k] || e.k}</span><span>${e.x}</span></li>`).join("");
+  $("ev").hh = ev.map(e => `<li class="${prEsc(e.k)}"><span class="t">${prEsc(e.t)}</span><span class="k">${prEsc(names[e.k] || e.k)}</span><span>${prEsc(e.x)}</span></li>`).join("");
+}
+
+// 16 Dec (owner: "I don't see any leader getting fired"): the signals the account REFUSED today, newest first: time,
+// book, side and strike, and the reason in a few words. A refused signal makes no sound and no banner, so without
+// this a day of refusals looked like a day of no signals.
+const REF_BOOK = { ts_c20_9y: "Leader", spot_orb45: "Opening range", apex_edge: "Pullback", noise_brk: "Breakout", spot_pb45: "Filler" };
+function refWhy(w) {
+  w = String(w || "").replace(/^summit:\s*/, "").replace(/^regime:\s*/, "").replace(/^account rule:\s*/, "");
+  const m = /^quant veto \((.*)\)$/.exec(w); if (m) w = m[1];
+  w = w.replace(/\((via|of) ([a-z0-9_]+)\)/, (x, a, b) => `(${a === "via" ? "the " : "of the "}${REF_BOOK[b] || b} book)`);   // 17 Dec: a signal that came while the account was in a trade
+  return w.charAt(0).toUpperCase() + w.slice(1);
+}
+const accountINR = new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:2, minimumFractionDigits:2});
+function summitLabel(cd) {
+  if(cd.fault) return "Fallback conductor · Summit unavailable";
+  if(!Array.isArray(cd.features)) return "Conductor · policy unavailable";
+  const features = [["entry","Advanced Entry"],["clock","Clock"],["plan","Exits"],["pressure","Pressure"]];
+  return features.filter(([key])=>cd.features.includes(key)).map(([,name])=>name).join(" + ") ||
+    (cd.policy==="summit" ? "Original Summit" : "Conductor");
+}
+function renderSummitLive(host, cd) {
+  const labels = {conductor:summitLabel(cd), trial_summit:"Original Summit",
+    trial_plan_pressure:"Exits + Pressure", trial_entry:"Advanced Entry"};
+  const sig = JSON.stringify([labels.conductor,cd.parallel,cd.inputs]);
+  if (host._sig === sig) return;
+  host._sig = sig;
+  const cards = Object.entries(labels).map(([key, label]) => {
+    const row = cd.parallel.find(r => r.book === key);
+    const state = !row?.active ? "Unavailable" : row.holding ? "Holding" : row.pending ? "Pending" : "Flat";
+    const depth = row?.active && row.trades && Number.isInteger(row.depth_priced) ?
+      (Number.isFinite(row.depth_net) ? "Depth net est. " + accountINR.format(row.depth_net) :
+        "Depth net unavailable · " + row.depth_priced + "/" + row.trades + " priced") : "";
+    const carried = row?.active && row.trades && Object.hasOwn(row, "funded_net") ?
+      (Number.isFinite(row.funded_net) ? "All-in net est. " + accountINR.format(row.funded_net) :
+        "All-in net unavailable") : "";
+    const ledgerNote = row?.funded_missing ? "Missing " + prEsc(row.funded_missing) :
+      (row?.holding && Number.isFinite(row.funded_qty) ? "Est. " + row.funded_qty + " units open" : "");
+    const money = row?.active && Number.isFinite(row.gross) ?
+      accountINR.format(row.gross) : "—";
+    return `<div class="summitAccount${key === "conductor" ? " summitPrimary" : ""}">
+      <b>${label}</b>
+      <div><span data-state="${state}" title="${ledgerNote}">${state}</span>${row?.active ? ` · ${Number(row.trades)} closed` : ""}
+      <strong class="${row?.active ? tone(row.gross) : ""}">${money}</strong></div>${row?.fault_at ? `<small class="down">Account error this session · check log</small>` : ""}${carried ? `<small title="Closed trades only. Same signal times. Visible asks and bids, maximum affordable lots, estimated fees carried forward. A missing leg breaks coverage.">${[carried,ledgerNote].filter(Boolean).join(" · ")}</small>` : ""}${depth ? `<small title="Same paper quantity at visible depth, less estimated charges. No resizing or capital adjustment.">${depth}</small>` : ""}</div>`;
+  });
+  const count = cd.parallel.filter(r => r.active).length;
+  const x = cd.inputs, n = x?.peers?.length || 0;
+  const history = x && x.history_s < x.required_s ?
+    ` · building history ${Math.floor(x.history_s / 60)}/${x.required_s / 60} min` : "";
+  const status = !x ? "" : x.paused ? "Feed paused" : !x.tape ? "Entry history unavailable" :
+    `Peer data ${n}/3${n < 2 ? " · entry check needs 2" : ""}${history}${x.turn_busy ? " · Pressure source occupied" + (Number.isFinite(x.turn_held_s) ? " " + Math.floor(x.turn_held_s/60) + "m" : "") : ""}`;
+  host.hh = `<div class="summitLabel"><b>Paper accounts · ${count}/4 loaded</b>
+    <span class="summitHealth${x && (x.paused || !x.tape || n<2 || history || x.turn_busy) ? " limited" : ""}" title="${prEsc(x?.peers?.join(", ") || "Waiting for one minute of fresh prices")}. Advanced Entry needs six complete three-minute paths and a one-minute gap. Incomplete data leaves Summit rules in effect. The Pressure source cannot signal again while it holds a position.">${status}</span>
+    <span>All-in · gross P&amp;L on closed trades</span></div>
+    <div class="summitGrid">${cards.join("")}</div>`;
+}
+
+function renderRefused(cd) {
+  const el = $("refused"); if (!el) return;
+  const rows = (cd && cd.refused) || [], n = (cd && cd.refused_n) || rows.length;
+  if (!n) { el.hidden = true; return; }
+  const esc = (x) => String(x == null ? "" : x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const sig = rows.map(r => r.time + r.book + r.side + r.why).join("|") + n;
+  if (el._sig === sig) { el.hidden = false; return; }
+  el._sig = sig;
+  el.innerHTML = `<b class="ref-n">${n}</b><span class="ref-h">signal${n === 1 ? "" : "s"} not taken today</span><ul>` +
+    rows.slice().reverse().map(r => `<li><span class="ref-t">${esc((r.time || "").slice(0, 5))}</span>` +
+      `<span class="ref-b">${esc(REF_BOOK[r.book] || r.book)}</span>` +
+      `<span class="ref-s ${r.side === "CE" ? "ce" : "pe"}">${r.side === "CE" ? "CALL" : r.side === "PE" ? "PUT" : ""} ${esc(r.strike || "")}</span>` +
+      `<span class="ref-w">${esc(refWhy(r.why))}</span></li>`).join("") + `</ul>`;
+  el.hidden = false;
 }
 
 // Sound and the on-screen flash for a trade of the account (ENTRY, EXIT) and the day's learning: never for ARMED,
@@ -1785,7 +2020,12 @@ function tapeSound(s) {
   for (const e of fresh.slice(-3)) {
     const m = /= ([+-])([\d.]+) pts/.exec(e.x);
     const kind = e.k === "PREMIUM" ? "premium" : e.k === "ENTRY" ? "entry" : e.k === "LEARN" ? "learn" : (m && m[1] === "+" && +m[2] > 0 ? "win" : "loss");
-    setTimeout(() => { sfx(kind); tradeFlash(e, kind); }, at);
+    // 15 Dec (owner: "the sound does not play sometimes when another tab of browser is open ... played with priority"):
+    // a browser holds back the timers of a tab that is not in front (by a second, and by up to a minute once it has
+    // been hidden for a while), so a cue started by a timer came late or not at all. The cue is now handed to the audio
+    // clock at once, which a hidden tab does not slow down; only the banner, which nobody can see then, waits on a timer.
+    sfx(kind, at);
+    if (at) setTimeout(() => tradeFlash(e, kind), at); else tradeFlash(e, kind);
     at += kind === "premium" ? 4400 : kind === "entry" ? 3200 : 1700;      // the two recorded alarms are 4.2 s and 3.0 s
   }
 }
@@ -1817,7 +2057,7 @@ function audioCtx() {
 }
 // One note: t0 ms from now, freq Hz (gliding to freq*(1+slide)), ms long; decay 0 = sustain, 1 = fades out by the end.
 function voice(t0, freq, ms, type = "square", gain = .5, { decay = 1, slide = 0, vibHz = 0, vib = 0 } = {}) {
-  const c = audioCtx(), o = c.createOscillator(), g = c.createGain(), T = ms / 1000, t = c.currentTime + t0 / 1000;
+  const c = audioCtx(), o = c.createOscillator(), g = c.createGain(), T = ms / 1000, t = c.currentTime + (t0 + sfxDelay) / 1000;
   o.type = type; o.frequency.setValueAtTime(freq, t);
   if (slide) o.frequency.linearRampToValueAtTime(freq * (1 + slide), t + T);
   if (vib && vibHz) {
@@ -1865,16 +2105,29 @@ function loadAlarms() {
       .then(b => audioCtx().decodeAudioData(b)).then(buf => { alarmBuf[k] = buf; }).catch(() => { alarmBuf[k] = null; });
   }
 }
-function playAlarm(kind) {
+function playAlarm(kind, delay = 0) {
   const buf = alarmBuf[kind];
   if (!buf || buf === "loading") return false;
   const c = audioCtx(), src = c.createBufferSource(), g = c.createGain();
-  src.buffer = buf; g.gain.value = 1.0; src.connect(g); g.connect(c.destination); src.start();
+  src.buffer = buf; g.gain.value = 1.0; src.connect(g); g.connect(c.destination); src.start(c.currentTime + delay / 1000);
   window.__lastAlarm = { kind, at: Date.now(), seconds: buf.duration };
   return true;
 }
 SFX.premium = () => { for (let i = 0; i < 4; i++) { voice(i * 380, hz("A5"), 190, "square", .6, { decay: .1 }); voice(i * 380 + 190, hz("E6"), 190, "square", .6, { decay: .1 }); } };
-function sfx(kind) { if (!sound || !SFX[kind]) return; try { if (!playAlarm(kind)) SFX[kind](); } catch (e) { } }
+let sfxDelay = 0;          // ms from now at which the cue being built starts (read by voice())
+function sfx(kind, delay = 0) {
+  if (!sound || !SFX[kind]) return;
+  try { if (!playAlarm(kind, delay)) { sfxDelay = delay; try { SFX[kind](); } finally { sfxDelay = 0; } } } catch (e) { }
+}
+// 15 Dec: keep the page able to sound while it is not in front. (1) A browser may suspend the audio of a hidden tab:
+// wake it whenever the tab is hidden or shown and every 20 s. (2) A browser may freeze a background tab to save memory,
+// which stops the data and the sound together; it does not freeze a page that holds a lock, so the page holds one for
+// as long as it is open. Neither can beat a muted tab or a closed browser: the engine's own speaker cue (apex/audio.py)
+// is the one that does not depend on the browser at all.
+function keepAudioAwake() { try { if (sound && actx && actx.state !== "running") { const p = actx.resume(); if (p && p.catch) p.catch(() => { }); } } catch (e) { } }
+document.addEventListener("visibilitychange", keepAudioAwake);
+setInterval(keepAudioAwake, 20000);
+try { if (navigator.locks && navigator.locks.request) navigator.locks.request("apex-dashboard-awake", { mode: "shared" }, () => new Promise(() => { })); } catch (e) { }
 
 // 6 Dec: a browser will not play any sound after a reload until the page has had one click or key press. The button
 // used to read "Sound on" all the same and the cues were silently dropped; now it says so until the page is unlocked.
@@ -1909,7 +2162,8 @@ async function primeState() {
     const r = await fetch("/api/state", { cache: "no-store" }); if (!r.ok) return;
     const d = await r.json();
     if (S || !d || !d.now) return;
-    noteAges(d); S = d; render(S); checkStale();
+    noteAges(d); S = d; checkStale();
+    try { render(S); } finally { window.ApexInsights?.update(S); }
   } catch (e) { /* the socket will bring the state */ }
 }
 loadInstruments().then(() => { connectTicks(); connectState(); primeState(); requestAnimationFrame(frame); });

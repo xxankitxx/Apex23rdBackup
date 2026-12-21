@@ -220,6 +220,9 @@ def lines(day, account="conductor", paper_dir=None):
             return "the bench"
         if why.startswith("account rule"):
             return "the delta line"
+        if why.startswith("summit:"):                 # 16 Dec: one line per summit rule, not one bucket for all fourteen
+            import re
+            return ("summit: " + re.sub(r"\s+", " ", re.sub(r"\(.*?\)|[-+]?\d[\d.,]*", "", why[7:])).strip(" ,"))[:60]
         return why.split(":")[0][:40]
     why_blk = Counter(_blk(r.get("why")) for r in rows if r.get("event") == "rule_block")
     if why_blk:

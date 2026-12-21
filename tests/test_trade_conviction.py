@@ -65,10 +65,12 @@ def test_live_holding_status_ratchets():
     assert st["status_tag"] == "EARLY CUSHION ARMED (+0.5%)"
     assert st["status_tone"] == "cyan"
 
-    # Test Breakeven locked
+    assert "loss" in st["live_msg"] and "protected" not in st["live_msg"]
+
+    # Test gross breakeven trigger
     pos["rules"] = {"floor_kind": "BREAKEVEN", "floor_px": 102.0}
     st = get_live_holding_status(pos, 109.0)
-    assert st["status_tag"] == "BREAKEVEN LOCKED (+2.0%)"
+    assert st["status_tag"] == "BREAKEVEN TRIGGER (+2.0%)"
 
     # Test Runner Lock
     pos["rules"] = {"floor_kind": "RUNNER_LOCK", "floor_px": 122.0}
@@ -80,7 +82,7 @@ def test_live_holding_status_ratchets():
     # Test Stall Lock
     pos["rules"] = {"floor_kind": "STALL_LOCK", "floor_px": 107.5}
     st = get_live_holding_status(pos, 107.6)
-    assert st["status_tag"] == "STALL DETECTED · HARVEST NOW"
+    assert st["status_tag"] == "MOMENTUM STALLED"
     assert st["status_tone"] == "amber"
 
 

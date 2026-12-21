@@ -48,7 +48,33 @@ STATE_BYTES = 2 * 1024 * 1024
 NIFTY = "NIFTY"
 STRIKE_STEP = 50
 LOT_SIZE = 65              # verified NSE contract master Oct–Dec 2026; re-check on lot revisions
-FREEZE_QTY = 3510          # NSE/FAOP/76693 from 5 Oct 2026 (paper: informational)
+# NSE/FAOP/77189 (2 Nov 2026). Orders must also be whole lots.
+FREEZE_QTY = (1800 // LOT_SIZE) * LOT_SIZE
+
+
+def freeze_qty(day=None):
+    """Largest lot-aligned NIFTY slice. Preserve the October study schedule."""
+    if day is not None and "2026-10-05" <= str(day)[:10] < "2026-11-02":
+        return (3510 // LOT_SIZE) * LOT_SIZE  # NSE/FAOP/76693
+    return FREEZE_QTY
+
+
+def slices(qty, day=None):
+    return -(-qty // freeze_qty(day))
+
+
+def all_in_lots(cash, price):
+    """Whole lots using paise for exact tick-boundary arithmetic."""
+    price_paise = round(price * 100)
+    if price_paise <= 0:
+        return 0
+    # Ordinary prices are paise. Preserve higher precision if an adapter
+    # supplies an average fill rather than a single tick.
+    if abs(price * 100 - price_paise) > 1e-7:
+        return int(cash / (price * LOT_SIZE))
+    return int(round(cash * 100) // (price_paise * LOT_SIZE))
+
+
 WEEKLY_BAND = 12           # subscribe weekly ATM ± 12 strikes (both rights)
 NEXTWEEK_BAND = 4          # next-week ATM ± 4 strikes
 HERO_BAND = 2              # ATM ± 2 = the ten hero contracts (depth)
@@ -412,6 +438,32 @@ REGIME_SAME_SIDE_FROM = "2026-12-02"
 # 2 Dec evening (owner: "Yes, add it"): noise_brk is the account's fourth book from this day (conductor.v4_books).
 # Off: "9999-12-31".
 REGIME_NOISE_FROM = "2026-12-03"
+# 15 Dec evening (owner: "Add conductor_summit as my live account. Move all the others to shadow accounts"; docs/146):
+# from this session day the live account ("conductor") trades as conductor_summit (apex/engine/summit.py): the four
+# books + the filler spot_pb45, the account's own admission, fourteen more rules. The account as it was until 15 Dec
+# runs on as the shadow conductor_four; conductor_alpha (docs/142) is a shadow too.
+# Off: "9999-12-31" (the live account is conductor_four's twin again from the next start).
+# APEX_SUMMIT_FROM lets a replay of an older tape run the summit account as its live account.
+SUMMIT_FROM = os.environ.get("APEX_SUMMIT_FROM") or "2026-12-16"
+# 16 Dec, 13:40 (owner: "Switch it off"): rules of the LIVE summit account that are off, each from its session day.
+# iv_line (the Leader refused when its option's volatility is under 15.0): on the first live day volatility sat near
+# 13.4 all session, so the rule kept the Leader out of the account entirely; it refused a +17.4 % and a -6.5 % trade.
+# Earlier days, the study (research/summit16dec/parity.py) and conductor_alpha keep the rule: they are records.
+# 17 Dec: dated 17 Dec, not 16 Dec. On 16 Dec the rule was live until 13:40 and refused both Leader signals of the
+# day; none came after 13:40. Dated the 16th, an offline twin of that day takes the 12:01 put and no longer matches
+# the live book. Names must be rules of the account (summit.SUMMIT_RULES or "late_take"): the day's first log warns.
+SUMMIT_RULES_OFF = {"iv_line": "2026-12-17"}
+# 17 Dec evening (owner: "Don't add the volatility rule at all. Make that conductor live which has the least number of
+# loss trades and least number of losing days but maximum profits"; docs/147, research/rest17dec/pick.py): of 150
+# accounts without the volatility rule on 40 taped days, the pick is the live account plus two things, from 18 Dec:
+#  1. rest_brk: the Breakout book gives the account no trade for 60 minutes after the account lost in a Breakout trade.
+#  2. the level-rejection check (no re-entry on a side within 5 index points of a losing trade's level for 45 min)
+#     works for every book except the Leader, as every study assumed; until 17 Dec it reached only the Opening range.
+# Taped days, hindsight: 62 lost of 215 (was 64 of 219), 34 days up / 6 down (same), worst day -22 % (was -37 %),
+# sum of day results +3581 % (was +3666 %). The owner means to leave it unchanged for 15-20 sessions.
+# Off: date either one "9999-12-31". The account as it traded on 17 Dec runs on as the shadow conductor_s17.
+SUMMIT_RULES_ON = {"rest_brk": "2026-12-18"}
+SUMMIT_LEVEL_ALL_FROM = "2026-12-18"
 # shadows that separate the three effects (all-in, like the books they are compared with):
 VARIANTS["edge_gate_only"] = dict(VARIANTS["spot_dual_lvl"], gt_min=EDGE_GT_MIN)
 VARIANTS["edge_bracket_only"] = dict(VARIANTS["spot_dual_lvl"], **_EDGE_EXIT)
@@ -649,6 +701,26 @@ VARIANTS["conductor_fl"] = dict(_G, conductor=True, shadow_policy="fl", twin=Tru
 # 13 Dec (owner: "Yes, add the shadow"; docs/132): conductor_c9s = the live account with c20_9s in the leader's place
 # (conductor.REGIME_SHADOW "c9s"). Shadow only: its record builds beside the real one.
 VARIANTS["conductor_c9s"] = dict(_G, conductor=True, shadow_policy="c9s", twin=True, raw_of="c20_9x")
+# 15 Dec (owner: "Yes, add shadow A"; docs/135): conductor_cxe = the live account with the leader's place chosen by the
+# kind of day: the live leader on an expiry day, c20_9s on every other day (conductor.REGIME_SHADOW "cxe"). Shadow only.
+VARIANTS["conductor_cxe"] = dict(_G, conductor=True, shadow_policy="cxe", twin=True, raw_of="c20_9x")
+# 15 Dec evening (owner: "Move all the others to shadow accounts"; docs/146): conductor_four = the live account exactly
+# as it traded until 15 Dec (the four books under regime_admit; conductor.REGIME_SHADOW "four"). conductor_alpha = the
+# four + the filler under the six rules of docs/142 (apex/engine/summit.py ALPHA_RULES). Shadows: their records build
+# beside the live account's, which is conductor_summit from SUMMIT_FROM.
+VARIANTS["conductor_four"] = dict(_G, conductor=True, shadow_policy="four", twin=True, raw_of="c20_9x")
+VARIANTS["conductor_alpha"] = dict(_G, conductor=True, shadow_policy="alpha", twin=True, raw_of="c20_9x")
+# 17 Dec evening: the Breakout rest and the level check for every book went LIVE from 18 Dec (SUMMIT_RULES_ON,
+# SUMMIT_LEVEL_ALL_FROM above). conductor_s17 = the live account exactly as it traded on 17 Dec (neither change; the
+# volatility rule off), a shadow, so the two changes are measured on live days (apex/engine/summit.py "s17").
+VARIANTS["conductor_s17"] = dict(_G, conductor=True, shadow_policy="s17", twin=True, raw_of="c20_9x")
+# 16 Dec (owner: "Build shadow book"; research/setups16dec): mem_brk = the owner's memory break. An option that fell 30 %
+# or more in the previous session and closes one of today's first five minutes back over that fall's top on 5 x volume
+# is bought; stop -10 %, +10 % locked once +15 % is touched, out after 60 minutes; one trade a day
+# (apex/engine/council/mem_brk.py; levels from data/learning/fall_levels.json, research/conductor/fall_levels.py).
+# Two years of real minute bars: 88 days, +6.9 % a trade, but 2026 H1 lost and the 40 recorded days were 6 up 7 down.
+# Shadow only, in no pool.
+VARIANTS["mem_brk"] = dict(_G, council="mem_brk", twin=True)
 # 5 Dec (owner: "Yes, build it"; research/itm5dec): itm_vw = on expiry days, buy with the in-the-money call, the
 # in-the-money put and the future when all three sit on one side of their own VWAP (apex/engine/council/itm_vw.py).
 # 101 expiry days of real option minute bars: +1.05 % a trade, both halves up, 71 % of trades lost; it loses on normal
@@ -662,6 +734,35 @@ VARIANTS["ec_noise_brk"] = dict(_G, council="noise_brk_ec", twin=True)
 # option minute bars it made +0.76 % a trade (both halves up); on the 29 recorded sessions about zero. Shadow only,
 # in no pool, registered LAST. Its band comes from data/learning/noise_band.json (research/conductor/noise_band.py).
 VARIANTS["noise_brk"] = dict(_G, council="noise_brk", twin=True)
+
+# The live launcher selects Entry + Plan + Pressure. Isolated research workers
+# choose their own controls. Membership and the 115-book crowd are unchanged.
+SUMMIT_LIVE_PARALLEL = (os.environ.get("APEX_SUMMIT_LIVE") == "entry_plan_pressure"
+                        and "APEX_SUMMIT_FEATURES" not in os.environ
+                        and "APEX_SUMMIT_COMPARISON" not in os.environ)
+SUMMIT_LIVE_BOOKS = ("conductor", "trial_summit", "trial_plan_pressure", "trial_entry")
+SUMMIT_ENTRY_COMPARISON = os.environ.get("APEX_SUMMIT_COMPARISON") == "entry"
+SUMMIT_COMPARISON = SUMMIT_ENTRY_COMPARISON or os.environ.get("APEX_SUMMIT_COMPARISON") == "1"
+SUMMIT_FEATURES = "entry_plan_pressure" if SUMMIT_LIVE_PARALLEL else os.environ.get("APEX_SUMMIT_FEATURES", "")
+SUMMIT_TRIALS = ("clock", "plan", "pressure", "clock_plan", "clock_pressure",
+                 "plan_pressure", "clock_plan_pressure")
+SUMMIT_FEATURE_SETS = SUMMIT_TRIALS + ("entry", "entry_plan_pressure")
+if SUMMIT_ENTRY_COMPARISON:
+    SUMMIT_TRIALS = ("plan_pressure", "entry", "entry_plan_pressure")
+SUMMIT_ENTRY_ENABLED = SUMMIT_ENTRY_COMPARISON or "entry" in SUMMIT_FEATURES
+SUMMIT_AUXILIARY = ("edge_clock", "summit_turn", "trial_summit") + tuple("trial_" + t for t in SUMMIT_FEATURE_SETS)
+if SUMMIT_FEATURES and (SUMMIT_FEATURES not in SUMMIT_FEATURE_SETS or SUMMIT_COMPARISON):
+    raise ValueError("Select a single Summit feature set or comparison mode")
+if (SUMMIT_COMPARISON and not SUMMIT_ENTRY_COMPARISON) or "clock" in SUMMIT_FEATURES:
+    VARIANTS["edge_clock"] = dict(VARIANTS["apex_edge"], twin=True)
+if SUMMIT_COMPARISON or "pressure" in SUMMIT_FEATURES:
+    VARIANTS["summit_turn"] = dict(VARIANTS["rev_fbreak"], council="summit_turn")
+if SUMMIT_COMPARISON:
+    for _trial in SUMMIT_TRIALS:
+        VARIANTS["trial_" + _trial] = dict(VARIANTS["conductor_s17"], shadow_policy="summit")
+elif SUMMIT_LIVE_PARALLEL:
+    for _account in SUMMIT_LIVE_BOOKS[1:]:
+        VARIANTS[_account] = dict(VARIANTS["conductor_s17"], shadow_policy="summit")
 CHAMPION_DEFAULT = "c20_9x"  # 1 Nov (owner): back from c20_9t after its 8-day replay; before: c20_9t (31 Oct, never live), t28_gap (29 Oct 11:40), t28_cheap (29 Oct morning), t28_gap (28 Oct evening), lvl_trail_re (28 Oct), edge_gate_trail and edge_gate_only (27 Oct), spot_dual_lvl (D-142), edge_gate_trail and edge_gate_only (27 Oct), spot_dual_lvl (D-142)
 # D-124 (owner, 20 Oct 16:16: "Apply spot_dc12_t12 thoroughly on my code"): the champion is the owner's choice.
 # learning.load_state applies it ONCE to an existing state (the champion lives in data/learning/state.json,
@@ -761,7 +862,10 @@ NSE_HOLIDAYS = {
     "2026-04-03", "2026-04-14", "2026-05-01", "2026-05-28", "2026-06-26",
     "2026-09-14", "2026-10-02", "2026-10-20", "2026-11-10", "2026-11-24",
     "2026-12-25",
+    "2027-01-26",  # NSE Jan 2027 NIFTY future expires on 25 Jan. Partial 2027 calendar.
 }
+# Only a full verified year's schedule can satisfy the coverage check.
+NSE_COMPLETE_CALENDARS = frozenset({2026})
 NSE_HOLIDAYS_EXTRA = set()  # add ad-hoc closures here as "YYYY-MM-DD"
 
 _MONTHS = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -894,8 +998,7 @@ def mins(t) -> int:
 
 def holiday_coverage_gaps(now: datetime) -> list:
     """Years between today and the farthest expiry the feed uses (next-week weekly,
-    near-month futures) that have NO entry in NSE_HOLIDAYS (C-60). An uncovered year
-    means expiry dates there are computed as if no holiday existed."""
+    near-month futures) missing a verified complete trading calendar (C-60)."""
     today = now.date()
     ends = [today]
     try:
@@ -907,7 +1010,7 @@ def holiday_coverage_gaps(now: datetime) -> list:
     except Exception:
         pass
     have = {h[:4] for h in NSE_HOLIDAYS}
-    return [y for y in range(today.year, max(ends).year + 1) if str(y) not in have]
+    return [y for y in range(today.year, max(ends).year + 1) if y not in NSE_COMPLETE_CALENDARS or str(y) not in have]
 
 
 # ── self-check (D-073): a mis-typed number fails preflight, not the session ─────
@@ -938,6 +1041,8 @@ VARIANT_MODES = ("gap_star", "exit_book", "spike", "random", "momentum", "spot_d
 def validate() -> list:
     """Returns a list of problems; empty = the configuration is coherent."""
     bad = []
+    if os.environ.get("APEX_SUMMIT_LIVE") not in (None, "0", "entry_plan_pressure"):
+        bad.append("APEX_SUMMIT_LIVE must be 0 or entry_plan_pressure")
     need = ("m_star", "s_star", "L_star", "d_star")
     for name, p in VARIANTS.items():
         unknown = sorted(set(p) - VARIANT_KEYS)

@@ -2,6 +2,52 @@
 import math
 
 
+def summit_commentary(out, position, ctx, conductor):
+    """Describe only the live paper lead. The separate directional panel has no authority."""
+    out["summit"] = True
+    h, mode = out.get("hold") or {}, out.get("mode")
+    if mode in ("OFF", "PAUSED", "STOOD_DOWN", "PENDING") or h.get("stale"):
+        out["commentary"] = " ".join(out.get("lines") or [])
+        if mode == "PENDING":
+            out["commentary"] += " The next eligible print must confirm the fill. The account is still flat."
+        return
+    if position:
+        policy = {"premium": "the premium exit plan", "structure": "the expiry structure exit plan"}.get(
+            position.get("exit_plan"), "the source book’s exit rules")
+        parts = [f"Summit is managing this trade under {policy}."]
+        if h.get("exit_pending") or h.get("exit_requested") or mode == "EXITING":
+            parts.append("An exit is pending. The closing price is still unknown.")
+        elif position.get("pressure_at") is not None:
+            parts.append("Opposing pressure triggered an exit check. It needs a new quote with enough bid depth for the full position within five seconds.")
+        else:
+            parts.append("A new opposing reversal can also trigger an early exit if the bid is below the entry ask and at least two of Bank Nifty, Fin Nifty and the heavyweight basket move against the trade.")
+        if h.get("earned_floor_pct") is not None:
+            parts.append(f"The active floor is {h['earned_floor_pct']:+.1f}%. The fill can be worse.")
+        out["lines"] = [s for s in out.get("lines", []) if not s.startswith(
+            ("Directive:", "Target probabilities", "My floor is above", "Nothing says sell", "I sell at the first"))]
+    else:
+        parts = []
+        if mode == "WAITING" and "Waiting for an eligible" in out.get("headline", ""):
+            out["headline"] = "No eligible entry yet. Summit is monitoring the source books."
+        peer = ctx.get("summit_peers") or {}
+        moves = [f"{name} {peer[k]*100:+.2f}%" for k,name in
+                 (("bank","Bank Nifty"),("fin","Fin Nifty"),("basket","heavyweights"))
+                 if peer.get(k) is not None and (k!="basket" or (peer.get("coverage") or 0)>=.70)]
+        if moves:
+            parts.append("One-minute moves show " + ", ".join(moves) + ".")
+        if len(moves)<2:
+            parts.append("Fewer than two fresh peer readings are available. The original Summit rules can still take a trade.")
+        else:
+            parts.append("The lead checks eligible triggers for a weak premium response or an opposing reversal, adverse moves in at least two peers and weak historical paths. All three are needed to reject the entry.")
+        parts.append("Without enough option history or full-size quotes, the original entry decision stands.")
+        recent = list(getattr(conductor, "refused", ()) or ())
+        if recent:
+            r = recent[-1]
+            parts.append(f"The last skipped signal came from {r.get('book')} at {r.get('time')} because {r.get('why')}.")
+        out["lines"] = [s for s in out.get("lines", []) if s != "flat: no eligible trigger"]
+    out["commentary"] = " ".join(parts)
+
+
 def paragraph(v, account_reason=None):
     mode = v.get('mode', 'OFF')
     h, tr = v.get('hold') or {}, v.get('trigger') or {}

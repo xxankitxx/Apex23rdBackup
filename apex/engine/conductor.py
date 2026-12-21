@@ -34,7 +34,25 @@ import re
 from datetime import datetime
 
 from .. import config
-from . import avwap, paper, rules
+from . import avwap, paper, rules, summit
+
+_SCALAR_TYPES = frozenset((int, float, str, bool, type(None)))
+
+
+def _copy_position(source):
+    """Deep-copy a fill without recursively visiting hundreds of immutable fields per account."""
+    photo = source.get("weather_trig")
+    if type(photo) is not dict or not all(type(k) is str for k in photo):
+        return copy.deepcopy(source)
+    # Each account gets a separate dict. Deep-copy nested evidence with the
+    # same memo as the rest of the position to retain any internal aliases.
+    snapshot = photo.copy()
+    memo = {id(photo): snapshot}
+    for k, v in photo.items():
+        if type(v) not in _SCALAR_TYPES:
+            snapshot[k] = copy.deepcopy(v, memo)
+    return copy.deepcopy(source, memo)
+
 
 POOL = os.environ.get("APEX_POOL_FILE") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                                         "rules", "pool.json")   # APEX_POOL_FILE: a test / smoke pool
@@ -302,11 +320,18 @@ class Conductor:
         self.members = sorted(ents, key=lambda e: priority_key(e, self.order))
         self.guards = active_guards(self.pool, day, self.asof)   # 16 Nov: live guards, one more rule for a whole tier
         self._rows, self._in_step = [], False          # 16 Nov (review): the step's log rows, written in one append
+        self._keep_log_open = False
+        self._log_handle = None
         self.reason = "pool empty" if not self.members else "flat: no eligible trigger"
         self.log_dir = log_dir if log_dir is not None else config.PAPER_DIR
         self._reason_t = None
         self.events = 0
         self.recent = collections.deque(maxlen=5)    # 13 Nov: the voice's last events (display only)
+        # 16 Dec (owner: "I don't see any leader getting fired"): a refused signal made no sound and left no trace on
+        # the screen, so a day of refusals looked like a day of no signals. Today's refusals, for the account panel
+        # (display only). Read back from the day's log after a restart.
+        self.refused = []
+        self._load_refused()
 
     # ── log ────────────────────────────────────────────────────────────────
     def describe(self):
@@ -347,16 +372,81 @@ class Conductor:
                            + ("in" if ok else "OUT") + " · " + why)
         return out
 
+    REFUSED_MAX = 200
+
+    NOT_TAKEN = ("rule_block", "occupied", "pending")     # log events that are a pool signal the account did not take
+
+    def _note_refused(self, row):
+        """one signal the account did not take into the day's list (display only, never raises): time, book, side,
+        strike, why. 17 Dec: a signal that came while the account was in another trade is listed too (the owner could
+        not see the Opening range put of 16 Dec 12:21 anywhere), and two signals on different strikes are two lines."""
+        try:
+            key = str(row.get("key") or "").split("|")
+            why = row.get("why")
+            if row.get("event") == "occupied":
+                why = f"account already in a trade (via {row.get('by') or 'another book'})"
+            elif row.get("event") == "pending":
+                why = f"account was buying another signal (of {row.get('by') or 'another book'})"
+            new = {"time": row.get("time"), "t": row.get("t"), "book": row.get("book"),
+                   "side": key[-1] if key and key[-1] in ("CE", "PE") else None,
+                   "strike": key[-2] if len(key) >= 2 else None, "why": str(why or "")[:200]}
+            last = self.refused[-1] if self.refused else None
+            if (last and last["book"] == new["book"] and last["side"] == new["side"] and last["why"] == new["why"]
+                    and last["strike"] == new["strike"]
+                    and new["t"] is not None and last.get("t") is not None and float(new["t"]) - float(last["t"]) < 60.0):
+                return                                  # the same refusal repeating on the next steps is one line
+            self.refused.append(new)
+            del self.refused[:-self.REFUSED_MAX]
+        except Exception:                               # noqa: BLE001
+            pass
+
+    def _load_refused(self):
+        try:
+            if not self.log_dir:
+                return
+            p = os.path.join(self.log_dir, f"{self.name}_{self.day}.jsonl")
+            if not os.path.exists(p):
+                return
+            with open(p, encoding="utf-8") as fh:
+                for line in fh:
+                    if any(f'"{e}"' in line for e in self.NOT_TAKEN):
+                        try:
+                            row = json.loads(line)
+                        except ValueError:
+                            continue
+                        if row.get("event") in self.NOT_TAKEN:
+                            self._note_refused(row)
+        except Exception:                               # noqa: BLE001
+            self.refused = []
+
     def _log(self, ctx, event, **kw):
         row = {"t": ctx.get("now_s"), "time": ctx["now_dt"].strftime("%H:%M:%S") if ctx.get("now_dt") else None,
                "event": event}
         row.update(kw)
         self.events += 1
-        if event != "flat":
+        if event in self.NOT_TAKEN:
+            self._note_refused(row)
+        if event not in ("flat", "summit"):      # 16 Dec: "summit" is the check's own record, not an event to show
             self.recent.append({k: row.get(k) for k in ("time", "event", "book", "key", "why", "reason", "ret_pct")})
         if self.log_dir:
             self._rows.append(json.dumps(row, default=str))
             if not self._in_step:                       # a row logged outside a step is written at once
+                self._flush()
+
+    def _close_handle(self):
+        fh, self._log_handle = self._log_handle, None
+        if fh is not None:
+            try:
+                fh.close()
+            except OSError:
+                pass
+
+    def keep_log_open(self, enabled):
+        """Only the running live engine owns a file for the session. Other callers keep one-shot appends."""
+        self._keep_log_open = enabled
+        if not enabled:
+            self._close_handle()
+            if self._rows:  # last chance to write a batch retried after a sharing violation
                 self._flush()
 
     def _flush(self):
@@ -366,9 +456,20 @@ class Conductor:
         if not rows or not self.log_dir:
             return
         try:
-            with open(os.path.join(self.log_dir, f"{self.name}_{self.day}.jsonl"), "a", encoding="utf-8") as fh:
-                fh.write("\n".join(rows) + "\n")
+            path = os.path.join(self.log_dir, f"{self.name}_{self.day}.jsonl")
+            batch = "\n".join(rows) + "\n"
+            if self._keep_log_open:
+                fh = self._log_handle
+                if fh is None or fh.closed or fh.name != path:
+                    self._close_handle()
+                    fh = self._log_handle = open(path, "a", encoding="utf-8")
+                fh.write(batch)
+                fh.flush()   # one visible append per step, never defer the audit trail
+            else:
+                with open(path, "a", encoding="utf-8") as fh:
+                    fh.write(batch)
         except OSError:
+            self._close_handle()
             self._rows = (rows + self._rows)[-2000:]    # a locked file: the rows wait for the next step's append
 
     def _standing_reason(self, ctx, text):
@@ -386,7 +487,18 @@ class Conductor:
         Whatever the step logs is written in one append when it ends (see _flush)."""
         self._in_step = True
         try:
-            return self._step(cb, books, ctx)
+            if not config.SUMMIT_LIVE_PARALLEL or self.name not in config.SUMMIT_LIVE_BOOKS:
+                return self._step(cb, books, ctx)
+            before, closed = cb.pos, len(cb.trades)
+            result = self._step(cb, books, ctx)
+            # A close and a new entry can share one step. The result alone may
+            # mention only the second event. Capture each account's own fills.
+            if cb.pos is not before and cb.pos is not None:
+                cb.pos["live_buy"] = _live_depth(self.name, cb.pos, ctx, "buy")
+            for i in range(closed, len(cb.trades)):
+                t = cb.trades[i]
+                t["live_sell"] = _live_depth(self.name, t, ctx, "sell")
+            return result
         finally:
             self._in_step = False
             self._flush()
@@ -425,6 +537,8 @@ class Conductor:
             exited = self._follow(cb, books, ctx)
             if exited is None and ctx.get("risk_only"):
                 exited = self._risk_exit(cb, books, ctx, held_by)                # 16 Nov (review): no underlying price
+            if exited is None:
+                exited = self._own_exit(cb, books, ctx, held_by)                 # 15 Dec: the account's own exit rule
             if exited is None and fired:
                 exited, chosen = self._takeover(cb, books, ctx, fired, reg, held_by)   # 16 Nov (docs/65)
             if exited is None:
@@ -532,21 +646,31 @@ class Conductor:
         ok, why = cache[k]
         return None if ok else why
 
-    def _sale_price(self, ctx, pos):
+    def _sale_price(self, ctx, pos, require_depth=False):
         """(price, quote row) at which the account can leave `pos` NOW, or (None, row): the held option's bid when the
         chain has one, else its last traded price, and only from a quote no older than config.EXIT_QUOTE_STALE_S.
         16 Nov (review): a take-over happens on a move, usually against the filler's side, and the last print can
         predate that move; the bid is what an immediate sale gets."""
         o = (ctx.get("by_key") or {}).get(pos["key"])
-        if not (o is not None and o.get("ltp") and o.get("age") is not None and o["age"] <= config.EXIT_QUOTE_STALE_S):
+        if not (o is not None and o.get("ltp") and o.get("age") is not None and 0 <= o["age"] <= config.EXIT_QUOTE_STALE_S):
             return None, o
         ltp = float(o["ltp"])
+        if not math.isfinite(ltp) or ltp <= 0:
+            return None, o
         try:
             bid = float(o.get("bid") or 0.0)
         except (TypeError, ValueError):
             bid = 0.0
+        from .summit_entry import visible_bid
+        swept = visible_bid(ctx, o, pos.get("qty", 0))
+        if swept is not None:
+            return swept, o
+        if require_depth and ("entry_snap" in ctx or "_m" in ctx):
+            return None, o
+        # Emergency flattening must still run on a lost depth feed. The
+        # independent depth ledger explicitly withholds its estimate then.
         # a bid under half the last price is a resting junk order or a torn quote, not what a sale would get
-        return (bid if bid >= 0.5 * ltp else ltp), o
+        return (bid if math.isfinite(bid) and bid >= 0.5 * ltp else ltp), o
 
     def _takeover(self, cb, books, ctx, fired, reg, held_by):
         """16 Nov (owner: "apply more books when the system is idle"; docs/65). The account holds a FILLER's trade
@@ -589,9 +713,9 @@ class Conductor:
             ok = ready
         m = ok[0][0]
         source = books[m["book"]].pos
-        px, o = self._sale_price(ctx, pos)
+        px, o = self._sale_price(ctx, pos, require_depth=True)
         if px is None:
-            self._log(ctx, "takeover_skipped", book=held_by, to=m["book"], key=pos["key"], why="no fresh quote on the held option")
+            self._log(ctx, "takeover_skipped", book=held_by, to=m["book"], key=pos["key"], why="no fresh full-size quote on the held option")
             return None, None
         if _since(self.day, "2026-11-18"):
             available = cb.capital + (px - pos["entry"]) * pos["qty"]
@@ -647,6 +771,11 @@ class Conductor:
         self.reason = f"flat: left {held_by}'s trade, no underlying price"
         return ("exit", closed)
 
+    def _own_exit(self, cb, books, ctx, held_by):
+        """An exit the ACCOUNT decides while the source book still holds. None here; AdaptiveConductor's summit policy
+        has one (the 14:00 take). Returns ("exit", trade) or None; the source book keeps its own position."""
+        return None
+
     def admit(self, m, pe, cb, books, ctx):
         """An account-level yes/no on a pool trigger: None admits it, a text refuses it (logged as rule_block). The live
         Conductor admits everything here (returns None); AdaptiveConductor (shadow accounts) overrides it."""
@@ -699,16 +828,23 @@ class Conductor:
 
     def _open(self, cb, spos, ctx, own):
         px = float(spos["entry"])
-        lots = int(cb.capital // (px * config.LOT_SIZE))   # all-in on every trade (owner), the Conductor's own capital
+        lots = config.all_in_lots(cb.capital, px)   # all-in on every trade (owner), the Conductor's own capital
         if lots < 1:
             cb.blocked = f"premium ₹{px:.1f} unaffordable"
             return None
-        pos = copy.deepcopy(spos)
+        pos = _copy_position(spos)
         pos.pop("pending", None)
         qty = lots * config.LOT_SIZE
-        pos.update({"lots": lots, "qty": qty, "slices": -(-qty // config.FREEZE_QTY),
+        pos.update({"lots": lots, "qty": qty, "slices": config.slices(qty, self.day),
                     "src": own["book"], "rule": own.get("rule"), "standing": own.get("standing"),
                     "tier": int(own.get("tier") or 1)})
+        # A separate same-size mark for the account, never copied at the source's size.
+        from .summit_entry import visible_fill
+        quote = (ctx.get("by_key") or {}).get(pos["key"])
+        pos["depth_buy"] = visible_fill(ctx, quote, qty, buy=True) if quote else None
+        if config.SUMMIT_LIVE_PARALLEL and self.name in config.SUMMIT_LIVE_BOOKS:
+            from . import summit_net
+            pos["funded"] = summit_net.buy(cb, ctx, quote, pos)
         cb.pos = pos
         if pos.get("episode") is not None:
             cb.fired_episodes.add(pos["episode"])
@@ -719,7 +855,7 @@ class Conductor:
         src = books.get(pos.get("src"))
         spos = src.pos if src is not None else None
         if spos and spos.get("t_in") == pos["t_in"] and spos.get("key") == pos["key"]:
-            for k in ("last", "peak_pts", "worst_pts", "best", "trail", "best_spot", "peak_bid", "stale_exit", "rules",
+            for k in ("last", "peak_pts", "best_prem", "peak_t", "worst_pts", "best", "trail", "best_spot", "peak_bid", "stale_exit", "rules",
                       "earned_floor_pct", "earned_floor_kind", "earned_floor_peak", "earned_floor_reason",
                       "gt_peak", "gt_peak_raw", "gt_peak_t"):
                 if k in spos:
@@ -754,7 +890,9 @@ class Conductor:
             pos["stale_exit"] = False
         else:
             px, reason = float(t["exit"]), t["reason"]
-            for k in ("stale_exit", "exit_fill_delay_s", "exit_trigger_px"):
+            if t.get("t_out", ctx["now_s"]) != ctx["now_s"]:
+                pos["late_source_exit"] = True
+            for k in ("stale_exit", "exit_fill_delay_s", "exit_trigger_px", "exit_trigger_t"):
                 if k in t:
                     pos[k] = t[k]
         pos.pop("pending", None)
@@ -821,6 +959,12 @@ REGIME_NOISE_FROM = config.REGIME_NOISE_FROM
 def v4_books(day):
     """the V4 account's books on a session day: the three, and noise_brk from REGIME_NOISE_FROM."""
     return REGIME_V4_BOOKS + ((REGIME_NOISE_BOOK,) if str(day) >= REGIME_NOISE_FROM else ())
+
+
+def account_books(day):
+    """the books the LIVE account trades on a session day, for the screens that mark "one of the account's own books":
+    the four, and from config.SUMMIT_FROM the filler too (16 Dec, review: a filler trade read as an outsider's)."""
+    return v4_books(day) + ((summit.FILL,) if str(day) >= summit.FROM else ())
 
 
 ONLY_POOL = {"fadeonly": ("fade20", "fade60"), "normal_duo": ("t28_fwd", "t28_fill"),
@@ -1124,7 +1268,28 @@ LEADER_SWAP = {"ts": lambda lead: "ts_c20_9y", "alt": lambda lead: ALT_LEADER.ge
 # 13 Dec (owner: "Yes, add the shadow"; docs/132): "c9s" = the live account with c20_9s in the leader's place. The only
 #         change of the ten-agent study that beat today's four on all 36 days, on the 10 live days and with charges;
 #         in-sample (c20_9s made 3 Nov) and weaker on days 19-36. Judge it on new live days by the 7-test standard.
-REGIME_SHADOW = {"cy": {"lead": "c20_9y"}, "p1": {"extra": ("p02_top1",)}, "fl": {}, "c9s": {"lead": "c20_9s"}}
+# 15 Dec (owner: "Yes, add shadow A"; docs/135): "cxe" = the leader's place by the kind of day. A contract that expires
+#         today is the live leader's, as in the live account; on every other day the place is c20_9s's. Both books sit
+#         in the pool and regime_admit turns away the one whose day it is not. In-sample on the 36 taped days (rule A of
+#         docs/135: better than today's four on all 36 days, the last 18, the 10 live days and with charges; without
+#         its best three days the lead is 1.07 times). Judge it on new live days by the 7-test standard.
+# 15 Dec evening (owner: "Move all the others to shadow accounts"; docs/146): "four" = the live account as it traded
+#         until 15 Dec, nothing changed (the live account itself is conductor_summit from config.SUMMIT_FROM).
+REGIME_SHADOW = {"cy": {"lead": "c20_9y"}, "p1": {"extra": ("p02_top1",)}, "fl": {}, "c9s": {"lead": "c20_9s"},
+                 "cxe": {"lead": "c20_9s", "live_lead_on_expiry": True}, "four": {}}
+# 15 Dec evening (docs/142, 145, 146): the summit policies. "summit" = the live account from config.SUMMIT_FROM
+# (live_conductor below); "alpha" = the shadow conductor_alpha. The pool's four books, then the filler spot_pb45 as
+# one more main-family row (last on a same-tick tie, as in the study); the account's own admission with the filler
+# let in; then apex/engine/summit.refuse. "summit" also sells a trade entered from 14:00 at the first +3 % from
+# minute 5 (Conductor._own_exit).
+SUMMIT_POLICIES = summit.POLICIES
+
+
+def shadow_kw(spec, day, trade):
+    """the lead= / extra= a REGIME_SHADOW account passes to regime_admit for this trade."""
+    if spec.get("live_lead_on_expiry") and _is_expiry_session(day, trade):
+        return {k: spec[k] for k in ("extra",) if k in spec}
+    return {k: spec[k] for k in ("lead", "extra") if k in spec}
 # 12 Dec (owner: "Yes, build both"; docs/129 section 6): "fl" = the live account with ONE more decision, the switch.
 # While it holds a trade that is not the leader's, the held option can be sold UNDER its entry price, and the leader
 # signals the OTHER side, it sells the held trade and takes the leader's (Conductor._takeover does the sale and the
@@ -1343,10 +1508,22 @@ def shadow_members(policy, members, order, day, name):
         return sorted(active_entries(load_pool(), V1_DAY, ""), key=lambda e: priority_key(e, order))
     if policy == "main":                                # 16 Nov (docs/65): the live pool's main family alone, no fillers
         return [m for m in ms if tier_of(m) == 1]
+    if policy in SUMMIT_POLICIES:                       # 15 Dec: the pool's main family, then the filler as one more row
+        main = [m for m in ms if tier_of(m) == 1]
+        more = [dict(row(summit.FILL, "the filler: only within 60 min after a losing Leader trade on that side (docs/141)"), tier=1)] \
+            if summit.FILL in order and all(m.get("book") != summit.FILL for m in main) else []
+        return main + more
     if policy in REGIME_SHADOW:                         # 12 Dec: the live pool, another leader or one more main-family book
         spec = REGIME_SHADOW[policy]
         new = spec.get("lead")
-        if new and new in order:
+        if new and new in order and spec.get("live_lead_on_expiry"):      # 15 Dec: both leaders, the twin right after
+            out = []
+            for m in (m for m in ms if m.get("book") != new):
+                out.append(m)
+                if m.get("book") == REGIME_V4_LEAD:
+                    out.append(dict(m, book=new, note=f"{name}: {new} takes the leader's place on days that are not expiry days (docs/135)"))
+            ms = out
+        elif new and new in order:
             ms = [dict(m, book=new, note=f"{name}: {new} in the place of {REGIME_V4_LEAD} (docs/128)") if m.get("book") == REGIME_V4_LEAD else m
                   for m in ms if m.get("book") != new]
         more = [dict(row(b, "one more main-family book (docs/128)"), tier=1) for b in spec.get("extra", ())
@@ -1392,7 +1569,7 @@ class AdaptiveConductor(Conductor):
     def __init__(self, day, book_order, policy, name, **kw):
         super().__init__(day, book_order, name=name, **kw)
         if policy not in ("sidelock", "whipsaw", "prexp", "fade", "fadeonly", "normal_duo", "regime", "xswitch", "rtfirst", "v1", "main", "candidate", "avwap") + tuple(GUARDS) + tuple(SHADOW_FILLERS) \
-                + tuple(LEADER_SWAP) + tuple(REGIME_SHADOW):
+                + tuple(LEADER_SWAP) + tuple(REGIME_SHADOW) + tuple(SUMMIT_POLICIES):
             raise ValueError(f"unknown shadow Conductor policy {policy!r}")
         self.policy = policy
         self.members = shadow_members(policy, self.members, self.order, day, name)
@@ -1409,6 +1586,18 @@ class AdaptiveConductor(Conductor):
         if self.policy == "regime":
             return ["REGIME-DECOUPLED account: c20 breakout on expiry days, t28_fwd + t28_fill on normal days. "
                     "One all-in position, source-owned exits, no forced takeover."]
+        if self.policy in SUMMIT_POLICIES:
+            out = summit.describe(self.policy, self.day)
+            if summit.FILL not in self.order:
+                out.append(f"SUMMIT: the filler {summit.FILL} is not a book of this engine; the account trades without it")
+            try:
+                n = len(summit.prev_ranges(summit.folder(), self.day))
+            except Exception:
+                n = 0
+            if n < summit.P["quiet_days"]:
+                out.append(f"SUMMIT: only {n} earlier day range(s) on file ({os.path.join(summit.folder(), 'ranges.json')}); "
+                           + ("the quiet-start rule is OFF today" if n == 0 else "the quiet-start rule uses those"))
+            return out
         if self.policy == "normal_duo":
             return ["SHADOW normal-session experiment: t28_fwd then t28_fill on a same-step tie; "
                     "one all-in position, source-owned exits, no forced takeover. "
@@ -1432,7 +1621,79 @@ class AdaptiveConductor(Conductor):
             if sd in self._tape:
                 self._tape[sd].append(1 if (t.get("pnl_rs") or 0.0) > 0 else 0)
 
+    def _own_exit(self, cb, books, ctx, held_by):
+        """15 Dec (docs/145 rule 14, agent 4's "late take"): the summit account sells a trade it ENTERED from 14:00,
+        from minute 5, the first time the option's bid is 3 % or more over the entry. Only on a fresh quote; never in
+        a blackout, on an unresolved position or while the source's own exit is already waiting for its print."""
+        if "late_take" not in summit.exit_rules_for(self.policy, self.day):
+            return None
+        pos = cb.pos
+        if not pos or pos.get("pending") or pos.get("unresolved") or (ctx.get("blackout") or {}).get("on"):
+            return None
+        try:                                            # a reading that cannot be taken is "not now", never a fault
+            now = ctx.get("now_s")
+            o = (ctx.get("by_key") or {}).get(pos["key"])
+            if now is None or o is None or o.get("age") is None or float(o["age"]) > config.EXIT_QUOTE_STALE_S:
+                return None
+            bid, ask = float(o.get("bid") or 0.0), float(o.get("ask") or 0.0)
+            if not 0 < bid <= ask < float("inf") or o["age"] < 0:                   # a torn quote (a bid over the ask) is not a price to sell at
+                return None
+            # Test the upper bound before touching the ladder. The sweep
+            # still has to clear the same limit. Allow its top alignment tolerance.
+            if not summit.take_now(pos["t_in"], pos["entry"], now, bid + .011):
+                return None
+            from .summit_entry import visible_bid
+            bid = visible_bid(ctx, o, pos["qty"])
+            if bid is None or not summit.take_now(pos["t_in"], pos["entry"], now, bid):
+                return None
+        except (TypeError, ValueError, KeyError):
+            return None
+        pos["exit_basis"] = "visible_bid_vwap"
+        closed = paper.close_trade(cb, ctx, bid, "SUMMIT take: +3 % from minute 5 on a trade entered from 14:00", o)
+        closed["summit_take"] = True
+        self._log(ctx, "exit", book=held_by, rule=pos.get("rule"), key=pos["key"], exit=bid, reason=closed["reason"],
+                  pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital)
+        self.reason = f"flat after the summit take on {held_by}'s trade"
+        return ("exit", closed)
+
+    def _summit_admit(self, m, pe, cb, books, ctx):
+        """the account's own admission with the filler let in, then the summit rules (apex/engine/summit.py). A check
+        that cannot be run refuses ITS trigger and says so; it never stops the step."""
+        ts = [t for t in cb.trades if not t.get("adjustment")]
+        now = ctx.get("now_s") if ctx.get("now_s") is not None else pe.get("t")
+        cand = pe
+        # 17 Dec (docs/147): a waiting signal carries no index level, so the level-rejection check in regime_admit
+        # reached only the Opening-range book (its reason text names the level). From config.SUMMIT_LEVEL_ALL_FROM
+        # the live account hands it the index level of this step, so the check works for every book, as studied.
+        if self.policy == "summit" and str(self.day) >= str(getattr(config, "SUMMIT_LEVEL_ALL_FROM", "9999-12-31")) \
+                and not pe.get("spot_in"):
+            try:
+                sp = float(ctx.get("spot") or 0.0)
+            except (TypeError, ValueError):
+                sp = 0.0
+            if sp > 0.0 and sp == sp:
+                cand = dict(pe, spot_in=sp)
+        no = regime_admit(self.day, m, cand, closed=ts, now_s=now, extra=(summit.FILL,))
+        if no is not None:
+            return no
+        facts = {}
+        try:
+            key = pe.get("key")
+            strike = ((ctx.get("by_key") or {}).get(key) or {}).get("strike")
+            if strike is None:
+                strike = str(key).split("|")[3]
+            env = summit.LiveEnv(ctx, books, key, self.day)
+            no = summit.refuse(m.get("book"), _side_of(pe), strike, now, ts, env, summit.rules_for(self.policy, self.day), facts)
+            if "iv" in facts:
+                facts["iv_src"] = getattr(env, "iv_src", None)
+        except Exception as e:
+            no = f"summit: the check could not be run ({type(e).__name__}: {str(e)[:80]}): refused"
+        self._log(ctx, "summit", book=m.get("book"), key=pe.get("key"), side=_side_of(pe), took=no is None, why=no, **facts)
+        return no
+
     def admit(self, m, pe, cb, books, ctx):
+        if self.policy in SUMMIT_POLICIES:
+            return self._summit_admit(m, pe, cb, books, ctx)
         if self.policy == "regime":
             ts = [t for t in cb.trades if not t.get("adjustment")]
             return regime_admit(self.day, m, pe, closed=ts, now_s=ctx.get("now_s"))
@@ -1440,7 +1701,7 @@ class AdaptiveConductor(Conductor):
             return normal_duo_block(self.day, pe)
         if self.policy in REGIME_SHADOW:                            # 12 Dec: the live account's admission, one difference
             ts = [t for t in cb.trades if not t.get("adjustment")]
-            return regime_admit(self.day, m, pe, closed=ts, now_s=ctx.get("now_s"), **REGIME_SHADOW[self.policy])
+            return regime_admit(self.day, m, pe, closed=ts, now_s=ctx.get("now_s"), **shadow_kw(REGIME_SHADOW[self.policy], self.day, pe))
         if self.policy == "avwap":                                  # 5 Dec: the live account's own admission, then the
             ts = [t for t in cb.trades if not t.get("adjustment")]  # leader only beside the five-day AVWAP
             no = regime_admit(self.day, m, pe, closed=ts, now_s=ctx.get("now_s"))
@@ -1500,6 +1761,76 @@ def _offline_avwap(trig, m, t, taken, books):
     return avwap.refusal(avwap.offline(day, trig), _side_of(t), day)
 
 
+def _live_depth(book, trade, ctx, kind):
+    """Record visible levels only at the fill. Missing data never changes a trade."""
+    event = dict(book=book, kind=kind, tin=trade.get("t_in"), key=trade.get("key"), t=ctx.get("now_s"))
+    try:
+        opt = ctx["by_key"][trade["key"]]
+        snap = ctx.get("entry_snap")
+        if snap is None:
+            snap = ctx["_m"].snap
+        i = opt["id"]
+        px, qty = ("apx", "aq") if kind == "buy" else ("bpx", "bq")
+        levels = []
+        for x, y in zip(snap[px][i][:5], snap[qty][i][:5]):
+            if not (math.isfinite(x) and x > 0 and math.isfinite(y) and y > 0 and float(y).is_integer()):
+                break  # no collapsing a hole, or truncating a fractional size
+            levels.append([float(x), int(y)])
+        size = float(snap["aqty" if kind == "buy" else "bqty"][i])
+        event["top_qty"] = int(size) if size > 0 and size.is_integer() else None
+        ns = int(snap["depth_ns"][i])
+        event.update(age=opt.get("age"), bid=opt.get("bid"), ask=opt.get("ask"), levels=levels,
+                     quote_ns=int(snap["recv_ns"][i]), depth_ns=ns,
+                     depth_age=round(ctx["now_s"]-ns/1e9, 7) if ns else None)
+    except Exception as exc:
+        event["error"] = type(exc).__name__
+    return event
+
+
+def comparison_conductor(day, book_order, name, params):
+    """Use the same policy factory during startup and the read-only preflight."""
+    if ((config.SUMMIT_COMPARISON or config.SUMMIT_LIVE_PARALLEL)
+            and name.startswith("trial_") and name != "trial_summit"):
+        from .summit_policy import ManagedSummit
+        return ManagedSummit(day, book_order, name, name[6:])
+    return AdaptiveConductor(day, book_order, params["shadow_policy"], name)
+
+
+def live_conductor(day, book_order, **kw):
+    """The live account ("conductor") of a session day: conductor_summit from config.SUMMIT_FROM (15 Dec, owner),
+    the plain Conductor before it."""
+    if str(day) >= summit.FROM:
+        if config.SUMMIT_FEATURES:
+            from .summit_policy import ManagedSummit
+            return ManagedSummit(day, book_order, BOOK, config.SUMMIT_FEATURES, **kw)
+        try:
+            return AdaptiveConductor(day, book_order, "summit", BOOK, **kw)
+        except Exception as e:
+            # 15 Dec (owner: no market-hour surprises): a fault while building the summit account must not leave the
+            # day without an account. The plain account (the one live until 15 Dec) takes its place, and says so in
+            # its describe() line and in the engine log.
+            c = Conductor(day, book_order, **kw)
+            c.summit_fault = f"{type(e).__name__}: {e}"
+            return c
+    return Conductor(day, book_order, **kw)
+
+
+def _offline_summit(policy, all_books=None):
+    """the summit policies on a recorded day (apex/conductor/account_sim): the same admission and the same
+    summit.refuse as the engine, read from the day's research grid. all_books(day) -> {book: [trades]} gives the crowd
+    rules every book's trades; without it they read the books the simulator was given. The 14:00 exit is NOT part of
+    an admission: research/summit16dec/parity.py re-prices those exits before the simulator runs."""
+    def admit(trig, m, t, taken, books):
+        day = datetime.fromtimestamp(float(trig), config.IST).date().isoformat()
+        no = regime_admit(day, m, t, closed=taken, now_s=float(trig), extra=(summit.FILL,))
+        if no is not None:
+            return no
+        tb = all_books(day) if all_books is not None else {n: (v or {}).get("trades") for n, v in (books or {}).items()}
+        return summit.refuse(m.get("book"), _side_of(t), t.get("strike"), float(trig), taken,
+                             summit.OfflineEnv(day, t, tb), summit.rules_for(policy, day))
+    return admit
+
+
 def offline_admit(policy):
     """The AdaptiveConductor policies for apex/conductor/account_sim (saved trades of one day): admit(trig, m, t, taken,
     books) -> None or the refusal text. Same rules as the engine: the side tape holds c20-family trades closed by the
@@ -1541,8 +1872,10 @@ def offline_admit(policy):
                 datetime.fromtimestamp(float(trig), config.IST).date().isoformat(), m, t, closed=taken, now_s=float(trig)),
             "avwap": _offline_avwap,
             **{k: (lambda trig, m, t, taken, books, spec=spec: regime_admit(
-                datetime.fromtimestamp(float(trig), config.IST).date().isoformat(), m, t, closed=taken, now_s=float(trig), **spec))
+                datetime.fromtimestamp(float(trig), config.IST).date().isoformat(), m, t, closed=taken, now_s=float(trig),
+                **shadow_kw(spec, datetime.fromtimestamp(float(trig), config.IST).date().isoformat(), t)))
                for k, spec in REGIME_SHADOW.items()},
+            **{k: _offline_summit(k) for k in SUMMIT_POLICIES},
             "fade": lambda trig, m, t, taken, books: None,
             "fadeonly": lambda trig, m, t, taken, books: None, "xswitch": xswitch,
             "rtfirst": lambda trig, m, t, taken, books: None, "v1": lambda trig, m, t, taken, books: None,

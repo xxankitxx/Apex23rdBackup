@@ -532,15 +532,25 @@ class LiveStrategy(Strategy):
     def _ivz_upto(self, i, D):
         W, A = int(self.r["IZ_W"]), int(self.r["IZ_AVG"])
         start = 300 + W                          # the kit blanks d before 09:20 + W
-        for r in range(self._ivl + 1, i + 1):
-            ref = D.fwd[r] if np.isfinite(D.fwd[r]) else D.spot[r]
-            raw = np.nan
-            if np.isfinite(ref) and len(D.K):
-                ks = np.unique(D.K)
-                k = int(ks[np.argmin(np.abs(ks - ref))])
-                jc, jp = D.col.get((k, "CE")), D.col.get((k, "PE"))
-                if jc is not None and jp is not None:
-                    raw = 0.5 * (float(D.iv[r, jc]) + float(D.iv[r, jp]))     # percent already
+        first = self._ivl + 1
+        if first == 0 and i > 0:
+            # On a late start there is no IV before the first usable reference.
+            # Reset already initialized exactly those rows to NaN / zero count.
+            # Never skip holes inside a running average.
+            present = np.flatnonzero(np.isfinite(D.fwd[:i+1]) | np.isfinite(D.spot[:i+1]))
+            first = int(present[0]) if present.size else i+1
+        for r in range(first, i + 1):
+            if r == getattr(D, "i", None) and hasattr(D, "current_atm_iv"):
+                raw = D.current_atm_iv()
+            else:
+                ref = D.fwd[r] if np.isfinite(D.fwd[r]) else D.spot[r]
+                raw = np.nan
+                if np.isfinite(ref) and len(D.K):
+                    ks = np.unique(D.K)
+                    k = int(ks[np.argmin(np.abs(ks - ref))])
+                    jc, jp = D.col.get((k, "CE")), D.col.get((k, "PE"))
+                    if jc is not None and jp is not None:
+                        raw = 0.5 * (float(D.iv[r, jc]) + float(D.iv[r, jp]))
             self._ivr[r] = raw
             seg = self._ivr[max(0, r - A + 1):r + 1]
             seg = seg[np.isfinite(seg)]

@@ -21,7 +21,7 @@
       fetch(`/static/live/${name}${SUF}.json?ts=${Date.now()}`, { cache: "no-store", signal: ctl.signal })
         .then((r) => { miss = r.status === 404 ? miss + 1 : 0; return r.ok ? r.json() : null; }).then((j) => { try { take(j); } catch (e) { console.warn("panels:", name, e); } })
         .catch(() => { try { take(null); } catch (e) { /* nothing */ } })
-        .finally(() => { clearTimeout(tm); setTimeout(run, (document.visibilityState === "hidden" ? ms * 4 : ms) * (miss > 5 ? 5 : 1)); });
+        .finally(() => { clearTimeout(tm); setTimeout(run, (name !== "nifty_breadth" && document.visibilityState === "hidden" ? ms * 4 : ms) * (miss > 5 ? 5 : 1)); });
     };
     run();
   }
@@ -340,7 +340,7 @@
     }
     const c = v.chance, f = v.first, ag = v.agree || [], dis = v.disagree || [], sil = v.silent || [];
     const mv = c && f && f.p != null ? c.p - f.p : null;
-    h += `<div class="ag-top"><div class="ag-num"><span>Win chance by agreement</span><b>${c ? f1(c.p) + " %" : "–"}</b>` +
+    h += `<div class="ag-top"><div class="ag-num"><span>Historical win rate by agreement</span><b>${c ? f1(c.p) + " %" : "–"}</b>` +
       `<i class="${mv > 0 ? "up" : mv < 0 ? "dn" : ""}">${mv == null ? "" : mv === 0 ? "unchanged since entry" : sgn(mv) + " points since entry (" + f1(f.p) + " %)"}</i></div>` +
       `<div class="ag-cnt"><span class="up"><b>${ag.length}</b> agree</span><span class="dn"><b>${dis.length}</b> disagree</span><span><b>${sil.length}</b> silent</span></div>${agPath(v.path)}</div>`;
     if (c) h += `<p class="ph-line">How it is counted: ${esc(c.group)}, ${c.after_s ? Math.round(c.after_s / 60) + (c.after_s < 90 ? " minute" : " minutes") + " into the trade" : "at entry"}. Of <b>${c.n}</b> past trades like that, <b>${c.lost}</b> lost and <b>${c.won}</b> won. All ${c.base_n} past trades together won ${f1(c.base)} %. This is a count of book agreement only; it is not the book's own record or the reach card.</p>`;
@@ -578,7 +578,8 @@
     const t = v.trade || {}, hl = v.headline || {}, c = tcChance(hl);
     if (sub) sub.textContent = "counted records of past trades · not advice";
     if (hint) hint.textContent = `${hl.book || ""} · ${t.strike || ""} ${t.side === "CE" ? "call" : t.side === "PE" ? "put" : ""} · paid ₹${tcN(t.entry, 2)} at ${t.time_in || "–"}` + (v.t ? ` · desks as of ${v.t}` : "");
-    let h = `<div class="tc-top">${tcDial(hl, c)}${tcOutcome(hl, c)}</div>` + tcLeaders(v);
+    if (hl.net_odds && sub) sub.textContent = "Desk observations · see the position above for net profit probability";
+    let h = (hl.net_odds ? "" : `<div class="tc-top">${tcDial(hl, c)}${tcOutcome(hl, c)}</div>`) + tcLeaders(v);
     h += v.ready ? tcDesks(v) + tcRulerBox(v.ruler) : `<div class="tc-wait">${esc(v.why || "The desks are waiting for their first reading.")}</div>`;
     box.innerHTML = h + tcFold(v);
     const rl = box.querySelector(".tc-rl"); if (rl && v.ruler) tcRulerDraw(rl, v.ruler);
@@ -597,7 +598,59 @@
     }
   }
 
+  // 16 Dec: the side watch (apex/engine/sidewatch.py). Two badges: which side to stay away from, by the owner's chart
+  // rule (the in-the-money put and call against the AVWAP anchored at yesterday's first candle). Display only.
+  const SW_WORD = { away: "STAY AWAY", clear: "CLEAR", unsettled: "UNSETTLED" };
+  function swWhy(o) {
+    if (!o || o.px == null) return `${o ? esc(o.strike) + " " + esc(o.side) : "–"}: no reading`;
+    const g = o.gap_pct;
+    return (o.want != null && o.want !== o.strike ? `(${o.want} has no figures from yesterday) ` : "") + `${o.strike} ${o.side} ${tcN(o.px, 1)} is ${Math.abs(g).toFixed(1)} % ${g >= 0 ? "over" : "under"} its line ${tcN(o.line, 1)}` +
+      (o.state === -1 ? " · no whole candle on one side yet" : ` · candles ${o.word}` + (o.since ? ` since ${esc(o.since)}` : ""));
+  }
+  function swBadge(name, k, opp, own) {
+    const why = k === "away" ? (opp.state === 1 ? `${opp.side === "PE" ? "put" : "call"} sellers are losing` : `${own.side === "CE" ? "call" : "put"} sellers are winning`)
+      : k === "clear" ? "both options agree with this side" : "the two options do not agree yet";
+    return `<div class="sw-b ${k}"><span>${name}</span><b>${SW_WORD[k] || "–"}</b><i>${why}</i></div>`;
+  }
+  // 17 Dec: a reading that is not this minute's must not look like one. A file from another day says so in place of
+  // the badges; a file the engine has stopped renewing (over 200 s old) keeps its badges, greyed, with its age.
+  function swOld(v) {
+    if (!SUF && v.day && v.day !== new Date().toLocaleDateString("en-CA")) return { day: true };
+    const age = v.made ? Date.now() / 1000 - v.made : 0;
+    return age > 200 ? { min: Math.round(age / 60) } : null;
+  }
+  function renderSide(v) {
+    window.apexSideWatch = v || null;  // Reuse this poll and its failure signal.
+    const box = $("swatchbody"), hint = $("swatchhint");
+    if (!box) return;
+    if (!v || typeof v !== "object") return;
+    const old = swOld(v);
+    if (old && old.day) {
+      if (P.swSig !== "day" + v.day) { P.swSig = "day" + v.day; box.innerHTML = `<p class="ph-none">No reading yet today. The last one is from ${esc(v.day)}.</p>`; if (hint) hint.textContent = "waiting for today's session"; }
+      return;
+    }
+    if (!v.ok) { box.innerHTML = `<p class="ph-none">No reading: ${esc(v.why || "not ready")}.</p>`; if (hint) hint.textContent = v.day ? `${v.day}` : ""; P.swSig = ""; return; }
+    if (!v.call || !v.put) return;
+    const sig = v.day + v.t + v.calls + v.puts + v.call.px + v.put.px + (old ? "old" + old.min : ""); if (sig === P.swSig) return; P.swSig = sig;
+    if (hint) hint.innerHTML = `${esc(v.day)} · ${esc(v.t)} · line anchored ${esc(v.asof || "")} 09:15` +
+      (old ? ` <span class="pn-stale">· NOT CURRENT: last read ${old.min} min ago</span>` : "") +
+      (v.missed ? ` <span class="pn-stale">· ${v.missed} candle${v.missed > 1 ? "s" : ""} not watched (restart)</span>` : "");
+    box.innerHTML = `<div class="sw-top${old ? " old" : ""}">` + swBadge("Calls", v.calls, v.put, v.call) + swBadge("Puts", v.puts, v.call, v.put) +
+      `<div class="sw-o pe"><span>In-the-money put</span><i>${swWhy(v.put)}</i></div>` +
+      `<div class="sw-o ce"><span>In-the-money call</span><i>${swWhy(v.call)}</i></div></div>` +
+      `<p class="ph-foot">Your chart rule on the screen, read from 15-minute candles. On 38 recorded days it did not separate winning trades from losing ones, so treat it as a caution, not a signal. Nothing here trades.</p>`;
+  }
+
+  // Live only. Retain the prior report when the latest is ahead of the engine clock.
+  window.beginNiftyBreadth = () => {
+    window.beginNiftyBreadth = null;
+    get("nifty_breadth", 1000, v => {
+      if (v && Array.isArray(v.stocks))
+        window.niftyBreadth = [v, window.niftyBreadth?.[0]].filter(Boolean);
+    });
+  };
   function start() {
+    if ($("swatch")) get("side_watch", 15000, renderSide);      // 16 Dec: rewritten once a minute, under 1 KB
     if ($("tcard")) get("trade_card", 1000, renderCard);        // 13 Dec: rewritten every 5 s while a trade is held, about 30 KB
     if ($("mmap")) get("money_map", 15000, renderMoney);        // 13 Dec: rewritten once a minute, about 25 KB
     if ($("agree")) get("agree", 1000, renderAgree);            // 10 Dec: about 4 KB, rewritten only when it changes

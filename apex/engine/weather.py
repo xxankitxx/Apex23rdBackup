@@ -624,6 +624,23 @@ def _atm_iv(options, spot, week):
     return ce, pe
 
 
+_QUOTE_INPUTS = ("key", "id", "strike", "rr", "expiry", "ltp", "bid", "ask",
+                 "iv", "delta", "gamma", "theta_min", "age")
+
+
+def _quote_cache(ctx, d, opt):
+    """Only supplied by run_books. Require the same step, direction and option inputs."""
+    cache = ctx.get("_step_cache")
+    if cache is None:
+        return None
+    o = opt or {}
+    key = (ctx.get("now_s"), d, ctx.get("spot"), *(o.get(k) for k in _QUOTE_INPUTS))
+    try:
+        return cache.setdefault(key, {})
+    except TypeError:  # unusual non-scalar input; retain the uncached path
+        return None
+
+
 def photo(ctx, d, opt=None, book=None, why=None):
     """The photograph at a trigger: the base for this second plus what depends on the direction d (+1 call, -1 put),
     on the contract and on the book's own day. Reads only ctx (built from data that had arrived by this step) and
@@ -679,28 +696,33 @@ def photo(ctx, d, opt=None, book=None, why=None):
     out["theta_ratio"] = _r(be / s15, 3) if be is not None and s15 else None
     # 8 VIX
     out["vix"], out["vix_chg_open"], out["vix_chg15"] = b.get("vix"), b.get("vix_chg_open"), b.get("vix_chg15")
+    shared = _quote_cache(ctx, d, opt)
+    counts = (ctx.get("_step_cache") or {}).get("counts")
+    if counts is not None:
+        counts[0] += 1
+        counts[1] += shared is not None and "v3" in shared
     try:
-        _photo_v2(out, ctx, d, opt, book, b, dv, sp)
+        _photo_v2(out, ctx, d, opt, book, b, dv, sp, shared)
     except Exception:                                  # an observer: never stops the entry
         out["v2_error"] = True
     try:
-        _photo_v3(out, ctx, d, opt, book, b, sp, why)
+        _photo_v3(out, ctx, d, opt, book, b, sp, why, shared)
     except Exception:
         out["v3_error"] = True
     try:                                               # 9 Nov (v4): items 69-104, each block guarded on its own
         from .weather4 import photo_v4
-        photo_v4(out, ctx, d, opt, book, b, sp)
+        photo_v4(out, ctx, d, opt, book, b, sp, shared)
     except Exception:
         out["v4_error"] = "photo_v4"
     try:                                               # 10 Nov (v5, docs/38): ten instrumentation items, each guarded
         from .weather5 import photo_v5
-        photo_v5(out, ctx, d, opt, book, b, sp)
+        photo_v5(out, ctx, d, opt, book, b, sp, shared)
     except Exception:
         out["v5_error"] = "photo_v5"
     return out
 
 
-def _photo_v2(out, ctx, d, opt, book, b, dv, sp):
+def _market_v2(out, ctx, d, opt, b, dv, sp):
     from datetime import date, datetime, timedelta
     now = ctx.get("now_dt")
     # A calendar
@@ -793,6 +815,16 @@ def _photo_v2(out, ctx, d, opt, book, b, dv, sp):
     out["theta_be15"] = _r(15 * out["theta_be"], 2) if out.get("theta_be") is not None else None
     # H VIX
     out["vix_chg5"], out["vix_chg30"] = b.get("vix_chg5"), b.get("vix_chg30")
+
+
+def _photo_v2(out, ctx, d, opt, book, b, dv, sp, shared=None):
+    if shared is not None and "v2" in shared:
+        out.update(shared["v2"])
+    else:
+        _market_v2(out, ctx, d, opt, b, dv, sp)
+        if shared is not None:
+            shared["v2"] = out.copy()
+    t = ctx.get("now_s")
     # J the book's own day
     trades = list(getattr(book, "trades", None) or []) if book is not None else []
     out["n_today"] = len(trades) if book is not None else None
@@ -828,7 +860,7 @@ def _fin(x):
     return x if np.isfinite(x) else None
 
 
-def _photo_v3(out, ctx, d, opt, book, b, sp, why):
+def _market_v3(out, ctx, d, opt, b, sp):
     """v3 (8 Nov): the rest of docs/27 at the trigger, in the trade's direction d. Every input is a per-second view
     the engine built this step from data already arrived (ctx), or a history stamped by arrival (ohist, oi_hist).
     Each block is guarded on its own so a missing input leaves its fields None, never 0 and never the whole photo."""
@@ -1075,6 +1107,22 @@ def _photo_v3(out, ctx, d, opt, book, b, sp, why):
     out["force_verdict"], out["force_rho"], out["force_pi"] = fv.get("verdict"), _r(fv.get("rho"), 3), _r(fv.get("pi"), 3)
     out["force_with"] = (fv.get("dir") == d) if fv.get("dir") else None
     out["force_level_dist"] = _r((fv["level"] - ltp_f) * d, 1) if fv.get("level") is not None and ltp_f else None
+
+
+def _photo_v3(out, ctx, d, opt, book, b, sp, why, shared=None):
+    # Items 1–62 in this block are independent of book order. In particular,
+    # solve the premium barriers only once per contract. Never cache a failure.
+    if shared is None:
+        _market_v3(out, ctx, d, opt, b, sp)
+    elif "v3" in shared:
+        out.update(shared["v3"])
+    else:
+        values = {}
+        try:
+            _market_v3(values, ctx, d, opt, b, sp)
+        finally:
+            out.update(values)
+        shared["v3"] = values
     # J: the trigger and agreement (63, 67)
     ctl = getattr(book, "ctl", None) or {}
     out["trig_str"], out["trig_unit"] = ctl.get("trig_str"), ctl.get("trig_unit")

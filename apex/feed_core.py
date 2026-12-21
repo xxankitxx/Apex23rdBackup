@@ -413,6 +413,8 @@ class Recorder:
         self._stop.set()
         if self.enabled:
             self.th.join(timeout=5)
+            return not self.th.is_alive() and self.q.empty()
+        return True
 
 
 def _apex_version():

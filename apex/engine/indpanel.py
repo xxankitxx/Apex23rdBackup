@@ -179,8 +179,11 @@ def _phase_view(T, R, rec):
 def write_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = f"{path}.{os.getpid()}.tmp"
+    # The live panel writers share the engine's interpreter. Encode in one
+    # pass instead of calling TextIO.write for every key, value and delimiter.
+    payload = json.dumps(obj, separators=(",", ":"), allow_nan=False, default=lambda o: None)
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(obj, f, separators=(",", ":"), allow_nan=False, default=lambda o: None)
+        f.write(payload)
     return fsutil.replace(tmp, path, budget_s=fsutil.SNAPSHOT_BUDGET_S, must=False)   # 13 Dec: never hold the engine's step 3 s on a locked file
 
 
@@ -205,7 +208,7 @@ class Panel:
         self.live = self.spawn         # this run writes the dashboard's files (the live engine, or a replay with a screen)
         self.out = out or os.path.join(LIVE_DIR, live_name("indicators"))
         if self.spawn and out is None and int(config.PORT) != DEFAULT_PORT:
-            for stem in ("indicators", "shadow_books", "premium_hold", "agree", "money_map", "trade_card"):          # an earlier run on this port: not this day's readings
+            for stem in ("indicators", "shadow_books", "premium_hold", "agree", "money_map", "trade_card", "side_watch"):          # an earlier run on this port: not this day's readings
                 try:
                     os.remove(os.path.join(LIVE_DIR, live_name(stem)))
                 except OSError:

@@ -35,6 +35,7 @@ from .engine.ledger import Ledger
 from .engine.commentary import Commentary
 from .engine.voice import Voice               # 13 Nov: the Conductor's voice (display only)
 from .engine.regime import Regime
+from .engine.dashboard_evidence import attach_quotes
 from .engine import missed as missed_mod      # 7 Nov: missed-signal recorder (replays, APEX_RECORD_MISSED=1)
 try:                                     # 5 Nov: display-only quant evidence (needs scipy)
     from .engine.quantview import QuantView
@@ -46,7 +47,9 @@ from .engine.impulse import ImpulseWindow
 from .engine.weather import Weather   # 7 Nov: stage 2, the weather photograph (observer)
 from .engine import weather as weather_mod
 from .engine import weather5                  # 10 Nov: photo v5 (docs/38 section 6)
+from .engine import summit as summit_mod          # 15 Dec: conductor_summit (docs/146)
 from .engine import conductor as conductor_mod   # 8 Nov: the Conductor's account (docs/28 §7)
+from .engine import alignment as alignment_mod
 from .engine import avwap as avwap_mod           # 5 Dec: the five-day AVWAP (card line, shadow account conductor_av)
 from .engine.daystate import DayState, load_prior, save_day
 from .engine import strike_levels as sl_mod
@@ -286,6 +289,10 @@ class Engine:
     def _fault(self, name):
         """Log the exception being handled, at most once a minute per name."""
         now = time.monotonic()
+        if config.SUMMIT_LIVE_PARALLEL and "conductor" in name.split():
+            account = name.split()[-1]
+            if account in config.SUMMIT_LIVE_BOOKS:
+                self.__dict__.setdefault("_account_faults", {})[account] = self.now_s
         if now - self._err_t.get(name, -1e9) > 60:
             self._err_t[name] = now
             log(f"{name} faulted: " + traceback.format_exc().strip().splitlines()[-1])
@@ -300,13 +307,15 @@ class Engine:
         old_key = getattr(self, "key", {})
         self.items = reg["items"]
         self.key = {it["key"]: it["id"] for it in self.items}
-        moved = any(old_key.get(k) not in (None, i) for k, i in self.key.items())
+        moved = any(self.key.get(k) != i for k,i in old_key.items())
         if moved:                                   # a feed restart re-numbered rows: history is void
             log("instrument ids changed — resetting price history")
             self.m = Market()
             self.flow = Flow(config.MAX_ROWS)
             self.greek = {}
             self.iv_hist.clear(); self.oi_hist.clear()
+            if getattr(self, "summit_peers", None) is not None:
+                self.summit_peers = type(self.summit_peers)()
         self.opts = [it for it in self.items if it["kind"] == "opt"]
         self.fut_id = self.key.get("NIFTY|FUT")
         self.spot_id = self.key.get("NIFTY|SPOT")
@@ -325,13 +334,22 @@ class Engine:
         log(f"registry v{v}: {len(self.items)} instruments, weekly {self.w0}, next {self.w1}")
 
     # ── day lifecycle ──────────────────────────────────────────────────────
+    def _account_logs(self, keep_open):
+        accounts = (getattr(self, "shadow_conductors", None) or {}).values()
+        for account in (getattr(self, "conductor", None), *accounts):
+            if isinstance(account, conductor_mod.Conductor):
+                account.keep_log_open(keep_open)
+
     def start_day(self, day):
         """15 Nov (review): a day that fails to start is NOT a started day. The body sets self.day first and can raise
         later (the photograph check: "refusing to run"); the next step then saw the day as started and carried on, with
         books but with no ledger and no commentary. Now the day and its books are dropped and the start is retried
         every START_RETRY_S; until it succeeds the step raises DayNotStarted and nothing trades."""
         try:
+            self._account_logs(False)
             self._start_day(day)
+            if self.mode == "live":
+                self._account_logs(True)
         except Exception as e:
             self.day, self.books = None, {}
             self._start_fail = (day, time.monotonic() + START_RETRY_S, f"{type(e).__name__}: {e}")
@@ -340,6 +358,15 @@ class Engine:
 
     def _start_day(self, day):
         self.day = day
+        self._account_faults = {}
+        self.summit_clock = self.summit_peers = None
+        self.summit_entry = None
+        if config.SUMMIT_ENTRY_ENABLED:
+            from .engine.summit_entry import EntryTape
+            self.summit_entry = EntryTape()
+        if config.SUMMIT_COMPARISON or config.SUMMIT_FEATURES:
+            from .engine.summit_policy import SpotClock, Peers
+            self.summit_clock, self.summit_peers = SpotClock(), Peers()
         self.armed_ep = None
         self.eplog = EpisodeLog(day)
         self.lag = LagMeter()
@@ -354,7 +381,11 @@ class Engine:
         self.lstate = learning.load_state()
         for note in (self._safe("stale tmp cleanup", paper.clean_stale_tmp, None) or []):
             log(note)                                # 10 Nov: a torn .tmp from a killed process is removed, and said
-        loaded = paper.load_books(day)
+        if config.SUMMIT_LIVE_PARALLEL:
+            from .engine import summit_readiness
+            loaded = paper.load_books(day, strict=True)
+        else:
+            loaded = paper.load_books(day)
         if paper.LAST_LOAD_NOTE:
             log(paper.LAST_LOAD_NOTE)
         champ = self.lstate["champion"]
@@ -376,13 +407,35 @@ class Engine:
         # here is the same-tick tiebreak order, recorded in every run manifest
         self.conductor = None
         if conductor_mod.BOOK in books:
-            self.conductor = conductor_mod.Conductor(day, list(books))
+            # 15 Dec (owner): conductor_summit from config.SUMMIT_FROM, the plain account before it
+            self.conductor = conductor_mod.live_conductor(day, list(books))
+            if config.SUMMIT_LIVE_PARALLEL:
+                summit_readiness.check_restored(day, loaded, (m["book"] for m in self.conductor.members))
         # 13 Nov: shadow Conductors (books with a shadow_policy), stepped right after the live one, never the champion
         self.avwap = None                                # 5 Dec: today's minute bars of the future (card, conductor_av)
         try:
             self.avwap = avwap_mod.Live(day)
         except Exception:
             log("AVWAP: could not start (the card line and conductor_av have no reading today)")
+        self.summit_tape, self._summit_saved = None, 0.0  # 15 Dec: the future's mid a second, for the summit rules
+        self.summit_chain = None                         #         and the option quotes of the last seconds
+        try:
+            self.summit_chain = summit_mod.ChainHist()
+            self.summit_tape = summit_mod.Tape(day)
+            if self.mode == "live":
+                got = self.summit_tape.load(summit_mod.folder())
+                for _ in range(8):                       # 16 Dec (review): a file that is there but locked for a moment
+                    if got or not getattr(self.summit_tape, "load_error", None):    # (a scanner) is read again, for up
+                        break                            # to 2 s: the first save would otherwise write today's tape away
+                    time.sleep(0.25)
+                    got = self.summit_tape.load(summit_mod.folder())
+                if got:
+                    log(f"SUMMIT tape: today's saved tape read back ({self.summit_tape.k + 1} seconds)")
+                elif getattr(self.summit_tape, "load_error", None):
+                    log(f"SUMMIT tape: the saved tape could not be read ({self.summit_tape.load_error}); the tape starts "
+                        "now, so the rules that need the day's open or range are skipped today")
+        except Exception:
+            log("SUMMIT tape: could not start (the summit rules that read the future are skipped today)")
         self.indpanel = None                             # 6 Dec: the indicator panel (apex/engine/indpanel.py)
         try:
             from .engine import indpanel as indpanel_mod
@@ -392,9 +445,24 @@ class Engine:
             self.indpanel = indpanel_mod.Panel(day, spawn=shown)
         except Exception:
             log("indicator panel: could not start (the dashboard's indicator panel has no reading today)")
-        self.shadow_conductors = {n: conductor_mod.AdaptiveConductor(day, list(books), b.p["shadow_policy"], n)
-                                  for n, b in books.items() if b.p.get("conductor") and b.p.get("shadow_policy")
-                                  and n != conductor_mod.BOOK}
+        self.shadow_conductors = {}
+        for n, b in books.items():
+            if b.p.get("conductor") and b.p.get("shadow_policy") and n != conductor_mod.BOOK:
+                try:                                     # 15 Dec: one shadow that cannot be built never stops the day
+                    self.shadow_conductors[n] = conductor_mod.comparison_conductor(day, list(books), n, b.p)
+                except Exception as e:
+                    if config.SUMMIT_LIVE_PARALLEL and n in config.SUMMIT_LIVE_BOOKS:
+                        raise RuntimeError(f"Required Summit account {n} failed to start") from e
+                    log(f"CONDUCTOR shadow {n}: could not start ({type(e).__name__}: {e}); it does not trade today")
+        if config.SUMMIT_LIVE_PARALLEL:
+            summit_readiness.check_accounts(champ, books, self.conductor, self.shadow_conductors)
+            if self.summit_tape is None or self.summit_chain is None:
+                raise RuntimeError("Required Summit inputs failed to initialize")
+            names = list(config.SUMMIT_LIVE_BOOKS[1:])
+            log(f"LIVE PAPER champion={self.champion} conductor={config.SUMMIT_FEATURES} parallel={names}")
+        if getattr(self.conductor, "summit_fault", None):
+            log(f"CONDUCTOR SUMMIT COULD NOT START ({self.conductor.summit_fault}): the plain account "
+                "(the four books, the rules live until 15 Dec) is trading in its place today")
         if self.conductor is not None:
             log(f"CONDUCTOR pool as of {day}: {len(self.conductor.members)} pair(s)"
                 + (f" (APEX_POOL_ASOF={self.conductor.asof})" if self.conductor.asof else "")
@@ -467,37 +535,129 @@ class Engine:
     def _warm_path(self, day):
         return os.path.join(config.PAPER_DIR, f"warm_{day}.pkl")
 
+    def _summit_accounts(self):
+        return {conductor_mod.BOOK: getattr(self, "conductor", None),
+                **getattr(self, "shadow_conductors", {})}
+
+    def _summit_warm(self):
+        # Entries use contract keys. Only the peer basket depends on numeric row ids.
+        return dict(day=self.day, registry=getattr(self, "key", {}),
+                    tape=getattr(self, "summit_entry", None), peers=getattr(self, "summit_peers", None),
+                    chain=getattr(self, "summit_chain", None),
+                    accounts={name: (c.features, c._entry_notes, c._entry_review)
+                              for name,c in self._summit_accounts().items() if hasattr(c, "_entry_notes")})
+
+    def _restore_summit(self, st):
+        if not st or st.get("day") != self.day:
+            return
+        for key, attr in (("tape","summit_entry"), ("chain","summit_chain"), ("peers","summit_peers")):
+            current = getattr(self, attr, None)
+            if key == "peers" and st.get("registry") != getattr(self, "key", {}):
+                continue
+            if current is not None and isinstance(st.get(key), type(current)):
+                setattr(self, attr, st[key])
+        for name, c in self._summit_accounts().items():
+            row = st.get("accounts", {}).get(name)
+            if row and hasattr(c, "_entry_notes") and c.features == row[0]:
+                c._entry_notes, c._entry_review = row[1:]
+
+    @staticmethod
+    def _write_warm(path, state, tape):
+        import pickle
+        try:
+            tmp = path + ".tmp"
+            with open(tmp, "wb") as f:
+                f.write(state)
+                if tape is not None:
+                    # Separate records bound each serialization pass. Atomic
+                    # rename publishes all frames together with their metadata.
+                    pickle.dump((tape.last, tape.times, len(tape.frames)), f, protocol=5)
+                    for item in tape.frames.items():
+                        pickle.dump(item, f, protocol=5)
+                    f.flush()
+                    os.fsync(f.fileno())
+            fsutil.replace(tmp, path)
+        except Exception:
+            log("warm checkpoint write failed: " + traceback.format_exc().strip().splitlines()[-1])
+
+    @staticmethod
+    def _read_warm(path):
+        import pickle
+        with open(path, "rb") as f:
+            st = pickle.load(f)
+            if st.get("extra_frames"):
+                from .engine.summit_entry import EntryTape
+                tape = EntryTape()
+                tape.last, tape.times, count = pickle.load(f)
+                tape.frames = dict(pickle.load(f) for _ in range(count))
+                st["summit_v2"]["tape"] = tape
+            return st
+
     def _save_warm(self):
         import pickle
         try:
+            writer = getattr(self, "_warm_writer", None)
+            if writer is not None and writer.is_alive():
+                return
             st = {"t": self.now_s, "regime": self.regime, "fut_hist": list(self.fut_hist),
+                  "summit_clock": getattr(self, "summit_clock", None),
+                  "summit_v2": self._summit_warm(),
                   "spot_hist": list(self.spot_hist), "day_hi": self._day_hi, "day_lo": self._day_lo,
                   "impulse": self.impulse.dump(),
                   "fspot_hist": list(self.fspot_hist), "impulse_f": self.impulse_f.dump(),
                   "basis_f": list(self._basis_f), "basis_med": self._basis_med,
                   "day_state": self.day_state.dump() if self.day_state is not None else None}
-            tmp = self._warm_path(self.day) + ".tmp"
-            with open(tmp, "wb") as f:
-                pickle.dump(st, f)
-            fsutil.replace(tmp, self._warm_path(self.day))
+            path = self._warm_path(self.day)
+            tape = st["summit_v2"].pop("tape", None)
+            if tape is None:
+                self._write_warm(path, pickle.dumps(st, protocol=5), None)
+            else:
+                st["extra_frames"] = True
+                # Freeze mutable session state before the step advances. The
+                # additional market history and disk I/O stay off the step.
+                self._warm_writer = threading.Thread(name="EntryCheckpoint", daemon=True,
+                    target=self._write_warm, args=(path, pickle.dumps(st, protocol=5), tape.checkpoint()))
+                self._warm_writer.start()
         except Exception:
             if self.now_s - getattr(self, "_warm_err", 0) > 300:
                 self._warm_err = self.now_s
                 log("warm state save: " + traceback.format_exc().strip().splitlines()[-1])
 
+    def _finish_checkpoints(self):
+        """Bounded wait at clean shutdown only. Never race an earlier file swap."""
+        for name in ("_summit_saver", "_warm_writer"):
+            previous = getattr(self, name, None)
+            if previous is not None:
+                previous.join(timeout=5)
+                if previous.is_alive():
+                    log(f"stop: {name} still busy, retained previous checkpoint")
+                    continue
+            if name == "_summit_saver":
+                tape = getattr(self, "summit_tape", None)
+                if tape is not None and tape.k >= 0 and not tape.save(summit_mod.folder()):
+                    log("stop: final Summit range or history save failed")
+            elif not self.day_is_over():
+                self._save_warm()
+                writer = getattr(self, "_warm_writer", None)
+                if writer is not None:
+                    writer.join(timeout=5)
+                    if writer.is_alive():
+                        log("stop: final warm checkpoint still pending")
+
     def _restore_warm(self, day):
-        import pickle
         path = self._warm_path(day)
         if self.mode != "live" or not os.path.exists(path):
             return
         try:
-            with open(path, "rb") as f:
-                st = pickle.load(f)
+            st = self._read_warm(path)
             age = time.time() - float(st.get("t") or 0)
-            if age > getattr(config, "WARM_MAX_AGE_S", 1800):
+            if not 0 <= age <= getattr(config, "WARM_MAX_AGE_S", 1800):
                 log(f"warm state {age:.0f} s old — not restored")
                 return
+            self._restore_summit(st.get("summit_v2"))
             self.regime = st["regime"]
+            if getattr(self, "summit_clock", None) is not None and st.get("summit_clock") is not None:
+                self.summit_clock = st["summit_clock"]
             self.regime.after_gap()              # the restart itself is a gap: its 5-min windows re-check
             self.fut_hist = deque(st.get("fut_hist") or [])
             self.spot_hist = deque(st.get("spot_hist") or [])
@@ -532,6 +692,7 @@ class Engine:
                 return
             n = k[1] + 1
         self._end_try = (self.day, n, now + END_DAY_RETRY_S)
+        self._safe("account logs", lambda: self._account_logs(False))
         try:
             paper.save_books(self.books, self.day, full=True)    # 10 Nov: the day's last file never comes from the cache
             paper.write_trades_csv(self.books[self.champion], self.day)
@@ -602,6 +763,10 @@ class Engine:
         if not np.isfinite(fut):
             fut = spot
         self._spot_guard(now_s, spot, fut, snap)          # D-132: every step, before anything reads the index
+        if getattr(self, "summit_clock", None) is not None and in_session(self.now_dt):
+            recv = float(snap["recv_ns"][self.spot_id])*1e-9 if self.spot_id is not None else None
+            self._safe("summit clock", lambda: self.summit_clock.observe(
+                now_s, recv, None if self._spot_bad else float(spot)))
         self._lap("market")
         if now_s - self.last_greeks >= 0.25:
             self.last_greeks = now_s
@@ -730,6 +895,10 @@ class Engine:
                     if held else "")
                 self.ev("DATA", msg)
                 log(msg)
+            # The normal context below will not be rebuilt. Do not reuse its
+            # previously fresh bid, peer readings or commentary during a gap.
+            self.ctx = {"now_s": now_s, "now_dt": self.now_dt, "spot": None, "fut": None,
+                        "blackout": self.guard.view(now_s), "risk_only": True}
             self._safe("risk step", lambda: self._risk_step(now_s, snap))
             return
         spot_rng = self._spot_range()
@@ -738,7 +907,7 @@ class Engine:
             spot_age = None                                   # never received: unknown, not "a day old"
         self.ctx = ctx = {
             "now_s": now_s, "now_dt": self.now_dt, "fut": float(fut), "spot": float(spot) if (np.isfinite(spot) and not self._spot_bad) else None,
-            "fut_mid": self._fut_mid(snap, fut),
+            "fut_mid": self._fut_mid(snap, fut), "entry_snap": snap,
             "domino": dom, "episode": self.domino.episode_view(now_s), "w0": self.w0,
             "options": self.option_rows(snap), "advisors": {}, "K_up": K_up, "K_dn": K_dn,
             "iv_rise_since_onset": (self.atm_iv - ep["iv0"]) * 100 if (ep and ep.get("iv0") and self.atm_iv) else None,
@@ -763,10 +932,25 @@ class Engine:
             "kill": self._kill_on(),             # 5 Nov: stat at most twice a second (was every step)
             "step_gap": step_gap,                # 10 Nov: market seconds since the previous step (a stalled engine shows here)
         }
+        st = getattr(self, "summit_tape", None)   # 15 Dec: the summit account's tape of the future, fed on every step
+        if st is not None:
+            ctx["summit_tape"] = st
+            self._safe("summit tape", lambda: self._summit_feed(st, now_s, snap, fut_age))
+        sc_ = getattr(self, "summit_chain", None)
+        if sc_ is not None:
+            ctx["summit_chain"] = sc_
+            self._safe("summit chain", lambda: sc_.add(now_s, ctx["options"]))
         if self._fwd_on:
             ctx["fwd_over"] = self._safe("forward view", lambda: self._fwd_view(now_s), None)
         ctx["by_id"] = {o["id"]: o for o in ctx["options"]}
         ctx["by_key"] = {o["key"]: o for o in ctx["options"]}
+        if getattr(self, "summit_peers", None) is not None and in_session(self.now_dt):
+            # A registry transition or broken peer must never skip the exit loop.
+            # Missing peers use the existing insufficient-evidence path.
+            ctx["summit_peers"] = self._safe("summit peers", lambda: self.summit_peers.update(self, snap, now_s), {})
+            if getattr(self, "summit_entry", None) is not None:
+                ctx["entry_fid"], ctx["entry_greeks"] = self.fut_id, self.greek
+                ctx["entry_tape"] = self._safe("summit entry", lambda: self.summit_entry.update(ctx, snap, self.fut_id))
         self._lap("ctx")
         if getattr(self, "weather", None) is not None:       # 8 Nov (v3): the per-second feeds the photo needs
             self._safe("weather feed v3", lambda: self._weather_feed3(now_s, snap, ctx))
@@ -809,6 +993,7 @@ class Engine:
         self._safe("maybe_arm", lambda: self.maybe_arm(ctx))
         self._lap("pre-books")
         self.run_books(ctx)
+        self._trigger_stats = ctx.pop("_step_cache", {}).get("counts", (0, 0))
         self._lap("books")
         try:
             self.ledger.update(ctx, self.books[self.champion], getattr(self, "last_reason", ""), ctx["regime"])
@@ -843,7 +1028,8 @@ class Engine:
         ctx = {"now_s": now_s, "now_dt": self.now_dt, "fut": None, "fut_mid": None, "spot": None, "w0": self.w0,
                "options": opts, "by_key": {o["key"]: o for o in opts}, "by_id": {o["id"]: o for o in opts},
                "blackout": self.guard.view(now_s), "kill": self._kill_on(), "fut_age": None, "episode": None,
-               "advisors": {}, "risk_only": True}
+               "advisors": {}, "risk_only": True, "entry_snap": snap}
+        self.ctx = ctx
         changed = False
         for name, b in held:
             try:
@@ -1031,6 +1217,9 @@ class Engine:
         now = self.now_s
         out = {"ce_live": None, "pe_live": None, "frozen": [], "lag_s": None,
                "feed_sync": int(self.t.c("feed_sync"))}       # 7 Nov (review 4.1): 1 / -1 / 0, see table.CTRL_DTYPE
+        if self.mode == "live":
+            for name in ("rec_state", "rec_dropped", "rec_backlog", "packet_errors"):
+                out[name] = int(self.t.c(name))
         if self.spot_id is not None:
             lt, rn = float(snap["ltt"][self.spot_id]), int(snap["recv_ns"][self.spot_id])
             if lt > 1e9 and rn > 0:
@@ -1135,6 +1324,12 @@ class Engine:
                 if not getattr(self, "_mm_warned", False):
                     self._mm_warned = True
                     log(f"money-map panel: {e!r} (the panel has no reading; trading is not affected)")
+            try:
+                self._sidewatch_feed(now_s, L, ip.live)
+            except Exception as e:                       # a display reading must never stop the engine's second
+                if not getattr(self, "_sw_warned", False):
+                    self._sw_warned = True
+                    log(f"side-watch panel: {e!r} (the panel has no reading; trading is not affected)")
             try:
                 self._tradecard_feed(now_s, ip.live)
             except Exception as e:                       # a display reading must never stop the engine's second
@@ -1248,6 +1443,55 @@ class Engine:
         else:
             work()                                            # a replay stays in step with its own clock
 
+    def _sidewatch_feed(self, now_s, L, write):
+        """16 Dec (owner: "displayed somewhere in my UI so that I have an idea to stay away from certain kinds of
+        trades"): once a minute, the in-the-money put and call against the AVWAP anchored at the previous session's
+        first candle (apex/engine/sidewatch.py). Display only: apex/static/live/side_watch.json; no book reads it.
+        The engine's thread only checks the minute; the arithmetic (about a millisecond) and the file are a thread's."""
+        if L is None or not self.w0 or not write:
+            return
+        sw = getattr(self, "sidewatch", None)
+        if sw is None or sw.day != self.day or sw.expiry != self.w0:
+            from .engine import sidewatch as swm, indpanel as ipm
+            sw = self.sidewatch = swm.Live(self.day, self.w0)
+            self._sw_m = -1
+            self._sw_path = os.path.join(ipm.LIVE_DIR, ipm.live_name("side_watch"))
+            back = False                                      # 17 Dec: once a day (and once after a restart), two small
+            try:                                              # files on the engine's thread, about a millisecond
+                with open(self._sw_path, encoding="utf-8") as f:
+                    back = sw.restore(json.load(f))           # today's states, when this is a restart
+            except (OSError, ValueError):
+                pass
+            if sw.why:
+                log(f"side-watch panel: no reading today: {sw.why}")
+            elif back:
+                log(f"side-watch panel: today's states read back after the restart ({sw.done + 1} candles judged before it)")
+            if not back:                                      # yesterday's reading must not stay on the screen as today's
+                ipm.write_json(self._sw_path, {"day": self.day, "expiry": self.w0, "asof": sw.asof, "ok": False, "made": time.time(),
+                                               "why": sw.why or "waiting for the first minute of the session"})
+        m = int(now_s - L.t_open) // 60 - 1                   # the minute that has just closed
+        if m <= self._sw_m or m < 0 or L.i < 0 or getattr(self, "_sw_busy", False):
+            return
+        self._sw_m = m
+        self._sw_busy = True
+        i, path = int(L.i), self._sw_path
+
+        def work():
+            try:
+                from .engine import indpanel as ipm
+                v = dict(sw.minute(L, i), made=time.time())
+                ipm.write_json(path, ipm._clean(v))
+            except Exception as e:
+                if sw.err is None:
+                    log(f"side-watch panel: {e!r} (the reading on the screen is not being renewed)")
+                sw.err = repr(e)
+            finally:
+                self._sw_busy = False
+        if self.mode == "live":
+            threading.Thread(target=work, name="side-watch", daemon=True).start()
+        else:
+            work()                                            # a replay stays in step with its own clock
+
     TRADECARD_EVERY_S = 5.0
 
     def _tradecard_feed(self, now_s, write):
@@ -1286,16 +1530,27 @@ class Engine:
         tk = getattr(self, "_tc_tracker", None)
         if tk is None or tk.day != self.day:
             tk = self._tc_tracker = tcm.Tracker(self.day)
-        self._tc_t, self._tc_held, self._tc_busy, self._tc_key = now_s, True, True, tkey
         src = p.get("src") or getattr(champ, "name", None)
-        last = p.get("last") or p["entry"]
-        gain = 100.0 * (last / p["entry"] - 1.0) if p.get("entry") else None
+        ctx = getattr(self, "ctx", None) or {}
+        quote = (ctx.get("by_key") or {}).get(p.get("key")) or {}
+        net_chance = Engine._summit_odds(self, p, quote, now_s)
+        if net_chance is not None:
+            gain = net_chance.get("gain_pct")
+        elif self.mode == "replay" and not ctx:
+            # Standalone legacy card reconstruction has only recorded trade prints.
+            gain = 100.0*((p.get("last") or p["entry"])/p["entry"]-1) if p.get("entry") else None
+        else:
+            bid = quote.get("bid")
+            gain = (100.0 * (bid / p["entry"] - 1.0) if p.get("entry") and bid and
+                    0 < bid <= (quote.get("ask") or 0) and quote.get("age") is not None
+                    and 0 <= quote["age"] <= 5 and not (ctx.get("blackout") or {}).get("on") else None)
         held_s = max(0.0, now_s - p["t_in"])                      # never negative: a negative age gave no number at all
         trade = {"side": p.get("rr"), "strike": p.get("strike"), "entry": p.get("entry"), "book": src,
                  "key": tkey, "time_in": p.get("time_in"), "name": p.get("key")}
         t_open = (self.now_dt.replace(hour=9, minute=15, second=0, microsecond=0)).timestamp() - (self.now_dt.timestamp() - now_s)
         entry_m = int((p["t_in"] - t_open) // 60) - 1
         path = os.path.join(ipm.LIVE_DIR, ipm.live_name("trade_card"))
+        self._tc_t, self._tc_held, self._tc_busy, self._tc_key = now_s, True, True, tkey
         try:                                              # 13 Dec (owner: "the standing of that day's 3 top leader
             from .engine.tradecard import leaders as tcl  # books wrt the trade taken"): read on the engine's thread,
             if getattr(self, "_tc_lead_day", None) != self.day:          # the books' trade lists are live objects
@@ -1306,7 +1561,7 @@ class Engine:
 
         def work():
             try:
-                ch = winchance.chance(winchance.load(), src, gain, held_s) if gain is not None else None
+                ch = net_chance or (winchance.chance(winchance.load(), src, gain, held_s) if gain is not None else None)
                 ipm.write_json(path, ipm._clean(tcm.build(view, tk, trade, ch, gain, held_s, entry_m, leaders=lead)))
             except Exception as e:
                 if getattr(self, "_tc_err", None) != repr(e):
@@ -1330,7 +1585,7 @@ class Engine:
         lv = getattr(self, "_agree", None)
         if lv is None or lv.day != self.day:
             tbl = (agm.load(os.path.join(config.LEARN_DIR, "agree.json")) or {}).get("table")
-            lv = self._agree = agm.Live(self.day, tbl, conductor_mod.v4_books(self.day))
+            lv = self._agree = agm.Live(self.day, tbl, conductor_mod.account_books(self.day))
         v = lv.step(self.books, self.champion, now_s, self.now_dt.strftime("%H:%M:%S"))
         if v is None:
             return
@@ -1440,6 +1695,13 @@ class Engine:
                 extra.append((float(o["strike"]), 0 if o["rr"] == "CE" else 1, "exe"))
         held = {}                                   # contract -> priority: the account first, then the books that
         for nm, b in self.books.items():            # act on a forecast, then every other book (docs/42 review, 11 Nov)
+            # Held-contract samples train p05_adaptive, a voter in Summit's fixed crowd.
+            # An auxiliary account must never change the reference forecasts or votes.
+            if nm in config.SUMMIT_AUXILIARY:
+                continue
+            if config.SUMMIT_LIVE_PARALLEL and nm == "conductor" and "trial_summit" in getattr(self, "shadow_conductors", {}) and "trial_summit" in self.books:
+                # The same reference holding supplies the adaptive voter as in the paired replay.
+                b = self.books["trial_summit"]
             ps = b.pos or (b.ctl.get("pending_entry") and {"key": b.ctl["pending_entry"]["key"]})
             if not ps:
                 continue
@@ -1505,7 +1767,8 @@ class Engine:
         if c is False:
             try:
                 ms = getattr(self.conductor, "members", None) or []
-                c = max((m.get("from") for m in ms if m.get("from")), default=None)
+                # 16 Dec (review): not the rows an account builds for itself today (the summit filler), dated today
+                c = max((m.get("from") for m in ms if m.get("from") and not m.get("shadow")), default=None)
             except Exception:                      # noqa: BLE001
                 c = None
             self._pool_cut = c
@@ -1824,7 +2087,12 @@ class Engine:
             ltp = ltp_l[j]
             ltt = ltt_l[j]
             age = (now_ns - rn) / 1e9 if rn else 9e9
-            ck = (rn, id(g), ltp, ltt, b, a)
+            # A new receipt can leave prices unchanged. Always refresh age.
+            # Keep actual Greek values and the session boundary in the cache
+            # key so object id reuse or a day roll cannot return a stale row.
+            delta, iv = g.get("delta"), g.get("iv")
+            gamma, theta = g.get("gamma"), g.get("theta_min")
+            ck = (ltp, ltt, b, a, delta, iv, gamma, theta, open_epoch)
             c = rows.get(i)
             if c is not None and c[0] == ck:
                 d = c[1].copy()                      # the row is unchanged: only its age moves
@@ -1841,8 +2109,8 @@ class Engine:
                  "week": it.get("week", 0), "expiry": it["expiry"],
                  "ltp": ltp if ltp > 0 else None,
                  "bid": rnd(b, 2) if isf(b) else None, "ask": rnd(a, 2) if isf(a) else None,
-                 "delta": g.get("delta"), "iv": g.get("iv"),
-                 "gamma": g.get("gamma"), "theta_min": g.get("theta_min"),   # 27 Oct: buyer-edge gate (paper.py)
+                 "delta": delta, "iv": iv,
+                 "gamma": gamma, "theta_min": theta,   # 27 Oct: buyer-edge gate (paper.py)
                  "age": age, "ltt": ltt}
             rows[i] = (ck, d, today)
             out.append(d.copy())
@@ -2028,7 +2296,7 @@ class Engine:
         if i is None:
             return None
         f = self.flow
-        return {"imb_q": fnum(f.imb_q[i], 2), "imb_o": fnum(f.imb_o[i], 2), "imb_t": fnum(f.imb_t[i], 2),
+        return {"ttq": fnum(self.m.ttq[i, self.m.k], 0), "imb_q": fnum(f.imb_q[i], 2), "imb_o": fnum(f.imb_o[i], 2), "imb_t": fnum(f.imb_t[i], 2),
                 "imb_t_chg": fnum(f.imb_t_chg[i], 2), "lead": fnum(f.lead[i], 2),
                 "bid_cls": CLS[int(f.cls_b[i])], "ask_cls": CLS[int(f.cls_s[i])],
                 "bid_ord_cls": CLS[int(f.cls_bo[i])], "ask_ord_cls": CLS[int(f.cls_so[i])],
@@ -2057,12 +2325,17 @@ class Engine:
         return None
 
     def _is_priority_book(self, name):
-        return name in (self.champion, "RAW", conductor_mod.BOOK, "conductor_rg")
+        return (name in (self.champion, "RAW", conductor_mod.BOOK, "conductor_rg")
+                or (config.SUMMIT_LIVE_PARALLEL and name in config.SUMMIT_LIVE_BOOKS))
 
     # ── books ──────────────────────────────────────────────────────────────
     def run_books(self, ctx):
         changed = False
         pri_changed = False
+        ctx["_entry_clock"] = paper.entry_clock(ctx["now_dt"], ctx.get("w0"))
+        # The book loop uses one immutable market snapshot. Share only its
+        # derived inputs. A different forward-as-spot view needs its own cache.
+        ctx["_step_cache"] = {"counts": [0, 0]}
         fctx = None
         pc, ph = time.perf_counter, self._ph
         tb = pc()
@@ -2081,6 +2354,7 @@ class Engine:
                     fo = ctx.get("fwd_over") or {"spot": None, "spot_hi": None, "spot_lo": None, "spot_age": None,
                                                  "pb": {"ok": False}}
                     fctx = dict(ctx, **fo)
+                    fctx["_step_cache"] = {"counts": ctx["_step_cache"]["counts"]}
                 bctx = fctx
             if b.p.get("council"):                     # 30 Oct (D-145): council strategy books (apex/engine/council)
                 try:
@@ -2126,6 +2400,7 @@ class Engine:
             ph["book:" + self._pb_name] = ph.get("book:" + self._pb_name, 0.0) + (pc() - tb)
         if self.conductor is not None:
             tc = pc()
+            pending_pressure = self._live_pressure_state()
             try:
                 if self._conductor_step(ctx):
                     changed = True
@@ -2140,6 +2415,10 @@ class Engine:
                             pri_changed = True
                 except Exception:
                     self._fault(f"conductor {sn}")
+            if pending_pressure != self._live_pressure_state():
+                # A pressure check can expire within five seconds. Waiting for
+                # the ordinary 20-second best-price save could lose it on restart.
+                pri_changed = True
             self._ph_add("conductor", pc() - tc)
             if getattr(self, "voice", None) is not None:             # 13 Nov: observer, never a decision
                 self._safe("voice", lambda: self.voice.view(self, ctx))
@@ -2205,20 +2484,86 @@ class Engine:
                 self._safe("publish exit", self.publish)
         return True                                    # an owner set / released must survive a restart too
 
+    def _summit_feed(self, st, now_s, snap, fut_age):
+        """one price into the summit tape: the FUTURE's own bid/ask midpoint (its last price when the quote is
+        one-sided), and only while its quote is at most 5 s old, as the study's tape was built. Never the index and
+        never a stale price: the day's open on this tape decides rules all day. In the live engine the tape and the
+        day's range are saved every two minutes (a restart reads them back; tomorrow's quiet-start rule reads the range)."""
+        fid = self.fut_id
+        if fid is not None and fut_age is not None and 0.0 <= fut_age <= summit_mod.FUT_MAX_AGE_S:
+            b, a, last = float(snap["bid"][fid]), float(snap["ask"][fid]), float(snap["ltp"][fid])
+            st.add(now_s, 0.5 * (a + b) if (b > 0 and a >= b) else last)
+        if self.mode == "live" and now_s - self._summit_saved >= 20.0:   # 17 Dec: was 120 s; what a kill loses is a hole in the tape
+            self._summit_saved = now_s
+            # 16 Dec (review): the write (a file swap that can wait on a scanner's lock) runs on its own thread, on a
+            # copy of the tape, so the step never waits for the disk. One save at a time: a slow one is skipped over.
+            th = getattr(self, "_summit_saver", None)
+            if th is None or not th.is_alive():
+                cp, where = st.snapshot(), summit_mod.folder()
+                def save_snapshot():
+                    if cp.k >= 0 and not cp.save(where):
+                        log("SUMMIT history checkpoint failed, retry at next checkpoint")
+                self._summit_saver = threading.Thread(target=save_snapshot, name="apex-summit-save", daemon=True)
+                self._summit_saver.start()
+
     def _conductor_view(self):
         c = getattr(self, "conductor", None)
         if c is None:
             return None
         cb = self.books.get(conductor_mod.BOOK)
-        return {"members": [{"book": m["book"], "rule": m.get("rule"), "standing": m.get("standing"),
+        alignment = None
+        if cb and cb.pos and self.champion == conductor_mod.BOOK:
+            alignment = self._safe("conductor alignment", lambda: alignment_mod.view(c, self.books, self.day))
+        parallel = []
+        if config.SUMMIT_LIVE_PARALLEL and "entry" in getattr(c, "features", ()):
+            from .engine.summit_net import balance
+            for name in config.SUMMIT_LIVE_BOOKS:
+                b = self.books.get(name)
+                active = b is not None and (name == conductor_mod.BOOK or name in self.shadow_conductors)
+                marks = [None if t.get("adjustment") else t.get("depth_net_estimate") for t in b.trades] if active else []
+                net_cash = balance(b.trades) if marks else None
+                latest = (b.pos or b.trades[-1]) if active and (b.pos or marks) else {}
+                funded = latest.get("funded") or {}
+                priced = sum(v is not None for v in marks)
+                parallel.append(dict(book=name, active=active, fault_at=getattr(self, "_account_faults", {}).get(name),
+                                     trades=len(b.trades) if active else None,
+                                     funded_net=round(net_cash-config.START_CAPITAL, 2) if net_cash is not None else None,
+                                     funded_missing=funded.get("missing"), funded_qty=funded.get("qty"),
+                                     depth_priced=priced, depth_net=round(sum(marks), 2) if marks and priced==len(marks) else None,
+                                     holding=bool(active and b.pos), pending=bool(active and b.ctl.get("owner")),
+                                     gross=round(b.capital-config.START_CAPITAL, 2) if active else None))
+        if parallel:
+            ctx = getattr(self, "ctx", None) or {}
+            peers = ctx.get("summit_peers") or {}
+            peer_names = [label for key, label in (("bank","Bank Nifty"), ("fin","Fin Nifty"), ("basket","heavyweights"))
+                          if peers.get(key) is not None and (key != "basket" or (peers.get("coverage") or 0) >= .7)]
+            from .engine.summit_entry import MIN_PATHS, HORIZON
+            tape = ctx.get("entry_tape")
+            times = getattr(tape, "times", None)
+            span = max(0, int(ctx["now_s"])-times[0]) if times else 0
+            turn = self.books.get("summit_turn")
+            health = dict(peers=peer_names, tape=tape is not None,
+                          turn_busy=bool(turn and turn.pos),
+                          turn_held_s=max(0, int(ctx["now_s"] - turn.pos["t_in"]))
+                          if turn and turn.pos and turn.pos.get("t_in") and ctx.get("now_s") else None,
+                          history_s=span, required_s=HORIZON*MIN_PATHS+60,
+                          paused=bool((ctx.get("blackout") or {}).get("on")))
+        else:
+            health = None
+        return {"inputs": health, "features": sorted(getattr(c, "features", ())),
+                "policy": getattr(c, "policy", "conductor"), "fault": getattr(c, "summit_fault", None),
+                "members": [{"book": m["book"], "rule": m.get("rule"), "standing": m.get("standing"),
                              "ret_per_trade": m.get("ret_per_trade"), "ret_basis": m.get("ret_basis")} for m in c.members],
-                "reason": c.reason, "asof": c.asof,
+                "reason": c.reason, "asof": c.asof, "parallel": parallel, "alignment": alignment,
+                "refused_n": len(getattr(c, "refused", ())), "refused": list(getattr(c, "refused", ())[-8:]),   # 16 Dec
                 "owner": ((cb.ctl.get("owner") or {}).get("book") if cb else None),
                 "src": ((cb.pos or {}).get("src") if cb else None)}
 
     def _photo_check(self, ctx):
         """8 Nov (owner): the first photograph of the day is counted — fields and docs/27 items — and logged."""
         for name, b in self.books.items():
+            if not b.pos and not b.ctl.get("pending_entry"):
+                continue
             w = (b.ctl.get("pending_entry") or {}).get("weather_trig") or (b.pos or {}).get("weather_trig")
             if w:
                 probs, warns = weather_mod.check_photo(w)
@@ -2274,6 +2619,9 @@ class Engine:
             if cnote:
                 why = f"{why} · {cnote}"
         if opt and b.p.get("gt_min"):
+            if b.name == "edge_clock":
+                clock = self.summit_clock
+                ctx = dict(ctx, edge=dict(ctx.get("edge") or {}, v_min30=clock.value()))
             msg = paper.buyer_edge_gate(b, ctx, opt)   # 27 Oct: is gamma worth its theta rent right now?
             if msg:
                 opt = None
@@ -2346,12 +2694,12 @@ class Engine:
 
     def _council(self, name, b, ctx):
         """One second of a council book: the strategy class decides, paper.open_trade / close_trade fill."""
-        from .engine import council
         ad = getattr(self, "_council_ad", None)
         if ad is None:
             ad = self._council_ad = {}
         a = ad.get(name)
         if a is None or a.day != self.day:
+            from .engine import council
             a = ad[name] = council.Adapter(b.p["council"], self.day, self.w0)
         n0, had = len(b.trades), b.pos
         traded = a.step(self, b, ctx)
@@ -2379,14 +2727,22 @@ class Engine:
                 self._safe("publish entry", self.publish)
         return traded
 
+    def _live_pressure_state(self):
+        if not config.SUMMIT_LIVE_PARALLEL:
+            return ()
+        return tuple((name, (self.books[name].pos or {}).get("pressure_at"))
+                     for name in config.SUMMIT_LIVE_BOOKS if name in self.books)
+
     def _exit_signature(self):
         """What a restart must not forget about each open position (C-11)."""
         out = []
-        for name, b in sorted((self.books or {}).items()):
+        for name, b in (self.books or {}).items():
             p = b.pos
             if p:
                 out.append((name, p.get("key"), p.get("best"), bool(p.get("trail")), p.get("best_spot"),
-                            (p.get("pending") or {}).get("reason"), bool(p.get("stale_exit"))))
+                            (p.get("pending") or {}).get("reason"), bool(p.get("stale_exit")),
+                            p.get("peak_bid"), p.get("earned_floor_pct")))
+        out.sort()  # only open books can contribute, names remain unique
         return tuple(out)
 
     DEC_MAX_LINES = 3000                         # hard cap per day: a flip-flopping reason cannot fill the disk
@@ -2405,6 +2761,38 @@ class Engine:
         it = [(k, v) for k, v in ph.items()
               if (prefix is None or k.startswith(prefix)) and (skip is None or not k.startswith(skip))]
         return sorted(it, key=lambda kv: -kv[1])[:n]
+
+    def _tail_sample(self, lp, ms, ph):
+        """Attribute a missed 100 ms budget on the same step, not by minute maxima.
+
+        CPU is the main thread only and can be coarse on Windows. The difference
+        from elapsed time includes waiting on I/O, scheduling and other threads.
+        """
+        exclusive = {k: v for k, v in ph.items()
+                     if k.startswith("step:") or k in ("publish", "warm save")}
+        exclusive["unattributed"] = max(0.0, ms / 1000 - sum(exclusive.values()))
+        top = max(exclusive, key=exclusive.get)
+        tail = lp.setdefault("tail", {"over100": 0, "over300_by_phase": {}, "worst": []})
+        tail["over100"] += 1
+        if ms <= 300.0:
+            return
+        counts = tail["over300_by_phase"]
+        counts[top] = counts.get(top, 0) + 1
+        worst = tail["worst"]
+        if len(worst) >= 5 and worst[-1]["ms"] >= ms:
+            return
+        cpu = getattr(self, "_thread_ms", None)
+        n, reused = getattr(self, "_trigger_stats", (0, 0))
+        row = {"mkt": self.now_dt.strftime("%H:%M:%S.%f")[:-3], "ms": round(ms, 2),
+               "thread_cpu_ms": round(cpu, 2) if cpu is not None else None,
+               "photos": n, "reused": reused,
+               "feed_updates_during_tick": getattr(self, "_feed_updates", None),
+               "torn_rows": getattr(self.t, "last_torn", None),
+               "phases_ms": {k: round(v * 1000, 2) for k, v in self._top_phases(exclusive, 4)},
+               "details_ms": {k: round(v * 1000, 2) for k, v in self._top_phases(ph, 5, skip="step:")}}
+        worst.append(row)
+        worst.sort(key=lambda x: -x["ms"])
+        del worst[5:]
 
     def _loop_stat(self, ms):
         """The engine's own account of its time. Every tick: its phases (step laps, _safe calls, books, save, publish)
@@ -2428,6 +2816,11 @@ class Engine:
             acc[k] = acc.get(k, 0.0) + v
             if v > mx.get(k, 0.0):
                 mx[k] = v
+        if live and ms > 100.0:
+            try:
+                self._tail_sample(lp, ms, ph)
+            except Exception:
+                self._fault("slow tick diagnostics")
         if ms > self.SLOW_TICK_MS:
             lp["slow"] += 1
             now = time.monotonic()
@@ -2485,6 +2878,8 @@ class Engine:
                    "ph": {k: [round(1000.0 * v / n, 3), round(1000.0 * lp["mx"].get(k, 0.0), 2)]
                           for k, v in self._top_phases(lp["ph"], 40)},
                    "save": st}
+            if live:
+                rec["tail"] = lp.get("tail", {"over100": 0, "over300_by_phase": {}, "worst": []})
             _append_jsonl(os.path.join(config.LOG_DIR, f"perf_{self.day}.jsonl"), rec)
 
     def _tape_decision(self, ctx):
@@ -2512,6 +2907,13 @@ class Engine:
         _append_jsonl(os.path.join(config.PAPER_DIR, f"decisions_{self.day}.jsonl"), rec)
 
     # ── publish ────────────────────────────────────────────────────────────
+    def _summit_odds(self, position, quote, now):
+        if not config.SUMMIT_LIVE_PARALLEL or self.champion != conductor_mod.BOOK:
+            return None
+        from .engine.summit_odds import chance
+        return chance(self.day, position, quote, now, blackout=bool(self.ctx.get("risk_only")
+                      or (self.ctx.get("blackout") or {}).get("on")))
+
     def publish(self):
         snap = self.m.snap
         if snap is None or not self.items:
@@ -2523,7 +2925,7 @@ class Engine:
         for i, rr, k in self.heroes():
             g = self.greek.get(i, {})
             heroes.append({
-                "id": i, "rr": rr, "strike": k,
+                "id": i, "rr": rr, "strike": k, "ttq": fnum(self.m.ttq[i, self.m.k], 0),
                 "iv": g.get("iv"), "delta": g.get("delta"), "theta": g.get("theta_min"), "vega": g.get("vega"),
                 "sb": fnum(self.m.sb[i, self.m.k], 0), "ss": fnum(self.m.ss[i, self.m.k], 0),
                 "sbo": fnum(self.m.sbo[i, self.m.k], 0), "sso": fnum(self.m.sso[i, self.m.k], 0),
@@ -2549,7 +2951,7 @@ class Engine:
             ltp, prev = float(snap["ltp"][i]), float(snap["close"][i])
             fid = self.key.get(f"{it['sym']}|FUT")
             eq.append({"sym": it["sym"], "group": it.get("group"), "wn": it.get("wn"), "wb": it.get("wb"), "wf": it.get("wf"),
-                       "id": i, "fid": fid,
+                       "id": i, "fid": fid, "wtag": it.get("wtag"),
                        "chg": fnum((ltp / prev - 1) * 100, 2) if prev > 0 and ltp > 0 else None,
                        "cls_b": CLS[int(self.flow.cls_b[i])], "cls_s": CLS[int(self.flow.cls_s[i])],
                        "agg": fnum(self.flow.agg_b[i] - self.flow.agg_s[i], 0),
@@ -2566,15 +2968,16 @@ class Engine:
                 pos_pending = {"key": own.get("key"), "time": own.get("time"), "why": own.get("why"), "book": own.get("book")}
         pos = None
         if champ and champ.pos:
-            p = champ.pos
+            p = dict(champ.pos)  # publication must never change exit state or the row id
             o = (ctx.get("by_key", {}).get(p["key"]) if ctx else None)
             if o and o["id"] != p["id"]:
                 p["id"] = o["id"]                   # follow the contract if its row moved
-            last = (o or {}).get("ltp") or p.get("last") or p["entry"]
-            peak_pts = max(p.get("peak_pts", 0.0), round(last - p["entry"], 2))
-            best_prem = max(p.get("best_prem", p["entry"]), p["entry"] + peak_pts, last)
-            p["peak_pts"] = peak_pts
-            p["best_prem"] = best_prem
+            usable = (o and o.get("ltp") and o.get("age") is not None and 0 <= o["age"] <= config.EXIT_QUOTE_STALE_S
+                      and not (ctx.get("blackout") or {}).get("on"))
+            last = (o.get("ltp") if usable else None) or p.get("last") or p["entry"]
+            peak_pts = p.get("peak_pts", 0.)
+            best_prem = p.get("best_prem") or p["entry"]
+            p["mark_stale"] = not bool(usable)
             pos = dict(p, last=last, pnl_pts=round(last - p["entry"], 2),
                        pnl_rs=round((last - p["entry"]) * p["qty"], 0),
                        peak_pts=peak_pts, best_prem=best_prem,
@@ -2588,14 +2991,21 @@ class Engine:
             # 13 Dec: the account's trade runs on the rules of the book that gave it (pos["src"]), so the screen reads
             # that book's parameters, not the Conductor's own (which showed a lock and a flatten time no trade had)
             sp = getattr(self.books.get(p.get("src")), "p", None) or champ.p or {}
+            if p.get("exit_plan") in ("premium", "structure"):
+                sp = config.VARIANTS[summit_mod.PULL if p["exit_plan"] == "premium" else summit_mod.FILL]
             if sp.get("spot_trail"):                        # D-124: the spot book's stop is on spot
                 fut_now, stop = ctx.get("spot"), p.get("stop_spot")
             council = bool(sp.get("council"))
+            premium_only = bool(sp.get("prem_tgt") and not p.get("fill"))
+            if premium_only:
+                pos.update(stop_spot=None, target_spot=None, premium_stop_pct=sp.get("prem_stop"),
+                           premium_target_pct=sp["prem_tgt"])
+                stop = None
             if council:                                     # 3 Nov: a council book never runs the spot trail or the
                 fut_now, stop = ctx.get("fut"), None        # profit lock; its real rules are in pos["rules"]
-            pos.update(d_star=None if council else (sp.get("spot_trail") or sp.get("d_star")),
+            pos.update(d_star=None if council or premium_only else (sp.get("spot_trail") or sp.get("d_star")),
                        fut_now=fnum(fut_now, 2),
-                       on_spot=bool(sp.get("spot_trail")) and not council,
+                       on_spot=bool(sp.get("spot_trail")) and not council and not premium_only,
                        lock_pct=None if council else sp.get("lock_pct"),
                        lock_trail_pct=None if council else sp.get("lock_trail_pct"),
                        spot_now=fnum(ctx.get("spot"), 2),
@@ -2613,9 +3023,14 @@ class Engine:
                     pass
             try:                                        # 12 Dec (docs/130): the held trade's counted chance of ending in profit
                 from .engine import winchance
-                bid_now = (o or {}).get("bid") or last
-                pos["win_chance"] = winchance.chance(winchance.load(), p.get("src") or getattr(champ, "name", None),
-                                                     100.0 * (bid_now / p["entry"] - 1.0), self.now_s - p["t_in"])
+                reading = self._summit_odds(p, o, self.now_s)
+                if reading is None:
+                    bid_now = (o or {}).get("bid")
+                    if (bid_now and 0 < bid_now <= (o.get("ask") or 0) and o.get("age") is not None
+                            and 0 <= o["age"] <= 5 and not (ctx.get("blackout") or {}).get("on")):
+                        reading = winchance.chance(winchance.load(), p.get("src") or getattr(champ, "name", None),
+                                                   100.0 * (bid_now / p["entry"] - 1.0), self.now_s - p["t_in"])
+                pos["win_chance"] = reading
             except Exception:
                 pass
         state = {
@@ -2663,7 +3078,7 @@ class Engine:
                            "swing_last": (champ.ctl.get("swing_last") if champ else None)},
             "champion": self.champion, "gates": self.gates,
             "conductor": self._conductor_view(),   # 8 Nov: the pool and the account's state, for the dashboard
-            "voice": (self.voice.v if getattr(self, "voice", None) is not None else None),   # 13 Nov: display only
+            "voice": (self.voice.v if getattr(self, "voice", None) is not None and not ctx.get("risk_only") else None),
             "forecast": (self._safe("forecast panel", self.pred.panel, None)   # 11 Nov: display only
                          if getattr(self, "pred", None) is not None else None),
             "learning": {k: self.lstate.get(k) for k in ("status", "scoreboard", "champion_since", "retired", "candidates")},
@@ -2677,13 +3092,17 @@ class Engine:
             "vix_prev": None,
             "flatten_at": "%02d:%02d" % config.flatten_at(self.now_dt), "lock_pct": config.LOCK_PCT, "lock_trail_pct": config.LOCK_TRAIL_PCT,
             "book": champ.stats() if champ else None, "pos": pos, "pos_pending": pos_pending,
-            "trades": [{k: t.get(k) for k in ("time_in", "time_out", "rr", "strike", "lots", "entry", "exit",
+            "trades": [{k: t.get(k) for k in ("time_in", "time_out", "t_in", "trigger_t", "key", "adjustment", "rr", "strike", "lots", "entry", "exit",
                                               "pnl_pts", "pnl_rs", "reason", "capital_after", "ep_type",
                                               "spot_in", "best_spot", "qty", "hold_s", "ret_pct", "entry_bid", "entry_ask", "src",
                                               "lock_armed", "fill_delay_s", "fill_slip", "conviction")}
                        for t in (champ.trades[-25:] if champ else [])][::-1],
             "events": list(self.events)[:60],
         }
+        # Only enrich the public copies. A missing quote must never abort publication.
+        self._safe("dashboard quotes", lambda: attach_quotes(
+            state, snap, self.now_s, self.fut_id, ctx.get("fut_age"), getattr(self.pressure, "expiry", None),
+            getattr(self, "_fwd_t", None), self._session_open_epoch(), getattr(self.pressure, "chain_ns", None)))
         self.blob.write_state(state, raw=self._slow_parts())     # 11 Nov: big, slow parts encoded once a second
 
     PUBLISH_SLOW_S = 1.0          # the straddle series, the ideas board and the book table: re-encoded at most this often
@@ -2728,6 +3147,10 @@ class Engine:
                     time.sleep(0.0002)
                 last_vt = int(self.t.c("now_ns"))
             t0 = time.perf_counter()
+            if self.mode == "live":
+                cpu0 = time.thread_time()
+                msgs0 = int(self.t.c("msgs"))
+                self._trigger_stats = (0, 0)
             ok = self.tick()
             if lock:
                 self.t.set("eng_vt_ns", last_vt)
@@ -2736,6 +3159,9 @@ class Engine:
                     continue
                 time.sleep(0.5)
             self.loop_ms = (time.perf_counter() - t0) * 1000
+            if self.mode == "live" and self.loop_ms > 300.0:
+                self._thread_ms = (time.thread_time() - cpu0) * 1000
+                self._feed_updates = int(self.t.c("msgs")) - msgs0
             self._loop_stat(self.loop_ms)
             if int(self.t.c("feed_state")) == 7 and self.mode != "live":   # replay finished
                 break
@@ -2769,6 +3195,8 @@ class Engine:
             log(f"stop: books {'saved' if ok else 'NOT SAVED'} in {(time.perf_counter() - t0) * 1000:.0f} ms"
                 + (f" · {st.get('stale_fixed')} stale cached trade(s) repaired" if st.get("stale_fixed") else "")
                 + (f" · last error {st.get('last_error')}" if not ok and st.get("last_error") else ""))
+            if self.mode == "live" and config.SUMMIT_LIVE_PARALLEL:
+                self._safe("stop: final checkpoints", self._finish_checkpoints)
             if self.eplog:
                 self._safe("stop: episode log", self.eplog.close)
             self._safe("stop: straddle watch", self.watch.close)
@@ -2785,6 +3213,7 @@ class Engine:
                     log("end_day at stop: " + traceback.format_exc())
             else:
                 log(f"stop: day {self.day} left open (the session is not over; a restart continues it)")
+        self._safe("stop: account logs", lambda: self._account_logs(False))
         self._safe("stop: publish", self.publish)
         log(f"stopped ({time.perf_counter() - t0:.1f} s after the stop request)")
 

@@ -9,6 +9,7 @@ the same thing everywhere (time-based, so replay at any speed is identical).
 import numpy as np
 
 from .. import config
+from ..table import copy_rows
 
 HZ = 10
 WIN = 60 * HZ          # 60 s of 10 Hz samples
@@ -20,30 +21,33 @@ class Market:
         n = config.MAX_ROWS
         self.n = n
         self.t = np.zeros(WIN)                       # seconds (virtual clock)
-        self.ltp = np.full((n, WIN), np.nan)
-        self.ttq = np.full((n, WIN), np.nan)
-        self.sb = np.full((n, WIN), np.nan)          # standing buy qty (5-level total, else best)
-        self.ss = np.full((n, WIN), np.nan)          # standing sell qty
-        self.sbo = np.full((n, WIN), np.nan)         # standing buy orders (depth only)
-        self.sso = np.full((n, WIN), np.nan)         # standing sell orders
-        self.tbq = np.full((n, WIN), np.nan)         # whole-book total buy qty (every quote)
-        self.tsq = np.full((n, WIN), np.nan)
+        # A step writes an entire column. Keep that column contiguous in memory.
+        def ring():
+            return np.full((n, WIN), np.nan, order="F")
+        self.ltp, self.ttq = ring(), ring()
+        self.sb, self.ss = ring(), ring()            # standing quantities
+        self.sbo, self.sso = ring(), ring()          # order counts (depth only)
+        self.tbq, self.tsq = ring(), ring()          # whole-book totals
         self.k = -1
         self.count = 0
         self.snap = None
         self.prev_snap = None
+        self.raw_prints = self.prev_prints = None
         self.now = 0.0
         self._ago = {}
 
     mid_rows = ()          # D-110: rows whose price series is the bid/ask MID (the Nifty future)
 
     def push(self, snap, now_s: float):
+        # Preserve actual prints for trade signing. Keep D-110 midpoints in the price series.
+        self.prev_prints = self.raw_prints
+        self.raw_prints = snap["ltp"].copy()
         if len(self.mid_rows):
             # D-110: the engine's futures price is the bid/ask mid. The last print bounces across a
             # 4-10-pt spread and manufactured 15-s "impulses" out of nothing on 19 Oct; the mid does
             # not. A one-sided or wide quote falls back to the last print. The raw print stays in
             # snap["ltp"] of the shared table for the record (the feed never sees this copy).
-            snap = snap.copy()
+            snap = copy_rows(snap)
             for i in self.mid_rows:
                 b, a = float(snap["bid"][i]), float(snap["ask"][i])
                 if b > 0 and a >= b and (a - b) <= config.FUT_MID_MAX_SPREAD:
@@ -100,9 +104,7 @@ class Market:
             return self.k
         n = min(self.count, WIN)
         target = self.now - secs
-        idx = np.arange(n) if n < WIN else np.arange(WIN)
-        j = idx[np.argmin(np.abs(self.t[idx] - target))]
-        return int(j)
+        return int(np.argmin(np.abs(self.t[:n] - target)))
 
     def change(self, arr, secs):
         return arr[:, self.k] - arr[:, self.ago(secs)]

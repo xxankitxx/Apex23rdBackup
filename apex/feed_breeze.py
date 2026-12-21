@@ -476,7 +476,7 @@ class BreezeFeed:
                     break
         self._save_cache()
         self.reg.save(self.t)
-        self.rec.put("reg", time.time_ns(), self.reg.items)
+        self.rec.put("reg", time.time_ns(), [dict(row) for row in self.reg.items])
         log(f"{len(self.reg.items)} instruments resolved (spot {spot:.1f}, band centre {self.band_center:.0f})")
 
     def add_options(self, center):
@@ -644,6 +644,7 @@ class BreezeFeed:
 
     def poll_chain(self):
         out = {}
+        received = {}
         legs = {"call": 0, "put": 0}
         for right in ("call", "put"):
             if not self.ledger.take(chain=True):
@@ -663,31 +664,82 @@ class BreezeFeed:
                 if "limit exceed" in str(err).lower() and "day" in str(err).lower():
                     self._chain_refused = True            # the poller stops asking until tomorrow
                 return
-            for row in (r or {}).get("Success") or []:
+            received[right] = time.time_ns()
+            rows = (r or {}).get("Success") or []
+            for row in rows:
                 try:
-                    k = float(row.get("strike_price") or 0)
-                    oi = float(row.get("open_interest") or 0)
-                    if k > 0:
-                        out.setdefault(str(int(k)), {})[right] = oi
-                        legs[right] += 1
-                except (TypeError, ValueError):
-                    pass
+                    k, oi = float(row["strike_price"]), float(row["open_interest"])
+                    if not (k > 0 and k.is_integer() and oi >= 0 and oi.is_integer()):
+                        raise ValueError("invalid strike or interest")
+                    side = str(row.get("right") or right).strip().lower()
+                    if side not in (right, "ce" if right == "call" else "pe"):
+                        raise ValueError("side mismatch")
+                    expiry = row.get("expiry_date")
+                    if expiry and not _matches_expiry(str(expiry), self.w0):
+                        raise ValueError("expiry mismatch")
+                    strike = out.setdefault(str(int(k)), {})
+                    if right in strike:
+                        raise ValueError("duplicate strike")
+                    strike[right] = oi
+                    legs[right] += 1
+                except (KeyError, TypeError, ValueError, OverflowError):
+                    log(f"chain {right}: invalid or duplicate contract, kept previous poll")
+                    return
         nc, npt = legs["call"], legs["put"]
-        # C-15: a half-failed poll (one leg empty or much shorter) is not a chain
-        if nc < 1 or npt < 1 or abs(nc - npt) > 0.2 * max(nc, npt):
-            log(f"chain partial: kept previous (call {nc} strikes, put {npt})")
+        # Equal counts do not guarantee matching contracts. Never synthesize
+        # a zero on a side the broker did not return.
+        paired = {k: v for k, v in out.items() if len(v) == 2}
+        skew = (received["put"] - received["call"]) / 1e9
+        if not paired or skew < 0 or len(paired) < .8 * max(nc, npt):
+            log(f"chain partial: kept previous (call {nc}, put {npt}, matched {len(paired)})")
             return
-        if out:
-            payload = {"expiry": self.w0.isoformat(), "oi": out}
-            write_chain(self.t, payload)
-            self.rec.put("chain", time.time_ns(), payload)
+        payload = {"expiry": self.w0.isoformat(), "oi": paired,
+                   "received_ns": received, "pair_skew_s": skew}
+        write_chain(self.t, payload)
+        self.rec.put("chain", time.time_ns(), payload)
+
+    def _record_health(self):
+        """Sample outside the socket callback. Retain counts across feed restarts."""
+        if not hasattr(self, "_rec_base"):
+            self._rec_base = (int(self.t.c("rec_dropped")), int(self.t.c("packet_errors")))
+        running = self.rec.th.is_alive()
+        self.t.set("rec_state", 1 if running else -1)
+        self.t.set("rec_backlog", self.rec.q.qsize())
+        self.t.set("rec_dropped", self._rec_base[0] + self.rec.dropped)
+        self.t.set("packet_errors", self._rec_base[1] + self.bad_packets)
+        state = (running, self.rec.dropped > 0, self.bad_packets > 0)
+        if state != getattr(self, "_rec_last", (True, False, False)):
+            log(f"recorder alive={running}, dropped={self.rec.dropped}, packet errors={self.bad_packets}")
+        self._rec_last = state
+
+    def _observe_breadth(self):
+        # No wait on child startup, networking, output, or shutdown from the feed.
+        delay = 3
+        stop = self._breadth_stop
+        while not stop.is_set() and self.day == config.now_ist().date().isoformat():
+            try:
+                from .breadth_live import launch
+                launch(self.breeze, self.day, stop)
+                return  # disabled by configuration, no handoff or normal stop
+            except Exception as exc:
+                if stop.is_set():
+                    return
+                log(f"Nifty observer unavailable ({type(exc).__name__}), retry in {delay}s")
+            if stop.wait(delay):
+                return
+            delay = min(delay * 2, 60)
 
     # ── main loop ──────────────────────────────────────────────────────────
     def run(self):
         self.t.set("feed_state", 1)
         self.login()
-        self.build()
+        self._breadth_stop = threading.Event()
+        try:
+            threading.Thread(target=self._observe_breadth, daemon=True, name="BreadthBootstrap").start()
+        except RuntimeError:
+            log("Nifty observer could not start")
         try:                                    # C-01: every exit path closes the stream and the tape
+            self.build()
             self.hook()
             if not self.connect():
                 log("could not connect the websocket — run: python run_apex.py preflight (it prints the real handshake error)")
@@ -695,6 +747,7 @@ class BreezeFeed:
             try:
                 while not int(self.t.c("stop")):
                     self.t.set("feed_hb_ns", time.time_ns())
+                    self._record_health()
                     now = config.now_ist()
                     in_mkt = (config.is_trading_day(now.date())
                               and config.mins(config.MARKET_OPEN) <= config.hm(now) <= config.mins(config.MARKET_CLOSE))
@@ -760,7 +813,7 @@ class BreezeFeed:
         if getattr(self, "_reg_retry", False):
             log("registry saved after a refused swap")
         self._reg_retry = False
-        self.rec.put("reg", time.time_ns(), self.reg.items)
+        self.rec.put("reg", time.time_ns(), [dict(row) for row in self.reg.items])
         self.subscribe_all()
         return True
 
@@ -769,8 +822,12 @@ class BreezeFeed:
             drop_stream(self.breeze)            # real teardown (ws_disconnect only emits an event)
         except Exception as e:
             log(f"stream teardown: {e}")
-        self.rec.stop()
+        if self.rec.stop() is False:
+            log("WARNING: recorder did not finish draining before shutdown")
         self.t.set("feed_state", 7)
+        observer_stop = getattr(self, "_breadth_stop", None)
+        if observer_stop is not None:
+            observer_stop.set()
         # C-21: the recorder's drop count, where a human sees it
         log(f"stopped (recorder {os.path.basename(self.rec.path)}: {self.rec.dropped} dropped, "
             f"{self.rec.lines} lines; {self.bad_packets} bad packets)")
@@ -784,6 +841,15 @@ class LoginRefused(RuntimeError):
     """The broker refused today's session token (expired or wrong)."""
 
 
+def _matches_expiry(text, expected):
+    value = text.strip().split(" ", 1)[0].lower()
+    if value[10:11] == "t":
+        value = value[:10]
+    return value in {expected.isoformat(), expected.strftime("%d-%b-%Y").lower(),
+                     expected.strftime("%d-%b-%y").lower(), expected.strftime("%d/%m/%Y"),
+                     expected.strftime("%d-%m-%Y")}
+
+
 def write_chain(table, payload):
     tmp = os.path.join(config.DATA_DIR, "chain_latest.json.tmp")
     with open(tmp, "w") as f:
@@ -793,8 +859,8 @@ def write_chain(table, payload):
     if not replace_retry(tmp, os.path.join(config.DATA_DIR, "chain_latest.json"), budget_s=1.0, must=False):
         WRITE_CHAIN_FAILS[0] += 1
         return False
-    table.set("chain_version", int(table.c("chain_version")) + 1)
     table.set("chain_ns", table.now_ns())
+    table.set("chain_version", int(table.c("chain_version")) + 1)
     return True
 
 

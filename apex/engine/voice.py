@@ -38,7 +38,9 @@ BOOK_WORDS = {
     "spot_orb45": ("Opening-range book", "buys a break of the first 45 minutes' high or low"),
     "apex_edge": ("Pullback book", "buys a pullback to a level after an impulse"),
     "noise_brk": ("Breakout book", "buys when Nifty leaves its usual range for the time of day"),
+    "spot_pb45": ("Filler book", "buys an index pullback; in the account only in the hour after a losing Leader trade on that side"),
     "ec_noise_brk": ("Breakout book (early cut)", "the Breakout book, sold if 7 % under its entry in the first 3 minutes"),
+    "mem_brk": ("Memory-break book", "in the first five minutes, buys an option that closes back over the top of yesterday's fall on five times the volume"),
     "itm_vw": ("ITM VWAP book", "on expiry days, buys when the in-the-money call, put and the future are on one side of their VWAPs"),
 }
 
@@ -696,7 +698,11 @@ class Voice:
         out["lines"] = [x for x in out.get("lines") or [] if x][:5]
         out["now"] = self._side_now(eng, ctx, cb)
         from .decision_commentary import paragraph
-        out["commentary"] = paragraph(out, getattr(c, "reason", None))
+        if config.SUMMIT_LIVE_PARALLEL and "entry" in getattr(c, "features", ()):
+            from .decision_commentary import summit_commentary
+            summit_commentary(out, cb.pos, ctx, c)
+        else:
+            out["commentary"] = paragraph(out, getattr(c, "reason", None))
         self.v = out
         return out
 
@@ -802,7 +808,11 @@ class Voice:
         out["lines"] = [x for x in out.get("lines") or [] if x][:5]
         out["now"] = self._side_now(eng, ctx, cb, D, i)
         from .decision_commentary import paragraph
-        out["commentary"] = paragraph(out, getattr(c, "reason", None))
+        if config.SUMMIT_LIVE_PARALLEL and "entry" in getattr(c, "features", ()):
+            from .decision_commentary import summit_commentary
+            summit_commentary(out, cb.pos, ctx, c)
+        else:
+            out["commentary"] = paragraph(out, getattr(c, "reason", None))
         self.v = out
         return out
 

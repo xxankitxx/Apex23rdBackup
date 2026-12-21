@@ -1,0 +1,15 @@
+import who as W, time
+t0 = time.time()
+row, by, ref, sc = W.score("today's four", None)
+print(W.show(row)); print(round(time.time() - t0, 1), "s")
+import collections
+c = collections.Counter(r["book"] for r in sc["ledger"]); print(c)
+for f, d in row["per_family"].items(): print(f, d)
+print("sample closed keys:", sorted(by[W.K.DAYS[0]][0].keys()) if by[W.K.DAYS[0]] else None)
+t0 = time.time()
+row2, by2, ref2, sc2 = W.score("rule3 side family", W.make(lambda lf, cf, lb, cb: lf == cf))
+print(W.show(row2)); print(round(time.time() - t0, 1), "s")
+for f, d in row2["per_family"].items(): print(f, d)
+row3, *_ = W.score("rule3 side BOOK", W.make(lambda lf, cf, lb, cb: lb == cb)); print(W.show(row3))
+row4, *_ = W.score("rule3 either family", W.make(lambda lf, cf, lb, cb: lf == cf, same_side=False)); print(W.show(row4))
+for r in ref2: print(r)

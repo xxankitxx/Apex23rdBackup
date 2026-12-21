@@ -47,12 +47,26 @@ def tick(W, now_s, atm):
             del log[:ATM_LOG_MAX // 2]
 
 
-def photo_v5(out, ctx, d, opt, book, b, sp):
+def photo_v5(out, ctx, d, opt, book, b, sp, shared=None):
     t = ctx.get("now_s")
     errs, miss = [], {}
     for fn in (_p_engine, _p_save, _p_sync, _p_cover, _p_sign, _p_resp, _p_opp, _p_path, _p_fill, _p_lineage):
         try:
-            fn(out, ctx, d, opt or {}, book, t, miss)
+            # The saver, request log and book lineage can change between triggers.
+            if shared is None or fn in (_p_save, _p_opp, _p_lineage):
+                fn(out, ctx, d, opt or {}, book, t, miss)
+            elif fn in shared:
+                values, missing = shared[fn]
+                out.update(values)
+                miss.update(missing)
+            else:
+                values, missing = {}, {}
+                try:
+                    fn(values, ctx, d, opt or {}, book, t, missing)
+                finally:
+                    out.update(values)
+                    miss.update(missing)
+                shared[fn] = (values, missing)
         except Exception:                           # noqa: BLE001  (an observer: never stops the entry)
             errs.append(fn.__name__)
     if errs:

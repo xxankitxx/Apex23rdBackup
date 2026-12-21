@@ -59,20 +59,42 @@ class LiveDay:
         self.K = np.zeros(0)
         self.rr = np.array([], dtype="<U2")
         self.i = -1
+        self._strike_source = self._iv_reading = None
 
     def i_at(self, hh, mm, ss=0):
         """Row index of the IST clock time hh:mm:ss (row 0 = 09:15:00), as the kit's D.i_at."""
         return int(min(max((hh * 3600 + mm * 60 + ss) - (9 * 3600 + 15 * 60), 0), N_ROWS - 1))
 
+    def unique_strikes(self):
+        # put() replaces K when the subscribed band expands.
+        if self._strike_source is not self.K:
+            self._strikes = np.unique(self.K)
+            self._strike_source = self.K
+        return self._strikes
+
+    def current_atm_iv(self):
+        """One raw ATM IV per immutable council row. Each book owns its own rolling state."""
+        cached = self._iv_reading
+        if cached is not None and cached[0] == self.i and cached[1] is self.K:
+            return cached[2]
+        k, raw = self.atm(self.i), np.nan
+        if np.isfinite(k):
+            jc, jp = self.col.get((int(k), "CE")), self.col.get((int(k), "PE"))
+            if jc is not None and jp is not None:
+                raw = .5 * (float(self.iv[self.i, jc]) + float(self.iv[self.i, jp]))
+        self._iv_reading = self.i, self.K, raw
+        return raw
+
     def atm(self, i, ref=None):
         r = ref if ref is not None else (self.fwd[i] if np.isfinite(self.fwd[i]) else self.spot[i])
         if not len(self.K) or not np.isfinite(r):
             return float("nan")
-        ks = np.unique(self.K)
+        ks = self.unique_strikes()
         return float(ks[np.argmin(np.abs(ks - r))])
 
     def put(self, i, eng, ctx, w0, snap):
         """Write row i (forward-filled from the last row written)."""
+        self._iv_reading = None
         last = self.i
         if 0 <= last < i:                       # carry every field forward over skipped seconds
             for f in FIELDS:
@@ -273,6 +295,8 @@ class Adapter:
                 hx = _ht.sell_now(ctx, book, p, o, self._peak)
                 if hx:
                     return paper.request_exit(book, ctx, hx, o) is not None
+        if book.trades and getattr(self.strat, "ONE_A_DAY", False):   # 17 Dec (mem_brk): one trade a day must also hold
+            self.strat.traded_today = True                             # after a restart, when the strategy is new
         act = self.strat.on_second(i, D, spos)
         if spos is not None and book.pos:
             for k in ("earned_floor_val", "earned_floor_kind", "pb_i", "earned_floor_pct", "earned_floor_peak", "earned_floor_reason"):
@@ -309,7 +333,8 @@ class Adapter:
             book.ctl.pop("rx_last", None)                     # a fresh strategy entry replaces any pending buy-back
             k, rr = int(act[1]), act[2]
             opt = ctx["by_key"].get(f"NIFTY|OPT|{w0}|{k}|{rr}")
-            if not opt or not opt.get("ltp") or (opt.get("age") or 9e9) > config.EXIT_QUOTE_STALE_S:
+            age = opt.get("age") if opt else None           # 17 Dec: an age of exactly 0.0 s read as "no age" (0.0 or 9e9)
+            if not opt or not opt.get("ltp") or age is None or age > config.EXIT_QUOTE_STALE_S:   # and the buy was dropped
                 return False
             if abs(opt.get("delta") or 0) < 0.5:          # owner's ATM/ITM rule (|delta| >= 0.52 at the signal)
                 return False

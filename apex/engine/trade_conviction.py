@@ -440,9 +440,9 @@ def get_live_holding_status(pos: Dict[str, Any], ltp: float) -> Dict[str, Any]:
     live_msg = "Holding position." if cv.get("chips") else cv.get("guidance_detail", "Holding position.")
 
     if floor_kind == "STALL_LOCK":
-        status_tag = "STALL DETECTED · HARVEST NOW"
+        status_tag = "MOMENTUM STALLED"
         status_tone = "amber"
-        live_msg = f"Momentum stalled at peak {peak_pct:+.1f}%. Floor locked at {floor_txt}{floor_gain_txt}. Harvest remaining profit now!"
+        live_msg = f"Momentum stalled at peak {peak_pct:+.1f}%. Gross trigger {floor_txt}{floor_gain_txt}. Execution can differ."
     elif floor_kind in ("RUNNER_LOCK", "GIVEBACK"):
         status_tag = "SUPER-RUNNER TRAILING ACTIVE" if floor_kind == "RUNNER_LOCK" else "GIVEBACK FLOOR ARMED"
         status_tone = "green"
@@ -452,13 +452,13 @@ def get_live_holding_status(pos: Dict[str, Any], ltp: float) -> Dict[str, Any]:
         status_tone = "green"
         live_msg = f"Progressive ramp floor active at {floor_txt}{floor_gain_txt} (peak {peak_pct:+.1f}%)."
     elif floor_kind in ("BREAKEVEN", "BE_LOCK", "HALF_LOCK"):
-        status_tag = f"BREAKEVEN LOCKED{floor_gain_txt}"
+        status_tag = f"BREAKEVEN TRIGGER{floor_gain_txt}"
         status_tone = "cyan"
-        live_msg = f"Profit floor secured at {floor_txt}{floor_gain_txt}. Holding for further expansion."
+        live_msg = f"Gross trigger {floor_txt}{floor_gain_txt}. Fees and slippage can leave a loss."
     elif floor_kind == "EARLY_CUSHION":
         status_tag = f"EARLY CUSHION ARMED{floor_gain_txt}"
         status_tone = "cyan"
-        live_msg = f"Free roll active! Capital protected at {floor_txt}{floor_gain_txt}. Let it run."
+        live_msg = f"Gross trigger {floor_txt}{floor_gain_txt}. Fees, spread and delayed fills can leave a loss."
     elif floor_kind:
         status_tag = f"{str(floor_kind).replace('_', ' ')} ARMED"
         status_tone = "cyan"

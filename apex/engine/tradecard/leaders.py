@@ -13,7 +13,7 @@ that touches the engine: it reads each book's `pos` and `trades` (apex/engine/pa
 the engine's own thread, keeping each book's closed-trade sums until its number of trades changes."""
 
 NAMES = {"ts_c20_9y": "Leader", "apex_edge": "Pullback", "spot_orb45": "Opening range", "noise_brk": "Breakout"}
-NOT_A_VOICE = ("futures_only", "random_entry", "premium_momentum", "RAW")     # as apex/engine/agree.py
+NOT_A_VOICE = ("futures_only", "random_entry", "premium_momentum", "RAW", "edge_clock", "summit_turn")
 LEADER_MARK = "c20_9"       # the Leader family as report 128 counts it (research/books12dec/report_pdf.py fam())
 _SIDES = {"CE": "CE", "C": "CE", "CALL": "CE", "PE": "PE", "P": "PE", "PUT": "PE"}
 
@@ -52,7 +52,7 @@ def family_of(key):
 def is_voice(key):
     """a book with its own entries: not an account (conductor...), not a control, not a what-if copy"""
     k = str(key)
-    return not (k.startswith("conductor") or k in NOT_A_VOICE or k.endswith("#cf"))
+    return not (k.startswith(("conductor", "trial_")) or k in NOT_A_VOICE or k.endswith("#cf"))
 
 
 def _rows(books):
@@ -226,7 +226,7 @@ def _account_books(day):
     if a is None:
         try:
             from .. import conductor
-            a = frozenset(conductor.v4_books(day))
+            a = frozenset(conductor.account_books(day))
         except Exception:
             a = frozenset(NAMES)
         _ACCT.clear()

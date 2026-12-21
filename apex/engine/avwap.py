@@ -19,6 +19,8 @@ Two users:
 Files:  <LEARN_DIR>/avwap_bars.json   one-minute bars of every recorded session (research/conductor/avwap.py, nightly)
         <LEARN_DIR>/avwap.json        the two counted records (same tool)
         <PAPER_DIR>/avwap_<day>.jsonl today's finished minutes, written by the engine so a restart keeps the day"""
+from datetime import datetime
+from functools import lru_cache
 import glob
 import json
 import math
@@ -31,7 +33,7 @@ from .. import config
 
 LOOK = 5                    # sessions before today
 BAND = 40.0                 # points
-NBAR = 375                  # 09:15 to 15:30
+NBAR = 390                  # capacity through 15:45, without extending the session
 STALE_DAYS = 5              # the newest earlier session may be this many calendar days back (a long weekend is 4)
 BARS_PATH = os.path.join(config.LEARN_DIR, "avwap_bars.json")
 REC_PATH = os.path.join(config.LEARN_DIR, "avwap.json")
@@ -51,13 +53,19 @@ def _arr(x, n=NBAR):
     return a
 
 
+@lru_cache(maxsize=128)
+def _contract(day):
+    return config.monthly_expiry(datetime.fromisoformat(str(day)).replace(hour=10, tzinfo=config.IST))
+
+
 def levels(prior, today, b):
     """prior: [(day, h, l, c, v)] oldest first (at most LOOK are read); today: (day, h, l, c, v); bars [0, b) of
     today only. -> {"px", "hi", "lo", "hi_at": (day, minute), "lo_at", "n_prior"} or None."""
     b = int(min(b, len(today[1])))
     if b < 2:
         return None
-    S = list(prior)[-LOOK:] + [today]
+    expiry = _contract(today[0])
+    S = [s for s in list(prior)[-LOOK:] if _contract(s[0]) == expiry] + [today]
     hs, ls, ps, vs, marks = [], [], [], [], []
     for s in S:
         n = b if s is today else len(s[1])

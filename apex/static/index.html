@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/style.css">
 <link rel="stylesheet" href="/static/twins.css" onerror="this.remove()">
+<link rel="stylesheet" href="/static/insights.css">
 </head>
 <body>
 <header class="bar">
@@ -79,6 +80,14 @@
     <small id="lat">—</small>
     <small id="dhealth" class="dhealth"></small>
   </div>
+  <nav class="jumps" aria-label="Dashboard">
+    <a href="#posband">Position</a>
+    <a href="#liveAccounts">Accounts</a>
+    <a href="#voicecard">Decision</a>
+    <a href="#fcsec">Forecast</a>
+    <a href="#sessionTrades">Trades</a>
+    <select id="liveJump" aria-label="Jump to a dashboard panel or change the view" hidden><option value="">Panels</option></select>
+  </nav>
 </header>
 
 <main>
@@ -89,6 +98,10 @@
     <div class="sec-head"><h2>Who agrees with the trade <small>every other book, shadow books included · a counted win chance that moves with them · display only</small></h2><span id="agreehint"></span></div>
     <div id="agreebody"><p class="ph-none">No trade yet today.</p></div>
   </section>
+  <!-- 16 Dec (owner: "displayed somewhere in my UI so that I have an idea to stay away from certain kinds of trades"):
+       the in-the-money put and call against the AVWAP anchored at the previous session's first candle
+       (apex/engine/sidewatch.py, panels.js). The owner's chart rule on the screen. Display only: nothing here trades
+       and no book reads it. /static/live/side_watch.json -->
   <!-- 7 Dec: an option that costs MORE on the index's return to a level than it did there before (the opposite of
        decay). apex/engine/revisit.py, panels.js. Display only: nothing here trades. /static/live/premium_hold.json -->
   <section class="phold" id="phold" aria-label="Premium held up">
@@ -98,6 +111,31 @@
 
   <section class="pos is-flat" id="posband" aria-label="Paper position">
     <div id="pos"></div>
+    <div id="liveAccounts" aria-label="Live paper accounts" hidden></div>
+    <div id="liveEvidence" hidden>
+      <div id="peerBooks" role="group" aria-label="Conductor books compared with the trade" hidden></div>
+      <details id="marketEvidence">
+        <summary><span>Market evidence</span><span id="insHeadline"></span></summary>
+        <div id="insContent">
+          <div id="insOptions" role="group" aria-label="Compare an option" hidden>
+            <button type="button" data-side="CE">Call</button><button type="button" data-side="PE">Put</button>
+            <select id="insStrike" aria-label="Option to inspect"></select>
+          </div>
+          <div id="insReadout"></div>
+          <div id="insFactors"></div>
+          <details id="insLedger"><summary>Where the points came from</summary><div id="insLedgerBody"></div></details>
+          <details id="insMethod"><summary>How the score works</summary>
+            <p>Each signed reading contributes its score times its budget and data quality divided by 100. Missing weight stays unused. The interval allows the missing weight to land on either side. A score needs 75 covered points and fresh queue observations with enough visible bid size. Related signals can share the same market move. The score is experimental and has no validated win rate.</p>
+            <p>LIVE AVWAP has 15 points. Eight premiums get one point each across opening and swing levels. Four matched call and put pairs get one point each for the full 15-minute clearance, 5-minute bounce and 1-minute extension. Nifty futures get three points. The selected strike sets the confirmation to explain. It gets no extra vote.</p>
+            <p>Nifty 50 has 20 points weighted by constituent. The latest minute, the preceding four and the preceding ten get 60%, 25% and 15%. Queue change has 30 points split between the selected contract (40%), the other premiums (35%) and futures (25%). Directional credit requires a rise in traded volume. Queue changes cannot identify individual traders or confirm which orders filled.</p>
+            <p>OI has 12 points across up to 21 matched strikes, with same-side changes netted first. Tested price reactions have 15 points across futures (60%) and eight premiums (5% each). The last 8 points compare wing IV at ±50 and ±100 after adjusting for the local smile and the futures move. Neither OI nor IV establishes who is short or covering.</p>
+            <p>Strong support requires the entire interval to reach +35 or more. Strong opposition requires −35 or less. Pending confirmations or material disagreement keep the grade mixed. Support must exceed three times opposition plus unknown weight combined, or vice versa. Conductor books, sister indices and the trade result carry no extra points.</p>
+            <p>Conductor books compare held calls and puts, including different strikes. The source is excluded. Neutral books are flat, including unfilled orders. The separate agreement panel also tracks shadow books and recent activity.</p>
+          </details>
+        </div>
+        <details id="insReview"><summary>Entry review</summary><div id="insHistory"></div></details>
+      </details>
+    </div>
     <span id="posann" class="sr-only" aria-live="polite"></span>
   </section>
 
@@ -114,6 +152,11 @@
   <!-- 13 Nov (owner point 4): the Conductor's own voice, "What I would do now" (apex/engine/voice.py, voice.js). -->
   <section class="voicecard v-wait" id="voicecard" aria-label="What I would do now" aria-live="polite" hidden></section>
   <section class="heldcard" id="heldcard" aria-label="Held trade" hidden></section>
+  <section class="swatch" id="swatch" aria-label="Side watch">
+    <div class="sec-head"><h2>Side watch <small>in-the-money put and call against yesterday's anchored VWAP · display only</small></h2><span id="swatchhint"></span></div>
+    <div id="swatchbody"><p class="ph-none">Waiting for the session's first minute.</p></div>
+    <details id="insWatch" hidden><summary>Anchor confirmations &amp; nearby levels</summary><div id="insAnchors"></div></details>
+  </section>
   <section class="lab-glance" id="labglance" aria-label="Forecast at a glance"><span class="lab-chip"><small>Forecaster</small><b>waiting</b></span></section>
 
   <!-- 6 Dec: the indicator count and the indicator breaches (apex/engine/indicators.py, setups.py, panels.js).
@@ -206,6 +249,7 @@
     <p id="episode" class="episode"></p>
     <ul id="advisors" class="advisors"></ul>
     <p class="champ" id="champ"></p>
+    <div class="refused" id="refused" hidden></div>
   </section>
 
   <section class="trace" aria-label="Futures trace">
@@ -268,7 +312,7 @@
     <div id="hw2" class="hw2"></div>
   </section>
 
-  <section class="trades" aria-label="Paper trades">
+  <section class="trades" id="sessionTrades" aria-label="Paper trades">
     <div class="sec-head"><h2>Today's paper trades</h2><span id="tstats"></span></div>
     <div class="tt-scroll"><table id="tt"><thead><tr><th>In → Out</th><th class="r">Held</th><th>Book</th><th>Contract</th><th class="r">Lots · Qty</th><th class="r">Deployed</th><th class="r">Entry → Exit</th><th class="r">Rupees · pts · return</th><th>Why it closed</th><th class="r">Capital</th></tr></thead><tbody></tbody></table></div>
   </section>
@@ -284,6 +328,11 @@
     <ol id="ev"></ol>
   </section>
 </main>
+<script src="/static/insight-levels.js" defer></script>
+<script src="/static/insight-stocks.js" defer></script>
+<script src="/static/insight-flows.js" defer></script>
+<script src="/static/insight-model.js" defer></script>
+<script src="/static/insights.js" defer></script>
 <script src="/static/app.js"></script>
 <script src="/static/commentary.js"></script>
 <script src="/static/voice.js"></script>

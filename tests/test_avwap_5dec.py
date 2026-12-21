@@ -13,19 +13,19 @@ def _flat(day, px, vol=1000.0, n=AV.NBAR):
 
 
 def _prior():
-    return [_flat(f"2026-11-{d:02d}", 25000.0 + 10 * k) for k, d in enumerate((24, 25, 26, 27, 30))]
+    return [_flat(f"2026-11-{d:02d}", 25000.0 + 10 * k) for k, d in enumerate((23, 25, 26, 27, 30))]
 
 
 def test_levels_read_only_bars_before_the_minute_and_anchor_at_the_extremes():
     pr = _prior()
     pr[1] = (pr[1][0], pr[1][1].copy(), pr[1][2].copy(), pr[1][3], pr[1][4])
-    pr[1][1][100] = 25500.0                                    # the five-day high: 25 Nov, minute 100
+    pr[1][1][100] = 25500.0                                    # the same-contract high: 25 Nov, minute 100
     pr[3][2][50] = 24700.0                                     # the five-day low: 27 Nov, minute 50
     td = _flat("2026-12-01", 25100.0)
     td[1][200] = 99999.0                                       # a later bar of today must not be read at minute 150
     lv = AV.levels(pr, td, 150)
     assert lv["hi_at"] == ("2026-11-25", 100) and lv["lo_at"] == ("2026-11-27", 50)
-    assert lv["px"] == 25100.0 and lv["n_prior"] == 5 and lv["last_prior"] == "2026-11-30"
+    assert lv["px"] == 25100.0 and lv["n_prior"] == 4 and lv["last_prior"] == "2026-11-30"
     assert 25010.0 < lv["hi"] < 25100.0 and 25030.0 < lv["lo"] < 25100.0
     assert AV.levels(pr, td, 250)["hi_at"] == ("2026-12-01", 200)
     assert AV.levels(pr, td, 1) is None
@@ -71,12 +71,12 @@ def test_card_and_record(tmp_path):
     r = AV.record("near", rec)
     assert [x["set"] for x in r] == ["real", "tape"] and r[0]["lost_pct"] == 63 and r[0]["per_trade"] == 2.4 and r[1]["n"] == 39
     assert AV.record("far", rec) == []
-    L = AV.Live("2026-12-01", t_open=0.0, prior=_prior(), persist=False)
+    L = AV.Live("2026-12-02", t_open=0.0, prior=_prior()[1:] + [_flat("2026-12-01", 25050.)], persist=False)
     for s in range(0, 600):
         L.update(s, 25060.0, 1000.0 + s)
     c = AV.card(L, 599.0, "CE", 300.0)
     assert c["side"] == "CE" and c["anchor"] == "low" and c["band"] in ("near", "far", "wrong") and c["stale"] is False
-    assert c["hi_at"] == "1 Dec 09:15" and c["lo_at"] == "24 Nov 09:15" and c["gap_in"] is not None
+    assert c["hi_at"] == "2 Dec 09:15" and c["lo_at"] == "25 Nov 09:15" and c["gap_in"] is not None
     flat = AV.card(L, 599.0)
     assert "band" not in flat and flat["hi"] is not None
     assert AV.card(AV.Live("2026-12-01", t_open=0.0, prior=[], persist=False), 30.0) is None
@@ -93,7 +93,7 @@ def test_shadow_account_policy_is_registered_with_its_offline_twin(tmp_path):
     p = str(tmp_path / "bars.json")
     json.dump(bars, open(p, "w"))
     lv = AV.offline("2026-12-01", AV.t_open_of("2026-12-01") + 150 * 60 + 5, bars_path=p)
-    assert lv["px"] == 25100.0 and lv["n_prior"] == 5
+    assert lv["px"] == 25100.0 and lv["n_prior"] == 4
     assert AV.offline("2026-12-02", 0.0, bars_path=p) is None
 
 

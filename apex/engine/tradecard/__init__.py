@@ -126,6 +126,11 @@ def headline(trade, chance=None, gain_pct=None, held_s=None):
     out = {"book": name, "big": None, "lines": [], "chance": None, "run": None, "chance_source": None,
            "gain_pct": gain_pct, "held_min": int(held_s // 60) if held_s is not None else None,
            "band": (chance or {}).get("band") if (held_s is not None and held_s >= 60) else None}
+    if (chance or {}).get("method") == "summit_net_v1":
+        out.update(net_odds=chance, chance=chance, chance_source=chance["source"],
+                   big="See the position above for the current estimate after costs.",
+                   lines=["The desk readings below are separate observations."])
+        return out
     at_entry = None                   # the number of the first minute: the counted share that ended in profit
     if run:
         lost, small, ran = (run["disc"][i] + run["held"][i] for i in range(3))

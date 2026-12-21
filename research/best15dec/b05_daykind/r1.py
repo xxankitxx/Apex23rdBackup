@@ -1,0 +1,33 @@
+from h import *
+R = 1
+C = [
+ ("L CE gap>0.15", ["Leader"], "CE", lambda s, t: s["gap"] > 0.15),
+ ("L CE gap>0", ["Leader"], "CE", lambda s, t: s["gap"] > 0.0),
+ ("L CE gap>0.30", ["Leader"], "CE", lambda s, t: s["gap"] > 0.30),
+ ("L CE gap>0.50", ["Leader"], "CE", lambda s, t: s["gap"] > 0.50),
+ ("L with gap>0.15", ["Leader"], None, lambda s, t: al(s, t, "gap") > 0.15),
+ ("L with gap>0.30", ["Leader"], None, lambda s, t: al(s, t, "gap") > 0.30),
+ ("L with gap>0.50", ["Leader"], None, lambda s, t: al(s, t, "gap") > 0.50),
+ ("OR PE m45>0", ["spot_orb45"], "PE", lambda s, t: s["m45"] > 0),
+ ("OR against m45", ["spot_orb45"], None, lambda s, t: al(s, t, "m45") < 0),
+ ("OR against m30", ["spot_orb45"], None, lambda s, t: al(s, t, "m30") < 0),
+ ("OR PE gap<0", ["spot_orb45"], "PE", lambda s, t: s["gap"] < 0),
+ ("OR PE off", ["spot_orb45"], "PE", lambda s, t: True),
+ ("NB PE off", ["noise_brk"], "PE", lambda s, t: True),
+ ("NB pos<0.8", ["noise_brk"], None, lambda s, t: (s["pos"] if t["rr"] == "CE" else 1 - s["pos"]) < 0.8),
+ ("NB |m15|<0.15", ["noise_brk"], None, lambda s, t: abs(s["m15"]) < 0.15),
+ ("NB against m30", ["noise_brk"], None, lambda s, t: al(s, t, "m30") < 0),
+ ("NB rngrel<1.2", ["noise_brk"], None, lambda s, t: s["rngrel"] < 1.2),
+ ("NB monday", ["noise_brk"], None, lambda s, t: s["dow"] == 0),
+ ("NB cross>6", ["noise_brk"], None, lambda s, t: s["cross"] > 6),
+ ("ALL PE |m30|<0.15", None, "PE", lambda s, t: abs(s["m30"]) < 0.15),
+ ("ALL PE above h1", None, "PE", lambda s, t: s["h1"] != "early" and s["h1now"] == -1),
+ ("L above/below h1 with", ["Leader"], None, lambda s, t: s["h1"] != "early" and dk.sgn(t["rr"]) * s["h1now"] == 1),
+ ("ALL CE |m15|>0.5", None, "CE", lambda s, t: abs(s["m15"]) > 0.5),
+ ("L CE |m15|>0.5", ["Leader"], "CE", lambda s, t: abs(s["m15"]) > 0.5),
+ ("ALL PE thursday", None, "PE", lambda s, t: s["dow"] == 3),
+ ("L CE rngrel>1", ["Leader"], "CE", lambda s, t: s["rngrel"] > 1.0),
+ ("L CE pos>0.8", ["Leader"], "CE", lambda s, t: s["pos"] > 0.8),
+ ("PB PE off", ["apex_edge"], "PE", lambda s, t: True),
+]
+for n, b, sd, f in C: ev(n, mk(b, sd, f), R)

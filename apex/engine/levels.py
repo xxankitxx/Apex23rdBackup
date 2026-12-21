@@ -38,6 +38,7 @@ class Pressure:
         self.oi = {}
         self.oi0 = {}
         self.expiry = None     # ISO date of the expiry the chain's OI belongs to
+        self.pair_skew_s = None
         self.chain_ns = 0      # table chain_ns of the chain held in self.oi (0: none)
         self._seen = -1        # last table chain_version examined
         self.rejected = None   # why the last chain looked at was not used (None: it was used)
@@ -121,7 +122,10 @@ class Pressure:
             self.rejected = "chain has no OI"
             return
         self.rejected = None
+        if expiry != self.expiry:
+            self.oi0 = {}
         self.oi = oi
+        self.pair_skew_s = chain.get("pair_skew_s")
         self.expiry = expiry
         self.chain_ns = cns
         self.version = self._seen            # the version of the chain actually held in self.oi
@@ -159,6 +163,7 @@ class Pressure:
     def view(self, spot):
         return {"walls_up": self.walls_up[:4], "walls_dn": sorted(self.walls_dn, reverse=True)[:4],
                 "pcr": self.pcr, "chain_age": self.chain_age, "chain_rejected": self.rejected,
+                "pair_skew_s": self.pair_skew_s,
                 "dest_up": self.destination(spot, 1) if spot else None,
                 "dest_dn": self.destination(spot, -1) if spot else None}
 

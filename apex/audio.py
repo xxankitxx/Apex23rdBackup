@@ -217,35 +217,152 @@ def _fit(mono_bytes, got):
 
 def init(log=print):
     """Returns a one-line description of what will play, or None if audio is off."""
-    global _ready
+    global _ready, _log
     if not getattr(config, "AUDIO", True):
         return None
+    _log = log
     try:
         import pygame
         _open_mixer(pygame)
         got = pygame.mixer.get_init()
         if not got:
             return None
-        for kind, fn in CUES.items():
-            snd = pygame.mixer.Sound(buffer=_fit(sound_bytes(kind), got))
-            snd.set_volume(1.0)
-            _sounds[kind] = snd
+        _build(pygame, got)
+        _write_wavs()
         _ready = True
+        _start_worker()
         return ", ".join(f"{k} {_sounds[k].get_length():.1f}s{' (recorded alarm)' if recorded(k) else ''}" for k in CUES)
     except Exception as e:
         log(f"audio disabled ({e}); pip install pygame numpy to enable")
         return None
 
 
+# 15 Dec (owner: "the sound does not play sometimes when another tab of browser is open or something else is open. The
+# sound has to be played with priority"). The speaker cue is the one that must never be lost, so:
+#   * play() only queues the cue; a worker thread plays it, so the engine's step never waits on the sound device;
+#   * the cue is played through Windows' own PlaySound, which uses whatever device is the default NOW. The mixer was
+#     opened once in the morning on the device that was the default THEN: after headphones, a screen with speakers, a
+#     call or a sleep that device is silent and nothing says so. (Re-opening the mixer before each cue was measured:
+#     it holds the engine's thread for about 280 ms. PlaySound holds it for none.)
+#   * if Windows will not play it, the mixer plays it (re-opened first if it had been closed);
+#   * a failure is written to the engine log (once a minute at most) instead of being swallowed.
+_log = print
+_mono = {}                 # kind -> rendered mono 16-bit bytes at SR (rendered once)
+_wavs = {}                 # kind -> path of the same cue as a .wav, for the Windows fallback
+_q = None
+_worker = None
+_last_warn = [0.0]
+played = {"mixer": 0, "windows": 0, "failed": 0, "reopened": 0}      # read by the tests and the engine's log
+
+
+def _build(pygame, got):
+    for kind in CUES:
+        if kind not in _mono:
+            _mono[kind] = sound_bytes(kind)
+        snd = pygame.mixer.Sound(buffer=_fit(_mono[kind], got))
+        snd.set_volume(1.0)
+        _sounds[kind] = snd
+
+
+def _write_wavs():
+    """the cues as .wav files in the temp folder (never raises): what the Windows fallback plays."""
+    import os
+    import tempfile
+    import wave
+    try:
+        d = os.path.join(tempfile.gettempdir(), "apex_cues")
+        os.makedirs(d, exist_ok=True)
+        for kind, b in _mono.items():
+            path = os.path.join(d, f"{kind}.wav")
+            with wave.open(path, "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(b)
+            _wavs[kind] = path
+    except Exception:
+        pass
+
+
+def _warn(msg):
+    import time
+    if time.time() - _last_warn[0] >= 60.0:
+        _last_warn[0] = time.time()
+        try:
+            _log(f"audio: {msg}")
+        except Exception:
+            pass
+
+
+def _mixer_play(kind):
+    """The fallback: the mixer as opened this morning (re-opened only if it is closed). True when a channel took the cue."""
+    import pygame
+    with _lock:
+        if not pygame.mixer.get_init():
+            _open_mixer(pygame)
+            _build(pygame, pygame.mixer.get_init())
+            played["reopened"] += 1
+        ch = _sounds[kind].play()
+        if ch is None:                              # every channel busy: take the oldest one, a cue is never dropped
+            ch = pygame.mixer.find_channel(True)
+            ch.play(_sounds[kind])
+        return ch is not None
+
+
+def _windows_play(kind):
+    """Windows' PlaySound on today's default device; returns when the cue has finished (this worker thread only)."""
+    import winsound
+    path = _wavs.get(kind)
+    if not path:
+        return False
+    winsound.PlaySound(path, winsound.SND_FILENAME | winsound.SND_NODEFAULT)
+    return True
+
+
+def _play_now(kind):
+    try:
+        if _windows_play(kind):
+            played["windows"] += 1
+            return "windows"
+        why = "no sound file for Windows to play"
+    except Exception as e:
+        why = f"Windows playback failed ({e})"
+    try:
+        if _mixer_play(kind):
+            played["mixer"] += 1
+            _warn(f"{why}; '{kind}' was played on the mixer instead")
+            return "mixer"
+        why += "; the mixer gave no channel"
+    except Exception as e:
+        why += f"; the mixer failed too ({e})"
+    played["failed"] += 1
+    _warn(f"'{kind}' COULD NOT BE PLAYED: {why}")
+    return None
+
+
+def _run():
+    while True:
+        kind = _q.get()
+        try:
+            _play_now(kind)
+        except Exception:
+            pass
+
+
+def _start_worker():
+    global _q, _worker
+    import queue
+    if _worker is not None and _worker.is_alive():
+        return
+    _q = queue.Queue()
+    _worker = threading.Thread(target=_run, name="apex-audio", daemon=True)
+    _worker.start()
+
+
 def play(kind):
-    """Non-blocking; unknown kinds, and anything before init(), are silent."""
+    """Non-blocking (the cue is queued for the audio thread); unknown kinds, and anything before init(), are silent."""
     if not _ready or kind not in _sounds:
         return
     try:
-        import pygame
-        with _lock:
-            if not pygame.mixer.get_init():
-                _open_mixer(pygame)
-            _sounds[kind].play()
+        if _worker is None or not _worker.is_alive():
+            _start_worker()
+        _q.put_nowait(kind)
     except Exception:
         pass

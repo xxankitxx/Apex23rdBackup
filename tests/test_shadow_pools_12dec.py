@@ -91,3 +91,26 @@ def test_c9s_account_has_c20_9s_in_the_leaders_place():
     off = cond.offline_admit("c9s")
     assert off(trig, {"book": "c20_9s"}, _pe(), [], {}) is None and "only" in off(trig, {"book": "ts_c20_9y"}, _pe(), [], {})
     assert cond.REGIME_V4_LEAD == "ts_c20_9y"                     # the live account is untouched
+
+
+def test_cxe_account_picks_the_leader_by_the_kind_of_day():
+    """15 Dec (owner: "Yes, add shadow A"; docs/135): the live leader on a contract that expires today, c20_9s otherwise."""
+    v = config.VARIANTS["conductor_cxe"]
+    assert v["shadow_policy"] == "cxe" and v.get("conductor") and v.get("twin") and "conductor_cxe" in learning.SHADOW_ACCOUNTS
+    live = [m["book"] for m in cond.Conductor(DAY, list(config.VARIANTS), log_dir="").members if m["book"] != "c20_9s"]
+    cxe = [m["book"] for m in _acc("cxe").members]
+    i = live.index(cond.REGIME_V4_LEAD)
+    assert cxe == live[:i + 1] + ["c20_9s"] + live[i + 1:]         # both leaders, the twin right after the live one
+    cb, ctx, m = SimpleNamespace(trades=[]), {"now_s": 1.0}, (lambda b: {"book": b, "tier": 1})
+    acc = _acc("cxe")
+    normal, expiring = _pe(), dict(_pe(), expiry=DAY)
+    assert acc.admit(m("c20_9s"), normal, cb, {}, ctx) is None and "only" in acc.admit(m("ts_c20_9y"), normal, cb, {}, ctx)
+    assert acc.admit(m("ts_c20_9y"), expiring, cb, {}, ctx) is None and "only" in acc.admit(m("c20_9s"), expiring, cb, {}, ctx)
+    assert acc.admit(m("spot_orb45"), normal, cb, {}, ctx) is None and acc.admit(m("spot_orb45"), expiring, cb, {}, ctx) is None
+    import datetime as dt
+    trig = dt.datetime(2026, 12, 14, 10, 0, tzinfo=config.IST).timestamp()
+    off = cond.offline_admit("cxe")
+    assert off(trig, {"book": "c20_9s"}, normal, [], {}) is None and "only" in off(trig, {"book": "ts_c20_9y"}, normal, [], {})
+    assert off(trig, {"book": "ts_c20_9y"}, expiring, [], {}) is None and "only" in off(trig, {"book": "c20_9s"}, expiring, [], {})
+    assert cond.shadow_kw(cond.REGIME_SHADOW["c9s"], DAY, expiring) == {"lead": "c20_9s"}     # the older shadow is unchanged
+    assert cond.REGIME_V4_LEAD == "ts_c20_9y"                     # the live account is untouched

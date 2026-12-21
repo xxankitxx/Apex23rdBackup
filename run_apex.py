@@ -86,8 +86,20 @@ def replay_run_dir(path, stamp=None):
     return os.path.join(data_dir_for("replay"), stem or "replay", stamp)
 
 
+def live_policy_defaults(env):
+    """Activate the owner's four live paper ledgers, never for replay or sim.
+
+    An explicit feature or comparison selection takes precedence. Setting
+    APEX_SUMMIT_LIVE=0 restores the prior standalone Summit launch.
+    """
+    if "APEX_SUMMIT_FEATURES" not in env and "APEX_SUMMIT_COMPARISON" not in env:
+        env.setdefault("APEX_SUMMIT_LIVE", "entry_plan_pressure")
+
+
 def child_env(mode, data_dir=None):
     env = dict(os.environ)
+    if mode == "live":
+        live_policy_defaults(env)
     env["APEX_DATA"] = data_dir or data_dir_for(mode)
     env["PYTHONUNBUFFERED"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
@@ -580,7 +592,11 @@ def config_gate(validate=None, env=None, out=print):
     does not start on a problem. APEX_ALLOW_BAD_CONFIG=1 starts anyway; the problems are printed either way."""
     if validate is None:
         from apex import config
-        validate = config.validate
+        def validate():
+            problems = list(config.validate())
+            if config.SUMMIT_LIVE_PARALLEL and not problems:
+                summit_preflight(config.now_ist().date().isoformat())
+            return problems
     env = os.environ if env is None else env
     try:
         probs = list(validate())
@@ -598,6 +614,17 @@ def config_gate(validate=None, env=None, out=print):
     return False
 
 
+def session_value(text):
+    """Accept the copied value or the broker's redirect. Never store a whole URL."""
+    raw = text.strip()
+    match = re.search(r"(?:^|[?&#])api_?session=([^&#\s]*)", raw, re.I)
+    value = urllib.parse.unquote(match.group(1)) if match else raw
+    if (not value or "://" in value or any(c.isspace() or c in "?#&" for c in value)
+            or (not match and "=" in value.rstrip("="))):
+        raise ValueError("Missing or invalid API session value. Saved credentials are unchanged.")
+    return value
+
+
 def cmd_session(profile):
     from apex import config
     name = f"breeze_{profile}.json" if profile else "breeze.json"
@@ -610,17 +637,19 @@ def cmd_session(profile):
         c["api_key"] = getpass.getpass("Breeze API key (hidden): ").strip()
         c["api_secret"] = getpass.getpass("Breeze API secret (hidden): ").strip()
     login = "https://api.icicidirect.com/apiuser/login?api_key=" + urllib.parse.quote_plus(c["api_key"])
-    print("\nLog in here (the browser opens it), then copy the API_Session value from the address bar:\n  " + login)
+    print("\nComplete the browser login, then copy the API_Session value from the address bar.")
     try:
-        webbrowser.open(login)
+        if not webbrowser.open(login):
+            print("Browser could not open. Use the Breeze login page to obtain the session value.")
     except Exception:
-        pass
-    tok = input("\nSession token: ").strip()
-    m = re.search(r"apisession=(\w+)", tok, re.I)
-    c["session_token"] = m.group(1) if m else tok
+        print("Browser could not open. Use the Breeze login page to obtain the session value.")
+    try:
+        c["session_token"] = session_value(getpass.getpass("\nSession token (hidden): "))
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None
     os.makedirs(config.SECRETS_DIR, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(c, f)
+    from apex import fsutil
+    fsutil.write_text(path, json.dumps(c), fsync=True)
     print(f"saved to {path} (gitignored, never committed). Now: python run_apex.py preflight"
           + (f" --profile {profile}" if profile else ""))
 
@@ -699,6 +728,28 @@ def gitignore_note(root=ROOT):
     return f"secrets/ and data/ are kept in git (the owner's choice); logs/ ignored: {logs}"
 
 
+def summit_preflight(day):
+    """Construct the live policies without opening the engine, journals or a feed."""
+    from apex import config
+    from apex.engine import conductor, learning, summit_odds
+    from apex.engine import paper, summit_readiness
+    with open(learning.STATE, encoding="utf-8-sig") as stream:
+        champion = json.load(stream)["champion"]
+    order = list(config.VARIANTS)
+    lead = conductor.live_conductor(day, order)
+    parallel = {name: conductor.comparison_conductor(day, order, name, config.VARIANTS[name])
+                for name in config.SUMMIT_LIVE_BOOKS[1:]}
+    summit_readiness.check_accounts(champion, order, lead, parallel)
+    summit_readiness.check_restored(day, paper.load_books(day, strict=True), (m["book"] for m in lead.members))
+    model = summit_odds.load()
+    if model["last"] >= day:
+        raise ValueError("Net probability history overlaps this session")
+    for src in summit_odds.SOURCES:
+        summit_odds.predict(model["weights"], src, 60, 0., False)
+        if not model["books"][src]["n"]:
+            raise ValueError("Missing source history")
+
+
 def cmd_preflight(profile):
     from apex import config
     res = []
@@ -720,9 +771,18 @@ def cmd_preflight(profile):
         except Exception:
             check(f"python package {mod}", False, f"pip install {mod}   (or: pip install -r requirements.txt)")
     now = config.now_ist()
+    if config.SUMMIT_LIVE_PARALLEL:
+        label = "four Summit paper accounts, next-print fills and net probability model"
+        try:
+            summit_preflight(now.date().isoformat())
+            check(label, True, "lead = Advanced Entry + Exits + Pressure")
+        except Exception as e:
+            check(label, False, f"{type(e).__name__} {e}")
+    else:
+        print("  [NOTE] Four-account mode is off. Check APEX_SUMMIT_* overrides.")
     gaps = config.holiday_coverage_gaps(now)
     check("NSE holiday calendar covers today .. the farthest expiry", not gaps,
-          f"no NSE_HOLIDAYS entries for {', '.join(map(str, gaps))} — add them to config.NSE_HOLIDAYS" if gaps else "")
+          f"incomplete NSE holiday coverage for {', '.join(map(str, gaps))} — add them to config.NSE_HOLIDAYS" if gaps else "")
     trading = config.is_trading_day(now.date())
     check("today is a trading day (for live)", trading,
           "" if trading else f"{now.date()} is an NSE holiday / not a trading day — live would get no market data")
@@ -766,7 +826,15 @@ def cmd_preflight(profile):
             br.generate_session(api_secret=c["api_secret"], session_token=c["session_token"])
             check("Breeze session valid today", True)
         except Exception as e:
-            check("Breeze session valid today", False, f"{str(e)[:100]} — run: python run_apex.py session")
+            br = None   # An SDK instance can exist even though generate_session failed.
+            reason = str(e).lower()
+            if "session key is expired" in reason or "could not authenticate" in reason:
+                note = ("Expired session key" if "expired" in reason else "Authentication refused")
+                note += " — run python run_apex.py session" + (f" --profile {profile}" if profile else "")
+            else:
+                note = f"{type(e).__name__} during Breeze login. Verify connectivity and the security master."
+            check("Breeze session valid today", False, note)
+            print("  [SKIP] Quotes, instrument tokens and stream authentication require a valid Breeze session.")
         if br is not None:
             # the contracts the feed must resolve offline (the SDK returns '4.1!False' for unknown ones)
             br.interval = ""
@@ -785,8 +853,10 @@ def cmd_preflight(profile):
             check("NIFTY quote by REST", spot > 0, f"{spot:.1f}" if spot else "no ltp/previous_close in response")
             if spot > 0:
                 atm = round(spot / config.STRIKE_STEP) * config.STRIKE_STEP
-                probes.append((f"NIFTY {int(atm)} CE {config.ws_expiry(w0)}",
-                               dict(exchange_code="NFO", stock_code="NIFTY", product_type="options", expiry_date=config.ws_expiry(w0), strike_price=str(int(atm)), right="call")))
+                for suffix, side in (("CE", "call"), ("PE", "put")):
+                    probes.append((f"NIFTY {int(atm)} {suffix} {config.ws_expiry(w0)}",
+                                   dict(exchange_code="NFO", stock_code="NIFTY", product_type="options",
+                                        expiry_date=config.ws_expiry(w0), strike_price=str(int(atm)), right=side)))
             for name, kw in probes:
                 try:
                     r = br.get_stock_token_value(get_exchange_quotes=True, get_market_depth=False, **kw)
@@ -794,34 +864,34 @@ def cmd_preflight(profile):
                     check(f"token: {name}", bool(ok), str(r[0]) if ok else f"not in the security master ({str(r)[:60]})")
                 except Exception as e:
                     check(f"token: {name}", False, str(e)[:80])
-            # The SDK's ws_connect() reports every failure as 'Failed to connect to live stream'.
-            # Do the same handshake in two visible steps instead, keeping the real error text.
-            from apex.feed_breeze import connect_stream, drop_stream, stream_hint, stream_probe, stream_versions
+        # The SDK's ws_connect() reports every failure as 'Failed to connect to live stream'.
+        # Do the same handshake in two visible steps instead, keeping the real error text.
+        from apex.feed_breeze import connect_stream, drop_stream, stream_hint, stream_probe, stream_versions
+        try:
+            check("stream libraries", True, stream_versions())
+        except Exception as e:
+            check("stream libraries", False, str(e)[:120])
+        proxies = sorted(k for k in os.environ if k.lower() in ("https_proxy", "http_proxy", "all_proxy", "wss_proxy"))
+        if proxies:
+            print(f"         note: proxy variables set ({', '.join(proxies)}) — the websocket goes through that proxy too")
+        try:
+            ok, det = stream_probe()
+        except Exception as e:
+            ok, det = False, f"{type(e).__name__}: {str(e)[:140]}"
+        hint = stream_hint(det) if not ok else ""
+        check("livestream engine.io handshake (raw websocket)", ok, det + (f" → {hint}" if hint else ""))
+        if ok and br is not None:
             try:
-                check("stream libraries", True, stream_versions())
+                connect_stream(br)
+                check("websocket connect + auth (livestream)", True)
             except Exception as e:
-                check("stream libraries", False, str(e)[:120])
-            proxies = sorted(k for k in os.environ if k.lower() in ("https_proxy", "http_proxy", "all_proxy", "wss_proxy"))
-            if proxies:
-                print(f"         note: proxy variables set ({', '.join(proxies)}) — the websocket goes through that proxy too")
-            try:
-                ok, det = stream_probe()
-            except Exception as e:
-                ok, det = False, f"{type(e).__name__}: {str(e)[:140]}"
-            hint = stream_hint(det) if not ok else ""
-            check("livestream engine.io handshake (raw websocket)", ok, det + (f" → {hint}" if hint else ""))
-            if ok:
-                try:
-                    connect_stream(br)
-                    check("websocket connect + auth (livestream)", True)
-                except Exception as e:
-                    det = str(e)[:160]
-                    hint = stream_hint(det)
-                    check("websocket connect + auth (livestream)", False, det + (f" → {hint}" if hint else ""))
-                finally:
-                    drop_stream(br)
-            else:
-                check("websocket connect + auth (livestream)", False, "skipped — the raw handshake above failed first")
+                det = str(e)[:160]
+                hint = stream_hint(det)
+                check("websocket connect + auth (livestream)", False, det + (f" → {hint}" if hint else ""))
+            finally:
+                drop_stream(br)
+        elif br is not None:
+            print("  [SKIP] Stream authentication needs a successful raw handshake.")
     except SystemExit as e:
         check("credentials file", False, str(e))
     ok = all(res)
@@ -895,6 +965,10 @@ def main():
     ap.add_argument("--port", type=int, default=0, help="dashboard port (default 8780); each port gets its own "
                     "shared memory, so several replays/sims can run with dashboards at once")
     a = ap.parse_args()
+    if a.cmd in ("live", "preflight"):
+        live_policy_defaults(os.environ)
+        # Validate exactly the directory that child_env("live") gives the engine.
+        os.environ["APEX_DATA"] = data_dir_for("live")
     if a.port:
         os.environ["APEX_PORT"] = str(a.port)       # read by apex.config here and in every child process
     helpers = False if a.no_helpers else (True if a.helpers else None)      # 13 Dec: apex/companions.py
@@ -947,6 +1021,13 @@ def main():
         run_dir = replay_run_dir(a.file)
         os.environ["APEX_DATA"] = run_dir
         os.environ["APEX_FAST"] = "1"
+        # 15 Dec: a direct replay starts in an empty folder, so it had no previous day's high / low / close and a trade
+        # that books at such a level (27 Oct, Opening range at PDH) ran on instead. Read them from the live record
+        # (daystate.load_prior uses only days before the replayed day). Set APEX_PRIOR_LEVELS yourself to override.
+        _lv = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "learning", "day_levels.json")
+        if not os.environ.get("APEX_PRIOR_LEVELS") and os.path.exists(_lv):
+            os.environ["APEX_PRIOR_LEVELS"] = _lv
+        print(f"  previous-day levels from: {os.environ.get('APEX_PRIOR_LEVELS') or 'NONE (no level exits or level checks)'}", flush=True)
         print(f"  replay run folder: {run_dir}  (fast, single process{', dashboard on' if not a.no_browser else ''})", flush=True)
         sys.argv = ["apex.replay_fast", os.path.abspath(a.file)] + ([] if a.no_browser else ["--gateway"])
         from apex import replay_fast

@@ -261,7 +261,7 @@ def test_validate_rejects_unknown_and_conflicting_keys():
 def test_registry_values_unchanged():
     """WP-6 must not move a number (D-033): the registry is exactly the baseline one."""
     assert config.TRIGGER == {"m_star": 2.0, "s_star": 0.50, "L_star": 3.0, "d_star": 12.0}
-    assert len(config.VARIANTS) == 156 and config.IV_RISE_CAP == 1.5     # +conductor_c9s (13 Dec, docs/132) +19 on 16 Nov (docs/65) +lw_c20_9y (15 Nov, docs/64) +fade3x +conductor_xs (15 Nov, docs/60) +1 re-entry twin (11 Nov, docs/49) +2 forecast twins of c20_9y, +4 forecast shadows (10 Nov, docs/41); +4 third-batch books (10 Nov, docs/39) +8 second-generation books (9 Nov, docs/37) +conductor (8 Nov) +14 restricted books (7 Nov, docs/31; spot_pb45_r003 off 8 Nov) +c20_9e +c20_9h +c20_9s +c20_9y shadows (3-4 Nov) +ivinterp +novol +trend +2 spot (D-116) +d20 +tvfast (D-118) +fade_switch (D-121) +spot nolock (D-127) +spot first-touch twin (D-131) +pullback book (D-134) +dual shadow (D-137) +4 council-9 books (D-141) +4 buyer-edge books +3 gain-trail books (27 Oct) +4 re-entry/breakeven twins (27 Oct night) +c20_9v (D-148); +conductor_candidate +ch_break +conductor_nd +conductor_rg +adv_expand (22 Nov, docs/85)
+    assert len(config.VARIANTS) == 161 and config.IV_RISE_CAP == 1.5     # +1 conductor_s17 (17 Dec, docs/147); +mem_brk (16 Dec) +conductor_cxe (15 Dec, docs/135) +conductor_c9s (13 Dec, docs/132) +19 on 16 Nov (docs/65) +lw_c20_9y (15 Nov, docs/64) +fade3x +conductor_xs (15 Nov, docs/60) +1 re-entry twin (11 Nov, docs/49) +2 forecast twins of c20_9y, +4 forecast shadows (10 Nov, docs/41); +4 third-batch books (10 Nov, docs/39) +8 second-generation books (9 Nov, docs/37) +conductor (8 Nov) +14 restricted books (7 Nov, docs/31; spot_pb45_r003 off 8 Nov) +c20_9e +c20_9h +c20_9s +c20_9y shadows (3-4 Nov) +ivinterp +novol +trend +2 spot (D-116) +d20 +tvfast (D-118) +fade_switch (D-121) +spot nolock (D-127) +spot first-touch twin (D-131) +pullback book (D-134) +dual shadow (D-137) +4 council-9 books (D-141) +4 buyer-edge books +3 gain-trail books (27 Oct) +4 re-entry/breakeven twins (27 Oct night) +c20_9v (D-148); +conductor_candidate +ch_break +conductor_nd +conductor_rg +adv_expand (22 Nov, docs/85)
     assert config.VARIANTS["m2.0_s0.5_bookexit"]["exit_book"] is True
     assert config.CONTROLS == ("futures_only", "random_entry", "premium_momentum")
 
@@ -275,7 +275,7 @@ def test_holiday_coverage_gap():
         config.NSE_HOLIDAYS.clear(); config.NSE_HOLIDAYS.update(h for h in saved if h.startswith("2026"))
         assert config.holiday_coverage_gaps(xmas_eve) == [2027]
         config.NSE_HOLIDAYS.add("2027-01-26")
-        assert config.holiday_coverage_gaps(xmas_eve) == []
+        assert config.holiday_coverage_gaps(xmas_eve) == [2027]  # one known closure is not full coverage
     finally:
         config.NSE_HOLIDAYS.clear(); config.NSE_HOLIDAYS.update(saved)
     monday = datetime(2026, 10, 19, 9, 0, tzinfo=config.IST)

@@ -35,7 +35,7 @@ POLL_S = 300
 REPLAY_FRESH_S = 45 * 60
 MARKET = ('09:00', '15:45')
 DEFAULT_SECS = dict(lab=900, hazard=1200, label_parity=300, lab_parity=300, standard=900, reprice=600,
-                    straddle_clock=300, prob_record=120, win_chance=120, noise_band=120, side_now=180, conditions=180, avwap=240, replay_parity=3600)
+                    straddle_clock=300, prob_record=120, win_chance=120, noise_band=120, fall_levels=60, side_now=180, conditions=180, avwap=240, replay_parity=3600)
 
 # name, script (repo-relative), extra args before the day, time limit (s), files that must exist ({day}), owner OK key
 STEPS = (
@@ -53,6 +53,7 @@ STEPS = (
     ('conditions', 'research/conductor/conditions.py', (), 900, (), None),   # 3 Dec: the counted record of the held trade's conditions line
     ('avwap', 'research/conductor/avwap.py', (), 900, (), None),   # 5 Dec: the future's minute bars and the AVWAP card's counted record
     ('opt_extract', 'research/itm5dec/extract.py', (), 900, (), None),        # 6 Dec: the day's option ticks (OI, traded and resting quantities) for the indicator study
+    ('fall_levels', 'research/conductor/fall_levels.py', (), 900, ('research/itm5dec/out/opt_{day}.npz',), None),  # 16 Dec: tomorrow's fall tops for the mem_brk shadow (needs opt_extract)
     ('indicators', 'research/indicators/study.py', (), 1800, (), None),       # 6 Dec: the counted record beside every indicator turn and setup on the dashboard
     ('spot_extract', 'research/reprice7dec/extract_spot.py', (), 900, (), None),     # 7 Dec: the index print per second
     ('premium_hold', 'research/reprice7dec/study.py', (), 1800, (), None),          # ... and the premium-held-up record

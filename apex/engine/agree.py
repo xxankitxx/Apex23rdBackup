@@ -22,7 +22,7 @@ RECENT_S = 600.0                    # an entry this recent is still the book's v
 HORIZONS = (0, 60, 180, 300, 600)   # seconds after entry at which the past trades were looked at
 PRIOR_N = 20.0                      # weight of the plain average in a group's chance
 SUBJECTS = ("conductor", "ts_c20_9y", "spot_orb45", "apex_edge", "noise_brk", "c20_9y")
-NOT_A_VOICE = ("futures_only", "random_entry", "premium_momentum", "RAW")
+NOT_A_VOICE = ("futures_only", "random_entry", "premium_momentum", "RAW", "edge_clock", "summit_turn")
 BUCKETS = ("against", "few", "some", "many", "most")
 LABEL = {"against": "as many or more books against it as with it", "few": "1 to 9 more books with it than against",
          "some": "10 to 29 more books with it than against", "many": "30 to 44 more books with it than against",
@@ -30,7 +30,7 @@ LABEL = {"against": "as many or more books against it as with it", "few": "1 to 
 
 
 def is_voice(name):
-    return not (name.startswith("conductor") or name in NOT_A_VOICE or name.endswith("#cf"))
+    return not (name.startswith(("conductor", "trial_")) or name in NOT_A_VOICE or name.endswith("#cf"))
 
 
 def bucket(a, d):

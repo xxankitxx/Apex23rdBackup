@@ -59,3 +59,39 @@ def test_recorded_alarms_for_entry_and_growth_event():
     assert audio.recorded("win") is None and audio.sound_bytes("win") == audio.cue_win()
     for ch in (1, 2):                                                           # fits whatever the mixer opens
         assert len(audio._fit(audio.recorded("premium"), (audio.SR, -16, ch))) == 2 * ch * got["premium"][0]
+
+
+def test_cue_is_queued_and_falls_back_15dec(monkeypatch):
+    """15 Dec (owner: the sound must play with priority): play() only queues; Windows' PlaySound is the main path (today's
+    default device), the mixer the fallback; a cue that cannot be played anywhere is counted and logged, never silent."""
+    import time
+    said = []
+    calls = []
+    monkeypatch.setattr(audio, "_ready", True)
+    monkeypatch.setattr(audio, "_sounds", {k: object() for k in audio.CUES})
+    monkeypatch.setattr(audio, "_log", said.append)
+    monkeypatch.setattr(audio, "_last_warn", [0.0])
+    monkeypatch.setattr(audio, "played", {"mixer": 0, "windows": 0, "failed": 0, "reopened": 0})
+    monkeypatch.setattr(audio, "_windows_play", lambda k: calls.append(("win", k)) or True)
+    monkeypatch.setattr(audio, "_mixer_play", lambda k: calls.append(("mix", k)) or True)
+
+    def wait(n):
+        t = time.time()
+        while sum(audio.played.values()) < n and time.time() - t < 3:
+            time.sleep(0.01)
+    t0 = time.perf_counter()
+    audio.play("entry"); audio.play("win"); audio.play("armed")
+    assert time.perf_counter() - t0 < 0.05                              # the caller (the engine's step) never waits
+    wait(2)
+    assert calls == [("win", "entry"), ("win", "win")] and audio.played["windows"] == 2      # in order, unknown kind dropped
+
+    def broken(k):
+        raise RuntimeError("no device")
+    monkeypatch.setattr(audio, "_windows_play", broken)
+    audio.play("loss"); wait(3)
+    assert calls[-1] == ("mix", "loss") and audio.played["mixer"] == 1 and "mixer instead" in said[-1]
+    monkeypatch.setattr(audio, "_mixer_play", broken)
+    monkeypatch.setattr(audio, "_last_warn", [0.0])
+    audio.play("learn"); wait(4)
+    assert audio.played["failed"] == 1 and "COULD NOT BE PLAYED" in said[-1]
+    assert audio._worker.is_alive()                                     # a failure never kills the audio thread

@@ -272,7 +272,7 @@ def _n(x):
     return round(x, 2)
 
 
-_LIVE_RE = re.compile(r"^(forecast_lab|indicators|shadow_books|premium_hold|agree|money_map|trade_card)(_\d+)?\.json$")   # 6 Dec: the two new panels' files
+_LIVE_RE = re.compile(r"^(forecast_lab|indicators|shadow_books|premium_hold|agree|money_map|trade_card|side_watch|nifty_breadth)(_\d+)?\.json$")
 LAB_MEM = {}               # 13 Nov (R13 idea 3): name -> (bytes, wall time); the Forecast Lab posts here once a second
 LAB_FRESH_S = 30.0
 LAB_MAX_BYTES = 4_000_000
@@ -282,7 +282,7 @@ LAB_MAX_BYTES = 4_000_000
 async def lab_put(name: str, request: Request):
     """The Lab hands its dashboard payload over in memory, so no reader ever holds a file the Lab is swapping.
     Host-checked like every route (127.0.0.1 / localhost only)."""
-    if not _LIVE_RE.match(name):
+    if not _LIVE_RE.match(name) or name.startswith("nifty_breadth"):
         return Response(status_code=404)
     body = await request.body()
     if not body or len(body) > LAB_MAX_BYTES:

@@ -81,9 +81,9 @@ SHADOW_ACCOUNTS = ("conductor", "conductor_v1", "conductor_candidate", "conducto
                    "conductor_g4", "conductor_f7", "conductor_f8", "conductor_f1", "conductor_f2", "conductor_f3", "conductor_f4", "conductor_f5", "conductor_f6",
                    "conductor_rt", "conductor_fd", "conductor_fo", "conductor_d1", "conductor_sl", "conductor_wp60",
                    "conductor_xs", "conductor_cy", "conductor_p1", "conductor_fl",
-                   "conductor_c9s")
+                   "conductor_c9s", "conductor_cxe", "conductor_four", "conductor_alpha", "conductor_s17")
 SHADOW_BOOKS = ("fade20", "fade60", "orbfade", "fade60x", "fade3x", "thr_sis", "thr_hw", "st15_c20_9y", "tp_c20_9y", "pgb_c20_9y", "pm_c20_9y",
-                "lw_c20_9y", "ts_c20_9y", "c20_9y", "lvl_trail_re", "sq_expand", "rev_fbreak", "noise_brk", "itm_vw", "ec_noise_brk")
+                "lw_c20_9y", "ts_c20_9y", "c20_9y", "lvl_trail_re", "sq_expand", "rev_fbreak", "noise_brk", "itm_vw", "ec_noise_brk", "mem_brk")
 SHADOW_FROM = "2026-11-16"     # the first session with every 13 and 14 Nov shadow loaded (docs/59)
 
 
@@ -773,7 +773,8 @@ def paired_test(days, a, b, since, alpha, first=None):
 
 def challengers(s):
     return [v for v in config.VARIANTS
-            if v not in config.CONTROLS and v != s["champion"] and v not in s["retired"]]
+            if v not in config.CONTROLS and v not in config.SUMMIT_AUXILIARY
+            and v != s["champion"] and v not in s["retired"]]
 
 
 # ── the loop ─────────────────────────────────────────────────────────────────
@@ -883,7 +884,7 @@ def learn(today: str = None):
             s["retired"].append(champ)
         alive = []
         for v in config.VARIANTS:
-            if v in s["retired"] or v in config.CONTROLS:
+            if v in s["retired"] or v in config.CONTROLS or v in config.SUMMIT_AUXILIARY:
                 continue
             x = [_r(t) for tr in days.get(v, {}).values() for t in tr]
             g, k = sprt_lines(len(x))

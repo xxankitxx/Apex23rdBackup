@@ -346,7 +346,7 @@ main { display: grid; gap: 18px; padding: 18px 22px 40px;
     "agree agree agree"
     "phold phold phold"
     "voice voice voice"
-    "glance glance glance"
+    "swatch swatch swatch" "glance glance glance"
     "indc indc indc"
     "indb indb indb"
     "fc fc fc"
@@ -360,7 +360,7 @@ main { display: grid; gap: 18px; padding: 18px 22px 40px;
     "books heavy heavy"
     "books tape tape";
   /* the tall vortex spans the trades and trace rows: its spare height goes to the trace row (1fr), where the chart takes it */
-  grid-template-rows: auto auto auto auto auto auto auto auto auto auto minmax(0, 1fr) auto auto auto auto auto auto auto; }
+  grid-template-rows: auto auto auto auto auto auto auto auto auto auto auto minmax(0, 1fr) auto auto auto auto auto auto auto; }
 /* while a trade is open (and for 60 s after), the commentary takes the slot directly under the band, then the held
    card and the forecast glance row (both fixed height), then the Forecast Lab: nothing above the commentary changes height */
 body.cmt-on main {
@@ -372,7 +372,7 @@ body.cmt-on main {
     "voice voice voice"
     "cmt cmt cmt"
     "held held held"
-    "glance glance glance"
+    "swatch swatch swatch" "glance glance glance"
     "indc indc indc"
     "indb indb indb"
     "fc fc fc"
@@ -385,7 +385,7 @@ body.cmt-on main {
     "oimap ladder ladder"
     "books heavy heavy"
     "books tape tape";
-  grid-template-rows: auto auto auto auto auto auto auto auto auto auto auto auto minmax(0, 1fr) auto auto auto auto auto auto auto; }
+  grid-template-rows: auto auto auto auto auto auto auto auto auto auto auto auto auto minmax(0, 1fr) auto auto auto auto auto auto auto; }
 /* the shared panel: layered glass, hairline border, 1 px top highlight, soft drop */
 section { position: relative; background: var(--panel-bg); border: 1px solid var(--hair-2); border-radius: 14px;
   padding: 16px 18px; min-width: 0; box-shadow: var(--shadow-1); }
@@ -551,8 +551,27 @@ body.holding .v-stage { opacity: .45; transition: opacity .6s; }
 }
 
 /* the champion line: a footnote under a hairline (scoped: .book.champ in the books table is not this) */
+.champ .summitAccount { display:flex; flex-wrap:wrap; gap:2px 10px; justify-content:space-between;
+  padding:4px 0; color:var(--ink-2); border-bottom:1px solid var(--hair); }
+.champ .summitAccount span:last-child { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.champ .summitAccount.summitPrimary { color:var(--ink); font-weight:600; }
 .vortex .champ { margin: 0 2px; padding-top: var(--sp-3); border-top: 1px solid var(--hair);
   color: var(--mist); font: 500 var(--fs-sm)/1.5 var(--txt); font-variant-numeric: tabular-nums; }
+
+/* 16 Dec: the signals the account refused today (count, then newest first) */
+.vortex .refused { margin: var(--sp-3) 2px 0; padding-top: var(--sp-3); border-top: 1px solid var(--hair);
+  font: 500 var(--fs-sm)/1.4 var(--txt); color: var(--mist); font-variant-numeric: tabular-nums; }
+.vortex .refused[hidden] { display: none; }
+.refused .ref-n { display: inline-block; min-width: 1.9em; padding: 2px 8px; margin-right: 8px; border-radius: 999px; text-align: center;
+  background: var(--down-tint); border: 1px solid var(--down-line); color: var(--ink); font: 700 var(--fs-sm)/1.3 var(--num); }
+.refused .ref-h { letter-spacing: .04em; text-transform: uppercase; font-size: var(--fs-xs); }
+.refused ul { list-style: none; margin: 8px 0 0; padding: 0; max-height: 9.5em; overflow-y: auto; }
+.refused li { display: grid; grid-template-columns: 3.4em 7.5em 7.5em 1fr; gap: 0 10px; padding: 3px 0; align-items: baseline; }
+.refused .ref-t { color: var(--mist); font-family: var(--num); }
+.refused .ref-b { color: var(--ink); font-weight: 600; }
+.refused .ref-s { font-family: var(--num); font-weight: 600; }
+.refused .ref-s.ce { color: var(--up); } .refused .ref-s.pe { color: var(--down); }
+.refused .ref-w { color: var(--mist); overflow-wrap: anywhere; }
 
 /* FROZEN: desaturate, no glow, words and numbers stay readable */
 body.stale .v-stage { filter: saturate(.3); }
@@ -756,8 +775,6 @@ body.stale .pos.is-receipt .lbl::before, body.stale .pos.is-flat .lbl::before { 
 .pos.enter { animation: pb-enter 1.2s var(--ease) 1; }
 .pos.enter-rm { border-color: var(--beacon); }
 @keyframes pb-enter { from { box-shadow: 0 0 0 2px var(--beacon), var(--glow-beacon), var(--shadow-2); } to { box-shadow: 0 0 0 0 rgba(255, 194, 75, 0), 0 0 0 rgba(255, 194, 75, 0), var(--shadow-2); } }
-.pos.is-open[data-state="profit"], .pos.is-open[data-state="locked"] { animation: pb-glow 2.8s ease-in-out infinite; }
-@keyframes pb-glow { 0%, 100% { box-shadow: var(--shadow-2), 0 0 18px -8px var(--st); } 50% { box-shadow: var(--shadow-2), 0 0 32px -6px var(--st); } }
 .pos.is-open[data-state="near"] { animation: pb-near 1.6s ease-in-out infinite; }
 @keyframes pb-near { 0%, 100% { box-shadow: var(--shadow-2), inset 0 0 0 1px var(--amber), 0 0 0 rgba(255, 159, 69, 0); } 50% { box-shadow: var(--shadow-2), inset 0 0 0 2px var(--amber), 0 0 26px rgba(255, 159, 69, .40); } }
 .pos.is-open[data-state="pending"] { animation: pb-pend 1.8s ease-in-out infinite; }
@@ -827,7 +844,7 @@ body.stale .pos.is-receipt .lbl::before, body.stale .pos.is-flat .lbl::before { 
   color: var(--amber); }
 .pb-cap .near-w::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 3px rgba(255, 159, 69, .18), 0 0 10px rgba(255, 159, 69, .55); }
 body.stale .pb-cap .near-w::before { box-shadow: none; background: var(--mist); }
-.rail { position: relative; height: 12px; margin: 18px 0 8px; border-radius: var(--r-pill); background-color: var(--shelf);
+.rail { position: relative; height: 12px; margin: 18px 4px 8px; border-radius: var(--r-pill); background-color: var(--shelf);
   background-image: linear-gradient(90deg, rgba(255, 107, 94, .40), rgba(255, 159, 69, .22) 28%, transparent 58%);
   box-shadow: var(--shadow-in), 0 0 0 1px var(--line); }
 .rail .seg { position: absolute; left: 0; top: 0; bottom: 0; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--amber), var(--up)); opacity: .92;
@@ -1751,8 +1768,8 @@ body.stale .cmt-head::after, body.stale .rmk.new, body.stale .cmt.flash-warn { a
 @media (max-width: 1280px) {
   main, body.cmt-on main { grid-template-rows: none; }
   main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "pos pos" "tcard tcard" "agree agree" "phold phold" "voice voice" "glance glance" "indc indc" "indb indb" "fc fc" "trades trades" "vortex trace" "shadow shadow" "ideas ideas" "mmap mmap" "straddle straddle" "ladder ladder" "oimap heavy" "books tape"; }
-  body.cmt-on main { grid-template-areas: "pos pos" "tcard tcard" "agree agree" "phold phold" "voice voice" "cmt cmt" "held held" "glance glance" "indc indc" "indb indb" "fc fc" "trades trades" "vortex trace" "shadow shadow" "ideas ideas" "mmap mmap" "straddle straddle" "ladder ladder" "oimap heavy" "books tape"; }
+    grid-template-areas: "pos pos" "tcard tcard" "agree agree" "phold phold" "voice voice" "swatch swatch" "glance glance" "indc indc" "indb indb" "fc fc" "trades trades" "vortex trace" "shadow shadow" "ideas ideas" "mmap mmap" "straddle straddle" "ladder ladder" "oimap heavy" "books tape"; }
+  body.cmt-on main { grid-template-areas: "pos pos" "tcard tcard" "agree agree" "phold phold" "voice voice" "cmt cmt" "held held" "swatch swatch" "glance glance" "indc indc" "indb indb" "fc fc" "trades trades" "vortex trace" "shadow shadow" "ideas ideas" "mmap mmap" "straddle straddle" "ladder ladder" "oimap heavy" "books tape"; }
 }
 @media (max-width: 820px) {
   :root { --hn: 28px; }
@@ -1762,8 +1779,8 @@ body.stale .cmt-head::after, body.stale .rmk.new, body.stale .cmt.flash-warn { a
   .stale-banner::before { left: 12px; }
   .money { text-align: left; padding-left: 4px; }
   main { grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "pos" "tcard" "agree" "phold" "voice" "glance" "indc" "indb" "fc" "trades" "vortex" "trace" "shadow" "ideas" "mmap" "straddle" "ladder" "oimap" "heavy" "books" "tape"; }
-  body.cmt-on main { grid-template-areas: "pos" "tcard" "agree" "phold" "voice" "cmt" "held" "glance" "indc" "indb" "fc" "trades" "vortex" "trace" "shadow" "ideas" "mmap" "straddle" "ladder" "oimap" "heavy" "books" "tape"; }
+    grid-template-areas: "pos" "tcard" "agree" "phold" "voice" "swatch" "glance" "indc" "indb" "fc" "trades" "vortex" "trace" "shadow" "ideas" "mmap" "straddle" "ladder" "oimap" "heavy" "books" "tape"; }
+  body.cmt-on main { grid-template-areas: "pos" "tcard" "agree" "phold" "voice" "cmt" "held" "swatch" "glance" "indc" "indb" "fc" "trades" "vortex" "trace" "shadow" "ideas" "mmap" "straddle" "ladder" "oimap" "heavy" "books" "tape"; }
 }
 /* phones: the six-row header would cover half the screen if it stayed pinned, so it scrolls away with the page */
 @media (max-width: 820px) { .bar { position: relative; } }
@@ -2467,3 +2484,214 @@ body.holding .heldcard:not([hidden]) { height: 96px; }
 .agree .ag-steps { max-width: 520px; }
 .agree .up { color: var(--up); } .agree .dn { color: var(--down); }
 @media (max-width: 900px) { .agree .ag-cols { grid-template-columns: 1fr; } }
+
+/* 16 Dec: the side watch (panels.js renderSide): two badges and the two in-the-money options behind them. */
+/* 17 Dec: sits above the glance row; the top rows keep the order the owner set (band, trade card, who agrees, premium, voice, commentary) */
+.swatch { grid-area: swatch; border: 1px solid var(--hair-2); border-radius: 10px; padding: 10px 14px 12px; background: rgba(10, 22, 32, .72); min-width: 0; }
+.swatch .sec-head h2 small { font-weight: 400; opacity: .7; margin-left: 8px; }
+.sw-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 4px 0 6px; }
+.sw-b, .sw-o { border: 1px solid var(--hair-2); border-radius: 8px; padding: 8px 12px; min-width: 0; }
+.sw-b span, .sw-o span { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .65; }
+.sw-b b { display: block; font-size: 24px; font-weight: 800; letter-spacing: .02em; margin-top: 2px; }
+.sw-b i, .sw-o i { display: block; font-style: normal; font-size: 12px; opacity: .8; margin-top: 2px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.sw-b.away { border-color: #ff7a8a; background: rgba(255, 122, 138, .12); } .sw-b.away b { color: #ff7a8a; }
+.sw-b.clear { border-color: #4fd6a0; background: rgba(79, 214, 160, .10); } .sw-b.clear b { color: #4fd6a0; }
+.sw-b.unsettled b { opacity: .6; }
+.sw-top.old .sw-b, .sw-top.old .sw-o { opacity: .4; filter: grayscale(1); }   /* 17 Dec: a reading the engine no longer renews */
+.sw-o.ce { border-left: 4px solid #4fd6a0; } .sw-o.pe { border-left: 4px solid #ff7a8a; }
+
+/* Summit paper accounts and net profit estimate */
+#liveAccounts { border-top:1px solid var(--line); padding:10px 18px 14px; font-variant-numeric:tabular-nums; }
+.pos.is-open #liveAccounts { margin-top:12px; padding:12px 0 0; }
+.summitLabel, .summitGrid, .summitAccount div, .netHeadline { display:flex; align-items:center; gap:12px; }
+.summitLabel { font:500 13px/1.4 var(--txt); justify-content:space-between; color:var(--mist); margin-bottom:8px; }
+.summitLabel b { color:var(--ink-2); }
+.summitHealth { margin-right:auto; color:#85d7ee; }
+.summitHealth.limited { color:#f3c176; }
+body.stale .summitHealth { display:none; }
+.summitGrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.summitAccount { padding:10px 12px; border:1px solid var(--line); background:#0a1824; border-radius:8px; }
+.summitAccount b { font:600 14px/1.4 var(--txt); display:block; color:var(--ink); }
+.summitAccount div { margin-top:5px; gap:4px; color:#9cb7c9; font-size:13px; flex-wrap:wrap; }
+.summitAccount strong { margin-left:auto; font:600 16px/1.3 var(--num); }
+.summitAccount small { display:block; margin-top:4px; color:var(--ink-2); font:500 12px/1.4 var(--num); overflow-wrap:anywhere; }
+.summitAccount strong:not(.up,.down) { color:var(--ink-2); }
+.summitPrimary { background:#0e2736; border-color:#2c6379; }
+.summitPrimary b { color:#8ce2fa; }
+.summitPrimary b::before { content:"LEAD"; font:700 10px var(--txt); letter-spacing:.08em; color:#092033; border-radius:4px;
+  background:#8ce2fa; padding:2px 5px; vertical-align:2px; margin-right:7px; }
+.summitAccount [data-state="Holding"] { color:#82e0ff; }
+.summitAccount :is([data-state="Pending"],[data-state="Unavailable"]) { color:#ffd37e; }
+.netHud { padding:0; overflow:hidden; font-variant-numeric:tabular-nums; background:linear-gradient(110deg,#102c3d,#0e1e2e 44%,#0d1e2c); border:1px solid #264458; border-radius:12px; }
+#netForecast, .netTargets { display:grid; grid-template-columns:1fr 1fr 1fr; padding:18px 0; }
+#netForecast > div { min-width:0; padding:0 clamp(14px,1.65vw,28px); color:var(--ink-2); font:400 14px/1.6 var(--txt); }
+#netForecast > div + div { border-left:1px solid #274254; }
+.netLabel { font:600 12px/1.4 var(--txt); text-transform:uppercase; letter-spacing:.085em; color:#a1bed1; }
+.netHeadline { margin:6px 0 10px; flex-wrap:wrap; gap:8px 14px; }
+.netHeadline strong { font:600 44px/1 var(--num); letter-spacing:-.035em; color:var(--ink); }
+.netHeadline span { font:600 12px/1.5 var(--txt); color:#93def8; border-radius:20px; background:#143b50; padding:3px 10px; }
+.netMetric { color:var(--ink); font:600 clamp(20px,1.67vw,28px)/1.3 var(--num); margin:11px 0 7px; }
+.netMetric span { color:#a8bdcb; font:500 16px/1.3 var(--txt); }
+.netScale, .netRange { margin:0 0 8px; height:6px; border-radius:6px; position:relative; background:#274357; }
+.netScale i,.netRange i { display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#3e95bc,#70ddf2); width:var(--val); }
+.netScale::before,.netRange::before { content:""; position:absolute; left:var(--base); width:2px; background:white; top:-3px; bottom:-3px; }
+.netScale::after, .netRange::after { content:""; position:absolute; width:10px; height:10px; border-radius:50%; background:#b5f6ff; box-shadow:0 0 0 2px #0b2737; top:-2px; left:calc(var(--val) - 5px); }
+.netRange { margin:16px 0 10px; }
+.netRange i { background:#63acb7; margin-left:var(--low); width:calc(var(--high) - var(--low)); }
+.netRange::after { left:calc(var(--result) - 5px); background:#9ef2da; }
+.netRange::before { display:none; }
+.netDecision,.netPause { font:400 14px/1.5 var(--txt); padding:10px 20px; color:var(--ink-2); background:#0918248a; overflow-wrap:anywhere; }
+.netDecision b { color:var(--ink); margin-right:10px; }
+.netDecision { display:flex; flex-wrap:wrap; gap:3px 6px; }
+.netDecision span { color:#9bc9d7; margin-left:auto; font-weight:500; }
+.netDetail { padding:0 20px; color:#aac2d3; border-top:1px solid #243949; font:400 14px/1.55 var(--txt); }
+.netDetail summary { padding:8px 0; cursor:pointer; color:#b8d5e7; font-weight:500; }
+.netDetail summary:is(:hover,:focus-visible) { color:white; }
+.netDetail p { margin:0 0 10px; max-width:95ch; }
+.netTargets { grid-template-columns:1fr 1fr; }
+.netHud .hud-ratchet-map { padding:10px 20px; border-top:1px solid #243949; }
+.netPause, body.stale #netForecast, body.stale .netHud > :not(.netPause) { display:none; }
+body.stale .netPause { display:block; color:#ffd37e; }
+body.stale .summitGrid { opacity:.55; }
+body.stale .summitLabel b { font-size:0; }
+body.stale .summitLabel b::after { content:"Paper accounts · last update frozen"; font-size:13px; }
+@media(max-width:1200px) {
+  .summitGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .netMetric span { font-size:14px; }
+}
+@media(max-width:950px) {
+  #netForecast,.netTargets { grid-template-columns:1fr; padding:0; }
+  #netForecast > div { padding:13px 16px; }
+  #netForecast > div + div { border-left:0; border-top:1px solid #274254; }
+  .netMetric { margin:5px 0; }
+  .netDecision,.netDetail,.netHud .hud-ratchet-map { padding-inline:16px; }
+  .netTargets > div { padding:12px 0; }
+}
+@media(max-width:600px) {
+  .summitGrid { grid-template-columns:1fr; }
+  .summitAccount { padding:8px 10px; }
+  .summitAccount b { font-size:13px; }
+  .summitLabel { display:block; }
+  .summitLabel b,.summitHealth { display:block; }
+  .netLabel { font-size:11px; }
+  .netHeadline strong { font-size:38px; }
+  .netDecision b,.netDecision span { width:100%; }
+  .pos.is-open { padding-inline:16px 12px; }
+}
+
+/* Dashboard navigation and compact market strip */
+.bar { padding: 4px 18px 10px; gap: 6px 9px;
+  grid-template-columns: 1.2fr 1.12fr 1.15fr 1.15fr .83fr .92fr 1.16fr 1.18fr;
+  grid-template-areas:
+    "stale stale stale stale stale stale stale stale"
+    "mark mark nav nav nav health health health"
+    "fut spot ce pe vix iv clock money"; }
+.bar .mark { flex-flow: row wrap; align-items: center; justify-content: flex-start; gap: 6px 12px; }
+.bar .health { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:3px 10px;
+  max-width:none; min-width:0; padding:4px 0; border:0; background:none; box-shadow:none; }
+.bar .health :is(#feed, #dhealth) { overflow:visible; white-space:normal; overflow-wrap:anywhere; }
+.bar #snd, .bar #mode { line-height:23px; }
+.bar #mode { color:#aad7ec; }
+.bar .ht { min-width:0; gap:2px; padding:7px 9px 7px 13px; }
+.bar .ht .val { font-size:clamp(22px, 1.75vw, 32px); }
+.bar .ht .sub, .bar #daypnl { font-size:12px; line-height:1.25; white-space:normal; }
+.bar .q-px { font-size:clamp(24px,2vw,34px); }
+.bar .q-chg { font-size:14px; }
+.bar .q-rng { font-size:12px; white-space:normal; }
+.bar .money b { font-size:clamp(22px,1.8vw,31px); }
+.jumps { grid-area:nav; display:flex; justify-content:center; gap:2px; align-items:center; }
+.jumps a { color:#b6cede; font:600 14px/1.2 var(--txt); text-decoration:none; padding:8px clamp(6px,.73vw,16px); border-radius:7px; }
+.jumps a:hover,.jumps a:focus-visible { color:#ecfbff; background:#1c3547; }
+.jumps a:focus-visible { outline:2px solid var(--focus); }
+body:has(#liveAccounts[hidden]) .jumps [href="#liveAccounts"],
+body:has(#voicecard[hidden]) .jumps [href="#voicecard"],
+body:has(#fcsec[hidden]) .jumps [href="#fcsec"] { display:none; }
+body:has(#posband:target) .jumps [href="#posband"],
+body:has(#liveAccounts:target) .jumps [href="#liveAccounts"],
+body:has(#voicecard:target) .jumps [href="#voicecard"],
+body:has(#fcsec:target) .jumps [href="#fcsec"],
+body:has(#sessionTrades:target) .jumps [href="#sessionTrades"] { color:#82e0f7; background:#123144; }
+@media (min-width:821px) { html { scroll-padding-top:calc(var(--bar-height,220px) + 12px); } }
+@media (max-width:1610px) {
+  .bar .ht-clock { grid-template-columns:minmax(0,1fr); }
+  .bar .ht-clock .ring { display:none; }
+  .bar .ht-clock .chip { letter-spacing:.05em; }
+  body.stale .bar .ht-clock::after { right:6px; }
+}
+@media (max-width:1249px) {
+  .bar { grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-areas:"stale stale stale stale" "mark mark nav nav" "health health health health" "fut spot ce pe" "vix iv clock money"; }
+  .bar .health { justify-content:flex-start; padding:0 3px; }
+  .bar .mark { justify-content:space-between; }
+  .jumps { justify-content:space-between; }
+}
+@media (max-width:820px) {
+  .bar { padding:2px 12px 8px; gap:5px 6px; }
+  .bar .mark { font-size:16px; padding:0; }
+  .bar .brand { gap:6px; }
+  .bar .health { justify-content:center; }
+  .bar .ht { padding:6px 8px 6px 11px; }
+  .bar .ht .val { font-size:21px; }
+  .bar .ht .sub { font-size:11.5px; }
+  .bar #snd { padding:4px 9px; }
+  .jumps a { padding:8px 5px; font-size:13px; }
+}
+@media (max-width:719px) {
+  .bar { grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"stale stale" "mark mark" "health health" "nav nav" "fut money" "spot clock" "ce pe" "vix iv"; }
+  .bar .health { padding:0; }
+  .bar .health small { font-size:11.5px; }
+  .bar .ht { gap:1px; }
+  .bar .ht-clock .sub { display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; }
+  .bar .ht-clock .sub > * { margin:0; }
+  .bar #mode { font-size:11px; padding:0 6px; }
+  .bar .q-rng { font-size:11px; }
+  .jumps { border-block:1px solid var(--hair-2); }
+}
+@media (max-width:390px) {
+  .bar .mark { gap:4px; font-size:15px; }
+  .bar .brand { gap:4px; }
+  .bar .tri { border-width:0 6px 11px; }
+  .bar .jumps a { font-size:12px; padding:9px 3px; }
+}
+@media (min-width:1250px) {
+  .pb-open { gap:16px; grid-template-columns:minmax(0,1.12fr) minmax(0,.98fr) minmax(0,1.35fr) minmax(0,1fr);
+    grid-template-areas:"id pnl rail path" "hud hud hud hud" "expl expl expl expl" "size size greeks clock"; }
+  .pb-pnl, .pb-rail, .pb-path { padding:0 0 0 16px; border-top:0; border-left:1px solid var(--hair); align-self:stretch; }
+  .pb-big { font-size:clamp(36px,3.1vw,54px); }
+  .pb-path .trip b { font-size:clamp(18px,1.44vw,25px); }
+  .pb-sec { font-size:clamp(18px,1.45vw,24px); }
+  .pb-path .trip { gap:5px; }
+}
+.pb-id { gap:7px; }
+.pb-id .row { gap:6px 9px; }
+.pb-id .pb-book b { color:var(--ink); font-size:16px; }
+.netBid { font-weight:inherit; }
+.netChange { font-variant-numeric:tabular-nums; }
+@media (prefers-reduced-motion:no-preference) {
+  .netScale i { transition:width .18s ease-out; }
+  .netScale::after { transition:left .18s ease-out; }
+}
+
+.bar .ht .sub > span { white-space:nowrap; }
+.bar .ht .sub > span.rng { white-space:normal; }
+.bar .ht-clock .sub { display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; }
+.bar .ht-clock .sub > * { margin:0; }
+.bar .brand:has(.snd-blocked) { flex-wrap:wrap; white-space:normal; }
+.bar .snd-blocked { white-space:normal; }
+.pb-basis { flex-basis:100%; margin-top:5px; font:500 13px/1.4 var(--txt); color:#a2b9c6; }
+.pb-pnl { align-content:flex-start; }
+.pb-big { margin:8px 0 4px; }
+@media (min-width:1250px) {
+  .pb-path #posline { height:116px; }
+  .pb-pnl .lbl { min-height:2em; }
+  .pb-id .pb-fill { margin-top:5px; line-height:1.55; }
+}
+@media (max-width:1550px) and (min-width:1250px) {
+  .bar .ht-spot .sub > span { display:block; margin:0; }
+  .bar #clocksub { flex-basis:100%; }
+}
+@media (max-width:719px) {
+  .bar .ht-spot .sub > span { display:block; margin:0; }
+  .pb-big { margin:0; }
+}

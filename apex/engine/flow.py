@@ -33,10 +33,10 @@ Every value is per contract, every 100 ms, with its age; a stale instrument
 gets no class.
 """
 import math
+from collections import deque
 
 import numpy as np
 
-from .market import HZ
 
 CLS = ["—", "REFILLING", "HOLDING", "DRAIN-SLOW", "DRAIN-FAST", "PULLED"]
 UNK, REFILL, HOLD, DSLOW, DFAST, PULL = range(6)
@@ -64,9 +64,7 @@ class Flow:
         self.vol_base = np.full(n, np.nan)    # volume per second EWMA (h 5 min) — baseline
         self.agg10_b = np.zeros(n)            # raw sums over the last 10 s (ring) for consumption
         self.agg10_s = np.zeros(n)
-        self._rb = np.zeros((n, 10 * HZ))
-        self._rs = np.zeros((n, 10 * HZ))
-        self._k = 0
+        self._volume = deque()
         # classes on quantity and on order counts, both sides
         self.cls_b = np.zeros(n, int)
         self.cls_s = np.zeros(n, int)
@@ -91,8 +89,9 @@ class Flow:
             return
         dq = s["ttq"] - p["ttq"]
         dq = np.where(np.isfinite(dq) & (dq > 0), dq, 0.0)
-        last = s["ltp"]
-        pa, pb, pl = p["ask"], p["bid"], p["ltp"]
+        last = getattr(m, "raw_prints", s["ltp"])
+        pa, pb, pl = p["ask"], p["bid"], getattr(m, "prev_prints", p["ltp"])
+        last = np.where(np.isfinite(last) & (last > 0), last, np.nan)
         buy = (dq > 0) & (pa > 0) & (last >= pa)
         sell = (dq > 0) & (pb > 0) & (last <= pb) & ~buy
         mid = (dq > 0) & ~buy & ~sell
@@ -103,15 +102,23 @@ class Flow:
         vu = np.where(mid & ~up & ~dn, dq, 0.0)
         rate = 1.0 / max(dt, 1e-3)
         # T02: the three 10-s EWMAs in one stacked call (elementwise: the same arithmetic per row)
-        agg = _ew(np.stack((self.agg_b, self.agg_s, self.unc)), np.stack((vb, vs, vu)) * rate, dt, 10.0)
+        agg = _ew(np.asarray((self.agg_b, self.agg_s, self.unc)), np.asarray((vb, vs, vu)) * rate, dt, 10.0)
         self.agg_b, self.agg_s, self.unc = agg[0], agg[1], agg[2]
         self.vol_s = _ew(self.vol_s, dq * rate, dt, 5.0)
         self.vol_base = _ew(self.vol_base, dq * rate, dt, 300.0)
-        self._k = (self._k + 1) % self._rb.shape[1]
-        self._rb[:, self._k] = vb
-        self._rs[:, self._k] = vs
-        self.agg10_b = self._rb.sum(axis=1)
-        self.agg10_s = self._rs.sum(axis=1)
+        # Same wall-clock window as the depth comparison, even under irregular sampling.
+        now = m.now
+        if self._volume and self._volume[-1][0] > now:
+            self._volume.clear()
+            self.agg10_b.fill(0)
+            self.agg10_s.fill(0)
+        while self._volume and self._volume[0][0] <= now - 10:
+            _, expired_b, expired_s = self._volume.popleft()
+            self.agg10_b -= expired_b
+            self.agg10_s -= expired_s
+        self._volume.append((now, vb, vs))
+        self.agg10_b += vb
+        self.agg10_s += vs
 
         k = m.k
         sb, ss, sbo, sso = m.sb[:, k], m.ss[:, k], m.sbo[:, k], m.sso[:, k]
@@ -125,10 +132,10 @@ class Flow:
         # T02: the four sides classified in ONE stacked pass (quantity classes: bids are consumed by
         # sellers, asks by buyers; then the order-count classes) — elementwise, so identical per row
         j10, j60 = m.ago(10), m.ago(60)
-        now4 = np.stack((sb, ss, sbo, sso))
-        a10 = np.stack((m.sb[:, j10], m.ss[:, j10], m.sbo[:, j10], m.sso[:, j10]))
-        a60 = np.stack((m.sb[:, j60], m.ss[:, j60], m.sbo[:, j60], m.sso[:, j60]))
-        cons = np.stack((self.agg10_s, self.agg10_b, cons_b_orders, cons_s_orders))
+        now4 = np.asarray((sb, ss, sbo, sso))
+        a10 = np.asarray((m.sb[:, j10], m.ss[:, j10], m.sbo[:, j10], m.sso[:, j10]))
+        a60 = np.asarray((m.sb[:, j60], m.ss[:, j60], m.sbo[:, j60], m.sso[:, j60]))
+        cons = np.asarray((self.agg10_s, self.agg10_b, cons_b_orders, cons_s_orders))
         cls4 = self._classify_cols(now4, a10, a60, cons)
         self.cls_b, self.cls_s, self.cls_bo, self.cls_so = cls4[0], cls4[1], cls4[2], cls4[3]
         # C-18 (advisor side): depth that has not refreshed for DEPTH_STALE_S says nothing about

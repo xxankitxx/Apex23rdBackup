@@ -57,6 +57,8 @@ CTRL_DTYPE = np.dtype([
     ("eng_vt_ns", "i8"),       # D-105: virtual time of the engine's last completed step
     ("feed_sync", "i8"),       # 7 Nov (review 4.1): live feed dispatch: 1 in the read loop (D-106), -1 thread per
                                #   message (the 19 Oct lag), 0 not live / not yet known
+    # Appended within the existing 4096-byte control area. No row or legacy field moves.
+    ("rec_state", "i8"), ("rec_dropped", "i8"), ("rec_backlog", "i8"), ("packet_errors", "i8"),
 ])
 # 7 Nov (review 1.1): who writes what. One writer per FIELD: the feed (gseq, reg_version, feed_hb_ns, feed_state, msgs,
 # reconnects, hot_*, msgs_per_s, vix*, chain_*, rest_today, feed_sync; now_ns in sim / replay), the engine
@@ -66,6 +68,13 @@ CTRL_DTYPE = np.dtype([
 MAGIC = 0xA9E0_0001
 CTRL_BYTES = 4096
 TABLE_BYTES = CTRL_BYTES + config.MAX_ROWS * ROW_DTYPE.itemsize
+
+
+def copy_rows(rows):
+    """Copy the packed, numeric feed rows in one pass. Keep both sequence reads outside this copy."""
+    if rows.dtype == ROW_DTYPE and rows.flags.c_contiguous:
+        return rows.view(np.uint8).copy().view(ROW_DTYPE)
+    return rows.copy()
 
 FEED_STATES = {0: "INIT", 1: "CONNECTING", 2: "LIVE", 3: "RECONNECTING",
                4: "DEAD", 5: "SIM", 6: "REPLAY", 7: "DONE"}
@@ -143,10 +152,10 @@ class Table:
         # 7 Nov (review 1.4): one snapshot copies MAX_ROWS x ROW_DTYPE (~200 KB: 19 scalars + 6x5 depth per row);
         # the engine takes one per 100-ms step. Negligible, but it is the unit any gateway redesign should count in.
         """Copy of all rows; rows caught mid-write are re-read, yielding between tries (C-40).
-        Rows still torn after SNAP_RETRY_S are returned as read; their count is left in
-        `self.last_torn` for logging (the return value is unchanged)."""
+        Unstable rows after the bounded retry are unavailable for this snapshot.
+        Never expose partial prices, depth or timestamps to a decision."""
         s0 = self.rows["seq"].copy()
-        snap = self.rows.copy()
+        snap = copy_rows(self.rows)
         s1 = self.rows["seq"].copy()
         bad = np.nonzero((s0 != s1) | ((s0 & 1) == 1) | ((s1 & 1) == 1))[0]
         tries = 0
@@ -159,6 +168,9 @@ class Table:
             after = self.rows["seq"][bad]
             bad = bad[(before != after) | ((before & 1) == 1) | ((after & 1) == 1)]
         self.last_torn = int(bad.size)
+        if bad.size:
+            snap[bad] = np.zeros((), dtype=snap.dtype)
+            snap["ttq"][bad] = np.nan  # do not count all prior session volume on recovery
         return snap
 
     def close(self):

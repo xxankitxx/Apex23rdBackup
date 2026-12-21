@@ -268,12 +268,26 @@ def _b_flow(W, t, out):
 
 
 # ── the photograph's part: in the trade's direction, the contract, the books ────────────────────────────────
-def photo_v4(out, ctx, d, opt, book, b, sp):
+def photo_v4(out, ctx, d, opt, book, b, sp, shared=None):
     W = ctx.get("_wx")
     t = ctx.get("now_s")
     b4 = base4(W, t) if W is not None and t is not None else {}
     errs = list(b4.get("errors") or [])
-    for fn in (_p_structure, _p_cross, _p_option, _p_chain, _p_flow, _p_books, _p_own):
+    market_fields = (_p_structure, _p_cross, _p_option, _p_chain, _p_flow)
+    if shared is not None and "v4" in shared:
+        out.update(shared["v4"])
+    else:
+        values = {} if shared is not None else out
+        for fn in market_fields:
+            try:
+                fn(values, ctx, d, opt or {}, book, b, b4, sp, t)
+            except Exception:
+                errs.append(fn.__name__)
+        if shared is not None:
+            out.update(values)
+            if not errs:
+                shared["v4"] = values
+    for fn in (_p_books, _p_own):
         try:
             fn(out, ctx, d, opt or {}, book, b, b4, sp, t)
         except Exception:                           # noqa: BLE001  (an observer: never stops the entry)
@@ -565,49 +579,99 @@ def _side_of(key):
     return s if s in ("CE", "PE") else None
 
 
+def _peer_totals(ctx, books, include_generated, side):
+    """Count each closed trade once. A close inside this loop changes the key immediately.
+
+    Books append trades during the step. Keep the original iteration order for equal
+    exit times, including when removing the requesting book from the last five.
+    """
+    cache = ctx.get("_step_cache")
+    if cache is not None:
+        key = ("peers", side, include_generated)
+        # In a book loop the registry, quote set and parameters are fixed.
+        # Only opens, closes and replacement trade lists change these totals.
+        stamp = tuple((name, id(bk.trades), len(bk.trades),
+                       (bk.pos.get("key"), bk.pos.get("entry")) if bk.pos else None)
+                      for name, bk in books.items())
+        hit = cache.get(key)
+        if hit and hit[0] == stamp:
+            return hit[1]
+    counts, families = {}, {}
+    by_key = ctx.get("by_key") or {}
+    held = other = winning = 0
+    n = wins = 0
+    same = []
+    for name, bk in books.items():
+        params = getattr(bk, "p", None) or {}
+        if not include_generated and (params.get("gen") or params.get("twin")):
+            continue
+        pos = getattr(bk, "pos", None)
+        family = families.setdefault(str(name).split("_")[0], [0, 0])
+        family[0] += 1
+        family[1] += bool(pos)
+        own_held = own_other = own_winning = False
+        if pos:
+            ps = _side_of(pos.get("key"))
+            own_held = ps == side
+            own_other = bool(ps and ps != side)
+            if own_held:
+                mid = _mid(by_key.get(pos.get("key")) or {})
+                own_winning = bool(mid and pos.get("entry") and mid > float(pos["entry"]))
+            held += own_held
+            other += own_other
+            winning += own_winning
+        own_n = own_wins = 0
+        for tr in getattr(bk, "trades", None) or ():
+            pnl, exit_t = tr.get("pnl_rs"), tr.get("t_out")
+            if pnl is None or exit_t is None:
+                continue
+            won = bool(pnl > 0)
+            own_n += 1
+            own_wins += won
+            if (tr.get("rr") or _side_of(tr.get("key"))) == side:
+                same.append((exit_t, name, won))
+        counts[name] = (own_n, own_wins, bool(pos), own_held, own_other, own_winning)
+        n += own_n
+        wins += own_wins
+    same.sort(key=lambda row: row[0])
+    result = (n, wins, counts, same, families, held, other, winning)
+    if cache is not None:
+        cache[key] = (stamp, result)
+    return result
+
+
 def _p_books(out, ctx, d, o, book, b, b4, sp, t):
     side = "CE" if d > 0 else "PE"
     books = ctx.get("_books")
     if books:
         me = getattr(book, "name", None)
         fam = str(me).split("_")[0] if me else None
-        by_key = ctx.get("by_key") or {}
-        hs = ho = win = fn = fbusy = 0
-        closed = []
-        for name, bk in books.items():
-            if name == me:
-                continue
-            bp, mp = (getattr(bk, "p", None) or {}), (getattr(book, "p", None) or {})
-            if (bp.get("gen") or bp.get("twin")) and not (mp.get("gen") or mp.get("twin")):
-                continue          # 9 Nov (docs/37): the second-generation books are not among "the books around" an
-                                  # older book, so items 100-101 keep the meaning they had when the rules were frozen
-            in_fam = fam is not None and str(name).split("_")[0] == fam
-            fn += 1 if in_fam else 0
-            p = getattr(bk, "pos", None)
-            if p:
-                fbusy += 1 if in_fam else 0
-                ps = _side_of(p.get("key"))
-                if ps == side:
-                    hs += 1
-                    cur = _mid(by_key.get(p.get("key")) or {})
-                    win += 1 if cur and p.get("entry") and cur > float(p["entry"]) else 0
-                elif ps:
-                    ho += 1
-            for tr in getattr(bk, "trades", None) or ():
-                if tr.get("pnl_rs") is not None and tr.get("t_out") is not None:
-                    closed.append(tr)
+        mp = getattr(book, "p", None) or {}
+        include_generated = bool(mp.get("gen") or mp.get("twin"))
+        total, wins, counts, same, families, hs, ho, win = _peer_totals(ctx, books, include_generated, side)
+        own, own_wins, busy, held, other, winning = counts.get(me, (0, 0, 0, 0, 0, 0))
+        hs, ho, win = hs - held, ho - other, win - winning
+        fn, fbusy = families.get(fam, (0, 0))
+        if me in counts and fam is not None:
+            fn, fbusy = fn - 1, fbusy - busy
         # 100 other books' positions; the family's busy and free members (docs/35 §7: an absent vote is not a veto)
         out["held_same"], out["held_other"] = hs, ho
         out["held_same_winning"] = _r(win / hs, 3) if hs else None
         out["fam_n"], out["fam_busy"], out["fam_free"] = fn, fbusy, fn - fbusy
         # 101 other books' results today
-        out["all_n_today"] = len(closed)
-        out["all_win_today"] = _r(sum(1 for x in closed if x["pnl_rs"] > 0) / len(closed), 3) if closed else None
-        same = sorted((x for x in closed if (x.get("rr") or _side_of(x.get("key"))) == side), key=lambda x: x["t_out"])
-        if same and t is not None:
-            out["all_last_same_s"] = _r(t - same[-1]["t_out"], 1)
-            out["all_last_same_won"] = bool(same[-1]["pnl_rs"] > 0)
-            out["all_last5_same_win"] = sum(1 for x in same[-5:] if x["pnl_rs"] > 0) if len(same) >= 5 else None
+        n = total - own
+        out["all_n_today"] = n
+        out["all_win_today"] = _r((wins - own_wins) / n, 3) if n else None
+        last = []
+        for row in reversed(same):
+            if row[1] != me:
+                last.append(row)
+                if len(last) == 5:
+                    break
+        if last and t is not None:
+            out["all_last_same_s"] = _r(t - last[0][0], 1)
+            out["all_last_same_won"] = last[0][2]
+            out["all_last5_same_win"] = sum(row[2] for row in last) if len(last) == 5 else None
     # 102 trigger density: seconds with a trigger (any book, taken or not) before this one
     W = ctx.get("_wx")
     if W is not None and t is not None:
