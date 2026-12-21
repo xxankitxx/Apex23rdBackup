@@ -373,6 +373,16 @@ def start_helpers(mode, data_dir, say, config, helpers=None, stay_open=False, no
         return None, None
 
 
+def calendar_warning(config, now):
+    """Incomplete annual coverage is advisory. Known closures and contract checks still apply."""
+    gaps = config.holiday_coverage_gaps(now)
+    if gaps:
+        years = ", ".join(map(str, gaps))
+        return (f"[WARN] NSE holiday calendar incomplete for {years}. Continuing with known closures. "
+                "Trading days and expiry dates in those years are provisional.")
+    return ""
+
+
 def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, helpers=None, stay_open=False):
     data_dir = data_dir or data_dir_for(mode)
     os.environ["APEX_DATA"] = data_dir
@@ -439,6 +449,10 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, help
     print(f"\n  ApexOptions [{mode.upper()} · PAPER]  dashboard: {url}\n  Ctrl+C to stop.\n", flush=True)
     # 13 Dec: the helpers (the Forecast Lab), after the feed, engine and gateway are already started
     launched_at = config.now_ist()
+    if mode == "live":
+        warning = calendar_warning(config, launched_at)
+        if warning:
+            say(warning)
     comp, auto_close_at = start_helpers(mode, data_dir, say, config, helpers, stay_open, now=launched_at)
     if auto_close_at is not None:
         from apex import companions as _C
@@ -847,9 +861,11 @@ def cmd_preflight(profile, *, offline=False):
         print("\n  " + ("Installation OK" if ok else "Installation check failed") +
               ". Offline only. Run preflight before using live data.")
         return ok
-    gaps = config.holiday_coverage_gaps(now)
-    check("NSE holiday calendar covers today .. the farthest expiry", not gaps,
-          f"incomplete NSE holiday coverage for {', '.join(map(str, gaps))} — add them to config.NSE_HOLIDAYS" if gaps else "")
+    warning = calendar_warning(config, now)
+    if warning:
+        print(f"  {warning}")
+    else:
+        check("NSE holiday calendar covers today .. the farthest expiry", True)
     trading = config.is_trading_day(now.date())
     check("today is a trading day (for live)", trading,
           "" if trading else f"{now.date()} is an NSE holiday / not a trading day — live would get no market data")

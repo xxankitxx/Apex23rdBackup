@@ -118,6 +118,56 @@ def test_preflight_request_timeout_preserves_explicit_limits_and_guard(monkeypat
         session.post("https://example.invalid/order")
 
 
+@pytest.mark.parametrize("day,missing_future,expected", [
+    (22, False, True),   # before the expiry roll
+    (23, False, True),   # incomplete following year
+    (23, True, False),   # the warning cannot excuse a missing required token
+    (25, False, False),  # known holiday
+    (26, False, False),  # weekend
+])
+def test_calendar_gap_is_advisory_in_preflight(monkeypatch, capsys, day, missing_future, expected):
+    from contextlib import nullcontext
+    from datetime import datetime
+    from importlib.machinery import ModuleSpec
+    import ssl
+
+    now = datetime(2026, 12, day, 9, 0, tzinfo=config.IST)
+    monkeypatch.setattr(config, "now_ist", lambda: now)
+    monkeypatch.setattr(config, "NSE_COMPLETE_CALENDARS", frozenset({2026}))
+    monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", False)
+    monkeypatch.setattr(run_apex, "port_busy", lambda port: False)
+    monkeypatch.setattr(run_apex, "scan_credentials", lambda root: [])
+    monkeypatch.setattr(run_apex, "gitignore_note", lambda root: "test")
+    monkeypatch.setattr(run_apex.socket, "create_connection", lambda *a, **kw: nullcontext())
+    # The socket libraries construct their own SSL contexts when first imported.
+    monkeypatch.setattr(ssl.SSLContext, "wrap_socket", lambda *a, **kw: nullcontext())
+    monkeypatch.setattr(feed_breeze, "install_trust", lambda: "truststore")
+    monkeypatch.setattr(feed_breeze, "load_credentials",
+                        lambda profile: dict(api_key="dummy", api_secret="dummy", session_token="dummy"))
+    monkeypatch.setattr(feed_breeze, "stream_probe", lambda: (True, "test"))
+    monkeypatch.setattr(feed_breeze, "connect_stream", lambda br: None)
+    monkeypatch.setattr(feed_breeze, "drop_stream", lambda br: None)
+    monkeypatch.setattr(interlock, "patch_requests", lambda **kw: True)
+
+    def token(**kw):
+        return ("4.1!False" if missing_future and kw.get("product_type") == "futures" else "4.1!123",)
+
+    br = SimpleNamespace(generate_session=lambda **kw: None, get_stock_token_value=token,
+                         get_quotes=lambda **kw: {"Success": [{"ltp": 25000}]})
+    fake = SimpleNamespace(BreezeConnect=lambda **kw: br, __spec__=ModuleSpec("breeze_connect", None))
+    monkeypatch.setitem(sys.modules, "breeze_connect", fake)
+    assert run_apex.cmd_preflight("") is expected
+    out = capsys.readouterr().out
+    assert ("[WARN] NSE holiday calendar incomplete for 2027" in out) == (day != 22)
+    assert ("NO-GO" in out) == (not expected)
+    if day == 23:
+        assert "2026-12-29 and 2027-01-05" in out
+    if missing_future:
+        assert "[FAIL] token: NIFTY futures" in out
+    if day in (25, 26):
+        assert "[FAIL] today is a trading day" in out
+
+
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows command launcher")
 @pytest.mark.parametrize("code,expected", [(1, ["preflight"]), (0, ["preflight", "live"])])
 def test_windows_start_requires_successful_preflight(tmp_path, code, expected):

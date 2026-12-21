@@ -36,7 +36,7 @@ These accounts evaluate alternative decisions on the same market. Their balances
 
 ### Date-dependent checks
 
-The 22 December 2026 snapshot has verified calendar coverage through 2026. Starting with the 23 December preflight, the second weekly expiry reaches 2027. Until the full [NSE derivatives calendar](https://www.nseindia.com/resources/exchange-communication-holidays) is verified and included, preflight will flag 2027 and stop. The installation check runs on weekends as well.
+The calendar is verified through 2026. On 23 December the second weekly expiry reaches 2027. **Incomplete annual coverage is a warning only.** Preflight and the live supervisor report it at startup. Dates in the incomplete year remain provisional until the [NSE derivatives calendar](https://www.nseindia.com/resources/exchange-communication-holidays) is updated. Known holidays, weekends, failed authentication and missing required contracts still fail preflight. The offline installation check also works on weekends.
 
 Previous-session inputs are dated. SIDE WATCH and other panels can withhold readings when the corresponding nightly files are stale. The launcher does not schedule the separate [nightly maintenance](research/nightly_all.py). A fresh checkout cannot supply future sessions' history.
 
