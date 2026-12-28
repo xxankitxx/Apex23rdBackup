@@ -458,6 +458,16 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, help
         print(f"  {mode} run folder: {data_dir}", flush=True)
     if port_busy(config.PORT):
         sys.exit(f"Port {config.PORT} is busy — is another ApexOptions running?")
+    if mode == "live":
+        opening = config.now_ist()
+        # Before the engine, the feed or any subscription exists, so it costs the session nothing. Taken on
+        # every live start before the close: a late start keeps its day and a changed restart is always seen.
+        try:
+            from apex.conductor.evolution_round import capture_open
+            capture_open(data_dir, opening)
+        except Exception as exc:
+            print(f"  [WARN] Round record of today's trading rules not written ({type(exc).__name__}: {exc}). "
+                  "Paper startup continues.")
     t, b = create_shared(Table, StateBlob, data_dir)
     t.set("speed", speed)
     feed_mod = {"live": "apex.feed_breeze", "sim": "apex.feed_sim", "replay": "apex.feed_replay"}[mode]
@@ -672,20 +682,39 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, help
             pass
         print(f"stopped. Paper books: {os.path.join(data_dir, 'paper')}", flush=True)
         if mode == "live":
-            scorecard_after_close(data_dir)
+            ended = config.now_ist()
+            if (ended.date() > opening.date() or (ended.hour, ended.minute) >= config.MARKET_CLOSE):
+                # the session that just closed: the launch date, or the stop date when left running overnight
+                session = ended.date() if (ended.hour, ended.minute) >= config.MARKET_CLOSE else opening.date()
+                if config.is_trading_day(session):
+                    scorecard_after_close(data_dir, day=session.isoformat())
+                else:
+                    print("Not a trading day. No scorecard written.", flush=True)
+            else:
+                print("Session stopped before the close. Scorecard so far written; the Progress review "
+                      "runs after 15:45.", flush=True)
+                scorecard_after_close(data_dir)
 
 
-def scorecard_after_close(data_dir, run=None):
+def scorecard_after_close(data_dir, run=None, day=None):
     """23 Dec (docs/187): after a live session has stopped, write the day's scorecard (every account side by side,
     losers first, after charges) to data/conductor/scorecards/. Read-only on the journals; a failure here is only
     printed, it never changes how the session ended."""
     try:
-        r = (run or subprocess.run)([sys.executable, "-B", "-m", "apex.conductor.scorecard", "--data", data_dir],
+        cmd = [sys.executable, "-B", "-m", "apex.conductor.scorecard", "--data", data_dir]
+        if day:
+            cmd.extend([day, "--after-close"])
+        r = (run or subprocess.run)(cmd,
                                     cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                                    timeout=120)
+                                    timeout=420 if day else 120)
         line = next((x for x in (r.stdout or "").splitlines() if x.strip() and not x.startswith("#")), "")
         print("scorecard: " + (line.strip() or f"not written (exit code {r.returncode})"), flush=True)
+        if r.returncode:
+            print("scorecard error: " + " | ".join((r.stderr or "").strip().splitlines()[-3:]), flush=True)
         print(f"scorecard folder: {os.path.join(data_dir, 'conductor', 'scorecards')}", flush=True)
+        if day:
+            status = next((s for s in (r.stdout or "").splitlines() if s.startswith("Progress review ")), None)
+            print(status or f"Progress review unavailable (scorecard exit {r.returncode})", flush=True)
     except Exception as e:
         print(f"scorecard not written: {type(e).__name__} {e}", flush=True)
 
@@ -963,6 +992,7 @@ def summit_preflight(day):
 
 
 DASHBOARD_ASSETS = {
+    "evolution.js", "evolution.css",
     "app.js", "style.css", "held.js", "twins.css", "dashboard-health.js", "insights.css", "insights.js",
     "insight-model.js", "insight-flows.js", "insight-levels.js", "insight-stocks.js", "insight-extremes.js",
     "sr-history.js", "sr-view.js", "sr-view.css", "sr-paper-view.js", "sr-paper.css", "quotes.css", "trade-history.css", "record-strip.js",

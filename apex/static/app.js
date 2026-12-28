@@ -2817,8 +2817,8 @@ function renderBookRows(s) {
 function renderBooks(s) {
   renderBookRows(s);
   const l = s.learning || {}, sb = l.scoreboard || {};
-  put($("lstat"), { COLLECTING: "collecting evidence", GO: "edge looks real", KILL: "lead book retired", "NO-EDGE": "no edge found" }[l.status] || "collecting evidence");
-  put($("sprt"), `Lead book since ${l.champion_since || "—"}: ${sb.n ?? "—"} trades, sum of returns ${sgn(sb.sum, 1)} %. Proven at ${sgn(sb.go_line, 1)} %, retired at ${sgn(sb.kill_line, 1)} %. Changes happen only after the close.`);
+  put($("lstat"), { COLLECTING: "collecting evidence", GO: "historical threshold reached", KILL: "historical test limit reached", "NO-EDGE": "no edge found" }[l.status] || "collecting evidence");
+  put($("sprt"), `Historical rules since ${l.champion_since || "—"} · ${sb.n ?? "—"} trades · sum of rule returns ${sgn(sb.sum, 1)} percentage points before costs. See Progress for the current comparison after charges.`);
 }
 
 function renderTape(s) {

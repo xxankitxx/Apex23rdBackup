@@ -277,6 +277,9 @@ def record_summary(folder=None):
         live = lambda rows: next((r for r in rows or [] if r.get("account") == "conductor"), {})
         pick = lambda row, names: {k: row.get(k) for k in names}
         today = next((r for r in card.get("today") or [] if r.get("account", "conductor") == "conductor"), {})
+        if (today.get("has_journal") is False or today.get("bad_lines") or today.get("still_open")
+                or today.get("repeated") or card.get("live_reconciled") is False):
+            today = {}
         body = {"day": card.get("day"), "basis": card.get("basis"),
                 "last": pick(today, ("trades", "lost", "won", "net_rs")),
                 "record": dict(pick(live(rec.get("rows")), ("days", "losing_days", "winning_days", "trades", "lost", "won", "net_rs")),
@@ -285,7 +288,7 @@ def record_summary(folder=None):
         rnd = card.get("round")
         if rnd:                                                    # the improvement loop, apex/conductor/rounds.py
             from . import book_names
-            body["round"] = dict(pick(rnd, ("name", "done", "sessions", "over", "leader_ahead_rs")),
+            body["round"] = dict(pick(rnd, ("name", "done", "sessions", "over", "leader_ahead_rs", "incomplete", "tied", "eligible_days")),
                                  leader=book_names.short(rnd["leader"]) if rnd.get("leader") else None,
                                  passed=[book_names.short(a) for a in rnd.get("passed") or []],
                                  challengers=len(rnd.get("rows") or []))
@@ -301,6 +304,26 @@ def record():
     if body is None:
         return Response(status_code=204, headers={"Cache-Control": "no-store"})
     return Response(json.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/evolution")
+def evolution():
+    """One bounded file on the request worker. No journal reads, analytics or engine calls."""
+    headers = {"Cache-Control": "no-store"}
+    path = os.path.join(config.DATA_DIR, "conductor", "evolution", "latest.json")
+    try:
+        with open(path, "rb") as stream:
+            raw = stream.read(192 * 1024 + 1)
+        if len(raw) > 192 * 1024:
+            raise ValueError
+        body = json.loads(raw)
+        if not isinstance(body, dict) or body.get("schema") != 1 or not isinstance(body.get("round"), dict):
+            raise ValueError
+        return Response(raw, media_type="application/json", headers=headers)
+    except FileNotFoundError:
+        return Response(status_code=204, headers=headers)
+    except (OSError, ValueError, RecursionError):
+        return Response(status_code=503, headers=headers)
 
 
 @app.get("/api/build")

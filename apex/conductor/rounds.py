@@ -18,6 +18,13 @@ SESSIONS = 20          # sessions on which the live account has a journal
 RUNNER_PCT = 20.0      # a trade that returned at least this much: counted beside the tests, never one of them
 WARN_LAST = 5          # from this many sessions before the end, the scorecard says if no next round is registered
 MIN_DIFFERENT = 8      # a challenger must have differed from the live account on at least this many days
+MIN_CLEAN = 15         # of 20: sessions that must be fully recorded for both accounts before a round can name anyone.
+                       # Written down before Round 1 began. A round with fewer says "too few clean days", never a pass.
+
+
+def clean_days(rnd):
+    """The clean sessions a round of this length needs (15 of 20, in proportion for another length)."""
+    return max(1, -(-rnd["sessions"] * MIN_CLEAN // SESSIONS))
 
 ROUNDS = [
     {

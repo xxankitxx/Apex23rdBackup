@@ -1,6 +1,9 @@
 """24 Dec: the daily live scorecard. Read-only, run after the close:
 
-    py -3.13 -m apex.conductor.scorecard [DAY] [--data DIR] [--no-save]
+    py -3.13 -m apex.conductor.scorecard [DAY] [--data DIR] [--no-save | --after-close]
+
+--after-close is the launcher's post-shutdown review. It also writes the session
+analysis, continuity records and compact Progress dashboard under conductor/evolution.
 
 DAY defaults to the latest day the live account has a journal for. It reads the accounts' journals
 data/paper/<account>_<DAY>.jsonl (and data/learning/days.jsonl for the turned-away signals), prints a plain-language
@@ -633,14 +636,33 @@ def build(day=None, data_dir=None, cache=None):
     book_days = load_book_days(os.path.join(data_dir, "learning"), day, {o.get("book") for o in live_ref})
     refusals = _refusal_rows(live_ref, book_days)
 
-    # 4. the verdict
+    # 4. Only a reconciled after-close review can certify a full comparison.
+    # The plain count from the accounts' own journals is always available: a fault in the review,
+    # or a night on which it has not run yet, must never cost the scorecard its round section.
+    review = None
+    if day >= rounds.ROUNDS[0]["from"]:
+        try:
+            from .evolution import saved_round
+            review = saved_round(data_dir, day)
+        except Exception:
+            review = None
+    if not review:
+        spec = rounds.shown(day)
+        try:
+            if day >= rounds.ROUNDS[0]["from"]:
+                from .evolution_round import window
+                spec = window(day)[0]
+        except Exception:
+            pass
+        review = rounds.standing(spec, slim, day)
+    # 5. the verdict
     verdict = _verdict_part("Live account", live) + " " + _verdict_part("The live rules of 23 December on the same day", base)
 
     return {
         "day": day, "verdict": verdict, "true_fill": day >= TRUE_FILL_FROM,
         "basis": "order-book prices less charges" if day >= TRUE_FILL_FROM else "rule prices, no charges",
         "today": today, "record": record, "refusals": refusals,
-        "round": (lambda r: rounds.standing(r, slim, day, rounds.stamps(data_dir, r)) if r else None)(rounds.shown(day)),
+        "round": review,
         "book_record_available": bool(book_days),
         "bad_lines": {"today": bad_today, "earlier_days": bad_earlier},
         "notes": {"start_capital": START_CAPITAL, "true_fill_from": TRUE_FILL_FROM, "record_from": RECORD_FROM,
@@ -722,10 +744,23 @@ def _round_lines(r):
     if r.get("rules_changed"):
         L += ["**The settings of the round's accounts changed on " + ", ".join(r["rules_changed"]) +
               ".** The days before and after are not one test; say so when the round is read.", ""]
+    if "eligible_days" in r:
+        L += [f'{r["eligible_days"]} of {r["done"]} scheduled live sessions eligible. Challenger comparisons use matched days only.',
+              "A missing, partial, unreconciled or version-mismatched day prevents an affected account from passing.", ""]
+        L.extend(f"- {reason}" for reason in r.get("issues", []))
+        L += ["", "| Account | Full depth on both sides | Best-quote legs | Largest booked fall | Missed live runners |",
+              "|---|---:|---:|---:|---:|"]
+        for x in [dict(r["live_risk"], account=LIVE, trades=r["live_trades"]), *r["rows"]]:
+            L.append(f'| {name(x["account"])} | {x["depth_trades"]}/{x["trades"]} | {x["touch_legs"]} | '
+                     f'{rupees(x["drawdown_rs"], 2, sign=False)} | {x["lost_runners"]} |')
+        L += ["", "Booked drawdown uses after-charge closes. It cannot measure an intervening unrealized low.", ""]
+        for x in r["rows"]:
+            L.extend(f'- {name(x["account"])} · {reason}' for reason in x["issues"])
+        L.append("")
     L += ["| Challenger | Days | Better than live | Worse | Same | Losing days | Trades | Trades of +20 % or more | Ahead of live | Ahead without its best day | Tests passed |",
           "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for x in r["rows"]:
-        gone = f' ({x["missing_days"]} day{"s" if x["missing_days"] != 1 else ""} without a journal)' if x["missing_days"] else ""
+        gone = f' ({x["missing_days"]} missing or ineligible)' if x["missing_days"] else ""
         L.append(f'| {name(x["account"])}{gone} | {x["days"]} | {x["better"]} | {x["worse"]} | {x["same"]} | {x["losing_days"]} '
                  f'| {x["trades"]} | {x["runners"]} | {rupees(x["ahead_rs"])} | {rupees(x["ahead_without_best_rs"])} '
                  f'| {sum(x["tests"].values())} of {len(x["tests"])} |')
@@ -733,12 +768,13 @@ def _round_lines(r):
     L.append(f"A challenger passes only with all {len(rounds.TESTS)}: " + "; ".join(t for _, t in rounds.TESTS) + ".")
     est = [(name(x["account"]), x["estimated"]) for x in r["rows"] if x["estimated"]]
     if r["live_estimated"] or est:
-        L.append("Trades whose result was estimated, not read from fills: " +
+        L.append(("Trades with a best-quote estimate on at least one leg · " if "eligible_days" in r
+                  else "Trades whose result was estimated, not read from fills: ") +
                  "; ".join([f'Live account {r["live_estimated"]}'] * bool(r["live_estimated"]) + [f"{a} {n}" for a, n in est]) + ".")
     if r["over"]:
         L.append("**The round is over.** " + ("Passed every test: " + ", ".join(name(a) for a in r["passed"]) +
                                                ". Making one of them the live account is the owner's decision."
-                                               if r["passed"] else "No challenger passed every test: the live account stays."))
+                                               if r["passed"] else "No challenger qualified for review. The live account stays."))
     else:
         left = r["sessions"] - r["done"]
         L.append(f'{left} session{"s" if left != 1 else ""} to go. Nothing is read into this table before then.')
@@ -746,6 +782,8 @@ def _round_lines(r):
             L.append("**The next round is not registered yet.** Its challengers need an account and a written rule before this one ends.")
     if r.get("next"):
         L += ["", "Waiting for the next round: " + "; ".join(f"{what} ({who}, {d})" for d, who, what in r["next"]) + "."]
+    if "eligible_days" in r:
+        L += ["", "A fresh comparison begins at the next round boundary. The same registered policies continue unless a successor has been specified in advance. No automatic promotion."]
     return L + [""]
 
 
@@ -852,7 +890,7 @@ def main(argv=None):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except (AttributeError, ValueError):
         pass
-    day, data_dir, do_save = None, None, True
+    day, data_dir, do_save, after_close = None, None, True, False
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -861,26 +899,63 @@ def main(argv=None):
             i += 1
         elif a == "--no-save":
             do_save = False
+        elif a == "--after-close":
+            after_close = True
         elif a in ("-h", "--help"):
             print(__doc__)
             return 0
         else:
             day = a
         i += 1
+    if after_close:
+        if not day or not do_save:
+            raise SystemExit("--after-close requires an explicit completed DAY and saving enabled")
+        from apex import config
+        now = config.now_ist()
+        today = now.date().isoformat()
+        if (day > today or (day == today and (now.hour, now.minute) < config.MARKET_CLOSE)
+                or (config.is_trading_day(now.date()) and config.MARKET_OPEN <= (now.hour, now.minute) < config.MARKET_CLOSE)):
+            raise SystemExit("Progress review only runs outside the session on a closed day")
     cache = load_cache(data_dir)
     before = dict(cache)
     card = build(day, data_dir, cache)
-    rnd = rounds.shown(card["day"])
-    if do_save and rnd and card.get("round"):          # note the settings of the round's accounts, once a night
-        rec = rounds.stamp(data_dir or default_data_dir(), rnd, card["day"])
-        card["round"]["rules_changed"] = [c["day"] for c in (rec or {}).get("changes", [])]
-    text = render(card)
-    print(text)
-    if do_save:
-        md, js = save(card, text, data_dir)
-        if cache != before:
-            save_cache(cache, data_dir)
-        print(f"Saved: {md}\n       {js}")
+
+    def finish(announce=True):
+        rnd = rounds.shown(card["day"])
+        if do_save and rnd and card.get("round") and "eligible_days" not in card["round"]:
+            rec = rounds.stamp(data_dir or default_data_dir(), rnd, card["day"])
+            card["round"]["rules_changed"] = [c["day"] for c in (rec or {}).get("changes", [])]
+        text = render(card)
+        if announce:
+            print(text)
+        if do_save:
+            md, js = save(card, text, data_dir)
+            if cache != before:
+                save_cache(cache, data_dir)
+            if announce:
+                print(f"Saved: {md}\n       {js}")
+
+    # The ordinary scorecard is written FIRST. The Progress review is the slower, newer step; if it fails,
+    # is killed or runs out of time, the day's scorecard and the record strip are already safe.
+    finish()
+    if after_close:
+        base = data_dir or default_data_dir()
+        try:
+            from .evolution import publish, missed_days
+            for earlier in missed_days(base, card["day"]):
+                # A session whose review never ran is filled in from its intact journals, oldest first.
+                try:
+                    publish(base, build(earlier, data_dir, cache))
+                    print(f"Progress review filled in for {earlier}")
+                except Exception as exc:
+                    print(f"Progress review for {earlier} not filled in ({type(exc).__name__}: {exc})")
+            card["round"], dashboard = publish(base, card)
+            card["live_reconciled"] = dashboard["live"]["valid"]
+            finish(announce=False)
+            print(f'Progress review published for {day} · {len(dashboard["issues"])} evidence notices')
+        except Exception as exc:
+            print(f"Progress review failed ({type(exc).__name__}: {exc}). The scorecard above is saved; "
+                  f"run the review again with: py -3.13 -m apex.conductor.scorecard {day} --after-close")
     return 0
 
 

@@ -31,7 +31,7 @@ swlegs swstate swt expiry lad pcr oi force gex qhint qpo qflow qstate qgreeks hw
 lstat books sprt ev laptopalert
 """
 
-ALWAYS = ["recordStrip", "liveCard", "srHistory", "srPaper", "liveTiles", "liveSmall", "sessionTrades", "lights", "oneRemark", "liveAccounts", "folds"]
+ALWAYS = ["recordStrip", "liveCard", "srHistory", "srPaper", "liveTiles", "liveSmall", "sessionTrades", "lights", "oneRemark", "liveAccounts", "evolution", "folds"]
 
 
 def _read(name):

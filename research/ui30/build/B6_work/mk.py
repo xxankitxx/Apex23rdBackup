@@ -189,10 +189,14 @@ for before,after in [
     new=new.replace(before,after)
 # 28 Dec evening: the live account's record in three lines, above the card (owner's request)
 for before,after in [
+  ('<link rel="stylesheet" href="/static/sr-paper.css">',
+   '<link rel="stylesheet" href="/static/sr-paper.css">\n<link rel="stylesheet" href="/static/evolution.css">'),
+  ('  <section id="liveAccounts" aria-label="Paper accounts" hidden></section>',
+   '  <section id="liveAccounts" aria-label="Paper accounts" hidden></section>\n  <section id="evolution" class="panel" aria-label="Progress"></section>'),
   ('  <section id="liveCard" class="live-card" aria-label="Live trade"></section>',
    '  <div id="recordStrip" class="record-strip" aria-label="Live account record" hidden></div>\n  <section id="liveCard" class="live-card" aria-label="Live trade"></section>'),
   ('<script src="/static/dashboard-health.js"></script>',
-   '<script src="/static/dashboard-health.js"></script>\n<script src="/static/record-strip.js" defer></script>'),
+   '<script src="/static/dashboard-health.js"></script>\n<script src="/static/record-strip.js" defer></script>\n<script src="/static/evolution.js" defer></script>'),
 ]:
     assert new.count(before)==1, before
     new=new.replace(before,after)

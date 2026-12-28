@@ -25,9 +25,10 @@
     const k = d.round;                                   // the improvement loop: the frozen live account against its challengers
     if (k && k.name) {
       const head = String(k.name).toUpperCase() + ' · ' + (k.over ? 'OVER' : 'SESSION ' + k.done + ' OF ' + k.sessions);
-      if (k.over) out.push([head, k.passed && k.passed.length ? k.passed.join(', ') + ' passed' : 'Live account stays', '', k.passed && k.passed.length ? 'your decision' : 'no challenger passed']);
+      if (k.incomplete) out.push([head, 'Too few clean sessions', '', 'see Progress for which days']);
+      else if (k.over) out.push([head, k.passed && k.passed.length ? k.passed.join(', ') + ' is a candidate' : 'Live account stays', '', k.passed && k.passed.length ? 'must lead again next round' : 'no challenger passed']);
       else if (!k.done) out.push([head, n(k.challengers || 0, 'challenger'), '', 'counting starts with the next session']);
-      else out.push([head, k.leader ? k.leader + ' ahead' : 'Live account ahead', '', k.leader ? 'by ' + rs(k.leader_ahead_rs).replace('+', '') + ' · not read before the end' : 'of all ' + n(k.challengers || 0, 'challenger')]);
+      else out.push([head, 'Counting', '', n(k.challengers || 0, 'challenger') + ' · read once, at the end']);
     }
     return out;
   }

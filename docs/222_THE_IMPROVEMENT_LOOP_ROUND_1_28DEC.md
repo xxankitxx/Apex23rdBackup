@@ -16,7 +16,7 @@ Starts Tuesday 29 December 2026. Live account: the pair (Pullback first, Opening
 
 | Challenger | What is different | Why it is in |
 |---|---|---|
-| Live pair, Opening range on Pullback's exits | Opening range trades sold at +20 %, −10 % or after 30 minutes | ahead of the pair on the first two days |
+| Live pair, Opening range on Pullback's exits | Opening range trades sold at +20 %, −10 % or after 30 minutes | ahead of the pair over the first two days together (ahead on 24 Dec, behind on 28 Dec) |
 | Live pair plus the Leader and the Breakout | two more books after the pair | more trades a day |
 | Live pair, no late Opening range buys | skips an Opening range buy once Nifty is 0.5 % from its open that way | fewer late entries |
 | Live pair with a +3 % profit floor | sells a trade that was 10 % up if it falls back to +3 % | the fair test of "protect the profit" |

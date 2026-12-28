@@ -1,0 +1,160 @@
+"""The ideas ledger: every idea for improving the account, written down once, with what would count as
+success fixed before it is tested, and what happened. The nightly review reads it. Nothing here trades.
+
+Status: "waiting"  not yet tested; ranked each night by the money its leak cost on the reviewed sessions
+        "testing"  has a paper account in the running round; not read before the round ends
+        "rejected" tested and failed; `doc` says where; it is not tested again unless something new is named
+        "lead"     small or unproven support; being counted, not acted on
+        "adopted"  in use from `since`; `watch` names the nightly figure it was meant to move
+
+`leak` ties an idea to a figure the review measures on the live account every night (evolution._leaks):
+entry_rs, exit_rs, charges_rs, losers_rs, giveback_rs, idle_min, far_buys. An idea without a measured leak is
+listed after those that have one.
+
+To add an idea: append a row with the day, who proposed it, and the measure. To close one: change its status
+and write the result and the document. Never delete a row: the point is that it is not proposed again.
+"""
+
+LEDGER = [
+    # --- in the running round -------------------------------------------------------------------------------------
+    dict(id="R1-pp", day="2026-12-28", who="Claude", status="testing", where="Round 1 · conductor_pp",
+         idea="Sell Opening range trades on Pullback's exits (+20 %, -10 %, 30 minutes)",
+         measure="The six round tests against the live account"),
+    dict(id="R1-p4", day="2026-12-28", who="Claude", status="testing", where="Round 1 · conductor_p4",
+         idea="After the pair, also take Leader and Breakout: more trades",
+         measure="The six round tests against the live account"),
+    dict(id="R1-pl", day="2026-12-28", who="Claude", status="testing", where="Round 1 · conductor_pl",
+         idea="No late Opening range buys",
+         measure="The six round tests. Differs from live so rarely that it is unlikely to reach 8 different days."),
+    dict(id="R1-pf", day="2026-12-28", who="owner", status="testing", where="Round 1 · conductor_pf",
+         idea="Protect the profit: once +10 % over the rule price, sell if the whole-position bid falls to +3 %",
+         measure="The six round tests. The floor is measured from the rule price, not the price paid."),
+    dict(id="R1-fd", day="2026-12-28", who="Claude", status="testing", where="Round 1 · conductor_fd",
+         idea="Every pool book plus three bets against the move: a different kind of account",
+         measure="The six round tests against the live account"),
+
+    # --- waiting, tied to a figure measured every night ----------------------------------------------------------------
+    dict(id="W-entry", day="2026-12-28", who="Claude (docs/225 H-03)", status="waiting", leak="entry_rs",
+         idea="Buys booked well above the last traded price (two on 28 Dec cost Rs 5,356)",
+         measure="First record quote age and ask size at every buy. Then a paper account that waits up to 10 s "
+                 "for an ask within 1 % of the last trade; judged on net after charges and runners kept."),
+    dict(id="W-giveback", day="2026-12-28", who="Gemini", status="waiting", leak="giveback_rs",
+         idea="One exit idea judged on observed full-size bid peaks, not rule prices",
+         measure="Net after charges and winners of 20 %+ kept, against the same entries on the live exit."),
+    dict(id="W-idle", day="2026-12-28", who="Claude (docs/225)", status="waiting", leak="idle_min",
+         idea="The account sat flat 308 minutes on 28 Dec: Opening range trades once a side a day and both "
+              "books stop buying at 14:45",
+         measure="Per session, the middle result of the five challengers on trades wholly inside the live "
+                 "account's flat time, as % of capital; sign test over a round."),
+    dict(id="W-sr", day="2026-12-28", who="owner", status="waiting",
+         idea="S/R extremes paper book, once it has a clean record of its own",
+         measure="Its own settled journal over a round: net after charges, losing days, runners kept."),
+    dict(id="W-gates", day="2026-12-28", who="DeepSeek", status="waiting",
+         idea="Count what each gate turned away, using the trades it refused",
+         measure="Winners refused against losers refused, on other accounts' real fills of the same signal."),
+    dict(id="W-scores", day="2026-12-28", who="Claude (docs/225 H-08)", status="waiting",
+         idea="Check each of the six scores on every saved reading, not only on trades taken",
+         measure="Each reading against the same option's bid 5 and 15 minutes later; rank agreement per score "
+                 "and what each adds beyond the others."),
+
+    # --- leads: counted, not acted on ---------------------------------------------------------------------------------------------
+    dict(id="L-heavy", day="2026-12-03", who="Claude", status="lead", doc="memory: tape-bench-nonprice-3dec",
+         idea="Heavyweight stocks moving ahead of the index by 5 minutes", result="Held on 31 tapes; tape evidence only."),
+    dict(id="L-pb-checks", day="2026-12-25", who="Claude", status="lead", doc="docs/193",
+         idea="Two Pullback checks", result="Counted nightly by research/loss30/count_checks.py."),
+    dict(id="L-expiry", day="2026-11-14", who="Claude", status="lead", doc="memory: expiry-regime-and-fastlab",
+         idea="The edge sits near expiry", result="Recent months only; unproven."),
+
+    # --- tested and closed: not to be proposed again ------------------------------------------------------------------------------
+    dict(id="X-ladder", day="2026-12-15", who="owner", status="rejected", doc="docs/136",
+         idea="Ladder trailing stop", result="Cut the paper money to Rs 9.5 lakh."),
+    dict(id="X-flat10", day="2026-12-15", who="owner", status="rejected", doc="docs/143",
+         idea="Sell at minute 10 if under +3 %", result="Cut the money to 0.05x; killed 6 big wins."),
+    dict(id="X-rest15", day="2026-12-15", who="Claude", status="rejected", doc="docs/136",
+         idea="15-minute rest on the same side after a loss", result="Hurt."),
+    dict(id="X-top5", day="2026-12-15", who="owner", status="rejected", doc="memory: dynamic-top5-pool-15dec",
+         idea="The day's top-5 leaders as the live pool", result="Rs 1.13 lakh against Rs 33.9 crore."),
+    dict(id="X-chooser", day="2026-12-13", who="Claude", status="rejected", doc="docs/132, docs/135, docs/193",
+         idea="Choosing the book by its recent record or following the leader", result="No chooser beats the fixed account on unseen days."),
+    dict(id="X-greeks", day="2026-12-15", who="owner", status="rejected", doc="docs/138",
+         idea="A Greek reading that separates losers before the trade", result="None does."),
+    dict(id="X-oi", day="2026-12-13", who="owner", status="rejected", doc="docs/131",
+         idea="OI money as an entry rule", result="Follows the index; helps none of the 257 trades."),
+    dict(id="X-avwap", day="2026-12-05", who="owner", status="rejected", doc="memory: avwap-study-5dec",
+         idea="AVWAP alignment to cut losers", result="Does not cut losers."),
+    dict(id="X-itm", day="2026-12-05", who="owner", status="rejected", doc="memory: itm-study-5dec",
+         idea="In-the-money readings with VWAP/AVWAP", result="Cut no losers; entries fail on two years of real bars."),
+    dict(id="X-indicators", day="2026-12-06", who="owner", status="rejected", doc="memory: indicator-panels-6dec",
+         idea="127 indicator readings and 20 setups as entry reasons", result="None beat a no-reason trade on 31 tapes."),
+    dict(id="X-noise", day="2026-12-01", who="Claude", status="rejected", doc="memory: published-strategies-test-1dec",
+         idea="Published noise breakout and intraday momentum", result="Fail on real prices and tape."),
+    dict(id="X-exits20", day="2026-12-01", who="Claude", status="rejected", doc="docs/120",
+         idea="Twenty exit rules from the winners-and-losers study", result="All fail on the earlier year."),
+    dict(id="X-pause", day="2026-12-15", who="owner", status="rejected", doc="docs/144",
+         idea="Pause after a profit", result="Fails."),
+    dict(id="X-score", day="2026-12-24", who="owner", status="rejected", doc="docs/190, docs/130",
+         idea="The entry score or stated probability as a way to pick winners", result="Picks no winners."),
+    dict(id="X-vol", day="2026-12-17", who="owner", status="rejected", doc="docs/147",
+         idea="Volatility rule on the live account", result="Owner's word: off."),
+    dict(id="X-fc-entry", day="2026-12-23", who="Claude", status="rejected", doc="memory: forecast-lab-check-23dec",
+         idea="Forecast Lab lean at entry", result="Does not help the pair."),
+    dict(id="X-settings", day="2026-12-25", who="Claude", status="rejected", doc="docs/192",
+         idea="About 1,300 settings on 171 shadow books", result="None beats luck."),
+    dict(id="X-price-check", day="2026-12-25", who="Claude", status="rejected", doc="docs/193",
+         idea="A price check that stops straight losers", result="Straight losers are chance; no price check pays."),
+]
+
+LEAKS = {"entry_rs": "Buy price above the rule price", "exit_rs": "Sale price below the rule price",
+         "charges_rs": "Charges", "losers_rs": "Losing trades", "giveback_rs": "Given back from the best bid on winners",
+         "idle_min": "Minutes flat with no signal", "far_buys": "Buys 1 % or more above the rule price"}
+
+
+def by_status(status):
+    return [dict(x) for x in LEDGER if x["status"] == status]
+
+
+def queue(leaks=None, days=0):
+    """The night's research list: waiting ideas ranked by what their leak cost, then the leads.
+    leaks: {name: total over the reviewed sessions}. Rejected ideas never appear; their count does."""
+    leaks = leaks or {}
+    cost = lambda x: abs(leaks.get(x.get("leak"), 0) or 0) if x.get("leak", "").endswith("_rs") else 0
+    waiting = sorted(by_status("waiting"), key=lambda x: (-cost(x), "leak" not in x, x["id"]))
+    out = []
+    for x in waiting:
+        leak = x.get("leak")
+        if leak and leaks.get(leak) is not None:
+            amount = leaks[leak]
+            size = (f"Rs {abs(amount):,.0f}" if leak.endswith("_rs") else f"{amount:,.0f} min" if leak == "idle_min"
+                    else f"{amount:,.0f}")
+            status = f"{LEAKS[leak]} · {size} over {days} reviewed session{'s' if days != 1 else ''}"
+        else:
+            status = "Waiting · no nightly figure yet"
+        out.append(dict(name=x["idea"], status=status, why="Proposed " + x["day"] + " · " + x["who"],
+                        measure=x["measure"], id=x["id"]))
+    for x in by_status("lead"):
+        out.append(dict(name=x["idea"], status="Lead · being counted", why=x.get("result", ""),
+                        measure="See " + x.get("doc", "the ledger"), id=x["id"]))
+    return out
+
+
+def closed():
+    """Rejected ideas, newest first: shown as one fold so nobody proposes them twice."""
+    rows = sorted(by_status("rejected"), key=lambda x: x["day"], reverse=True)
+    return [dict(name=x["idea"], result=x["result"], doc=x.get("doc", ""), day=x["day"]) for x in rows]
+
+
+def followups(history):
+    """history: the reviewed sessions' leak figures, oldest first, as [(day, {leak: value})].
+    For each adopted idea with a `watch` figure: its average before and since adoption."""
+    out = []
+    for x in by_status("adopted"):
+        key, since = x.get("watch"), x.get("since")
+        if not key or not since:
+            continue
+        before = [v[key] for d, v in history if d < since and v.get(key) is not None]
+        after = [v[key] for d, v in history if d >= since and v.get(key) is not None]
+        if before and after:
+            out.append(dict(id=x["id"], idea=x["idea"], figure=LEAKS.get(key, key), since=since,
+                            before=round(sum(before) / len(before), 2), after=round(sum(after) / len(after), 2),
+                            days_before=len(before), days_after=len(after)))
+    return out

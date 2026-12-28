@@ -141,7 +141,7 @@ conductor|account|Live account|Live account: Pullback, then Opening range|From 2
 conductor_sl|account|Side rest|Account: rests a side after its losses|The older account that stops buying calls or puts while that side has mostly lost.
 conductor_wp60|account|15-min pause|Account: pauses after a loss on each side|The older account that waits 15 minutes after losing on both sides in a row.
 conductor_d1|account|Adds surges|Account: adds the eve-of-expiry surges|The older account plus Bank/Fin surge and Big-stock surge.
-conductor_fd|account|Adds fades|Account: adds three bets against the move|The older account plus Fade 20 minutes, Fade 60 minutes and Opening fade.
+conductor_fd|account|Adds fades|Account: adds three bets against the move|Every pool book plus Fade 20 minutes, Fade 60 minutes and Opening fade. A test mix; it was never the live account.
 conductor_fo|account|Fades only|Account: only the two normal-day fades|Trades Fade 20 minutes and Fade 60 minutes and nothing else.
 conductor_xs|account|Expiry switch|Account: may switch to fades on expiry|The older account that on expiry days uses its own books or Expiry fades, whichever did better lately. From 2 to 24 December its purchases were the same as Main books.
 conductor_rt|account|Choppy first|Account: Leader choppy gets first place|The older account in which Leader choppy wins when several books signal together. From 2 to 24 December its purchases were the same as Main books.
@@ -174,7 +174,7 @@ conductor_four|account|Four books|Account: the four books, as until 15 Dec|Leade
 conductor_alpha|account|Four + six rules|Account: four books, filler and six rules|The four books and the filler under six extra refusals.
 conductor_s17|account|As on 17 Dec|Account: live rules as on 17 December|The live account exactly as it traded on 17 December.
 conductor_y23|account|As on 23 Dec|Account: live rules as on 23 December|The live account exactly as it traded on 23 December, before it became the pair.
-conductor_pf|account|Pair + floor|Live pair with a +3 % profit floor|The live pair; once a trade is 10 % up it is sold if it falls back to +3 %.
+conductor_pf|account|Pair + floor|Live pair with a +3 % profit floor|The live pair; once a trade is 10 % up it is sold if it falls back to +3 %, measured on the rule price, not the price paid.
 conductor_p4|account|Pair + two|Live pair plus the Leader and the Breakout|The live pair, then Leader and Breakout; a book rests for the day after two losing trades.
 conductor_pp|account|Pair, 20 % plan|Live pair, Opening range on Pullback's exits|The live pair with Opening range trades sold at +20 %, -10 % or after 30 minutes.
 conductor_pl|account|Pair, not late|Live pair, no late Opening range buys|The live pair; no Opening range trade once Nifty is 0.5 % from its open that way.

@@ -1,0 +1,15 @@
+28 Dec night: Doc 223 review layer audited (docs/225) and corrected
+
+A round needs 15 fully recorded sessions of 20 and its rule mark covers only
+trade-deciding files; the nightly scorecard is saved before the review; missed
+evenings are filled in once; luck figure and candidate-then-confirm beside the
+six tests; ideas ledger (apex/conductor/ideas.py); nightly leak and health
+figures; Shadow 24 "no effect"; blackout lines are not coverage; Progress panel
+glance row with details folded and interim leads hidden; PUT/CALL label fixed.
+Engine, paper accounts and live rules untouched. Section L of docs/225 lists
+what was and was not done.
+Four files over GitHub's 100 MB limit (the 28 Dec evidence file and three
+code-graph files) travel as .gz copies; research/audit213/final/big_files.py
+packs them before a commit and restores them after a clone.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

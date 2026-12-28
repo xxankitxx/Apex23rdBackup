@@ -101,7 +101,8 @@ const s = makeState();
 ui.renderBooks(s); ui.writes.length = 0; ui.renderBooks(makeState());
 assert.equal(ui.counts.rows, 1); assert.deepEqual(ui.writes, []);
 s.learning.status = 'KILL'; s.learning.scoreboard.n++; ui.renderBooks(s);
-assert.equal(ui.counts.rows, 1); assert.equal(ui.get('lstat').textContent, 'lead book retired');
+assert.equal(ui.counts.rows, 1); assert.equal(ui.get('lstat').textContent, 'historical test limit reached');
+assert.doesNotMatch(ui.get('sprt').textContent,/retired|proven/i);
 assert.match(ui.get('sprt').textContent, /101 trades/);
 for (const mutate of [
   () => s.variants[0].pnl_rs = 123456, () => s.variants[1].open = false, () => s.champion = 'book5',

@@ -1361,7 +1361,7 @@
   // K4-3: every entry is named as the heading that stands on the page at its place (a test compares these with index.html).
   // It read "Dashboard status" for System and events, "Score method" for How the six-row score works, and so on.
   const links=[['peerBooks','Live books'],['heldcard','The six market readings, at entry and now'],['marketEvidence','The six rows (one of the nine readings)'],['liveCard','Live trade and total score'],['srDay','Support and resistance · daily high and low'],['insHow','How to read this'],['insDetails','Details · the six rows'],['insBasket','Compare eight premiums'],['insReview','Entry review'],
-    ['proofDetails','System and events'],['insReadout','Details · the points and every sentence'],['insLedger','Where the points came from'],['insMethod','How the six-row score works'],
+    ['evolution','Progress'],['proofDetails','System and events'],['insReadout','Details · the points and every sentence'],['insLedger','Where the points came from'],['insMethod','How the six-row score works'],
     ['sessionRoom','All-in comparison & runner targets'],['sessionZones','Support & resistance · 30 minutes'],['sessionBreadth','Fifty stocks & cash volume anchors'],
     ['sessionQueue','Order events & price impact'],['sessionRisk','Writer pressure · expiries & stress scenarios'],['sessionHealth','Availability & system health'],
     ['swatch','Side watch'],['insWatch','Anchor confirmations & nearby levels'],...ids.map((id,i)=>[id,factors[i]])];
